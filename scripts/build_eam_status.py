@@ -2778,7 +2778,11 @@ ANSWERS = {
         # districts are drawn, so all nine stay open (gap pa-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
+        # Since 2026-11-28 the City, Borough or Township card names the mayor and
+        # governing body of every municipality from the state's list of local
+        # officials (pa/scripts/build_pa_municipal_officials.py; CITY_ROSTERS).
+        # The list does not say which ward a member represents, and no ward is
+        # drawn (gap pa-municipal-officeholders).
         "local-government": depth(),
         "school-district-boundaries": answers("school-district-unified"),
         # Pennsylvania's municipalities ARE its county subdivisions (TIGERweb layer 1),
@@ -2791,9 +2795,10 @@ ANSWERS = {
         "courts-by-district": answers("pa-judicial-district"),
         # Measured 2026-11-11 on TIGERweb: 1,543 of Pennsylvania's county
         # subdivisions are active townships, general-purpose governments the
-        # municipality layer draws and whose supervisors or commissioners it
-        # does not name.
-        "sub-county-government": OPEN,
+        # municipality layer draws. Since 2026-11-28 its card names each
+        # township's supervisors or commissioners from the state's list of local
+        # officials (Cold Spring, an inactive government, has none).
+        "sub-county-government": answers("municipality"),
         # Public School Code of 1949, section 303(b) (palegis.us, read
         # 2026-11-27): a board, or a quarter of the electors, may adopt a region
         # plan the court of common pleas approves, and then the directors who
@@ -4449,7 +4454,20 @@ CITY_ROSTERS = {
     # 2026-11-28); Kent's, Richland's, Shoreline's, Wenatchee's, Walla
     # Walla's, Tumwater's and Spokane's pages read once by hand.
     "wa": [("wa/data/app/wa-city-councils.json", "geoid7")],
+    # Every Pennsylvania municipality's mayor and governing body, keyed by
+    # Census county subdivision. A city's or borough's Census place code is its
+    # subdivision code ("42" and the last five digits), so the one file answers
+    # the 47 townships and the 22 places of 25,000 or more (join "cousub10").
+    "pa": [("pa/data/app/pa-municipal-officials.json", "cousub10")],
 }
+
+# A COUNTY SUBDIVISION THE CENSUS HAS RECODED SINCE 2020. docs/expected-
+# governments.json carries each unit's 2020 census code; the app's map and
+# rosters carry TIGERweb's current one. Mount Lebanon and Penn Hills,
+# Pennsylvania, were townships in 2020 and are "municipality" in TIGERweb's
+# current county subdivisions, each under a new code (read 2026-11-28: no
+# record carries the 2020 code). 2020 code -> current code.
+RECODED_SUBDIVISIONS = {"4200351696": "4200351794", "4200359032": "4200359040"}
 
 # One file per city, so the unit is declared rather than keyed. A filename is
 # not a key: `mi-grand-rapids-council-members.json` is a name somebody chose and
@@ -5612,21 +5630,28 @@ def city_tier(tag, expected):
         if not isinstance(roster, dict):
             fail("%s: `%s` is not keyed by unit, so the city-tier join cannot "
                  "be made" % (tag, rel))
-        hit = 0
         if keyed_by == "va-localities":
             pairs = va_place_units(tag, roster, units, rel)
         elif keyed_by in ("geoid7", "place5"):
             prefix = STATE_FIPS_OF.get(tag, "") if keyed_by == "place5" else ""
             pairs = [(prefix + str(k), r) for k, r in roster.items()]
+        elif keyed_by == "cousub10":
+            # a 10-digit county subdivision, the place that shares its code, and
+            # the 2020 code of a subdivision the Census has since recoded
+            old = {new: was for was, new in RECODED_SUBDIVISIONS.items()}
+            pairs = [(g, r) for k, r in roster.items()
+                     for g in (k, k[:2] + k[-5:], old.get(k))]
         else:
             fail("%s: CITY_ROSTERS asks for an unknown join `%s`"
                  % (tag, keyed_by))
+        hits = set()  # a unit, not a key: the pieces of a place across a county line share it
         for geoid, record in pairs:
             if geoid in units and _named_anywhere(record):
                 named.add(geoid)
-                hit += 1
+                hits.add(geoid)
                 if elects_by_ward(record):
                     ward.add(geoid)
+        hit = len(hits)
         print("build-eam-status: %s — city tier: `%s` names a governing body "
               "for %d of this state's %d unit(s) at %s+"
               % (tag, rel, hit, len(units),

@@ -16927,11 +16927,64 @@ function initPennsylvaniaExplorer() {
    * (LSADC 00). The query returns nothing there, so the empty card says the
    * point is on the lake rather than naming a place that does not exist.
    *
-   * NO OFFICEHOLDER YET. Pennsylvania's municipalities elect their own
-   * officials, and no statewide roster of them has been read for this app,
-   * so the card names the municipality and no one in it. Recorded as gap
-   * pa-municipal-officeholders.
+   * THE CARD NAMES THE MAYOR AND GOVERNING BODY OF EVERY MUNICIPALITY, from
+   * the Department of Community and Economic Development's list of local
+   * officials, which each municipality updates itself
+   * (pa/scripts/build_pa_municipal_officials.py, refreshed weekly;
+   * data/app/pa-municipal-officials.json, a roster, so network-first). Names
+   * and titles only, keyed by the subdivision's GEOID, so each piece of a
+   * borough across a county line carries the same officials. A row whose term
+   * has ended or whose name is not whole is left out and counted. Which ward
+   * a member represents is not in the list (gap pa-municipal-officeholders).
    * ---------- */
+  var loadMunicipalOfficials = makeCached(function () {
+    return fetchJSONWithRetry("data/app/pa-municipal-officials.json", {}, 2);
+  });
+  var PA_DCED_REPORT = "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx" +
+    "?report=LocalOfficial_Excel";
+  function paMunicipalOfficials(rec, failed) {
+    if (!rec) {
+      return {
+        rows: [{
+          label: "Your local officials",
+          value: failed
+            ? "The list of local officials did not load, so no name is shown. This " +
+              "municipality's own website names its officials."
+            : "Not named here: the state's list of local officials has no entry " +
+              "matched to this place. This municipality's own website names its officials."
+        }]
+      };
+    }
+    var mayor = [], body = [];
+    (rec.officials || []).forEach(function (o) {
+      var row = o.vacant
+        ? { name: "Vacant", badge: String(o.role), note: "the state's list shows this seat vacant" }
+        : o.role === "Mayor" ? { name: String(o.name) } : { name: String(o.name), badge: String(o.role) };
+      (o.role === "Mayor" ? mayor : body).push(row);
+    });
+    var updated = rec.updated ? paDate(rec.updated) : null;
+    var read = rec.read ? paDate(rec.read) : null;
+    var rows = [];
+    if (rec.note) rows.push({ label: "Government", value: String(rec.note) });
+    if (!mayor.length && !body.length) {
+      rows.push({ label: "Your local officials",
+        value: "Not named here: the state's list names no current official for this municipality." });
+    }
+    if (rec.notListed) {
+      rows.push({ label: "Not listed",
+        value: rec.notListed + (rec.notListed === 1 ? " entry" : " entries") +
+          " in the state's list, because the term shown there has ended or the name is " +
+          "not a full name." });
+    }
+    rows.push({ label: "Where these names come from",
+      value: "The Pennsylvania Department of Community and Economic Development's list of " +
+        "local officials, which each municipality keeps up to date itself" +
+        (updated ? "; this one last updated its entries on " + updated : "") + "." +
+        (read ? " Read on " + read + "." : "") +
+        " The list may leave out a member the municipality has not reported, and the " +
+        "titles are the state's: a municipality with a home rule charter may use others." });
+    return { mayor: mayor, body: body, bodyName: String(rec.body), rows: rows };
+  }
   var loadMunicipalities = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 1,
     "GEOID,NAME,BASENAME,STATE,COUNTY,LSADC,FUNCSTAT", "county subdivisions");
@@ -16996,15 +17049,29 @@ function initPennsylvaniaExplorer() {
             }
           }
         }
-        return {
+        var result = {
           seq: seq,
           name: name,
           kind: subdivisionKind(name, base),
           county: countyName,
           inactive: String(findPropCI(props, ["funcstat"]) || "") === "I",
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          officials: null
         };
+        if (result.inactive) return result;
+        return loadMunicipalOfficials().then(function (roster) {
+          result.officials = (roster && result.geoid != null)
+            ? roster[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.officialsFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      return result && result.officials
+        ? { label: "The state's list of local officials", url: PA_DCED_REPORT } : null;
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -17025,14 +17092,21 @@ function initPennsylvaniaExplorer() {
           value: "The Census Bureau records this township as an inactive government."
         });
       }
-      rows.push({
-        label: "Your local officials",
-        value: "Not named here. No statewide list of Pennsylvania's mayors, " +
-          "council members, supervisors and commissioners has been read for " +
-          "this app, and it does not guess in the meantime, so this " +
-          "municipality's own website is the current source."
-      });
+      if (result.inactive) {
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      }
+      var gov = paMunicipalOfficials(result.officials, result.officialsFailed);
       wrap.appendChild(renderFieldStack(rows));
+      if (gov.mayor && gov.mayor.length) {
+        wrap.appendChild(renderSectionLabel("Mayor"));
+        wrap.appendChild(renderPersonRows(gov.mayor));
+      }
+      if (gov.body && gov.body.length) {
+        wrap.appendChild(renderSectionLabel(gov.bodyName));
+        wrap.appendChild(renderPersonRows(gov.body));
+      }
+      wrap.appendChild(renderFieldStack(gov.rows));
       return wrap;
     }
   });

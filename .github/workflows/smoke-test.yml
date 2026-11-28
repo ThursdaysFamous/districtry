@@ -2057,6 +2057,14 @@ jobs:
           python3 az/scripts/build_az_county_supervisors.py --check
           python3 ak/scripts/build_ak_borough_officials.py --check
 
+      # Every Pennsylvania municipality's mayor and governing body, from the
+      # state's list of local officials (refreshed weekly by
+      # update-pa-municipal-officials.yml). Offline: the shipped file's shape,
+      # its floors, and that every name is one the builder would ship.
+      - name: Pennsylvania's municipal officials keep their shape
+        if: ${{ !cancelled() }}
+        run: python3 pa/scripts/build_pa_municipal_officials.py --check
+
       # Mississippi draws county supervisor districts only in the counties whose
       # Census lines are confirmed current: changed after the 2020 census, and
       # balanced on that census's own blocks. The blocks are not shipped, so the

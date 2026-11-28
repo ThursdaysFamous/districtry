@@ -3917,6 +3917,7 @@
     "wv/scripts/validate_sources.py": "self",
     "pa/scripts/build_legislative_boundaries.py": "self",
     "pa/scripts/build_metro_outline.py": "self",
+    "pa/scripts/build_pa_municipal_officials.py": "self",
     "pa/scripts/build_state_counties.py": "unknown",
     "pa/scripts/validate_sources.py": "self",
     "nv/scripts/build_legislative_boundaries.py": "self",

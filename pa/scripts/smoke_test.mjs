@@ -822,7 +822,19 @@ try {
   //        county subdivision that is not one (LSADC 00), names no place: the
   //        card is empty and says the point is on the lake.
   //    (d) The school district card names the district.
+  //    (e) The City, Borough or Township card names the mayor and governing
+  //        body the shipped officials file carries for that subdivision, says
+  //        where they come from, carries Sandy Township's note that it joined
+  //        the City of DuBois, says so when no entry matches, and says so
+  //        when the file does not load. An inactive township names nobody.
   {
+    const OFFICIALS = shipped("pa-municipal-officials.json");
+    // the first named official of a subdivision, as the card prints it
+    const firstName = (geoid) => {
+      const o = (OFFICIALS[geoid].officials || []).find((x) => x.name);
+      return new RegExp(o.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    };
+    const SOURCE = /Department of Community and Economic Development's list of local officials/;
     // a ring around the State Capitol, the point every case selects
     const RING = [[-77.5, 40.0], [-76.5, 40.0], [-76.5, 40.6], [-77.5, 40.6], [-77.5, 40.0]];
     function esriBody(props) {
@@ -834,27 +846,28 @@ try {
       });
     }
     const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
-    const LOCAL = /Not named here/;
     const cases = [
       {
         name: "a township names itself a township, with its county",
         layer: "municipality", service: COUSUB,
-        props: { GEOID: "4204344128", NAME: "Lower Paxton township", BASENAME: "Lower Paxton", STATE: "42", COUNTY: "043", LSADC: "44", FUNCSTAT: "A" },
-        want: [/Lower Paxton township/, /Township — the local government over this point, alongside the county/, /Dauphin County/, LOCAL],
-        reject: [/Borough —/, /City —/, /inactive government/]
+        props: { GEOID: "4204345056", NAME: "Lower Paxton township", BASENAME: "Lower Paxton", STATE: "42", COUNTY: "043", LSADC: "44", FUNCSTAT: "A" },
+        want: [/Lower Paxton township/, /Township — the local government over this point, alongside the county/, /Dauphin County/,
+          /Board of Supervisors/i, firstName("4204345056"), SOURCE],
+        reject: [/Borough —/, /City —/, /inactive government/, /Not named here/]
       },
       {
         name: "a city names itself a city, not a township",
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4204332800", NAME: "Harrisburg city", BASENAME: "Harrisburg", STATE: "42", COUNTY: "043", LSADC: "25", FUNCSTAT: "F" },
-        want: [/Harrisburg city/, /City — the local government over this point/, /Dauphin County/],
-        reject: [/Township —/, /Borough —/]
+        want: [/Harrisburg city/, /City — the local government over this point/, /Dauphin County/,
+          /Mayor/i, firstName("4204332800"), /City Council/i, SOURCE],
+        reject: [/Township —/, /Borough —/, /Not named here/]
       },
       {
         name: "a borough names itself a borough",
         layer: "municipality", service: COUSUB,
-        props: { GEOID: "4204373808", NAME: "Steelton borough", BASENAME: "Steelton", STATE: "42", COUNTY: "043", LSADC: "21", FUNCSTAT: "F" },
-        want: [/Steelton borough/, /Borough — the local government over this point/],
+        props: { GEOID: "4204373888", NAME: "Steelton borough", BASENAME: "Steelton", STATE: "42", COUNTY: "043", LSADC: "21", FUNCSTAT: "F" },
+        want: [/Steelton borough/, /Borough — the local government over this point/, /Borough Council/i, firstName("4204373888")],
         reject: [/Township —/, /City —/]
       },
       {
@@ -876,14 +889,29 @@ try {
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4207515472", NAME: "Cold Spring township", BASENAME: "Cold Spring", STATE: "42", COUNTY: "075", LSADC: "44", FUNCSTAT: "I" },
         want: [/Cold Spring township/, /The Census Bureau records this township as an inactive government/, /Lebanon County/],
-        reject: []
+        reject: [SOURCE, /Mayor/i]
       },
       {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4209999999", NAME: "Nowhere village", BASENAME: "Nowhere", STATE: "42", COUNTY: "043", LSADC: "47", FUNCSTAT: "A" },
-        want: [/Nowhere village/],
+        want: [/Nowhere village/, /the state's list of local officials has no entry matched to this place/],
         reject: [/local government over this point/]
+      },
+      {
+        name: "Sandy Township, which the Census still draws, names the City of DuBois's officials and says why",
+        layer: "municipality", service: COUSUB,
+        props: { GEOID: "4203367792", NAME: "Sandy township", BASENAME: "Sandy", STATE: "42", COUNTY: "033", LSADC: "44", FUNCSTAT: "A" },
+        want: [/Sandy township/, /became part of the City of DuBois on 5 January 2026/, /City Council/i, firstName("4203367792")],
+        reject: [/Board of Supervisors/i]
+      },
+      {
+        name: "a municipal officials file that does not load names nobody and says so",
+        layer: "municipality", service: COUSUB,
+        props: { GEOID: "4204332800", NAME: "Harrisburg city", BASENAME: "Harrisburg", STATE: "42", COUNTY: "043", LSADC: "25", FUNCSTAT: "F" },
+        block: "**/data/app/pa-municipal-officials.json",
+        want: [/Harrisburg city/, /The list of local officials did not load/],
+        reject: [firstName("4204332800")]
       },
       {
         name: "Pennsylvania's part of Lake Erie names no municipality and says it is the lake",
@@ -916,6 +944,7 @@ try {
         await p.route(`**/data/app/tiles/${c.layer}.pmtiles`, (r) => r.abort());
         await p.route(`**/${c.service}/query**`, (r) =>
           r.fulfill({ status: 200, contentType: "application/json", body: esriBody(c.props) }));
+        if (c.block) await p.route(c.block, (r) => r.abort());
       });
       const info = await cardText(page, c.layer);
       const text = info.text || "";
