@@ -543,7 +543,7 @@ All 53 counties: cities, unified and elementary school districts, ZIP codes, and
 
 All 30 boroughs and census areas: cities, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Alaska Senate and House districts and its at-large U.S. House seat, with who holds each seat. Tribal lands are not drawn yet, and borough, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Alaska district lookup](https://districtry.com/ak/): 12 layers, all 30 boroughs and census areas.
+- [Alaska district lookup](https://districtry.com/ak/): 13 layers, all 30 boroughs and census areas.
 - [Who is my U.S. representative?](https://districtry.com/ak/congress.html)
 - [Sources & data layers](https://districtry.com/ak/sources.html)
 - [Who is my Alaska legislator?](https://districtry.com/ak/state-legislature.html)

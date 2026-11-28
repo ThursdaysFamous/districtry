@@ -4093,8 +4093,12 @@ ANSWERS = {
         # Unorganized Borough have no government of their own.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The 3 cities of 25,000 or more name their mayor and assembly or
+        # council (ak/scripts/build_ak_city_councils.py, since 2026-11-28),
+        # and the Anchorage Assembly District layer draws the six districts
+        # whose own voters elect Anchorage's members. Juneau ties seats to two
+        # districts and every voter votes for each; Fairbanks elects at large.
+        "local-government": depth("city-ward"),
         # TIGER carries Alaska's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4348,6 +4352,9 @@ CITY_ROSTERS = {
     "ne": [("ne/data/app/ne-city-councils.json", "geoid7")],
     "nd": [("nd/data/app/nd-city-councils.json", "geoid7")],
     "sd": [("sd/data/app/sd-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 3 cities of 25,000 or more and proved
+    # on every build (ak/scripts/build_ak_city_councils.py, 2026-11-28).
+    "ak": [("ak/data/app/ak-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5019,6 +5026,16 @@ WARD_MAPS = {
         drawn={"4659020", "4600100"},
         drawn_file=("sd/data/app/sd-city-wards.json", "geoid"),
         owed={"4652980": "Rapid City"}),
+    # Anchorage's six assembly districts each elect two members, drawn from
+    # the Municipality's own map (ak/scripts/build_ak_city_wards.py,
+    # 2026-11-28). Juneau's guide for candidates says every voter in the city
+    # and borough votes for every seat, its district seats included.
+    "ak": dict(
+        drawn={"0203000"},
+        drawn_file=("ak/data/app/ak-city-wards.json", "geoid"),
+        at_large={
+            "0236400": "Juneau ties six assembly seats to two districts and "
+                       "every voter in the city and borough votes for each"}),
 }
 
 

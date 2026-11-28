@@ -26,6 +26,7 @@
       "layer_ids": [
         "ak-house",
         "ak-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",

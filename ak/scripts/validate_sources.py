@@ -150,6 +150,12 @@ PROVENANCE = [
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 30 boroughs and census areas by ak/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "ak-city-wards.json",
+        "source_url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0",
+        "note": "Anchorage's 6 assembly districts, from the Municipality of Anchorage GIS office's map in ArcGIS Online, pre-built by ak/scripts/build_ak_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from ak/data/source/ak-city-council-seats.json; the quarterly --watch row in ak/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and ak/scripts/build_ak_city_councils.py is what notices one of those changing.",
+    },
 ]
 
 # Alaska's envelope, as index.html writes it for the ZIP layer

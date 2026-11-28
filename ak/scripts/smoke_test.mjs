@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "ak-senate", "ak-house"];
 const EXPECT_DISTRICT = { "county": "Juneau City and Borough", "us-house": "Congressional District (at Large)", "ak-senate": "B", "ak-house": "4" };
 const NEGATIVE_POINT = "57.70000,-140.50000"; // the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alaska";
-const EXPECT_LAYERS = 12;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlaskaExplorer";
@@ -845,14 +845,28 @@ try {
         name: "Juneau names itself a city and a borough in one government",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0236400", NAME: "Juneau city and borough", BASENAME: "Juneau", STATE: "02", LSADC: "37", FUNCSTAT: "A" },
-        want: [/Juneau city and borough/, /a city and a borough in one government/, /Your mayor and assembly/],
-        reject: [/Incorporated city/, /inactive government/]
+        want: [/Juneau city and borough/, /a city and a borough in one government/, /Beth Weldon/, /elected by the whole city and borough/],
+        reject: [/Incorporated city/, /inactive government/, /Not named here/]
+      },
+      {
+        name: "Sitka, a city and a borough under 25,000, points to the Borough card",
+        layer: "municipality", service: PLACES,
+        props: { GEOID: "0270540", NAME: "Sitka city and borough", BASENAME: "Sitka", STATE: "02", LSADC: "37", FUNCSTAT: "A" },
+        want: [/a city and a borough in one government/, /The Borough card names Sitka's mayor and assembly/],
+        reject: [/Not named here/, /Incorporated city/]
       },
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0224230", NAME: "Fairbanks city", BASENAME: "Fairbanks", STATE: "02", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Fairbanks city/, /Incorporated city — a general-purpose local government over this point, alongside the borough where one is organized/, /Not named here/],
+        want: [/Fairbanks city/, /Incorporated city — a general-purpose local government over this point, alongside the borough where one is organized/, /Mindy O'Neall/, /Council, Seat A/i],
+        reject: [/inactive government/, /Not named here/]
+      },
+      {
+        name: "a city under 25,000 names nobody and says so",
+        layer: "municipality", service: PLACES,
+        props: { GEOID: "0299995", NAME: "Example city", BASENAME: "Example", STATE: "02", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Not named here/, /Alaska's 3 cities of 25,000 people or more/],
         reject: [/inactive government/]
       },
       {
@@ -1175,6 +1189,68 @@ try {
         propsAt(areas, POINT).length === 0 &&
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("Annette Island Reserve") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
+    }
+  }
+
+  // 11. THE CITY CARD NAMES THE MAYOR AND ASSEMBLY OR COUNCIL OF THE THREE
+  //     CITIES OF 25,000 OR MORE, AND ANCHORAGE'S SIX ASSEMBLY DISTRICTS ARE
+  //     DRAWN (ak-city-councils.json and ak-city-wards.json, since
+  //     2026-11-28). The district at each point and every name are read from
+  //     the shipped files, so the fixture moves with a rebuild. The Anchorage
+  //     point is 1,194 m inside District 4 (city_ward_maps --check holds it
+  //     there); the Fairbanks point is the Census's internal point of the city.
+  //       - Anchorage: the City card names all 13 and the district card the
+  //         two members District 4's voters elect, and says the whole
+  //         municipality elects the mayor.
+  //       - Fairbanks: the City card names the mayor and six lettered seats.
+  //       - The Capitol, in Juneau: no district is drawn, and the district
+  //         card says why in the layer's own words.
+  {
+    const wards = shipped("ak-city-wards.json");
+    const councils = shipped("ak-city-councils.json");
+    const ANCHORAGE = "61.17362,-149.83983";
+    const FAIRBANKS = "64.83856,-147.65148";
+    for (const c of [{ name: "Anchorage", geoid: "0203000", pt: ANCHORAGE },
+                     { name: "Fairbanks", geoid: "0224230", pt: FAIRBANKS }]) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const names = rec.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.pt}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card at ${c.name} names all ${names.length} of its mayor and members as the shipped file lists them`,
+        !info.error && names.length === rec.seats.length && names.length > 0 && missing.length === 0 &&
+          /How the seats are elected/i.test(text) && /Read on 28 November 2026/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const at = propsAt(wards, ANCHORAGE)[0] || {};
+      const rec = councils[at.geoid] || { seats: [] };
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === at.ward).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${ANCHORAGE}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the Anchorage Assembly District card names ${at.label || "?"} and its ${mine.length} members`,
+        !info.error && at.label === "Assembly District 4" && mine.length === 2 &&
+          mine.every((n) => text.includes(n)) && text.includes(at.label) &&
+          /elected by the whole municipality/.test(text) && /Municipality of Anchorage's own map/.test(text),
+        `ward=${at.label} members=${mine} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check("the Capitol, in Juneau, is in no drawn district and the card says why",
+        propsAt(wards, POINT).length === 0 && !info.error &&
+          /not in an assembly district this map draws/.test(text) &&
+          /Every voter in Juneau votes for every assembly seat/.test(text),
+        text.slice(0, 160));
+      await context.close();
     }
   }
 } finally {

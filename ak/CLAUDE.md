@@ -53,8 +53,34 @@ letter and the House by number. robots.txt is read before the two requests.
 records, 145 cities and the consolidated governments of Anchorage, Juneau, Sitka and Wrangell, each a city
 and a borough in one, about 2% of the state's land (31,679.7 of 1,479,942.8 km2, measured 2026-11-12). An
 empty card says the point is outside every city; an organized borough is the local government there, and
-in the Unorganized Borough, which has no borough government, the state provides its services. No mayor or
-council member is named yet (gap `ak-municipal-officeholders`).
+in the Unorganized Borough, which has no borough government, the state provides its services.
+
+**THE 3 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND ASSEMBLY OR COUNCIL SINCE 2026-11-28**
+(Anchorage, Fairbanks and Juneau). The state's list of city officials (maps.commerce.alaska.gov,
+Govt_Elected_Officials layers 0 and 8) predates the October 2026 elections, so
+`data/source/ak-city-council-seats.json` writes each city's mayor and members down by hand from the city's
+own pages, and `ak/scripts/build_ak_city_councils.py`, through the fleet module `scripts/city_councils.py`,
+re-reads every page it cites on each build and refuses to write unless every name is on its page; the
+builder's docstring says how each city elects and what shows it. **ANCHORAGE'S MEMBERS COME FROM THE FEED
+ITS ASSEMBLY'S MEMBERS PAGE FILLS ITSELF IN FROM** (`_includes_/published/catalogue.json`), and the card
+links the members page. Anchorage's twelve members are elected two by each of six districts (Municipal
+Charter 4.01, and the April 2026 results, where a district's contest drew only its own voters); Juneau ties
+six seats to two districts and every voter votes for every seat (the City and Borough's 2026 guide for
+candidates); Fairbanks elects every seat by the whole city. A member's own e-mail address or number ships
+where the city's page prints it beside that member alone; Anna Brawley's address is printed with a
+zero-width space inside it and does not ship, and Fairbanks gives addresses only to its own script. The
+card ships network-first as `ak-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. Anchorage and Juneau are each a city and a borough in one
+government, so the Borough card names the same mayor and assembly; Sitka's and Wrangell's City cards point
+to the Borough card. Every other city names nobody (gap `ak-municipal-officeholders`).
+
+**THE ANCHORAGE ASSEMBLY DISTRICT LAYER DRAWS ANCHORAGE'S 6 ASSEMBLY DISTRICTS** (`city-ward`, since
+2026-11-28, under the fleet's city council concept), from the Municipality GIS office's AssemblyDistrict_Links
+layer, built by `ak/scripts/build_ak_city_wards.py` through `scripts/city_ward_maps.py` (Douglas-Peucker at
+4 m), cache-first as `ak-city-wards.json`. The six districts are 5.3% apart on the 2020 census; the map covers
+90.7% of the Census outline of the municipality, the rest being mostly the water the Census takes in. The
+card names the two members for the district from the council file. The quarterly re-read is a row in
+`WATCH.md`.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 52 unified districts for Alaska and nothing on its
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school board
@@ -127,7 +153,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Alaska (`alaska`) — https://districtry.com/ak/
 - Geocoders: address Photon (Alaska-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alaska-bounded, serial >=1s queue)
 - Ground truth: 58.30196,-134.41035 (Alaska State Capitol, 120 4th Street, Juneau, Juneau City and Borough) → county Juneau City and Borough; us-house Congressional District (at Large); ak-senate B; ak-house 4. Negative point 57.70000,-140.50000 (the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 12 registered (political 4, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
+- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
 - Scheduled workflows: `update-ak-congress-roster.yml` (Wed 23:33 UTC); `update-ak-legislature-roster.yml` (Thu 23:33 UTC); `ak-validate-sources.yml` (2nd of month 23:33 UTC).
 - Source registry: `ak/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -192,8 +218,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the City and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the school district card carries no
+roster and **says so on the card**, and the City card names the mayor and assembly or council of
+the 3 cities of 25,000 people or more and says so on the card for every other city. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

@@ -1,0 +1,30 @@
+{
+ "districts_per_geoid": {
+  "0203000": 6
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 6,
+  "sha256": "1660a5b608af5605fc3b29501d055be25e8c3d63dd5f8e89c80c0d0d0cb5a35b"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "83bc34a28ff0e8b0825df40427e7a3aa7143f529a3880cb8a973c401c01b37b7",
+ "sources": {
+  "0203000": {
+   "city": "Anchorage",
+   "covers_place_pct": 90.7,
+   "field": "ASSEMBLY_SECTION",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "1660a5b608af5605fc3b29501d055be25e8c3d63dd5f8e89c80c0d0d0cb5a35b"
+   },
+   "item": "8e4f3735298f45fd9d31b99bddae4563",
+   "layer": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0",
+   "layer_edited": "2026-11-23T11:00:33Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  }
+ }
+}
