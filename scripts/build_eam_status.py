@@ -3689,8 +3689,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The ten cities of 25,000 or more name their mayor and council or
+        # commission (nm/scripts/build_nm_city_councils.py, since 2026-11-28),
+        # and the City Council District layer draws the districts of eight of
+        # them; Las Cruces' and Farmington's are not drawn.
+        "local-government": depth("city-ward"),
         # TIGER carries New Mexico's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4392,6 +4395,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 6 cities of 25,000 or more and proved
     # on every build (nv/scripts/build_nv_city_councils.py, 2026-11-28).
     "nv": [("nv/data/app/nv-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 10 cities of 25,000 or more and
+    # proved on every build (nm/scripts/build_nm_city_councils.py, 2026-11-28).
+    "nm": [("nm/data/app/nm-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5115,6 +5121,16 @@ WARD_MAPS = {
         at_large={
             "3209700": "Carson City ties four supervisor seats to its wards and "
                        "the whole city elects each"}),
+    # Each district or ward elects its own members in all ten cities; eight
+    # are drawn from the map each city publishes (nm/scripts/build_nm_city_wards.py,
+    # 2026-11-28). Las Cruces publishes its map only on a server whose
+    # robots.txt disallows this project's reader, and Farmington publishes
+    # none this project could read.
+    "nm": dict(
+        drawn={"3502000", "3563460", "3570500", "3564930", "3532520", "3516420",
+               "3512150", "3501780"},
+        drawn_file=("nm/data/app/nm-city-wards.json", "geoid"),
+        owed={"3539380": "Las Cruces", "3525800": "Farmington"}),
 }
 
 
