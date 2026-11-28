@@ -3223,8 +3223,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The twenty-eight cities and towns of 25,000 or more name their mayor
+        # and council (co/scripts/build_co_city_councils.py, since
+        # 2026-11-28), Denver's and Broomfield's among them, and the City
+        # Council District layer draws the districts and wards of nineteen of
+        # the twenty-three that elect by ward or district.
+        "local-government": depth("city-ward"),
         # TIGER carries Colorado's 178 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4424,6 +4428,11 @@ CITY_ROSTERS = {
     # proved on every build (mo/scripts/build_mo_city_councils.py, 2026-11-28);
     # Kansas City's, Kirkwood's and Grandview's pages read once by hand.
     "mo": [("mo/data/app/mo-city-councils.json", "geoid7")],
+    # Each city's or town's own pages, read for the 28 of 25,000 or more and
+    # proved on every build (co/scripts/build_co_city_councils.py,
+    # 2026-11-28); Loveland's, Englewood's and Fountain's pages read once by
+    # hand.
+    "co": [("co/data/app/co-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5206,6 +5215,23 @@ WARD_MAPS = {
         at_large={"2937592": "Joplin's charter has four of its nine council "
                              "members live in its four zones and elects every "
                              "one by the whole city"}),
+    # Nineteen of the twenty-three Colorado cities and towns at the floor that
+    # elect by ward or district are drawn from the map each one publishes
+    # (co/scripts/build_co_city_wards.py, 2026-11-28); the other four publish
+    # none this project can read (UNDRAWN in
+    # co/scripts/build_co_city_councils.py). Westminster, Boulder, Parker and
+    # Lafayette elect every member at large.
+    "co": dict(
+        drawn={"0820000", "0816000", "0804000", "0827425", "0843000", "0877290",
+               "0803455", "0862000", "0832155", "0812815", "0845970", "0846465",
+               "0809280", "0812415", "0845255", "0808675", "0884440", "0824950",
+               "0827865"},
+        drawn_file=("co/data/app/co-city-wards.json", "geoid"),
+        owed={"0816495": "Commerce City", "0854330": "Northglenn", "0824785": "Englewood",
+              "0885485": "Windsor"},
+        at_large={"0831660": "Grand Junction's council candidate guidelines say its "
+                             "voters elect the members for Districts A to E by the "
+                             "whole city; a district member must live in the district"}),
 }
 
 

@@ -104,7 +104,11 @@ class Source(object):
     one ward are merged into one shape, so the map draws the ward's outline and
     not every precinct line inside it. Without it a ward's further records are
     kept as further polygons, which is right for a ward drawn in a few separate
-    pieces.
+    pieces. `dissolve_close=False` merges the precincts without the 1 cm
+    closing that fills hairline gaps between them: the closing adds points on
+    one ward's side of a shared line and not the other's, so the two sides are
+    simplified apart, and on Pueblo's map (2026-11-28) that drew wards 1 and 2
+    over one another in strips 1,608 m2 in all, where without it they meet.
 
     `overlap_max_m` is for a map whose wards overlap one another in thin
     strips along their shared lines, where two neighbours were drawn a few
@@ -119,8 +123,10 @@ class Source(object):
 
     def __init__(self, geoid, layer, field, pattern, records, covers, outside, drawn_from,
                  where="1=1", parts=0, word=None, wards=None, key=None, rename=None,
-                 dissolve=False, overlap_max_m=None, intermediate=None):
+                 dissolve=False, overlap_max_m=None, intermediate=None,
+                 dissolve_close=True):
         self.geoid = geoid
+        self.dissolve_close = dissolve_close
         self.intermediate = intermediate
         self.dissolve = dissolve
         self.overlap_max_m = overlap_max_m
@@ -275,14 +281,15 @@ def area_m2(geom):
 DISSOLVE_CLOSE_DEG = 1e-7
 
 
-def dissolved(geom):
+def dissolved(geom, close=True):
     """One ward's precinct polygons merged into its outline, as GeoJSON."""
     from shapely.geometry import mapping, shape  # noqa: PLC0415  (build-time only)
     from shapely.ops import unary_union  # noqa: PLC0415
 
     merged = unary_union([shape({"type": "Polygon", "coordinates": p}).buffer(0)
                           for p in sp._polygons(geom)])
-    merged = merged.buffer(DISSOLVE_CLOSE_DEG).buffer(-DISSOLVE_CLOSE_DEG)
+    if close:
+        merged = merged.buffer(DISSOLVE_CLOSE_DEG).buffer(-DISSOLVE_CLOSE_DEG)
     return json.loads(json.dumps(mapping(merged)))
 
 
@@ -353,7 +360,7 @@ def read_source(spec, src, records, with_geometry=True):
         feats.append(feat)
     if with_geometry and src.dissolve:
         for f in feats:
-            f["geometry"] = dissolved(f["geometry"])
+            f["geometry"] = dissolved(f["geometry"], src.dissolve_close)
     if with_geometry and src.overlap_max_m:
         trim_overlaps(spec, src, feats)
     if with_geometry:

@@ -230,7 +230,7 @@ SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
 # word a one-letter label stands for. A label is never invented: a number the
 # page prints without one carries none.
 PHONE_LABELS = ("cell", "home", "mobile", "office", "work", "business", "text",
-                "town hall", "city office")
+                "town hall", "city office", "voicemail")
 # A number as a page prints it: ten digits in the usual groupings, with a
 # leading 1 allowed, which ten_digits() drops.
 PHONE_RE = re.compile(r"(?<![\d])(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]{0,3}\d{3}[\s.\-]{1,3}\d{4}(?![\d])")

@@ -207,6 +207,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "co-house",
         "co-judicial-district",
         "co-senate",
