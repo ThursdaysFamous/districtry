@@ -259,6 +259,7 @@ python3 ak/scripts/build_ak_city_councils.py --check                 # the same 
 python3 vt/scripts/build_vt_city_councils.py --check                 # the same for Burlington, read with the intermediate its server leaves out pinned
 python3 me/scripts/build_me_city_councils.py --check                 # the same for Maine's 4 cities, Portland's read from the feed its Council Bios page fills itself in from
 python3 wy/scripts/build_wy_city_councils.py --check                 # the same for Wyoming's 4 cities
+python3 mt/scripts/build_mt_city_councils.py --check                 # the same for Montana's 6 cities, Bozeman's from a page read once by hand
 python3 ky/scripts/build_ky_county_districts.py --selftest           # the precinct-placing rules: ballots first, 2022 only where it agrees, one empty district filled, Army posts left out
 python3 ky/scripts/build_ky_county_districts.py --check              # the shipped magisterial and council districts hash to their record and cover each drawn county
 python3 ar/scripts/build_ar_townships.py --check                     # Arkansas's townships: hash and per-county counts against their record, every name a township, every county covered by its own

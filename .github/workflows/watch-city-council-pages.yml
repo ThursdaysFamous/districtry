@@ -1,18 +1,18 @@
 name: Watch city council pages
 
-# The mayors and councils of the 167 cities above 25,000 people in Alaska,
-# Arkansas, Kansas, Maine, Nebraska, North Carolina, North Dakota, Oklahoma,
-# South Carolina, South Dakota, Tennessee, Vermont and Wyoming are written down
-# by hand from each city's own pages, because no state office in any of the thirteen publishes who
+# The mayors and councils of the 173 cities above 25,000 people in Alaska,
+# Arkansas, Kansas, Maine, Montana, Nebraska, North Carolina, North Dakota,
+# Oklahoma, South Carolina, South Dakota, Tennessee, Vermont and Wyoming are
+# written down by hand from each city's own pages, because no state office in any of the fourteen publishes who
 # sits on a city council (Alaska's list predates its October 2026 elections)
 # and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the thirteen seats files cite,
+# parser per city). This job re-reads every page the fourteen seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
-# Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine and
-# Wyoming on 2026-11-28; a
+# Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine,
+# Wyoming and Montana on 2026-11-28; a
 # page of theirs that was read once by hand in Adam's Chrome, or rendered
 # once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
@@ -27,6 +27,7 @@ name: Watch city council pages
 #   ar/data/app/ar-city-councils.json
 #   ks/data/app/ks-city-councils.json
 #   me/data/app/me-city-councils.json
+#   mt/data/app/mt-city-councils.json
 #   nc/data/app/nc-city-councils.json
 #   nd/data/app/nd-city-councils.json
 #   ne/data/app/ne-city-councils.json
@@ -143,6 +144,9 @@ jobs:
             echo
             echo "### Wyoming"
             python3 wy/scripts/build_wy_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Montana"
+            python3 mt/scripts/build_mt_city_councils.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"

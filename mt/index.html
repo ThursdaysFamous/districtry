@@ -4676,8 +4676,8 @@ function initMontanaExplorer() {
   var LAYER_CODES = { "us-house": "us", "mt-judicial-district": "mtj", "mt-senate": "mts",
     "county": "co", "mt-house": "mth", "school-district-secondary": "sh",
     "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
+    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4685,7 +4685,7 @@ function initMontanaExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["mt-senate"],
     "state-house": ["mt-house"], "trial-court-district": ["mt-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
@@ -4710,7 +4710,7 @@ function initMontanaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "mt-senate-districts.json", "mt-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "mt-judicial-districts.json" ];
+    "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11617,6 +11617,7 @@ function initMontanaExplorer() {
     "zip-code",          // 373 ZIP Code Tabulation Areas that reach into Montana (476 in the app's bounding box), about 1,011 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 194 census county divisions, about 1,943 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "municipality",      // 127 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
+    "city-ward",         // the 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, ranked just after City or Town, which they divide, so a ward draws on top of its city
     "tribal-government", // Tribal land — Montana has 14 pieces, 7 reservations and 7 pieces of off-reservation trust land, held by eight nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Crow Reservation (9,262.3 km², Big Horn and Yellowstone counties), the Fort Peck Indian Reservation (8,551.9 km²), the Blackfeet Indian Reservation (6,214.1 km²), the Flathead Reservation (5,329.7 km²), the Fort Belknap Reservation (2,520.5 km²) and the Northern Cheyenne Indian Reservation (1,805.5 km²); the smallest is the Blackfeet trust land (0.300 km²). Two pieces cross the state line and are drawn whole: the Northern Cheyenne trust land (89.8% in Montana) and the Turtle Mountain Off-Reservation Trust Land (232.4 km² in Montana, 53.4% of it), whose nation is seated in North Dakota. The Census draws tribal districts on the Flathead, Fort Peck, Northern Cheyenne and Fort Belknap land. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16826,9 +16827,21 @@ function initMontanaExplorer() {
    * AREALAND, 4,572.2 of 376,973.5 km2, measured 2026-11-12), and the county
    * is the general-purpose local government everywhere else.
    *
-   * NO OFFICEHOLDER YET. No statewide list of Montana's mayors and councils
-   * has been read, so the card names no one rather than guessing. Recorded
-   * as gap mt-municipal-officeholders.
+   * THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL
+   * (Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena;
+   * Butte-Silver Bow's chief executive and Council of Commissioners),
+   * written down from each city's own pages and proved against those pages
+   * on every build (mt/scripts/build_mt_city_councils.py through
+   * scripts/city_councils.py; data/app/mt-city-councils.json, a roster, so
+   * network-first). Every seat says whether its ward's own voters or the
+   * whole city elect it; the builder says what shows it for each city.
+   * Billings' and Missoula's wards and Butte-Silver Bow's commissioner
+   * districts are drawn on the City Council District layer (5c below);
+   * the other three elect every seat at large.
+   *
+   * Montana's other cities and towns name nobody: no statewide list of their
+   * mayors and councils has been read, so the card names no one rather than
+   * guessing. Recorded as gap mt-municipal-officeholders.
    * ---------- */
   var loadPlaces = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 4,
@@ -16843,10 +16856,128 @@ function initMontanaExplorer() {
     "3001675": { type: "Anaconda-Deer Lodge County is a city and a county in one consolidated government, the local government over this point.",
       officialsLabel: "Your local officials",
       officials: "Not named here. Anaconda-Deer Lodge County's officials have not been read for this app, and it does not guess in the meantime, so its own website is the current source." },
-    "3011397": { type: "Butte-Silver Bow is a city and a county in one consolidated government, the local government over this point. The Census draws the part of the county outside the town of Walkerville as this place.",
-      officialsLabel: "Your local officials",
-      officials: "Not named here. Butte-Silver Bow's officials have not been read for this app, and it does not guess in the meantime, so its own website is the current source." }
+    "3011397": { type: "Butte-Silver Bow is a city and a county in one consolidated government, the local government over this point. The Census draws the part of the county outside the town of Walkerville as this place." }
   };
+
+  // The mayor and council of each city of 25,000 people or more, keyed by
+  // the city's Census id; every seat says who elects it and which page
+  // names it.
+  var loadMtCityCouncils = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-city-councils.json", {}, 2);
+  });
+  // The head of the government: a mayor, or Butte-Silver Bow's chief executive
+  function mtIsHead(seat) {
+    return seat.role === "Mayor" || seat.role === "Chief Executive";
+  }
+  // Who "the whole city" is, for a government that is not only a city
+  var MT_WHOLE_ELECTORATE = { "Butte-Silver Bow": "the whole of Butte-Silver Bow" };
+  function mtWhole(council) {
+    var name = String(council.name);
+    return MT_WHOLE_ELECTORATE.hasOwnProperty(name) ? MT_WHOLE_ELECTORATE[name] : "the whole city";
+  }
+  // "Ward 3", "District 7", or, for a ward a city names, "Northeast Ward"
+  function mtWardName(council, ward) {
+    var word = String(council.wardWord || "Ward"), w = String(ward);
+    return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+  }
+  // The seat as its body names its members: "Mayor", "Council Member, Ward 1"
+  function mtSeatBadge(seat) {
+    var role = String(seat.role);
+    if (mtIsHead(seat) || role === "Vice Mayor") return role;
+    return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+  }
+  // Who elects the seat, unless its own label already says so.
+  function mtSeatElectedBy(council, seat) {
+    if (/at large/i.test(String(seat.seat))) return null;
+    // a mayor who holds a ward seat was chosen from the council, not by the ward
+    if (seat.byWard && seat.ward != null) {
+      return (mtIsHead(seat) || seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+        mtWardName(council, seat.ward);
+    }
+    return "elected by " + mtWhole(council);
+  }
+  // A named seat and a seat the city says is to be filled each get a row; a
+  // seat no page names is said once, below the rows.
+  function mtCouncilPeople(council, seats) {
+    var out = [];
+    seats.forEach(function (seat) {
+      if (seat.unnamed) return;
+      var by = mtSeatElectedBy(council, seat);
+      out.push(seat.vacant ? {
+        name: "Vacant",
+        badge: mtSeatBadge(seat),
+        note: ["the city's own page says this seat is to be filled", by].filter(Boolean).join(" · ")
+      } : {
+        name: String(seat.name),
+        badge: mtSeatBadge(seat),
+        note: by,
+        phone: seat.phone,
+        phonesExtra: seat.phonesExtra,
+        email: seat.email
+      });
+    });
+    return out;
+  }
+  // Below the names: any seat no page names, how the seats are elected,
+  // where the names come from and when they were read (each city's names are
+  // dated by the oldest read of its pages), and, for a city that elects by
+  // ward, which layer draws its wards or that they are not drawn.
+  function mtCouncilAfter(council, seats) {
+    var rows = [];
+    var read = council.read ? statewideDate(council.read) : null;
+    var byHand = council.readByHand
+      ? " The city's website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+      : "";
+    var unnamed = seats.filter(function (s) { return s.unnamed; });
+    var none = unnamed.length === seats.length;
+    if (unnamed.length) {
+      rows.push({
+        label: none ? "Who holds the seats" : "Seats not named",
+        value: String(unnamed[0].unnamed) + (none
+          ? (read ? " Read on " + read + "." : "") + byHand
+          : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+      });
+    }
+    rows.push({ label: "How the seats are elected", value: String(council.how) });
+    if (!none) {
+      rows.push({
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") +
+          (read ? " Read on " + read + "." : "") + byHand +
+          " If a seat has changed hands since, the city's own website or clerk says who holds it now."
+      });
+    }
+    var word = String(council.wardWord || "Ward").toLowerCase();
+    if (council.wardsDrawn === false) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "This app does not draw " + String(council.name) + "'s " + word +
+          "s yet, so it cannot say which " + word + " this point is in. The city's own " +
+          word + " map shows it."
+      });
+    } else if (seats.some(function (s) { return s.byWard; })) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "The City Council District layer draws " + String(council.name) + "'s " + word +
+          "s and names the members for this point's " + word + "."
+      });
+    }
+    return rows;
+  }
+  function mtCouncilLink(council) {
+    var seats = (council && council.seats) || [];
+    for (var i = 0; i < seats.length; i++) {
+      if (!mtIsHead(seats[i]) && seats[i].sourceUrl) {
+        return {
+          label: council.note ? "The page these names come from"
+            : String(council.name) + "'s " + String(council.body),
+          url: String(seats[i].sourceUrl)
+        };
+      }
+    }
+    return null;
+  }
 
   registerLayer({
     id: "municipality",
@@ -16875,15 +17006,26 @@ function initMontanaExplorer() {
         var props = feature.properties || {};
         var name = findPropCI(props, ["name"]);
         var base = findPropCI(props, ["basename"]);
-        return {
+        var result = {
           seq: seq,
           name: name,
           // NAME minus BASENAME, so the type can never contradict the name
           // above it
           kind: subdivisionKind(name, base),
           funcstat: String(findPropCI(props, ["funcstat"]) || ""),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        // A roster that fails to load leaves the city card standing and says
+        // so, rather than taking the boundary answer down with it.
+        return loadMtCityCouncils().then(function (roster) {
+          result.council = (roster && result.geoid != null)
+            ? roster[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -16910,18 +17052,158 @@ function initMontanaExplorer() {
       } else if (result.kind && MT_PLACE_KINDS.hasOwnProperty(result.kind)) {
         rows.push({ label: "Type", value: MT_PLACE_KINDS[result.kind] });
       }
-      if (special) {
-        rows.push({ label: special.officialsLabel, value: special.officials });
-      } else {
-        rows.push({
+      var council = result.council;
+      if (!council) {
+        rows.push(result.rosterFailed ? {
           label: "Your local officials",
-          value: "Not named here. No statewide list of Montana's mayors and " +
-            "councils has been read for this app, and it does not guess in the " +
-            "meantime, so this city or town's own website is the current source."
+          value: "The list of mayors and council members did not load, so no name is shown. " +
+            "This city or town's own website names its officials."
+        } : special && special.officials ? {
+          label: special.officialsLabel, value: special.officials
+        } : {
+          label: "Your local officials",
+          value: "Not named here. This app names the mayor and council of Montana's 6 " +
+            "cities of 25,000 people or more (Billings, Missoula, Great Falls, Bozeman, " +
+            "Butte-Silver Bow and Helena), from each city's own website, and this city " +
+            "or town is not one of them. Its own website is the current source."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      }
+      if (rows.length) wrap.appendChild(renderFieldStack(rows));
+      // Card convention: identity -> officeholders. Each seat names who
+      // elects it, its ward's own voters or the whole city.
+      var seats = council.seats || [];
+      var people = mtCouncilPeople(council, seats);
+      if (people.length) wrap.appendChild(renderPersonRows(people));
+      wrap.appendChild(renderFieldStack(mtCouncilAfter(council, seats)));
+      return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? mtCouncilLink(result.council) : null;
+    }
+  });
+
+  /* ---------- 5c. City Council District ----------
+   * The five council wards of Billings, the six of Missoula and the twelve
+   * commissioner districts of Butte-Silver Bow, read from the map each city
+   * publishes, because no state office publishes one this app may read.
+   * Pre-built by mt/scripts/build_mt_city_wards.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its city, so a click is answered in the browser and no point is sent
+   * anywhere. Each ward's card says whose map it is drawn from, and that it
+   * is drawn here to within 4 metres. Ground a city has added since its map
+   * was drawn can be in no ward here.
+   *
+   * Great Falls, Bozeman and Helena elect every member by the whole city and
+   * have no wards.
+   *
+   * The members are the council roster the City or Town card reads
+   * (data/app/mt-city-councils.json): the seats each ward's or district's
+   * own voters elect, each proved on the city's own page when the roster was
+   * built; mt/scripts/build_mt_city_councils.py --check holds every drawn
+   * ward to a seat its voters elect.
+   * ---------- */
+  var loadMtCityWards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-city-wards.json", {}, 2);
+  });
+  var MT_SMALL_NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
+    "seven", "eight", "nine", "ten"];
+
+  registerLayer({
+    id: "city-ward",
+    group: "political",
+    label: "City Council District",
+    coverage: inMontana,
+    emptyNote: "This point is not in a council ward or commissioner district this map " +
+      "draws. It draws the wards of Billings and Missoula and the commissioner districts " +
+      "of Butte-Silver Bow. Great Falls, Bozeman and Helena elect every member by the " +
+      "whole city. The City or Town card names the mayor and council of all 6 Montana " +
+      "cities of 25,000 people or more. Ground a city has added since its map was drawn " +
+      "can be in no ward here.",
+    overlay: {
+      load: loadMtCityWards,
+      // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+      style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMtCityWards, point).then(function (feature) {
+        if (!feature) return null;
+        var result = { seq: seq, props: feature.properties || {}, council: null };
+        // the roster failing is not this layer failing: the ward still
+        // answers, and the card says the names did not load
+        return loadMtCityCouncils().then(function (roster) {
+          result.council = roster ? roster[String(result.props.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    render: function (result) {
+      var p = result.props;
+      var council = result.council;
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: String(p.label),
+        note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+      }));
+      // Card convention: identity -> officeholder. The members this ward's
+      // own voters elect; a mayor or chief executive the whole city elects
+      // is named on the City card.
+      var seats = (council && council.seats) || [];
+      var mine = seats.filter(function (s) {
+        return s.byWard && s.ward != null && String(s.ward) === String(p.ward);
+      });
+      var head = null;
+      seats.forEach(function (s) { if (!head && mtIsHead(s) && !s.byWard) head = s; });
+      var citywide = seats.filter(function (s) { return !s.byWard && !mtIsHead(s); });
+      var people = council ? mtCouncilPeople(council, mine) : [];
+      if (people.length) wrap.appendChild(renderPersonRows(people));
+      var rows = [];
+      if (result.rosterFailed) {
+        rows.push({
+          label: "Council member",
+          value: "The list of council members did not load, so no name is shown."
         });
       }
+      if (council) {
+        var unnamed = mine.filter(function (s) { return s.unnamed; });
+        if (unnamed.length) {
+          rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+        }
+        var n = citywide.length;
+        if (head || n) {
+          var count = MT_SMALL_NUMBERS[n] || String(n);
+          var noun = n === 1 ? "member" : "members";
+          var headWord = head ? "the " + String(head.role).toLowerCase() : "";
+          var whole = mtWhole(council);
+          rows.push({
+            label: "Elected by " + whole,
+            value: (head
+              ? headWord.charAt(0).toUpperCase() + headWord.slice(1) + (n ? " and " + count + " more " + noun : "")
+              : count.charAt(0).toUpperCase() + count.slice(1) + " " + noun) +
+              ". The City or Town card names " + (head && !n ? headWord : "them") + "."
+          });
+        }
+        rows.push({ label: "How the seats are elected", value: String(council.how) });
+      }
+      rows.push({
+        label: "How this line is drawn",
+        value: "Drawn from " + String(p.drawnFrom || "the map its city publishes") +
+          ". The lines are drawn here to within 4 metres; for a definitive " +
+          "answer, ask the city clerk."
+      });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? mtCouncilLink(result.council) : null;
     }
   });
 
@@ -19394,7 +19676,7 @@ function initMontanaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "mt-senate", "mt-house", "mt-judicial-district",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "county-subdivision", "municipality", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19920,12 +20202,13 @@ function initMontanaExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA",
-    "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8",
-    "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
-    "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
+    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
+    "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

@@ -3923,8 +3923,14 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena,
+        # the six cities of 25,000 or more, name their mayor (Butte-Silver Bow
+        # its chief executive) and council or commission
+        # (mt/scripts/build_mt_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Billings' and Missoula's wards and
+        # Butte-Silver Bow's commissioner districts. The other three elect at
+        # large.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Measured 2026-11-12 on TIGERweb's current county subdivisions, with
@@ -4376,6 +4382,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 4 cities of 25,000 or more and proved
     # on every build (wy/scripts/build_wy_city_councils.py, 2026-11-28).
     "wy": [("wy/data/app/wy-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 6 cities of 25,000 or more and proved
+    # on every build (mt/scripts/build_mt_city_councils.py, 2026-11-28).
+    "mt": [("mt/data/app/mt-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5082,6 +5091,12 @@ WARD_MAPS = {
         drawn={"5613900", "5613150"},
         drawn_file=("wy/data/app/wy-city-wards.json", "geoid"),
         owed={"5631855": "Gillette", "5645050": "Laramie"}),
+    # Billings' five wards and Missoula's six each elect two members, and
+    # Butte-Silver Bow's twelve districts one commissioner each, drawn from the
+    # map each city publishes (mt/scripts/build_mt_city_wards.py, 2026-11-28).
+    "mt": dict(
+        drawn={"3006550", "3050200", "3011397"},
+        drawn_file=("mt/data/app/mt-city-wards.json", "geoid")),
 }
 
 

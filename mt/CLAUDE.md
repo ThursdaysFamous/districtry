@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -54,7 +54,34 @@ answered 403, which RFC 9309 §2.3.1.3 reads as no robots.txt.
 County, about 1% of the state's land (4,572.2 of 376,973.5 km2, measured 2026-11-12). An empty card says
 the point is outside every city and town and that the county is the local government there. **BUTTE-SILVER
 BOW AND ANACONDA-DEER LODGE ARE EACH A CITY AND A COUNTY IN ONE CONSOLIDATED GOVERNMENT**, and both cards
-say so. No mayor or council member is named yet (gap `mt-municipal-officeholders`).
+say so.
+
+**THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Billings,
+Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena (52 seats). `data/source/mt-city-council-seats.json`
+writes them down by hand from each city's own pages, and `mt/scripts/build_mt_city_councils.py`, through
+the fleet module `scripts/city_councils.py`, re-reads every page it cites on each build and refuses to
+write unless every name is on its page; the builder's docstring says how each city elects and what shows
+it. **WHO ELECTS EACH SEAT**: Billings' ten council members and Missoula's twelve are elected two by each
+ward's voters, and Butte-Silver Bow's twelve commissioners one by each district's; the mayors of Billings
+and Missoula and Butte-Silver Bow's **chief executive** (the seat label `Chief Executive`, which
+`scripts/city_councils.py` carries as an office like a mayor's) are elected by the whole city. Great Falls,
+Bozeman and Helena elect the mayor and every commissioner at large; Bozeman's mayor serves the first two
+years of the term as deputy mayor. **BOZEMAN'S PAGE REFUSES THIS PROJECT'S READER** (HTTP 403) and was read
+once by hand in Adam's Chrome (`data/source/councils/bozeman-2026-11-28.txt`); the card says so, and the
+weekly job does not re-read it. **GREAT FALLS' NAMES COME FROM A MEETING JOURNAL**, because its commission
+page names no one. A member's own e-mail address and number ship where the city's page prints them beside
+that member alone; a mayor's office line or mailbox does not. The card ships network-first as
+`mt-city-councils.json`, and the weekly re-read is `.github/workflows/watch-city-council-pages.yml`. Every
+other city and town names nobody (gap `mt-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS BILLINGS' AND MISSOULA'S WARDS AND BUTTE-SILVER BOW'S COMMISSIONER
+DISTRICTS** (`city-ward`, since 2026-11-28), from each city's own published layer, built by
+`mt/scripts/build_mt_city_wards.py` through `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m),
+cache-first as `mt-city-wards.json`. Billings' wards hold 2020 populations within 0.8% of each other and
+Butte-Silver Bow's districts carry their own populations of 2,844 to 2,857; Missoula's hold 10,850 to
+14,334 of the 2020 census's people inside the city's Census outline, 28.3% apart, and are the map the city
+publishes and links. Butte-Silver Bow's District 12 takes in the town of Walkerville, which the Census
+draws outside Butte-Silver Bow. The quarterly re-read is a row in `WATCH.md`.
 
 **THREE SCHOOL LAYERS.** Measured 2026-11-12: 65 unified districts and 233 elementary districts, which
 between them cover the state's land, and 97 secondary districts, which run the higher grades over the same
@@ -131,7 +158,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Montana (`montana`) — https://districtry.com/mt/
 - Geocoders: address Photon (Montana-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Montana-bounded, serial >=1s queue)
 - Ground truth: 46.58566,-112.01822 (Montana State Capitol, 1301 East 6th Avenue, Helena, Lewis and Clark County) → county Lewis and Clark County; us-house 2; mt-senate 41; mt-house 82; mt-judicial-district 1st Judicial District. Negative point 49.15000,-107.00000 (Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
+- Layers: 16 registered (political 6, safety 2, schools 3, geography 5); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
 - Scheduled workflows: `update-mt-congress-roster.yml` (Wed 22:45 UTC); `update-mt-legislature-roster.yml` (Thu 22:45 UTC); `mt-validate-sources.yml` (2nd of month 22:45 UTC).
 - Source registry: `mt/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -196,8 +223,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and **say so
+on the card**, and the City or Town card names the mayor and council of the six cities of 25,000 people or
+more and says so on the card for every other place. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

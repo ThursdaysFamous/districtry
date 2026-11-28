@@ -164,8 +164,10 @@ THE FILES:
     and `vacant` or `unnamed` in place of `name` for a seat that names
     nobody. `role` is "Mayor" or "Vice Mayor" for a seat labelled so, whether
     the voters elect its holder to it or the council chooses one of its
-    members (the city's `how` says which), and for every other seat the
-    city's `member` word, or "Council member" where it has none.
+    members (the city's `how` says which), "Chief Executive" for the head of
+    a consolidated city and county that calls the office so (Butte-Silver
+    Bow), and for every other seat the city's `member` word, or "Council
+    member" where it has none.
 
 `--check` is offline and is what the instance's own checks run: the contact
 reader passes its self-test on a page made up for it; the seats file is well
@@ -220,7 +222,7 @@ MAX_HOPS = 8
 
 CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
              "wardWords", "member", "officeLines", "officeMailboxes"}
-OFFICES = ("Mayor", "Vice Mayor")
+OFFICES = ("Mayor", "Vice Mayor", "Chief Executive")
 SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
              "email", "phone", "phonesExtra"}
 

@@ -373,15 +373,41 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Montana's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mt-municipal-officeholders.",
+        "people": "In Montana's six cities of 25,000 people or more (Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena), the mayor and every council member or commissioner, and Butte-Silver Bow's chief executive, written down from each city's own pages and proved against those pages by mt/scripts/build_mt_city_councils.py, which fails when a name is no longer on the page it cites (mt/data/app/mt-city-councils.json, 52 seats read 2026-11-28; Bozeman's page refuses automated readers and was read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Billings' and Missoula's council members are elected by their ward's own voters and Butte-Silver Bow's commissioners by their district's, and those wards and districts are drawn on the City Council District layer; Great Falls, Bozeman and Helena elect every member by the whole city. Every other city and town names no one yet, recorded as gap mt-municipal-officeholders.",
         "applies": "Montana — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 12,
+      "rank_note": "the 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, ranked just after City or Town, which they divide, so a ward draws on top of its city",
+      "source": {
+        "answers": "The Billings or Missoula council ward or the Butte-Silver Bow commissioner district containing the point, and the members its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Billings — layer 3 of ArcOnline_Public/Election_Districts_EXT on the city's own map server: 5 wards, the layer the city's Election Districts map draws, read 2026-11-28, the ward field alone requested.",
+            "url": "https://billingsgis.com/arcgis_public/rest/services/ArcOnline_Public/Election_Districts_EXT/MapServer/3"
+          },
+          {
+            "label": "City of Missoula — Council Wards, layer 1 of Council_Wards_mso on ArcGIS Online, the city's authoritative data service for its wards and the layer its ward map draws: 6 wards in 11 records (Ward 6 with five small islands), read 2026-11-28.",
+            "url": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/ArcGIS/rest/services/Council_Wards_mso/FeatureServer/1"
+          },
+          {
+            "label": "Butte-Silver Bow — Commissioner_Districts, layer 0 on ArcGIS Online in the city and county's own organisation, from the district finder its Council of Commissioners page links: 12 districts drawn in 2021, read 2026-11-28, the district field alone requested.",
+            "url": "https://services.arcgis.com/fx7Bgf8S8sf5BcNs/arcgis/rest/services/Commissioner_Districts/FeatureServer/0"
+          }
+        ],
+        "people": "The members each ward or district elects, from the same roster the City or Town card reads (mt/data/app/mt-city-councils.json), written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+        "applies": "The cities of Billings and Missoula, and Butte-Silver Bow. Great Falls, Bozeman and Helena elect every member by the whole city and have no wards. Ground inside a city's Census outline that its map leaves out lies in no ward here."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "Tribal land — Montana has 14 pieces, 7 reservations and 7 pieces of off-reservation trust land, held by eight nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Crow Reservation (9,262.3 km², Big Horn and Yellowstone counties), the Fort Peck Indian Reservation (8,551.9 km²), the Blackfeet Indian Reservation (6,214.1 km²), the Flathead Reservation (5,329.7 km²), the Fort Belknap Reservation (2,520.5 km²) and the Northern Cheyenne Indian Reservation (1,805.5 km²); the smallest is the Blackfeet trust land (0.300 km²). Two pieces cross the state line and are drawn whole: the Northern Cheyenne trust land (89.8% in Montana) and the Turtle Mountain Off-Reservation Trust Land (232.4 km² in Montana, 53.4% of it), whose nation is seated in North Dakota. The Census draws tribal districts on the Flathead, Fort Peck, Northern Cheyenne and Fort Belknap land. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Montana has 14 such areas, held by eight nations: seven seated in Montana and the Turtle Mountain Band of Chippewa Indians, seated in North Dakota.",
@@ -399,7 +425,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -417,7 +443,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -435,7 +461,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -536,6 +562,12 @@
         "min_features": 22,
         "max_features": 22,
         "note": "The 22 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mt/data/source/courts/mt-courts.txt."
+      },
+      {
+        "file": "mt-city-wards.json",
+        "min_features": 23,
+        "max_features": 23,
+        "note": "The 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, pre-built by mt/scripts/build_mt_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -568,6 +600,11 @@
         "file": "mt-district-judges.json",
         "min_keys": 22,
         "note": "The judges of each of the 22 court districts, keyed by district, 53 seats read 2026-11-27 from the state's own court website into mt/data/source/courts/mt-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "mt-city-councils.json",
+        "min_keys": 6,
+        "note": "The mayor and City Council or Commission of each of Montana's six cities of 25,000 people or more, Butte-Silver Bow's chief executive and Council of Commissioners among them, keyed by Census place id, written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, Bozeman's hand-read page by mt/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },

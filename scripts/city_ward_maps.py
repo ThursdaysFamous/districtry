@@ -190,8 +190,8 @@ class Spec(object):
         for geoid, c in sorted(cities.items()):
             wards = cc.drawn_wards(c)
             if wards and geoid not in self.undrawn:
-                out[geoid] = {"name": c["name"], "word": c.get("wardWord") or "Ward",
-                              "wards": wards}
+                out[geoid] = {"name": c["name"], "census": c.get("census"),
+                              "word": c.get("wardWord") or "Ward", "wards": wards}
         geoids = {s.geoid for s in self.sources.values()}
         missing = sorted(set(out) - geoids)
         extra = sorted(geoids - set(out))
@@ -415,7 +415,9 @@ def fetch_places(spec):
         geoid = str(p.get("GEOID"))
         if geoid not in geoids:
             fail(spec, "TIGERweb answered place %r, which was not asked for" % geoid)
-        if p.get("BASENAME") != spec.cities[geoid]["name"]:
+        # a place the Census names otherwise (Butte-Silver Bow (balance)) gives
+        # that name as `census` in the seats file
+        if p.get("BASENAME") not in (spec.cities[geoid]["name"], spec.cities[geoid]["census"]):
             fail(spec, "TIGERweb names place %s %r and the seats file %r"
                  % (geoid, p.get("BASENAME"), spec.cities[geoid]["name"]))
         places[geoid] = shape(rec["geometry"]).buffer(0)
