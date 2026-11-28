@@ -61,6 +61,7 @@ const ROSTER_URLS = [
   "./data/app/ak-senate-members.json",
   "./data/app/ak-house-members.json",
   "./data/app/coverage-gaps.json",
+  "./data/app/ak-borough-officials.json",
   "./data/app/statewide-officials.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */

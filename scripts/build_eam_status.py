@@ -487,6 +487,8 @@ ROLE_NAME_KEYS = (
     ("president", "il/data/app/school-board-members.json",
      "the Chicago Board of Education's president, found by the sweep below on "
      "its first run"),
+    ("mayor", "ak/data/app/ak-borough-officials.json",
+     "the borough mayor, beside the assembly members the same record lists"),
 )
 NAME_KEYS = ("name",) + tuple(k for k, _, _ in ROLE_NAME_KEYS)
 
@@ -4083,9 +4085,12 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("ak-senate", "ak-house"),
         "county-boundaries": answers("county"),
-        # No borough assembly is named yet (the state-level launch names the
-        # legislature first, Adam's plan of 2026-11-10). The eleven census areas
-        # of the Unorganized Borough have no government of their own.
+        # Since 2026-11-28 the Borough card names the mayor and assembly of
+        # each of the 19 organized boroughs from its own website
+        # (ak-borough-officials.json): 15 mayors and 129 of 142 seats, the rest
+        # unnamed with the reason. No assembly district is drawn, so the level
+        # stays open (gap ak-county-officials). The eleven census areas of the
+        # Unorganized Borough have no government of their own.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # No city or town council is named yet.

@@ -64,8 +64,19 @@ member is named yet (gap `ak-school-board-members`).
 equivalents are the 19 organized boroughs, each governed by an elected assembly and mayor (Anchorage,
 Juneau, Sitka, Skagway, Wrangell and Yakutat each a city and a borough in one government), and the 11
 census areas the Census Bureau draws over the Unorganized Borough, which has no borough government and
-where the state provides the services a borough would. No assembly member or mayor is named yet, and the
-card says so (gap `ak-county-officials`).
+where the state provides the services a borough would.
+
+**THE BOROUGH CARD NAMES EACH ORGANIZED BOROUGH'S MAYOR AND ASSEMBLY** (`ak-borough-officials.json`, since
+2026-11-28), written down by hand from each borough's own website into
+`ak/data/source/ak-borough-officials.json` and proved against every page on each build by
+`ak/scripts/build_ak_borough_officials.py`: 15 of 19 mayors and 129 of 142 assembly seats, and Kodiak
+Island's vacant seat. The state's own list of borough officials is not used, because its newest record
+predates the October 2026 elections. A seat whose term ended at the October or November 2026 election, on a
+page not brought up to date since, is left unnamed and the card says why. Anchorage's members page fills
+itself in from the site's own feed, which the build reads; Haines, Skagway and Yakutat refuse this
+project's reader and were read once by hand in Adam's Chrome, kept as dated excerpts in
+`ak/data/source/boroughs/`, and the card says so. A census area's card looks nobody up. No assembly district
+is drawn (gap `ak-county-officials`).
 
 **TRIBAL GOVERNMENT DRAWS THE ANNETTE ISLAND RESERVE AND NAMES NO COUNCIL YET**
 (`tribal-areas.json`, since 2026-11-13). The Census keeps one reservation in Alaska, the Metlakatla
@@ -181,7 +192,7 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
+seat says so with the day it was read; the City and school district cards carry no
 roster and **say so on the card**. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.

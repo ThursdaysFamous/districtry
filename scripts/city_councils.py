@@ -590,7 +590,9 @@ def get(spec, url, headers):
         except urllib.error.HTTPError as e:
             loc = e.headers.get("Location")
             if e.code in (301, 302, 303, 307, 308) and loc:
-                url = urllib.parse.urljoin(url, loc)
+                # a server may send its Location with bare spaces (Bristol Bay
+                # Borough's results PDF, 2026-11-28); a browser encodes them
+                url = urllib.parse.urljoin(url, loc).replace(" ", "%20")
                 continue
             raise
     raise RuntimeError("more than %d redirects" % MAX_HOPS)

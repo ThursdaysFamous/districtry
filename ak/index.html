@@ -16628,9 +16628,15 @@ function initAlaskaExplorer() {
    * Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a
    * borough in one government. The Unorganized Borough has no borough
    * government: its census areas are drawn for statistics, and the state
-   * provides the services a borough would. No list of any borough's
-   * officials was read in this pass, so the card names the borough and says
-   * nobody is named here. Recorded as gap ak-county-officials.
+   * provides the services a borough would.
+   *
+   * THE MAYOR AND ASSEMBLY OF EACH ORGANIZED BOROUGH come from
+   * data/app/ak-borough-officials.json, written down by hand from each
+   * borough's own website and proved against it on every build
+   * (ak/scripts/build_ak_borough_officials.py, whose docstring says which
+   * seats are left unnamed after the October 2026 elections and why). Three
+   * sites refuse this project's reader and were read once by hand. Census
+   * areas have no entry. Recorded as gap ak-county-officials.
    *
    * THE NEAR ISLANDS PAST THE 180TH MERIDIAN ARE LEFT OFF every map in this
    * app, because a web map draws them on the far side of the world
@@ -16639,25 +16645,84 @@ function initAlaskaExplorer() {
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
+  var loadBoroughOfficials = makeCached(function () {
+    return fetchJSONWithRetry("data/app/ak-borough-officials.json", {}, 2);
+  });
+  var AK_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function akDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return Number(m[3]) + " " + AK_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+  // The mayor and assembly, as the borough's own website lists them; a seat
+  // the page has not brought up to date since the 2026 election says so.
+  function akBoroughBoard(wrap, rec, failed) {
+    if (!rec) {
+      wrap.appendChild(renderFieldStack([{
+        label: "Borough officials",
+        value: failed
+          ? "The list of borough officials did not load, so no names are shown."
+          : "No mayor or assembly is listed for this borough."
+      }]));
+      return;
+    }
+    var rows = [];
+    if (rec.mayor) rows.push({ name: String(rec.mayor), badge: "Mayor" });
+    wrap.appendChild(renderSectionLabel("Mayor and Assembly"));
+    if (rows.length) wrap.appendChild(renderPersonRows(rows));
+    var members = (rec.members || []).map(function (n) { return { name: String(n) }; });
+    for (var v = 0; v < Number(rec.vacant || 0); v++) {
+      members.push({ name: "Vacant", note: "the borough's page shows this seat vacant" });
+    }
+    if (members.length) wrap.appendChild(renderPersonRows(members));
+    var fields = [];
+    if (!rec.mayor && rec.mayorNote) {
+      fields.push({ label: "Mayor", value: "Not named here. " + String(rec.mayorNote) });
+    }
+    var named = (rec.members || []).length + Number(rec.vacant || 0);
+    var seats = Number(rec.seats || 0);
+    if (seats > named && rec.unnamedNote) {
+      var gap = seats - named;
+      fields.push({
+        label: gap === 1 ? "One seat not named" : gap + " of " + seats + " seats not named",
+        value: String(rec.unnamedNote)
+      });
+    }
+    if (rec.fromResults) fields.push({ label: "From the election results", value: String(rec.fromResults) });
+    fields.push({
+      label: "Your assembly member",
+      value: "Not shown: this map does not draw assembly districts, so where a borough " +
+        "elects its assembly by district it cannot say which member represents this point. " +
+        "The borough's own website can (link below)."
+    });
+    var read = akDate(rec.read);
+    fields.push({
+      label: "Where these names come from",
+      value: "The borough's own website" +
+        (read ? ", read " + (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") + "."
+    });
+    wrap.appendChild(renderFieldStack(fields));
+  }
   // A county whose government differs from the state's usual form, by GEOID,
   // with the sentence its card prints instead of the general one.
   var AK_COUNTY_NOTES = {
     "02016": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
-    "02020": "The Municipality of Anchorage is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
+    "02020": "The Municipality of Anchorage is a city and a borough in one government, run by an elected assembly and mayor.",
     "02050": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02063": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02066": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02070": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02105": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
-    "02110": "The City and Borough of Juneau is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
+    "02110": "The City and Borough of Juneau is a city and a borough in one government, run by an elected assembly and mayor.",
     "02158": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02180": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
     "02198": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
-    "02220": "The City and Borough of Sitka is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
-    "02230": "The Municipality of Skagway is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
+    "02220": "The City and Borough of Sitka is a city and a borough in one government, run by an elected assembly and mayor.",
+    "02230": "The Municipality of Skagway is a city and a borough in one government, run by an elected assembly and mayor.",
     "02240": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground.",
-    "02275": "The City and Borough of Wrangell is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
-    "02282": "The City and Borough of Yakutat is a city and a borough in one government, run by an elected assembly and mayor. They are not named here yet, and this app does not guess in the meantime, so its own website is the current source.",
+    "02275": "The City and Borough of Wrangell is a city and a borough in one government, run by an elected assembly and mayor.",
+    "02282": "The City and Borough of Yakutat is a city and a borough in one government, run by an elected assembly and mayor.",
     "02290": "This census area is part of Alaska's Unorganized Borough, which has no borough government; the Census Bureau draws census areas there for its statistics. The state provides the services a borough would, and the cities and tribal governments inside it govern their own ground."
   };
 
@@ -16679,12 +16744,26 @@ function initAlaskaExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"])
         };
+        // the officials list is same-origin; its failure shows in the card
+        // section only, never as a failed Borough card
+        return loadBoroughOfficials().then(function (r) {
+          result.board = (r && r[String(result.geoid)]) || null;
+          return result;
+        }, function () {
+          result.boardFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      var rec = result && result.board;
+      if (!rec || !rec.sourceUrl) return null;
+      return { label: String(rec.borough) + " assembly", url: String(rec.sourceUrl) };
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -16693,16 +16772,13 @@ function initAlaskaExplorer() {
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
       var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
       if (AK_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "Local government", value: AK_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "Borough officials",
-          value: "This borough is governed by an elected assembly and a mayor. They are not named here yet, and this app does not guess in the meantime, so the borough's own website is the current source."
-        });
+        wrap.appendChild(renderFieldStack([{ label: "Local government", value: AK_COUNTY_NOTES[geoid] }]));
       }
-      wrap.appendChild(renderFieldStack(fields));
+      // a census area has no borough government, so no officials are looked up
+      if (result.board || result.boardFailed || !/Census Area$/.test(String(result.name || ""))) {
+        akBoroughBoard(wrap, result.board, result.boardFailed);
+      }
       return wrap;
     }
   });

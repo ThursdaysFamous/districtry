@@ -1075,25 +1075,46 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap ak-county-officials), so the card must name the
-  //    county and say that Juneau is a city and a borough in one government
-  //    whose assembly and mayor are not named, rather than leave a reader to
-  //    assume the list is empty. Which county holds the Capitol is read from
-  //    the shipped county file, so the fixture moves with a rebuild.
+  // 9. THE BOROUGH CARD NAMES EACH ORGANIZED BOROUGH'S MAYOR AND ASSEMBLY
+  //    (ak-borough-officials.json, since 2026-11-28) and a census area's card
+  //    looks nobody up. Which area holds each point is read from the shipped
+  //    county file and every name from the shipped officials file, so the
+  //    fixture moves with a rebuild; the points were measured inside their
+  //    areas with shapely on 2026-11-28 (7.6 km or more from an edge).
+  //      - The Capitol: Juneau, a city and a borough in one government, its
+  //        mayor and every assembly member, read on 28 November 2026.
+  //      - Kodiak: the vacant seat prints as vacant.
+  //      - Utqiagvik: North Slope's mayor and five seats are not named, and
+  //        the card says the page still shows terms that ended.
+  //      - Yakutat: read by hand, and the card says so.
+  //      - Bethel: a census area, no officials, the Unorganized Borough note.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/City and Borough of Juneau is a city and a borough in one government/, /assembly and mayor/, /not named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the Borough or Census Area card at the Capitol names Juneau and says its assembly and mayor are not named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const officials = shipped("ak-borough-officials.json");
+    const cases = [
+      { name: "Juneau", pt: POINT, want: [/a city and a borough in one government/, /Mayor and Assembly/i, /read on 28 November 2026/] },
+      { name: "Kodiak", pt: "57.79000,-152.40720", want: [/Vacant/, /shows this seat vacant/] },
+      { name: "North Slope", pt: "71.29060,-156.78860", want: [/5 of 11 seats not named/, /terms ended at the October 2026 election/, /Mayor/] },
+      { name: "Yakutat", pt: "59.54690,-139.72720", want: [/read by hand in a browser on 28 November 2026/, /3 of 6 seats not named/] },
+      { name: "Bethel", pt: "60.79220,-161.75580", want: [/Unorganized Borough, which has no borough government/], refuse: [/Mayor and Assembly/i, /did not load/] }
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.pt)[0] || {};
+      const rec = officials[at.GEOID] || null;
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.pt}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const names = rec ? [rec.mayor].concat(rec.members || []).filter(Boolean) : [];
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+      const refused = (c.refuse || []).filter((re) => re.test(text));
+      const shape = c.refuse ? !rec : !!rec && names.length > 0;
+      check(`the Borough or Census Area card at ${c.name} names ${at.NAME || "?"} and ` +
+          (rec ? `its ${names.length} named officials as the shipped file lists them` : "looks nobody up"),
+        !info.error && !!at.NAME && text.includes(at.NAME) && shape && missing.length === 0 && refused.length === 0,
+        `file=${at.NAME} rec=${!!rec} missing=${missing} refused=${refused} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

@@ -229,7 +229,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each organized borough is governed by an elected assembly and a mayor, and Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. No list of any borough's officials was read in this pass. Recorded as gap ak-county-officials.",
+        "people": "Each organized borough's mayor and assembly, from the borough's own website: 15 of 19 mayors and 129 of 142 assembly seats named, written down on 2026-11-28 and proved against each page on every build by ak/scripts/build_ak_borough_officials.py (Haines, Skagway and Yakutat read by hand). A seat whose term ended at the October or November 2026 election, on a page not brought up to date since, is left unnamed with the reason; Kodiak Island's vacant seat prints as vacant. Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. Assembly districts are not drawn. Recorded as gap ak-county-officials.",
         "applies": "Alaska — statewide, all 19 boroughs and 11 census areas."
       }
     },
@@ -494,6 +494,11 @@
         "file": "coverage-gaps.json",
         "min_keys": 0,
         "note": "The recorded gaps this instance ships with, rendered by the data-gaps panel."
+      },
+      {
+        "file": "ak-borough-officials.json",
+        "min_keys": 19,
+        "note": "Each organized borough's mayor and assembly, keyed by GEOID: 15 mayors and 129 assembly members, the reason any seat is not named, and Kodiak Island's vacant seat, written down from each borough's own website on 2026-11-28 (three sites read by hand) into ak/data/source/ak-borough-officials.json and built by ak/scripts/build_ak_borough_officials.py, which re-reads every page and refuses to write unless every name is on one; its --check holds this file to the seats file. Census areas have no entry. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
       },
       {
         "file": "statewide-officials.json",
