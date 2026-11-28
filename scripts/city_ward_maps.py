@@ -119,13 +119,21 @@ class Source(object):
 
     `intermediate` is the key of a pinned certificate in scripts/aia_bundle.py
     for a host that sends its certificate without the intermediate that
-    signed it (Burlington's, 2026-11-28)."""
+    signed it (Burlington's, 2026-11-28).
+
+    `clip` cuts each district to the Census outline of the city after the map
+    is measured against it, for a map drawn over ground outside the city:
+    Maricopa County's districts of Glendale reach 61.8 km2 past the city's
+    outline, 22.4 km2 of it county islands inside the city's outer line
+    (2026-11-28), where a district answer would name a council the point's
+    voters do not elect. The measure --watch compares stays the map's own."""
 
     def __init__(self, geoid, layer, field, pattern, records, covers, outside, drawn_from,
                  where="1=1", parts=0, word=None, wards=None, key=None, rename=None,
                  dissolve=False, overlap_max_m=None, intermediate=None,
-                 dissolve_close=True):
+                 dissolve_close=True, clip=False):
         self.geoid = geoid
+        self.clip = clip
         self.dissolve_close = dissolve_close
         self.intermediate = intermediate
         self.dissolve = dissolve
@@ -410,6 +418,26 @@ def coverage(spec, feats, places):
     return problems, measured
 
 
+def clip_to_places(spec, feats, places):
+    """Cut the districts of each source marked `clip` to the Census outline of
+    its city, in place. Each district keeps the measure read from the map, so
+    --watch still compares the map as published."""
+    from shapely.geometry import mapping, shape  # noqa: PLC0415  (build-time only)
+    from shapely.ops import unary_union  # noqa: PLC0415
+
+    for src in spec.sources.values():
+        if not src.clip:
+            continue
+        for f in spec.feats_of(src, feats):
+            kept = shape(f["geometry"]).buffer(0).intersection(places[src.geoid])
+            polys = [g for g in getattr(kept, "geoms", [kept])
+                     if g.geom_type in ("Polygon", "MultiPolygon") and g.area > 0]
+            if not polys:
+                fail(spec, "%s %s lies wholly outside the Census outline of the city"
+                     % (spec.name_of(src), f["properties"]["label"]))
+            f["geometry"] = json.loads(json.dumps(mapping(unary_union(polys))))
+
+
 def fetch_places(spec):
     from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
 
@@ -606,9 +634,12 @@ def run_build(spec, source_path=None, save_source=None):
         feats += found
         problems += why
         metas[key] = got["meta"]
-    problems += psb.gate_counts(base, feats) + psb.check_points(base, feats)
-    found, measured = coverage(spec, feats, fetch_places(spec))
+    places = fetch_places(spec)
+    found, measured = coverage(spec, feats, places)
     problems += found
+    # measured as published, then cut, so the test points see what ships
+    clip_to_places(spec, feats, places)
+    problems += psb.gate_counts(base, feats) + psb.check_points(base, feats)
     for key, (covers, outside) in sorted(measured.items()):
         print("  %-28s covers %5.1f%% of the place, %4.1f%% outside it"
               % (spec.name_of(spec.sources[key]), covers, outside))

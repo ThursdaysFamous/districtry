@@ -2876,8 +2876,11 @@ ANSWERS = {
         # stays open (gap az-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # The thirty-one cities and towns of 25,000 or more name their mayor
+        # and council (az/scripts/build_az_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # of all six whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary",
             "school-district-secondary"),
@@ -4454,6 +4457,12 @@ CITY_ROSTERS = {
     # 2026-11-28); Kent's, Richland's, Shoreline's, Wenatchee's, Walla
     # Walla's, Tumwater's and Spokane's pages read once by hand.
     "wa": [("wa/data/app/wa-city-councils.json", "geoid7")],
+    # Each city's or town's own pages, read for the 31 of 25,000 or more and
+    # proved on every build (az/scripts/build_az_city_councils.py,
+    # 2026-11-28); Gilbert's, Peoria's, Tempe's, Yuma's, Goodyear's,
+    # Buckeye's, Queen Creek's, Sierra Vista's and Kingman's pages read once
+    # by hand.
+    "az": [("az/data/app/az-city-councils.json", "geoid7")],
     # Every Pennsylvania municipality's mayor and governing body, keyed by
     # Census county subdivision. A city's or borough's Census place code is its
     # subdivision code ("42" and the last five digits), so the one file answers
@@ -5299,6 +5308,17 @@ WARD_MAPS = {
         owed={"5380010": "Yakima", "5377105": "Wenatchee"},
         at_large={g: WA_WARDS_CITYWIDE for g in ("5335275", "5347560", "5309480",
                                                    "5305280", "5375775")}),
+    # All six Arizona cities at the floor whose seats a district's own voters
+    # elect are drawn from Maricopa County Elections' map, cut to each city's
+    # Census outline (az/scripts/build_az_city_wards.py, 2026-11-28). Tucson
+    # ties seats to wards that the whole city elects, and the other
+    # twenty-four elect every member at large.
+    "az": dict(
+        drawn={"0455000", "0446000", "0427820", "0454050", "0471510", "0407940"},
+        drawn_file=("az/data/app/az-city-wards.json", "geoid"),
+        at_large={"0477000": "Tucson's city clerk's elections page says each ward nominates "
+                             "its member in the primary and the whole city elects in the "
+                             "general election"}),
 }
 
 

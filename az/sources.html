@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">14 layers — 4 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1227,6 +1227,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">az-house-members.json, rebuilt weekly by CI from the House member roster on the Legislature's own site (azleg.gov): both representatives of each district, with each one's party, room and telephone at the Capitol, and e-mail address, which the roster prints as a name with the suffix @azleg.gov shared by every member. A district the roster lists with fewer than two members is shipped with the members it lists and the date it was read, and the card says the other seat is not listed.</td>
                 <td data-label="Where it applies">Arizona — statewide, all 30 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district containing the point in Phoenix, Mesa, Glendale, Peoria, Surprise or Buckeye, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">Maricopa County Elections — Maricopa_County_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs these cities' elections), last edited 1 January 2026: 38 council districts, 8 in Phoenix and 6 each in Mesa, Glendale, Peoria, Surprise and Buckeye, each in the layer twice with the same shape, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (az/data/app/az-city-councils.json), written down from each city's own pages and proved against them by az/scripts/build_az_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The six cities above. Tucson ties each seat to a ward and the whole city elects it, so its wards are not drawn; the other twenty-four cities and towns of 25,000 or more elect every member at large.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1377,7 +1388,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 92 features for Arizona, measured 2026-11-10: 46 cities and 46 towns, every one active. MOST OF ARIZONA IS IN NO CITY OR TOWN, and there the county is the general-purpose local government, so an empty card says the point is outside every city and town rather than naming a place. The Census's census-designated places are statistical areas with no government and are not drawn, and the land of Arizona's tribal nations is not drawn by this layer.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Arizona's mayors and council members was read in this pass; the card names the city or town and links nothing it has not verified. Recorded as gap az-municipal-officeholders.</td>
+                <td data-label="Who it names">In Arizona's thirty-one cities and towns of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by az/scripts/build_az_city_councils.py, which fails when a name is no longer on the page it cites (az/data/app/az-city-councils.json, 219 seats read 2026-11-28; the pages of Gilbert, Peoria, Tempe, Yuma, Goodyear, Buckeye, Queen Creek, Sierra Vista and Kingman refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of six of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap az-municipal-officeholders.</td>
                 <td data-label="Where it applies">Arizona — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1613,7 +1624,7 @@ table.matrix code {
       "@id": "https://districtry.com/az/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every city and town. NO OFFICEHOLDER YET. No statewide roster of Arizona's mayors and council members was read in this pass; the card names the city or town and links nothing it has not verified. Recorded as gap az-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every city and town. In Arizona's thirty-one cities and towns of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by az/scripts/build_az_city_councils.py, which fails when a name is no longer on the page it cites (az/data/app/az-city-councils.json, 219 seats read 2026-11-28; the pages of Gilbert, Peoria, Tempe, Yuma, Goodyear, Buckeye, Queen Creek, Sierra Vista and Kingman refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of six of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap az-municipal-officeholders.",
       "url": "https://districtry.com/az/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/az/sources.html#catalog"
@@ -1628,6 +1639,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Arizona — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/az/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district containing the point in Phoenix, Mesa, Glendale, Peoria, Surprise or Buckeye, and the member its voters elect. The member each district elects, from the same roster the City card reads (az/data/app/az-city-councils.json), written down from each city's own pages and proved against them by az/scripts/build_az_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/az/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/az/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Maricopa County Elections — Maricopa_County_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs these cities' elections), last edited 1 January 2026: 38 council districts, 8 in Phoenix and 6 each in Mesa, Glendale, Peoria, Surprise and Buckeye, each in the layer twice with the same shape, read 2026-11-28.",
+          "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The six cities above. Tucson ties each seat to a ward and the whole city elects it, so its wards are not drawn; the other twenty-four cities and towns of 25,000 or more elect every member at large"
       }
     },
     {

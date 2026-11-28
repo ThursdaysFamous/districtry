@@ -269,6 +269,7 @@ python3 mo/scripts/build_mo_city_councils.py --check                 # the same 
 python3 co/scripts/build_co_city_councils.py --check                 # the same for Colorado's 28 cities and towns, Loveland's, Englewood's and Fountain's from pages read once by hand
 python3 ut/scripts/build_ut_city_councils.py --check                 # the same for Utah's 38 cities and metro townships, Cottonwood Heights' and Taylorsville's from pages read once by hand, Sandy's through its feed
 python3 wa/scripts/build_wa_city_councils.py --check                 # the same for Washington's 45 cities, seven of them from pages read once by hand, Everett's and Issaquah's with the pinned browser client
+python3 az/scripts/build_az_city_councils.py --check                 # the same for Arizona's 31 cities and towns, nine of them from pages read once by hand, Avondale's and Prescott's with the pinned browser client
 python3 ky/scripts/build_ky_county_districts.py --selftest           # the precinct-placing rules: ballots first, 2022 only where it agrees, one empty district filled, Army posts left out
 python3 ky/scripts/build_ky_county_districts.py --check              # the shipped magisterial and council districts hash to their record and cover each drawn county
 python3 ar/scripts/build_ar_townships.py --check                     # Arkansas's townships: hash and per-county counts against their record, every name a township, every county covered by its own
@@ -325,6 +326,7 @@ python3 mo/scripts/build_mo_city_wards.py --check                    # the same 
 python3 co/scripts/build_co_city_wards.py --check                    # the same for Colorado
 python3 ut/scripts/build_ut_city_wards.py --check                    # the same for Utah
 python3 wa/scripts/build_wa_city_wards.py --check                    # the same for Washington
+python3 az/scripts/build_az_city_wards.py --check                    # the same for Arizona, each district cut to its city's Census outline
 python3 ky/scripts/build_ky_conservation_boards.py --check           # the County card's conservation board: a board for every county, every district citing a page the record read, no field the card does not show
 python3 nc/scripts/build_nc_conservation_boards.py --check           # the same for North Carolina
 python3 sc/scripts/build_sc_conservation_boards.py --check           # the same for South Carolina

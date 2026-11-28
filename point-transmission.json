@@ -129,6 +129,7 @@
       "layer_ids": [
         "az-house",
         "az-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",

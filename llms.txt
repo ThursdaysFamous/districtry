@@ -292,7 +292,7 @@ All 16 counties and Carson City: incorporated cities, school districts, ZIP code
 
 All 15 counties: cities and towns, unified, elementary and high school districts, ZIP codes, and the nearest police station, fire station and post office — plus Arizona's 30 legislative districts, each electing one senator and two representatives, and its U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Arizona district lookup](https://districtry.com/az/): 14 layers, all 15 counties.
+- [Arizona district lookup](https://districtry.com/az/): 15 layers, all 15 counties.
 - [Who is my U.S. representative?](https://districtry.com/az/congress.html)
 - [Sources & data layers](https://districtry.com/az/sources.html)
 - [Who is my Arizona legislator?](https://districtry.com/az/state-legislature.html)

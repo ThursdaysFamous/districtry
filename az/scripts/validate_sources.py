@@ -176,6 +176,22 @@ PROVENANCE = [
             "anchor per county plus OUTSIDE anchors over the state line."
         ),
     },
+    {
+        "layer": "city-ward",
+        "app_file": "az-city-wards.json",
+        "source_url": ("https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/"
+                       "Maricopa_County_City_Council_Districts/FeatureServer/0"),
+        "note": (
+            "The council districts of Phoenix, Mesa, Glendale, Peoria, Surprise "
+            "and Buckeye from Maricopa County Elections' map of city council "
+            "districts, each cut to the Census outline of its city, pre-built by "
+            "az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py, "
+            "which takes the cities to draw from "
+            "az/data/source/az-city-council-seats.json; the quarterly --watch "
+            "row in az/WATCH.md compares each city's map with the fingerprint "
+            "recorded when the shipped file was built."
+        ),
+    },
 ]
 
 # Arizona's envelope, as index.html writes it for the ZIP layer

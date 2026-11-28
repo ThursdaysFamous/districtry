@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "az-senate", "az-house"];
 const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11" };
 const NEGATIVE_POINT = "31.00000,-111.50000"; // Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.
 const APP_NAME = "districtry Arizona";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ArizonaExplorer";
@@ -860,15 +860,16 @@ try {
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "0455000", NAME: "Phoenix city", BASENAME: "Phoenix", STATE: "04", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Phoenix city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city's own website/],
+        // Sedona and Payson are under 25,000, so the card names nobody (section 11 holds the 31 that it names)
+        props: { GEOID: "0465350", NAME: "Sedona city", BASENAME: "Sedona", STATE: "04", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Sedona city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city is not one of them/],
         reject: [/Incorporated town/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "0427400", NAME: "Gilbert town", BASENAME: "Gilbert", STATE: "04", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Gilbert town/, /Incorporated town — a general-purpose local government over this point, alongside the county/, LOCAL, /this town's own website/],
+        props: { GEOID: "0453700", NAME: "Payson town", BASENAME: "Payson", STATE: "04", LSADC: "43", FUNCSTAT: "A" },
+        want: [/Payson town/, /Incorporated town — a general-purpose local government over this point, alongside the county/, LOCAL, /this town is not one of them/],
         reject: [/Incorporated city/]
       },
       {
@@ -1323,6 +1324,115 @@ try {
         propsAt(areas, POINT).length === 0 &&
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("28 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
+    }
+  }
+  // 11. THE 31 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR
+  //     AND COUNCIL, AND SIX CITIES' COUNCIL DISTRICTS ARE DRAWN
+  //     (az-city-councils.json and az-city-wards.json, since 2026-11-28).
+  //     The district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each city point is the
+  //     Census's internal point of the place (TIGERweb, read 2026-11-28);
+  //     each district point is one az/scripts/build_az_city_wards.py holds
+  //     inside its district.
+  //       - The City card at the State Capitol names Phoenix's mayor and all
+  //         8 district members and says the City Council District layer
+  //         draws its districts; in Tucson it names all 7, says the whole
+  //         city elects each ward's member and says nothing about districts;
+  //         in Gilbert it names all 7 and says the page was read once by
+  //         hand; in Chandler it names all 7, elected by the whole city; in
+  //         Sahuarita it names 6 and says one seat is not named.
+  //       - The district card in each of the six drawn cities names the
+  //         district's own member alone and says the whole city elects the
+  //         mayor.
+  //       - At a county island inside Glendale's outer line, in Tucson and in
+  //         Chandler no district is drawn, and the card says which cities it
+  //         draws.
+  {
+    const wards = shipped("az-city-wards.json");
+    const councils = shipped("az-city-councils.json");
+    const TUCSON = "32.15283,-110.87075";
+    const GILBERT = "33.31300,-111.74242";
+    const CHANDLER = "33.28277,-111.85182";
+    const SAHUARITA = "31.93224,-110.96540";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "0455000", word: "Phoenix", count: 9,
+        want: [/The City Council District layer draws Phoenix's districts/, /Council, District 7/,
+          /elected by District 7/],
+        reject: [/read once by hand/, /does not draw/, /Seats not named/, /Not named here/] },
+      { point: TUCSON, geoid: "0477000", word: "Tucson", count: 7,
+        want: [/Council, Ward 2/, /elected by the whole city/, /elected at large in the general election/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which ward/, /Not named here/] },
+      { point: GILBERT, geoid: "0427400", word: "Gilbert", count: 7,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/, /Which/, /Not named here/] },
+      { point: CHANDLER, geoid: "0412000", word: "Chandler", count: 7,
+        want: [/Council, At large/, /Vice Mayor/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Which/, /Not named here/] },
+      { point: SAHUARITA, geoid: "0462140", word: "Sahuarita", count: 6,
+        want: [/Seats not named/, /That is 1 of the 7 seats/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Which/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const MAYOR = "The mayor. The City card names the mayor.";
+    const cases = [
+      { point: "33.73343,-112.16262", geoid: "0455000", label: "District 1", word: "Phoenix" },
+      { point: "33.44477,-111.79664", geoid: "0446000", label: "District 1", word: "Mesa" },
+      { point: "33.57267,-112.18598", geoid: "0427820", label: "Barrel District", word: "Glendale" },
+      { point: "33.58576,-112.21593", geoid: "0454050", label: "District 5", word: "Peoria" },
+      { point: "33.72543,-112.44482", geoid: "0471510", label: "District 1", word: "Surprise" },
+      { point: "33.41070,-112.65154", geoid: "0407940", label: "District 1", word: "Buckeye" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === 1 && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(MAYOR) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [
+      ["a county island inside Glendale's outer line", "33.52229,-112.33565"],
+      ["Tucson", TUCSON], ["Chandler", CHANDLER]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /6 Arizona cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
     }
   }
 } finally {

@@ -113,6 +113,14 @@ INTERMEDIATES = {
         "sha256": "90333450a3af1f42db5954f84914b1862771eab466ce52fdd19eaac3594edd3b",
         "subject_cn": "Network Solutions RSA OV SSL CA 3",
     },
+    # www.florenceaz.gov — the Town of Florence, Arizona, whose leaf names this
+    # intermediate's AIA address (issuer Sectigo Public Server Authentication
+    # Root R46); read and hashed 2026-11-28 for az/scripts/build_az_city_councils.py.
+    "sectigo-dv-r36": {
+        "url": "http://crt.sectigo.com/SectigoPublicServerAuthenticationCADVR36.crt",
+        "sha256": "8c54c334b66ba4e426772af4a3f9136c19a1aec729fdb28c535c07a5a4ef22e0",
+        "subject_cn": "Sectigo Public Server Authentication CA DV R36",
+    },
 }
 
 TIMEOUT = 60
