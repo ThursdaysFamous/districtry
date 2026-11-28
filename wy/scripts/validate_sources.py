@@ -151,6 +151,18 @@ PROVENANCE = [
         "note": "The state outline for the coverage wash, dissolved from the 23 counties by wy/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
     },
     {
+        "layer": "city-ward",
+        "app_file": "wy-city-wards.json",
+        "source_url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1",
+        "note": "Cheyenne's 3 wards from the Cheyenne/Laramie County GIS Cooperative's map server, pre-built by wy/scripts/build_wy_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from wy/data/source/wy-city-council-seats.json; the quarterly --watch row in wy/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and wy/scripts/build_wy_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wy-city-wards.json",
+        "source_url": "https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0?f=json",
+        "note": "Casper's 3 wards from the City of Casper's own map server (asked for JSON, because the server answers 403 to its HTML services page, measured 2026-11-28), pre-built by the same builder into the same file.",
+    },
+    {
         "layer": "wy-judicial-district",
         "app_file": "wy-judicial-districts.json",
         "source_url": "https://www.wyocourts.gov/find-a-court/",

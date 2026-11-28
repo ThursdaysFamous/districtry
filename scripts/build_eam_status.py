@@ -4192,8 +4192,13 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Cheyenne, Casper, Gillette and Laramie, the four cities of 25,000 or
+        # more, name their mayor and council
+        # (wy/scripts/build_wy_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Cheyenne's and Casper's wards.
+        # Gillette's and Laramie's wards elect their own members and are not
+        # drawn yet.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary"),
         # Measured 2026-11-12 on TIGERweb's current county subdivisions, with
@@ -4368,6 +4373,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 4 cities of 25,000 or more and proved
     # on every build (me/scripts/build_me_city_councils.py, 2026-11-28).
     "me": [("me/data/app/me-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 4 cities of 25,000 or more and proved
+    # on every build (wy/scripts/build_wy_city_councils.py, 2026-11-28).
+    "wy": [("wy/data/app/wy-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5065,6 +5073,15 @@ WARD_MAPS = {
         at_large={
             "2371990": "South Portland ties five seats to its districts and "
                        "the whole city elects each"}),
+    # Cheyenne's and Casper's three wards each elect three members, drawn from
+    # the map each city or its joint GIS office publishes
+    # (wy/scripts/build_wy_city_wards.py, 2026-11-28). Gillette's map server
+    # reset every connection, and Laramie publishes its ward map only as a
+    # picture.
+    "wy": dict(
+        drawn={"5613900", "5613150"},
+        drawn_file=("wy/data/app/wy-city-wards.json", "geoid"),
+        owed={"5631855": "Gillette", "5645050": "Laramie"}),
 }
 
 

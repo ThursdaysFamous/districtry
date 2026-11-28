@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">14 layers — 5 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,18 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">wy-house-members.json, rebuilt weekly by CI from the Legislature's own member feed (wyoleg.gov, the data its member pages read, for the calendar year of the run): each representative's name, party, e-mail address at wyoleg.gov, the one telephone the feed prints, unlabelled, and page. The feed's address, birth and family fields are never read.</td>
                 <td data-label="Where it applies">Wyoming — statewide, all 62 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Cheyenne or Casper council ward containing the point, and the members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1" target="_blank" rel="noopener">Cheyenne/Laramie County GIS Cooperative — City Council, layer 1 of administrative_restricted_CLK on the cooperative's map server: 3 wards, the layer the voter information map on Cheyenne's Municipal Elections page draws, read 2026-11-28, the ward field alone requested.</a></li>
+                    <li><a href="https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0" target="_blank" rel="noopener">City of Casper — Casper Ward Boundaries, layer 0 of Administrative/Casper_Ward_Boundaries on the city's own map server: 3 wards, citing Ordinance No. 3-22, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The members each ward elects, from the same roster the City or Town card reads (wy/data/app/wy-city-councils.json), written down from each city's own pages and proved against them by wy/scripts/build_wy_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Cheyenne and Casper. Gillette's and Laramie's wards elect their own members too and are not drawn yet: Gillette's map server reset every connection this project made on 2026-11-28, and Laramie publishes its ward map only as a picture. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1377,7 +1389,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 99 records: 80 towns and 19 cities, every one an active government, measured 2026-11-12. MOST OF WYOMING IS IN NO INCORPORATED CITY OR TOWN (under 1% of its land, 921.9 of 251,458.2 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Wyoming's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap wy-municipal-officeholders.</td>
+                <td data-label="Who it names">In Wyoming's four cities of 25,000 people or more (Cheyenne, Casper, Gillette and Laramie), the mayor and every council member, written down from each city's own pages and proved against those pages by wy/scripts/build_wy_city_councils.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-city-councils.json, 35 seats read 2026-11-28). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Every seat in all four is elected by its ward's own voters, and Cheyenne's and Gillette's mayors by the whole city; Casper's and Laramie's councils choose their mayor from among their members. Cheyenne's and Casper's wards are drawn on the City Council District layer; Gillette's and Laramie's are not, and the card says so. Every other city and town names no one yet, recorded as gap wy-municipal-officeholders.</td>
                 <td data-label="Where it applies">Wyoming — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1613,7 +1625,7 @@ table.matrix code {
       "@id": "https://districtry.com/wy/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Wyoming's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap wy-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Wyoming's four cities of 25,000 people or more (Cheyenne, Casper, Gillette and Laramie), the mayor and every council member, written down from each city's own pages and proved against those pages by wy/scripts/build_wy_city_councils.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-city-councils.json, 35 seats read 2026-11-28). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Every seat in all four is elected by its ward's own voters, and Cheyenne's and Gillette's mayors by the whole city; Casper's and Laramie's councils choose their mayor from among their members. Cheyenne's and Casper's wards are drawn on the City Council District layer; Gillette's and Laramie's are not, and the card says so. Every other city and town names no one yet, recorded as gap wy-municipal-officeholders.",
       "url": "https://districtry.com/wy/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/wy/sources.html#catalog"
@@ -1628,6 +1640,33 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Wyoming — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Cheyenne or Casper council ward containing the point, and the members its voters elect. The members each ward elects, from the same roster the City or Town card reads (wy/data/app/wy-city-councils.json), written down from each city's own pages and proved against them by wy/scripts/build_wy_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/wy/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Cheyenne/Laramie County GIS Cooperative — City Council, layer 1 of administrative_restricted_CLK on the cooperative's map server: 3 wards, the layer the voter information map on Cheyenne's Municipal Elections page draws, read 2026-11-28, the ward field alone requested.",
+          "url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Casper — Casper Ward Boundaries, layer 0 of Administrative/Casper_Ward_Boundaries on the city's own map server: 3 wards, citing Ordinance No. 3-22, read 2026-11-28.",
+          "url": "https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Cheyenne and Casper. Gillette's and Laramie's wards elect their own members too and are not drawn yet: Gillette's map server reset every connection this project made on 2026-11-28, and Laramie publishes its ward map only as a picture. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

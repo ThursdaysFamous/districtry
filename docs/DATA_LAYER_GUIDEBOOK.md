@@ -100,7 +100,7 @@ in the researched-but-unbuilt backlog.
   "northdakota": ["us-house", "nd-judicial-district", "nd-senate", "nd-house", "county", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "alaska": ["us-house", "ak-senate", "county", "county-subdivision", "ak-house", "school-district-unified", "zip-code", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "vermont": ["us-house", "county", "vt-senate", "school-district-secondary", "vt-house", "school-district-unified", "school-district-elementary", "municipality", "city-ward", "zip-code", "police-station", "fire-station", "post-office"],
-  "wyoming": ["us-house", "wy-judicial-district", "county", "wy-senate", "school-district-unified", "wy-house", "zip-code", "school-district-elementary", "county-subdivision", "municipality", "tribal-government", "police-station", "fire-station", "post-office"]
+  "wyoming": ["us-house", "wy-judicial-district", "county", "wy-senate", "school-district-unified", "wy-house", "zip-code", "school-district-elementary", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"]
 }
 ```
 <!-- ==== GUIDEBOOK:END coverage-map ==== -->
@@ -5525,12 +5525,24 @@ trusted.
             "concept": "City government",
             "area": "Wyoming",
             "counties": [],
-            "kind": "no-source",
+            "kind": "data-quality",
             "layer": "municipality",
-            "summary": "The City or Town card names the city or town you picked, and not its mayor or council members.",
-            "why": "No statewide list of the elected officials of Wyoming's cities and towns has been read for this app, and their own pages have not been read one by one.",
-            "wanted": "One statewide list of each city or town's mayor or council members, or a city or town's own published list of them.",
-            "blocker": "Measured 2026-11-12 against TIGERweb's incorporated places (Places_CouSub_ConCity_SubMCD layer 4) for STATE='56': 99 records, 80 towns and 19 cities, every one an active government. Together they hold under 1% of the state's land (921.9 of 251,458.2 km2 by AREALAND). The layer carries a name, a code, a legal description and a functional status, and no officeholder field. No municipal roster was read for this record. ROUTES NOT YET READ: each place's own website, largest first (Cheyenne, Casper and Gillette); and the county clerks' election results. The Wyoming Association of Municipalities is an association rather than a government. NOT YET ASKED, and no ask is drafted."
+            "summary": "This app names the mayor and council of Wyoming's four cities of 25,000 people or more, Cheyenne, Casper, Gillette and Laramie, and not the mayor or council of its other cities and towns.",
+            "why": "No statewide list of the elected officials of Wyoming's cities and towns has been read for this app. The four largest cities are read from their own pages, and the others' pages have not been read one by one.",
+            "wanted": "One statewide list of each city or town's mayor and council members, kept current after each election, that says which seats a ward elects.",
+            "blocker": "Measured 2026-11-12 against TIGERweb's incorporated places (Places_CouSub_ConCity_SubMCD layer 4) for STATE='56': 99 records, 80 towns and 19 cities, every one an active government. Together they hold under 1% of the state's land (921.9 of 251,458.2 km2 by AREALAND). The layer carries a name, a code, a legal description and a functional status, and no officeholder field. No municipal roster was read for this record. ROUTES NOT YET READ: each place's own website, largest first (Cheyenne, Casper and Gillette); and the county clerks' election results. The Wyoming Association of Municipalities is an association rather than a government. NOT YET ASKED, and no ask is drafted. PARTLY CLOSED 2026-11-28: the mayor and council of each of the four cities of 25,000 people or more (Census 2020, docs/expected-governments.json: Cheyenne, Casper, Gillette and Laramie) are written down from each city's own pages and proved against them on every build (wy/scripts/build_wy_city_councils.py, read 2026-11-28 with the districtry/1.0 token, robots.txt read first on every host; its docstring records how each city elects and from what), 35 seats, 27 e-mail addresses and 25 numbers. CASPER: GET of the old casperwy.gov/government/city_council_and_manager pages with the same token, 2026-11-28 -> HTTP 404; the city's new site lists all nine councilors on www.casperwy.gov/government/city_council/index.php. GILLETTE: the city's pages print each member's number and no member's e-mail address, only the city's own mailbox, which is not shipped. Cheyenne's and Casper's wards are drawn on the City Council District layer; Gillette's and Laramie's are not (gap wy-city-ward-lines). The other 95 cities and towns still name nobody, and the routes above are still unread for them."
+      },
+      {
+            "id": "wy-city-ward-lines",
+            "concept": "City ward",
+            "area": "Wyoming — Gillette and Laramie",
+            "counties": [],
+            "kind": "data-quality",
+            "layer": "city-ward",
+            "summary": "In Gillette and Laramie, two of Wyoming's four cities of 25,000 people or more, this app cannot show which ward the spot you picked is in, because it has no map of their wards that it can draw.",
+            "why": "Gillette's ward map is on the city's own map server, which did not answer this app's reader. Laramie publishes its ward map only as a picture, not as lines. Each city's three wards elect its council members.",
+            "wanted": "Gillette's and Laramie's current ward maps as a map layer or a file of their lines this project may copy.",
+            "blocker": "Measured 2026-11-28 by the ward survey behind wy/scripts/build_wy_city_wards.py (NOT_DRAWN in wy/scripts/build_wy_city_councils.py; the card says why). Each city elects two or three members from each of its three wards (that builder's docstring). GILLETTE: the ward map the city links is an ArcGIS Online app whose web map draws its wards from https://gisportal.gillettewy.gov/arcgisserver/rest/services/AAVotingWardAndPrecinctMS/MapServer. GET https://gisportal.gillettewy.gov/robots.txt with the districtry/1.0 token through this sandbox's proxy, 2026-11-28 -> connection closed before any answer, three times, which scripts/robots_policy.py reads as disallow all; curl to the same host the same day -> TLS handshake reset (exit 35), twice. What is true is that this host did not answer from this network that day; whether it answers from elsewhere was not established. LARAMIE: the city's ward map is a PDF in its own Document Center (www.cityoflaramie.org/DocumentCenter/View/22481, drawn in March 2022). The city's ArcGIS Online organization (services6.arcgis.com/nuWdH5CU0WK3IL1x) listed 46 services on 2026-11-28 with the same token, none of them wards, and Albany County's published layers were checked the same day without finding Laramie's wards. What is true of those addresses is that none serves Laramie's ward lines; whether the city keeps a layer elsewhere was not established. NOT YET ASKED, and no ask is drafted; listed as a letter candidate in /mnt/project-files/letters/least-complete-states-letter-candidates.md."
       },
       {
             "id": "wy-school-board-members",

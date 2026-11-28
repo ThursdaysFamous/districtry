@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "wy-senate", "wy-house", "wy-judicial-dis
 const EXPECT_DISTRICT = { "county": "Laramie County", "us-house": "Congressional District (at Large)", "wy-senate": "8", "wy-house": "11", "wy-judicial-district": "1st Judicial District" };
 const NEGATIVE_POINT = "40.85000,-105.40000"; // Larimer County, Colorado, south of the Wyoming line — outside Wyoming and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Colorado here (control: the Wyoming State Capitol returns Wyoming), none of the state's shipped boundary files contains it, and of every outline in the fleet only Colorado's does (Colorado went live in batch 3 of the state-level launch). Wyoming borders no water and no other country, and every one of its neighbours (Montana, South Dakota, Nebraska, Colorado, Utah and Idaho) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.
 const APP_NAME = "districtry Wyoming";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "WyomingExplorer";
@@ -832,14 +832,16 @@ try {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "5613900", NAME: "Cheyenne city", BASENAME: "Cheyenne", STATE: "56", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Cheyenne city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Cheyenne city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /City Council member, Ward 1/, /How the seats are elected/, /City Council District layer draws Cheyenne's wards/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "5600245", NAME: "Afton town", BASENAME: "Afton", STATE: "56", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Afton town/, /Incorporated town — a general-purpose local government/, /Not named here/],
+        want: [/Afton town/, /Incorporated town — a general-purpose local government/, /Not named here/,
+          /Cheyenne, Casper, Gillette and Laramie/],
         reject: [/Incorporated city/]
       },
       {
@@ -1160,6 +1162,80 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("2 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND CHEYENNE'S AND CASPER'S WARDS ARE DRAWN
+  //     (wy-city-councils.json and wy-city-wards.json, since 2026-11-28). The
+  //     ward at each point and every name are read from the shipped files, so
+  //     the fixture moves with a rebuild. Each ward point is 1,300 m or more
+  //     inside its ward on the map it is drawn from (city_ward_maps --check
+  //     holds it there).
+  //       - The City or Town card at the Capitol, in Cheyenne, names all 10
+  //         and says the City Council District layer draws Cheyenne's wards;
+  //         in Laramie it names all 9 and says Laramie's wards are not drawn.
+  //       - The ward card in Cheyenne names Ward 1's three members alone and
+  //         says the whole city elects the mayor; the ward card in Casper
+  //         names Ward 3's three, the mayor among them.
+  //       - In Laramie no ward is drawn, and the ward card says why.
+  {
+    const wards = shipped("wy-city-wards.json");
+    const councils = shipped("wy-city-councils.json");
+    const CHEYENNE = "41.13329,-104.81390";
+    const CASPER = "42.84189,-106.27951";
+    const LARAMIE = "41.31181,-105.60647";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "5613900", word: "Cheyenne", count: 10, ward: /City Council District layer draws Cheyenne's wards/ },
+      { point: LARAMIE, geoid: "5645050", word: "Laramie", count: 9, ward: /This app does not draw Laramie's wards yet/ }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City or Town card in ${c.word} names all ${names.length} of its mayor and council as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(`${c.word} city`) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) && c.ward.test(text) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: CHEYENNE, rec: councils["5613900"] || { seats: [] }, label: "Ward 1", word: "Cheyenne",
+        whole: /Elected by the whole city\s*The mayor\./, drawn: "Cheyenne/Laramie County GIS Cooperative's map" },
+      { point: CASPER, rec: councils["5613150"] || { seats: [] }, label: "Ward 3", word: "Casper",
+        whole: null, drawn: "City of Casper's own map of its wards" }
+    ];
+    for (const c of cases) {
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = c.rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = c.rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own three members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === 3 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          (c.whole ? c.whole.test(text) : !/Elected by the whole city/.test(text)) &&
+          text.includes(c.drawn),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${LARAMIE}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in Laramie is in no drawn ward, and the ward card says Laramie's wards are not drawn",
+      propsAt(wards, LARAMIE).length === 0 && !none.error &&
+        /not in a council ward this map draws/.test(none.text || "") &&
+        /Gillette's and Laramie's wards are not drawn yet/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

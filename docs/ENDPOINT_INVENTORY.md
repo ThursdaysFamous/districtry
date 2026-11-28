@@ -203,7 +203,7 @@ prose.
 | nd | 0 | 15 |
 | ak | 0 | 13 |
 | vt | 0 | 13 |
-| wy | 0 | 14 |
+| wy | 0 | 15 |
 
 ### Where each layer's shapes come from
 
@@ -551,10 +551,10 @@ measured until the next run describes it.
 | nd | 20 | 16 | 0 |
 | ak | 17 | 15 | 0 |
 | vt | 20 | 14 | 0 |
-| wy | 19 | 14 | 0 |
-| **total** | **1371** | **1598** | **12** |
+| wy | 21 | 16 | 0 |
+| **total** | **1373** | **1600** | **12** |
 
-**297 distinct source hosts** across the six manifests. Each instance's
+**299 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check
