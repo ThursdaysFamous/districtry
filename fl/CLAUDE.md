@@ -74,9 +74,31 @@ and TIGER holds 67 unified districts for Florida and nothing on its elementary o
 (measured 2026-11-11), so those two layers are not drawn. No school board member is named yet
 (gap `fl-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Recorded as gaps `fl-county-officials` and
-`fl-municipal-officeholders`.
+**THE COUNTY CARD NAMES EACH COUNTY'S GOVERNMENT SINCE 2026-11-28, FROM THE COUNTY'S OWN
+WEBSITE.** No state office lists them, so `fl/data/source/fl-county-commissioner-seats.json` writes
+each county's names down by hand from its own page, and `fl/scripts/build_fl_county_commissioners.py`
+re-reads every page and refuses to write unless every name is on it (the proof
+`scripts/city_councils.py` uses). The Florida Association of Counties' directory was used only to
+find the websites. A board has five or seven commissioners on staggered four-year terms (Florida
+Constitution, Article VIII, section 1(e)); half are elected every two years, and a term begins the
+second Tuesday after the general election (Florida Statutes 100.041) unless a charter sets a later
+date. Miami-Dade has 13 commissioners and an elected mayor, Volusia a seven-member County Council
+whose chair is elected countywide, and Duval is governed by Jacksonville's mayor and 19-member City
+Council; each card says so with a sentence proved on the county's own page. Orange is withheld until
+its page shows the board serving after the November 2026 winners take office (in 2024 they took
+office on 3 December), and Volusia's council is sworn in each January (`WATCH.md`). Brevard's and
+Seminole's own servers refuse this project's reader, so their names come from the county Supervisor
+of Elections' list of officials, and the card says so. Clay, Gadsden, Lake, Lee, Marion, Miami-Dade,
+Okeechobee, Sarasota and St. Lucie answer with HTTP 403 and Glades's robots.txt disallows every
+reader, so those ten were read once by hand in Adam's Chrome and are proved against the dated
+excerpts in `fl/data/source/commissioners/`; their cards say so. DeSoto, Holmes, Madison, Walton and
+Citrus print fewer names than seats, and the card says which seat is not listed. Baker (a "verify you
+are human" box), Dixie (a certificate for another address), Broward (districts without names) and
+Union (no names printed) name nobody, and their cards say why. No commission district is drawn, so
+the card cannot say which member represents the point. `build_county_pages.py` reads the file for
+the status report and writes no Florida county pages yet (`HELD_INSTANCES`). The county's other
+elected officers and every municipal official are still not named (gaps `fl-county-officials`,
+`fl-municipal-officeholders`).
 
 **THE CENSUS COUNTY DIVISION LAYER DRAWS ALL 316 OF FLORIDA'S COUNTY SUBDIVISIONS, AND THE CARD SAYS
 THEY GOVERN NOBODY** (`county-subdivision`, since 2026-11-27, under the County layer, the done
@@ -220,7 +242,7 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the County, municipality and school district cards carry no roster and
+seat says it is vacant; the municipality and school district cards carry no roster and
 **say so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 

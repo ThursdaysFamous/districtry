@@ -3021,8 +3021,14 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("fl-senate", "fl-house"),
         "county-boundaries": answers("county"),
-        # No board of county commissioners is named yet (the state-level
-        # launch names the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the governing board of 62
+        # counties from each county's own website (Brevard's and Seminole's
+        # from their supervisor of elections), counted through
+        # build_county_pages' fl_commissioners adapter. Orange is withheld
+        # until its December 2026 members show on its page, and Baker, Broward,
+        # Dixie and Union name nobody. Many counties elect commissioners by
+        # district (Florida Statutes, section 124.011) and no commission
+        # district is drawn, so the level stays open (gap fl-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # No city council is named yet.

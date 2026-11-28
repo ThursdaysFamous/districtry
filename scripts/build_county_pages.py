@@ -722,6 +722,30 @@ HELD_INSTANCES = [
          cta_layers="county",
          adapters=("pa_commissioners",),
          index_provenance="each name as the county's own website lists it"),
+    # FLORIDA'S BOARDS ARE ELECTED BY THE WHOLE COUNTY IN SOME COUNTIES AND BY
+    # DISTRICT IN OTHERS (Florida Statutes, section 124.011), and the map draws
+    # no commission district, so a page lists the members without claiming
+    # either. The names are each county's own website (Brevard's and
+    # Seminole's from their supervisor of elections), written down on
+    # 2026-11-28 and proved against it, the file the app's County card reads.
+    # HELD 2026-11-28, the order Ohio and Pennsylvania took: the names reach the
+    # County card first. Moving this entry into INSTANCES needs
+    # fl/county-commissioner.html written first, a heading_for entry for the
+    # boards with another name (Volusia's County Council, Jacksonville's City
+    # Council) and NAMES_NOBODY entries for the five counties the adapter
+    # leaves nameless (Orange, Baker, Broward, Dixie and Union; each reason is
+    # in fl/data/source/fl-county-commissioner-seats.json).
+    dict(tag="fl", state="Florida", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Florida boards of county commissioners",
+         app_name="districtry Florida", app_url="https://districtry.com/fl/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("fl_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
 ]
 
 
@@ -4347,6 +4371,75 @@ def pa_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+FL_LEDE = ("These are the members of %%(county)s County's governing board that "
+           "%(source)s lists, read %(how)son %(date)s. Depending on "
+           "the county, its commissioners are elected by the whole county or by "
+           "their district's voters (Florida Statutes, section 124.011).")
+FL_DESC = "%d members of the county's governing board"
+FL_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
+               "The map does not draw commission districts yet, so it cannot show "
+               "which member's district an address is in.")
+
+
+def fl_commissioners(inst):
+    """Florida: ONE file keyed by county GEOID ("12001"), each record one
+    county's governing board as its own website names it
+    (fl/scripts/build_fl_county_commissioners.py), the file the app's County
+    card reads. A record carries a body (the Board of County Commissioners,
+    Volusia's County Council, Jacksonville's City Council for Duval), its
+    members, and an executive where the county elects one (Miami-Dade's mayor,
+    Volusia's county chair, Jacksonville's mayor), who is not listed as a
+    member.
+
+    NOT CLAIMED AT LARGE. Some counties elect every commissioner countywide and
+    others by district (section 124.011), and the record does not say which, so
+    the page lists the members and claims neither. A board whose page prints
+    fewer members than its seats ships what it prints, and the seat count is
+    the members named."""
+    path = os.path.join(app_data(inst["tag"]), "fl-county-commissioners.json")
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != 67:
+        problems.append("fl-county-commissioners.json carries %d counties, not "
+                        "Florida's 67" % len(records))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("fl-county-commissioners.json %r carries no county or "
+                            "no read date" % geoid)
+            continue
+        members = [{"name": n.strip(), "role": "Member"}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if not members:
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("fl %s County names no board" % name)
+            nameless.add(name)
+            continue
+        if not link.startswith(("https://", "http://")):
+            problems.append("fl %s County carries no source page" % name)
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
+                     "slug": county_slug(name), "at_large": True,
+                     "claims_at_large": False,
+                     "lede": FL_LEDE % {"how": how, "date": date, "source":
+                                        "the county supervisor of elections' list"
+                                        if rec.get("publisher") == "elections"
+                                        else "the county's own website"},
+                     "desc": FL_DESC, "disclaimer": OH_DISCLAIMER,
+                     "cta_note": FL_CTA_NOTE,
+                     "index_note": "", "source_file": path}
+    note = ("%d of Florida's 67 counties, every name from the county's own "
+            "website or its supervisor of elections" % len(out))
+    return out, problems, nameless, [path], note
+
+
 CA_SOURCE_LABEL = "the California Secretary of State's California Roster"
 CA_LEDE = ("%%(county)s County's board of supervisors has %%(districts)d "
            "members, each elected from one of the county's supervisorial "
@@ -4678,6 +4771,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "wv_commissions": wv_commissions,
             "oh_commissioners": oh_commissioners,
             "pa_commissioners": pa_commissioners,
+            "fl_commissioners": fl_commissioners,
             "ga_commissioners": ga_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,

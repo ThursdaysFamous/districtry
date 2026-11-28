@@ -247,7 +247,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Florida county is governed by an elected board of county commissioners, unless its charter sets up another government (Miami-Dade's commission and mayor; Duval's government is consolidated with the City of Jacksonville's), and elects officers such as a sheriff, a clerk of the circuit court, a property appraiser, a tax collector and a supervisor of elections; no list of them was read in this pass, so the card names the county only. Recorded as gap fl-county-officials.",
+        "people": "The county's governing board, from the county's own website (Brevard's and Seminole's from their supervisor of elections' lists): five or seven commissioners in most counties (Florida Constitution, Article VIII, section 1(e)); Miami-Dade's 13 commissioners and mayor; Volusia's County Council and county chair; and Duval's government, consolidated with Jacksonville's, as the city's mayor and City Council. 62 of 67 counties are named, written down on 2026-11-28 and proved against each page on every build by fl/scripts/build_fl_county_commissioners.py; ten pages were read by hand in a browser and the card says so. Orange is withheld until its page shows the members who take office in December 2026; Baker, Broward, Dixie and Union name nobody, each card saying why. No commission district is drawn, so the card does not say which member represents the point. The county's other elected officers are not named (gap fl-county-officials).",
         "applies": "Florida — statewide, all 67 counties."
       }
     },
@@ -537,6 +537,11 @@
         "file": "fl-district-judges.json",
         "min_keys": 20,
         "note": "The judges of each of the 20 court districts, keyed by district, 491 seats read 2026-11-27 from the state's own court website into fl/data/source/courts/fl-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "fl-county-commissioners.json",
+        "min_keys": 67,
+        "note": "Each county's governing board, keyed by county GEOID: the commissioners of 62 counties (Miami-Dade's with its mayor, Volusia's County Council with its chair, and Duval's as Jacksonville's mayor and City Council), Orange's withheld until its December 2026 members show on its page, and why four counties name nobody, written down from each county's own website on 2026-11-28 (Brevard's and Seminole's from their supervisor of elections; ten pages read by hand) into fl/data/source/fl-county-commissioner-seats.json and built by fl/scripts/build_fl_county_commissioners.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
       }
     ]
   },
