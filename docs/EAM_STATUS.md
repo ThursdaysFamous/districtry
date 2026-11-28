@@ -55,7 +55,7 @@ different thing from one it failed.
 | ga | **EAM·** | 159 | 159/159 § | 754 | 436 | all | 19 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 12 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 58 | all | 13 of 14 levels |
-| id | **EAM·** | 44 | 44/44 § | 0 | 0 | by record | 15 | all | 9 of 14 levels |
+| id | **EAM·** | 44 | 44/44 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | il | **EAM·** | 102 | 102/102 | 660 | 1,161 | all | 433 | all | 12 of 14 levels |
 | in | **EAM·** | 92 | 92/92 | 298 | 298 | all | 25 | all | 11 of 14 levels |
 | ks | **EAM·** | 105 | 105/105 § | 0 | 0 | by record | 18 | all | 8 of 14 levels |
@@ -277,10 +277,10 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `id-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 44 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `id-district-judges.json`, `id-judicial-districts.json`, `id-legislative-districts.json`, `metro-outline.json`, `id/data/app/population/`, `state-counties.json`
-- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `id/data/app/id-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (9):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `id-city-wards.json`, `id-district-judges.json`, `id-judicial-districts.json`, `id-legislative-districts.json`, `metro-outline.json`, `id/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 44 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 13 units at 25,000+ name a governing body; unanswered: Boise City city, Caldwell city, Coeur d'Alene city, Eagle city, Idaho Falls city, Lewiston city, Meridian city, Moscow city and 5 more
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)

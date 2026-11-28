@@ -3789,8 +3789,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The thirteen cities of 25,000 or more name their mayor and council
+        # (id/scripts/build_id_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the districts of Boise, Meridian
+        # and Nampa, the three that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Idaho's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4404,6 +4407,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 10 cities of 25,000 or more and
     # proved on every build (md/scripts/build_md_city_councils.py, 2026-11-28).
     "md": [("md/data/app/md-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 13 cities of 25,000 or more and
+    # proved on every build (id/scripts/build_id_city_councils.py, 2026-11-28).
+    "id": [("id/data/app/id-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5146,6 +5152,14 @@ WARD_MAPS = {
         drawn={"2404000", "2401600", "2408775", "2418750", "2445900", "2469925"},
         drawn_file=("md/data/app/md-city-wards.json", "geoid"),
         owed={"2430325": "Frederick"}),
+    # Boise, Meridian and Nampa elect by district (Idaho Code section
+    # 50-707A) and all three are drawn from the map each city publishes
+    # (id/scripts/build_id_city_wards.py, 2026-11-28); the other ten elect
+    # every member at large.
+    "id": dict(
+        drawn={"1608830", "1652120", "1656260"},
+        drawn_file=("id/data/app/id-city-wards.json", "geoid"),
+        owed={}),
 }
 
 

@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "id-senate", "id-house", "id-judicial-dis
 const EXPECT_DISTRICT = { "county": "Ada County", "us-house": "2", "id-senate": "19", "id-house": "19", "id-judicial-district": "4th Judicial District" };
 const NEGATIVE_POINT = "49.08000,-116.45000"; // British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Idaho";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 14;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "IdahoExplorer";
@@ -850,8 +850,9 @@ try {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "1608830", NAME: "Boise City city", BASENAME: "Boise City", STATE: "16", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Boise City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Boise City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council Member, District 1/, /How the seats are elected/, /elected by District 1/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town, which Idaho does not have, prints NO type row",
@@ -871,7 +872,8 @@ try {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "1699999", NAME: "Nowhere borough", BASENAME: "Nowhere", STATE: "16", LSADC: "21", FUNCSTAT: "A" },
-        want: [/Nowhere borough/],
+        want: [/Nowhere borough/, /Not named here/,
+          /Boise, Meridian, Nampa, Idaho Falls, Caldwell,\s+Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls, Lewiston, Eagle and\s+Moscow/],
         reject: [/local government over this point/]
       },
       {
@@ -1190,6 +1192,101 @@ try {
         propsAt(areas, POINT).length === 0 &&
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("7 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
+    }
+  }
+  // 10. THE 13 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND THE DISTRICTS OF BOISE, MERIDIAN AND NAMPA ARE DRAWN
+  //     (id-city-councils.json and id-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each district point is
+  //     300 m or more inside its district on the map it is drawn from
+  //     (city_ward_maps --check holds it there); each City card point was
+  //     measured inside its Census place, 563 m or more from its edge.
+  //       - The City card at the Capitol, in Boise, names the mayor and all 6
+  //         members and says the City Council District layer draws the
+  //         city's districts; in Meridian it names all 7 and says the page
+  //         was read once by hand; in Idaho Falls and Twin Falls, whose whole
+  //         city elects every seat, it names all 7 and says nothing about
+  //         districts.
+  //       - The district card in each of the three cities names the
+  //         district's own member alone and says the whole city elects the
+  //         mayor.
+  //       - In Idaho Falls and at Fort Hall no district is drawn, and the
+  //         card says which cities it draws.
+  {
+    const wards = shipped("id-city-wards.json");
+    const councils = shipped("id-city-councils.json");
+    const MERIDIAN = "43.61523,-116.35795";
+    const IDAHO_FALLS = "43.48962,-112.03534";
+    const TWIN_FALLS = "42.55580,-114.47010";
+    const FORT_HALL = "43.01455,-112.45787";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "1608830", word: "Boise City city", count: 7,
+        want: [/City Council District layer draws Boise's districts/, /Council Member, District 1/,
+          /elected by District 1/], reject: [/read once by hand/, /Council Member, At large/] },
+      { point: MERIDIAN, geoid: "1652120", word: "Meridian city", count: 7,
+        want: [/read once by hand in a web browser/, /City Council District layer draws Meridian's districts/,
+          /Council Member, District 6/], reject: [/does not draw/] },
+      { point: IDAHO_FALLS, geoid: "1639700", word: "Idaho Falls city", count: 7,
+        want: [/Council Member, Seat 1/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/] },
+      { point: TWIN_FALLS, geoid: "1682810", word: "Twin Falls city", count: 7,
+        want: [/Vice Mayor/, /Council Member, At large/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: "43.59699,-116.26219", geoid: "1608830", label: "District 3", word: "Boise" },
+      { point: MERIDIAN, geoid: "1652120", label: "District 4", word: "Meridian" },
+      { point: "43.60681,-116.50383", geoid: "1656260", label: "District 2", word: "Nampa" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === 1 && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          /Elected by the whole city\s*The mayor\. The City card names the mayor\./.test(text) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Idaho Falls", IDAHO_FALLS], ["Fort Hall", FORT_HALL]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /districts of Boise, Meridian and Nampa/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
     }
   }
 } finally {

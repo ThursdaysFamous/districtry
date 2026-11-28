@@ -416,8 +416,11 @@ def fetch_places(spec):
         if geoid not in geoids:
             fail(spec, "TIGERweb answered place %r, which was not asked for" % geoid)
         # a place the Census names otherwise (Butte-Silver Bow (balance)) gives
-        # that name as `census` in the seats file
-        if p.get("BASENAME") not in (spec.cities[geoid]["name"], spec.cities[geoid]["census"]):
+        # that name as `census` in the seats file; a whole name such as
+        # "Boise City city" is its BASENAME and the word " city"
+        census = spec.cities[geoid]["census"]
+        if p.get("BASENAME") not in (spec.cities[geoid]["name"], census,
+                                     re.sub(r" (city|town)$", "", census or "")):
             fail(spec, "TIGERweb names place %s %r and the seats file %r"
                  % (geoid, p.get("BASENAME"), spec.cities[geoid]["name"]))
         places[geoid] = shape(rec["geometry"]).buffer(0)

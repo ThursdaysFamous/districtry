@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities), **School District** (116 unified districts) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities, naming the mayor and council of the 13 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts of Boise, Meridian and Nampa), **School District** (116 unified districts) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -52,8 +52,31 @@ nothing else. robots.txt read 2026-11-12: no rule in its `*` group matches the t
 **MOST OF IDAHO IS IN NO CITY.** The **City** layer is TIGERweb's incorporated places (layer 4): 199
 records, 198 active cities and the city of Lost River, which the Census records as an inactive
 government, about 1% of the state's land (1,967.8 of 214,050.8 km2, measured 2026-11-12). An empty card
-says the point is outside every city and that the county is the local government there. No mayor or
-council member is named yet (gap `id-municipal-officeholders`).
+says the point is outside every city and that the county is the local government there.
+
+**THE 13 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Boise,
+Meridian, Nampa, Idaho Falls, Caldwell, Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls,
+Lewiston, Eagle and Moscow (89 seats). `data/source/id-city-council-seats.json` writes them down by
+hand from each city's own pages, and `id/scripts/build_id_city_councils.py`, through the fleet module
+`scripts/city_councils.py`, re-reads every page it cites on each build and refuses to write unless
+every name is on its page; the builder's docstring says how each city elects and what shows it.
+**WHO ELECTS EACH SEAT**: Idaho Code section 50-707A requires a city of 100,000 people or more to
+elect its council by district, so Boise, Meridian and Nampa each elect one member from each of six
+districts; the other ten elect every seat citywide, by numbered seat or at large, and every mayor is
+elected by the whole city. **MERIDIAN'S AND NAMPA'S SITES REFUSE THIS PROJECT'S READER** (HTTP 403),
+so their pages were read once by hand in Adam's Chrome (`data/source/councils/`); the card says so,
+and the weekly job does not re-read them. A member's own e-mail address and number ship where the
+city's page prints them beside that member alone; an office line or office mailbox does not. The card
+ships network-first as `id-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. Every other city names nobody (gap
+`id-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS THREE CITIES** (`city-ward`, since 2026-11-28): the six council
+districts each of Boise, Meridian and Nampa, each from the city's own published layer (Meridian's
+from its own map server), built by `id/scripts/build_id_city_wards.py` through
+`scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as `id-city-wards.json` (18
+districts). Measured on Census 2020 blocks, Boise's districts are 5.0% apart, Meridian's 10.4% and
+Nampa's 4.4%. The quarterly re-read is a row in `WATCH.md`.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 116 unified districts for Idaho and nothing on its
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school board
@@ -124,7 +147,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Idaho (`idaho`) — https://districtry.com/id/
 - Geocoders: address Photon (Idaho-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Idaho-bounded, serial >=1s queue)
 - Ground truth: 43.61771,-116.19975 (Idaho State Capitol, 700 West Jefferson Street, Boise, Ada County) → county Ada County; us-house 2; id-senate 19; id-house 19; id-judicial-district 4th Judicial District. Negative point 49.08000,-116.45000 (British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.IdahoExplorer`.
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.IdahoExplorer`.
 - Scheduled workflows: `update-id-congress-roster.yml` (Wed 22:21 UTC); `update-id-legislature-roster.yml` (Thu 22:21 UTC); `id-validate-sources.yml` (2nd of month 22:21 UTC).
 - Source registry: `id/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -186,8 +209,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City card names the mayor and council of the 13 cities of 25,000
+people or more and says so on the card for every other city. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

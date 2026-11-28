@@ -463,7 +463,7 @@ All 93 counties: cities and villages, school districts, ZIP codes, and the neare
 
 All 44 counties: cities, school districts, ZIP codes, and the nearest police station, fire station and post office — plus Idaho's 35 legislative districts, each electing one senator and two representatives, and its U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Idaho district lookup](https://districtry.com/id/): 13 layers, all 44 counties.
+- [Idaho district lookup](https://districtry.com/id/): 14 layers, all 44 counties.
 - [Who is my U.S. representative?](https://districtry.com/id/congress.html)
 - [Sources & data layers](https://districtry.com/id/sources.html)
 - [Who is my Idaho legislator?](https://districtry.com/id/state-legislature.html)

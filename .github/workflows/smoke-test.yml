@@ -1522,7 +1522,7 @@ jobs:
       - name: The shipped Iowa city councils still refuse an address and keep their seat counts
         if: ${{ !cancelled() }}
         run: python3 ia/scripts/build_ia_city_councils.py --check
-      # THE 199 CITY COUNCILS OF SEVENTEEN STATES ARE WRITTEN DOWN BY HAND from each
+      # THE 212 CITY COUNCILS OF EIGHTEEN STATES ARE WRITTEN DOWN BY HAND from each
       # city's own pages (scripts/city_councils.py), so a seats file
       # edited to record a new member is the one input a person types. --check
       # is offline and stdlib: it holds each seats file to the cities the done
@@ -1551,6 +1551,7 @@ jobs:
           python3 nv/scripts/build_nv_city_councils.py --check
           python3 nm/scripts/build_nm_city_councils.py --check
           python3 md/scripts/build_md_city_councils.py --check
+          python3 id/scripts/build_id_city_councils.py --check
       # Kentucky's magisterial and council districts are composed from precincts
       # and recap sheets the build fetches; --check holds the shipped file to the
       # hash its builder recorded and each drawn county to its Census outline,
