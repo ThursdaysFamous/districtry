@@ -3266,8 +3266,11 @@ ANSWERS = {
         # scored under level 6 (INDEPENDENT_CITIES).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet, Baltimore's among them.
-        "local-government": depth(),
+        # The ten cities of 25,000 or more name their mayor and council,
+        # Baltimore's among them (md/scripts/build_md_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # or wards of six of them; Frederick's are not drawn.
+        "local-government": depth("city-ward"),
         # TIGER carries Maryland's 24 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4398,6 +4401,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 10 cities of 25,000 or more and
     # proved on every build (nm/scripts/build_nm_city_councils.py, 2026-11-28).
     "nm": [("nm/data/app/nm-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 10 cities of 25,000 or more and
+    # proved on every build (md/scripts/build_md_city_councils.py, 2026-11-28).
+    "md": [("md/data/app/md-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5131,6 +5137,15 @@ WARD_MAPS = {
                "3512150", "3501780"},
         drawn_file=("nm/data/app/nm-city-wards.json", "geoid"),
         owed={"3539380": "Las Cruces", "3525800": "Farmington"}),
+    # Seven of the ten cities elect members by district or ward; six are drawn
+    # from the map each city publishes (md/scripts/build_md_city_wards.py,
+    # 2026-11-28). Frederick's council page links to a map that draws no
+    # districts, and the layer behind it is no longer on its map server.
+    # Gaithersburg, Rockville and Hagerstown elect every member at large.
+    "md": dict(
+        drawn={"2404000", "2401600", "2408775", "2418750", "2445900", "2469925"},
+        drawn_file=("md/data/app/md-city-wards.json", "geoid"),
+        owed={"2430325": "Frederick"}),
 }
 
 
