@@ -1,19 +1,19 @@
 name: Watch city council pages
 
-# The mayors and councils of the 291 cities above 25,000 people in Alabama,
+# The mayors and councils of the 329 cities above 25,000 people in Alabama,
 # Alaska, Arkansas, Colorado, Idaho, Kansas, Maine, Maryland, Missouri,
 # Montana, Nebraska, Nevada, New Mexico, North Carolina, North Dakota,
-# Oklahoma, South Carolina, South Dakota, Tennessee, Vermont and Wyoming are written down by hand from each city's own pages, because no state office in any of the twenty-one publishes who
+# Oklahoma, South Carolina, South Dakota, Tennessee, Utah, Vermont and Wyoming are written down by hand from each city's own pages, because no state office in any of the twenty-two publishes who
 # sits on a city council (Alaska's list predates its October 2026 elections)
 # and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the twenty-one seats files cite,
+# parser per city). This job re-reads every page the twenty-two seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
 # Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine,
-# Wyoming, Montana, Nevada, New Mexico, Maryland, Idaho, Alabama, Missouri and
-# Colorado on 2026-11-28; a
+# Wyoming, Montana, Nevada, New Mexico, Maryland, Idaho, Alabama, Missouri,
+# Colorado and Utah on 2026-11-28; a
 # page of theirs that was read once by hand in Adam's Chrome, or rendered
 # once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
@@ -44,6 +44,7 @@ name: Watch city council pages
 #   sd/data/app/sd-city-councils.json
 #   tn/data/app/tn-city-councils.json
 #   tn/data/app/tn-special-school-boards.json
+#   ut/data/app/ut-city-councils.json
 #   vt/data/app/vt-city-councils.json
 #   wy/data/app/wy-city-councils.json
 #
@@ -51,7 +52,7 @@ name: Watch city council pages
 # its page usually means the seat changed hands, and which seat a new member
 # holds is something only a person reading the page can say, so the output is
 # a request for a person rather than a diff: it opens or updates ONE tracking
-# issue for all nine states, and closes it after a run that reads every page
+# issue for every state, and closes it after a run that reads every page
 # and finds every name and contact. A CONTACT GONE line is a contact no longer
 # on its page, and a CONTACT REFUSED line one that a link on the page now
 # contradicts; either comes off its seat until the page prints it beside the
@@ -176,6 +177,9 @@ jobs:
             echo
             echo "### Colorado"
             python3 co/scripts/build_co_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Utah"
+            python3 ut/scripts/build_ut_city_councils.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"

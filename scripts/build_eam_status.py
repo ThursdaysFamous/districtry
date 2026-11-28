@@ -3455,8 +3455,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The thirty-eight cities and metro townships of 25,000 or more name
+        # their mayor and council (ut/scripts/build_ut_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # of seventeen of the eighteen that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Utah's 41 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4433,6 +4436,11 @@ CITY_ROSTERS = {
     # 2026-11-28); Loveland's, Englewood's and Fountain's pages read once by
     # hand.
     "co": [("co/data/app/co-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 38 cities and metro townships of
+    # 25,000 or more and proved on every build
+    # (ut/scripts/build_ut_city_councils.py, 2026-11-28); Cottonwood Heights'
+    # and Taylorsville's pages read once by hand, Sandy's through its feed.
+    "ut": [("ut/data/app/ut-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5232,6 +5240,18 @@ WARD_MAPS = {
         at_large={"0831660": "Grand Junction's council candidate guidelines say its "
                              "voters elect the members for Districts A to E by the "
                              "whole city; a district member must live in the district"}),
+    # Seventeen of the eighteen Utah cities and metro townships at the floor
+    # that elect by district are drawn from the map each one, or the district
+    # that runs its elections, publishes (ut/scripts/build_ut_city_wards.py,
+    # 2026-11-28); West Valley City's map is served only from a host this
+    # project cannot read (UNDRAWN in ut/scripts/build_ut_city_councils.py).
+    # The other twenty elect every member at large.
+    "ut": dict(
+        drawn={"4967000", "4982950", "4962470", "4967440", "4955980", "4970850",
+               "4950150", "4975360", "4934970", "4953230", "4964340", "4940470",
+               "4947290", "4949710", "4916270", "4936070", "4971070"},
+        drawn_file=("ut/data/app/ut-city-wards.json", "geoid"),
+        owed={"4983470": "West Valley City"}),
 }
 
 

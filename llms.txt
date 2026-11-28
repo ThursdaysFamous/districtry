@@ -423,7 +423,7 @@ All 9 planning regions and 169 towns: unified, elementary and secondary school d
 
 All 29 counties: cities and towns, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Utah Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Utah district lookup](https://districtry.com/ut/): 13 layers, all 29 counties.
+- [Utah district lookup](https://districtry.com/ut/): 14 layers, all 29 counties.
 - [Who is my U.S. representative?](https://districtry.com/ut/congress.html)
 - [Sources & data layers](https://districtry.com/ut/sources.html)
 - [Who is my Utah legislator?](https://districtry.com/ut/state-legislature.html)
