@@ -305,6 +305,22 @@ python3 nc/scripts/build_nc_city_wards.py --check                    # a city wa
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma
 python3 sc/scripts/build_sc_city_wards.py --check                    # the same for South Carolina
 python3 tn/scripts/build_tn_city_wards.py --check                    # the same for Tennessee
+python3 ks/scripts/build_ks_city_wards.py --check                    # the same for Kansas
+python3 ne/scripts/build_ne_city_wards.py --check                    # the same for Nebraska
+python3 nd/scripts/build_nd_city_wards.py --check                    # the same for North Dakota
+python3 sd/scripts/build_sd_city_wards.py --check                    # the same for South Dakota
+python3 ak/scripts/build_ak_city_wards.py --check                    # the same for Alaska
+python3 vt/scripts/build_vt_city_wards.py --check                    # the same for Vermont
+python3 me/scripts/build_me_city_wards.py --check                    # the same for Maine
+python3 wy/scripts/build_wy_city_wards.py --check                    # the same for Wyoming
+python3 mt/scripts/build_mt_city_wards.py --check                    # the same for Montana
+python3 nv/scripts/build_nv_city_wards.py --check                    # the same for Nevada
+python3 nm/scripts/build_nm_city_wards.py --check                    # the same for New Mexico
+python3 md/scripts/build_md_city_wards.py --check                    # the same for Maryland
+python3 id/scripts/build_id_city_wards.py --check                    # the same for Idaho
+python3 al/scripts/build_al_city_wards.py --check                    # the same for Alabama
+python3 mo/scripts/build_mo_city_wards.py --check                    # the same for Missouri
+python3 co/scripts/build_co_city_wards.py --check                    # the same for Colorado
 python3 ky/scripts/build_ky_conservation_boards.py --check           # the County card's conservation board: a board for every county, every district citing a page the record read, no field the card does not show
 python3 nc/scripts/build_nc_conservation_boards.py --check           # the same for North Carolina
 python3 sc/scripts/build_sc_conservation_boards.py --check           # the same for South Carolina
@@ -340,6 +356,10 @@ python3 wv/scripts/build_wv_city_councils.py --check             # Charleston's 
 python3 ca/scripts/build_ca_county_officials.py --check         # California's boards of supervisors outside San Francisco as shipped: one record for each of the 57 counties, San Francisco left to the city's own roster, five numbered seats each, and every name a person's
 python3 tx/scripts/build_tx_county_officials.py --check         # Texas's county judges as shipped: one record for each of the 254 counties, one county judge's seat each, every name a person's, and every record carrying the directory file's address and date
 python3 tx/scripts/build_tx_county_commissioners.py --check     # Texas's county commissioners as shipped: every record a county the builder reads, four numbered seats with four different names that pass the fleet's name test, and the county's own page and read date on each
+python3 pa/scripts/build_pa_county_commissioners.py --check     # Pennsylvania's county boards on the County card: every county the layer draws, every hand-read name in its kept excerpt
+python3 fl/scripts/build_fl_county_commissioners.py --check     # the same for Florida
+python3 az/scripts/build_az_county_supervisors.py --check       # the same for Arizona's supervisors
+python3 ak/scripts/build_ak_borough_officials.py --check        # Alaska's Borough card mayor and assembly: every borough the layer draws, every hand-read name in its kept excerpt
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed
 python3 ms/scripts/build_ms_judges.py --selftest                 # the judges' parse and the change table's staleness tests, on literals
