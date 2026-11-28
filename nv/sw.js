@@ -52,6 +52,7 @@ const GEOMETRY_URLS = [
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
   "./data/app/nv-judicial-districts.json",
+  "./data/app/nv-city-wards.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -65,6 +66,7 @@ const ROSTER_URLS = [
   "./data/app/tribal-councils.json",
   "./data/app/statewide-officials.json",
   "./data/app/nv-district-judges.json",
+  "./data/app/nv-city-councils.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

@@ -2815,8 +2815,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
+        # the six cities of 25,000 or more, name their mayor and council
+        # (nv/scripts/build_nv_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the first five cities' wards.
+        # Carson City elects at large.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers("school-district-unified"),
         # Measured 2026-11-11 on TIGERweb's county subdivisions, with Illinois
         # as the control (1,411 active of 1,695): all 71 of Nevada's are census
@@ -4385,6 +4389,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 6 cities of 25,000 or more and proved
     # on every build (mt/scripts/build_mt_city_councils.py, 2026-11-28).
     "mt": [("mt/data/app/mt-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 6 cities of 25,000 or more and proved
+    # on every build (nv/scripts/build_nv_city_councils.py, 2026-11-28).
+    "nv": [("nv/data/app/nv-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5097,6 +5104,17 @@ WARD_MAPS = {
     "mt": dict(
         drawn={"3006550", "3050200", "3011397"},
         drawn_file=("mt/data/app/mt-city-wards.json", "geoid")),
+    # The wards of Las Vegas, Henderson, Reno, North Las Vegas and Sparks each
+    # elect one member, drawn from the map each city publishes, or Clark
+    # County's for North Las Vegas (nv/scripts/build_nv_city_wards.py,
+    # 2026-11-28). Carson City's charter (section 2.010) has the whole city
+    # elect every supervisor.
+    "nv": dict(
+        drawn={"3240000", "3231900", "3260600", "3251800", "3268400"},
+        drawn_file=("nv/data/app/nv-city-wards.json", "geoid"),
+        at_large={
+            "3209700": "Carson City ties four supervisor seats to its wards and "
+                       "the whole city elects each"}),
 }
 
 
