@@ -19,10 +19,13 @@ the coverage wash covers), **U.S. House** (10 districts, TIGERweb geometry joine
 public-domain unitedstates/congress-legislators roster), **Washington Senate District** and
 **Washington House District** (`wa-senate`, `wa-house`, the same 49 districts, joined to the
 Legislature's member pages), the TIGERweb fabric drawn from mirrored tile archives — **City or
-Town** (`municipality`, 281 incorporated places), **School District** (295 unified districts) and
-**ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**,
-**Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the
-Census's tribal land, joined to the Bureau of Indian Affairs' list).
+Town** (`municipality`, 281 incorporated places, its card naming the mayor and council of the 45 of
+25,000 people or more), **School District** (295 unified districts) and **ZIP Code** — three
+nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post
+Office**), **City Council District** (`city-ward`, 39 districts in 8 of the 45 cities of 25,000 or
+more, from each one's own map or its county's, joined to the City card's roster) and **Tribal
+Government** (`tribal-government`, the Census's tribal land, joined to the Bureau of Indian Affairs'
+list).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline (one ring, 39 counties inside and 15 outside anchors,
@@ -76,9 +79,31 @@ inactive status, which no Washington place carries today.
 on its elementary or secondary layers (measured 2026-11-11), so those two layers are not drawn.
 No school board member is named yet (gap `wa-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Recorded as gaps `wa-county-officials` and
-`wa-municipal-officeholders`.
+**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume
+the office is empty. Recorded as gap `wa-county-officials`; the county commissioners and councils
+elected on 3 November 2026 take office in January 2027, so the boards wait until then.
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 45 CITIES OF 25,000 PEOPLE OR MORE, AND THE CITY
+COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF EIGHT** (since 2026-11-28). No state office lists any
+city's officials, so each city's own pages are written down in
+`wa/data/source/wa-city-council-seats.json` and proved against those pages on every build by
+`wa/scripts/build_wa_city_councils.py` through `scripts/city_councils.py`: 339 seats, shipped
+network-first as `wa-city-councils.json`. Every seat says whether its district's voters or the whole
+city elect it, and the builder's docstring says what shows it for each city: RCW 35A.12.040 (a code
+city's council is elected at large unless it provides for wards), RCW 35.18.020 (in a first-class
+city with wards the ward nominates and the whole city elects unless the city limited that before
+1994), and where a page does not say, the Secretary of State's precinct results. Kennewick, Mount
+Vernon, Camas, Bellingham and Walla Walla tie seats to wards that the whole city elects. Kent's,
+Richland's, Shoreline's, Wenatchee's, Walla Walla's, Tumwater's and Spokane's sites refuse every client
+this project has, so their pages were read once by hand in Adam's Chrome and are kept as dated
+excerpts in `wa/data/source/councils/`; Everett's and Issaquah's are read with the pinned Chrome
+client, the one their hosts serve (`user-agent-measurements.json`). `wa/scripts/build_wa_city_wards.py`
+through `scripts/city_ward_maps.py` builds `wa-city-wards.json` (39 districts) from eight maps, Everett's
+from Snohomish County and Bremerton's from Kitsap County, each held to the Census outline of its city.
+Yakima and Wenatchee elect by district and are not drawn (`UNDRAWN` in the councils builder says why).
+`watch-city-council-pages.yml` re-reads the pages weekly; `WATCH.md` carries the hand-read pages,
+Bellevue's vacant seat, Redmond's two seats that fall vacant in January 2027 and the district maps.
+The rest of Washington's cities and towns stay in gap `wa-municipal-officeholders`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF 29 NATIONS AND NAMES THE COUNCILS OF 25** (`tribal-areas.json`,
 since 2026-11-12). The Census keeps 28 reservations and 22 off-reservation trust lands in
@@ -157,7 +182,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Washington (`washington`) — https://districtry.com/wa/
 - Geocoders: address Photon (Washington-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Washington-bounded, serial >=1s queue)
 - Ground truth: 47.03579,-122.90494 (The Legislative Building, Olympia, Thurston County. Measured 2026-11-11 against the shipped files: 3,815 m inside its legislative district and 13,515 m inside its congressional district and county.) → county Thurston County; us-house 10; wa-senate 22; wa-house 22; wa-superior-court Thurston County Superior Court. Negative point 48.42840,-123.36560 (Victoria, British Columbia, across the Strait of Juan de Fuca — outside Washington and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Legislative Building in Olympia returns Washington), none of the state's shipped boundary files contains it, and none of the outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.WashingtonExplorer`.
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.WashingtonExplorer`.
 - Scheduled workflows: `update-wa-congress-roster.yml` (Tue 21:23 UTC); `update-wa-legislature-roster.yml` (Thu 21:23 UTC); `wa-validate-sources.yml` (1st of month 23:37 UTC).
 - Source registry: `wa/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -222,8 +247,8 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the County, municipality and school district cards carry no roster and
-**say so on the card**. External strings always render through `sanitize()`/`textContent`.
+seat says it is vacant; the County and school district cards carry no roster, nor does the
+municipality card outside the 45 cities of 25,000 or more, and each **says so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

@@ -7,7 +7,7 @@
  },
  "subject": "every host reached by a script that sends a browser string; hosts reached only by a self-identifying caller are not in question and are not probed",
  "summary": {
-  "all-refused": 17,
+  "all-refused": 24,
   "answers-nothing": 4,
   "challenged": 2,
   "crawl-delay-too-long": 6,
@@ -19,7 +19,7 @@
   "tls-chain": 1,
   "token-ok": 256,
   "token-refused": 6,
-  "token-refused-and-stack": 54
+  "token-refused-and-stack": 56
  },
  "hosts": {
   "api.us.socrata.com": {
@@ -2839,6 +2839,41 @@
     "scripts/il_county_commissioners_scraper.py": "both"
    }
   },
+  "my.spokanecity.org": {
+   "host": "my.spokanecity.org",
+   "url": "https://my.spokanecity.org/mayor/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "challenge",
+     "note": "HTTP 200, 'Checking Your Browser' in body"
+    },
+    "stdlib+chrome": {
+     "kind": "challenge",
+     "note": "HTTP 200, 'Checking Your Browser' in body"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 1 group(s) bind this client with 0 rule(s)"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 200, 'Checking Your Browser' in body; stdlib+chrome HTTP 200, 'Checking Your Browser' in body",
+   "root": {
+    "kind": "challenge",
+    "note": "HTTP 200, 'Checking Your Browser' in body"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "myvote.wi.gov": {
    "host": "myvote.wi.gov",
    "url": "https://myvote.wi.gov/en-us/",
@@ -3283,6 +3318,8 @@
     "ms/scripts/validate_sources.py": "self",
     "mo/scripts/build_mo_city_wards.py": "self",
     "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
     "co/scripts/build_co_city_wards.py": "self",
     "co/scripts/validate_sources.py": "self",
     "md/scripts/build_md_city_wards.py": "self",
@@ -3290,6 +3327,7 @@
     "al/scripts/build_al_city_wards.py": "self",
     "al/scripts/validate_sources.py": "self",
     "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
     "ks/scripts/build_ks_city_wards.py": "self",
     "ks/scripts/validate_sources.py": "self",
     "ne/scripts/build_ne_city_wards.py": "self",
@@ -3351,6 +3389,7 @@
     "al/scripts/build_al_city_wards.py": "self",
     "al/scripts/validate_sources.py": "self",
     "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
     "ks/scripts/build_ks_city_wards.py": "self",
     "ks/scripts/validate_sources.py": "self",
     "nm/scripts/build_nm_city_wards.py": "self",
@@ -3405,6 +3444,7 @@
     "al/scripts/build_al_city_wards.py": "self",
     "al/scripts/validate_sources.py": "self",
     "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
     "nm/scripts/build_nm_city_wards.py": "self",
     "nm/scripts/validate_sources.py": "self",
     "ak/scripts/build_ak_city_wards.py": "self",
@@ -3454,9 +3494,12 @@
     "ms/scripts/validate_sources.py": "self",
     "mo/scripts/build_mo_city_wards.py": "self",
     "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
     "al/scripts/build_al_city_wards.py": "self",
     "al/scripts/validate_sources.py": "self",
     "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
     "ne/scripts/build_ne_city_wards.py": "self",
     "ne/scripts/validate_sources.py": "self"
    },
@@ -3495,11 +3538,14 @@
     "ms/scripts/validate_sources.py": "self",
     "mo/scripts/build_mo_city_wards.py": "self",
     "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
     "co/scripts/build_co_city_wards.py": "self",
     "co/scripts/validate_sources.py": "self",
     "md/scripts/build_md_city_wards.py": "self",
     "md/scripts/validate_sources.py": "self",
     "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
     "nm/scripts/build_nm_city_wards.py": "self",
     "nm/scripts/validate_sources.py": "self"
    },
@@ -3528,6 +3574,8 @@
     "mi/scripts/build_mi_bay_city_wards.py": "unknown",
     "mi/scripts/validate_sources.py": "self",
     "la/scripts/build_la_city_wards.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
     "md/scripts/build_md_city_wards.py": "self",
     "md/scripts/validate_sources.py": "self",
     "al/scripts/build_al_city_wards.py": "self",
@@ -3564,6 +3612,8 @@
     "sc/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
     "ms/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
     "al/scripts/build_al_city_wards.py": "self",
     "al/scripts/validate_sources.py": "self"
    }
@@ -3592,7 +3642,8 @@
     "sc/scripts/build_sc_city_wards.py": "self",
     "sc/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_city_wards.py": "self",
-    "ut/scripts/build_ut_city_wards.py": "self"
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -4962,6 +5013,37 @@
     "wi/scripts/wi_alderperson_scraper.py": "both"
    }
   },
+  "www.ci.tumwater.wa.us": {
+   "host": "www.ci.tumwater.wa.us",
+   "url": "https://www.ci.tumwater.wa.us/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.ci.wheatridge.co.us": {
    "host": "www.ci.wheatridge.co.us",
    "url": "https://www.ci.wheatridge.co.us/88/Mayor",
@@ -6173,6 +6255,41 @@
    },
    "measured": "2026-11-28"
   },
+  "www.everettwa.gov": {
+   "host": "www.everettwa.gov",
+   "url": "https://www.everettwa.gov/citycouncil",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 130318 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 130318 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.ewgateway.org": {
    "host": "www.ewgateway.org",
    "url": "https://www.ewgateway.org/wp-content/uploads/2026/05/2026-POD.pdf",
@@ -6951,6 +7068,37 @@
     "ia/scripts/validate_sources.py": "self"
    }
   },
+  "www.issaquahwa.gov": {
+   "host": "www.issaquahwa.gov",
+   "url": "https://www.issaquahwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 172171 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 172171 bytes",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.issda.org": {
    "host": "www.issda.org",
    "url": "https://www.issda.org/assets/Gold-Star/2025%20Sheriff%20Directory.pdf",
@@ -7217,6 +7365,37 @@
     "wi/scripts/wi_county_board_scraper.py": "both",
     "wi/scripts/wi_county_officer_contact_scraper.py": "browser"
    }
+  },
+  "www.kentwa.gov": {
+   "host": "www.kentwa.gov",
+   "url": "https://www.kentwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.kewauneeco.org": {
    "host": "www.kewauneeco.org",
@@ -8349,6 +8528,37 @@
     "wi/scripts/validate_sources.py": "both"
    }
   },
+  "www.richlandwa.gov": {
+   "host": "www.richlandwa.gov",
+   "url": "https://www.richlandwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.rockislandcountyil.gov": {
    "host": "www.rockislandcountyil.gov",
    "url": "https://www.rockislandcountyil.gov/263/County-Board",
@@ -8640,6 +8850,37 @@
     "mi/scripts/mi_municipal_parsers_browser.py": "browser"
    },
    "measured": "2026-10-01"
+  },
+  "www.shorelinewa.gov": {
+   "host": "www.shorelinewa.gov",
+   "url": "https://www.shorelinewa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.sioux-city.org": {
    "host": "www.sioux-city.org",
@@ -8979,6 +9220,41 @@
    },
    "measured": "2026-09-13"
   },
+  "www.wallawallawa.gov": {
+   "host": "www.wallawallawa.gov",
+   "url": "https://www.wallawallawa.gov/government/city-council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.wapellocounty.org": {
    "host": "www.wapellocounty.org",
    "url": "https://www.wapellocounty.org/auditor/",
@@ -9267,6 +9543,37 @@
     "ia/scripts/ia_county_auditor_scraper.py": "self"
    },
    "measured": "2026-09-13"
+  },
+  "www.wenatcheewa.gov": {
+   "host": "www.wenatcheewa.gov",
+   "url": "https://www.wenatcheewa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.westalliswi.gov": {
    "host": "www.westalliswi.gov",

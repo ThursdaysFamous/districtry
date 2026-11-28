@@ -4675,8 +4675,8 @@ function initWashingtonExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "wa-superior-court": "wau", "county": "co",
     "wa-senate": "was", "wa-house": "wah", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
+    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4684,7 @@ function initWashingtonExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["wa-senate"],
     "state-house": ["wa-house"], "trial-court-district": ["wa-superior-court"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4707,7 @@ function initWashingtonExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "wa-legislative-districts.json", "zip-index.json", "tribal-areas.json",
-    "wa-judicial-districts.json" ];
+    "wa-judicial-districts.json", "wa-city-wards.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11612,7 @@ function initWashingtonExplorer() {
     "zip-code",          // ZIP Code Tabulation Areas inside Washington, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 242 census county divisions, about 711 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "municipality",      // 281 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
+    "city-ward",         // the council districts and wards of eight cities, ranked just after City, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Washington has 50 pieces, 28 reservations and 22 pieces of off-reservation trust land, held by 29 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines. The largest are the Colville Reservation (5,658.9 km², Ferry and Okanogan counties), the Yakama Nation Reservation (5,579.8 km², 5,028.4 km² of it in Yakima County and most of the rest in Klickitat), the Quinault Reservation (839.3 km², Grays Harbor and Jefferson counties) and the Spokane Reservation (648.5 km², Stevens and Lincoln counties); the smallest is the Swinomish Off-Reservation Trust Land (0.0006 km², Skagit County). Every piece lies wholly in Washington but one: 43.353 km² of the Umatilla Off-Reservation Trust Land, in Columbia and Walla Walla counties, is 71.4% of a trust land whose nation is seated in Pendleton, Oregon. The Census draws tribal districts on the Tulalip Tribes' land alone. Ranked after municipalities and before the point layers, as Texas's and Louisiana's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on most of this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16815,9 +16816,25 @@ function initWashingtonExplorer() {
    * and everywhere else the county is the local government, with a tribal
    * nation's own government on its land as well.
    *
-   * NO OFFICEHOLDER YET. No statewide roster of Washington's mayors and
-   * council members has been read, so the card names no one rather than
-   * guessing. Recorded as gap wa-municipal-officeholders.
+   * THE FORTY-FIVE CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND
+   * COUNCIL (Seattle, Spokane, Tacoma, Vancouver, Bellevue, Kent, Everett,
+   * Renton, Spokane Valley, Federal Way, Yakima, Kirkland, Bellingham,
+   * Auburn, Kennewick, Pasco, Marysville, Redmond, Sammamish, Lakewood,
+   * Richland, Shoreline, Olympia, Lacey, Burien, Bothell, Edmonds, Puyallup,
+   * Bremerton, Lynnwood, Issaquah, Longview, Lake Stevens, Wenatchee, Mount
+   * Vernon, University Place, Walla Walla, Pullman, Des Moines, Maple
+   * Valley, SeaTac, Camas, Mercer Island, Moses Lake and Tumwater), written
+   * down from each one's own pages and proved against those pages on every
+   * build (wa/scripts/build_wa_city_councils.py through
+   * scripts/city_councils.py; data/app/wa-city-councils.json, a roster, so
+   * network-first). Every seat says whether its district's own voters or the
+   * whole city elect it; the builder says what shows it for each city. Eight
+   * cities' districts are drawn on the City Council District layer (5b
+   * below); Yakima and Wenatchee elect by district with no map this app can
+   * read.
+   *
+   * Washington's other cities and towns name nobody: the card names no one
+   * rather than guessing. Recorded as gap wa-municipal-officeholders.
    * ---------- */
   var loadPlaces = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 4,
@@ -16826,6 +16843,123 @@ function initWashingtonExplorer() {
     city: "Incorporated city — a general-purpose local government over this point, alongside the county.",
     town: "Incorporated town — a general-purpose local government over this point, alongside the county."
   };
+  // The mayor and council of each city of 25,000 people or more, keyed by
+  // the city's Census id; every seat says who elects it and which page
+  // names it.
+  var loadWaCityCouncils = makeCached(function () {
+    return fetchJSONWithRetry("data/app/wa-city-councils.json", {}, 2);
+  });
+  // "Ward 3", or, for a ward a city names, "Northeast Ward"
+  function waWardName(council, ward) {
+    var word = String(council.wardWord || "Ward"), w = String(ward);
+    return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+  }
+  // The seat as its body names its members: "Mayor", "Council President",
+  // "Councilmember, District 1", "Council, Ward 3"
+  function waSeatBadge(seat) {
+    var role = String(seat.role);
+    if (role === "Mayor" || role === "Vice Mayor") return role;
+    // Spokane's Council President is a seat of its own, elected by the whole
+    // city
+    if (String(seat.seat) === "Council President") return "Council President";
+    return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+  }
+  // Who elects the seat, unless its own label already says so.
+  function waSeatElectedBy(council, seat) {
+    if (/at large/i.test(String(seat.seat))) return null;
+    // a vice mayor holds a ward seat; the council chose the title
+    if (seat.byWard && seat.ward != null) {
+      return (seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+        waWardName(council, seat.ward);
+    }
+    return "elected by the whole city";
+  }
+  // A named seat and a seat the city says is to be filled each get a row; a
+  // seat no page names is said once, below the rows.
+  function waCouncilPeople(council, seats) {
+    var out = [];
+    seats.forEach(function (seat) {
+      if (seat.unnamed) return;
+      var by = waSeatElectedBy(council, seat);
+      out.push(seat.vacant ? {
+        name: "Vacant",
+        badge: waSeatBadge(seat),
+        note: ["the city's own page says this seat is to be filled", by].filter(Boolean).join(" · ")
+      } : {
+        name: String(seat.name),
+        badge: waSeatBadge(seat),
+        note: by,
+        phone: seat.phone,
+        phonesExtra: seat.phonesExtra,
+        email: seat.email
+      });
+    });
+    return out;
+  }
+  // Below the names: any seat no page names, how the seats are elected,
+  // where the names come from and when they were read (each city's names are
+  // dated by the oldest read of its pages), and, for a city that elects by
+  // ward, which layer draws its wards or that they are not drawn.
+  function waCouncilAfter(council, seats) {
+    var rows = [];
+    var read = council.read ? statewideDate(council.read) : null;
+    var byHand = council.readByHand
+      ? " The city's website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+      : "";
+    var unnamed = seats.filter(function (s) { return s.unnamed; });
+    var none = unnamed.length === seats.length;
+    if (unnamed.length) {
+      rows.push({
+        label: none ? "Who holds the seats" : "Seats not named",
+        value: String(unnamed[0].unnamed) + (none
+          ? (read ? " Read on " + read + "." : "") + byHand
+          : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+      });
+    }
+    rows.push({ label: "How the seats are elected", value: String(council.how) });
+    if (!none) {
+      rows.push({
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") +
+          (read ? " Read on " + read + "." : "") + byHand +
+          " If a seat has changed hands since, the city's own website or clerk says who holds it now."
+      });
+    }
+    var word = String(council.wardWord || "Ward").toLowerCase();
+    if (council.wardsDrawn === false) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "This app does not draw " + String(council.name) + "'s " + word +
+          "s yet, so it cannot say which " + word + " this point is in. The city's own " +
+          word + " map shows it."
+      });
+    } else if (seats.some(function (s) { return s.byWard; })) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "The City Council District layer draws " + String(council.name) + "'s " + word +
+          "s and names the member for this point's " + word + "."
+      });
+    }
+    return rows;
+  }
+  function waCouncilLink(council) {
+    // the council's own page where the names come from several pages
+    if (council && council.page) {
+      return { label: String(council.name) + "'s " + String(council.body), url: String(council.page) };
+    }
+    var seats = (council && council.seats) || [];
+    for (var i = 0; i < seats.length; i++) {
+      if (seats[i].role !== "Mayor" && seats[i].sourceUrl) {
+        return {
+          label: council.note ? "The page these names come from"
+            : String(council.name) + "'s " + String(council.body),
+          url: String(seats[i].sourceUrl)
+        };
+      }
+    }
+    return null;
+  }
 
   registerLayer({
     id: "municipality",
@@ -16856,15 +16990,26 @@ function initWashingtonExplorer() {
         var props = feature.properties || {};
         var name = findPropCI(props, ["name"]);
         var base = findPropCI(props, ["basename"]);
-        return {
+        var result = {
           seq: seq,
           name: name,
           // NAME minus BASENAME, so the type can never contradict the name
           // above it
           kind: subdivisionKind(name, base),
           inactive: String(findPropCI(props, ["funcstat"]) || "") === "I",
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        // A roster that fails to load leaves the city card standing and says
+        // so, rather than taking the boundary answer down with it.
+        return loadWaCityCouncils().then(function (roster) {
+          result.council = (roster && result.geoid != null)
+            ? roster[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -16884,14 +17029,153 @@ function initWashingtonExplorer() {
       } else if (result.kind && WA_PLACE_KINDS.hasOwnProperty(result.kind)) {
         rows.push({ label: "Type", value: WA_PLACE_KINDS[result.kind] });
       }
+      var council = result.council;
+      if (!council) {
+        rows.push(result.rosterFailed ? {
+          label: "Your mayor and council",
+          value: "The list of mayors and councils did not load, so no name is shown. " +
+            "This city or town's own website names its officials."
+        } : {
+          label: "Your mayor and council",
+          value: "Not named here. This app names the mayor and council of Washington's 45 " +
+            "cities of 25,000 people or more, from each one's own website, and this " +
+            "city or town is not one of them. Its own website is the current source."
+        });
+      }
+      wrap.appendChild(renderFieldStack(rows));
+      if (council) {
+        // Card convention: identity -> officeholders. Each seat names who
+        // elects it, its district's own voters or the whole city.
+        var seats = council.seats || [];
+        var people = waCouncilPeople(council, seats);
+        if (people.length) wrap.appendChild(renderPersonRows(people));
+        wrap.appendChild(renderFieldStack(waCouncilAfter(council, seats)));
+      }
+      return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? waCouncilLink(result.council) : null;
+    }
+  });
+
+  /* ---------- 5b. City Council District ----------
+   * The council districts and wards of eight of Washington's cities of
+   * 25,000 or more (Seattle, Tacoma, Everett, Pasco, Puyallup, Bremerton,
+   * Spokane and Pullman), read from the map each city, or for Everett and
+   * Bremerton the county that runs its elections, publishes, because no
+   * state office publishes one. Yakima and Wenatchee elect by district and
+   * this app has no map of either it can read; Kennewick, Mount Vernon,
+   * Camas, Bellingham and Walla Walla tie seats to wards but elect them
+   * citywide, so they are not drawn; the other thirty cities elect every
+   * member at large. Pre-built by wa/scripts/build_wa_city_wards.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its city, so a click is answered in the browser and no point is sent
+   * anywhere. Each district's card says whose map it is drawn from, and that
+   * it is drawn here to within 4 metres. Ground a city has added since its
+   * map was drawn can be in no district here.
+   *
+   * The members are the council roster the City card reads
+   * (data/app/wa-city-councils.json): the seats each district's own voters
+   * elect, proved on the city's own page when the roster was built;
+   * wa/scripts/build_wa_city_councils.py --check holds every drawn district
+   * to a seat its voters elect.
+   * ---------- */
+  var loadWaCityWards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/wa-city-wards.json", {}, 2);
+  });
+  // "the mayor", "the mayor and 2 members at large": the seats the whole
+  // city elects
+  function waWholeCity(seats) {
+    var parts = [];
+    // a seat no page names is not one the City card names
+    var mayor = seats.some(function (s) { return s.role === "Mayor" && !s.byWard && !s.unnamed; });
+    var atLarge = seats.filter(function (s) { return !s.byWard && s.role !== "Mayor" && !s.unnamed; }).length;
+    if (mayor) parts.push("the mayor");
+    if (atLarge) parts.push(atLarge === 1 ? "one member at large" : atLarge + " members at large");
+    if (!parts.length) return null;
+    var text = parts.join(" and ");
+    return text.charAt(0).toUpperCase() + text.slice(1) + ". The City card names " +
+      (parts.length > 1 ? "them." : mayor ? "the mayor." : atLarge === 1 ? "that member." : "them.");
+  }
+
+  registerLayer({
+    id: "city-ward",
+    group: "political",
+    label: "City Council District",
+    coverage: inWashington,
+    emptyNote: "This point is not in a council district this map draws. It draws the " +
+      "districts and wards of 8 Washington cities: Seattle, Tacoma, Everett, Pasco, " +
+      "Puyallup, Bremerton, Spokane and Pullman. The City card names the mayor and " +
+      "council of all 45 Washington cities of 25,000 people or more. Ground a city has " +
+      "added since its map was drawn can be in no district here.",
+    overlay: {
+      load: loadWaCityWards,
+      // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+      style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadWaCityWards, point).then(function (feature) {
+        if (!feature) return null;
+        var result = { seq: seq, props: feature.properties || {}, council: null };
+        // the roster failing is not this layer failing: the district still
+        // answers, and the card says the names did not load
+        return loadWaCityCouncils().then(function (roster) {
+          result.council = roster ? roster[String(result.props.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    render: function (result) {
+      var p = result.props;
+      var council = result.council;
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: String(p.label),
+        note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+      }));
+      // Card convention: identity -> officeholder. The member this
+      // district's own voters elect; the seats the whole city elects are
+      // named on the City card.
+      var seats = (council && council.seats) || [];
+      var mine = seats.filter(function (s) {
+        return s.byWard && s.ward != null && String(s.ward) === String(p.ward);
+      });
+      var people = council ? waCouncilPeople(council, mine) : [];
+      if (people.length) wrap.appendChild(renderPersonRows(people));
+      var rows = [];
+      if (result.rosterFailed) {
+        rows.push({
+          label: "Council member",
+          value: "The list of council members did not load, so no name is shown."
+        });
+      }
+      if (council) {
+        var unnamed = mine.filter(function (s) { return s.unnamed; });
+        if (unnamed.length) {
+          rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+        }
+        var whole = waWholeCity(seats);
+        if (whole) rows.push({ label: "Elected by the whole city", value: whole });
+        rows.push({ label: "How the seats are elected", value: String(council.how) });
+      }
       rows.push({
-        label: "Your mayor and council",
-        value: "Not named here. No statewide list of Washington's mayors and " +
-          "council members has been read for this app, and it does not guess " +
-          "in the meantime, so this place's own website is the current source."
+        label: "How this line is drawn",
+        value: "Drawn from " + String(p.drawnFrom || "the map its city publishes") +
+          ". The lines are drawn here to within 4 metres; for a definitive " +
+          "answer, ask the city clerk."
       });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? waCouncilLink(result.council) : null;
     }
   });
 
@@ -19321,7 +19605,7 @@ function initWashingtonExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "wa-senate", "wa-house", "wa-superior-court",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};

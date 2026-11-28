@@ -336,15 +336,61 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Washington's mayors and council members has been read for this app, so the card names no one rather than guessing. Recorded as gap wa-municipal-officeholders.",
+        "people": "In Washington's forty-five cities of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by wa/scripts/build_wa_city_councils.py, which fails when a name is no longer on the page it cites (wa/data/app/wa-city-councils.json, 339 seats read 2026-11-28; the pages of Kent, Richland, Shoreline, Wenatchee, Walla Walla, Tumwater and Spokane refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of eight of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap wa-municipal-officeholders.",
         "applies": "Washington — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 10,
+      "rank_note": "the council districts and wards of eight cities, ranked just after City, which they divide, so a district draws on top of its city",
+      "source": {
+        "answers": "The council district or ward containing the point in Seattle, Tacoma, Everett, Pasco, Puyallup, Bremerton, Spokane or Pullman, and the member or members its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Seattle — Seattle_City_Council_Districts_including_Water, layer 1 in the city's own ArcGIS Online organisation, last edited 30 September 2026: 7 council districts, read 2026-11-28. The city's land-only layer of the same districts leaves 1,328 people of 2020 in no district; this one leaves none.",
+            "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_City_Council_Districts_including_Water/FeatureServer/1"
+          },
+          {
+            "label": "City of Tacoma — City_Council_Districts, layer 0 in the city's own ArcGIS Online organisation, last edited 28 November 2026, which also names each district's council member: 5 council districts, read 2026-11-28.",
+            "url": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/City_Council_Districts/FeatureServer/0"
+          },
+          {
+            "label": "Snohomish County — Everett_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs Everett's elections), last edited 12 May 2025: 5 council districts, read 2026-11-28.",
+            "url": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Everett_City_Council_Districts/FeatureServer/0"
+          },
+          {
+            "label": "City of Pasco — Council_Districts, layer 11 on the city's own map server, which the city's City Council Map and Council District Lookup draw: the 6 council districts (its record for the at-large seat is left out), read 2026-11-28.",
+            "url": "https://gis.pasco-wa.gov/gs/rest/services/Citybase_Published_Layers/Council_Districts/FeatureServer/11"
+          },
+          {
+            "label": "City of Puyallup — P_Council, layer 0 in the city's own ArcGIS Online organisation, last edited 21 June 2022: 3 council districts, read 2026-11-28.",
+            "url": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/P_Council/FeatureServer/0"
+          },
+          {
+            "label": "Kitsap County — City_Council_Outlines, layer 0 in the county's ArcGIS Online organisation (the county runs Bremerton's elections), last edited 26 November 2025, whose seven Bremerton records are read: 7 council districts, read 2026-11-28.",
+            "url": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/City_Council_Outlines/FeatureServer/0"
+          },
+          {
+            "label": "City of Spokane — City_Council, layer 2 in the city's own ArcGIS Online organisation, last edited 10 November 2026, which also names each district's two members and cites Ordinance C34800: 3 council districts, read 2026-11-28.",
+            "url": "https://services.arcgis.com/3PDwyTturHqnGCu0/arcgis/rest/services/City_Council/FeatureServer/2"
+          },
+          {
+            "label": "City of Pullman — Council_Wards, layer 12 in the city's own ArcGIS Online organisation, last edited 25 November 2026: 3 council wards, read 2026-11-28.",
+            "url": "https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Council_Wards/FeatureServer/12"
+          }
+        ],
+        "people": "The member or members each district elects, from the same roster the City card reads (wa/data/app/wa-city-councils.json), written down from each city's own pages and proved against them by wa/scripts/build_wa_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+        "applies": "The eight cities above. Yakima and Wenatchee also elect by district, and this app has no map of either it can read; Kennewick, Mount Vernon, Camas, Bellingham and Walla Walla tie seats to wards and elect them citywide; the other thirty cities of 25,000 or more elect every member at large."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "Tribal land — Washington has 50 pieces, 28 reservations and 22 pieces of off-reservation trust land, held by 29 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines. The largest are the Colville Reservation (5,658.9 km², Ferry and Okanogan counties), the Yakama Nation Reservation (5,579.8 km², 5,028.4 km² of it in Yakima County and most of the rest in Klickitat), the Quinault Reservation (839.3 km², Grays Harbor and Jefferson counties) and the Spokane Reservation (648.5 km², Stevens and Lincoln counties); the smallest is the Swinomish Off-Reservation Trust Land (0.0006 km², Skagit County). Every piece lies wholly in Washington but one: 43.353 km² of the Umatilla Off-Reservation Trust Land, in Columbia and Walla Walla counties, is 71.4% of a trust land whose nation is seated in Pendleton, Oregon. The Census draws tribal districts on the Tulalip Tribes' land alone. Ranked after municipalities and before the point layers, as Texas's and Louisiana's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on most of this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Washington has 50 such areas, held by 29 nations, 28 of them seated in Washington and one, the Confederated Tribes of the Umatilla Indian Reservation, in Oregon.",
@@ -362,7 +408,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -380,7 +426,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -398,7 +444,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -493,6 +539,12 @@
         "min_features": 32,
         "max_features": 32,
         "note": "The 32 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in wa/data/source/courts/wa-courts.txt."
+      },
+      {
+        "file": "wa-city-wards.json",
+        "min_features": 39,
+        "max_features": 39,
+        "note": "The council districts and wards of eight cities (39 in all), pre-built by wa/scripts/build_wa_city_wards.py through scripts/city_ward_maps.py from the map each one, or the county that runs its elections, publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -530,11 +582,16 @@
         "file": "wa-district-judges.json",
         "min_keys": 32,
         "note": "The judges of each of the 32 court districts, keyed by district, 205 seats read 2026-11-27 from the state's own court website into wa/data/source/courts/wa-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "wa-city-councils.json",
+        "min_keys": 45,
+        "note": "The mayor and council of each of Washington's forty-five cities of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by wa/scripts/build_wa_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the seven hand-read cities by wa/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-wa-shell-v6",
+    "cache_name": "districtry-wa-shell-v7",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

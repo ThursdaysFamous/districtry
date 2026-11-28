@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "wa-senate", "wa-house", "wa-superior-cou
 const EXPECT_DISTRICT = { "county": "Thurston County", "us-house": "10", "wa-senate": "22", "wa-house": "22", "wa-superior-court": "Thurston County Superior Court" };
 const NEGATIVE_POINT = "48.42840,-123.36560"; // Victoria, British Columbia, across the Strait of Juan de Fuca — outside Washington and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Legislative Building in Olympia returns Washington), none of the state's shipped boundary files contains it, and none of the outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Washington";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 14;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "WashingtonExplorer";
@@ -866,16 +866,18 @@ try {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "5351300", NAME: "Olympia city", BASENAME: "Olympia", STATE: "53", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Olympia city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL],
-        reject: [/inactive government/]
+        want: [/Olympia city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council, Position 2/, /elected by the whole city/, /How the seats are elected/],
+        reject: [/inactive government/, LOCAL]
       },
       {
         // Lamont town, Whitman County: TIGERweb's own record, 2026-11-11
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "5338215", NAME: "Lamont town", BASENAME: "Lamont", STATE: "53", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Lamont town/, /Incorporated town — a general-purpose local government/, LOCAL],
-        reject: [/Incorporated city/]
+        want: [/Lamont town/, /Incorporated town — a general-purpose local government/, LOCAL,
+          /Washington's 45\s+cities of 25,000 people or more/],
+        reject: [/Incorporated city/, /How the seats are elected/]
       },
       {
         name: "an inactive town says the county governs there",
@@ -1232,6 +1234,120 @@ try {
         propsAt(areas, POINT).length === 0 &&
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("50 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
+    }
+  }
+  // 11. THE 45 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND
+  //     COUNCIL, AND EIGHT CITIES' COUNCIL DISTRICTS ARE DRAWN
+  //     (wa-city-councils.json and wa-city-wards.json, since 2026-11-28).
+  //     The district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each city point is the
+  //     Census's internal point of the place (TIGERweb, read 2026-11-28, each
+  //     inside the Census outline of its city); each district point is the
+  //     one wa/scripts/build_wa_city_wards.py holds more than 400 m inside
+  //     its district.
+  //       - The City card at the Legislative Building names Olympia's mayor
+  //         and all 6 members, elected by the whole city, and says nothing
+  //         about districts; in Seattle it names all 10 and says the City
+  //         Council District layer draws its districts; in Kent it names all
+  //         8 and says the page was read once by hand; in Yakima it names all
+  //         7 and says its districts are not drawn; in Kennewick, whose ward
+  //         seats the whole city elects, it says so and nothing about
+  //         districts; in Bellevue it shows the vacant seat as vacant.
+  //       - The district card in each of the eight drawn cities names the
+  //         district's own member or members alone and says what the whole
+  //         city elects.
+  //       - In Olympia and in the Okanogan Highlands no district is drawn,
+  //         and the card says which cities it draws.
+  {
+    const wards = shipped("wa-city-wards.json");
+    const councils = shipped("wa-city-councils.json");
+    const SEATTLE = "47.61934,-122.35154";
+    const KENT = "47.39001,-122.21353";
+    const YAKIMA = "46.59094,-120.54940";
+    const KENNEWICK = "46.19762,-119.17592";
+    const BELLEVUE = "47.59742,-122.15747";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "5351300", word: "Olympia", count: 7,
+        want: [/Council, Position 2/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which district/, /Which ward/, /Not named here/] },
+      { point: SEATTLE, geoid: "5363000", word: "Seattle", count: 10,
+        want: [/The City Council District layer draws Seattle's districts/, /Council, District 7/,
+          /elected by District 7/, /Council, Position 8/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: KENT, geoid: "5335415", word: "Kent", count: 8,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: YAKIMA, geoid: "5380010", word: "Yakima", count: 7,
+        want: [/This app does not draw Yakima's districts yet/, /Council, District 1/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: KENNEWICK, geoid: "5335275", word: "Kennewick", count: 7,
+        want: [/Council, Ward 2/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which ward/, /Not named here/] },
+      { point: BELLEVUE, geoid: "5305210", word: "Bellevue", count: 6,
+        want: [/Vacant/, /the city's own page says this seat is to be filled/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const MAYOR_AND = (n) => `The mayor and ${n} members at large. The City card names them.`;
+    const cases = [
+      { point: "47.63020,-122.36361", geoid: "5363000", label: "District 7", word: "Seattle", whole: MAYOR_AND(2) },
+      { point: "47.18859,-122.46300", geoid: "5370000", label: "District 5", word: "Tacoma", whole: MAYOR_AND(3) },
+      { point: "47.90718,-122.21694", geoid: "5322640", label: "District 5", word: "Everett", whole: MAYOR_AND(2) },
+      { point: "46.23627,-119.10700", geoid: "5353545", label: "District 6", word: "Pasco", whole: "One member at large. The City card names that member." },
+      { point: "47.16556,-122.26682", geoid: "5356695", label: "District 3", word: "Puyallup", whole: "One member at large. The City card names that member." },
+      { point: "47.52897,-122.74112", geoid: "5307695", label: "District 7", word: "Bremerton", whole: "The mayor. The City card names the mayor." },
+      { point: "47.70461,-117.45264", geoid: "5367000", label: "District 3", word: "Spokane", whole: "The mayor and one member at large. The City card names them." },
+      { point: "46.72722,-117.15324", geoid: "5356625", label: "Ward 3", word: "Pullman", whole: "The mayor and one member at large. The City card names them." }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length >= 1 && own.length === mine.length &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(c.whole) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Olympia", POINT], ["the Okanogan Highlands", "48.80000,-119.00000"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /8 Washington cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
     }
   }
 } finally {

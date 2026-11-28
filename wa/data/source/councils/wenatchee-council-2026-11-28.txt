@@ -1,0 +1,55 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.wenatcheewa.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). Two pages, each under its own address, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members
+
+The Wenatchee City Council is comprised of the following seven members:
+
+District 1
+Jose Luis Cuevas (2027)
+(509) 881-1256
+Email Jose
+
+District 2
+Doug Miller (2029)
+(509) 679-4805
+Email Doug
+I am pleased to continue my service to our community, as I begin a new term as your City Council member.
+
+District 3
+Top Rojanasthien (2029)
+(509) 670-6750
+Email Top
+In 2021, he was elected to serve as Wenatchee City Council Member for District 3.
+
+District 4
+Travis Hornby (2027)
+(509) 429-5729 (c)
+Email Travis
+
+District 5
+Charlie Atkinson (2027)
+(509) 888-6270
+Email Charlie
+
+At-Large "A"
+Linda Herald (2027)
+(509) 670-0309
+Email Linda
+
+At-Large "B"
+Mayra Navarro Gomez (2029)
+(509) 423-3916
+Email Mayra
+
+[Each "Email" link opens the city's web form, not a mail address; no address is printed.]
+
+
+https://www.wenatcheewa.gov/government/mayor-s-office/meet-the-mayor
+
+Mayor Mike Poirier
+
+City of Wenatchee Mayor's Office
+(509) 888-6204
+Email the Mayor
+
+Mike Poirier was elected Mayor of the City of Wenatchee in the 2023 general election. He began his term as Mayor on January 1, 2024. He previously served on the Wenatchee City Council from 2016-2019 and 2022-2023.

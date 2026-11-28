@@ -1,0 +1,149 @@
+{
+ "districts_per_geoid": {
+  "5307695": 7,
+  "5322640": 5,
+  "5353545": 6,
+  "5356625": 3,
+  "5356695": 3,
+  "5363000": 7,
+  "5367000": 3,
+  "5370000": 5
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 39,
+  "sha256": "1987af18de822a279d3c09302e39214981abbf3cc9223edc82dab7a311f13844"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "f0934a6a2bb475f692c19656ff580a91eea06f8e4280ade97a289f8afab3ca6a",
+ "sources": {
+  "5307695": {
+   "city": "Bremerton",
+   "covers_place_pct": 99.8,
+   "field": "COUNCIL_DISTRICT",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "743c9a517c1f02a790b2a484390dfc9b449a0dacfd7bc9cf13dbe7da9bc2814a"
+   },
+   "item": "1750631eb7e04f0dbde2fbcc0675c383",
+   "layer": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/City_Council_Outlines/FeatureServer/0",
+   "layer_edited": "2025-11-26T23:00:03Z",
+   "outside_place_pct": 1.4,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "DISTRICT='Bremerton'"
+  },
+  "5322640": {
+   "city": "Everett",
+   "covers_place_pct": 71.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "0f68a81da78a43627b4875ce9986b3544d9fa84e242eb0fe9fe591f8a9583f4a"
+   },
+   "item": "386b8852430b4fcb8894b42311338dcf",
+   "layer": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Everett_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2025-05-12T21:06:36Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "5353545": {
+   "city": "Pasco",
+   "covers_place_pct": 99.8,
+   "field": "Council_District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "f67a0dd245f43e11b88506c3b3f6a0e58d9da25f95eeb63d5168976a6a26551e"
+   },
+   "item": "cce46b147fb64d9aad766b5eae9ce6b3",
+   "layer": "https://gis.pasco-wa.gov/gs/rest/services/Citybase_Published_Layers/Council_Districts/FeatureServer/11",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "Council_District IN ('1','2','3','4','5','6')"
+  },
+  "5356625": {
+   "city": "Pullman",
+   "covers_place_pct": 99.2,
+   "field": "Name",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "49a7844ab22b6505ea23f8872fa161abe1a0a599d150085f1b714018dbe4959e"
+   },
+   "item": "099d9d70f6614075bb19e6e3e900d09c",
+   "layer": "https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Council_Wards/FeatureServer/12",
+   "layer_edited": "2026-11-25T10:22:51Z",
+   "outside_place_pct": 1.1,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "5356695": {
+   "city": "Puyallup",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "eb923ba8104b77751c3b07783e7576dffd0f54d4f90d2cd6d7b3409ba44c0fef"
+   },
+   "item": "4c52f601021e40c680355859f854a275",
+   "layer": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/P_Council/FeatureServer/0",
+   "layer_edited": "2022-06-21T16:14:58Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "5363000": {
+   "city": "Seattle",
+   "covers_place_pct": 74.8,
+   "field": "C_DISTRICT",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "94bf9a38da5ad2f0be01f184bd91bbe795714088705e859b5ec0bac846435806"
+   },
+   "item": "d814188c70264f4a8359d9b28944eb33",
+   "layer": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_City_Council_Districts_including_Water/FeatureServer/1",
+   "layer_edited": "2026-09-30T00:33:28Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "5367000": {
+   "city": "Spokane",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "7e88c592f304c0b792b4cb182c8f929a9ed241560bd979f5de3d0d4d0173973e"
+   },
+   "item": "88156c51b42f490582e5965159c56664",
+   "layer": "https://services.arcgis.com/3PDwyTturHqnGCu0/arcgis/rest/services/City_Council/FeatureServer/2",
+   "layer_edited": "2026-11-10T21:49:46Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "5370000": {
+   "city": "Tacoma",
+   "covers_place_pct": 99.0,
+   "field": "district",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "20e3a0748635a4a579e5aef0add0971e321a30a5382fbe267cdc1dd6789049e8"
+   },
+   "item": "d9d5866a046c4e31be5f003c25ce3988",
+   "layer": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-11-28T12:11:38Z",
+   "outside_place_pct": 2.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

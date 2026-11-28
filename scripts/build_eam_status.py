@@ -3136,8 +3136,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The forty-five cities of 25,000 or more name their mayor and council
+        # (wa/scripts/build_wa_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the districts of eight of the ten
+        # whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         # TIGER carries Washington's 295 school districts as unified districts
         # and nothing on its elementary or secondary layers (measured 2026-11-11).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4441,6 +4444,11 @@ CITY_ROSTERS = {
     # (ut/scripts/build_ut_city_councils.py, 2026-11-28); Cottonwood Heights'
     # and Taylorsville's pages read once by hand, Sandy's through its feed.
     "ut": [("ut/data/app/ut-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 45 cities of 25,000 or more and
+    # proved on every build (wa/scripts/build_wa_city_councils.py,
+    # 2026-11-28); Kent's, Richland's, Shoreline's, Wenatchee's, Walla
+    # Walla's, Tumwater's and Spokane's pages read once by hand.
+    "wa": [("wa/data/app/wa-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -4879,6 +4887,12 @@ def elects_by_ward(record):
 # `at_large` are units the sweep finds whose district seats are elected by the
 # whole city, with the reason. A unit the sweep finds in none of the three FAILS
 # the build, and so does an entry the sweep no longer finds.
+# Kennewick, Mount Vernon, Camas, Bellingham and Walla Walla tie council seats
+# to wards (wa/scripts/build_wa_city_councils.py, 2026-11-28).
+WA_WARDS_CITYWIDE = ("the Secretary of State's precinct results for the general elections "
+                     "of 7 November 2023 and 4 November 2025 put each of its ward contests "
+                     "on the ballot in every precinct of the city, so the whole city elects "
+                     "each ward seat, as RCW 35.18.020 allows")
 WARD_MAPS = {
     "il": dict(
         drawn={"1701114", "1703012", "1704845", "1705092", "1705573",
@@ -5252,6 +5266,21 @@ WARD_MAPS = {
                "4947290", "4949710", "4916270", "4936070", "4971070"},
         drawn_file=("ut/data/app/ut-city-wards.json", "geoid"),
         owed={"4983470": "West Valley City"}),
+    # Eight of the ten Washington cities at the floor whose seats a district's
+    # own voters elect are drawn from the map each one, or the county that
+    # runs its elections, publishes (wa/scripts/build_wa_city_wards.py,
+    # 2026-11-28); Yakima's map is served only from a host whose robots.txt
+    # disallows every reader, and Wenatchee publishes none this project found
+    # (UNDRAWN in wa/scripts/build_wa_city_councils.py). Five more tie seats
+    # to wards that the whole city elects, and the other thirty elect every
+    # member at large.
+    "wa": dict(
+        drawn={"5363000", "5370000", "5322640", "5353545", "5356695", "5307695",
+               "5367000", "5356625"},
+        drawn_file=("wa/data/app/wa-city-wards.json", "geoid"),
+        owed={"5380010": "Yakima", "5377105": "Wenatchee"},
+        at_large={g: WA_WARDS_CITYWIDE for g in ("5335275", "5347560", "5309480",
+                                                   "5305280", "5375775")}),
 }
 
 

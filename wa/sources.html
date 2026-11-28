@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">14 layers — 6 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,24 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">wa-house-members.json, rebuilt weekly by CI from the Legislature's own site (leg.wa.gov): both representatives of each district, Position 1 and Position 2, with each one's party from the Legislature's list of members and Olympia office and telephone from the member's own page. A district the list shows with fewer than two members is shipped with the members it lists and the date it was read, and the card says the other seat is not listed.</td>
                 <td data-label="Where it applies">Washington — statewide, all 49 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district or ward containing the point in Seattle, Tacoma, Everett, Pasco, Puyallup, Bremerton, Spokane or Pullman, and the member or members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_City_Council_Districts_including_Water/FeatureServer/1" target="_blank" rel="noopener">City of Seattle — Seattle_City_Council_Districts_including_Water, layer 1 in the city's own ArcGIS Online organisation, last edited 30 September 2026: 7 council districts, read 2026-11-28. The city's land-only layer of the same districts leaves 1,328 people of 2020 in no district; this one leaves none.</a></li>
+                    <li><a href="https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Tacoma — City_Council_Districts, layer 0 in the city's own ArcGIS Online organisation, last edited 28 November 2026, which also names each district's council member: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Everett_City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">Snohomish County — Everett_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs Everett's elections), last edited 12 May 2025: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.pasco-wa.gov/gs/rest/services/Citybase_Published_Layers/Council_Districts/FeatureServer/11" target="_blank" rel="noopener">City of Pasco — Council_Districts, layer 11 on the city's own map server, which the city's City Council Map and Council District Lookup draw: the 6 council districts (its record for the at-large seat is left out), read 2026-11-28.</a></li>
+                    <li><a href="https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/P_Council/FeatureServer/0" target="_blank" rel="noopener">City of Puyallup — P_Council, layer 0 in the city's own ArcGIS Online organisation, last edited 21 June 2022: 3 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/City_Council_Outlines/FeatureServer/0" target="_blank" rel="noopener">Kitsap County — City_Council_Outlines, layer 0 in the county's ArcGIS Online organisation (the county runs Bremerton's elections), last edited 26 November 2025, whose seven Bremerton records are read: 7 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/3PDwyTturHqnGCu0/arcgis/rest/services/City_Council/FeatureServer/2" target="_blank" rel="noopener">City of Spokane — City_Council, layer 2 in the city's own ArcGIS Online organisation, last edited 10 November 2026, which also names each district's two members and cites Ordinance C34800: 3 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Council_Wards/FeatureServer/12" target="_blank" rel="noopener">City of Pullman — Council_Wards, layer 12 in the city's own ArcGIS Online organisation, last edited 25 November 2026: 3 council wards, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member or members each district elects, from the same roster the City card reads (wa/data/app/wa-city-councils.json), written down from each city's own pages and proved against them by wa/scripts/build_wa_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The eight cities above. Yakima and Wenatchee also elect by district, and this app has no map of either it can read; Kennewick, Mount Vernon, Camas, Bellingham and Walla Walla tie seats to wards and elect them citywide; the other thirty cities of 25,000 or more elect every member at large.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1366,7 +1384,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 281 features for Washington, measured 2026-11-11: 212 cities and 69 towns, every one recorded as an active government. MOST OF WASHINGTON IS IN NO CITY OR TOWN (2.6% of its land, 4,503.5 of 172,121.7 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. Washington's county subdivisions are census county divisions and its census-designated places statistical areas, neither with a government, so neither is drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Washington's mayors and council members has been read for this app, so the card names no one rather than guessing. Recorded as gap wa-municipal-officeholders.</td>
+                <td data-label="Who it names">In Washington's forty-five cities of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by wa/scripts/build_wa_city_councils.py, which fails when a name is no longer on the page it cites (wa/data/app/wa-city-councils.json, 339 seats read 2026-11-28; the pages of Kent, Richland, Shoreline, Wenatchee, Walla Walla, Tumwater and Spokane refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of eight of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap wa-municipal-officeholders.</td>
                 <td data-label="Where it applies">Washington — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1580,7 +1598,7 @@ table.matrix code {
       "@id": "https://districtry.com/wa/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Washington's mayors and council members has been read for this app, so the card names no one rather than guessing. Recorded as gap wa-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Washington's forty-five cities of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by wa/scripts/build_wa_city_councils.py, which fails when a name is no longer on the page it cites (wa/data/app/wa-city-councils.json, 339 seats read 2026-11-28; the pages of Kent, Richland, Shoreline, Wenatchee, Walla Walla, Tumwater and Spokane refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of eight of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap wa-municipal-officeholders.",
       "url": "https://districtry.com/wa/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/wa/sources.html#catalog"
@@ -1595,6 +1613,63 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Washington — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wa/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district or ward containing the point in Seattle, Tacoma, Everett, Pasco, Puyallup, Bremerton, Spokane or Pullman, and the member or members its voters elect. The member or members each district elects, from the same roster the City card reads (wa/data/app/wa-city-councils.json), written down from each city's own pages and proved against them by wa/scripts/build_wa_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/wa/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wa/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Seattle — Seattle_City_Council_Districts_including_Water, layer 1 in the city's own ArcGIS Online organisation, last edited 30 September 2026: 7 council districts, read 2026-11-28. The city's land-only layer of the same districts leaves 1,328 people of 2020 in no district; this one leaves none.",
+          "url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_City_Council_Districts_including_Water/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Tacoma — City_Council_Districts, layer 0 in the city's own ArcGIS Online organisation, last edited 28 November 2026, which also names each district's council member: 5 council districts, read 2026-11-28.",
+          "url": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/City_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Snohomish County — Everett_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs Everett's elections), last edited 12 May 2025: 5 council districts, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Everett_City_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Pasco — Council_Districts, layer 11 on the city's own map server, which the city's City Council Map and Council District Lookup draw: the 6 council districts (its record for the at-large seat is left out), read 2026-11-28.",
+          "url": "https://gis.pasco-wa.gov/gs/rest/services/Citybase_Published_Layers/Council_Districts/FeatureServer/11"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Puyallup — P_Council, layer 0 in the city's own ArcGIS Online organisation, last edited 21 June 2022: 3 council districts, read 2026-11-28.",
+          "url": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/P_Council/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Kitsap County — City_Council_Outlines, layer 0 in the county's ArcGIS Online organisation (the county runs Bremerton's elections), last edited 26 November 2025, whose seven Bremerton records are read: 7 council districts, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/City_Council_Outlines/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Spokane — City_Council, layer 2 in the city's own ArcGIS Online organisation, last edited 10 November 2026, which also names each district's two members and cites Ordinance C34800: 3 council districts, read 2026-11-28.",
+          "url": "https://services.arcgis.com/3PDwyTturHqnGCu0/arcgis/rest/services/City_Council/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Pullman — Council_Wards, layer 12 in the city's own ArcGIS Online organisation, last edited 25 November 2026: 3 council wards, read 2026-11-28.",
+          "url": "https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Council_Wards/FeatureServer/12"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The eight cities above. Yakima and Wenatchee also elect by district, and this app has no map of either it can read; Kennewick, Mount Vernon, Camas, Bellingham and Walla Walla tie seats to wards and elect them citywide; the other thirty cities of 25,000 or more elect every member at large"
       }
     },
     {
