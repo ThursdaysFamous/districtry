@@ -746,6 +746,26 @@ HELD_INSTANCES = [
          cta_layers="county",
          adapters=("fl_commissioners",),
          index_provenance="each name as the county's own website lists it"),
+    # ARIZONA'S SUPERVISORS ARE EACH ELECTED BY ONE DISTRICT'S VOTERS (Arizona
+    # Revised Statutes 11-213), and the map draws no supervisorial district, so
+    # a page lists the members without naming their districts. The names are
+    # each county's own website, written down on 2026-11-28 and proved against
+    # it, the file the app's County card reads. HELD 2026-11-28, the order Ohio,
+    # Pennsylvania and Florida took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs az/board-of-supervisors.html
+    # written first and NAMES_NOBODY entries for Greenlee and La Paz (each
+    # reason is in az/data/source/az-county-supervisor-seats.json).
+    dict(tag="az", state="Arizona", concept="county-supervisor",
+         index_page="board-of-supervisors.html",
+         heading="%(county)s County Board of Supervisors",
+         page_title="%(county)s County Supervisors",
+         phrase="board of supervisors", index_label="Boards of supervisors",
+         all_label="All Arizona boards of supervisors",
+         app_name="districtry Arizona", app_url="https://districtry.com/az/",
+         district_word="", member_word="Supervisor",
+         cta_layers="county",
+         adapters=("az_supervisors",),
+         index_provenance="each name as the county's own website lists it"),
 ]
 
 
@@ -4371,6 +4391,64 @@ def pa_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+AZ_LEDE = ("These are the members of %(county)s County's board of supervisors that "
+           "the county's own website lists, read %(how)son %(date)s. Each supervisor "
+           "is elected by the voters of one supervisorial district (Arizona Revised "
+           "Statutes 11-213).")
+AZ_DESC = "%d members of the county's board of supervisors"
+AZ_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
+               "The map does not draw supervisorial districts yet, so it cannot show "
+               "which supervisor's district an address is in.")
+
+
+def az_supervisors(inst):
+    """Arizona: ONE file keyed by county GEOID ("04001"), each record one
+    county's board of supervisors as its own website names it
+    (az/scripts/build_az_county_supervisors.py), the file the app's County
+    card reads. Every supervisor is elected by one district (11-213), but the
+    record does not say which, so the page lists the members and claims no
+    district."""
+    path = os.path.join(app_data(inst["tag"]), "az-county-supervisors.json")
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != 15:
+        problems.append("az-county-supervisors.json carries %d counties, not "
+                        "Arizona's 15" % len(records))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("az-county-supervisors.json %r carries no county or "
+                            "no read date" % geoid)
+            continue
+        members = [{"name": n.strip(), "role": "Member"}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if not members:
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("az %s County names no board" % name)
+            nameless.add(name)
+            continue
+        if not link.startswith("https://"):
+            problems.append("az %s County carries no source page" % name)
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
+                     "slug": county_slug(name), "at_large": False,
+                     "claims_at_large": False,
+                     "lede": AZ_LEDE % {"county": name, "how": how, "date": date},
+                     "desc": AZ_DESC, "disclaimer": OH_DISCLAIMER,
+                     "cta_note": AZ_CTA_NOTE,
+                     "index_note": "", "source_file": path}
+    note = ("%d of Arizona's 15 counties, every name from the county's own "
+            "website" % len(out))
+    return out, problems, nameless, [path], note
+
+
 FL_LEDE = ("These are the members of %%(county)s County's governing board that "
            "%(source)s lists, read %(how)son %(date)s. Depending on "
            "the county, its commissioners are elected by the whole county or by "
@@ -4772,6 +4850,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "oh_commissioners": oh_commissioners,
             "pa_commissioners": pa_commissioners,
             "fl_commissioners": fl_commissioners,
+            "az_supervisors": az_supervisors,
             "ga_commissioners": ga_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,

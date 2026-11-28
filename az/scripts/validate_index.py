@@ -119,6 +119,7 @@ ROSTER_FILES = {
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "tribal-councils.json": 13,  # The councils of the nations whose own page names the whole of it, keyed by the Census AIANNH code of each piece of land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "statewide-officials.json": 5,  # The officers Arizona elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from az/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
+    "az-county-supervisors.json": 15,  # Each county's board of supervisors, keyed by county GEOID: the supervisors of 13 counties and why Greenlee and La Paz name nobody, written down from each county's own website on 2026-11-28 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and built by az/scripts/build_az_county_supervisors.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at
@@ -728,14 +729,13 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     same shape, closed this after seven counties sat greyed out for two days
     with every gate in the repo green; Iowa carried the identical hole.
 
-    ONE COMPARAND, THE COUNTY GEOMETRY. This instance ships no county roster
-    yet (gap az-county-officials), so state-counties.json, which draws the 15
-    counties, is the only file enumerating the counties its cards answer for,
-    the shape the instances without a county roster have always used. The
-    ring and the geometry must name the same counties: the wash may not grey
-    out a county whose card answers, and may not promise one the app cannot
-    draw. When a county roster ships, hold the ring to it as well, the way
-    Iowa and West Virginia do.
+    TWO COMPARANDS. state-counties.json draws the 15 counties, and since
+    2026-11-28 az-county-supervisors.json carries a record for each one (its
+    board, or why it names nobody). The ring, the geometry and the roster must
+    name the same counties: the wash may not grey out a county whose card
+    answers, may not promise one the app cannot draw, and no county card may
+    find no record, the way Iowa, West Virginia, Ohio, Pennsylvania and Florida
+    are held.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
@@ -780,6 +780,17 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
              "draw: %s. Either the county layer stopped resolving (rebuild it) or "
              "the county was added to the ring too early."
              % ("ies are" if len(promised) > 1 else "y is", ", ".join(promised)))
+
+    roster_path = os.path.join(app_dir, "az-county-supervisors.json")
+    if not os.path.exists(roster_path):
+        fail("az-county-supervisors.json not found — the County card reads it")
+        return 0
+    with open(roster_path, encoding="utf-8") as f:
+        roster = {k[-3:] for k in json.load(f) if len(k) == 5 and k.startswith("04")}
+    if roster != drawn:
+        fail("az-county-supervisors.json and state-counties.json name different "
+             "counties: no record for %s, a record for no drawn county %s"
+             % (sorted(drawn - roster) or "none", sorted(roster - drawn) or "none"))
 
     return len(in_ring)
 

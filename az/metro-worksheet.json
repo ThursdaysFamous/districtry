@@ -210,7 +210,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Arizona county elects a board of supervisors and officers such as a sheriff, a county attorney and a recorder; no list of them was read in this pass, so the card names the county only. Recorded as gap az-county-officials.",
+        "people": "The county's board of supervisors, from the county's own website: three or five supervisors, each elected by one supervisorial district's voters at the presidential general election for a four-year term beginning 1 January (Arizona Revised Statutes 11-211 and 11-213). 13 of 15 counties are named, written down on 2026-11-28 and proved against each page on every build by az/scripts/build_az_county_supervisors.py; seven pages were read by hand in a browser and the card says so. Greenlee and La Paz name nobody, each card saying why. No supervisorial district is drawn, so the card does not say which supervisor represents the point. The county's other elected officers are not named (gap az-county-officials).",
         "applies": "Arizona — statewide, all 15 counties."
       }
     },
@@ -533,6 +533,11 @@
         "file": "statewide-officials.json",
         "min_keys": 5,
         "note": "The officers Arizona elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from az/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change."
+      },
+      {
+        "file": "az-county-supervisors.json",
+        "min_keys": 15,
+        "note": "Each county's board of supervisors, keyed by county GEOID: the supervisors of 13 counties and why Greenlee and La Paz name nobody, written down from each county's own website on 2026-11-28 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and built by az/scripts/build_az_county_supervisors.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
       }
     ]
   },

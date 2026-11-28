@@ -2854,8 +2854,12 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("az-senate", "az-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the board of supervisors of
+        # 13 counties from each county's own website, counted through
+        # build_county_pages' az_supervisors adapter. Greenlee and La Paz name
+        # nobody. Every supervisor is elected by one district (Arizona Revised
+        # Statutes 11-213) and no supervisorial district is drawn, so the level
+        # stays open (gap az-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # No city council is named yet.

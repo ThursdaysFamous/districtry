@@ -16625,15 +16625,75 @@ function initArizonaExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down. 15 features: Arizona's 15 counties.
    *
-   * NO OFFICEHOLDER YET. Each Arizona county is governed by an elected board
-   * of supervisors and elects officers such as a sheriff, a county attorney
-   * and a recorder. No list of any of them was read in this pass, so the card
-   * names the county and says nobody is named here. Recorded as gap
-   * az-county-officials.
+   * THE CARD NAMES EACH COUNTY'S BOARD OF SUPERVISORS. Three or five
+   * supervisors, each elected by one supervisorial district's voters at the
+   * presidential general election for a four-year term that begins on
+   * 1 January (Arizona Revised Statutes 11-211 and 11-213). The names were
+   * written down from each county's own website and every build proves them
+   * against it (az/scripts/build_az_county_supervisors.py;
+   * data/app/az-county-supervisors.json, keyed by county GEOID). Seven pages
+   * were read by hand and the card says so. Greenlee and La Paz name nobody,
+   * each card saying why. No supervisorial district is drawn, so the card says
+   * it cannot tell which supervisor represents the point. The county's other
+   * elected officers are not named (gap az-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
+  var loadCountySupervisors = makeCached(function () {
+    return fetchJSONWithRetry("data/app/az-county-supervisors.json", {}, 2);
+  });
+  var AZ_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function azDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return Number(m[3]) + " " + AZ_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+  var AZ_OTHER_OFFICERS = "The county also elects officers such as a sheriff, a " +
+    "county attorney, a recorder, an assessor and a treasurer. They are not named " +
+    "here yet.";
+  var AZ_BOARD_LAW = "Each supervisor is elected by the voters of one supervisorial " +
+    "district: five in a county of 175,000 people or more, three in a smaller one " +
+    "unless its voters chose five. All are elected in presidential election years, " +
+    "take office on 1 January after the election and serve four years, so the next " +
+    "election is in November 2028 (Arizona Revised Statutes 11-211 and 11-213).";
+  function azCountyBoard(wrap, rec, failed) {
+    if (!rec) {
+      wrap.appendChild(renderFieldStack([{
+        label: "Board of Supervisors",
+        value: failed
+          ? "The list of county boards did not load, so no names are shown."
+          : "No board of supervisors is listed for this county."
+      }]));
+      return;
+    }
+    var names = rec.members || [];
+    if (!names.length) {
+      wrap.appendChild(renderFieldStack([
+        { label: "Board of Supervisors", value: "Not named here. " + String(rec.unnamed || "") },
+        { label: "Other county officers", value: AZ_OTHER_OFFICERS }
+      ]));
+      return;
+    }
+    wrap.appendChild(renderSectionLabel("Board of Supervisors"));
+    wrap.appendChild(renderPersonRows(names.map(function (n) {
+      return { name: String(n) };
+    })));
+    var read = azDate(rec.read);
+    wrap.appendChild(renderFieldStack([
+      { label: "How they are chosen", value: AZ_BOARD_LAW },
+      { label: "Your district's supervisor",
+        value: "Not shown: this map does not draw the county's supervisorial " +
+          "districts yet, so it cannot say which supervisor represents this point. " +
+          "The county's own website can (link below)." },
+      { label: "Where these names come from",
+        value: "The county's own website" +
+          (read ? ", read " + (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") +
+          "." },
+      { label: "Other county officers", value: AZ_OTHER_OFFICERS }
+    ]));
+  }
 
   registerLayer({
     id: "county",
@@ -16653,12 +16713,26 @@ function initArizonaExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"])
         };
+        // the board list is same-origin; its failure shows in the card
+        // section only, never as a failed County card
+        return loadCountySupervisors().then(function (r) {
+          result.board = (r && r[String(result.geoid)]) || null;
+          return result;
+        }, function () {
+          result.boardFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      var rec = result && result.board;
+      if (!rec || !rec.sourceUrl) return null;
+      return { label: String(rec.county) + " supervisors", url: String(rec.sourceUrl) };
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -16666,14 +16740,7 @@ function initArizonaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      wrap.appendChild(renderFieldStack([{
-        label: "County officials",
-        value: "Each Arizona county is governed by an elected board of " +
-          "supervisors, and also elects officers such as a sheriff, a county " +
-          "attorney and a recorder. None of them is named here yet, and this " +
-          "app does not guess in the meantime, so the county's own website is " +
-          "the current source."
-      }]));
+      azCountyBoard(wrap, result.board, result.boardFailed);
       return wrap;
     }
   });

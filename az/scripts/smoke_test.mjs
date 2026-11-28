@@ -1147,30 +1147,46 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap az-county-officials), so the card must say nobody is
-  //    named rather than leave a reader to assume the list is empty. Two
-  //    counties, so a card that only worked for the Capitol's would fail.
-  //    Which county holds each point is read from the shipped county file, so
-  //    the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S SUPERVISORS FROM THE SHIPPED FILE.
+  //    At the Capitol (Maricopa) and Tucson City Hall (Pima) the card must
+  //    name every supervisor, the statutes that say how they are chosen, and
+  //    that the supervisorial districts are not drawn. In Flagstaff (Coconino,
+  //    read by hand) it must say so; in Clifton (Greenlee) and Parker (La Paz)
+  //    it must name nobody and say why. Which county holds each point, and who
+  //    governs it, are read from the shipped files, so the fixture moves with
+  //    a rebuild.
   {
     const counties = shipped("state-counties.json");
+    const boards = shipped("az-county-supervisors.json") || {};
     const TUCSON = "32.22170,-110.92650"; // Tucson City Hall, 255 West Alameda Street
-    const want = [/County officials/, /board of supervisors/, /None of them is named here yet/];
+    const named = [/Board of Supervisors/i, /11-211 and 11-213/, /does not draw the county's supervisorial/];
     const cases = [
-      { name: "the County card at the Capitol says no county official is named", point: POINT, want, reject: [] },
-      { name: "the County card at Tucson City Hall says no county official is named", point: TUCSON, want, reject: [] },
+      { name: "the County card at the Capitol names Maricopa County's supervisors from the shipped file",
+        point: POINT, count: 5, want: named.concat([/read on 28 November 2026/]), reject: [] },
+      { name: "the County card at Tucson City Hall names Pima County's supervisors from the shipped file",
+        point: TUCSON, count: 5, want: named, reject: [] },
+      { name: "Coconino County's card says its names were read by hand in a browser",
+        point: "35.19830,-111.65130", count: 5,
+        want: [/read by hand in a browser on 28 November 2026/], reject: [] },
+      { name: "Greenlee County's card names nobody and says why",
+        point: "33.05090,-109.29620", count: 0,
+        want: [/Not named here/, /certificate that has expired/], reject: [/How they are chosen/i] },
+      { name: "La Paz County's card names nobody and says why",
+        point: "34.15000,-114.28910", count: 0,
+        want: [/Not named here/, /offering the domain for sale/], reject: [/How they are chosen/i] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const people = ((boards[at.GEOID] || {}).members || []).filter(Boolean);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+        missing.length === 0 && present.length === 0,
+        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
       await context.close();
     }
   }

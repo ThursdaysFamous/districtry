@@ -79,9 +79,24 @@ district rather than a unified district running every grade (`azSchoolPlaceholde
 ending 99997, the Census's code for that placeholder in every state). No governing board member
 is named yet (gap `az-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Recorded as gaps `az-county-officials` and
-`az-municipal-officeholders`.
+**THE COUNTY CARD NAMES EACH COUNTY'S BOARD OF SUPERVISORS SINCE 2026-11-28, FROM THE COUNTY'S
+OWN WEBSITE.** No state office lists them, so `az/data/source/az-county-supervisor-seats.json`
+writes each county's names down by hand from its own page, in district order, and
+`az/scripts/build_az_county_supervisors.py` re-reads every page and refuses to write unless every
+name is on it (the proof `scripts/city_councils.py` uses). A board has five supervisors in a county
+of 175,000 people or more and three in a smaller one unless its voters chose five, each elected by
+one supervisorial district's voters at the presidential general election for a four-year term
+beginning 1 January (Arizona Revised Statutes 11-211 and 11-213, read on azleg.gov), so nothing
+changes until January 2029 except by a vacancy. Apache, Coconino, Graham, Navajo, Pinal, Santa Cruz
+and Yuma answer this project's reader with HTTP 403, so those seven were read once by hand in
+Adam's Chrome and are proved against the dated excerpts in `az/data/source/supervisors/`; their
+cards say so. Pima's home page carries the names in the data its own page script draws them from.
+Greenlee's site presents an expired certificate and La Paz's old address, lapazcountyaz.org, is a
+parked domain, so those two cards name nobody and say why. No supervisorial district is drawn, so
+the card cannot say which supervisor represents the point. `build_county_pages.py` reads the file
+for the status report and writes no Arizona county pages yet (`HELD_INSTANCES`). The county's other
+elected officers and every municipal official are still not named (gaps `az-county-officials`,
+`az-municipal-officeholders`).
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF 21 NATIONS AND NAMES THE COUNCILS OF 13** (`tribal-areas.json`,
 since 2026-11-12). The Census keeps 21 reservations and 7 off-reservation trust lands in Arizona,
@@ -204,7 +219,7 @@ breaks the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member roster on a roster miss, and a vacant
-seat says it is vacant; the County, City or Town and school district cards carry no roster and
+seat says it is vacant; the City or Town and school district cards carry no roster and
 **say so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
