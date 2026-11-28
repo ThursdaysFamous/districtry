@@ -1071,32 +1071,39 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO, AND PHILADELPHIA SAYS WHY ITS
-  //    GOVERNMENT IS THE CITY'S. No list of county officials has been read
-  //    (gap pa-county-officials), so the card must say nobody is named rather
-  //    than leave a reader to assume the list is empty, and Philadelphia's
-  //    card must not claim three commissioners for a county that has none.
-  //    Which county holds each point is read from the shipped county file,
-  //    so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S GOVERNMENT FROM THE SHIPPED FILE.
+  //    At the Capitol (Dauphin County) the card must name the three
+  //    commissioners, the constitution that says how they are chosen and when
+  //    the next election is; in Philadelphia it must say the city and county
+  //    are one government, name the mayor and every council member, and say
+  //    the council's districts are not drawn, never claiming three
+  //    commissioners. Which county holds each point, and who governs it, are
+  //    read from the shipped files, so the fixture moves with a rebuild.
   {
     const counties = shipped("state-counties.json");
+    const govs = shipped("pa-county-commissioners.json") || {};
     const PHILADELPHIA = "39.95260,-75.16350"; // Philadelphia City Hall
     const cases = [
-      { name: "the County card at the Capitol says no county official is named", point: POINT,
-        want: [/County officials/, /None of them is named here yet/], reject: [/one government/] },
-      { name: "Philadelphia's County card says the city governs the county", point: PHILADELPHIA,
-        want: [/Philadelphia County/, /County government/, /are one government/], reject: [/three commissioners/] },
+      { name: "the County card at the Capitol names the county's three commissioners from the shipped file",
+        point: POINT, people: (g) => g.members || [], count: 3,
+        want: [/Board of Commissioners/i, /Article IX, section 4/, /November 2027/], reject: [/one government/] },
+      { name: "Philadelphia's County card names the mayor and City Council and says the city governs the county",
+        point: PHILADELPHIA, people: (g) => [g.executive].concat((g.members || []).map((m) => m.name)), count: 18,
+        want: [/are one government/, /Mayor/i, /Your district member/, /10 elected from districts and 7 by the whole county/],
+        reject: [/three commissioners/i] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const people = c.people(govs[at.GEOID] || {}).filter(Boolean);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+        missing.length === 0 && present.length === 0,
+        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
       await context.close();
     }
   }

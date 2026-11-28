@@ -85,6 +85,15 @@ INTERMEDIATES = {
         "sha256": "b676ffa3179e8812093a1b5eafee876ae7a6aaf231078dad1bfb21cd2893764a",
         "subject_cn": "GlobalSign RSA OV SSL CA 2018",
     },
+    # www.huntingdoncountypa.gov and www.mifflincountypa.gov — two Pennsylvania
+    # counties whose leaves name this intermediate's AIA address (issuer
+    # "GoDaddy TLS Root CA - R1"); read and hashed 2026-11-28 for
+    # pa/scripts/build_pa_county_commissioners.py.
+    "godaddy-tls-dv-r1v1": {
+        "url": "http://certificates.godaddy.com/repository/gd_tls_issuing_dv-r1v1.crt",
+        "sha256": "7a43bc7747d0633fbd90ff900c9242417c027dbdca05af72da9a70e3518dbe2e",
+        "subject_cn": "GoDaddy TLS Intermediate CA DV - R1v1",
+    },
 }
 
 TIMEOUT = 60

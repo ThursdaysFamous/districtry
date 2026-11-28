@@ -2764,8 +2764,13 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("pa-senate", "pa-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the three commissioners of 58
+        # counties from each county's own website, counted through
+        # build_county_pages' pa_commissioners adapter. Columbia and Jefferson
+        # name nobody (their websites give only surnames), and the seven home
+        # rule counties' councils are named on the card but counted nowhere,
+        # because five of them elect members by district and no council's
+        # districts are drawn, so all nine stay open (gap pa-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # No city council is named yet.

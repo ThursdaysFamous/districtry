@@ -1,0 +1,13 @@
+Read by hand in Adam's Chrome on 2026-11-28 (Claude in Chrome, one page, read by eye).
+Page: https://www.westmorelandcountypa.gov/ (the county's home page)
+Why: the county's website answers this project's reader with HTTP 403 (measured 2026-11-28).
+Excerpt (the home page's "Get to know your elected officials / Meet your Commissioners" section, as shown):
+
+GET TO KNOW YOUR ELECTED OFFICIALS
+Meet your Commissioners
+Sean Kertes
+Chair
+Douglas W. Chew
+Vice Chair
+Ted Kopas
+Secretary

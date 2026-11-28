@@ -700,6 +700,28 @@ HELD_INSTANCES = [
          cta_layers="county",
          adapters=("oh_commissioners",),
          index_provenance="each name as the county's own website lists it"),
+    # PENNSYLVANIA'S COMMISSIONERS ARE ELECTED TOGETHER BY THE WHOLE COUNTY
+    # (Pennsylvania Constitution, Article IX, section 4), three in each of 60
+    # counties, so every page is the at-large shape. The names are each
+    # county's own website, written down by hand on 2026-11-28 and proved
+    # against it, the file the app's County card reads. The seven home rule
+    # counties, governed by councils, get no page (the adapter says why). HELD
+    # 2026-11-28, the order Ohio took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs pa/county-commissioner.html
+    # written first, and NAMES_NOBODY entries for the nine counties the adapter
+    # leaves nameless (Columbia, Jefferson and the seven home rule counties;
+    # each reason is in pa/data/source/pa-county-commissioner-seats.json).
+    dict(tag="pa", state="Pennsylvania", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of commissioners", index_label="Boards of commissioners",
+         all_label="All Pennsylvania boards of county commissioners",
+         app_name="districtry Pennsylvania", app_url="https://districtry.com/pa/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("pa_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
 ]
 
 
@@ -4260,6 +4282,71 @@ def oh_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+PA_LEDE = ("%%(county)s County's board has three commissioners, all elected "
+           "together by the voters of the whole county for four years "
+           "(Pennsylvania Constitution, Article IX, section 4). These are the "
+           "members the county's own website lists, read %(how)son %(date)s. "
+           "They were elected in 2023, and the next election is in November 2027.")
+PA_CTA_NOTE = OH_CTA_NOTE
+
+
+def pa_commissioners(inst):
+    """Pennsylvania: ONE file keyed by county GEOID ("42001"), each record one
+    county's government as its own website names it
+    (pa/scripts/build_pa_county_commissioners.py), the file the app's County
+    card reads.
+
+    AT LARGE, AND CLAIMED: Article IX, section 4 of the state constitution
+    elects all three commissioners by the whole county, so every page is one
+    list.
+
+    THE SEVEN HOME RULE COUNTIES GET NO PAGE. Each is governed by a council,
+    elected in five of them partly or wholly by district, which the map does
+    not draw; a page about a board of commissioners would be about a body
+    those counties do not have. They are nameless here, as are Columbia and
+    Jefferson, whose websites give only surnames."""
+    path = os.path.join(app_data(inst["tag"]), "pa-county-commissioners.json")
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != 67:
+        problems.append("pa-county-commissioners.json carries %d counties, not "
+                        "Pennsylvania's 67" % len(records))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("pa-county-commissioners.json %r carries no county or "
+                            "no read date" % geoid)
+            continue
+        members = [{"name": n.strip(), "role": "Commissioner"}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if rec.get("kind") != "commissioners" or not members:
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("pa %s County names no board of commissioners" % name)
+            nameless.add(name)
+            continue
+        if len(members) != 3 or not link.startswith(("https://", "http://")):
+            problems.append("pa %s County lists %d commissioners or no source page"
+                            % (name, len(members)))
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": 3,
+                     "slug": county_slug(name), "at_large": True,
+                     "claims_at_large": True,
+                     "lede": PA_LEDE % {"how": how, "date": date},
+                     "desc": OH_DESC, "disclaimer": OH_DISCLAIMER,
+                     "cta_note": PA_CTA_NOTE,
+                     "index_note": ", elected countywide", "source_file": path}
+    note = ("%d of Pennsylvania's 67 counties, every name from the county's own "
+            "website" % len(out))
+    return out, problems, nameless, [path], note
+
+
 CA_SOURCE_LABEL = "the California Secretary of State's California Roster"
 CA_LEDE = ("%%(county)s County's board of supervisors has %%(districts)d "
            "members, each elected from one of the county's supervisorial "
@@ -4590,6 +4677,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "va_local_bodies": va_local_bodies,
             "wv_commissions": wv_commissions,
             "oh_commissioners": oh_commissioners,
+            "pa_commissioners": pa_commissioners,
             "ga_commissioners": ga_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,

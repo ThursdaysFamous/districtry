@@ -70,11 +70,29 @@ part of Lake Erie as "School District Not Defined" (GEOID 4299997, no land, 1,95
 measured 2026-11-10), and the card answers it as the lake, the way the municipality card answers
 the lake's own placeholder. No board member is named yet (gap `pa-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Most counties elect three commissioners by the whole county, a home
-rule county may elect a council and an executive, and Philadelphia's county government is the
-city's, which its County card says. Recorded as gaps `pa-county-officials` and
-`pa-municipal-officeholders`.
+**THE COUNTY CARD NAMES EACH COUNTY'S GOVERNMENT SINCE 2026-11-28, FROM THE COUNTY'S OWN
+WEBSITE.** No state office lists them, so `pa/data/source/pa-county-commissioner-seats.json`
+writes each county's names down by hand from its own page, and
+`pa/scripts/build_pa_county_commissioners.py` re-reads every page and refuses to write unless every
+name is on it (the proof `scripts/city_councils.py` uses). The County Commissioners Association of
+Pennsylvania's directory was used only to find the websites. Sixty counties elect three
+commissioners, all together by the whole county every four years in an odd-numbered year
+(Pennsylvania Constitution, Article IX, section 4, read on palegis.us): last in 2023, next in
+November 2027, so nothing changes in January 2027. Westmoreland and Clinton answer this project's
+reader with HTTP 403 and Schuylkill's and Somerset's robots.txt disallow every reader, so those four
+were read once by hand in Adam's Chrome and are proved against the dated excerpts in
+`pa/data/source/commissioners/`; their cards say so. Huntingdon and Mifflin send their certificate
+without its intermediate, read with the pinned `godaddy-tls-dv-r1v1` in `scripts/aia_bundle.py`, and
+Lehigh with `godaddy-g2`. Franklin's commissioners page names nobody, so its names are proved on the
+county's own release of its 2027 budget. Columbia and Jefferson name commissioners only by surname,
+so their cards name nobody and say why. The seven home rule counties (Allegheny, Delaware, Erie,
+Lehigh, Luzerne, Northampton, Philadelphia) are governed by councils: the card names the elected
+executive (Philadelphia's mayor) and every council member, with each member's seat where the council
+prints one for everyone, and says no council's districts are drawn. Northampton's council is
+withheld while its page advertises a District 3 vacancy (`WATCH.md`). `build_county_pages.py` reads
+the file for the status report and writes no Pennsylvania county pages yet (`HELD_INSTANCES`). Row
+officers and every municipal official are still not named (gaps `pa-county-officials`,
+`pa-municipal-officeholders`).
 
 **THE COURT LAYER DRAWS PENNSYLVANIA'S 60 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`pa-judicial-district`, since 2026-11-27). Each district is one county or two (seven districts of
@@ -180,7 +198,7 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the County, municipality and school district cards carry no roster and
+seat says it is vacant; the municipality and school district cards carry no roster and
 **say so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 

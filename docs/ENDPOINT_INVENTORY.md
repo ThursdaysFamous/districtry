@@ -522,7 +522,7 @@ measured until the next run describes it.
 | va | 23 | 20 | 0 |
 | wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
-| pa | 18 | 13 | 0 |
+| pa | 18 | 14 | 0 |
 | nv | 18 | 15 | 0 |
 | az | 17 | 12 | 0 |
 | nj | 17 | 10 | 0 |
@@ -552,7 +552,7 @@ measured until the next run describes it.
 | ak | 16 | 12 | 0 |
 | vt | 19 | 12 | 0 |
 | wy | 19 | 14 | 0 |
-| **total** | **1367** | **1588** | **12** |
+| **total** | **1367** | **1589** | **12** |
 
 **294 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and

@@ -16623,18 +16623,121 @@ function initPennsylvaniaExplorer() {
    * them: the county and the City of Philadelphia are one government, and
    * the Census Bureau files the county.
    *
-   * NO OFFICEHOLDER YET. Most Pennsylvania counties elect three
-   * commissioners by the whole county; a county that adopted a home rule
-   * charter may elect a council and an executive instead, and Philadelphia's
-   * government is the city's. Each county also elects row officers such as a
-   * sheriff and a district attorney. No list of any of them was read in this
-   * pass, so the card names the county and says nobody is named here.
-   * Recorded as gap pa-county-officials.
+   * THE CARD NAMES THE COUNTY'S GOVERNMENT, FROM ITS OWN WEBSITE. Sixty
+   * counties are governed by three commissioners, all elected together by
+   * the whole county every four years in an odd-numbered year (Pennsylvania
+   * Constitution, Article IX, section 4); the last election was in 2023 and
+   * the next is in November 2027. Seven home rule counties are governed by a
+   * council, with an elected executive in five of them (in Philadelphia, the
+   * mayor). The names were written down from each county's own website and
+   * every build proves them against it (pa/scripts/
+   * build_pa_county_commissioners.py; data/app/pa-county-commissioners.json,
+   * keyed by county GEOID). No council's districts are drawn, so a card
+   * where members are elected from districts says it cannot tell which one
+   * represents the point. Columbia and Jefferson name nobody, each card
+   * saying why. The county's row officers are not named (gap
+   * pa-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  var PA_PHILADELPHIA_COUNTY = "42101";
+  var loadCountyCommissioners = makeCached(function () {
+    return fetchJSONWithRetry("data/app/pa-county-commissioners.json", {}, 2);
+  });
+  var PA_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function paDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return Number(m[3]) + " " + PA_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+  var PA_OTHER_OFFICERS = "The county also elects officers such as a sheriff and a " +
+    "district attorney. They are not named here yet.";
+  function paCharterHow(rec) {
+    var seats = Number(rec.seats);
+    var ds = rec.districtSeats;
+    var lead = String(rec.county) + " is governed under its home rule charter by " +
+      (rec.executive ? "an elected " + String(rec.executiveTitle).toLowerCase() + " and " : "") +
+      "a council of " + seats + " members";
+    if (ds === 0) return lead + ", all elected by the whole county.";
+    if (ds === seats) return lead + ", each elected from a district.";
+    if (typeof ds === "number") {
+      return lead + ": " + ds + " elected from districts and " + (seats - ds) +
+        " by the whole county.";
+    }
+    if (rec.mixed) {
+      return lead + ", some elected from districts and some by the whole county.";
+    }
+    return lead + ".";
+  }
+  function paCountyGovernment(wrap, rec, failed) {
+    if (!rec) {
+      wrap.appendChild(renderFieldStack([{
+        label: "County government",
+        value: failed
+          ? "The list of county governments did not load, so no names are shown."
+          : "No county government is listed for this county."
+      }]));
+      return;
+    }
+    var read = paDate(rec.read);
+    if (rec.kind === "charter") {
+      if (rec.executive) {
+        wrap.appendChild(renderSectionLabel(String(rec.executiveTitle)));
+        wrap.appendChild(renderPersonRows([{ name: String(rec.executive) }]));
+      }
+      var members = (rec.members || []).map(function (m) {
+        var row = { name: String(m.name) };
+        if (m.seat) row.badge = String(m.seat);
+        return row;
+      });
+      var fields = [{ label: "How it is chosen", value: paCharterHow(rec) }];
+      if (rec.note) fields.unshift({ label: "County government", value: String(rec.note) });
+      if (members.length) {
+        wrap.appendChild(renderSectionLabel(String(rec.body)));
+        wrap.appendChild(renderPersonRows(members));
+      } else if (rec.withheld) {
+        fields.push({ label: String(rec.body), value: String(rec.withheld) });
+      }
+      if (rec.districtSeats > 0 || rec.mixed) {
+        fields.push({ label: "Your district member",
+          value: "Not shown: this map does not draw the council's districts yet, " +
+            "so it cannot say which district member represents this point. The " +
+            "council's own website can (link below)." });
+      }
+      fields.push({ label: "Where these names come from",
+        value: "The county's own website" + (read ? ", read on " + read : "") + "." });
+      fields.push({ label: "Other county officers", value: PA_OTHER_OFFICERS });
+      wrap.appendChild(renderFieldStack(fields));
+      return;
+    }
+    var names = rec.members || [];
+    if (!names.length) {
+      wrap.appendChild(renderFieldStack([
+        { label: "Board of Commissioners",
+          value: "Not named here. " + String(rec.unnamed || "") },
+        { label: "Other county officers", value: PA_OTHER_OFFICERS }
+      ]));
+      return;
+    }
+    wrap.appendChild(renderSectionLabel("Board of Commissioners"));
+    wrap.appendChild(renderPersonRows(names.map(function (n) {
+      return { name: String(n) };
+    })));
+    wrap.appendChild(renderFieldStack([
+      { label: "How they are chosen",
+        value: "Three commissioners, all elected together by the whole county " +
+          "for four years at the November election of an odd-numbered year. Each " +
+          "voter may vote for up to two, and the three with the most votes win " +
+          "(Pennsylvania Constitution, Article IX, section 4). They were last " +
+          "elected in 2023; the next election is in November 2027, and its " +
+          "winners take office in January 2028." },
+      { label: "Where these names come from",
+        value: "The county's own website" + (read ? ", read " +
+          (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") + "." },
+      { label: "Other county officers", value: PA_OTHER_OFFICERS }
+    ]));
+  }
 
   registerLayer({
     id: "county",
@@ -16654,12 +16757,32 @@ function initPennsylvaniaExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"])
         };
+        // the government list is same-origin; its failure shows in the card
+        // section only, never as a failed County card
+        return loadCountyCommissioners().then(function (r) {
+          result.government = (r && r[String(result.geoid)]) || null;
+          return result;
+        }, function () {
+          result.governmentFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      var rec = result && result.government;
+      if (!rec) return null;
+      if (rec.kind === "charter" && rec.councilUrl) {
+        return { label: String(rec.body), url: String(rec.councilUrl) };
+      }
+      if (rec.sourceUrl) {
+        return { label: String(rec.county) + " commissioners", url: String(rec.sourceUrl) };
+      }
+      return null;
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -16667,27 +16790,7 @@ function initPennsylvaniaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var fields = [];
-      if (result.geoid != null && String(result.geoid) === PA_PHILADELPHIA_COUNTY) {
-        fields.push({
-          label: "County government",
-          value: "Philadelphia County and the City of Philadelphia are one " +
-            "government, so the city's mayor and City Council govern the " +
-            "county too. They are not named here yet; the city's own website " +
-            "is the current source."
-        });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Most Pennsylvania counties elect three commissioners by the " +
-            "whole county, and a county with a home rule charter may elect a " +
-            "council and an executive instead. Each county also elects officers " +
-            "such as a sheriff and a district attorney. None of them is named " +
-            "here yet, and this app does not guess in the meantime, so the " +
-            "county's own website is the current source."
-        });
-      }
-      wrap.appendChild(renderFieldStack(fields));
+      paCountyGovernment(wrap, result.government, result.governmentFailed);
       return wrap;
     }
   });
