@@ -111,12 +111,17 @@ class Source(object):
     metres apart (Fremont's, up to 4.5 m wide): each such strip is drawn in the
     ward that sorts first and cut from the other, so a point there answers one
     ward. The build stops if any strip is wider than this many metres, because
-    that is no longer a line drawn twice."""
+    that is no longer a line drawn twice.
+
+    `intermediate` is the key of a pinned certificate in scripts/aia_bundle.py
+    for a host that sends its certificate without the intermediate that
+    signed it (Burlington's, 2026-11-28)."""
 
     def __init__(self, geoid, layer, field, pattern, records, covers, outside, drawn_from,
                  where="1=1", parts=0, word=None, wards=None, key=None, rename=None,
-                 dissolve=False, overlap_max_m=None):
+                 dissolve=False, overlap_max_m=None, intermediate=None):
         self.geoid = geoid
+        self.intermediate = intermediate
         self.dissolve = dissolve
         self.overlap_max_m = overlap_max_m
         self.key = key or geoid
@@ -142,7 +147,8 @@ class Source(object):
 class _Layer(object):
     """The attributes statewide_precincts.fetch reads from a spec, for one layer."""
 
-    def __init__(self, spec, layer, where, out_fields):
+    def __init__(self, spec, layer, where, out_fields, intermediate=None):
+        self.intermediate = intermediate
         self.label = spec.label
         self.user_agent = spec.user_agent
         self.pace = spec.pace
@@ -540,7 +546,8 @@ def run_watch(spec):
     moved = []
     for key, src in sorted(spec.sources.items()):
         name = spec.name_of(src)
-        records, _meta = sp.fetch(_Layer(spec, src.layer, src.where, src.field), geometry=True)
+        records, _meta = sp.fetch(_Layer(spec, src.layer, src.where, src.field, src.intermediate),
+                                 geometry=True)
         feats, problems = read_source(spec, src, records)
         live = psb.fingerprint(base, feats)
         was = (record.get("sources") or {}).get(key, {}).get("fingerprint")
@@ -572,8 +579,8 @@ def run_build(spec, source_path=None, save_source=None):
     else:
         saved = {"sources": {}}
         for key, src in sorted(spec.sources.items()):
-            records, meta = sp.fetch(_Layer(spec, src.layer, src.where, src.field),
-                                     geometry=True)
+            records, meta = sp.fetch(_Layer(spec, src.layer, src.where, src.field,
+                                            src.intermediate), geometry=True)
             saved["sources"][key] = {"records": records, "meta": meta}
         if save_source:
             with open(save_source, "w", encoding="utf-8") as fh:

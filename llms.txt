@@ -553,7 +553,7 @@ All 30 boroughs and census areas: cities, school districts, ZIP codes, and the n
 
 All 14 counties and every city, town and gore: unified, elementary and secondary school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Vermont Senate and House districts and its at-large U.S. House seat, with who holds each seat. Town and school board officials are not named yet, and the Data gaps panel says why.
 
-- [Vermont district lookup](https://districtry.com/vt/): 12 layers, all 14 counties.
+- [Vermont district lookup](https://districtry.com/vt/): 13 layers, all 14 counties.
 - [Who is my U.S. representative?](https://districtry.com/vt/congress.html)
 - [Sources & data layers](https://districtry.com/vt/sources.html)
 - [Who is my Vermont legislator?](https://districtry.com/vt/state-legislature.html)

@@ -94,6 +94,16 @@ INTERMEDIATES = {
         "sha256": "7a43bc7747d0633fbd90ff900c9242417c027dbdca05af72da9a70e3518dbe2e",
         "subject_cn": "GoDaddy TLS Intermediate CA DV - R1v1",
     },
+    # www2.burlingtonvt.gov and maps.burlingtonvt.gov — the City of Burlington,
+    # Vermont, whose wildcard leaf (issued 2 November 2026) names this
+    # intermediate's AIA address (issuer Sectigo Public Server Authentication
+    # Root R46); read and hashed 2026-11-28 for vt/scripts/build_vt_city_councils.py
+    # and vt/scripts/build_vt_city_wards.py.
+    "ssl2buy-emea-rsa-dv": {
+        "url": "http://crt.sectigo.com/SSL2BUYEMEARSADomainValidationSecureServerCA.crt",
+        "sha256": "58f0f756758e93fb0b6b17a36a3850475d68bc0d6c99cbe22a1b18351c89ff1f",
+        "subject_cn": "SSL2BUY EMEA RSA Domain Validation Secure Server CA",
+    },
 }
 
 TIMEOUT = 60

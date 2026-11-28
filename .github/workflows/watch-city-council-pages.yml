@@ -1,17 +1,18 @@
 name: Watch city council pages
 
-# The mayors and councils of the 158 cities above 25,000 people in Alaska,
+# The mayors and councils of the 159 cities above 25,000 people in Alaska,
 # Arkansas, Kansas, Nebraska, North Carolina, North Dakota, Oklahoma, South
-# Carolina, South Dakota and Tennessee are written down by hand from each
-# city's own pages, because no state office in any of the ten publishes who
+# Carolina, South Dakota, Tennessee and Vermont are written down by hand from
+# each city's own pages, because no state office in any of the eleven publishes who
 # sits on a city council (Alaska's list predates its October 2026 elections)
 # and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the ten seats files cite,
+# parser per city). This job re-reads every page the eleven seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
-# Dakota and South Dakota joined on 2026-11-27, and Alaska on 2026-11-28; a
+# Dakota and South Dakota joined on 2026-11-27, and Alaska and Vermont on
+# 2026-11-28; a
 # page of theirs that was read once by hand in Adam's Chrome, or rendered
 # once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
@@ -33,6 +34,7 @@ name: Watch city council pages
 #   sd/data/app/sd-city-councils.json
 #   tn/data/app/tn-city-councils.json
 #   tn/data/app/tn-special-school-boards.json
+#   vt/data/app/vt-city-councils.json
 #
 # It never edits a seats file or the app's files. A name that has gone from
 # its page usually means the seat changed hands, and which seat a new member
@@ -130,6 +132,9 @@ jobs:
             echo
             echo "### Tennessee special school districts"
             python3 tn/scripts/build_tn_special_school_boards.py --watch 2>&1 || code=1
+            echo
+            echo "### Vermont"
+            python3 vt/scripts/build_vt_city_councils.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"

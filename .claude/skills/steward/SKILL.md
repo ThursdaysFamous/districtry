@@ -256,6 +256,7 @@ python3 ne/scripts/build_ne_city_councils.py --check                 # the same 
 python3 nd/scripts/build_nd_city_councils.py --check                 # the same for North Dakota's 7 cities
 python3 sd/scripts/build_sd_city_councils.py --check                 # the same for South Dakota's 3 cities
 python3 ak/scripts/build_ak_city_councils.py --check                 # the same for Alaska's 3 cities, Anchorage's read from the feed its members page fills itself in from
+python3 vt/scripts/build_vt_city_councils.py --check                 # the same for Burlington, read with the intermediate its server leaves out pinned
 python3 ky/scripts/build_ky_county_districts.py --selftest           # the precinct-placing rules: ballots first, 2022 only where it agrees, one empty district filled, Army posts left out
 python3 ky/scripts/build_ky_county_districts.py --check              # the shipped magisterial and council districts hash to their record and cover each drawn county
 python3 ar/scripts/build_ar_townships.py --check                     # Arkansas's townships: hash and per-county counts against their record, every name a township, every county covered by its own

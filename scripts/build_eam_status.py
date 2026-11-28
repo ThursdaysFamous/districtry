@@ -4145,8 +4145,11 @@ ANSWERS = {
         # state's attorney and high bailiff are not named yet.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Burlington, the one city of 25,000 or more, names its mayor and
+        # council (vt/scripts/build_vt_city_councils.py, since 2026-11-28),
+        # and the Burlington Ward layer draws the eight wards and four
+        # districts whose own voters each elect a councilor.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Vermont's cities and towns ARE its county subdivisions (TIGERweb layer
@@ -4355,6 +4358,9 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 3 cities of 25,000 or more and proved
     # on every build (ak/scripts/build_ak_city_councils.py, 2026-11-28).
     "ak": [("ak/data/app/ak-city-councils.json", "geoid7")],
+    # Burlington's own pages, proved on every build
+    # (vt/scripts/build_vt_city_councils.py, 2026-11-28).
+    "vt": [("vt/data/app/vt-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5036,6 +5042,12 @@ WARD_MAPS = {
         at_large={
             "0236400": "Juneau ties six assembly seats to two districts and "
                        "every voter in the city and borough votes for each"}),
+    # Burlington's eight wards and four districts each elect a councilor,
+    # drawn from the city's own ward map, each district its two wards joined
+    # as the charter sets them (vt/scripts/build_vt_city_wards.py, 2026-11-28).
+    "vt": dict(
+        drawn={"5010675"},
+        drawn_file=("vt/data/app/vt-city-wards.json", "geoid")),
 }
 
 

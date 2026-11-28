@@ -192,6 +192,7 @@ import html
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import time
@@ -205,6 +206,7 @@ REPO_ROOT = os.path.dirname(FLEET_SCRIPTS)
 if FLEET_SCRIPTS not in sys.path:
     sys.path.insert(0, FLEET_SCRIPTS)
 
+import aia_bundle  # noqa: E402
 import scraper_common as sc  # noqa: E402
 import undeliverable  # noqa: E402
 
@@ -285,13 +287,21 @@ class Spec(object):
     shipping cards that quietly stopped offering them. `excerpts` is
     {page: file} for a page this project's reader cannot read, kept as a
     dated excerpt in the instance's data/source/ (A PAGE READ ONCE BY HAND,
-    below)."""
+    below). `intermediates` is {host: key} for a host that sends its
+    certificate without the intermediate that signed it: the host is read
+    with that pinned intermediate from scripts/aia_bundle.py added to the
+    roots, never with verification turned off."""
 
     def __init__(self, tag, label, user_agent, seats_file, out_file, seats,
                  browser=None, wards_file=None, undrawn=None, readers=None,
-                 min_emails=0, min_phones=0, excerpts=None):
+                 min_emails=0, min_phones=0, excerpts=None, intermediates=None):
         self.tag = tag
         self.label = label
+        self.intermediates = dict(intermediates or {})
+        for host, key in self.intermediates.items():
+            if key not in aia_bundle.INTERMEDIATES:
+                raise SystemExit("%s: FATAL: %s names an intermediate scripts/aia_bundle.py "
+                                 "does not pin: %s" % (label, host, key))
         self.user_agent = user_agent
         self.seats = dict(seats)
         self.min_emails = min_emails
@@ -575,14 +585,31 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+_BUNDLES = {}
+
+
+def _bundle(spec, url):
+    """The CA bundle for a host the spec reads with a pinned intermediate, or
+    None. getattr: other builders hand get() spec-like objects of their own."""
+    key = getattr(spec, "intermediates", {}).get(urllib.parse.urlsplit(url).hostname)
+    if key and key not in _BUNDLES:
+        _BUNDLES[key] = aia_bundle.ca_bundle(spec.label, key)
+    return _BUNDLES.get(key) if key else None
+
+
 def get(spec, url, headers):
     """GET one redirect hop at a time, reading each hop's robots.txt with the
     same client first. Returns (final url, body). A robots refusal raises
     SystemExit, as scraper_common's seam does everywhere."""
-    opener = urllib.request.build_opener(_NoRedirect)
     for _hop in range(MAX_HOPS):
+        bundle = _bundle(spec, url)
         sc.require_robots_once(url, headers["User-Agent"], headers=headers,
-                               label=spec.label)
+                               label=spec.label, verify=bundle)
+        handlers = [_NoRedirect]
+        if bundle:
+            handlers.append(urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=bundle)))
+        opener = urllib.request.build_opener(*handlers)
         req = urllib.request.Request(url, headers=headers)
         try:
             with opener.open(req, timeout=TIMEOUT) as resp:

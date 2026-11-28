@@ -56,8 +56,31 @@ county subdivision, so the **Town or City** layer is TIGERweb's county subdivisi
 2026-11-12 across the 256 records: 237 towns with governments, 10 cities, five towns with no government of
 their own (Averill, Ferdinand, Glastenbury, Lewis and Somerset), three gores and one grant; the unorganized
 ones are administered by a supervisor the governor appoints, and their cards say so. **TWENTY-NINE
-INCORPORATED VILLAGES HAVE GOVERNMENTS OF THEIR OWN INSIDE THEIR TOWNS, AND THE MAP DOES NOT DRAW THEM.** No
-select board, council or mayor is named yet (gap `vt-municipal-officeholders`).
+INCORPORATED VILLAGES HAVE GOVERNMENTS OF THEIR OWN INSIDE THEIR TOWNS, AND THE MAP DOES NOT DRAW THEM.**
+
+**BURLINGTON, THE ONE CITY OF 25,000 PEOPLE OR MORE, NAMES ITS MAYOR AND 12 CITY COUNCILORS SINCE
+2026-11-28.** `data/source/vt-city-council-seats.json` writes them down by hand from the city's own pages, and
+`vt/scripts/build_vt_city_councils.py`, through the fleet module `scripts/city_councils.py`, re-reads every page
+it cites on each build and refuses to write unless every name is on its page; the builder's docstring says how
+the city elects and what shows it. **THE COUNCILORS COME FROM THE FRAME THE CITY COUNCIL PAGE SHOWS**, a page of
+its own on www2.burlingtonvt.gov, and the card links the City Council page. That host, and the city's map
+server, send their certificate without the intermediate that signed it, so both are read with the one pinned
+as `ssl2buy-emea-rsa-dv` in `scripts/aia_bundle.py`, never with verification off. The charter (24 App. V.S.A.
+chapter 3, sections 2 and 3) has each of eight wards and each of four districts, two wards to a district, elect
+one councilor by its own voters, and the whole city elect the mayor. A councilor's own e-mail address and number
+ship where the city's page prints them beside that councilor alone; the mayor's office line does not. The card
+ships network-first as `vt-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. A Vermont city is a county subdivision and a place with the
+same five-digit code, so the Town or City card finds Burlington's council by the state code and that code.
+Every other town or city names nobody (gap `vt-municipal-officeholders`).
+
+**THE BURLINGTON WARD LAYER DRAWS BURLINGTON'S 8 WARDS AND 4 DISTRICTS** (`city-ward`, since 2026-11-28, under
+the fleet's city council concept), from the city's City_Wards_2024 layer, the map the charter describes for
+every election since the 2024 annual meeting (24 of the charter's 27 approximate coordinates lie within 5 m of
+its ward lines). Each district is its two wards joined as the charter sets them, built by
+`vt/scripts/build_vt_city_wards.py` through `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as
+`vt-city-wards.json`. A point in Burlington is in one ward and one district, and the card names both
+councilors, as Tennessee's card does for Memphis. The quarterly re-read is a row in `WATCH.md`.
 
 **THREE SCHOOL LAYERS.** Measured 2026-11-12: 64 unified districts and 56 elementary districts, which
 between them cover the state's land, and 11 secondary districts, which run the higher grades over part of
@@ -108,7 +131,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Vermont (`vermont`) — https://districtry.com/vt/
 - Geocoders: address Photon (Vermont-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Vermont-bounded, serial >=1s queue)
 - Ground truth: 44.26216,-72.58085 (Vermont State House, 115 State Street, Montpelier, Washington County) → county Washington County; us-house Congressional District (at Large); vt-senate Washington; vt-house Washington-4. Negative point 45.15000,-72.55000 (Quebec, Canada, north of the Vermont line — outside Vermont and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Vermont State House returns Vermont), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 12 registered (political 3, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.VermontExplorer`.
+- Layers: 13 registered (political 4, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.VermontExplorer`.
 - Scheduled workflows: `update-vt-congress-roster.yml` (Wed 23:43 UTC); `update-vt-legislature-roster.yml` (Thu 23:43 UTC); `vt-validate-sources.yml` (2nd of month 23:43 UTC).
 - Source registry: `vt/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -170,8 +193,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the school district cards carry no roster and **say so on the
+card**, the County card names each county's elected judges, and the Town or City card names Burlington's mayor
+and council and says so on the card for every other town or city. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 
