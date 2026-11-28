@@ -150,6 +150,18 @@ PROVENANCE = [
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 16 counties by me/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "me-city-wards.json",
+        "source_url": "https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112?f=json",
+        "note": "Portland's 5 council districts from the City of Portland's own map server (asked for JSON, because the server answers 403 to its HTML services page, measured 2026-11-28), pre-built by me/scripts/build_me_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from me/data/source/me-city-council-seats.json; the quarterly --watch row in me/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and me/scripts/build_me_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "me-city-wards.json",
+        "source_url": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0",
+        "note": "Lewiston's 7 wards from the City of Lewiston's own map server, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Maine's envelope, as index.html writes it for the ZIP layer

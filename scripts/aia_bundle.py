@@ -104,6 +104,15 @@ INTERMEDIATES = {
         "sha256": "58f0f756758e93fb0b6b17a36a3850475d68bc0d6c99cbe22a1b18351c89ff1f",
         "subject_cn": "SSL2BUY EMEA RSA Domain Validation Secure Server CA",
     },
+    # www.portlandmaine.gov — the City of Portland, Maine, whose wildcard leaf
+    # (issued 15 January 2026) names this intermediate's AIA address (issuer
+    # USERTrust RSA Certification Authority); read and hashed 2026-11-28 for
+    # me/scripts/build_me_city_councils.py.
+    "netsol-rsa-ov-ca3": {
+        "url": "http://crt.netsolssl.com/NetworkSolutionsRSAOVSSLCA3.crt",
+        "sha256": "90333450a3af1f42db5954f84914b1862771eab466ce52fdd19eaac3594edd3b",
+        "subject_cn": "Network Solutions RSA OV SSL CA 3",
+    },
 }
 
 TIMEOUT = 60

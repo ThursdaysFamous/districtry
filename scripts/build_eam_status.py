@@ -3881,8 +3881,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Portland, Lewiston, Bangor and South Portland, the four cities of
+        # 25,000 or more, name their mayor and council
+        # (me/scripts/build_me_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Portland's five districts and
+        # Lewiston's seven wards, whose own voters each elect a councilor.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Maine's cities and towns ARE its county subdivisions (TIGERweb layer
@@ -4361,6 +4365,9 @@ CITY_ROSTERS = {
     # Burlington's own pages, proved on every build
     # (vt/scripts/build_vt_city_councils.py, 2026-11-28).
     "vt": [("vt/data/app/vt-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 4 cities of 25,000 or more and proved
+    # on every build (me/scripts/build_me_city_councils.py, 2026-11-28).
+    "me": [("me/data/app/me-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5048,6 +5055,16 @@ WARD_MAPS = {
     "vt": dict(
         drawn={"5010675"},
         drawn_file=("vt/data/app/vt-city-wards.json", "geoid")),
+    # Portland's five districts and Lewiston's seven wards each elect a
+    # councilor, drawn from each city's own map
+    # (me/scripts/build_me_city_wards.py, 2026-11-28). South Portland's charter
+    # (section 207) has the whole city elect each district's councilor.
+    "me": dict(
+        drawn={"2360545", "2338740"},
+        drawn_file=("me/data/app/me-city-wards.json", "geoid"),
+        at_large={
+            "2371990": "South Portland ties five seats to its districts and "
+                       "the whole city elects each"}),
 }
 
 
