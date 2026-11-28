@@ -1,18 +1,18 @@
 name: Watch city council pages
 
-# The mayors and councils of the 212 cities above 25,000 people in Alaska,
-# Arkansas, Idaho, Kansas, Maine, Maryland, Montana, Nebraska, Nevada, New
-# Mexico, North Carolina, North Dakota, Oklahoma, South Carolina, South Dakota,
-# Tennessee, Vermont and Wyoming are written down by hand from each city's own pages, because no state office in any of the eighteen publishes who
+# The mayors and councils of the 236 cities above 25,000 people in Alabama,
+# Alaska, Arkansas, Idaho, Kansas, Maine, Maryland, Montana, Nebraska, Nevada,
+# New Mexico, North Carolina, North Dakota, Oklahoma, South Carolina, South
+# Dakota, Tennessee, Vermont and Wyoming are written down by hand from each city's own pages, because no state office in any of the nineteen publishes who
 # sits on a city council (Alaska's list predates its October 2026 elections)
 # and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the eighteen seats files cite,
+# parser per city). This job re-reads every page the nineteen seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
 # Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine,
-# Wyoming, Montana, Nevada, New Mexico, Maryland and Idaho on 2026-11-28; a
+# Wyoming, Montana, Nevada, New Mexico, Maryland, Idaho and Alabama on 2026-11-28; a
 # page of theirs that was read once by hand in Adam's Chrome, or rendered
 # once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
@@ -29,6 +29,7 @@ name: Watch city council pages
 #   me/data/app/me-city-councils.json
 #   md/data/app/md-city-councils.json
 #   id/data/app/id-city-councils.json
+#   al/data/app/al-city-councils.json
 #   mt/data/app/mt-city-councils.json
 #   nv/data/app/nv-city-councils.json
 #   nm/data/app/nm-city-councils.json
@@ -163,6 +164,9 @@ jobs:
             echo
             echo "### Idaho"
             python3 id/scripts/build_id_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Alabama"
+            python3 al/scripts/build_al_city_councils.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"

@@ -129,7 +129,7 @@
       "la": "city-ward", "in": "city-ward", "va": "supervisor-district", "wv": "city-ward",
       "ks": "city-ward", "ne": "city-ward", "nd": "city-ward", "sd": "city-ward",
       "ak": "city-ward", "vt": "city-ward", "me": "city-ward", "wy": "city-ward",
-      "mt": "city-ward", "nv": "city-ward", "nm": "city-ward", "md": "city-ward", "id": "city-ward"
+      "mt": "city-ward", "nv": "city-ward", "nm": "city-ward", "md": "city-ward", "id": "city-ward", "al": "city-ward"
     },
     "voting-precinct": {
       "il": ["ward-precinct", "county-precinct"], "ny": "election-district", "ca": "election-precinct",

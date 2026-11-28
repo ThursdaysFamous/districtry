@@ -163,6 +163,90 @@ PROVENANCE = [
         "source_url": "https://www.alacourt.gov/JudicialCircuits.aspx",
         "note": "The circuit judges of each circuit, read from its counties' circuit court sites by scripts/build_state_courts.py --fetch al, which stops if a circuit's sites name more judges than Code of Alabama 12-17-20 sets. The monthly re-read is a row in al/WATCH.md.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://gisweb.birminghamal.gov/arcgis/rest/services/CityCouncil/CouncilDistricts/MapServer/0",
+        "note": "Birmingham's 9 council districts from the city's own map server, pre-built by al/scripts/build_al_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from al/data/source/al-city-council-seats.json; the quarterly --watch row in al/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and al/scripts/build_al_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://gis.montgomeryal.gov/server/rest/services/SDE_City_Council/MapServer/0",
+        "note": "Montgomery's 9 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services3.arcgis.com/AcvBA1fcgucsFQvO/arcgis/rest/services/COUNCIL_DISTRICTS_ADOPTED_OCT23_PENDING_2025_ELECTION_view/FeatureServer/0",
+        "note": "Mobile's 7 council districts, adopted in October 2023, from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/VotingWards/MapServer/13",
+        "note": "Auburn's 8 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services1.arcgis.com/DADyRNMb7tdzKmmq/arcgis/rest/services/Tuscaloosa_Administrative_Areas/FeatureServer/0",
+        "note": "Tuscaloosa's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0",
+        "note": "Dothan's 6 commission districts from the city's own layer on ArcGIS Online, which also names the six commissioners, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://madmaps1.madisonal.gov/server/rest/services/DV_VotingBaseMapPro1_MIL1/MapServer/12",
+        "note": "Madison's 7 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Prattville_City_Council_Districts_2025/FeatureServer/30",
+        "note": "Prattville's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services5.arcgis.com/Z1v85DZS9DpIp2Y6/arcgis/rest/services/VotingWards_Current_VIEW/FeatureServer/30",
+        "note": "Alabaster's 7 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services2.arcgis.com/3u10F1chkeawsUZY/arcgis/rest/services/NportCouncilDist2024/FeatureServer/0",
+        "note": "Northport's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://explore.opelika-al.gov/server/rest/services/Opelika_Basemap_Future/MapServer/22",
+        "note": "Opelika's 5 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services7.arcgis.com/7c7D9V3dsU3qPDB8/arcgis/rest/services/Council_Districts_Current_view/FeatureServer/1",
+        "note": "Daphne's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services8.arcgis.com/aC6pR154SayQRkkS/arcgis/rest/services/New_Council_Wards/FeatureServer/0",
+        "note": "Homewood's 4 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services3.arcgis.com/SDcIl6cLonwsLfu4/arcgis/rest/services/Voting_Districts2/FeatureServer/0",
+        "note": "Bessemer's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Alabama's envelope, as index.html writes it for the ZIP layer

@@ -14,7 +14,7 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places, naming the mayor and council of the 24 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts and wards of fourteen of those cities), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -56,10 +56,37 @@ town and that the county is the local government there.
 and city systems) and nothing on its elementary or secondary layers (measured 2026-11-12), so those
 two layers are not drawn. No school board member is named yet (gap `al-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Each county is governed by an elected county commission and elects
-officers such as a probate judge and a sheriff. Recorded as gaps `al-county-officials` and
-`al-municipal-officeholders`.
+**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
+office is empty. Each county is governed by an elected county commission and elects officers such as
+a probate judge and a sheriff. Recorded as gap `al-county-officials`.
+
+**THE 24 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**:
+Huntsville, Birmingham, Montgomery, Mobile, Tuscaloosa, Hoover, Auburn, Dothan, Decatur, Madison,
+Florence, Vestavia Hills, Phenix City, Prattville, Gadsden, Alabaster, Northport, Opelika,
+Enterprise, Daphne, Homewood, Trussville, Bessemer and Athens (172 seats).
+`data/source/al-city-council-seats.json` writes them down by hand from each city's own pages, and
+`al/scripts/build_al_city_councils.py`, through the fleet module `scripts/city_councils.py`, re-reads
+every page it cites on each build and refuses to write unless every name is on its page; the
+builder's docstring says how each city elects and what shows it. **MONTGOMERY'S SITE REFUSES THIS
+PROJECT'S READER** (HTTP 403), so its council and mayor pages were read once by hand in Adam's
+Chrome (`data/source/councils/`); the card says so, and the weekly job does not re-read them.
+**DOTHAN'S WEBSITE DID NOT ANSWER ON 2026-11-28**, so its six commissioners are named from the city's
+own map of its commission districts (last edited 1 December 2025) and its mayor is not named; the
+card says why. **TUSCALOOSA'S DISTRICT 5 IS VACANT** on the city's own page until its December 2026
+special election. A member's own e-mail address and number ship where the city's page prints them
+beside that member alone; an office line or office mailbox does not. The card ships network-first
+as `al-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. Every other city and town names nobody (gap
+`al-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS FOURTEEN CITIES** (`city-ward`, since 2026-11-28):
+Birmingham, Montgomery, Mobile, Auburn, Tuscaloosa, Dothan, Madison, Prattville, Alabaster,
+Northport, Opelika, Daphne, Homewood and Bessemer, each from the city's own published layer, built by
+`al/scripts/build_al_city_wards.py` through `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m),
+cache-first as `al-city-wards.json` (95 districts). Seven more cities elect by district and are not
+drawn (`UNDRAWN` in the council builder says why for each; their cards say the district is not
+drawn); Hoover, Vestavia Hills and Trussville elect at large. The quarterly re-read is a row in
+`WATCH.md`.
 
 **TRIBAL GOVERNMENT DRAWS THREE PIECES OF LAND HELD BY TWO TRIBES AND NAMES ONE COUNCIL**
 (`tribal-areas.json` since 2026-11-13, `tribal-councils.json` since 2026-11-25). The Census keeps the Poarch Creek Reservation (about 1.1
@@ -135,7 +162,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Alabama (`alabama`) — https://districtry.com/al/
 - Geocoders: address Photon (Alabama-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alabama-bounded, serial >=1s queue)
 - Ground truth: 32.37771,-86.30091 (Alabama State Capitol, 600 Dexter Avenue, Montgomery, Montgomery County) → county Montgomery County; us-house 2; al-senate 26; al-house 77; al-judicial-circuit 15th Judicial Circuit. Negative point 29.95000,-88.00000 (The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
 - Scheduled workflows: `update-al-congress-roster.yml` (Mon 22:43 UTC); `update-al-legislature-roster.yml` (Tue 22:43 UTC); `al-validate-sources.yml` (1st of month 23:31 UTC).
 - Source registry: `al/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -197,8 +224,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City or Town card names the mayor and council of the 24 cities of
+25,000 people or more and says so on the card for every other city and town. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

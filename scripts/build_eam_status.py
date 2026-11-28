@@ -3316,8 +3316,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The twenty-four cities of 25,000 or more name their mayor and
+        # council (al/scripts/build_al_city_councils.py, since 2026-11-28), and
+        # the City Council District layer draws the districts of fourteen of
+        # the twenty-one that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Alabama's 141 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4410,6 +4413,10 @@ CITY_ROSTERS = {
     # Each city's own pages, read for the 13 cities of 25,000 or more and
     # proved on every build (id/scripts/build_id_city_councils.py, 2026-11-28).
     "id": [("id/data/app/id-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 24 cities of 25,000 or more and
+    # proved on every build (al/scripts/build_al_city_councils.py, 2026-11-28);
+    # Dothan's six commissioners from the city's own district map.
+    "al": [("al/data/app/al-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -5160,6 +5167,19 @@ WARD_MAPS = {
         drawn={"1608830", "1652120", "1656260"},
         drawn_file=("id/data/app/id-city-wards.json", "geoid"),
         owed={}),
+    # Fourteen of the twenty-one Alabama cities at the floor that elect by
+    # district are drawn from the map each city publishes
+    # (al/scripts/build_al_city_wards.py, 2026-11-28); the other seven publish
+    # none this project can read (UNDRAWN in al/scripts/build_al_city_councils.py).
+    # Hoover, Vestavia Hills and Trussville elect every member at large.
+    "al": dict(
+        drawn={"0107000", "0151000", "0150000", "0103076", "0177256", "0121184",
+               "0145784", "0162328", "0100820", "0155200", "0157048", "0119648",
+               "0135800", "0105980"},
+        drawn_file=("al/data/app/al-city-wards.json", "geoid"),
+        owed={"0137000": "Huntsville", "0120104": "Decatur",
+              "0126896": "Florence", "0159472": "Phenix City", "0128696": "Gadsden",
+              "0124184": "Enterprise", "0102956": "Athens"}),
 }
 
 
