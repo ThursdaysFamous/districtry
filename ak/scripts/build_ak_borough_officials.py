@@ -204,11 +204,17 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="offline: the shipped file is what the seats file builds, and "
                          "every hand-read name is in its excerpt")
+    ap.add_argument("--watch", action="store_true",
+                    help="re-read every page and write nothing; a name gone or a page "
+                         "not read prints FAIL (the weekly watch-city-council-pages job)")
     args = ap.parse_args()
     known = boroughs()
     seats = load(SEATS)
     check_seats(seats, known)
     prove(seats, offline=args.check)
+    if args.watch:
+        print("%s --watch: OK — every name is on the page its borough cites" % LABEL)
+        return
     want = dump(build(seats, known))
     if args.check:
         have = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""

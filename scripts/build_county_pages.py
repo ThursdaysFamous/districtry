@@ -4265,6 +4265,55 @@ OH_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
              "August", "September", "October", "November", "December")
 
 
+def _hand_read_boards(inst, filename, state, total, role, entry, seats=None,
+                      is_board=None):
+    """The shared reader for a state whose county boards are ONE file keyed by
+    county GEOID, each record one county's board as its own website names it
+    and proved against that page by the state's builder: Ohio, Pennsylvania,
+    Florida and Arizona. Each adapter says what differs: the file, the
+    state's county count, the members' role, `seats` where the law fixes the
+    board's size, `is_board` where some records name another kind of body, and
+    `entry(rec, how, date)`, the page's wording and its at-large claim.
+
+    A county whose record names nobody is nameless and must have a
+    NAMES_NOBODY entry; a record missing its county, its read date, the fixed
+    number of members or an http(s) source page is a problem."""
+    path = os.path.join(app_data(inst["tag"]), filename)
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != total:
+        problems.append("%s carries %d counties, not %s's %d"
+                        % (filename, len(records), state, total))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("%s %r carries no county or no read date" % (filename, geoid))
+            continue
+        members = [{"name": n.strip(), "role": role}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if not members or (is_board and not is_board(rec)):
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("%s %s County names no %s" % (inst["tag"], name, inst["phrase"]))
+            nameless.add(name)
+            continue
+        if (seats and len(members) != seats) or not link.startswith(("https://", "http://")):
+            problems.append("%s %s County lists %d members or no source page"
+                            % (inst["tag"], name, len(members)))
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
+                     "slug": county_slug(name), "disclaimer": OH_DISCLAIMER,
+                     "index_note": "", "source_file": path}
+        out[name].update(entry(rec, how, date))
+    return out, problems, nameless, path
+
+
 def oh_commissioners(inst):
     """Ohio: ONE file keyed by county GEOID ("39001"), each record one county's
     government as its own website names it
@@ -4280,48 +4329,13 @@ def oh_commissioners(inst):
     and Summit's at-large members; a page about a board of commissioners
     would be about a body those counties do not have. They are nameless here,
     as are the three counties whose record names nobody."""
-    path = os.path.join(app_data(inst["tag"]), "oh-county-commissioners.json")
-    out, problems, nameless = {}, [], set()
-    records = _read(path)
-    if len(records) != 88:
-        problems.append("oh-county-commissioners.json carries %d counties, not "
-                        "Ohio's 88" % len(records))
-    for geoid, rec in sorted(records.items()):
-        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
-        read = rec.get("read") or ""
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", read)
-        if not name or not m:
-            problems.append("oh-county-commissioners.json %r carries no county or "
-                            "no read date" % geoid)
-            continue
-        members = [{"name": n.strip(), "role": "Commissioner"}
-                   for n in rec.get("members") or [] if n.strip()]
-        link = (rec.get("sourceUrl") or "").strip()
-        if rec.get("kind") != "commissioners" or not members:
-            if _nobody_key(inst, name) not in NAMES_NOBODY:
-                problems.append("oh %s County names no board of commissioners"
-                                % name)
-            nameless.add(name)
-            continue
-        if len(members) != 3 or not link.startswith(("https://", "http://")):
-            problems.append("oh %s County lists %d commissioners or no source page"
-                            % (name, len(members)))
-            continue
-        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
-                             m.group(1))
-        how = "by hand in a browser " if rec.get("readByHand") else ""
-        out[name] = {"members": members,
-                     "structure": None,
-                     "verified": read,
-                     "sourceUrl": link,
-                     "sourceDocument": None,
-                     "seats": 3,
-                     "slug": county_slug(name), "at_large": True,
-                     "claims_at_large": True,
-                     "lede": OH_LEDE % {"how": how, "date": date},
-                     "desc": OH_DESC,
-                     "disclaimer": OH_DISCLAIMER, "cta_note": OH_CTA_NOTE,
-                     "index_note": ", elected countywide", "source_file": path}
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "oh-county-commissioners.json", "Ohio", 88, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": OH_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": OH_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
     note = ("%d of Ohio's 88 counties, every name from the county's own website"
             % len(out))
     return out, problems, nameless, [path], note
@@ -4350,49 +4364,19 @@ def pa_commissioners(inst):
     not draw; a page about a board of commissioners would be about a body
     those counties do not have. They are nameless here, as are Columbia and
     Jefferson, whose websites give only surnames."""
-    path = os.path.join(app_data(inst["tag"]), "pa-county-commissioners.json")
-    out, problems, nameless = {}, [], set()
-    records = _read(path)
-    if len(records) != 67:
-        problems.append("pa-county-commissioners.json carries %d counties, not "
-                        "Pennsylvania's 67" % len(records))
-    for geoid, rec in sorted(records.items()):
-        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
-        if not name or not m:
-            problems.append("pa-county-commissioners.json %r carries no county or "
-                            "no read date" % geoid)
-            continue
-        members = [{"name": n.strip(), "role": "Commissioner"}
-                   for n in rec.get("members") or []
-                   if isinstance(n, str) and n.strip()]
-        link = (rec.get("sourceUrl") or "").strip()
-        if rec.get("kind") != "commissioners" or not members:
-            if _nobody_key(inst, name) not in NAMES_NOBODY:
-                problems.append("pa %s County names no board of commissioners" % name)
-            nameless.add(name)
-            continue
-        if len(members) != 3 or not link.startswith(("https://", "http://")):
-            problems.append("pa %s County lists %d commissioners or no source page"
-                            % (name, len(members)))
-            continue
-        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
-                             m.group(1))
-        how = "by hand in a browser " if rec.get("readByHand") else ""
-        out[name] = {"members": members, "structure": None, "verified": rec["read"],
-                     "sourceUrl": link, "sourceDocument": None, "seats": 3,
-                     "slug": county_slug(name), "at_large": True,
-                     "claims_at_large": True,
-                     "lede": PA_LEDE % {"how": how, "date": date},
-                     "desc": OH_DESC, "disclaimer": OH_DISCLAIMER,
-                     "cta_note": PA_CTA_NOTE,
-                     "index_note": ", elected countywide", "source_file": path}
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "pa-county-commissioners.json", "Pennsylvania", 67, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": PA_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": PA_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
     note = ("%d of Pennsylvania's 67 counties, every name from the county's own "
             "website" % len(out))
     return out, problems, nameless, [path], note
 
 
-AZ_LEDE = ("These are the members of %(county)s County's board of supervisors that "
+AZ_LEDE = ("These are the members of %%(county)s County's board of supervisors that "
            "the county's own website lists, read %(how)son %(date)s. Each supervisor "
            "is elected by the voters of one supervisorial district (Arizona Revised "
            "Statutes 11-213).")
@@ -4408,43 +4392,15 @@ def az_supervisors(inst):
     (az/scripts/build_az_county_supervisors.py), the file the app's County
     card reads. Every supervisor is elected by one district (11-213), but the
     record does not say which, so the page lists the members and claims no
-    district."""
-    path = os.path.join(app_data(inst["tag"]), "az-county-supervisors.json")
-    out, problems, nameless = {}, [], set()
-    records = _read(path)
-    if len(records) != 15:
-        problems.append("az-county-supervisors.json carries %d counties, not "
-                        "Arizona's 15" % len(records))
-    for geoid, rec in sorted(records.items()):
-        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
-        if not name or not m:
-            problems.append("az-county-supervisors.json %r carries no county or "
-                            "no read date" % geoid)
-            continue
-        members = [{"name": n.strip(), "role": "Member"}
-                   for n in rec.get("members") or []
-                   if isinstance(n, str) and n.strip()]
-        link = (rec.get("sourceUrl") or "").strip()
-        if not members:
-            if _nobody_key(inst, name) not in NAMES_NOBODY:
-                problems.append("az %s County names no board" % name)
-            nameless.add(name)
-            continue
-        if not link.startswith("https://"):
-            problems.append("az %s County carries no source page" % name)
-            continue
-        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
-                             m.group(1))
-        how = "by hand in a browser " if rec.get("readByHand") else ""
-        out[name] = {"members": members, "structure": None, "verified": rec["read"],
-                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
-                     "slug": county_slug(name), "at_large": False,
-                     "claims_at_large": False,
-                     "lede": AZ_LEDE % {"county": name, "how": how, "date": date},
-                     "desc": AZ_DESC, "disclaimer": OH_DISCLAIMER,
-                     "cta_note": AZ_CTA_NOTE,
-                     "index_note": "", "source_file": path}
+    district: `at_large` True is the plain-list shape, which reads no district
+    list, and `claims_at_large` False keeps the page from saying the whole
+    county elects them (Florida's shape)."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "az-county-supervisors.json", "Arizona", 15, "Member",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": False,
+            "lede": AZ_LEDE % {"how": how, "date": date}, "desc": AZ_DESC,
+            "cta_note": AZ_CTA_NOTE})
     note = ("%d of Arizona's 15 counties, every name from the county's own "
             "website" % len(out))
     return out, problems, nameless, [path], note
@@ -4475,45 +4431,15 @@ def fl_commissioners(inst):
     the page lists the members and claims neither. A board whose page prints
     fewer members than its seats ships what it prints, and the seat count is
     the members named."""
-    path = os.path.join(app_data(inst["tag"]), "fl-county-commissioners.json")
-    out, problems, nameless = {}, [], set()
-    records = _read(path)
-    if len(records) != 67:
-        problems.append("fl-county-commissioners.json carries %d counties, not "
-                        "Florida's 67" % len(records))
-    for geoid, rec in sorted(records.items()):
-        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
-        if not name or not m:
-            problems.append("fl-county-commissioners.json %r carries no county or "
-                            "no read date" % geoid)
-            continue
-        members = [{"name": n.strip(), "role": "Member"}
-                   for n in rec.get("members") or []
-                   if isinstance(n, str) and n.strip()]
-        link = (rec.get("sourceUrl") or "").strip()
-        if not members:
-            if _nobody_key(inst, name) not in NAMES_NOBODY:
-                problems.append("fl %s County names no board" % name)
-            nameless.add(name)
-            continue
-        if not link.startswith(("https://", "http://")):
-            problems.append("fl %s County carries no source page" % name)
-            continue
-        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
-                             m.group(1))
-        how = "by hand in a browser " if rec.get("readByHand") else ""
-        out[name] = {"members": members, "structure": None, "verified": rec["read"],
-                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
-                     "slug": county_slug(name), "at_large": True,
-                     "claims_at_large": False,
-                     "lede": FL_LEDE % {"how": how, "date": date, "source":
-                                        "the county supervisor of elections' list"
-                                        if rec.get("publisher") == "elections"
-                                        else "the county's own website"},
-                     "desc": FL_DESC, "disclaimer": OH_DISCLAIMER,
-                     "cta_note": FL_CTA_NOTE,
-                     "index_note": "", "source_file": path}
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "fl-county-commissioners.json", "Florida", 67, "Member",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": False,
+            "lede": FL_LEDE % {"how": how, "date": date, "source":
+                               "the county supervisor of elections' list"
+                               if rec.get("publisher") == "elections"
+                               else "the county's own website"},
+            "desc": FL_DESC, "cta_note": FL_CTA_NOTE})
     note = ("%d of Florida's 67 counties, every name from the county's own "
             "website or its supervisor of elections" % len(out))
     return out, problems, nameless, [path], note

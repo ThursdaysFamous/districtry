@@ -82,6 +82,7 @@ a scheduled re-read (the monthly re-read is a row in pa/WATCH.md).
 """
 
 import argparse
+import datetime
 import html
 import json
 import os
@@ -118,11 +119,20 @@ CHARTER_REQUIRED = {"body", "councilPage", "seats"}
 # page's normalised text: before it (Allegheny's and Erie's headings) or after
 # it (Philadelphia's "Name | District 1")
 LABEL_BEFORE, LABEL_AFTER = 100, 60
-REDIRECTS = (301, 302, 303, 307, 308)
+# The County card (pa/index.html) and the held county pages (PA_LEDE in
+# scripts/build_county_pages.py) say the commissioners were last elected in
+# 2023 and the next election is in November 2027. From this date the
+# November 2027 winners hold the seats and both sentences are wrong, so the
+# build refuses, --check included, until a person re-reads every board,
+# rewrites both sentences and moves this date four years on.
+CARD_TRUE_UNTIL = "2028-01-01"
 
 
 class Spec(object):
     label = LABEL
+    # host -> pinned intermediate (scripts/aia_bundle.py), filled from the
+    # seats file's `intermediate` keys by main(), for cc.get to read with
+    intermediates = {}
 
 
 def fail(msg):
@@ -218,46 +228,33 @@ def text_of(body):
     return cc.page_text(body) + "\n" + alts
 
 
-_BUNDLES = {}
-
-
-def get_page(url, intermediate):
-    """One page, tried up to three times when the connection drops: York's,
-    Fayette's, Clearfield's and Butler's servers each reset one connection
-    on 2026-11-28 and answered the next. A refusal (an HTTP error status or
+def get_page(url):
+    """One page through cc.get, robots.txt read first on every redirect hop
+    and a host in Spec.intermediates read with its pinned intermediate added
+    to the roots, tried up to three times when the connection drops: York's,
+    Fayette's, Clearfield's and Butler's servers each reset one connection on
+    2026-11-28 and answered the next. A refusal (an HTTP error status or
     robots.txt) is never retried."""
     for attempt in range(3):
         try:
-            return _get_page(url, intermediate)
+            return cc.get(Spec, url, HEADERS)
         except urllib.error.HTTPError:
             raise
-        except OSError as e:
-            # requests' HTTPError is an OSError carrying the response
-            if attempt == 2 or getattr(e, "response", None) is not None:
+        except OSError:
+            if attempt == 2:
                 raise
             time.sleep(cc.PACE_SECONDS * (attempt + 2))
 
 
-def _get_page(url, intermediate):
-    """One page, robots.txt read first on every redirect hop. A server that
-    omits its intermediate is read with the pinned one added to the roots."""
-    if not intermediate:
-        return cc.get(Spec, url, HEADERS)
-    import requests
-    if intermediate not in _BUNDLES:
-        _BUNDLES[intermediate] = aia_bundle.ca_bundle(LABEL, intermediate)
-    bundle = _BUNDLES[intermediate]
-    for _hop in range(5):
-        sc.require_robots_once(url, HEADERS["User-Agent"], headers=HEADERS, label=LABEL,
-                               verify=bundle)
-        resp = requests.get(url, headers=HEADERS, timeout=60, verify=bundle,
-                            allow_redirects=False)
-        if resp.status_code in REDIRECTS and resp.headers.get("Location"):
-            url = urllib.parse.urljoin(url, resp.headers["Location"])
-            continue
-        resp.raise_for_status()
-        return url, resp.content
-    raise RuntimeError("more than 5 redirects")
+def pin_intermediates(seats):
+    """Spec.intermediates from the seats file: each page's host, for the
+    counties whose server omits its intermediate."""
+    for rec in seats["counties"].values():
+        ch = rec.get("charter") or {}
+        key = rec.get("intermediate") or ch.get("intermediate")
+        for page in (rec.get("page"), ch.get("councilPage"), ch.get("executivePage")):
+            if key and page:
+                Spec.intermediates[urllib.parse.urlsplit(page).hostname] = key
 
 
 def read_text(rec):
@@ -265,7 +262,7 @@ def read_text(rec):
     if rec.get("excerpt"):
         with open(os.path.join(SOURCE_DIR, rec["excerpt"]), encoding="utf-8") as fh:
             return fh.read()
-    return text_of(get_page(rec["page"], rec.get("intermediate"))[1])
+    return text_of(get_page(rec["page"])[1])
 
 
 def label_beside(name, label, text):
@@ -289,7 +286,7 @@ def prove(seats, offline):
             text = cc.norm(read_text(rec))
         except (OSError, SystemExit, RuntimeError, ValueError) as e:
             # a refusal or a dropped connection is reported with the others at
-            # the end, and nothing is written (requests' errors are OSErrors)
+            # the end, and nothing is written
             unread.append("%s (%s)" % (county, str(e).splitlines()[0][:120]))
             continue
         for name in rec["names"]:
@@ -306,7 +303,7 @@ def prove(seats, offline):
             pages.append((ch["executivePage"], [ch["executive"]]))
         for page, names in pages:
             try:
-                text = cc.norm(text_of(get_page(page, ch.get("intermediate"))[1]))
+                text = cc.norm(text_of(get_page(page)[1]))
             except (OSError, SystemExit, RuntimeError, ValueError) as e:
                 unread.append("%s (%s)" % (county, str(e).splitlines()[0][:120]))
                 continue
@@ -373,15 +370,25 @@ def main():
     ap.add_argument("--check", action="store_true",
                     help="offline: the shipped file is what the seats file builds, and "
                          "every hand-read name is in its excerpt")
+    ap.add_argument("--watch", action="store_true",
+                    help="re-read every page and write nothing; a name gone or a page "
+                         "not read prints FAIL (the weekly watch-city-council-pages job)")
     args = ap.parse_args()
+    if datetime.date.today().isoformat() >= CARD_TRUE_UNTIL:
+        fail("the County card and PA_LEDE say the next commissioners' election is in "
+             "November 2027, and since %s its winners hold the seats: re-read every "
+             "board, rewrite both sentences and move CARD_TRUE_UNTIL" % CARD_TRUE_UNTIL)
     geoids = county_geoids()
     seats = load(SEATS)
     check_seats(seats, geoids)
+    pin_intermediates(seats)
     try:
         prove(seats, offline=args.check)
     finally:
-        for path in _BUNDLES.values():
-            os.unlink(path)
+        cc.remove_bundles()
+    if args.watch:
+        print("%s --watch: OK — every name is on the page its county cites" % LABEL)
+        return
     want = dump(build(seats, geoids))
     if args.check:
         have = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""

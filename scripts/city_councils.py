@@ -599,6 +599,14 @@ def _bundle(spec, url):
     return _BUNDLES.get(key) if key else None
 
 
+def remove_bundles():
+    """Delete the CA bundle files get() wrote (aia_bundle.ca_bundle leaves each
+    to its caller)."""
+    for path in _BUNDLES.values():
+        os.unlink(path)
+    _BUNDLES.clear()
+
+
 def get(spec, url, headers):
     """GET one redirect hop at a time, reading each hop's robots.txt with the
     same client first. Returns (final url, body). A robots refusal raises
