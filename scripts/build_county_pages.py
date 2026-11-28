@@ -509,8 +509,9 @@ INSTANCES = [
     # concept path is the county's government, Kentucky's shape, and every
     # record names its own body. The City of St. Louis belongs to no county and
     # gets no page: the roster names its Board of Aldermen's president and none
-    # of its fourteen ward aldermen (gap mo-st-louis-aldermen), and a page whose
-    # whole content is one name is the thin shape these pages refuse.
+    # of its fourteen ward aldermen (the City card names them, from the city's
+    # own pages), and a page whose whole content is one name is the thin shape
+    # these pages refuse.
     # `district_layer` is the map layer, which is not the concept path here.
     dict(tag="mo", state="Missouri", concept="county-government",
          index_page="county-government.html",

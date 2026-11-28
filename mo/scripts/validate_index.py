@@ -97,7 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "mo-senate", "mo-judicial-circuit", "county", "mo-house",
     "county-commissioner", "school-district-unified",
     "school-district-elementary", "zip-code", "county-subdivision",
-    "municipality", "police-station", "fire-station", "post-office",
+    "municipality", "city-ward", "police-station", "fire-station",
+    "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +112,7 @@ GEOMETRY_FILES = {
     "mo-house-districts.json": (163, 163),  # The 163 Missouri House districts, from the state's own map of the 2022 plan.
     "mo-commission-districts.json": (86, 86),  # The county commission districts of the 43 counties whose map viewer, download, posted township map, GIS office or clerk publishes or sends them (mo/scripts/build_mo_commission_districts.py), two per county, clipped to the Census Bureau's county lines.
     "mo-judicial-districts.json": (46, 46),  # The 46 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mo/data/source/courts/mo-courts.txt.
+    "mo-city-wards.json": (110, 110),  # The council wards and districts of nineteen cities (110 in all), pre-built by mo/scripts/build_mo_city_wards.py through scripts/city_ward_maps.py from the map each city or its county's election board publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -123,6 +125,7 @@ ROSTER_FILES = {
     "mo-commission-counties.json": 43,  # The 43 counties whose commission districts are drawn, by GEOID, with each district's 2020 census population, written by the same build as mo-commission-districts.json and held to it by its --check. The County Commission District layer's coverage test reads it beside state-counties.json, so a reader's first selection does not download the whole districts file.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "mo-district-judges.json": 46,  # The judges of each of the 46 court districts, keyed by district, 157 seats read 2026-11-28 from the state's own court website into mo/data/source/courts/mo-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "mo-city-councils.json": 27,  # The mayor and council of each of Missouri's twenty-seven cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the three hand-read pages by mo/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

@@ -187,7 +187,8 @@ STATE_COUNTIES = {"il": 102, "wi": 72, "ia": 99, "mi": 83, "mn": 87,
                   # belongs to none of them and the Census counts it as a county
                   # of its own; its governing body is a city's, so it is scored
                   # once, under level 6 with the other places of 25,000 or more
-                  # (gap mo-st-louis-aldermen), rather than here as well.
+                  # (its mayor and aldermen from the city's own pages, in
+                  # mo/data/app/mo-city-councils.json), rather than here as well.
                   "mo": 114,
                   # Virginia's 95 counties. Its 38 independent cities belong to
                   # no county and the Census files each as a county equivalent,
@@ -2620,10 +2621,12 @@ ANSWERS = {
         # mo-county-commission-district-lines carries the rest).
         "county-government": depth("county-commissioner"),
         "municipal-boundaries": answers("municipality"),
-        # No city's council is named yet (gap mo-municipal-officeholders);
-        # St. Louis's Mayor is named on the County card and its aldermen are
-        # not (gap mo-st-louis-aldermen).
-        "local-government": OPEN,
+        # The twenty-seven cities of 25,000 or more name their mayor and
+        # council or Board of Aldermen (mo/scripts/build_mo_city_councils.py,
+        # since 2026-11-28), St. Louis's fourteen ward aldermen among them, and
+        # the City Council District layer draws the wards of nineteen of the
+        # twenty-four that elect by ward.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers("school-district-unified",
                                               "school-district-elementary"),
         "subdivision-boundaries": answers("county-subdivision"),
@@ -4417,6 +4420,10 @@ CITY_ROSTERS = {
     # proved on every build (al/scripts/build_al_city_councils.py, 2026-11-28);
     # Dothan's six commissioners from the city's own district map.
     "al": [("al/data/app/al-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 27 cities of 25,000 or more and
+    # proved on every build (mo/scripts/build_mo_city_councils.py, 2026-11-28);
+    # Kansas City's, Kirkwood's and Grandview's pages read once by hand.
+    "mo": [("mo/data/app/mo-city-councils.json", "geoid7")],
 }
 
 # One file per city, so the unit is declared rather than keyed. A filename is
@@ -4817,7 +4824,9 @@ def city_governed_counties(tag, B):
     return {B.slug_of(n) for n in names}
 
 
-WARD_ELECTED = re.compile(r"\b(ward|district)\b", re.I)
+# A zone is Springfield, Missouri's word for its council districts, and
+# Joplin's for seats its whole city elects (WARD_MAPS says which).
+WARD_ELECTED = re.compile(r"\b(ward|district|zone)\b", re.I)
 WARD_KEYS = ("seat", "district", "ward", "role", "office", "label")
 
 
@@ -5180,6 +5189,23 @@ WARD_MAPS = {
         owed={"0137000": "Huntsville", "0120104": "Decatur",
               "0126896": "Florence", "0159472": "Phenix City", "0128696": "Gadsden",
               "0124184": "Enterprise", "0102956": "Athens"}),
+    # Nineteen of the twenty-four Missouri cities at the floor that elect by
+    # ward are drawn from the map each city, or St. Louis County's election
+    # board, publishes (mo/scripts/build_mo_city_wards.py, 2026-11-28); the
+    # other five publish none this project can read (UNDRAWN in
+    # mo/scripts/build_mo_city_councils.py). Joplin, Kirkwood and Gladstone
+    # elect every member citywide.
+    "mo": dict(
+        drawn={"2938000", "2965000", "2970000", "2915670", "2935000", "2941348",
+               "2964550", "2964082", "2978442", "2911242", "2942032", "2960788",
+               "2903160", "2913600", "2924778", "2931276", "2946586", "2975220",
+               "2979820"},
+        drawn_file=("mo/data/app/mo-city-wards.json", "geoid"),
+        owed={"2954074": "O'Fallon", "2906652": "Blue Springs", "2965126": "St. Peters",
+              "2937000": "Jefferson City", "2928324": "Grandview"},
+        at_large={"2937592": "Joplin's charter has four of its nine council "
+                             "members live in its four zones and elects every "
+                             "one by the whole city"}),
 }
 
 

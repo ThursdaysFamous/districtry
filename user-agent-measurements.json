@@ -7,7 +7,7 @@
  },
  "subject": "every host reached by a script that sends a browser string; hosts reached only by a self-identifying caller are not in question and are not probed",
  "summary": {
-  "all-refused": 10,
+  "all-refused": 13,
   "answers-nothing": 4,
   "challenged": 2,
   "crawl-delay-too-long": 6,
@@ -19,7 +19,7 @@
   "tls-chain": 1,
   "token-ok": 256,
   "token-refused": 5,
-  "token-refused-and-stack": 48
+  "token-refused-and-stack": 49
  },
  "hosts": {
   "api.us.socrata.com": {
@@ -6228,6 +6228,41 @@
     "mi/scripts/validate_sources.py": "self"
    }
   },
+  "www.grandview.org": {
+   "host": "www.grandview.org",
+   "url": "https://www.grandview.org/government/city-government/mayor-and-aldermen",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.greenbaywi.gov": {
    "host": "www.greenbaywi.gov",
    "url": "https://www.greenbaywi.gov/m/directory",
@@ -6812,6 +6847,41 @@
     "scripts/validate_sources.py": "self"
    }
   },
+  "www.kcmo.gov": {
+   "host": "www.kcmo.gov",
+   "url": "https://www.kcmo.gov/city-hall/city-officials/city-council-members",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.kendallcountyil.gov": {
    "host": "www.kendallcountyil.gov",
    "url": "https://www.kendallcountyil.gov/county-board/board-members",
@@ -6893,6 +6963,41 @@
     "wi/scripts/build_wi_county_board_directory.py": "browser",
     "wi/scripts/wi_county_board_scraper.py": "both"
    }
+  },
+  "www.kirkwoodmo.org": {
+   "host": "www.kirkwoodmo.org",
+   "url": "https://www.kirkwoodmo.org/government/mayor-city-council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.knoxcountyil.gov": {
    "host": "www.knoxcountyil.gov",
@@ -8234,6 +8339,41 @@
     "scripts/skokie_trustee_districts_scraper.py": "self",
     "scripts/validate_sources.py": "self"
    }
+  },
+  "www.stpetersmo.net": {
+   "host": "www.stpetersmo.net",
+   "url": "https://www.stpetersmo.net/290/Mayor-Board-of-Aldermen",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 113440 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 113440 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.sturgeonbaywi.org": {
    "host": "www.sturgeonbaywi.org",

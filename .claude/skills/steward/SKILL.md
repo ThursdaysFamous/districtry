@@ -265,6 +265,7 @@ python3 nm/scripts/build_nm_city_councils.py --check                 # the same 
 python3 md/scripts/build_md_city_councils.py --check                 # the same for Maryland's 10 cities, Gaithersburg's from a page read once by hand
 python3 id/scripts/build_id_city_councils.py --check                 # the same for Idaho's 13 cities, Meridian's and Nampa's from pages read once by hand
 python3 al/scripts/build_al_city_councils.py --check                 # the same for Alabama's 24 cities, Montgomery's from pages read once by hand
+python3 mo/scripts/build_mo_city_councils.py --check                 # the same for Missouri's 27 cities, Kansas City's, Kirkwood's and Grandview's from pages read once by hand
 python3 ky/scripts/build_ky_county_districts.py --selftest           # the precinct-placing rules: ballots first, 2022 only where it agrees, one empty district filled, Army posts left out
 python3 ky/scripts/build_ky_county_districts.py --check              # the shipped magisterial and council districts hash to their record and cover each drawn county
 python3 ar/scripts/build_ar_townships.py --check                     # Arkansas's townships: hash and per-county counts against their record, every name a township, every county covered by its own
