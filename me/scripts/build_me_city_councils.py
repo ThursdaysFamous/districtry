@@ -24,7 +24,7 @@ WHERE THE NAMES COME FROM, read on 2026-11-28:
     text is not in the page: the page lists nine staff records by id and its
     script fetches each from CivicPlus's content service with a read-only key
     the page gives every visitor, so the page is read through that feed, the
-    way the page reads it (me/scripts/portland_council_feed.py), and each
+    way the page reads it (scripts/civicplus_staff_feed.py), and each
     record gives the councilor's name, seat, e-mail address and number. The
     records give a year each term ends, and two of them (At large, Pious Ali;
     District 3, Regina Phillips) still say 2025; the City Council page's own
@@ -85,7 +85,7 @@ sys.path.insert(0, os.path.join(REPO, "scripts"))
 sys.path.insert(0, HERE)
 
 import city_councils as cc  # noqa: E402
-import portland_council_feed  # noqa: E402
+import civicplus_staff_feed  # noqa: E402
 
 # Seats, the mayor included, as each city's own pages give them on 2026-11-28.
 # A charter change moves this legitimately: read the page, then change the
@@ -109,11 +109,11 @@ SPEC = cc.Spec(
     min_emails=22,
     min_phones=11,
     wards_file="me-city-wards.json",
-    readers={"https://www.portlandmaine.gov/council-bios": portland_council_feed.text},
+    readers={"https://www.portlandmaine.gov/council-bios": civicplus_staff_feed.text},
     intermediates={"www.portlandmaine.gov": "netsol-rsa-ov-ca3"},
 )
 
 if __name__ == "__main__":
     # the feed reader's offline asserts, so every --check exercises it
-    portland_council_feed._selftest()
+    civicplus_staff_feed._selftest()
     cc.main(SPEC, __doc__)

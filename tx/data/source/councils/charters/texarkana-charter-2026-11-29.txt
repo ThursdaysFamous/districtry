@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/texarkana/codes/code_of_ordinances?nodeId=PTICH_ARTIITHCO
+(library.municode.com answers this project's reader with HTTP 403, measured 2026-11-29.)
+ARTICLE II. - THE COUNCIL
+The city shall be divided into six wards.
+Candidates for mayor shall be voted on by the qualified voters of the city at large. Candidates for ward councilmember shall be voted on only by the qualified voters residing in the ward from which the candidate seeks election.

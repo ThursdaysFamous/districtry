@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 8
 EXPECT_LAYER_IDS = [
     "fl-judicial-circuit", "us-house", "fl-senate", "county",
     "school-district-unified", "fl-house", "zip-code", "county-subdivision",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "municipality", "city-ward", "tribal-government", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,7 @@ GEOMETRY_FILES = {
     "zip-index.json": (1007, 1007),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (11, 11),  # Florida's tribal land (scripts/build_tribal_areas.py) — seven reservations and four pieces of off-reservation trust land, held by three nations, one of them the Florida sliver of a trust land whose nation is seated in Alabama. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "fl-judicial-districts.json": (20, 20),  # The 20 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in fl/data/source/courts/fl-courts.txt.
+    "fl-city-wards.json": (108, 108),  # The council and commission districts of 24 cities (108 in all), pre-built by fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -122,6 +123,7 @@ ROSTER_FILES = {
     "statewide-officials.json": 5,  # The officers Florida elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from fl/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "fl-district-judges.json": 20,  # The judges of each of the 20 court districts, keyed by district, 491 seats read 2026-11-27 from the state's own court website into fl/data/source/courts/fl-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
     "fl-county-commissioners.json": 67,  # Each county's governing board, keyed by county GEOID: the commissioners of 62 counties (Miami-Dade's with its mayor, Volusia's County Council with its chair, and Duval's as Jacksonville's mayor and City Council), Orange's withheld until its December 2026 members show on its page, and why four counties name nobody, written down from each county's own website on 2026-11-28 (Brevard's and Seminole's from their supervisor of elections; ten pages read by hand) into fl/data/source/fl-county-commissioner-seats.json and built by fl/scripts/build_fl_county_commissioners.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "fl-city-councils.json": 103,  # The mayor and council or commission of each of Florida's 103 cities, towns and villages of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by fl/scripts/build_fl_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the eleven hand-read cities by fl/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

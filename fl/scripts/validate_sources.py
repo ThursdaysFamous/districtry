@@ -189,6 +189,20 @@ PROVENANCE = [
         "source_url": "https://www.flcourts.gov/Florida-Courts/Trial-Courts-Circuit",
         "note": "The circuit judges of sixteen circuits, read from each circuit's own website by scripts/build_state_courts.py --fetch fl, which stops if a circuit's site names more judges than Florida Statutes 26.031 sets or fewer than 85% of them. The monthly re-read is a row in fl/WATCH.md.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "fl-city-wards.json",
+        "source_url": "https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0",
+        "note": (
+            "The council and commission districts of 24 cities, each from the "
+            "city's or its county's own map (fl/scripts/build_fl_city_wards.py "
+            "names each layer; the link is Fort Lauderdale's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the cities to draw from "
+            "fl/data/source/fl-city-council-seats.json; the quarterly --watch "
+            "row in fl/WATCH.md compares each city's map with the fingerprint "
+            "recorded when the shipped file was built."
+        ),
+    },
 ]
 
 # Florida's envelope, as index.html writes it for the ZIP layer

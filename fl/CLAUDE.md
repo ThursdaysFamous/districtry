@@ -20,10 +20,13 @@ the coverage wash covers), **U.S. House** (28 districts, TIGERweb geometry joine
 public-domain unitedstates/congress-legislators roster), **Florida Senate** and **Florida House**
 (40 and 120 districts, TIGERweb's 2026 state legislative districts joined to each chamber's own
 member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village**
-(`municipality`, 411 incorporated places), **School District** (67, one per county) and **ZIP
-Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire &
-EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's
-tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page).
+(`municipality`, 411 incorporated places, its card naming the mayor and council of the 103 of
+25,000 people or more), **School District** (67, one per county) and **ZIP Code** — three
+nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post
+Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the
+Bureau of Indian Affairs' list and to each nation's own council page) and **City Council
+District** (`city-ward`, 108 districts in 24 of the 103 cities, each from a map the city or its
+county publishes, joined to the City card's roster).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline (two rings, 67 counties inside, measured by its
@@ -97,8 +100,33 @@ are human" box), Dixie (a certificate for another address), Broward (districts w
 Union (no names printed) name nobody, and their cards say why. No commission district is drawn, so
 the card cannot say which member represents the point. `build_county_pages.py` reads the file for
 the status report and writes no Florida county pages yet (`HELD_INSTANCES`). The county's other
-elected officers and every municipal official are still not named (gaps `fl-county-officials`,
-`fl-municipal-officeholders`).
+elected officers are still not named (gap `fl-county-officials`).
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 103 CITIES, TOWNS AND VILLAGES OF 25,000 PEOPLE OR
+MORE, AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF 24** (since 2026-11-29). No state
+office lists any city's officials, so each city's own pages are written down in
+`fl/data/source/fl-city-council-seats.json` and proved against those pages on every build by
+`fl/scripts/build_fl_city_councils.py` through `scripts/city_councils.py`: 598 seats, shipped
+network-first as `fl-city-councils.json`. Every seat says whether its district's voters or the whole
+city elect it, from the city's own page or its charter (Florida leaves it to each charter; the
+charters were read once by hand and the words relied on are kept in `fl/data/source/councils/charters/`).
+Thirty-one cities elect members by district; St. Petersburg, Port St. Lucie, Lakeland and others tie
+each seat to a district that the whole city elects, so their districts are not drawn; the rest
+elect at large. Davie's, Delray Beach's, Lauderhill's, North Lauderdale's, Ocala's, Palm Bay's,
+Plantation's, Sunrise's, Venice's, Wellington's and Weston's sites refuse this project's reader, so
+their pages were read once by hand in Adam's Chrome and are kept as dated excerpts in
+`fl/data/source/councils/`; Dania Beach's page is read through the CivicPlus feed it fills itself in
+from, and Estero's with the intermediate certificate its server leaves out pinned in
+`scripts/aia_bundle.py`. Three printed addresses (Aventura's mayor and Seat 6, Doral's Peter Espinosa)
+are left off because each mail link sends somewhere else. `fl/scripts/build_fl_city_wards.py`
+through `scripts/city_ward_maps.py` builds `fl-city-wards.json` (108 districts in 24 cities), each
+from the city's own map or its county's, checked against the Census outline of the city and the
+2020 blocks (the builder's docstring records each map's spread). Jacksonville, Tampa, Pensacola,
+Tamarac, North Lauderdale, Winter Garden and Bonita Springs elect by district and publish no map
+this project can read, so they are not drawn (`UNDRAWN` in the council builder) and their cards say
+so. `watch-city-council-pages.yml` re-reads the pages weekly; `WATCH.md` carries the hand-read pages,
+the cities whose 2026 winners take office in December 2026 or January 2027, and the district maps.
+The rest of Florida's cities, towns and villages stay in gap `fl-municipal-officeholders`.
 
 **THE CENSUS COUNTY DIVISION LAYER DRAWS ALL 316 OF FLORIDA'S COUNTY SUBDIVISIONS, AND THE CARD SAYS
 THEY GOVERN NOBODY** (`county-subdivision`, since 2026-11-27, under the County layer, the done
@@ -177,7 +205,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Florida (`florida`) — https://districtry.com/fl/
 - Geocoders: address Photon (Florida-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Florida-bounded, serial >=1s queue)
 - Ground truth: 30.43817,-84.28164 (Florida State Capitol, 400 South Monroe Street, Tallahassee, Leon County) → county Leon County; us-house 2; fl-senate 3; fl-house 9; fl-judicial-circuit 2nd Judicial Circuit. Negative point 27.00000,-85.50000 (Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
 - Scheduled workflows: `update-fl-congress-roster.yml` (Mon 20:47 UTC); `update-fl-legislature-roster.yml` (Wed 20:47 UTC); `fl-validate-sources.yml` (1st of month 22:53 UTC).
 - Source registry: `fl/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -233,7 +261,8 @@ and this instance's own module code, between the `chamber-factory` and `hover-ex
 A layer module is registered via `registerLayer({ id, group, label, overlay, query, render })`;
 the three chamber layers use the fenced factory helper `registerIlgaChamber` (which renders a
 vacancy record as a vacant seat with its reason and source), the County and municipality cards
-are bespoke `registerLayer` blocks, the school layer `registerPolygonLayer`, and the three
+are bespoke `registerLayer` blocks, the City Council District layer the engine's
+`registerCityWardLayer`, the school layer `registerPolygonLayer`, and the three
 nearest-N layers `registerNearestPointLayer`. Two invariants pervade the code: the
 **stale-async guard** (`if (seq !== state.sequence) return;` after every await) and **per-layer
 failure isolation** (a layer's failure shows a Retry inside its own card, never breaks the
@@ -242,8 +271,8 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the municipality and school district cards carry no roster and
-**say so on the card**. External strings always render through `sanitize()`/`textContent`.
+seat says it is vacant; the school district card carries no roster, nor does the municipality
+card outside the 103 cities, towns and villages of 25,000 or more, and each **says so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

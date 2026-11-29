@@ -7,7 +7,7 @@ ut/scripts/build_ut_city_councils.py.
     python3 ut/scripts/sandy_council_feed.py             # self-test, offline
     python3 ut/scripts/sandy_council_feed.py PAGE.html   # a saved page's items as text
 
-Sandy's website (CivicPlus, like Portland, Maine's: me/scripts/portland_council_feed.py)
+Sandy's website (CivicPlus, like Portland, Maine's: scripts/civicplus_staff_feed.py)
 sends a page with its content left out: the page lists the content items it
 shows by id and type, and a script in the browser fetches each one from
 CivicPlus's content service with a read-only key the page gives every visitor
