@@ -162,6 +162,24 @@ PROVENANCE = [
         "source_url": "https://courts.mt.gov/courts/dcourt/",
         "note": "The district judges of each district, read from its Court Locator page on courts.mt.gov by scripts/build_state_courts.py --fetch mt, which stops unless they total the statewide count the District Courts page states. The monthly re-read is a row in mt/WATCH.md.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "mt-city-wards.json",
+        "source_url": "https://billingsgis.com/arcgis_public/rest/services/ArcOnline_Public/Election_Districts_EXT/MapServer/3",
+        "note": "Billings' 5 wards from the city's own map server, pre-built by mt/scripts/build_mt_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from mt/data/source/mt-city-council-seats.json; the quarterly --watch row in mt/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and mt/scripts/build_mt_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mt-city-wards.json",
+        "source_url": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/ArcGIS/rest/services/Council_Wards_mso/FeatureServer/1",
+        "note": "Missoula's 6 wards from the city's authoritative data service on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mt-city-wards.json",
+        "source_url": "https://services.arcgis.com/fx7Bgf8S8sf5BcNs/arcgis/rest/services/Commissioner_Districts/FeatureServer/0",
+        "note": "Butte-Silver Bow's 12 commissioner districts from the city and county's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Montana's envelope, as index.html writes it for the ZIP layer

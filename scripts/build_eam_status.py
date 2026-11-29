@@ -187,7 +187,8 @@ STATE_COUNTIES = {"il": 102, "wi": 72, "ia": 99, "mi": 83, "mn": 87,
                   # belongs to none of them and the Census counts it as a county
                   # of its own; its governing body is a city's, so it is scored
                   # once, under level 6 with the other places of 25,000 or more
-                  # (gap mo-st-louis-aldermen), rather than here as well.
+                  # (its mayor and aldermen from the city's own pages, in
+                  # mo/data/app/mo-city-councils.json), rather than here as well.
                   "mo": 114,
                   # Virginia's 95 counties. Its 38 independent cities belong to
                   # no county and the Census files each as a county equivalent,
@@ -487,6 +488,8 @@ ROLE_NAME_KEYS = (
     ("president", "il/data/app/school-board-members.json",
      "the Chicago Board of Education's president, found by the sweep below on "
      "its first run"),
+    ("mayor", "ak/data/app/ak-borough-officials.json",
+     "the borough mayor, beside the assembly members the same record lists"),
 )
 NAME_KEYS = ("name",) + tuple(k for k, _, _ in ROLE_NAME_KEYS)
 
@@ -2618,10 +2621,12 @@ ANSWERS = {
         # mo-county-commission-district-lines carries the rest).
         "county-government": depth("county-commissioner"),
         "municipal-boundaries": answers("municipality"),
-        # No city's council is named yet (gap mo-municipal-officeholders);
-        # St. Louis's Mayor is named on the County card and its aldermen are
-        # not (gap mo-st-louis-aldermen).
-        "local-government": OPEN,
+        # The twenty-seven cities of 25,000 or more name their mayor and
+        # council or Board of Aldermen (mo/scripts/build_mo_city_councils.py,
+        # since 2026-11-28), St. Louis's fourteen ward aldermen among them, and
+        # the City Council District layer draws the wards of nineteen of the
+        # twenty-four that elect by ward.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers("school-district-unified",
                                               "school-district-elementary"),
         "subdivision-boundaries": answers("county-subdivision"),
@@ -2764,11 +2769,20 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("pa-senate", "pa-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the three commissioners of 58
+        # counties from each county's own website, counted through
+        # build_county_pages' pa_commissioners adapter. Columbia and Jefferson
+        # name nobody (their websites give only surnames), and the seven home
+        # rule counties' councils are named on the card but counted nowhere,
+        # because five of them elect members by district and no council's
+        # districts are drawn, so all nine stay open (gap pa-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
+        # Since 2026-11-28 the City, Borough or Township card names the mayor and
+        # governing body of every municipality from the state's list of local
+        # officials (pa/scripts/build_pa_municipal_officials.py; CITY_ROSTERS).
+        # The list does not say which ward a member represents, and no ward is
+        # drawn (gap pa-municipal-officeholders).
         "local-government": depth(),
         "school-district-boundaries": answers("school-district-unified"),
         # Pennsylvania's municipalities ARE its county subdivisions (TIGERweb layer 1),
@@ -2781,9 +2795,10 @@ ANSWERS = {
         "courts-by-district": answers("pa-judicial-district"),
         # Measured 2026-11-11 on TIGERweb: 1,543 of Pennsylvania's county
         # subdivisions are active townships, general-purpose governments the
-        # municipality layer draws and whose supervisors or commissioners it
-        # does not name.
-        "sub-county-government": OPEN,
+        # municipality layer draws. Since 2026-11-28 its card names each
+        # township's supervisors or commissioners from the state's list of local
+        # officials (Cold Spring, an inactive government, has none).
+        "sub-county-government": answers("municipality"),
         # Public School Code of 1949, section 303(b) (palegis.us, read
         # 2026-11-27): a board, or a quarter of the electors, may adopt a region
         # plan the court of common pleas approves, and then the directors who
@@ -2808,8 +2823,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
+        # the six cities of 25,000 or more, name their mayor and council
+        # (nv/scripts/build_nv_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the first five cities' wards.
+        # Carson City elects at large.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers("school-district-unified"),
         # Measured 2026-11-11 on TIGERweb's county subdivisions, with Illinois
         # as the control (1,411 active of 1,695): all 71 of Nevada's are census
@@ -2849,12 +2868,19 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("az-senate", "az-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the board of supervisors of
+        # 13 counties from each county's own website, counted through
+        # build_county_pages' az_supervisors adapter. Greenlee and La Paz name
+        # nobody. Every supervisor is elected by one district (Arizona Revised
+        # Statutes 11-213) and no supervisorial district is drawn, so the level
+        # stays open (gap az-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # The thirty-one cities and towns of 25,000 or more name their mayor
+        # and council (az/scripts/build_az_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # of all six whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary",
             "school-district-secondary"),
@@ -3016,8 +3042,14 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("fl-senate", "fl-house"),
         "county-boundaries": answers("county"),
-        # No board of county commissioners is named yet (the state-level
-        # launch names the legislature first, Adam's plan of 2026-11-10).
+        # Since 2026-11-28 the County card names the governing board of 62
+        # counties from each county's own website (Brevard's and Seminole's
+        # from their supervisor of elections), counted through
+        # build_county_pages' fl_commissioners adapter. Orange is withheld
+        # until its December 2026 members show on its page, and Baker, Broward,
+        # Dixie and Union name nobody. Many counties elect commissioners by
+        # district (Florida Statutes, section 124.011) and no commission
+        # district is drawn, so the level stays open (gap fl-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # No city council is named yet.
@@ -3112,8 +3144,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The forty-five cities of 25,000 or more name their mayor and council
+        # (wa/scripts/build_wa_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the districts of eight of the ten
+        # whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         # TIGER carries Washington's 295 school districts as unified districts
         # and nothing on its elementary or secondary layers (measured 2026-11-11).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3199,8 +3234,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The twenty-eight cities and towns of 25,000 or more name their mayor
+        # and council (co/scripts/build_co_city_councils.py, since
+        # 2026-11-28), Denver's and Broomfield's among them, and the City
+        # Council District layer draws the districts and wards of nineteen of
+        # the twenty-three that elect by ward or district.
+        "local-government": depth("city-ward"),
         # TIGER carries Colorado's 178 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3245,8 +3284,11 @@ ANSWERS = {
         # scored under level 6 (INDEPENDENT_CITIES).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet, Baltimore's among them.
-        "local-government": depth(),
+        # The ten cities of 25,000 or more name their mayor and council,
+        # Baltimore's among them (md/scripts/build_md_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # or wards of six of them; Frederick's are not drawn.
+        "local-government": depth("city-ward"),
         # TIGER carries Maryland's 24 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3292,8 +3334,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The twenty-four cities of 25,000 or more name their mayor and
+        # council (al/scripts/build_al_city_councils.py, since 2026-11-28), and
+        # the City Council District layer draws the districts of fourteen of
+        # the twenty-one that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Alabama's 141 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3421,8 +3466,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The thirty-eight cities and metro townships of 25,000 or more name
+        # their mayor and council (ut/scripts/build_ut_city_councils.py, since
+        # 2026-11-28), and the City Council District layer draws the districts
+        # of seventeen of the eighteen that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Utah's 41 school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3668,8 +3716,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The ten cities of 25,000 or more name their mayor and council or
+        # commission (nm/scripts/build_nm_city_councils.py, since 2026-11-28),
+        # and the City Council District layer draws the districts of eight of
+        # them; Las Cruces' and Farmington's are not drawn.
+        "local-government": depth("city-ward"),
         # TIGER carries New Mexico's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3762,8 +3813,11 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The thirteen cities of 25,000 or more name their mayor and council
+        # (id/scripts/build_id_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws the districts of Boise, Meridian
+        # and Nampa, the three that elect by district.
+        "local-government": depth("city-ward"),
         # TIGER carries Idaho's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -3864,8 +3918,12 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Portland, Lewiston, Bangor and South Portland, the four cities of
+        # 25,000 or more, name their mayor and council
+        # (me/scripts/build_me_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Portland's five districts and
+        # Lewiston's seven wards, whose own voters each elect a councilor.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Maine's cities and towns ARE its county subdivisions (TIGERweb layer
@@ -3902,8 +3960,14 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena,
+        # the six cities of 25,000 or more, name their mayor (Butte-Silver Bow
+        # its chief executive) and council or commission
+        # (mt/scripts/build_mt_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Billings' and Missoula's wards and
+        # Butte-Silver Bow's commissioner districts. The other three elect at
+        # large.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Measured 2026-11-12 on TIGERweb's current county subdivisions, with
@@ -4068,13 +4132,20 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("ak-senate", "ak-house"),
         "county-boundaries": answers("county"),
-        # No borough assembly is named yet (the state-level launch names the
-        # legislature first, Adam's plan of 2026-11-10). The eleven census areas
-        # of the Unorganized Borough have no government of their own.
+        # Since 2026-11-28 the Borough card names the mayor and assembly of
+        # each of the 19 organized boroughs from its own website
+        # (ak-borough-officials.json): 15 mayors and 129 of 142 seats, the rest
+        # unnamed with the reason. No assembly district is drawn, so the level
+        # stays open (gap ak-county-officials). The eleven census areas of the
+        # Unorganized Borough have no government of their own.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # The 3 cities of 25,000 or more name their mayor and assembly or
+        # council (ak/scripts/build_ak_city_councils.py, since 2026-11-28),
+        # and the Anchorage Assembly District layer draws the six districts
+        # whose own voters elect Anchorage's members. Juneau ties seats to two
+        # districts and every voter votes for each; Fairbanks elects at large.
+        "local-government": depth("city-ward"),
         # TIGER carries Alaska's school districts as unified districts and
         # nothing on its elementary or secondary layers (measured 2026-11-12).
         "school-district-boundaries": answers("school-district-unified"),
@@ -4121,8 +4192,11 @@ ANSWERS = {
         # state's attorney and high bailiff are not named yet.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Burlington, the one city of 25,000 or more, names its mayor and
+        # council (vt/scripts/build_vt_city_councils.py, since 2026-11-28),
+        # and the Burlington Ward layer draws the eight wards and four
+        # districts whose own voters each elect a councilor.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary", "school-district-secondary"),
         # Vermont's cities and towns ARE its county subdivisions (TIGERweb layer
@@ -4161,8 +4235,13 @@ ANSWERS = {
         # the legislature first, Adam's plan of 2026-11-10).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city or town council is named yet.
-        "local-government": depth(),
+        # Cheyenne, Casper, Gillette and Laramie, the four cities of 25,000 or
+        # more, name their mayor and council
+        # (wy/scripts/build_wy_city_councils.py, since 2026-11-28), and the
+        # City Council District layer draws Cheyenne's and Casper's wards.
+        # Gillette's and Laramie's wards elect their own members and are not
+        # drawn yet.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary"),
         # Measured 2026-11-12 on TIGERweb's current county subdivisions, with
@@ -4328,7 +4407,76 @@ CITY_ROSTERS = {
     "ne": [("ne/data/app/ne-city-councils.json", "geoid7")],
     "nd": [("nd/data/app/nd-city-councils.json", "geoid7")],
     "sd": [("sd/data/app/sd-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 3 cities of 25,000 or more and proved
+    # on every build (ak/scripts/build_ak_city_councils.py, 2026-11-28).
+    "ak": [("ak/data/app/ak-city-councils.json", "geoid7")],
+    # Burlington's own pages, proved on every build
+    # (vt/scripts/build_vt_city_councils.py, 2026-11-28).
+    "vt": [("vt/data/app/vt-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 4 cities of 25,000 or more and proved
+    # on every build (me/scripts/build_me_city_councils.py, 2026-11-28).
+    "me": [("me/data/app/me-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 4 cities of 25,000 or more and proved
+    # on every build (wy/scripts/build_wy_city_councils.py, 2026-11-28).
+    "wy": [("wy/data/app/wy-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 6 cities of 25,000 or more and proved
+    # on every build (mt/scripts/build_mt_city_councils.py, 2026-11-28).
+    "mt": [("mt/data/app/mt-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 6 cities of 25,000 or more and proved
+    # on every build (nv/scripts/build_nv_city_councils.py, 2026-11-28).
+    "nv": [("nv/data/app/nv-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 10 cities of 25,000 or more and
+    # proved on every build (nm/scripts/build_nm_city_councils.py, 2026-11-28).
+    "nm": [("nm/data/app/nm-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 10 cities of 25,000 or more and
+    # proved on every build (md/scripts/build_md_city_councils.py, 2026-11-28).
+    "md": [("md/data/app/md-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 13 cities of 25,000 or more and
+    # proved on every build (id/scripts/build_id_city_councils.py, 2026-11-28).
+    "id": [("id/data/app/id-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 24 cities of 25,000 or more and
+    # proved on every build (al/scripts/build_al_city_councils.py, 2026-11-28);
+    # Dothan's six commissioners from the city's own district map.
+    "al": [("al/data/app/al-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 27 cities of 25,000 or more and
+    # proved on every build (mo/scripts/build_mo_city_councils.py, 2026-11-28);
+    # Kansas City's, Kirkwood's and Grandview's pages read once by hand.
+    "mo": [("mo/data/app/mo-city-councils.json", "geoid7")],
+    # Each city's or town's own pages, read for the 28 of 25,000 or more and
+    # proved on every build (co/scripts/build_co_city_councils.py,
+    # 2026-11-28); Loveland's, Englewood's and Fountain's pages read once by
+    # hand.
+    "co": [("co/data/app/co-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 38 cities and metro townships of
+    # 25,000 or more and proved on every build
+    # (ut/scripts/build_ut_city_councils.py, 2026-11-28); Cottonwood Heights'
+    # and Taylorsville's pages read once by hand, Sandy's through its feed.
+    "ut": [("ut/data/app/ut-city-councils.json", "geoid7")],
+    # Each city's own pages, read for the 45 cities of 25,000 or more and
+    # proved on every build (wa/scripts/build_wa_city_councils.py,
+    # 2026-11-28); Kent's, Richland's, Shoreline's, Wenatchee's, Walla
+    # Walla's, Tumwater's and Spokane's pages read once by hand.
+    "wa": [("wa/data/app/wa-city-councils.json", "geoid7")],
+    # Each city's or town's own pages, read for the 31 of 25,000 or more and
+    # proved on every build (az/scripts/build_az_city_councils.py,
+    # 2026-11-28); Gilbert's, Peoria's, Tempe's, Yuma's, Goodyear's,
+    # Buckeye's, Queen Creek's, Sierra Vista's and Kingman's pages read once
+    # by hand.
+    "az": [("az/data/app/az-city-councils.json", "geoid7")],
+    # Every Pennsylvania municipality's mayor and governing body, keyed by
+    # Census county subdivision. A city's or borough's Census place code is its
+    # subdivision code ("42" and the last five digits), so the one file answers
+    # the 47 townships and the 22 places of 25,000 or more (join "cousub10").
+    "pa": [("pa/data/app/pa-municipal-officials.json", "cousub10")],
 }
+
+# A COUNTY SUBDIVISION THE CENSUS HAS RECODED SINCE 2020. docs/expected-
+# governments.json carries each unit's 2020 census code; the app's map and
+# rosters carry TIGERweb's current one. Mount Lebanon and Penn Hills,
+# Pennsylvania, were townships in 2020 and are "municipality" in TIGERweb's
+# current county subdivisions, each under a new code (read 2026-11-28: no
+# record carries the 2020 code). 2020 code -> current code.
+RECODED_SUBDIVISIONS = {"4200351696": "4200351794", "4200359032": "4200359040"}
 
 # One file per city, so the unit is declared rather than keyed. A filename is
 # not a key: `mi-grand-rapids-council-members.json` is a name somebody chose and
@@ -4728,7 +4876,9 @@ def city_governed_counties(tag, B):
     return {B.slug_of(n) for n in names}
 
 
-WARD_ELECTED = re.compile(r"\b(ward|district)\b", re.I)
+# A zone is Springfield, Missouri's word for its council districts, and
+# Joplin's for seats its whole city elects (WARD_MAPS says which).
+WARD_ELECTED = re.compile(r"\b(ward|district|zone)\b", re.I)
 WARD_KEYS = ("seat", "district", "ward", "role", "office", "label")
 
 
@@ -4764,6 +4914,12 @@ def elects_by_ward(record):
 # `at_large` are units the sweep finds whose district seats are elected by the
 # whole city, with the reason. A unit the sweep finds in none of the three FAILS
 # the build, and so does an entry the sweep no longer finds.
+# Kennewick, Mount Vernon, Camas, Bellingham and Walla Walla tie council seats
+# to wards (wa/scripts/build_wa_city_councils.py, 2026-11-28).
+WA_WARDS_CITYWIDE = ("the Secretary of State's precinct results for the general elections "
+                     "of 7 November 2023 and 4 November 2025 put each of its ward contests "
+                     "on the ballot in every precinct of the city, so the whole city elects "
+                     "each ward seat, as RCW 35.18.020 allows")
 WARD_MAPS = {
     "il": dict(
         drawn={"1701114", "1703012", "1704845", "1705092", "1705573",
@@ -4999,6 +5155,170 @@ WARD_MAPS = {
         drawn={"4659020", "4600100"},
         drawn_file=("sd/data/app/sd-city-wards.json", "geoid"),
         owed={"4652980": "Rapid City"}),
+    # Anchorage's six assembly districts each elect two members, drawn from
+    # the Municipality's own map (ak/scripts/build_ak_city_wards.py,
+    # 2026-11-28). Juneau's guide for candidates says every voter in the city
+    # and borough votes for every seat, its district seats included.
+    "ak": dict(
+        drawn={"0203000"},
+        drawn_file=("ak/data/app/ak-city-wards.json", "geoid"),
+        at_large={
+            "0236400": "Juneau ties six assembly seats to two districts and "
+                       "every voter in the city and borough votes for each"}),
+    # Burlington's eight wards and four districts each elect a councilor,
+    # drawn from the city's own ward map, each district its two wards joined
+    # as the charter sets them (vt/scripts/build_vt_city_wards.py, 2026-11-28).
+    "vt": dict(
+        drawn={"5010675"},
+        drawn_file=("vt/data/app/vt-city-wards.json", "geoid")),
+    # Portland's five districts and Lewiston's seven wards each elect a
+    # councilor, drawn from each city's own map
+    # (me/scripts/build_me_city_wards.py, 2026-11-28). South Portland's charter
+    # (section 207) has the whole city elect each district's councilor.
+    "me": dict(
+        drawn={"2360545", "2338740"},
+        drawn_file=("me/data/app/me-city-wards.json", "geoid"),
+        at_large={
+            "2371990": "South Portland ties five seats to its districts and "
+                       "the whole city elects each"}),
+    # Cheyenne's and Casper's three wards each elect three members, drawn from
+    # the map each city or its joint GIS office publishes
+    # (wy/scripts/build_wy_city_wards.py, 2026-11-28). Gillette's map server
+    # reset every connection, and Laramie publishes its ward map only as a
+    # picture.
+    "wy": dict(
+        drawn={"5613900", "5613150"},
+        drawn_file=("wy/data/app/wy-city-wards.json", "geoid"),
+        owed={"5631855": "Gillette", "5645050": "Laramie"}),
+    # Billings' five wards and Missoula's six each elect two members, and
+    # Butte-Silver Bow's twelve districts one commissioner each, drawn from the
+    # map each city publishes (mt/scripts/build_mt_city_wards.py, 2026-11-28).
+    "mt": dict(
+        drawn={"3006550", "3050200", "3011397"},
+        drawn_file=("mt/data/app/mt-city-wards.json", "geoid")),
+    # The wards of Las Vegas, Henderson, Reno, North Las Vegas and Sparks each
+    # elect one member, drawn from the map each city publishes, or Clark
+    # County's for North Las Vegas (nv/scripts/build_nv_city_wards.py,
+    # 2026-11-28). Carson City's charter (section 2.010) has the whole city
+    # elect every supervisor.
+    "nv": dict(
+        drawn={"3240000", "3231900", "3260600", "3251800", "3268400"},
+        drawn_file=("nv/data/app/nv-city-wards.json", "geoid"),
+        at_large={
+            "3209700": "Carson City ties four supervisor seats to its wards and "
+                       "the whole city elects each"}),
+    # Each district or ward elects its own members in all ten cities; eight
+    # are drawn from the map each city publishes (nm/scripts/build_nm_city_wards.py,
+    # 2026-11-28). Las Cruces publishes its map only on a server whose
+    # robots.txt disallows this project's reader, and Farmington publishes
+    # none this project could read.
+    "nm": dict(
+        drawn={"3502000", "3563460", "3570500", "3564930", "3532520", "3516420",
+               "3512150", "3501780"},
+        drawn_file=("nm/data/app/nm-city-wards.json", "geoid"),
+        owed={"3539380": "Las Cruces", "3525800": "Farmington"}),
+    # Seven of the ten cities elect members by district or ward; six are drawn
+    # from the map each city publishes (md/scripts/build_md_city_wards.py,
+    # 2026-11-28). Frederick's council page links to a map that draws no
+    # districts, and the layer behind it is no longer on its map server.
+    # Gaithersburg, Rockville and Hagerstown elect every member at large.
+    "md": dict(
+        drawn={"2404000", "2401600", "2408775", "2418750", "2445900", "2469925"},
+        drawn_file=("md/data/app/md-city-wards.json", "geoid"),
+        owed={"2430325": "Frederick"}),
+    # Boise, Meridian and Nampa elect by district (Idaho Code section
+    # 50-707A) and all three are drawn from the map each city publishes
+    # (id/scripts/build_id_city_wards.py, 2026-11-28); the other ten elect
+    # every member at large.
+    "id": dict(
+        drawn={"1608830", "1652120", "1656260"},
+        drawn_file=("id/data/app/id-city-wards.json", "geoid"),
+        owed={}),
+    # Fourteen of the twenty-one Alabama cities at the floor that elect by
+    # district are drawn from the map each city publishes
+    # (al/scripts/build_al_city_wards.py, 2026-11-28); the other seven publish
+    # none this project can read (UNDRAWN in al/scripts/build_al_city_councils.py).
+    # Hoover, Vestavia Hills and Trussville elect every member at large.
+    "al": dict(
+        drawn={"0107000", "0151000", "0150000", "0103076", "0177256", "0121184",
+               "0145784", "0162328", "0100820", "0155200", "0157048", "0119648",
+               "0135800", "0105980"},
+        drawn_file=("al/data/app/al-city-wards.json", "geoid"),
+        owed={"0137000": "Huntsville", "0120104": "Decatur",
+              "0126896": "Florence", "0159472": "Phenix City", "0128696": "Gadsden",
+              "0124184": "Enterprise", "0102956": "Athens"}),
+    # Nineteen of the twenty-four Missouri cities at the floor that elect by
+    # ward are drawn from the map each city, or St. Louis County's election
+    # board, publishes (mo/scripts/build_mo_city_wards.py, 2026-11-28); the
+    # other five publish none this project can read (UNDRAWN in
+    # mo/scripts/build_mo_city_councils.py). Joplin, Kirkwood and Gladstone
+    # elect every member citywide.
+    "mo": dict(
+        drawn={"2938000", "2965000", "2970000", "2915670", "2935000", "2941348",
+               "2964550", "2964082", "2978442", "2911242", "2942032", "2960788",
+               "2903160", "2913600", "2924778", "2931276", "2946586", "2975220",
+               "2979820"},
+        drawn_file=("mo/data/app/mo-city-wards.json", "geoid"),
+        owed={"2954074": "O'Fallon", "2906652": "Blue Springs", "2965126": "St. Peters",
+              "2937000": "Jefferson City", "2928324": "Grandview"},
+        at_large={"2937592": "Joplin's charter has four of its nine council "
+                             "members live in its four zones and elects every "
+                             "one by the whole city"}),
+    # Nineteen of the twenty-three Colorado cities and towns at the floor that
+    # elect by ward or district are drawn from the map each one publishes
+    # (co/scripts/build_co_city_wards.py, 2026-11-28); the other four publish
+    # none this project can read (UNDRAWN in
+    # co/scripts/build_co_city_councils.py). Westminster, Boulder, Parker and
+    # Lafayette elect every member at large.
+    "co": dict(
+        drawn={"0820000", "0816000", "0804000", "0827425", "0843000", "0877290",
+               "0803455", "0862000", "0832155", "0812815", "0845970", "0846465",
+               "0809280", "0812415", "0845255", "0808675", "0884440", "0824950",
+               "0827865"},
+        drawn_file=("co/data/app/co-city-wards.json", "geoid"),
+        owed={"0816495": "Commerce City", "0854330": "Northglenn", "0824785": "Englewood",
+              "0885485": "Windsor"},
+        at_large={"0831660": "Grand Junction's council candidate guidelines say its "
+                             "voters elect the members for Districts A to E by the "
+                             "whole city; a district member must live in the district"}),
+    # Seventeen of the eighteen Utah cities and metro townships at the floor
+    # that elect by district are drawn from the map each one, or the district
+    # that runs its elections, publishes (ut/scripts/build_ut_city_wards.py,
+    # 2026-11-28); West Valley City's map is served only from a host this
+    # project cannot read (UNDRAWN in ut/scripts/build_ut_city_councils.py).
+    # The other twenty elect every member at large.
+    "ut": dict(
+        drawn={"4967000", "4982950", "4962470", "4967440", "4955980", "4970850",
+               "4950150", "4975360", "4934970", "4953230", "4964340", "4940470",
+               "4947290", "4949710", "4916270", "4936070", "4971070"},
+        drawn_file=("ut/data/app/ut-city-wards.json", "geoid"),
+        owed={"4983470": "West Valley City"}),
+    # Eight of the ten Washington cities at the floor whose seats a district's
+    # own voters elect are drawn from the map each one, or the county that
+    # runs its elections, publishes (wa/scripts/build_wa_city_wards.py,
+    # 2026-11-28); Yakima's map is served only from a host whose robots.txt
+    # disallows every reader, and Wenatchee publishes none this project found
+    # (UNDRAWN in wa/scripts/build_wa_city_councils.py). Five more tie seats
+    # to wards that the whole city elects, and the other thirty elect every
+    # member at large.
+    "wa": dict(
+        drawn={"5363000", "5370000", "5322640", "5353545", "5356695", "5307695",
+               "5367000", "5356625"},
+        drawn_file=("wa/data/app/wa-city-wards.json", "geoid"),
+        owed={"5380010": "Yakima", "5377105": "Wenatchee"},
+        at_large={g: WA_WARDS_CITYWIDE for g in ("5335275", "5347560", "5309480",
+                                                   "5305280", "5375775")}),
+    # All six Arizona cities at the floor whose seats a district's own voters
+    # elect are drawn from Maricopa County Elections' map, cut to each city's
+    # Census outline (az/scripts/build_az_city_wards.py, 2026-11-28). Tucson
+    # ties seats to wards that the whole city elects, and the other
+    # twenty-four elect every member at large.
+    "az": dict(
+        drawn={"0455000", "0446000", "0427820", "0454050", "0471510", "0407940"},
+        drawn_file=("az/data/app/az-city-wards.json", "geoid"),
+        at_large={"0477000": "Tucson's city clerk's elections page says each ward nominates "
+                             "its member in the primary and the whole city elects in the "
+                             "general election"}),
 }
 
 
@@ -5330,21 +5650,28 @@ def city_tier(tag, expected):
         if not isinstance(roster, dict):
             fail("%s: `%s` is not keyed by unit, so the city-tier join cannot "
                  "be made" % (tag, rel))
-        hit = 0
         if keyed_by == "va-localities":
             pairs = va_place_units(tag, roster, units, rel)
         elif keyed_by in ("geoid7", "place5"):
             prefix = STATE_FIPS_OF.get(tag, "") if keyed_by == "place5" else ""
             pairs = [(prefix + str(k), r) for k, r in roster.items()]
+        elif keyed_by == "cousub10":
+            # a 10-digit county subdivision, the place that shares its code, and
+            # the 2020 code of a subdivision the Census has since recoded
+            old = {new: was for was, new in RECODED_SUBDIVISIONS.items()}
+            pairs = [(g, r) for k, r in roster.items()
+                     for g in (k, k[:2] + k[-5:], old.get(k))]
         else:
             fail("%s: CITY_ROSTERS asks for an unknown join `%s`"
                  % (tag, keyed_by))
+        hits = set()  # a unit, not a key: the pieces of a place across a county line share it
         for geoid, record in pairs:
             if geoid in units and _named_anywhere(record):
                 named.add(geoid)
-                hit += 1
+                hits.add(geoid)
                 if elects_by_ward(record):
                     ward.add(geoid)
+        hit = len(hits)
         print("build-eam-status: %s — city tier: `%s` names a governing body "
               "for %d of this state's %d unit(s) at %s+"
               % (tag, rel, hit, len(units),

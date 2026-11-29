@@ -1,0 +1,13 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://www.cityofnorthlasvegas.com/our-city/city-council
+(the city's site refuses this project's reader and a browser identity with an Akamai "Access Denied", 2026-11-28).
+As printed on the page:
+
+The North Las Vegas City Council includes the Mayor, who represents the City at large, and four Councilmembers, who each represent a ward.
+
+Mayor Pamela Goynes-Brown
+Ward 1: Councilman Isaac Barron
+Ward 2: Councilwoman Ruth Garcia-Anderson
+Ward 3: Councilman Scott Black
+Ward 4: Councilman Richard Cherchio
+
+Each Council Member is voted for and elected only by the registered voters of the ward that the Council Member represent. The Mayor is voted on by the registered voters of the City at large.

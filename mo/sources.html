@@ -1190,7 +1190,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">14 layers — 5 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1199,7 +1199,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1278,6 +1278,29 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.</td>
                 <td data-label="Where it applies">43 of Missouri's 114 counties; hidden in the other 71 and in the City of St. Louis, which the Data gaps panel lists and explains.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district, ward or zone containing the point in Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, St. Joseph, St. Charles, Florissant, Chesterfield, Wentzville, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Maryland Heights or Hazelwood, and the members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Kansas City — Data_Layers/Council_Districts, layer 0 on the city's own map server, which also names each district's two members: 6 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0" target="_blank" rel="noopener">City of St. Louis — Census_2020___2021_Wards_v2, layer 0 in the city's own ArcGIS Online organisation: 14 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3" target="_blank" rel="noopener">City of Springfield — City_Council_Zones, layer 3 in the city's own ArcGIS Online organisation: 4 council zones, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0" target="_blank" rel="noopener">City of Columbia — View_Services/Wards, layer 0 on the city's own map server, carrying ordinance 24957 of 21 March 2022: 6 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Independence — Cadastral/City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2" target="_blank" rel="noopener">City of Lee's Summit — City_Officials, layer 2 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1" target="_blank" rel="noopener">Buchanan County GIS — City_Council_Map_WFL1, layer 1, St. Joseph's council districts, last edited 2 December 2025: 4 districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0" target="_blank" rel="noopener">City of St. Charles — Wards_2022 (&quot;Wards Authoritative&quot;), layer 0 in the city's own ArcGIS Online organisation, last edited 19 November 2026: 10 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31" target="_blank" rel="noopener">City of Wentzville — City_Wards_March_2026, layer 31 in the city's own ArcGIS Online organisation: 3 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40" target="_blank" rel="noopener">City of Cape Girardeau — Boundaries_Dataset, layer 40 (Ward Council Members) in the city's own ArcGIS Online organisation: 6 wards; its member names and address field are not read, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0" target="_blank" rel="noopener">City of Liberty — CityWards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0" target="_blank" rel="noopener">City of Raytown — Zoning_Wards_WFL1, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0" target="_blank" rel="noopener">St. Louis County Election Board — Municipality_Wards_Jan2026, layer 0, the wards of every city in the county: read for Ballwin (4), Chesterfield (4), Florissant (9), Hazelwood (8), Maryland Heights (4), University City (3) and Wildwood (8), read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The members each ward elects, from the same roster the City card reads (mo/data/app/mo-city-councils.json), written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The nineteen cities above. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview also elect by ward and publish no map of their wards this app can read; Joplin, Kirkwood and Gladstone elect every member citywide. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
             </tbody>
           </table>
@@ -1406,7 +1429,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), copied into a tile archive served from this site, re-fetched from the Census weekly; 947 features for Missouri (645 cities, 196 villages and 106 towns), measured 2026-10-21. The Census records 11 of them as inactive, and the card says so.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Missouri's cities, towns and villages elect their own officials, and no statewide roster of them was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mo-municipal-officeholders.</td>
+                <td data-label="Who it names">In Missouri's twenty-seven cities of 25,000 people or more (Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, O'Fallon, St. Joseph, St. Charles, Blue Springs, St. Peters, Florissant, Joplin, Chesterfield, Wentzville, Jefferson City, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Kirkwood, Maryland Heights, Gladstone, Grandview and Hazelwood), the mayor and every member of the council or Board of Aldermen, written down from each city's own pages and proved against those pages by mo/scripts/build_mo_city_councils.py, which fails when a name is no longer on the page it cites (mo/data/app/mo-city-councils.json, 251 seats read 2026-11-28; three pages that refuse automated readers, Kansas City's, Kirkwood's and Grandview's, were read once by hand and are kept as dated excerpts). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's own voters or the whole city elect it, and the wards of nineteen cities are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap mo-municipal-officeholders.</td>
                 <td data-label="Where it applies">Missouri — statewide. A point outside every city, town and village is unincorporated, which the card states.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1749,7 +1772,7 @@ table.matrix code {
       "@id": "https://districtry.com/mo/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City, Town or Village",
-      "description": "The city, town or village containing the point, if any. NO OFFICEHOLDER YET. Missouri's cities, towns and villages elect their own officials, and no statewide roster of them was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mo-municipal-officeholders.",
+      "description": "The city, town or village containing the point, if any. In Missouri's twenty-seven cities of 25,000 people or more (Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, O'Fallon, St. Joseph, St. Charles, Blue Springs, St. Peters, Florissant, Joplin, Chesterfield, Wentzville, Jefferson City, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Kirkwood, Maryland Heights, Gladstone, Grandview and Hazelwood), the mayor and every member of the council or Board of Aldermen, written down from each city's own pages and proved against those pages by mo/scripts/build_mo_city_councils.py, which fails when a name is no longer on the page it cites (mo/data/app/mo-city-councils.json, 251 seats read 2026-11-28; three pages that refuse automated readers, Kansas City's, Kirkwood's and Grandview's, were read once by hand and are kept as dated excerpts). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's own voters or the whole city elect it, and the wards of nineteen cities are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap mo-municipal-officeholders.",
       "url": "https://districtry.com/mo/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/mo/sources.html#catalog"
@@ -1764,6 +1787,88 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Missouri — statewide. A point outside every city, town and village is unincorporated, which the card states"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mo/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district, ward or zone containing the point in Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, St. Joseph, St. Charles, Florissant, Chesterfield, Wentzville, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Maryland Heights or Hazelwood, and the members its voters elect. The members each ward elects, from the same roster the City card reads (mo/data/app/mo-city-councils.json), written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/mo/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mo/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Kansas City — Data_Layers/Council_Districts, layer 0 on the city's own map server, which also names each district's two members: 6 council districts, read 2026-11-28.",
+          "url": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of St. Louis — Census_2020___2021_Wards_v2, layer 0 in the city's own ArcGIS Online organisation: 14 wards, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Springfield — City_Council_Zones, layer 3 in the city's own ArcGIS Online organisation: 4 council zones, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Columbia — View_Services/Wards, layer 0 on the city's own map server, carrying ordinance 24957 of 21 March 2022: 6 wards, read 2026-11-28.",
+          "url": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Independence — Cadastral/City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Lee's Summit — City_Officials, layer 2 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Buchanan County GIS — City_Council_Map_WFL1, layer 1, St. Joseph's council districts, last edited 2 December 2025: 4 districts, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of St. Charles — Wards_2022 (\"Wards Authoritative\"), layer 0 in the city's own ArcGIS Online organisation, last edited 19 November 2026: 10 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Wentzville — City_Wards_March_2026, layer 31 in the city's own ArcGIS Online organisation: 3 wards, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Cape Girardeau — Boundaries_Dataset, layer 40 (Ward Council Members) in the city's own ArcGIS Online organisation: 6 wards; its member names and address field are not read, read 2026-11-28.",
+          "url": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Liberty — CityWards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Raytown — Zoning_Wards_WFL1, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "St. Louis County Election Board — Municipality_Wards_Jan2026, layer 0, the wards of every city in the county: read for Ballwin (4), Chesterfield (4), Florissant (9), Hazelwood (8), Maryland Heights (4), University City (3) and Wildwood (8), read 2026-11-28.",
+          "url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The nineteen cities above. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview also elect by ward and publish no map of their wards this app can read; Joplin, Kirkwood and Gladstone elect every member citywide. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

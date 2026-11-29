@@ -1,0 +1,833 @@
+{
+ "1608830": {
+  "body": "City Council",
+  "how": "The voters of each of the city's six council districts elect one member, as Idaho Code section 50-707A requires of a city of 100,000 people or more; the city's voters choose the mayor at the general city election (Idaho Code section 50-402). The council chooses its President and President Pro Tem.",
+  "name": "Boise",
+  "note": "As listed on the City of Boise's own website, from its City Council page and the mayor's page.",
+  "page": "https://www.cityofboise.org/departments/city-council/",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Lauren McLean",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofboise.org/departments/mayor/"
+   },
+   {
+    "byWard": true,
+    "name": "Luci Willits",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Colin Nash",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Kathy Corless",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jordan Morales",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Meredith Stead",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Jimmy Hallyburton",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofboise.org/departments/city-council/",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1612250": {
+  "body": "City Council",
+  "how": "The city's elections page says all six City Council positions are at large, three elected at each general city election for four-year terms; the city's voters choose the mayor at the general city election (Idaho Code section 50-402).",
+  "name": "Caldwell",
+  "note": "As listed on the City of Caldwell's own website, from its City Council page and the About the Mayor page.",
+  "page": "https://www.cityofcaldwell.org/Government/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eric Phillips",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/Mayor/About-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "stilmant@cityofcaldwell.org",
+    "name": "Scott Tilmant",
+    "phone": "208-504-7574",
+    "role": "Councilmember",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "cstadick@cityofcaldwell.org",
+    "name": "Chuck Stadick",
+    "phone": "208-250-2410",
+    "role": "Councilmember",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dregister@cityofcaldwell.org",
+    "name": "Diana Register",
+    "phone": "208-614-8462",
+    "role": "Councilmember",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "gwilliams@cityofcaldwell.org",
+    "name": "Geoff Williams",
+    "phone": "208-504-7770",
+    "role": "Councilmember",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "callgood@cityofcaldwell.org",
+    "name": "Chris Allgood",
+    "phone": "208-249-0876",
+    "role": "Councilmember",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mdittenber@cityofcaldwell.org",
+    "name": "Mike Dittenber",
+    "phone": "208-504-7201",
+    "role": "Councilmember",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.cityofcaldwell.org/Government/City-Council"
+   }
+  ]
+ },
+ "1616750": {
+  "body": "City Council",
+  "how": "The city's Mayor and Council page says the councilors and the mayor are elected by the citizens of Coeur d'Alene for four-year terms, each councilor to a numbered seat.",
+  "name": "Coeur d'Alene",
+  "note": "As listed on the City of Coeur d'Alene's own website, from its Council Members page and the mayor's page.",
+  "page": "https://www.cdaid.org/government/mayor-and-council/council-members/",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dan Gookin",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/mayor-dan-gookin/"
+   },
+   {
+    "byWard": false,
+    "name": "Christie Wood",
+    "role": "Councilor",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   },
+   {
+    "byWard": false,
+    "name": "Amy Evans",
+    "role": "Councilor",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   },
+   {
+    "byWard": false,
+    "name": "Dan Sheckler",
+    "role": "Councilor",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   },
+   {
+    "byWard": false,
+    "name": "Kenny Gabriel",
+    "role": "Councilor",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   },
+   {
+    "byWard": false,
+    "name": "Dan English",
+    "role": "Councilor",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   },
+   {
+    "byWard": false,
+    "name": "Kiki Miller",
+    "role": "Councilor",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.cdaid.org/government/mayor-and-council/council-members/"
+   }
+  ]
+ },
+ "1623410": {
+  "body": "City Council",
+  "how": "Where more than one council seat is filled at an election, the candidates with the most votes are elected, and the voters are the city's residents (the city code, sections 1-9-2 and 1-9-6), so the whole city elects the four council members and the mayor. The council chooses its President and Pro-Tem.",
+  "name": "Eagle",
+  "note": "As listed on the City of Eagle's own website, from its City Council page and the Mayor's Office page.",
+  "page": "https://www.cityofeagle.org/312/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "bpike@cityofeagle.org",
+    "name": "Brad Pike",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofeagle.org/2075/Mayors-Office"
+   },
+   {
+    "byWard": false,
+    "name": "Mary May",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofeagle.org/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Craig Kvamme",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofeagle.org/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Nancy Merrill",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofeagle.org/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Gillis",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofeagle.org/312/City-Council"
+   }
+  ]
+ },
+ "1639700": {
+  "body": "City Council",
+  "how": "Each of the six council members holds a numbered seat, and the city code draws no districts (Title 1, chapter 6, section 1-6-9); Idaho Code section 50-707A lets a city under 100,000 people elect by district only by ordinance. The city's voters choose the mayor and the council at the general city election (Idaho Code section 50-402). The council chooses its President.",
+  "name": "Idaho Falls",
+  "note": "As listed on the City of Idaho Falls' own website, in its directory of the Mayor and City Council.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Lisa Burtenshaw",
+    "phone": "208-612-8235",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "Michelle Ziel-Dingman",
+    "phone": "208-206-4735",
+    "role": "Council Member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "Brandon Lee",
+    "phone": "208-407-9283",
+    "role": "Council Member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "Kirk Larsen",
+    "phone": "208-521-5789",
+    "role": "Council Member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "Jim Francis",
+    "phone": "208-360-0138",
+    "role": "Council Member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "John Radford",
+    "phone": "208-520-0077",
+    "role": "Council Member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   },
+   {
+    "byWard": false,
+    "name": "Jim Freeman",
+    "phone": "208-360-1471",
+    "role": "Council Member",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.idahofallsidaho.gov/Directory.aspx?did=53"
+   }
+  ]
+ },
+ "1646540": {
+  "body": "City Council",
+  "how": "The city's Mayor and City Council page says the six council members are elected at large by the citizens of the city for four-year terms and the mayor is elected separately. The council chooses its President.",
+  "name": "Lewiston",
+  "note": "As listed on the City of Lewiston's own website, on the mayor's and each member's own page.",
+  "page": "https://www.cityoflewiston.org/367/Mayor-City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayorjohnson@cityoflewiston.org",
+    "name": "Daniel Johnson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityoflewiston.org/372/Daniel-Johnson"
+   },
+   {
+    "byWard": false,
+    "email": "jklein@cityoflewiston.org",
+    "name": "Jessica Klein",
+    "phone": "208-792-7365",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/375/Jessica-Klein"
+   },
+   {
+    "byWard": false,
+    "email": "mwright@cityoflewiston.org",
+    "name": "Matthew Wright",
+    "phone": "208-790-6353",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/368/Matthew-Wright"
+   },
+   {
+    "byWard": false,
+    "email": "jkleeburg@cityoflewiston.org",
+    "name": "Jim Kleeburg",
+    "phone": "208-791-3180",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/371/Jim-Kleeburg"
+   },
+   {
+    "byWard": false,
+    "email": "bmoree@cityoflewiston.org",
+    "name": "Bryan Moree",
+    "phone": "208-413-3753",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/376/Bryan-Moree"
+   },
+   {
+    "byWard": false,
+    "email": "kforsmann@cityoflewiston.org",
+    "name": "Kassee Forsmann",
+    "phone": "760-975-8448",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/373/Kassee-Forsmann"
+   },
+   {
+    "byWard": false,
+    "email": "jspickelmire@cityoflewiston.org",
+    "name": "John Spickelmire",
+    "phone": "208-553-4191",
+    "role": "Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoflewiston.org/374/John-Spickelmire"
+   }
+  ]
+ },
+ "1652120": {
+  "body": "City Council",
+  "how": "The voters of each of the city's six council districts elect one member; the city drew the districts in 2022 and has elected by district since November 2023 (its City Council page), as Idaho Code section 50-707A requires of a city of 100,000 people or more; the city's voters choose the mayor at the general city election (Idaho Code section 50-402). The council chooses its President and Vice President.",
+  "name": "Meridian",
+  "note": "As listed on the City of Meridian's own website, from its City Council page and the mayor's page.",
+  "page": "https://meridiancity.org/city-council/",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rsimison@meridiancity.org",
+    "name": "Robert Simison",
+    "phone": "208-489-0529",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://meridiancity.org/mayors-office/meet-mayor/"
+   },
+   {
+    "byWard": true,
+    "email": "bwhitlock@meridiancity.org",
+    "name": "Brian Whitlock",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "lstrader@meridiancity.org",
+    "name": "Liz Strader",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "dtaylor@meridiancity.org",
+    "name": "Doug Taylor",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "joverton@meridiancity.org",
+    "name": "John Overton",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "alittleroberts@meridiancity.org",
+    "name": "Anne Little Roberts",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "lcavener@meridiancity.org",
+    "name": "Luke Cavener",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://meridiancity.org/city-council/",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1654550": {
+  "body": "City Council",
+  "how": "The city's City Council page says Moscow has six council members elected at large, serving the community as a whole, and a mayor, elected separately for four-year terms. The council elects a President and Vice-President.",
+  "name": "Moscow",
+  "note": "As listed on the City of Moscow's own website, from its City Council page and the mayor's page.",
+  "page": "https://www.ci.moscow.id.us/314/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Hailey Lewis",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ci.moscow.id.us/337/Mayor-Lewis"
+   },
+   {
+    "byWard": false,
+    "name": "Bryce Blankenship",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Drew Davis",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Sandra Kelly",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Evan Holmes",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Sage McCetich",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Scott Sumner",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.ci.moscow.id.us/314/City-Council"
+   }
+  ]
+ },
+ "1656260": {
+  "body": "City Council",
+  "how": "The voters of each of the city's six council districts elect one member, by district since November 2023 (its City Council page), as Idaho Code section 50-707A requires of a city of 100,000 people or more; the city's voters choose the mayor at the general city election (Idaho Code section 50-402).",
+  "name": "Nampa",
+  "note": "As listed on the City of Nampa's own website, on its City Council page.",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Darl Bruner",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Debbie Skaug",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Natalie Jangula",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "David Bills",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Dale Reynolds",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Victor Rodriguez",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Sebastian Griffin",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofnampa.us/108/City-Council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1664090": {
+  "body": "City Council",
+  "how": "The city's council page says the mayor and the council members are elected at large, each member to a numbered seat that does not represent a part of the city. The council chooses its President.",
+  "name": "Pocatello",
+  "note": "As listed on the City of Pocatello's own website, on its City Council page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mark Dahlquist",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "hayden.paulsen@pocatello.gov",
+    "name": "Hayden Paulsen",
+    "role": "Council Member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bnichols@pocatello.gov",
+    "name": "Brent Nichols",
+    "role": "Council Member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "cmangum@pocatello.gov",
+    "name": "Corey Mangum",
+    "role": "Council Member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dakota.bates@pocatello.gov",
+    "name": "Dakota Bates",
+    "role": "Council Member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "stacy.satterfield@pocatello.gov",
+    "name": "Stacy Satterfield",
+    "role": "Council Member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ann.swanson@pocatello.gov",
+    "name": "Ann Swanson",
+    "role": "Council Member",
+    "seat": "Seat 6",
+    "sourceUrl": "https://pocatello.gov/287/City-Council"
+   }
+  ]
+ },
+ "1664810": {
+  "body": "City Council",
+  "how": "The city code numbers six council seats as Idaho Code section 50-707 allows, three elected at each general city election for four-year terms, and the mayor every other election (sections 2.04.020 and 2.04.040); it draws no districts, which Idaho Code section 50-707A allows a city under 100,000 people only by ordinance. The council chooses its President.",
+  "name": "Post Falls",
+  "note": "As listed on the City of Post Falls' own website, from its City Council and Mayor pages.",
+  "page": "https://www.postfalls.gov/159/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Randy Westlund",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.postfalls.gov/167/Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "ssteigleder@postfalls.gov",
+    "name": "Samantha Steigleder",
+    "role": "Council Member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "aplew@postfalls.gov",
+    "name": "Aaron Plew",
+    "role": "Council Member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jmalloy@postfalls.gov",
+    "name": "Joe Malloy",
+    "role": "Council Member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "nziegler@postfalls.gov",
+    "name": "Nathan Ziegler",
+    "role": "Council Member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jmosby@postfalls.gov",
+    "name": "Jack Mosby",
+    "role": "Council Member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mlucca@postfalls.gov",
+    "name": "Marc Lucca",
+    "role": "Council Member",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.postfalls.gov/159/City-Council"
+   }
+  ]
+ },
+ "1667420": {
+  "body": "City Council",
+  "how": "The city's 2025 election page offered three City Council seats with no seat numbers or districts, and the city code's council chapter (2.2) draws no districts; Idaho Code section 50-707A lets a city under 100,000 people elect by district only by ordinance. The city's voters choose the mayor and the council at the general city election (Idaho Code section 50-402).",
+  "name": "Rexburg",
+  "note": "As listed on the City of Rexburg's own website, on its City Council Biographies page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jerry Merrill",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Bill Riggins",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Alisha Tietjen",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Colin Erickson",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "David Reeser",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Bryanna Johnson",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Eric Erickson",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://www.rexburgid.gov/o/cor/page/city-council-biographies"
+   }
+  ]
+ },
+ "1682810": {
+  "body": "City Council",
+  "how": "The voters of the whole city elect all seven council members to numbered seats: in the county's canvass of the November 2025 election, Seats 1 and 5 were each on the ballot in all 24 precincts with the same 2,649 ballots cast. After each general city election the council chooses one of its members as mayor (the city code, section 1-2-1), and the mayor appoints a vice mayor with the council's consent (section 1-2-2).",
+  "name": "Twin Falls",
+  "note": "As listed on the City of Twin Falls' own website, on its City Council page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jbrown@tfid.org",
+    "name": "Jason Brown",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "chawkins@tfid.org",
+    "name": "Craig Hawkins",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "creid@tfid.org",
+    "name": "Christopher Reid",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "rpierce@tfid.org",
+    "name": "Ruth Pierce",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "lwills@tfid.org",
+    "name": "Lucy Wills",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "kherrgesell@tfid.org",
+    "name": "Kelly Herrgesell",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "nmurray@tfid.org",
+    "name": "Nathan Murray",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://tfid.org/133/City-Council"
+   }
+  ]
+ }
+}

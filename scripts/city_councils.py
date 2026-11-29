@@ -164,8 +164,10 @@ THE FILES:
     and `vacant` or `unnamed` in place of `name` for a seat that names
     nobody. `role` is "Mayor" or "Vice Mayor" for a seat labelled so, whether
     the voters elect its holder to it or the council chooses one of its
-    members (the city's `how` says which), and for every other seat the
-    city's `member` word, or "Council member" where it has none.
+    members (the city's `how` says which), "Chief Executive" for the head of
+    a consolidated city and county that calls the office so (Butte-Silver
+    Bow), and for every other seat the city's `member` word, or "Council
+    member" where it has none.
 
 `--check` is offline and is what the instance's own checks run: the contact
 reader passes its self-test on a page made up for it; the seats file is well
@@ -192,6 +194,7 @@ import html
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import time
@@ -205,6 +208,7 @@ REPO_ROOT = os.path.dirname(FLEET_SCRIPTS)
 if FLEET_SCRIPTS not in sys.path:
     sys.path.insert(0, FLEET_SCRIPTS)
 
+import aia_bundle  # noqa: E402
 import scraper_common as sc  # noqa: E402
 import undeliverable  # noqa: E402
 
@@ -218,7 +222,7 @@ MAX_HOPS = 8
 
 CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
              "wardWords", "member", "officeLines", "officeMailboxes"}
-OFFICES = ("Mayor", "Vice Mayor")
+OFFICES = ("Mayor", "Vice Mayor", "Chief Executive")
 SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
              "email", "phone", "phonesExtra"}
 
@@ -226,7 +230,7 @@ SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
 # word a one-letter label stands for. A label is never invented: a number the
 # page prints without one carries none.
 PHONE_LABELS = ("cell", "home", "mobile", "office", "work", "business", "text",
-                "town hall", "city office")
+                "town hall", "city office", "voicemail")
 # A number as a page prints it: ten digits in the usual groupings, with a
 # leading 1 allowed, which ten_digits() drops.
 PHONE_RE = re.compile(r"(?<![\d])(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]{0,3}\d{3}[\s.\-]{1,3}\d{4}(?![\d])")
@@ -285,13 +289,21 @@ class Spec(object):
     shipping cards that quietly stopped offering them. `excerpts` is
     {page: file} for a page this project's reader cannot read, kept as a
     dated excerpt in the instance's data/source/ (A PAGE READ ONCE BY HAND,
-    below)."""
+    below). `intermediates` is {host: key} for a host that sends its
+    certificate without the intermediate that signed it: the host is read
+    with that pinned intermediate from scripts/aia_bundle.py added to the
+    roots, never with verification turned off."""
 
     def __init__(self, tag, label, user_agent, seats_file, out_file, seats,
                  browser=None, wards_file=None, undrawn=None, readers=None,
-                 min_emails=0, min_phones=0, excerpts=None):
+                 min_emails=0, min_phones=0, excerpts=None, intermediates=None):
         self.tag = tag
         self.label = label
+        self.intermediates = dict(intermediates or {})
+        for host, key in self.intermediates.items():
+            if key not in aia_bundle.INTERMEDIATES:
+                raise SystemExit("%s: FATAL: %s names an intermediate scripts/aia_bundle.py "
+                                 "does not pin: %s" % (label, host, key))
         self.user_agent = user_agent
         self.seats = dict(seats)
         self.min_emails = min_emails
@@ -575,14 +587,39 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+_BUNDLES = {}
+
+
+def _bundle(spec, url):
+    """The CA bundle for a host the spec reads with a pinned intermediate, or
+    None. getattr: other builders hand get() spec-like objects of their own."""
+    key = getattr(spec, "intermediates", {}).get(urllib.parse.urlsplit(url).hostname)
+    if key and key not in _BUNDLES:
+        _BUNDLES[key] = aia_bundle.ca_bundle(spec.label, key)
+    return _BUNDLES.get(key) if key else None
+
+
+def remove_bundles():
+    """Delete the CA bundle files get() wrote (aia_bundle.ca_bundle leaves each
+    to its caller)."""
+    for path in _BUNDLES.values():
+        os.unlink(path)
+    _BUNDLES.clear()
+
+
 def get(spec, url, headers):
     """GET one redirect hop at a time, reading each hop's robots.txt with the
     same client first. Returns (final url, body). A robots refusal raises
     SystemExit, as scraper_common's seam does everywhere."""
-    opener = urllib.request.build_opener(_NoRedirect)
     for _hop in range(MAX_HOPS):
+        bundle = _bundle(spec, url)
         sc.require_robots_once(url, headers["User-Agent"], headers=headers,
-                               label=spec.label)
+                               label=spec.label, verify=bundle)
+        handlers = [_NoRedirect]
+        if bundle:
+            handlers.append(urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=bundle)))
+        opener = urllib.request.build_opener(*handlers)
         req = urllib.request.Request(url, headers=headers)
         try:
             with opener.open(req, timeout=TIMEOUT) as resp:
@@ -590,7 +627,9 @@ def get(spec, url, headers):
         except urllib.error.HTTPError as e:
             loc = e.headers.get("Location")
             if e.code in (301, 302, 303, 307, 308) and loc:
-                url = urllib.parse.urljoin(url, loc)
+                # a server may send its Location with bare spaces (Bristol Bay
+                # Borough's results PDF, 2026-11-28); a browser encodes them
+                url = urllib.parse.urljoin(url, loc).replace(" ", "%20")
                 continue
             raise
     raise RuntimeError("more than %d redirects" % MAX_HOPS)

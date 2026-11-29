@@ -95,7 +95,7 @@ MIN_REGISTER_LAYER = 9
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "ak-senate", "county", "county-subdivision", "ak-house",
-    "school-district-unified", "zip-code", "municipality",
+    "school-district-unified", "zip-code", "municipality", "city-ward",
     "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
@@ -108,6 +108,7 @@ GEOMETRY_FILES = {
     "ak-house-districts.json": (40, 40),  # The 40 Alaska House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower), simplified in one topology with the Senate districts.
     "zip-index.json": (244, 244),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (1, 1),  # Alaska's tribal land (scripts/build_tribal_areas.py) — the Annette Island Reserve, at the Census's own detail (18 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
+    "ak-city-wards.json": (6, 6),  # The 6 assembly districts of the Municipality of Anchorage, the one Alaska city of 25,000 people or more whose districts elect their own members, pre-built by ak/scripts/build_ak_city_wards.py through scripts/city_ward_maps.py from the map the Municipality publishes (Douglas-Peucker at 4 m; an agreement gate, with no overlap; the map held to the city's Census outline). Fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -116,6 +117,8 @@ ROSTER_FILES = {
     "ak-senate-members.json": 20,  # Alaska Senate roster, one record per district, refreshed weekly by update-ak-legislature-roster.yml.
     "ak-house-members.json": 40,  # Alaska House roster, one record per district, refreshed weekly by update-ak-legislature-roster.yml.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
+    "ak-borough-officials.json": 19,  # Each organized borough's mayor and assembly, keyed by GEOID: 15 mayors and 129 assembly members, the reason any seat is not named, and Kodiak Island's vacant seat, written down from each borough's own website on 2026-11-28 (three sites read by hand) into ak/data/source/ak-borough-officials.json and built by ak/scripts/build_ak_borough_officials.py, which re-reads every page and refuses to write unless every name is on one; its --check holds this file to the seats file. Census areas have no entry. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "ak-city-councils.json": 3,  # The mayor and assembly or council of each of the 3 cities of 25,000 people or more (Anchorage, Fairbanks and Juneau), keyed by Census place id, written down from each city's own pages and proved against them by ak/scripts/build_ak_city_councils.py, whose --check holds the file to its seats file and its record of every page read. Every page it cites is re-read weekly (watch-city-council-pages.yml, listed in the North Carolina worksheet because one root workflow belongs to one instance), which opens a tracking issue when a name or a contact has gone from its page and never edits the file. Network-first: a new member must reach a returning visitor at once.
     "statewide-officials.json": 5,  # The officers Alaska elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from ak/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
 }
 
@@ -726,14 +729,14 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     same shape, closed this after seven counties sat greyed out for two days
     with every gate in the repo green; Iowa carried the identical hole.
 
-    ONE COMPARAND, THE COUNTY GEOMETRY. This instance ships no county roster
-    yet (gap ak-county-officials), so state-counties.json, which draws Alaska's 30 boroughs and census areas,
-    is the only file enumerating the counties its cards answer for, the
-    shape the instances without a county roster have always used. The
-    ring and the geometry must name the same counties: the wash may not grey
-    out a county whose card answers, and may not promise one the app cannot
-    draw. When a county roster ships, hold the ring to it as well, the way
-    Iowa and West Virginia do.
+    TWO COMPARANDS. state-counties.json draws Alaska's 30 boroughs and census
+    areas, and since 2026-11-28 ak-borough-officials.json carries a record for
+    each of the 19 organized boroughs (its mayor and assembly, or why a seat
+    is not named) and none for the 11 census areas, which have no borough
+    government. The ring and the geometry must name the same counties: the
+    wash may not grey out a county whose card answers, and may not promise
+    one the app cannot draw; and the roster must hold exactly the drawn areas
+    that are not census areas, so no borough card finds no record.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
@@ -750,7 +753,7 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     # GEOID is 5 digits ("41047"), the ring is the 3-digit county code ("073").
     # Sliced rather than stripped of a literal "41" so a malformed key cannot
     # silently normalise to something plausible.
-    drawn, malformed = set(), []
+    drawn, boroughs, malformed = set(), set(), []
     for feat in features:
         props = feat.get("properties") or {}
         geoid = str(props.get("GEOID") or props.get("geoid") or "")
@@ -758,6 +761,8 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
             malformed.append(geoid or "<missing>")
             continue
         drawn.add(geoid[-3:])
+        if not str(props.get("NAME") or "").endswith("Census Area"):
+            boroughs.add(geoid)
     if malformed:
         fail("state-counties.json has %d feature(s) whose GEOID is not 5 digits "
              "(%s) — the ring cannot be compared against keys it cannot read"
@@ -778,6 +783,17 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
              "draw: %s. Either the county layer stopped resolving (rebuild it) or "
              "the county was added to the ring too early."
              % ("ies are" if len(promised) > 1 else "y is", ", ".join(promised)))
+
+    roster_path = os.path.join(app_dir, "ak-borough-officials.json")
+    if not os.path.exists(roster_path):
+        fail("ak-borough-officials.json not found — the Borough card reads it")
+        return 0
+    with open(roster_path, encoding="utf-8") as f:
+        roster = set(json.load(f))
+    if roster != boroughs or len(boroughs) != 19:
+        fail("ak-borough-officials.json and the organized boroughs in state-counties.json "
+             "differ: no record for %s, a record for no drawn borough %s"
+             % (sorted(boroughs - roster) or "none", sorted(roster - boroughs) or "none"))
 
     return len(in_ring)
 

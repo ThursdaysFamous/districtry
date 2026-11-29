@@ -319,15 +319,37 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Maine's local officials was read in this pass; the card names the town or city and links nothing it has not verified. Recorded as gap me-municipal-officeholders.",
+        "people": "In Maine's four cities of 25,000 people or more (Portland, Lewiston, Bangor and South Portland), the mayor and every city councilor, written down from each city's own pages and proved against those pages by me/scripts/build_me_city_councils.py, which fails when a name is no longer on the page it cites; each councilor's own e-mail address and number where the city's page prints them beside that councilor alone. Every other town, city and plantation names no one: no statewide roster of Maine's local officials was read. Recorded as gap me-municipal-officeholders.",
         "applies": "Maine — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 9,
+      "rank_note": "Portland's 5 council districts and Lewiston's 7 wards, the two cities of 25,000 people or more whose districts or wards elect councilors of their own, ranked just after Town or City, which they divide, so a ward draws on top of its city",
+      "source": {
+        "answers": "The Portland council district or Lewiston ward containing the point, and the councilor its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Portland — Council Districts, layer 112 of Political/Council_Districts on the city's own map server: 5 districts, the map the city's printed district maps say is effective June 2022",
+            "url": "https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112"
+          },
+          {
+            "label": "City of Lewiston — Wards - City Council, layer 0 of Public/Wards_council on the city's own map server: 7 wards, the same shapes as the city's printed ward map effective January 1, 2024",
+            "url": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0"
+          }
+        ],
+        "people": "The councilor each district or ward elects, from the same roster the Town or City card reads (me/data/app/me-city-councils.json), written down from each city's own pages and proved against them by me/scripts/build_me_city_councils.py, whose --check holds every drawn district and ward to a seat its voters elect.",
+        "applies": "The cities of Portland and Lewiston. Bangor elects every councilor at large and South Portland's whole city elects each district's councilor, so neither is drawn."
       }
     },
     {
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "74 elementary districts, about 86 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave",
       "source": {
         "answers": "The elementary school district covering the point, where no unified district does.",
@@ -345,7 +367,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "Tribal land — Maine has 8 pieces, 4 reservations and 4 pieces of off-reservation trust land, held by four nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Penobscot Reservation (57.8 km², Penobscot County) and trust land (391.2 km²), the Indian Township Reservation (115.1 km²) and the Pleasant Point Reservation (2.518 km²), both in Washington County, the Passamaquoddy Trust Land (391.7 km² in 34 parts across five counties), which both of the Passamaquoddy Tribe's governments hold, the Houlton Maliseet Reservation (3.344 km²) and trust land (1.895 km²) and the Aroostook Band of Micmac Trust Land (5.625 km²), all three in Aroostook County. The Census draws no tribal district on any of it. Ranked after the town, school district and ZIP layers and before the point layers, so the pieces are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Maine has 8 such areas, held by four nations, all seated in Maine: the Penobscot Nation, the Passamaquoddy Tribe, which governs itself from Indian Township and from Pleasant Point, the Houlton Band of Maliseet Indians and the Aroostook Band of Micmacs.",
@@ -363,7 +385,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -381,7 +403,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -399,7 +421,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -480,6 +502,12 @@
         "note": "The 151 Maine House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower)."
       },
       {
+        "file": "me-city-wards.json",
+        "min_features": 12,
+        "max_features": 12,
+        "note": "Portland's 5 council districts and Lewiston's 7 wards, pre-built by me/scripts/build_me_city_wards.py through scripts/city_ward_maps.py from the map each city publishes, each held to the Census outline of its city."
+      },
+      {
         "file": "zip-index.json",
         "min_features": 424,
         "max_features": 424,
@@ -507,6 +535,11 @@
         "file": "me-house-members.json",
         "min_keys": 151,
         "note": "Maine House roster, one record per district, refreshed weekly by update-me-legislature-roster.yml."
+      },
+      {
+        "file": "me-city-councils.json",
+        "min_keys": 4,
+        "note": "The mayor and City Council of each of Maine's four cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by me/scripts/build_me_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml."
       },
       {
         "file": "coverage-gaps.json",

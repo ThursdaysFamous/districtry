@@ -19,9 +19,11 @@ state outline the coverage wash covers), **U.S. House** (9 districts, TIGERweb g
 the public-domain unitedstates/congress-legislators roster), **Arizona Senate** and **Arizona
 House** (`az-senate`, `az-house`, the same 30 districts, joined to each chamber's own member
 roster), the TIGERweb fabric drawn from mirrored tile archives — **City or Town**
-(`municipality`, 92 incorporated places), **School District (Unified)**, **(Elementary)** and
-**(Secondary)** and **ZIP Code** — and three nearest-N layers from the USGS National Map
-(**Police Station**, **Fire & EMS Station**, **Post Office**).
+(`municipality`, 92 incorporated places, its card naming the mayor and council of the 31 of
+25,000 people or more), **School District (Unified)**, **(Elementary)** and **(Secondary)** and
+**ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire &
+EMS Station**, **Post Office**) and **City Council District** (`city-ward`, 38 districts in 6 of
+the 31 cities, from Maricopa County Elections' map, joined to the City card's roster).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -79,9 +81,47 @@ district rather than a unified district running every grade (`azSchoolPlaceholde
 ending 99997, the Census's code for that placeholder in every state). No governing board member
 is named yet (gap `az-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Recorded as gaps `az-county-officials` and
-`az-municipal-officeholders`.
+**THE COUNTY CARD NAMES EACH COUNTY'S BOARD OF SUPERVISORS SINCE 2026-11-28, FROM THE COUNTY'S
+OWN WEBSITE.** No state office lists them, so `az/data/source/az-county-supervisor-seats.json`
+writes each county's names down by hand from its own page, in district order, and
+`az/scripts/build_az_county_supervisors.py` re-reads every page and refuses to write unless every
+name is on it (the proof `scripts/city_councils.py` uses). A board has five supervisors in a county
+of 175,000 people or more and three in a smaller one unless its voters chose five, each elected by
+one supervisorial district's voters at the presidential general election for a four-year term
+beginning 1 January (Arizona Revised Statutes 11-211 and 11-213, read on azleg.gov), so nothing
+changes until January 2029 except by a vacancy. Apache, Coconino, Graham, Navajo, Pinal, Santa Cruz
+and Yuma answer this project's reader with HTTP 403, so those seven were read once by hand in
+Adam's Chrome and are proved against the dated excerpts in `az/data/source/supervisors/`; their
+cards say so. Pima's home page carries the names in the data its own page script draws them from.
+Greenlee's site presents an expired certificate and La Paz's old address, lapazcountyaz.org, is a
+parked domain, so those two cards name nobody and say why. No supervisorial district is drawn, so
+the card cannot say which supervisor represents the point. `build_county_pages.py` reads the file
+for the status report and writes no Arizona county pages yet (`HELD_INSTANCES`). The county's other
+elected officers are still not named (gap `az-county-officials`).
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 31 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE, AND
+THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF SIX** (since 2026-11-28). No state office
+lists any city's officials, so each city's own pages are written down in
+`az/data/source/az-city-council-seats.json` and proved against those pages on every build by
+`az/scripts/build_az_city_councils.py` through `scripts/city_councils.py`: 219 seats, shipped
+network-first as `az-city-councils.json`. Every seat says whether its district's voters or the whole
+city elect it: A.R.S. 9-232.04 (towns) and 9-273 (cities) elect a council at large unless the voters
+choose districts. Phoenix, Mesa, Glendale, Peoria, Surprise and Buckeye elect by district; Tucson
+ties each seat to a ward that the whole city elects, so its wards are not drawn; the other
+twenty-four elect at large. Gilbert's, Peoria's, Tempe's, Yuma's, Goodyear's, Buckeye's, Queen
+Creek's, Sierra Vista's and Kingman's sites refuse every client this project has, so their pages
+were read once by hand in Adam's Chrome and are kept as dated excerpts in
+`az/data/source/councils/`; Avondale's and Prescott's are read with the pinned Chrome client, the one
+their hosts serve (`user-agent-measurements.json`), and Florence's with the intermediate certificate
+its server leaves out pinned in `scripts/aia_bundle.py`. Sahuarita's page prints one member's
+surname only in a photograph, so that seat ships unnamed with the reason.
+`az/scripts/build_az_city_wards.py` through `scripts/city_ward_maps.py` builds `az-city-wards.json`
+(38 districts) from Maricopa County Elections' map of city council districts, which draws every
+district twice (merged) and over the county islands inside the cities' outer lines, so each
+district is cut to the Census outline of its city (`clip`) and a point on a county island answers
+no district. `watch-city-council-pages.yml` re-reads the pages weekly; `WATCH.md` carries the
+hand-read pages, the cities whose 2026 winners take office in December 2026 or January 2027, and
+the district map. The rest of Arizona's cities and towns stay in gap `az-municipal-officeholders`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF 21 NATIONS AND NAMES THE COUNCILS OF 13** (`tribal-areas.json`,
 since 2026-11-12). The Census keeps 21 reservations and 7 off-reservation trust lands in Arizona,
@@ -140,7 +180,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Arizona (`arizona`) — https://districtry.com/az/
 - Geocoders: address Photon (Arizona-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Arizona-bounded, serial >=1s queue)
 - Ground truth: 33.44812,-112.09699 (Arizona State Capitol, 1700 West Washington Street, Phoenix) → county Maricopa County; us-house 3; az-senate 11; az-house 11. Negative point 31.00000,-111.50000 (Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.).
-- Layers: 14 registered (political 4, safety 2, schools 3, geography 5); `registerLayer(` floor 11. Debug namespace `window.ArizonaExplorer`.
+- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 11. Debug namespace `window.ArizonaExplorer`.
 - Scheduled workflows: `update-az-congress-roster.yml` (Mon 20:43 UTC); `update-az-legislature-roster.yml` (Tue 20:43 UTC); `az-validate-sources.yml` (1st of month 22:33 UTC).
 - Source registry: `az/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -195,8 +235,8 @@ and this instance's own module code, between the `chamber-factory` and `hover-ex
 A layer module is registered via `registerLayer({ id, group, label, overlay, query, render })`;
 the three chamber layers use the fenced factory helper `registerIlgaChamber` (which renders a
 vacancy record as a vacant seat with its reason and source, and a multi-member record as every
-member it lists), the County, City or Town and three school cards are bespoke `registerLayer`
-blocks, and the three nearest-N layers `registerNearestPointLayer`. Two invariants pervade the
+member it lists), the County, City or Town, City Council District and three school cards are
+bespoke `registerLayer` blocks, and the three nearest-N layers `registerNearestPointLayer`. Two invariants pervade the
 code: the **stale-async guard** (`if (seq !== state.sequence) return;` after every await) and
 **per-layer failure isolation** (a layer's failure shows a Retry inside its own card, never
 breaks the others).
@@ -204,8 +244,8 @@ breaks the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member roster on a roster miss, and a vacant
-seat says it is vacant; the County, City or Town and school district cards carry no roster and
-**say so on the card**. External strings always render through `sanitize()`/`textContent`.
+seat says it is vacant; the school district cards carry no roster, nor does the City or Town
+card outside the 31 cities and towns of 25,000 or more, and each **says so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

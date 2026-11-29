@@ -210,7 +210,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Arizona county elects a board of supervisors and officers such as a sheriff, a county attorney and a recorder; no list of them was read in this pass, so the card names the county only. Recorded as gap az-county-officials.",
+        "people": "The county's board of supervisors, from the county's own website: three or five supervisors, each elected by one supervisorial district's voters at the presidential general election for a four-year term beginning 1 January (Arizona Revised Statutes 11-211 and 11-213). 13 of 15 counties are named, written down on 2026-11-28 and proved against each page on every build by az/scripts/build_az_county_supervisors.py; seven pages were read by hand in a browser and the card says so. Greenlee and La Paz name nobody, each card saying why. No supervisorial district is drawn, so the card does not say which supervisor represents the point. The county's other elected officers are not named (gap az-county-officials).",
         "applies": "Arizona — statewide, all 15 counties."
       }
     },
@@ -354,15 +354,33 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Arizona's mayors and council members was read in this pass; the card names the city or town and links nothing it has not verified. Recorded as gap az-municipal-officeholders.",
+        "people": "In Arizona's thirty-one cities and towns of 25,000 people or more, the mayor and every member of the council, written down from each one's own pages and proved against those pages by az/scripts/build_az_city_councils.py, which fails when a name is no longer on the page it cites (az/data/app/az-city-councils.json, 219 seats read 2026-11-28; the pages of Gilbert, Peoria, Tempe, Yuma, Goodyear, Buckeye, Queen Creek, Sierra Vista and Kingman refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of six of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap az-municipal-officeholders.",
         "applies": "Arizona — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 11,
+      "rank_note": "the council districts of six cities, ranked just after City or Town, which they divide, so a district draws on top of its city",
+      "source": {
+        "answers": "The council district containing the point in Phoenix, Mesa, Glendale, Peoria, Surprise or Buckeye, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "Maricopa County Elections — Maricopa_County_City_Council_Districts, layer 0 in the county's ArcGIS Online organisation (the county runs these cities' elections), last edited 1 January 2026: 38 council districts, 8 in Phoenix and 6 each in Mesa, Glendale, Peoria, Surprise and Buckeye, each in the layer twice with the same shape, read 2026-11-28.",
+            "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0"
+          }
+        ],
+        "people": "The member each district elects, from the same roster the City card reads (az/data/app/az-city-councils.json), written down from each city's own pages and proved against them by az/scripts/build_az_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+        "applies": "The six cities above. Tucson ties each seat to a ward and the whole city elects it, so its wards are not drawn; the other twenty-four cities and towns of 25,000 or more elect every member at large."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "Tribal land — Arizona has 28 pieces, 21 reservations and 7 pieces of off-reservation trust land, held by 21 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines. The largest are the Navajo Nation Reservation (41,853.0 km² in Arizona, 71.6% of it, across Apache, Coconino and Navajo counties), the Tohono O'odham Nation Reservation (11,535.8 km², 10,069.2 km² of it in Pima County), the San Carlos Reservation (7,579.3 km², Graham, Gila and Pinal counties), the Fort Apache Reservation (6,815.0 km², Navajo, Gila and Apache counties) and the Hopi Reservation (6,560.0 km², Navajo and Coconino counties); the smallest is the Pascua Pueblo Yaqui Off-Reservation Trust Land (0.142 km², Pima County). Five reservations cross the state line and are drawn whole: the Navajo Nation's, the Colorado River Indian Reservation (83.8% in Arizona), the Fort Mojave Reservation (70.0%), the Fort Yuma Indian Reservation (4.6%) and the Zuni Reservation (3.1%); the Fort Mojave Indian Tribe and the Quechan Tribe are seated in California and the Zuni Tribe in New Mexico. The Census draws tribal districts on the land of the Gila River, Hopi, Navajo, Salt River and Tohono O'odham nations. Ranked after municipalities and before the point layers, as Washington's and Texas's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on most of this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Arizona has 28 such areas, held by 21 nations, 18 of them seated in Arizona, two (the Fort Mojave Indian Tribe and the Quechan Tribe) in California and one (the Zuni Tribe) in New Mexico.",
@@ -380,7 +398,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -398,7 +416,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -416,7 +434,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -501,6 +519,12 @@
         "min_features": 28,
         "max_features": 28,
         "note": "Arizona's tribal land (scripts/build_tribal_areas.py) — 21 reservations and 7 pieces of off-reservation trust land, held by 21 nations, five of the reservations drawn whole across the state line, simplified by Douglas-Peucker at 3 m and held to a 25 m ceiling. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound."
+      },
+      {
+        "file": "az-city-wards.json",
+        "min_features": 38,
+        "max_features": 38,
+        "note": "The council districts of six cities (38 in all), pre-built by az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py from Maricopa County Elections' map of city council districts (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -533,11 +557,21 @@
         "file": "statewide-officials.json",
         "min_keys": 5,
         "note": "The officers Arizona elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from az/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change."
+      },
+      {
+        "file": "az-county-supervisors.json",
+        "min_keys": 15,
+        "note": "Each county's board of supervisors, keyed by county GEOID: the supervisors of 13 counties and why Greenlee and La Paz name nobody, written down from each county's own website on 2026-11-28 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and built by az/scripts/build_az_county_supervisors.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "az-city-councils.json",
+        "min_keys": 31,
+        "note": "The mayor and council of each of Arizona's thirty-one cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by az/scripts/build_az_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the nine hand-read cities by az/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-az-shell-v6",
+    "cache_name": "districtry-az-shell-v7",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

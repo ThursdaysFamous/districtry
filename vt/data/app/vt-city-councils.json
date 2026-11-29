@@ -1,0 +1,138 @@
+{
+ "5010675": {
+  "body": "City Council",
+  "how": "The city charter (24 App. V.S.A. chapter 3, section 3, read on legislature.vermont.gov on 2026-11-28): the voters of each of the eight wards elect a councilor for two years, in even-numbered years, and the voters of each of the four districts (East, Wards 1 and 8; Central, Wards 2 and 3; South, Wards 5 and 6; North, Wards 4 and 7, as Act M-8 of 2026 restates section 2) elect a councilor for two years, in odd-numbered years. The whole city elects the mayor every three years.",
+  "name": "Burlington",
+  "note": "As listed on the City of Burlington's own website, from the list of councilors its City Council page shows.",
+  "page": "https://www.burlingtonvt.gov/388/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Emma Mulvaney-Stanak",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.burlingtonvt.gov/476/Mayor-Emma-Mulvaney-Stanak"
+   },
+   {
+    "byWard": true,
+    "email": "cneubieser@burlingtonvt.gov",
+    "name": "Carter Neubieser",
+    "role": "City Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "gbergman@burlingtonvt.gov",
+    "name": "Eugene Bergman",
+    "phone": "(802) 598-3602",
+    "role": "City Councilor",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "lsanchezparkinson@burlingtonvt.gov",
+    "name": "Laura Sanchez-Parkinson",
+    "role": "City Councilor",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "scarpenter@burlingtonvt.gov",
+    "name": "Sarah E Carpenter",
+    "phone": "(802) 658-0474",
+    "role": "City Councilor",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "btraverse@burlingtonvt.gov",
+    "name": "Ben Traverse",
+    "phone": "(802) 357-2055",
+    "role": "City Councilor",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "bbrownmcknight@burlingtonvt.gov",
+    "name": "Becca Brown McKnight",
+    "phone": "802-489-6439",
+    "role": "City Councilor",
+    "seat": "Ward 6",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "elitwin@burlingtonvt.gov",
+    "name": "Evan Litwin",
+    "phone": "(802) 448-0802",
+    "role": "City Councilor",
+    "seat": "Ward 7",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "mbroderick@burlingtonvt.gov",
+    "name": "Marek Broderick",
+    "phone": "(802) 488-5134",
+    "role": "City Councilor",
+    "seat": "Ward 8",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "megrant@burlingtonvt.gov",
+    "name": "Melo Grant",
+    "phone": "(802) 310-0962",
+    "role": "City Councilor",
+    "seat": "Central District",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "Central"
+   },
+   {
+    "byWard": true,
+    "email": "aschachter@burlingtonvt.gov",
+    "name": "Allie Schachter",
+    "phone": "(802) 448-4227",
+    "role": "City Councilor",
+    "seat": "East District",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "East"
+   },
+   {
+    "byWard": true,
+    "email": "mbarlow@burlingtonvt.gov",
+    "name": "Mark Barlow",
+    "phone": "(802) 549-4433",
+    "role": "City Councilor",
+    "seat": "North District",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "North"
+   },
+   {
+    "byWard": true,
+    "email": "bsingh@burlingtonvt.gov",
+    "name": "Ranjit \"Buddy\" Singh",
+    "phone": "(802) 238-5131",
+    "role": "City Councilor",
+    "seat": "South District",
+    "sourceUrl": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+    "ward": "South"
+   }
+  ],
+  "wardWord": "Ward"
+ }
+}

@@ -1099,25 +1099,53 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap fl-county-officials), so the card must name the
-  //    county, say how a Florida county is governed and say nobody is named
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S BOARD FROM THE SHIPPED FILE.
+  //    At the Capitol (Leon County) the card must name every commissioner,
+  //    the constitution and statute that say how they are chosen, and that
+  //    the commission districts are not drawn. At Jacksonville's City Hall it
+  //    must say Duval's government is consolidated with the city's and name the
+  //    mayor and all 19 council members, never the default board. In Lee
+  //    County, read by hand, it must say so; in Baker County it must name
+  //    nobody and say why; in Orange it must withhold the board. Which county
+  //    holds each point, and who governs it, are read from the shipped files,
+  //    so the fixture moves with a rebuild.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /board of county commissioners/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const govs = shipped("fl-county-commissioners.json") || {};
+    const board = (g) => g.members || [];
+    const cases = [
+      { name: "the County card at the Capitol names Leon County's commissioners from the shipped file",
+        point: POINT, people: board, count: 7,
+        want: [/Board of County Commissioners/i, /Article VIII, section 1\(e\)/, /section 100\.041/, /does not draw the county's commission districts/],
+        reject: [/consolidated/] },
+      { name: "Duval's County card names Jacksonville's mayor and City Council and says the governments are consolidated",
+        point: "30.32640,-81.65950", people: (g) => [g.executive].concat(board(g)), count: 20,
+        want: [/Mayor of Jacksonville/i, /Jacksonville City Council/i, /consolidated with the City of Jacksonville/, /14 elected from districts and 5 at large/],
+        reject: [/Article VIII, section 1\(e\)/] },
+      { name: "Lee County's card says its names were read by hand in a browser",
+        point: "26.64060,-81.87230", people: board, count: 5,
+        want: [/read by hand in a browser on 28 November 2026/], reject: [] },
+      { name: "Baker County's card names nobody and says why",
+        point: "30.28190,-82.12180", people: board, count: 0,
+        want: [/Not named here/, /verify you are human/], reject: [/How they are chosen/i] },
+      { name: "Orange County's card withholds its board until the December members show",
+        point: "28.53830,-81.37920", people: board, count: 0,
+        want: [/Not named here yet/, /3 December/], reject: [/How they are chosen/i] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const people = c.people(govs[at.GEOID] || {}).filter(Boolean);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
+      const present = c.reject.filter((re) => re.test(text));
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+        missing.length === 0 && present.length === 0,
+        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat, the land and the council

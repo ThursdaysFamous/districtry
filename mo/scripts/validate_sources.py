@@ -262,6 +262,84 @@ PROVENANCE = [
         "source_url": "https://www.courts.mo.gov/page.jsp?id=1754",
         "note": "The circuit judges of all 46 circuits, read from the Missouri courts' Find a Court/Person directory by scripts/build_state_courts.py --fetch mo, which stops unless every circuit has at least one judge and exactly one presiding judge. The monthly re-read is a row in mo/WATCH.md.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0",
+        "note": "Kansas City's 6 council districts from the city's own map server, pre-built by mo/scripts/build_mo_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from mo/data/source/mo-city-council-seats.json; the quarterly --watch row in mo/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and mo/scripts/build_mo_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0",
+        "note": "St. Louis's 14 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3",
+        "note": "Springfield's 4 council zones from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0",
+        "note": "Columbia's 6 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0",
+        "note": "Independence's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2",
+        "note": "Lee's Summit's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1",
+        "note": "St. Joseph's 4 council districts from Buchanan County GIS's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0",
+        "note": "St. Charles's 10 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31",
+        "note": "Wentzville's 3 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40",
+        "note": "Cape Girardeau's 6 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0",
+        "note": "Liberty's 4 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0",
+        "note": "Raytown's 5 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+        "note": "The wards of Ballwin, Chesterfield, Florissant, Hazelwood, Maryland Heights, University City and Wildwood (40 in all) from the St. Louis County Election Board's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Missouri's envelope, as index.html writes it for the ZIP layer

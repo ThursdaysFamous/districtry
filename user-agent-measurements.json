@@ -7,7 +7,7 @@
  },
  "subject": "every host reached by a script that sends a browser string; hosts reached only by a self-identifying caller are not in question and are not probed",
  "summary": {
-  "all-refused": 10,
+  "all-refused": 33,
   "answers-nothing": 4,
   "challenged": 2,
   "crawl-delay-too-long": 6,
@@ -18,8 +18,8 @@
   "stack-not-token": 9,
   "tls-chain": 1,
   "token-ok": 256,
-  "token-refused": 5,
-  "token-refused-and-stack": 48
+  "token-refused": 6,
+  "token-refused-and-stack": 58
  },
  "hosts": {
   "api.us.socrata.com": {
@@ -155,6 +155,41 @@
    "callers": {
     "scripts/will_municipal_officials_scraper.py": "browser"
    }
+  },
+  "avondaleaz.gov": {
+   "host": "avondaleaz.gov",
+   "url": "https://avondaleaz.gov/government/mayor-council/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 168922 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 3 group(s) bind this client with 3 rule(s)"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 168922 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "badgersheriffs.com": {
    "host": "badgersheriffs.com",
@@ -1743,6 +1778,37 @@
     "scripts/will_municipal_officials_scraper.py": "browser"
    }
   },
+  "fountain.colorado.gov": {
+   "host": "fountain.colorado.gov",
+   "url": "https://fountain.colorado.gov/government/city-council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 59215 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 200, 59215 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "gallatinco.illinois.gov": {
    "host": "gallatinco.illinois.gov",
    "url": "https://gallatinco.illinois.gov/wp-content/uploads/2022/05/Precient-map.pdf",
@@ -2808,6 +2874,41 @@
     "scripts/il_county_commissioners_scraper.py": "both"
    }
   },
+  "my.spokanecity.org": {
+   "host": "my.spokanecity.org",
+   "url": "https://my.spokanecity.org/mayor/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "challenge",
+     "note": "HTTP 200, 'Checking Your Browser' in body"
+    },
+    "stdlib+chrome": {
+     "kind": "challenge",
+     "note": "HTTP 200, 'Checking Your Browser' in body"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 1 group(s) bind this client with 0 rule(s)"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 200, 'Checking Your Browser' in body; stdlib+chrome HTTP 200, 'Checking Your Browser' in body",
+   "root": {
+    "kind": "challenge",
+    "note": "HTTP 200, 'Checking Your Browser' in body"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "myvote.wi.gov": {
    "host": "myvote.wi.gov",
    "url": "https://myvote.wi.gov/en-us/",
@@ -2922,6 +3023,41 @@
     "scripts/il_platinum_election_results_scraper.py": "self",
     "scripts/platinum_canvass.py": "self"
    }
+  },
+  "prescott-az.gov": {
+   "host": "prescott-az.gov",
+   "url": "https://prescott-az.gov/prescott-city-clerk/city-council/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 268470 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 1 group(s) bind this client with 4 rule(s)"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 268470 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "public4.co.waupaca.wi.us": {
    "host": "public4.co.waupaca.wi.us",
@@ -3218,7 +3354,6 @@
     "scripts/build_statewide_library_districts.py": "unknown",
     "scripts/il_gis_board_scraper.py": "self",
     "scripts/il_special_district_officials_scraper.py": "self",
-    "scripts/macoupin_county_board_scraper.py": "self",
     "scripts/peoria_county_board_scraper.py": "self",
     "scripts/peoria_district_officials_scraper.py": "unknown",
     "scripts/tazewell_county_board_scraper.py": "self",
@@ -3250,7 +3385,25 @@
     "tn/scripts/build_tn_city_wards.py": "self",
     "tn/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
-    "ms/scripts/validate_sources.py": "self"
+    "ms/scripts/validate_sources.py": "self",
+    "mo/scripts/build_mo_city_wards.py": "self",
+    "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
+    "co/scripts/build_co_city_wards.py": "self",
+    "co/scripts/validate_sources.py": "self",
+    "md/scripts/build_md_city_wards.py": "self",
+    "md/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
+    "ks/scripts/build_ks_city_wards.py": "self",
+    "ks/scripts/validate_sources.py": "self",
+    "ne/scripts/build_ne_city_wards.py": "self",
+    "ne/scripts/validate_sources.py": "self",
+    "mt/scripts/build_mt_city_wards.py": "self",
+    "mt/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3294,7 +3447,27 @@
     "ms/scripts/build_ms_city_wards.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
     "ms/scripts/validate_sources.py": "self",
-    "la/scripts/build_la_city_wards.py": "self"
+    "la/scripts/build_la_city_wards.py": "self",
+    "mo/scripts/build_mo_city_wards.py": "self",
+    "mo/scripts/validate_sources.py": "self",
+    "nv/scripts/build_nv_city_wards.py": "self",
+    "nv/scripts/validate_sources.py": "self",
+    "co/scripts/build_co_city_wards.py": "self",
+    "co/scripts/validate_sources.py": "self",
+    "md/scripts/build_md_city_wards.py": "self",
+    "md/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
+    "ks/scripts/build_ks_city_wards.py": "self",
+    "ks/scripts/validate_sources.py": "self",
+    "nm/scripts/build_nm_city_wards.py": "self",
+    "nm/scripts/validate_sources.py": "self",
+    "ne/scripts/build_ne_city_wards.py": "self",
+    "ne/scripts/validate_sources.py": "self",
+    "id/scripts/build_id_city_wards.py": "self",
+    "id/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3335,7 +3508,17 @@
     "tn/scripts/build_tn_precincts.py": "self",
     "tn/scripts/build_tn_school_board_districts.py": "self",
     "tn/scripts/validate_sources.py": "self",
-    "ms/scripts/build_ms_city_wards.py": "self"
+    "ms/scripts/build_ms_city_wards.py": "self",
+    "mo/scripts/build_mo_city_wards.py": "self",
+    "mo/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
+    "nm/scripts/build_nm_city_wards.py": "self",
+    "nm/scripts/validate_sources.py": "self",
+    "ak/scripts/build_ak_city_wards.py": "self",
+    "ak/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3378,7 +3561,17 @@
     "tn/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_city_wards.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
-    "ms/scripts/validate_sources.py": "self"
+    "ms/scripts/validate_sources.py": "self",
+    "mo/scripts/build_mo_city_wards.py": "self",
+    "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
+    "ne/scripts/build_ne_city_wards.py": "self",
+    "ne/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3412,7 +3605,19 @@
     "tn/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_city_wards.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
-    "ms/scripts/validate_sources.py": "self"
+    "ms/scripts/validate_sources.py": "self",
+    "mo/scripts/build_mo_city_wards.py": "self",
+    "mo/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
+    "co/scripts/build_co_city_wards.py": "self",
+    "co/scripts/validate_sources.py": "self",
+    "md/scripts/build_md_city_wards.py": "self",
+    "md/scripts/validate_sources.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self",
+    "nm/scripts/build_nm_city_wards.py": "self",
+    "nm/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3438,7 +3643,15 @@
     "ia/scripts/build_ia_city_wards.py": "self",
     "mi/scripts/build_mi_bay_city_wards.py": "unknown",
     "mi/scripts/validate_sources.py": "self",
-    "la/scripts/build_la_city_wards.py": "self"
+    "la/scripts/build_la_city_wards.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
+    "md/scripts/build_md_city_wards.py": "self",
+    "md/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self",
+    "ks/scripts/build_ks_city_wards.py": "self",
+    "ks/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3468,7 +3681,11 @@
     "sc/scripts/build_sc_city_wards.py": "self",
     "sc/scripts/validate_sources.py": "self",
     "ms/scripts/build_ms_supervisor_districts.py": "self",
-    "ms/scripts/validate_sources.py": "self"
+    "ms/scripts/validate_sources.py": "self",
+    "wa/scripts/build_wa_city_wards.py": "self",
+    "wa/scripts/validate_sources.py": "self",
+    "al/scripts/build_al_city_wards.py": "self",
+    "al/scripts/validate_sources.py": "self"
    }
   },
   "services9.arcgis.com": {
@@ -3494,7 +3711,9 @@
     "in/scripts/build_in_city_wards.py": "unknown",
     "sc/scripts/build_sc_city_wards.py": "self",
     "sc/scripts/validate_sources.py": "self",
-    "ms/scripts/build_ms_city_wards.py": "self"
+    "ms/scripts/build_ms_city_wards.py": "self",
+    "ut/scripts/build_ut_city_wards.py": "self",
+    "ut/scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
   },
@@ -3768,6 +3987,7 @@
     "wv/scripts/validate_sources.py": "self",
     "pa/scripts/build_legislative_boundaries.py": "self",
     "pa/scripts/build_metro_outline.py": "self",
+    "pa/scripts/build_pa_municipal_officials.py": "self",
     "pa/scripts/build_state_counties.py": "unknown",
     "pa/scripts/validate_sources.py": "self",
     "nv/scripts/build_legislative_boundaries.py": "self",
@@ -4305,6 +4525,41 @@
    },
    "measured": "2026-09-13"
   },
+  "www.arvadaco.gov": {
+   "host": "www.arvadaco.gov",
+   "url": "https://www.arvadaco.gov/157/City-Council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 116557 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 116557 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.barroncountywi.gov": {
    "host": "www.barroncountywi.gov",
    "url": "https://www.barroncountywi.gov/index.asp?SEC=%7bB7F5AB49-3697-4A2E-8327-26847A43F33E%7d&Type=B_BASIC",
@@ -4566,6 +4821,37 @@
     "in/scripts/build_in_city_officials.py": "both"
    },
    "measured": "2026-10-15"
+  },
+  "www.buckeyeaz.gov": {
+   "host": "www.buckeyeaz.gov",
+   "url": "https://www.buckeyeaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.buffalocountywi.gov": {
    "host": "www.buffalocountywi.gov",
@@ -4829,6 +5115,72 @@
     "wi/scripts/wi_alderperson_scraper.py": "both"
    }
   },
+  "www.ci.tumwater.wa.us": {
+   "host": "www.ci.tumwater.wa.us",
+   "url": "https://www.ci.tumwater.wa.us/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.ci.wheatridge.co.us": {
+   "host": "www.ci.wheatridge.co.us",
+   "url": "https://www.ci.wheatridge.co.us/88/Mayor",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 109869 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 109869 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.cityofames.org": {
    "host": "www.cityofames.org",
    "url": "https://www.cityofames.org/My-Government/Mayor-and-City-Council",
@@ -4900,6 +5252,37 @@
     "ia/scripts/ia_city_council_scraper.py": "both"
    },
    "measured": "2026-10-01"
+  },
+  "www.cityofkingman.gov": {
+   "host": "www.cityofkingman.gov",
+   "url": "https://www.cityofkingman.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 2 group(s) bind this client with 177 rule(s)"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.cityoflacrosse.org": {
    "host": "www.cityoflacrosse.org",
@@ -5671,6 +6054,41 @@
     "scripts/validate_sources.py": "self"
    }
   },
+  "www.cottonwoodheights.utah.gov": {
+   "host": "www.cottonwoodheights.utah.gov",
+   "url": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "ut/scripts/build_ut_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.councilbluffs-ia.gov": {
    "host": "www.councilbluffs-ia.gov",
    "url": "https://www.councilbluffs-ia.gov/m/directory/department?did=64",
@@ -5729,6 +6147,41 @@
     "wi/scripts/build_wi_county_board_directory.py": "browser",
     "wi/scripts/wi_county_board_scraper.py": "both"
    }
+  },
+  "www.crgov.com": {
+   "host": "www.crgov.com",
+   "url": "https://www.crgov.com/2270/Meet-Council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 131074 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 131074 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.dallascountyiowa.gov": {
    "host": "www.dallascountyiowa.gov",
@@ -5899,6 +6352,76 @@
     "scripts/validate_sources.py": "self"
    },
    "measured": "2026-09-13"
+  },
+  "www.englewoodco.gov": {
+   "host": "www.englewoodco.gov",
+   "url": "https://www.englewoodco.gov/government/city-council/city-council-members",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.everettwa.gov": {
+   "host": "www.everettwa.gov",
+   "url": "https://www.everettwa.gov/citycouncil",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 130318 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 130318 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.ewgateway.org": {
    "host": "www.ewgateway.org",
@@ -6208,6 +6731,68 @@
     "wi/scripts/wi_alderperson_scraper.py": "both"
    }
   },
+  "www.gilbertaz.gov": {
+   "host": "www.gilbertaz.gov",
+   "url": "https://www.gilbertaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.goodyearaz.gov": {
+   "host": "www.goodyearaz.gov",
+   "url": "https://www.goodyearaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.grandrapidsmi.gov": {
    "host": "www.grandrapidsmi.gov",
    "url": "https://www.grandrapidsmi.gov/Government/City-Commission",
@@ -6227,6 +6812,41 @@
     "mi/scripts/mi_grand_rapids_council_scraper.py": "self",
     "mi/scripts/validate_sources.py": "self"
    }
+  },
+  "www.grandview.org": {
+   "host": "www.grandview.org",
+   "url": "https://www.grandview.org/government/city-government/mayor-and-aldermen",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.greenbaywi.gov": {
    "host": "www.greenbaywi.gov",
@@ -6643,6 +7263,37 @@
     "ia/scripts/validate_sources.py": "self"
    }
   },
+  "www.issaquahwa.gov": {
+   "host": "www.issaquahwa.gov",
+   "url": "https://www.issaquahwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 172171 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 172171 bytes",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.issda.org": {
    "host": "www.issda.org",
    "url": "https://www.issda.org/assets/Gold-Star/2025%20Sheriff%20Directory.pdf",
@@ -6812,6 +7463,41 @@
     "scripts/validate_sources.py": "self"
    }
   },
+  "www.kcmo.gov": {
+   "host": "www.kcmo.gov",
+   "url": "https://www.kcmo.gov/city-hall/city-officials/city-council-members",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.kendallcountyil.gov": {
    "host": "www.kendallcountyil.gov",
    "url": "https://www.kendallcountyil.gov/county-board/board-members",
@@ -6875,6 +7561,37 @@
     "wi/scripts/wi_county_officer_contact_scraper.py": "browser"
    }
   },
+  "www.kentwa.gov": {
+   "host": "www.kentwa.gov",
+   "url": "https://www.kentwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.kewauneeco.org": {
    "host": "www.kewauneeco.org",
    "url": "https://www.kewauneeco.org/government/boards_and_committees/",
@@ -6893,6 +7610,41 @@
     "wi/scripts/build_wi_county_board_directory.py": "browser",
     "wi/scripts/wi_county_board_scraper.py": "both"
    }
+  },
+  "www.kirkwoodmo.org": {
+   "host": "www.kirkwoodmo.org",
+   "url": "https://www.kirkwoodmo.org/government/mayor-city-council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.knoxcountyil.gov": {
    "host": "www.knoxcountyil.gov",
@@ -7139,6 +7891,41 @@
     "scripts/logan_municipal_officials_scraper.py": "self"
    },
    "measured": "2026-09-13"
+  },
+  "www.lovgov.org": {
+   "host": "www.lovgov.org",
+   "url": "https://www.lovgov.org/city-government/city-council/council-members",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.macoupinvotes.gov": {
    "host": "www.macoupinvotes.gov",
@@ -7814,6 +8601,37 @@
     "wi/scripts/wi_county_board_scraper.py": "both"
    }
   },
+  "www.peoriaaz.gov": {
+   "host": "www.peoriaaz.gov",
+   "url": "https://www.peoriaaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.peoriacounty.gov": {
    "host": "www.peoriacounty.gov",
    "url": "https://www.peoriacounty.gov/250/Service-Directory",
@@ -7886,6 +8704,68 @@
     "wi/scripts/wi_alderperson_scraper.py": "both"
    }
   },
+  "www.provo.gov": {
+   "host": "www.provo.gov",
+   "url": "https://www.provo.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 145911 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 145911 bytes",
+   "callers": {
+    "ut/scripts/build_ut_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.queencreekaz.gov": {
+   "host": "www.queencreekaz.gov",
+   "url": "https://www.queencreekaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.revenue.wi.gov": {
    "host": "www.revenue.wi.gov",
    "url": "https://www.revenue.wi.gov/Pages/Report/tid-active.aspx",
@@ -7904,6 +8784,37 @@
     "wi/scripts/build_madison_city_layers.py": "self",
     "wi/scripts/validate_sources.py": "both"
    }
+  },
+  "www.richlandwa.gov": {
+   "host": "www.richlandwa.gov",
+   "url": "https://www.richlandwa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.rockislandcountyil.gov": {
    "host": "www.rockislandcountyil.gov",
@@ -8197,6 +9108,68 @@
    },
    "measured": "2026-10-01"
   },
+  "www.shorelinewa.gov": {
+   "host": "www.shorelinewa.gov",
+   "url": "https://www.shorelinewa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.sierravistaaz.gov": {
+   "host": "www.sierravistaaz.gov",
+   "url": "https://www.sierravistaaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.sioux-city.org": {
    "host": "www.sioux-city.org",
    "url": "https://www.sioux-city.org/247/City-Council",
@@ -8235,6 +9208,41 @@
     "scripts/validate_sources.py": "self"
    }
   },
+  "www.stpetersmo.net": {
+   "host": "www.stpetersmo.net",
+   "url": "https://www.stpetersmo.net/290/Mayor-Board-of-Aldermen",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 113440 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 113440 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "mo/scripts/build_mo_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.sturgeonbaywi.org": {
    "host": "www.sturgeonbaywi.org",
    "url": "https://www.sturgeonbaywi.org/government/city_council/index.php",
@@ -8271,6 +9279,68 @@
    "callers": {
     "wi/scripts/wi_alderperson_scraper.py": "both"
    }
+  },
+  "www.taylorsvilleut.gov": {
+   "host": "www.taylorsvilleut.gov",
+   "url": "https://www.taylorsvilleut.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "ut/scripts/build_ut_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
+  "www.tempe.gov": {
+   "host": "www.tempe.gov",
+   "url": "https://www.tempe.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.tomahwi.gov": {
    "host": "www.tomahwi.gov",
@@ -8468,6 +9538,41 @@
     "wi/scripts/wi_alderperson_scraper.py": "both"
    },
    "measured": "2026-09-13"
+  },
+  "www.wallawallawa.gov": {
+   "host": "www.wallawallawa.gov",
+   "url": "https://www.wallawallawa.gov/government/city-council",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www.wapellocounty.org": {
    "host": "www.wapellocounty.org",
@@ -8758,6 +9863,37 @@
    },
    "measured": "2026-09-13"
   },
+  "www.wenatcheewa.gov": {
+   "host": "www.wenatcheewa.gov",
+   "url": "https://www.wenatcheewa.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "wa/scripts/build_wa_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.westalliswi.gov": {
    "host": "www.westalliswi.gov",
    "url": "https://www.westalliswi.gov/page/contact-your-alderperson",
@@ -8979,6 +10115,41 @@
    },
    "measured": "2026-10-16"
   },
+  "www.windsorco.gov": {
+   "host": "www.windsorco.gov",
+   "url": "https://www.windsorco.gov/149/Town-Board-Members",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 219574 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused-and-stack",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 200, 219574 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "co/scripts/build_co_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
+  },
   "www.winnebagocountywi.gov": {
    "host": "www.winnebagocountywi.gov",
    "url": "https://www.winnebagocountywi.gov/703",
@@ -8998,6 +10169,37 @@
     "wi/scripts/wi_county_board_scraper.py": "both",
     "wi/scripts/wi_county_officer_contact_scraper.py": "browser"
    }
+  },
+  "www.yumaaz.gov": {
+   "host": "www.yumaaz.gov",
+   "url": "https://www.yumaaz.gov/",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+chrome": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "all-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 403; stdlib+chrome HTTP 403",
+   "callers": {
+    "az/scripts/build_az_city_councils.py": "both"
+   },
+   "measured": "2026-11-28"
   },
   "www2.kanecountyil.gov": {
    "host": "www2.kanecountyil.gov",
@@ -9040,5 +10242,5 @@
    }
   }
  },
- "callers_refreshed": "2026-11-17"
+ "callers_refreshed": "2026-11-28"
 }

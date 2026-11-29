@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member feed: **County** (`county`, all 23, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Wyoming Senate** and **Wyoming House** (31 and 62 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member feed), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 99 incorporated places), **School District (Unified)** and **(Elementary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member feed: **County** (`county`, all 23, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Wyoming Senate** and **Wyoming House** (31 and 62 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member feed), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 99 incorporated places, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Cheyenne's and Casper's 3 wards each, from each city's own map), **School District (Unified)** and **(Elementary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -50,8 +50,30 @@ robots.txt read 2026-11-12: it answered 404, which RFC 9309 reads as no restrict
 **MOST OF WYOMING IS IN NO CITY OR TOWN.** The **City or Town** layer is TIGERweb's incorporated places
 (layer 4): 99 records, 80 towns and 19 cities, every one an active government, under 1% of the state's land
 (921.9 of 251,458.2 km2, measured 2026-11-12). An empty card says the point is outside every city and town
-and that the county is the local government there. No mayor or council member is named yet (gap
-`wy-municipal-officeholders`).
+and that the county is the local government there.
+
+**THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Cheyenne,
+Casper, Gillette and Laramie (35 seats). `data/source/wy-city-council-seats.json` writes them down by hand
+from each city's own pages, and `wy/scripts/build_wy_city_councils.py`, through the fleet module
+`scripts/city_councils.py`, re-reads every page it cites on each build and refuses to write unless every
+name is on its page; the builder's docstring says how each city elects and what shows it. **WHO ELECTS
+EACH SEAT**: every council member in all four cities is elected by the voters of one ward (three wards in
+each city); Cheyenne's and Gillette's mayors are elected by the whole city, and Casper's and Laramie's
+councils choose a mayor and vice mayor from among their members, who keep the ward that elected them. A
+member's own e-mail address and number ship where the city's page prints them beside that member alone;
+Gillette's pages print no member's e-mail address. The card ships network-first as `wy-city-councils.json`,
+and the weekly re-read is `.github/workflows/watch-city-council-pages.yml`. Every other city and town names
+nobody (gap `wy-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS CHEYENNE'S AND CASPER'S WARDS** (`city-ward`, since 2026-11-28),
+from the Cheyenne/Laramie County GIS Cooperative's City Council layer and the City of Casper's Casper Ward
+Boundaries layer, built by `wy/scripts/build_wy_city_wards.py` through `scripts/city_ward_maps.py`
+(Douglas-Peucker at 4 m), cache-first as `wy-city-wards.json`. Both maps hold 2020 populations within
+6.5% of each other (Cheyenne 21,011 to 22,435, Casper 19,200 to 20,301), so they are drawn on the 2020
+census. Casper's map leaves out 26.5% of the city's Census outline, ground where 13 of its 59,038 people
+live. Gillette's and Laramie's wards are not drawn (gap `wy-city-ward-lines`): Gillette's map server reset
+every connection on 2026-11-28, and Laramie publishes its ward map only as a PDF. The quarterly re-read
+is a row in `WATCH.md`.
 
 **TWO SCHOOL LAYERS, AND ONE PLACEHOLDER.** Measured 2026-11-12: 47 unified districts and one elementary
 district (Fremont County School District 38), which between them cover the state's land, and nothing on
@@ -122,7 +144,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Wyoming (`wyoming`) — https://districtry.com/wy/
 - Geocoders: address Photon (Wyoming-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Wyoming-bounded, serial >=1s queue)
 - Ground truth: 41.14010,-104.82024 (Wyoming State Capitol, 200 West 24th Street, Cheyenne, Laramie County) → county Laramie County; us-house Congressional District (at Large); wy-senate 8; wy-house 11; wy-judicial-district 1st Judicial District. Negative point 40.85000,-105.40000 (Larimer County, Colorado, south of the Wyoming line — outside Wyoming and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Colorado here (control: the Wyoming State Capitol returns Wyoming), none of the state's shipped boundary files contains it, and of every outline in the fleet only Colorado's does (Colorado went live in batch 3 of the state-level launch). Wyoming borders no water and no other country, and every one of its neighbours (Montana, South Dakota, Nebraska, Colorado, Utah and Idaho) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.).
-- Layers: 14 registered (political 5, safety 2, schools 2, geography 5); `registerLayer(` floor 11. Debug namespace `window.WyomingExplorer`.
+- Layers: 15 registered (political 6, safety 2, schools 2, geography 5); `registerLayer(` floor 11. Debug namespace `window.WyomingExplorer`.
 - Scheduled workflows: `update-wy-congress-roster.yml` (Wed 23:51 UTC); `update-wy-legislature-roster.yml` (Thu 23:51 UTC); `wy-validate-sources.yml` (2nd of month 23:51 UTC).
 - Source registry: `wy/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -184,8 +206,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and **say so
+on the card**, and the City or Town card names the mayor and council of the four cities of 25,000 people or
+more and says so on the card for every other place. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

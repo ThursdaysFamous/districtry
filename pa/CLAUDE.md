@@ -70,11 +70,45 @@ part of Lake Erie as "School District Not Defined" (GEOID 4299997, no land, 1,95
 measured 2026-11-10), and the card answers it as the lake, the way the municipality card answers
 the lake's own placeholder. No board member is named yet (gap `pa-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Most counties elect three commissioners by the whole county, a home
-rule county may elect a council and an executive, and Philadelphia's county government is the
-city's, which its County card says. Recorded as gaps `pa-county-officials` and
-`pa-municipal-officeholders`.
+**THE COUNTY CARD NAMES EACH COUNTY'S GOVERNMENT SINCE 2026-11-28, FROM THE COUNTY'S OWN
+WEBSITE.** No state office lists them, so `pa/data/source/pa-county-commissioner-seats.json`
+writes each county's names down by hand from its own page, and
+`pa/scripts/build_pa_county_commissioners.py` re-reads every page and refuses to write unless every
+name is on it (the proof `scripts/city_councils.py` uses). The County Commissioners Association of
+Pennsylvania's directory was used only to find the websites. Sixty counties elect three
+commissioners, all together by the whole county every four years in an odd-numbered year
+(Pennsylvania Constitution, Article IX, section 4, read on palegis.us): last in 2023, next in
+November 2027, so nothing changes in January 2027. Westmoreland and Clinton answer this project's
+reader with HTTP 403 and Schuylkill's and Somerset's robots.txt disallow every reader, so those four
+were read once by hand in Adam's Chrome and are proved against the dated excerpts in
+`pa/data/source/commissioners/`; their cards say so. Huntingdon and Mifflin send their certificate
+without its intermediate, read with the pinned `godaddy-tls-dv-r1v1` in `scripts/aia_bundle.py`, and
+Lehigh with `godaddy-g2`. Franklin's commissioners page names nobody, so its names are proved on the
+county's own release of its 2027 budget. Columbia and Jefferson name commissioners only by surname,
+so their cards name nobody and say why. The seven home rule counties (Allegheny, Delaware, Erie,
+Lehigh, Luzerne, Northampton, Philadelphia) are governed by councils: the card names the elected
+executive (Philadelphia's mayor) and every council member, with each member's seat where the council
+prints one for everyone, and says no council's districts are drawn. Northampton's council is
+withheld while its page advertises a District 3 vacancy (`WATCH.md`). `build_county_pages.py` reads
+the file for the status report and writes no Pennsylvania county pages yet (`HELD_INSTANCES`). Row
+officers are still not named (gap `pa-county-officials`).
+
+**THE CITY, BOROUGH OR TOWNSHIP CARD NAMES EVERY MUNICIPALITY'S MAYOR AND GOVERNING BODY SINCE
+2026-11-28, FROM THE STATE'S LIST OF LOCAL OFFICIALS.** The Department of Community and Economic
+Development's Municipal Statistics keeps a list each municipality updates itself;
+`pa/scripts/build_pa_municipal_officials.py` reads its whole-state CSV export (one 11 MB request)
+weekly (`update-pa-municipal-officials.yml`) and keeps official codes 01 to 19 (mayor, president or
+chair, and members) of every municipality, names and titles only. The export also carries home
+addresses, telephone numbers, e-mail addresses, party and sex, which are never read. A row whose term
+ended on the first Monday of a past January, or whose name is one word, is left out and counted on
+the card; a title or role typed around a name is taken off; a name typed in capitals stays so. Titles
+are the state's by class (a home rule municipality may use others, and the card says so). Each report
+municipality is matched to its county subdivision by county, name and kind; the other pieces of a
+borough across a county line take its officials; Sandy Township, which the Census still draws, takes
+the City of DuBois's (they consolidated on 5 January 2026), and Cold Spring, inactive, takes none.
+2,554 municipalities and 12,683 officials on 2026-11-28. The list has no ward field, so which member
+represents a point where a municipality elects by ward is not known and no ward is drawn (gap
+`pa-municipal-officeholders`).
 
 **THE COURT LAYER DRAWS PENNSYLVANIA'S 60 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`pa-judicial-district`, since 2026-11-27). Each district is one county or two (seven districts of
@@ -116,7 +150,7 @@ every other instance via `scripts/compose_app.py`.
 - Geocoders: address Photon (Pennsylvania-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Pennsylvania-bounded, serial >=1s queue)
 - Ground truth: 40.26450,-76.88330 (Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County) → county Dauphin County; us-house 10; pa-senate 15; pa-house 103; pa-judicial-district 12th Judicial District. Negative point 42.62000,-79.85000 (Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
 - Layers: 11 registered (political 4, safety 2, schools 1, geography 4); `registerLayer(` floor 9. Debug namespace `window.PennsylvaniaExplorer`.
-- Scheduled workflows: `update-pa-congress-roster.yml` (Mon 20:07 UTC); `update-pa-legislature-roster.yml` (Tue 20:07 UTC); `pa-validate-sources.yml` (1st of month 21:57 UTC).
+- Scheduled workflows: `update-pa-municipal-officials.yml` (Thu 20:07 UTC); `update-pa-congress-roster.yml` (Mon 20:07 UTC); `update-pa-legislature-roster.yml` (Tue 20:07 UTC); `pa-validate-sources.yml` (1st of month 21:57 UTC).
 - Source registry: `pa/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
 
@@ -180,8 +214,9 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the County, municipality and school district cards carry no roster and
-**say so on the card**. External strings always render through `sanitize()`/`textContent`.
+seat says it is vacant; the municipality card names only what the state's list carries and
+says when a municipality has no entry, and the school district card carries no roster and
+**says so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

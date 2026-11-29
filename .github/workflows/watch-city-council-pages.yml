@@ -1,27 +1,47 @@
 name: Watch city council pages
 
-# The mayors and councils of the 155 cities above 25,000 people in Arkansas,
-# Kansas, Nebraska, North Carolina, North Dakota, Oklahoma, South Carolina,
-# South Dakota and Tennessee are written down by hand from each city's own
-# pages, because no state office in any of the nine publishes who sits on a
-# city council and each city publishes its own council its own way
+# The mayors and councils of the 405 cities above 25,000 people in Alabama,
+# Alaska, Arizona, Arkansas, Colorado, Idaho, Kansas, Maine, Maryland, Missouri,
+# Montana, Nebraska, Nevada, New Mexico, North Carolina, North Dakota,
+# Oklahoma, South Carolina, South Dakota, Tennessee, Utah, Vermont, Washington and Wyoming are written down by hand from each city's own pages, because no state office in any of the twenty-four publishes who
+# sits on a city council (Alaska's list predates its October 2026 elections)
+# and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the nine seats files cite,
+# parser per city). This job re-reads every page the twenty-four seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
-# Dakota and South Dakota joined on 2026-11-27; a page of theirs that was read
-# once by hand in Adam's Chrome, or rendered once, is not re-read here, and
+# Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine,
+# Wyoming, Montana, Nevada, New Mexico, Maryland, Idaho, Alabama, Missouri,
+# Colorado, Utah, Washington and Arizona on 2026-11-28; a
+# page of theirs that was read once by hand in Adam's Chrome, or rendered
+# once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
 #
 # It re-reads the board pages of Tennessee's fourteen special school districts
 # too (tn/scripts/build_tn_special_school_boards.py), on Adam's "Yes" of
 # 2026-10-26: those boards are also written down by hand from each district's
-# own page, by the same machinery (scripts/city_councils.py).
+# own page, by the same machinery (scripts/city_councils.py). And since
+# 2026-11-28 (Adam's "Fix all items" on the review of that day) it re-reads
+# the county board pages of Pennsylvania, Florida and Arizona and the borough
+# pages of Alaska, each builder's --watch, which proves every name on its
+# page as the build does and writes nothing; a page read once by hand is
+# proved against its excerpt only.
 #
 # The files whose pages it re-reads:
+#   ak/data/app/ak-city-councils.json
 #   ar/data/app/ar-city-councils.json
+#   az/data/app/az-city-councils.json
+#   co/data/app/co-city-councils.json
 #   ks/data/app/ks-city-councils.json
+#   me/data/app/me-city-councils.json
+#   md/data/app/md-city-councils.json
+#   id/data/app/id-city-councils.json
+#   al/data/app/al-city-councils.json
+#   mo/data/app/mo-city-councils.json
+#   mt/data/app/mt-city-councils.json
+#   nv/data/app/nv-city-councils.json
+#   nm/data/app/nm-city-councils.json
 #   nc/data/app/nc-city-councils.json
 #   nd/data/app/nd-city-councils.json
 #   ne/data/app/ne-city-councils.json
@@ -30,12 +50,20 @@ name: Watch city council pages
 #   sd/data/app/sd-city-councils.json
 #   tn/data/app/tn-city-councils.json
 #   tn/data/app/tn-special-school-boards.json
+#   ut/data/app/ut-city-councils.json
+#   vt/data/app/vt-city-councils.json
+#   wa/data/app/wa-city-councils.json
+#   wy/data/app/wy-city-councils.json
+#   pa/data/app/pa-county-commissioners.json
+#   fl/data/app/fl-county-commissioners.json
+#   az/data/app/az-county-supervisors.json
+#   ak/data/app/ak-borough-officials.json
 #
 # It never edits a seats file or the app's files. A name that has gone from
 # its page usually means the seat changed hands, and which seat a new member
 # holds is something only a person reading the page can say, so the output is
 # a request for a person rather than a diff: it opens or updates ONE tracking
-# issue for all nine states, and closes it after a run that reads every page
+# issue for every state, and closes it after a run that reads every page
 # and finds every name and contact. A CONTACT GONE line is a contact no longer
 # on its page, and a CONTACT REFUSED line one that a link on the page now
 # contradicts; either comes off its seat until the page prints it beside the
@@ -63,7 +91,7 @@ concurrency:
 jobs:
   watch:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
 
@@ -74,6 +102,13 @@ jobs:
       # Two of the cited pages are PDFs (Conway's council agenda and the
       # Muskogee results), and the readers turn a PDF into text with
       # pdftotext. Everything else these builders use is the standard library.
+      # A host that leaves out its intermediate certificate (Maine's and
+      # Vermont's, Arizona's Florence, three Pennsylvania counties) is read
+      # with a bundle scripts/aia_bundle.py builds from certifi's roots, and
+      # certifi is not part of Python's standard library.
+      - name: Install certifi
+        run: pip install -c scripts/requirements.txt certifi
+
       - name: Install pdftotext
         run: |
           # the runner image's Google Chrome apt source once served a Packages
@@ -95,6 +130,9 @@ jobs:
           set +e
           code=0
           {
+            echo "### Alaska"
+            python3 ak/scripts/build_ak_city_councils.py --watch 2>&1 || code=1
+            echo
             echo "### Arkansas"
             python3 ar/scripts/build_ar_city_councils.py --watch 2>&1 || code=1
             echo
@@ -124,6 +162,60 @@ jobs:
             echo
             echo "### Tennessee special school districts"
             python3 tn/scripts/build_tn_special_school_boards.py --watch 2>&1 || code=1
+            echo
+            echo "### Vermont"
+            python3 vt/scripts/build_vt_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Maine"
+            python3 me/scripts/build_me_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Wyoming"
+            python3 wy/scripts/build_wy_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Montana"
+            python3 mt/scripts/build_mt_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Nevada"
+            python3 nv/scripts/build_nv_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### New Mexico"
+            python3 nm/scripts/build_nm_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Maryland"
+            python3 md/scripts/build_md_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Idaho"
+            python3 id/scripts/build_id_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Alabama"
+            python3 al/scripts/build_al_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Missouri"
+            python3 mo/scripts/build_mo_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Colorado"
+            python3 co/scripts/build_co_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Utah"
+            python3 ut/scripts/build_ut_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Washington"
+            python3 wa/scripts/build_wa_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Arizona"
+            python3 az/scripts/build_az_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Pennsylvania county boards"
+            python3 pa/scripts/build_pa_county_commissioners.py --watch 2>&1 || code=1
+            echo
+            echo "### Florida county boards"
+            python3 fl/scripts/build_fl_county_commissioners.py --watch 2>&1 || code=1
+            echo
+            echo "### Arizona county boards"
+            python3 az/scripts/build_az_county_supervisors.py --watch 2>&1 || code=1
+            echo
+            echo "### Alaska borough governments"
+            python3 ak/scripts/build_ak_borough_officials.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -155,12 +247,12 @@ jobs:
             exit 0
           fi
 
-          grep -E '^### |--watch: (NOT READ|NAME GONE|CONTACT GONE|CONTACT REFUSED|FAIL)|FATAL|Traceback|Error' watch-report.txt \
+          grep -E '^### |--watch: (NOT READ|NAME GONE|CONTACT GONE|CONTACT REFUSED|FAIL)|: FAIL — |FATAL|Traceback|Error' watch-report.txt \
             > watch-lines.txt || true
           {
             echo "_Automated by \`.github/workflows/watch-city-council-pages.yml\` on $(date -u +%Y-%m-%d). Nothing was changed in the app._"
             echo
-            echo "The councils of the 155 cities above 25,000 people in Arkansas, Kansas, Nebraska, North Carolina, North Dakota, Oklahoma, South Carolina, South Dakota and Tennessee, and the boards of Tennessee's fourteen special school districts, are written down by hand from each city's or district's own pages. This week's re-read found these:"
+            echo "The councils of the 405 cities above 25,000 people in twenty-four states, the boards of Tennessee's fourteen special school districts, the county boards of Pennsylvania, Florida and Arizona and Alaska's borough governments are written down by hand from each government's own pages. This week's re-read found these:"
             echo
             echo '```'
             cat watch-lines.txt
@@ -172,7 +264,7 @@ jobs:
             echo "- **NOT READ**: the page could not be read this week. The card keeps what the page said when it was last read. For a page read with a browser's client, re-measure with \`scripts/probe_user_agents.py\` before changing anything, and never ask a refusing host again with a different client."
             echo "- **FAIL**, **FATAL** or a traceback: the seats file or the builder itself has a problem; the full report below says which."
             echo
-            echo "**To clear this issue:** read the city's page, change that state's seats file by hand (\`<tag>/data/source/<tag>-city-council-seats.json\`: a new member, a changed seat, or the page's own spelling as \`as\`), rebuild with \`python3 <tag>/scripts/build_<tag>_city_councils.py\`, which refuses to write unless every name is on the page it cites, and open a pull request. For a Tennessee special school district the file is \`tn/data/source/tn-special-school-board-seats.json\` and the builder \`tn/scripts/build_tn_special_school_boards.py\`. The next weekly run that reads every page and finds every name closes this issue."
+            echo "**To clear this issue:** read the city's page, change that state's seats file by hand (\`<tag>/data/source/<tag>-city-council-seats.json\`: a new member, a changed seat, or the page's own spelling as \`as\`), rebuild with \`python3 <tag>/scripts/build_<tag>_city_councils.py\`, which refuses to write unless every name is on the page it cites, and open a pull request. For a Tennessee special school district the file is \`tn/data/source/tn-special-school-board-seats.json\` and the builder \`tn/scripts/build_tn_special_school_boards.py\`. For a county board or borough (a FAIL line naming the county or borough and the name gone) the file is the seats file the builder's docstring names (\`pa/data/source/pa-county-commissioner-seats.json\`, \`fl/data/source/fl-county-commissioner-seats.json\`, \`az/data/source/az-county-supervisor-seats.json\` or \`ak/data/source/ak-borough-officials.json\`), rebuilt with the builder the report names. The next weekly run that reads every page and finds every name closes this issue."
             echo
             echo "<details><summary>Full report</summary>"
             echo

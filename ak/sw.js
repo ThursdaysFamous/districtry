@@ -51,6 +51,7 @@ const GEOMETRY_URLS = [
   "./data/app/ak-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/ak-city-wards.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -61,6 +62,8 @@ const ROSTER_URLS = [
   "./data/app/ak-senate-members.json",
   "./data/app/ak-house-members.json",
   "./data/app/coverage-gaps.json",
+  "./data/app/ak-borough-officials.json",
+  "./data/app/ak-city-councils.json",
   "./data/app/statewide-officials.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */

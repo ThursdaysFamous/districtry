@@ -1,0 +1,62 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://www.burlingtonvt.gov/476/Mayor-Emma-Mulvaney-Stanak": {
+   "bytes": 116121,
+   "client": "token",
+   "final": "https://www.burlingtonvt.gov/476/Mayor-Emma-Mulvaney-Stanak",
+   "names": [
+    "Emma Mulvaney-Stanak"
+   ],
+   "read": "2026-11-28",
+   "sha256": "339f958beb61599774354a92b13c5d0d8f554fb0d068ccfc4108d9e78c6b1aac"
+  },
+  "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028": {
+   "bytes": 8442,
+   "client": "token",
+   "emails": [
+    "aschachter@burlingtonvt.gov",
+    "bbrownmcknight@burlingtonvt.gov",
+    "bsingh@burlingtonvt.gov",
+    "btraverse@burlingtonvt.gov",
+    "cneubieser@burlingtonvt.gov",
+    "elitwin@burlingtonvt.gov",
+    "gbergman@burlingtonvt.gov",
+    "lsanchezparkinson@burlingtonvt.gov",
+    "mbarlow@burlingtonvt.gov",
+    "mbroderick@burlingtonvt.gov",
+    "megrant@burlingtonvt.gov",
+    "scarpenter@burlingtonvt.gov"
+   ],
+   "final": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+   "names": [
+    "Allie Schachter",
+    "Becca Brown McKnight",
+    "Ben Traverse",
+    "Carter Neubieser",
+    "Eugene Bergman",
+    "Evan Litwin",
+    "Laura Sanchez-Parkinson",
+    "Marek Broderick",
+    "Mark Barlow",
+    "Melo Grant",
+    "Ranjit \"Buddy\" Singh",
+    "Sarah E Carpenter"
+   ],
+   "phones": [
+    "8022385131",
+    "8023100962",
+    "8023572055",
+    "8024480802",
+    "8024484227",
+    "8024885134",
+    "8024896439",
+    "8025494433",
+    "8025983602",
+    "8026580474"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0401b45b9c1d0b8e50f35a0c6237a440c55230451eea266fac6f96852c11c12b"
+  }
+ }
+}

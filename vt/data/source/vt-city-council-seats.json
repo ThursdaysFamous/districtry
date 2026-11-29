@@ -1,0 +1,35 @@
+{
+  "_about": "The mayor and City Council of Vermont's one city of 25,000 people or more (Census 2020), written down by hand from the city's own pages and proved against them on every build by vt/scripts/build_vt_city_councils.py. Each seat names the page it was read from; by is 'ward' where a ward's or district's own voters elect the seat and 'city' where the whole city does. A councilor's own e-mail address and number ship where the city's page prints them beside that councilor alone.",
+  "cities": {
+    "5010675": {
+      "name": "Burlington",
+      "body": "City Council",
+      "member": "City Councilor",
+      "wardWord": "Ward",
+      "wardWords": {"Central": "District", "East": "District", "North": "District", "South": "District"},
+      "how": "The city charter (24 App. V.S.A. chapter 3, section 3, read on legislature.vermont.gov on 2026-11-28): the voters of each of the eight wards elect a councilor for two years, in even-numbered years, and the voters of each of the four districts (East, Wards 1 and 8; Central, Wards 2 and 3; South, Wards 5 and 6; North, Wards 4 and 7, as Act M-8 of 2026 restates section 2) elect a councilor for two years, in odd-numbered years. The whole city elects the mayor every three years.",
+      "note": "As listed on the City of Burlington's own website, from the list of councilors its City Council page shows.",
+      "page": "https://www.burlingtonvt.gov/388/City-Council",
+      "officeLines": ["802-865-7000", "802-865-7272"],
+      "sources": {
+        "council": "https://www2.burlingtonvt.gov/Clerk/CityCouncil/?updated=20241028",
+        "mayor": "https://www.burlingtonvt.gov/476/Mayor-Emma-Mulvaney-Stanak"
+      },
+      "seats": [
+        {"seat": "Mayor", "by": "city", "name": "Emma Mulvaney-Stanak", "from": "mayor"},
+        {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Carter Neubieser", "email": "cneubieser@burlingtonvt.gov", "from": "council"},
+        {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Eugene Bergman", "email": "gbergman@burlingtonvt.gov", "phone": "(802) 598-3602", "from": "council"},
+        {"seat": "Ward 3", "by": "ward", "ward": "3", "name": "Laura Sanchez-Parkinson", "email": "lsanchezparkinson@burlingtonvt.gov", "from": "council"},
+        {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Sarah E Carpenter", "email": "scarpenter@burlingtonvt.gov", "phone": "(802) 658-0474", "from": "council"},
+        {"seat": "Ward 5", "by": "ward", "ward": "5", "name": "Ben Traverse", "email": "btraverse@burlingtonvt.gov", "phone": "(802) 357-2055", "from": "council"},
+        {"seat": "Ward 6", "by": "ward", "ward": "6", "name": "Becca Brown McKnight", "email": "bbrownmcknight@burlingtonvt.gov", "phone": "802-489-6439", "from": "council"},
+        {"seat": "Ward 7", "by": "ward", "ward": "7", "name": "Evan Litwin", "email": "elitwin@burlingtonvt.gov", "phone": "(802) 448-0802", "from": "council"},
+        {"seat": "Ward 8", "by": "ward", "ward": "8", "name": "Marek Broderick", "email": "mbroderick@burlingtonvt.gov", "phone": "(802) 488-5134", "from": "council"},
+        {"seat": "Central District", "by": "ward", "ward": "Central", "name": "Melo Grant", "email": "megrant@burlingtonvt.gov", "phone": "(802) 310-0962", "from": "council"},
+        {"seat": "East District", "by": "ward", "ward": "East", "name": "Allie Schachter", "email": "aschachter@burlingtonvt.gov", "phone": "(802) 448-4227", "from": "council"},
+        {"seat": "North District", "by": "ward", "ward": "North", "name": "Mark Barlow", "email": "mbarlow@burlingtonvt.gov", "phone": "(802) 549-4433", "from": "council"},
+        {"seat": "South District", "by": "ward", "ward": "South", "name": "Ranjit \"Buddy\" Singh", "email": "bsingh@burlingtonvt.gov", "phone": "(802) 238-5131", "from": "council"}
+      ]
+    }
+  }
+}

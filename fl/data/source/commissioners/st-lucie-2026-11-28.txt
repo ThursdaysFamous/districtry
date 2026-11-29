@@ -1,0 +1,10 @@
+Read by hand in Adam's Chrome, 2026-11-28, one page:
+https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners
+(the county's server answers this project's own reader with 403 Forbidden)
+The names are the page's own side-menu links under "Board of County Commissioners":
+
+District 1: James Clasby, Vice Chair
+District 2: Larry Leet, Chair
+District 3: Erin Lowry
+District 4: Jean Eddy Leroy
+District 5: Cathy Townsend

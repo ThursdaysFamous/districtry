@@ -247,7 +247,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Pennsylvania's counties elect commissioners, or a council and executive under a home rule charter, and row officers such as a sheriff and a district attorney, and no list of them was read in this pass; the card names the county only. Recorded as gap pa-county-officials.",
+        "people": "The county's government, written down by hand on 2026-11-28 from each county's own website and proved against it on every build (pa/scripts/build_pa_county_commissioners.py). Sixty counties are governed by three commissioners, all elected together by the whole county every four years in an odd-numbered year (Pennsylvania Constitution, Article IX, section 4); 58 are named, and Columbia and Jefferson are not, because their websites give only surnames. Four pages were read by hand in a browser because the sites refuse this project's reader (Westmoreland, Clinton, Schuylkill, Somerset), and the card says so. Seven home rule counties are governed by a council, five of them with an elected executive (Philadelphia's is the mayor): the executive and the council's members are named, except Northampton's council, whose page advertises a vacancy, and no council's districts are drawn. No weekly job re-reads the pages, so the card gives the date. The county's row officers are not named: gap pa-county-officials.",
         "applies": "Pennsylvania — statewide, all 67 counties."
       }
     },
@@ -319,7 +319,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Pennsylvania's cities, boroughs, townships and towns elect their own officials, and no statewide roster of them was read in this pass; the card names the municipality and links nothing it has not verified. Recorded as gap pa-municipal-officeholders.",
+        "people": "The mayor and governing body of every city, borough, town and township (2,554 municipalities, 12,683 officials on 2026-11-28), from the Department of Community and Economic Development's list of local officials, which each municipality keeps up to date itself; built weekly by pa/scripts/build_pa_municipal_officials.py. Names and titles only: the list also carries home addresses, telephone numbers and e-mail addresses, which are never read. A row whose term has ended, or whose name is not a whole name, is left out and counted on the card, which gives the date the municipality last updated its entries. Titles are the state's by class of municipality, so a home rule municipality may use others. Which ward a member represents is not in the list: gap pa-municipal-officeholders.",
         "applies": "Pennsylvania — statewide."
       }
     },
@@ -490,6 +490,16 @@
         "file": "pa-district-judges.json",
         "min_keys": 60,
         "note": "The judges of each of the 60 court districts, keyed by district, 456 seats read 2026-11-27 from the state's own court website into pa/data/source/courts/pa-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "pa-county-commissioners.json",
+        "min_keys": 67,
+        "note": "Each county's government, keyed by county GEOID: the three commissioners of 58 counties, the councils and executives of the seven home rule counties, and why two counties name nobody, written down from each county's own website on 2026-11-28 into pa/data/source/pa-county-commissioner-seats.json and built by pa/scripts/build_pa_county_commissioners.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "pa-municipal-officials.json",
+        "min_keys": 2550,
+        "note": "The mayor and governing body of every municipality, keyed by Census county subdivision GEOID (a city or borough across a county line is one record per county, each with the same officials), from the Department of Community and Economic Development's list of local officials. Built weekly by pa/scripts/build_pa_municipal_officials.py, which keeps names and titles only, leaves out a row whose term has ended, and refuses to write unless every municipality and map record match. Network-first: a name can change."
       }
     ]
   },
@@ -507,6 +517,11 @@
     "registry": "pa/scripts/validate_sources.py"
   },
   "workflows": [
+    {
+      "file": "update-pa-municipal-officials.yml",
+      "purpose": "Pennsylvania municipal officials (the Department of Community and Economic Development's list of local officials)",
+      "schedule": "Thu 20:07 UTC"
+    },
     {
       "file": "update-pa-congress-roster.yml",
       "purpose": "U.S. House (Pennsylvania) roster (unitedstates/congress-legislators)",

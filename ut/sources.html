@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">14 layers — 6 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,33 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">ut-house-members.json, rebuilt weekly by CI from the Legislature's own member file (le.utah.gov/data/legislators.json): each representative's name, party, Legislature e-mail address, the telephone the file prints beside the member with its own label, and page. The file's address field is never read. A district the file lists nobody for keeps a dated record and its card says no member is listed (District 16 on 2026-11-12).</td>
                 <td data-label="Where it applies">Utah — statewide, all 75 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district containing the point in Salt Lake City, West Jordan, Provo, Sandy, Ogden, South Jordan, Millcreek, Taylorsville, Herriman, Murray, Riverton, Kearns, Magna, Midvale, Cottonwood Heights, Holladay or South Salt Lake, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/ResidentReprsentation/FeatureServer/0" target="_blank" rel="noopener">City of Salt Lake City — ResidentReprsentation, layer 0 in the city's own ArcGIS Online organisation, last edited 24 September 2026, which also names each district's council member: 7 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/yznraL2FyB2Sm732/arcgis/rest/services/WJC_Council_2025/FeatureServer/2" target="_blank" rel="noopener">City of West Jordan — WJC_Council_2025, layer 2 in the city's own ArcGIS Online organisation, last edited 23 April 2026, which also names each district's council member: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/u1JcjHKiYxDeQU3C/arcgis/rest/services/map_provo_org_data_gdb/FeatureServer/8" target="_blank" rel="noopener">City of Provo — map_provo_org_data_gdb, layer 8 (Council_Districts) in the city's own ArcGIS Online organisation, which the city's Where I Live map draws: 5 council districts, read 2026-11-28. It leaves out the mountain land east of the city, about a quarter of the Census outline, where 9 people were counted in 2020.</a></li>
+                    <li><a href="https://gis.sandy.utah.gov/arcgis/rest/services/Common/City_Council_Districts/MapServer/0" target="_blank" rel="noopener">Sandy City — City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://data.ogdencity.com/server/rest/services/Ogden_Municipal_District/FeatureServer/0" target="_blank" rel="noopener">Ogden City — Ogden_Municipal_District, layer 0 on the city's own map server, which the council page's Elected Officials lookup draws: the 4 council districts (its records for the at-large seats and the mayor are left out), read 2026-11-28.</a></li>
+                    <li><a href="https://gis2.southjordanutah.gov/server/rest/services/Voting/Voting/MapServer/2" target="_blank" rel="noopener">City of South Jordan — Voting, layer 2 (Council Districts 2020) on the city's own map server: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services9.arcgis.com/XRrSFvEwSsReIxuA/arcgis/rest/services/Millcreek_City_Council_Dist_2022/FeatureServer/2" target="_blank" rel="noopener">City of Millcreek — Millcreek_City_Council_Dist_2022, layer 2 in the city's own ArcGIS Online organisation, titled 2022-2032: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services3.arcgis.com/2mExWLvPG4dA2gsK/arcgis/rest/services/Council_Districts_New/FeatureServer/4" target="_blank" rel="noopener">City of Taylorsville — Council_Districts_New, layer 4 in the city's own ArcGIS Online organisation, last edited 28 June 2022, which the city's Council District and Zoning Lookup map draws: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/XBmqwOHlPh25M7aJ/arcgis/rest/services/Herriman_Districts/FeatureServer/1" target="_blank" rel="noopener">City of Herriman — Herriman_Districts, layer 1 (Districts2022) in the city's own ArcGIS Online organisation: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://murraycemetery.org/web/rest/services/Public_Base_Layers/MapServer/7" target="_blank" rel="noopener">Murray City — Public_Base_Layers, layer 7 (Murray City Council Districts) on the city's own map server, each district carrying a boundary approval date of 4 January 2022: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/yvbiF5oSclyHzhNm/arcgis/rest/services/Council_District/FeatureServer/0" target="_blank" rel="noopener">City of Riverton — Council_District, layer 0 in the city's own ArcGIS Online organisation, last edited 25 June 2026: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.msd.utah.gov/server/rest/services/Clerk/KearnsCouncilDistricts/FeatureServer/0" target="_blank" rel="noopener">Kearns — KearnsCouncilDistricts, layer 0 on the map server of the Greater Salt Lake Municipal Services District, which runs Kearns's elections: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.msd.utah.gov/server/rest/services/Clerk/CouncilDistrictsMSD/FeatureServer/0" target="_blank" rel="noopener">Magna — CouncilDistrictsMSD, layer 0 on the same district's map server, whose five Magna records are read: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/8xmMYBLanDLIUCUt/arcgis/rest/services/City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">Midvale City — City_Council_Districts, layer 0 in the city's own ArcGIS Online organisation, last edited 24 November 2026: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/3v8WCLenemzHlYhU/arcgis/rest/services/Council_Districts/FeatureServer/15" target="_blank" rel="noopener">City of Cottonwood Heights — Council_Districts, layer 15 in the city's own ArcGIS Online organisation, last edited 11 August 2026: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/mGvwEqK9FI5j4ecF/arcgis/rest/services/Holladay_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Holladay — Holladay_Council_Districts, layer 0 (Districts_2022) in the city's own ArcGIS Online organisation, last edited 9 November 2026: 5 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services5.arcgis.com/3nLdZUaMqOeKxP26/arcgis/rest/services/Council_Districts/FeatureServer/2" target="_blank" rel="noopener">City of South Salt Lake — Council_Districts, layer 2 in the city's own ArcGIS Online organisation, last edited 17 February 2026: 5 council districts, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (ut/data/app/ut-city-councils.json), written down from each city's own pages and proved against them by ut/scripts/build_ut_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The seventeen cities and metro townships above. West Valley City also elects by district and publishes its map only on a server this app cannot read; the other twenty cities of 25,000 or more elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1366,7 +1393,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 255 records: 152 cities and 103 towns, every one an active government, measured 2026-11-12. MOST OF UTAH IS IN NO INCORPORATED CITY OR TOWN (about 3% of its land, 6,191.6 of 213,921.7 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Utah's mayors and councils was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap ut-municipal-officeholders.</td>
+                <td data-label="Who it names">In Utah's thirty-eight cities and metro townships of 25,000 people or more (Salt Lake City, West Valley City, West Jordan, Provo, Orem, Sandy, St. George, Ogden, Layton, South Jordan, Lehi, Millcreek, Taylorsville, Herriman, Logan, Draper, Murray, Bountiful, Riverton, Eagle Mountain, Spanish Fork, Roy, Pleasant Grove, Saratoga Springs, Kearns, Midvale, Tooele, Springville, Cedar City, Cottonwood Heights, American Fork, Kaysville, Syracuse, Holladay, Clearfield, Magna, Washington and South Salt Lake), the mayor and every member of the council, written down from each one's own pages and proved against those pages by ut/scripts/build_ut_city_councils.py, which fails when a name is no longer on the page it cites (ut/data/app/ut-city-councils.json, 237 seats read 2026-11-28; Cottonwood Heights' and Taylorsville's pages refuse automated readers and were read once by hand, and the card says so; Sandy's pages fill themselves in and are read through the feed they load from). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of seventeen of them are drawn on the City Council District layer. Magna's page names no mayor, so its card names the five council members. Every other city and town names no one yet, recorded as gap ut-municipal-officeholders.</td>
                 <td data-label="Where it applies">Utah — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1580,7 +1607,7 @@ table.matrix code {
       "@id": "https://districtry.com/ut/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Utah's mayors and councils was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap ut-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Utah's thirty-eight cities and metro townships of 25,000 people or more (Salt Lake City, West Valley City, West Jordan, Provo, Orem, Sandy, St. George, Ogden, Layton, South Jordan, Lehi, Millcreek, Taylorsville, Herriman, Logan, Draper, Murray, Bountiful, Riverton, Eagle Mountain, Spanish Fork, Roy, Pleasant Grove, Saratoga Springs, Kearns, Midvale, Tooele, Springville, Cedar City, Cottonwood Heights, American Fork, Kaysville, Syracuse, Holladay, Clearfield, Magna, Washington and South Salt Lake), the mayor and every member of the council, written down from each one's own pages and proved against those pages by ut/scripts/build_ut_city_councils.py, which fails when a name is no longer on the page it cites (ut/data/app/ut-city-councils.json, 237 seats read 2026-11-28; Cottonwood Heights' and Taylorsville's pages refuse automated readers and were read once by hand, and the card says so; Sandy's pages fill themselves in and are read through the feed they load from). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of seventeen of them are drawn on the City Council District layer. Magna's page names no mayor, so its card names the five council members. Every other city and town names no one yet, recorded as gap ut-municipal-officeholders.",
       "url": "https://districtry.com/ut/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ut/sources.html#catalog"
@@ -1595,6 +1622,108 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Utah — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/ut/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district containing the point in Salt Lake City, West Jordan, Provo, Sandy, Ogden, South Jordan, Millcreek, Taylorsville, Herriman, Murray, Riverton, Kearns, Magna, Midvale, Cottonwood Heights, Holladay or South Salt Lake, and the member its voters elect. The member each district elects, from the same roster the City card reads (ut/data/app/ut-city-councils.json), written down from each city's own pages and proved against them by ut/scripts/build_ut_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/ut/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/ut/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Salt Lake City — ResidentReprsentation, layer 0 in the city's own ArcGIS Online organisation, last edited 24 September 2026, which also names each district's council member: 7 council districts, read 2026-11-28.",
+          "url": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/ResidentReprsentation/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of West Jordan — WJC_Council_2025, layer 2 in the city's own ArcGIS Online organisation, last edited 23 April 2026, which also names each district's council member: 4 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/yznraL2FyB2Sm732/arcgis/rest/services/WJC_Council_2025/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Provo — map_provo_org_data_gdb, layer 8 (Council_Districts) in the city's own ArcGIS Online organisation, which the city's Where I Live map draws: 5 council districts, read 2026-11-28. It leaves out the mountain land east of the city, about a quarter of the Census outline, where 9 people were counted in 2020.",
+          "url": "https://services2.arcgis.com/u1JcjHKiYxDeQU3C/arcgis/rest/services/map_provo_org_data_gdb/FeatureServer/8"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Sandy City — City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://gis.sandy.utah.gov/arcgis/rest/services/Common/City_Council_Districts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ogden City — Ogden_Municipal_District, layer 0 on the city's own map server, which the council page's Elected Officials lookup draws: the 4 council districts (its records for the at-large seats and the mayor are left out), read 2026-11-28.",
+          "url": "https://data.ogdencity.com/server/rest/services/Ogden_Municipal_District/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of South Jordan — Voting, layer 2 (Council Districts 2020) on the city's own map server: 5 council districts, read 2026-11-28.",
+          "url": "https://gis2.southjordanutah.gov/server/rest/services/Voting/Voting/MapServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Millcreek — Millcreek_City_Council_Dist_2022, layer 2 in the city's own ArcGIS Online organisation, titled 2022-2032: 4 council districts, read 2026-11-28.",
+          "url": "https://services9.arcgis.com/XRrSFvEwSsReIxuA/arcgis/rest/services/Millcreek_City_Council_Dist_2022/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Taylorsville — Council_Districts_New, layer 4 in the city's own ArcGIS Online organisation, last edited 28 June 2022, which the city's Council District and Zoning Lookup map draws: 5 council districts, read 2026-11-28.",
+          "url": "https://services3.arcgis.com/2mExWLvPG4dA2gsK/arcgis/rest/services/Council_Districts_New/FeatureServer/4"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Herriman — Herriman_Districts, layer 1 (Districts2022) in the city's own ArcGIS Online organisation: 4 council districts, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/XBmqwOHlPh25M7aJ/arcgis/rest/services/Herriman_Districts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Murray City — Public_Base_Layers, layer 7 (Murray City Council Districts) on the city's own map server, each district carrying a boundary approval date of 4 January 2022: 5 council districts, read 2026-11-28.",
+          "url": "https://murraycemetery.org/web/rest/services/Public_Base_Layers/MapServer/7"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Riverton — Council_District, layer 0 in the city's own ArcGIS Online organisation, last edited 25 June 2026: 5 council districts, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/yvbiF5oSclyHzhNm/arcgis/rest/services/Council_District/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Kearns — KearnsCouncilDistricts, layer 0 on the map server of the Greater Salt Lake Municipal Services District, which runs Kearns's elections: 4 council districts, read 2026-11-28.",
+          "url": "https://gis.msd.utah.gov/server/rest/services/Clerk/KearnsCouncilDistricts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Magna — CouncilDistrictsMSD, layer 0 on the same district's map server, whose five Magna records are read: 5 council districts, read 2026-11-28.",
+          "url": "https://gis.msd.utah.gov/server/rest/services/Clerk/CouncilDistrictsMSD/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Midvale City — City_Council_Districts, layer 0 in the city's own ArcGIS Online organisation, last edited 24 November 2026: 5 council districts, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/8xmMYBLanDLIUCUt/arcgis/rest/services/City_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Cottonwood Heights — Council_Districts, layer 15 in the city's own ArcGIS Online organisation, last edited 11 August 2026: 4 council districts, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/3v8WCLenemzHlYhU/arcgis/rest/services/Council_Districts/FeatureServer/15"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Holladay — Holladay_Council_Districts, layer 0 (Districts_2022) in the city's own ArcGIS Online organisation, last edited 9 November 2026: 5 council districts, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/mGvwEqK9FI5j4ecF/arcgis/rest/services/Holladay_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of South Salt Lake — Council_Districts, layer 2 in the city's own ArcGIS Online organisation, last edited 17 February 2026: 5 council districts, read 2026-11-28.",
+          "url": "https://services5.arcgis.com/3nLdZUaMqOeKxP26/arcgis/rest/services/Council_Districts/FeatureServer/2"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The seventeen cities and metro townships above. West Valley City also elects by district and publishes its map only on a server this app cannot read; the other twenty cities of 25,000 or more elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here"
       }
     },
     {

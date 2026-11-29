@@ -4675,8 +4675,8 @@ function initNevadaExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "nv-judicial-district": "nvj", "county": "co",
     "school-district-unified": "su", "nv-senate": "nvs", "nv-assembly": "nva", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
+    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4684,7 @@ function initNevadaExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["nv-senate"],
     "state-house": ["nv-assembly"], "trial-court-district": ["nv-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4707,7 @@ function initNevadaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "nv-senate-districts.json", "nv-assembly-districts.json", "zip-index.json",
-    "tribal-areas.json", "nv-judicial-districts.json" ];
+    "tribal-areas.json", "nv-judicial-districts.json", "nv-city-wards.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11612,7 @@ function initNevadaExplorer() {
     "zip-code",          // 182 ZIP Code Tabulation Areas inside Nevada (439 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 71 census county divisions, about 4,008 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "municipality",      // 19 incorporated cities, Carson City among them, drawn from a tile archive mirrored from TIGERweb
+    "city-ward",         // the council wards of Las Vegas (6), Henderson (4), Reno (6), North Las Vegas (4) and Sparks (5), ranked just after City, which they divide, so a ward draws on top of its city
     "tribal-government", // Tribal land — Nevada has 35 pieces, 27 reservations and 8 pieces of off-reservation trust land, held by 20 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines. The largest are the Pyramid Lake Paiute Reservation (1,889.4 km², Washoe County with slivers of Storey and Lyon), the Walker River Reservation (1,375.5 km², Mineral, Lyon and Churchill counties), the Duck Valley Reservation (582.7 km² in Nevada, 49.7% of it, Elko County), the Washoe Ranches Trust Land (377.1 km², mostly Douglas County), the Moapa River Indian Reservation (287.4 km², Clark County) and the Goshute Reservation (284.1 km² in Nevada, 58.4% of it, White Pine County); the smallest is the Battle Mountain Off-Reservation Trust Land (0.006 km², Lander County). Six pieces cross the state line and are drawn whole: the Duck Valley, Fort McDermitt (48.0% in Nevada), Goshute, Timbi-Sha Shoshone (78.1%) and Fort Mojave (11.5%) reservations and the Washoe Ranches Trust Land (99.7%). The Fort Mojave Indian Tribe and the Timbisha Shoshone Tribe are seated in California and the Confederated Tribes of the Goshute Reservation in Utah. The Census draws no tribal district on any of this land. Ranked after municipalities and before the point layers, as Arizona's and Washington's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on most of this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16627,10 +16628,10 @@ function initNevadaExplorer() {
    *
    * NO OFFICEHOLDER YET. Each Nevada county is governed by an elected board
    * of county commissioners, and Carson City by an elected mayor and board of
-   * supervisors. Each county also elects officers such as a sheriff and a
-   * district attorney. No list of any of them was read in this pass, so the
-   * card names the county and says nobody is named here. Recorded as gap
-   * nv-county-officials.
+   * supervisors, whom the City card names (layer 5). Each county also elects
+   * officers such as a sheriff and a district attorney. No list of any of the
+   * others was read in this pass, so the card names the county and says
+   * nobody is named here. Recorded as gap nv-county-officials.
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
@@ -16673,9 +16674,7 @@ function initNevadaExplorer() {
         fields.push({
           label: "County government",
           value: "Carson City is a city and a county in one government, run by " +
-            "an elected mayor and board of supervisors. They are not named " +
-            "here yet, and this app does not guess in the meantime, so Carson " +
-            "City's own website is the current source."
+            "an elected mayor and board of supervisors. The City card names them."
         });
       } else {
         fields.push({
@@ -16822,9 +16821,20 @@ function initNevadaExplorer() {
    * AREALAND, 3,039.5 of 284,537.1 km2, measured 2026-11-10), and the county
    * is the general-purpose local government everywhere else.
    *
-   * NO OFFICEHOLDER YET. No statewide roster of Nevada's mayors and council
-   * members has been read, so the card names no one rather than guessing.
-   * Recorded as gap nv-municipal-officeholders.
+   * THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL
+   * (Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
+   * whose mayor and Board of Supervisors govern the city and the county),
+   * written down from each city's own pages and proved against those pages
+   * on every build (nv/scripts/build_nv_city_councils.py through
+   * scripts/city_councils.py; data/app/nv-city-councils.json, a roster, so
+   * network-first). Every seat says whether its ward's own voters or the
+   * whole city elect it; the builder says what shows it for each city. The
+   * first five cities' wards are drawn on the City Council District layer
+   * (5c below); Carson City elects every seat at large.
+   *
+   * Nevada's other cities name nobody: no statewide roster of their mayors
+   * and council members has been read, so the card names no one rather than
+   * guessing. Recorded as gap nv-municipal-officeholders.
    * ---------- */
   var loadPlaces = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 4,
@@ -16833,6 +16843,117 @@ function initNevadaExplorer() {
     city: "Incorporated city — a general-purpose local government over this point, alongside the county."
   };
   var NV_CARSON_CITY_PLACE = "3209700";
+
+  // The mayor and council of each city of 25,000 people or more, keyed by
+  // the city's Census id; every seat says who elects it and which page
+  // names it.
+  var loadNvCityCouncils = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nv-city-councils.json", {}, 2);
+  });
+  // "Ward 3", or, for a ward a city names, "Northeast Ward"
+  function nvWardName(council, ward) {
+    var word = String(council.wardWord || "Ward"), w = String(ward);
+    return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+  }
+  // The seat as its body names its members: "Mayor", "Council, Ward 1",
+  // "Supervisor, Ward 2"
+  function nvSeatBadge(seat) {
+    var role = String(seat.role);
+    if (role === "Mayor" || role === "Vice Mayor") return role;
+    return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+  }
+  // Who elects the seat, unless its own label already says so.
+  function nvSeatElectedBy(council, seat) {
+    if (/at large/i.test(String(seat.seat))) return null;
+    // a vice mayor holds a ward seat; the council chose the title
+    if (seat.byWard && seat.ward != null) {
+      return (seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+        nvWardName(council, seat.ward);
+    }
+    return "elected by the whole city";
+  }
+  // A named seat and a seat the city says is to be filled each get a row; a
+  // seat no page names is said once, below the rows.
+  function nvCouncilPeople(council, seats) {
+    var out = [];
+    seats.forEach(function (seat) {
+      if (seat.unnamed) return;
+      var by = nvSeatElectedBy(council, seat);
+      out.push(seat.vacant ? {
+        name: "Vacant",
+        badge: nvSeatBadge(seat),
+        note: ["the city's own page says this seat is to be filled", by].filter(Boolean).join(" · ")
+      } : {
+        name: String(seat.name),
+        badge: nvSeatBadge(seat),
+        note: by,
+        phone: seat.phone,
+        phonesExtra: seat.phonesExtra,
+        email: seat.email
+      });
+    });
+    return out;
+  }
+  // Below the names: any seat no page names, how the seats are elected,
+  // where the names come from and when they were read (each city's names are
+  // dated by the oldest read of its pages), and, for a city that elects by
+  // ward, which layer draws its wards or that they are not drawn.
+  function nvCouncilAfter(council, seats) {
+    var rows = [];
+    var read = council.read ? statewideDate(council.read) : null;
+    var byHand = council.readByHand
+      ? " The city's website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+      : "";
+    var unnamed = seats.filter(function (s) { return s.unnamed; });
+    var none = unnamed.length === seats.length;
+    if (unnamed.length) {
+      rows.push({
+        label: none ? "Who holds the seats" : "Seats not named",
+        value: String(unnamed[0].unnamed) + (none
+          ? (read ? " Read on " + read + "." : "") + byHand
+          : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+      });
+    }
+    rows.push({ label: "How the seats are elected", value: String(council.how) });
+    if (!none) {
+      rows.push({
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") +
+          (read ? " Read on " + read + "." : "") + byHand +
+          " If a seat has changed hands since, the city's own website or clerk says who holds it now."
+      });
+    }
+    var word = String(council.wardWord || "Ward").toLowerCase();
+    if (council.wardsDrawn === false) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "This app does not draw " + String(council.name) + "'s " + word +
+          "s yet, so it cannot say which " + word + " this point is in. The city's own " +
+          word + " map shows it."
+      });
+    } else if (seats.some(function (s) { return s.byWard; })) {
+      rows.push({
+        label: "Which " + word + " this point is in",
+        value: "The City Council District layer draws " + String(council.name) + "'s " + word +
+          "s and names the member for this point's " + word + "."
+      });
+    }
+    return rows;
+  }
+  function nvCouncilLink(council) {
+    var seats = (council && council.seats) || [];
+    for (var i = 0; i < seats.length; i++) {
+      if (seats[i].role !== "Mayor" && seats[i].sourceUrl) {
+        return {
+          label: council.note ? "The page these names come from"
+            : String(council.name) + "'s " + String(council.body),
+          url: String(seats[i].sourceUrl)
+        };
+      }
+    }
+    return null;
+  }
 
   registerLayer({
     id: "municipality",
@@ -16863,14 +16984,25 @@ function initNevadaExplorer() {
         var props = feature.properties || {};
         var name = findPropCI(props, ["name"]);
         var base = findPropCI(props, ["basename"]);
-        return {
+        var result = {
           seq: seq,
           name: name,
           // NAME minus BASENAME, so the style can never contradict the name
           // above it
           kind: subdivisionKind(name, base),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        // A roster that fails to load leaves the city card standing and says
+        // so, rather than taking the boundary answer down with it.
+        return loadNvCityCouncils().then(function (roster) {
+          result.council = (roster && result.geoid != null)
+            ? roster[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -16889,23 +17021,145 @@ function initNevadaExplorer() {
       } else if (result.kind && NV_PLACE_KINDS.hasOwnProperty(result.kind)) {
         rows.push({ label: "Type", value: NV_PLACE_KINDS[result.kind] });
       }
-      if (result.geoid != null && String(result.geoid) === NV_CARSON_CITY_PLACE) {
-        rows.push({
-          label: "Your mayor and supervisors",
-          value: "Not named here. Carson City's mayor and board of supervisors " +
-            "have not been read for this app, and it does not guess in the " +
-            "meantime, so Carson City's own website is the current source."
-        });
-      } else {
-        rows.push({
+      var council = result.council;
+      if (!council) {
+        rows.push(result.rosterFailed ? {
           label: "Your mayor and council",
-          value: "Not named here. No statewide list of Nevada's mayors and " +
-            "council members has been read for this app, and it does not guess " +
-            "in the meantime, so this city's own website is the current source."
+          value: "The list of mayors and council members did not load, so no name is shown. " +
+            "This city's own website names its officials."
+        } : {
+          label: "Your mayor and council",
+          value: "Not named here. This app names the mayor and council of Nevada's 6 " +
+            "cities of 25,000 people or more (Las Vegas, Henderson, Reno, North Las Vegas, " +
+            "Sparks and Carson City), from each city's own website, and this city is not " +
+            "one of them. Its own website is the current source."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      }
+      if (rows.length) wrap.appendChild(renderFieldStack(rows));
+      // Card convention: identity -> officeholders. Each seat names who
+      // elects it, its ward's own voters or the whole city.
+      var seats = council.seats || [];
+      var people = nvCouncilPeople(council, seats);
+      if (people.length) wrap.appendChild(renderPersonRows(people));
+      wrap.appendChild(renderFieldStack(nvCouncilAfter(council, seats)));
+      return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? nvCouncilLink(result.council) : null;
+    }
+  });
+
+  /* ---------- 5c. City Council District ----------
+   * The council wards of Las Vegas (six), Henderson (four), Reno (six), North
+   * Las Vegas (four) and Sparks (five), read from the map each city
+   * publishes, or for North Las Vegas the map Clark County publishes, because
+   * no state office publishes one this app may read. Pre-built by
+   * nv/scripts/build_nv_city_wards.py through scripts/city_ward_maps.py,
+   * which holds each map to the Census outline of its city, so a click is
+   * answered in the browser and no point is sent anywhere. Each ward's card
+   * says whose map it is drawn from, and that it is drawn here to within 4
+   * metres. Ground a city has added since its map was drawn can be in no
+   * ward here.
+   *
+   * Carson City elects its mayor and all four supervisors by the whole city;
+   * its wards decide only where a supervisor must live, and are not drawn.
+   *
+   * The members are the council roster the City card reads
+   * (data/app/nv-city-councils.json): the seat each ward's own voters elect,
+   * proved on the city's own page when the roster was built;
+   * nv/scripts/build_nv_city_councils.py --check holds every drawn ward to a
+   * seat its voters elect.
+   * ---------- */
+  var loadNvCityWards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nv-city-wards.json", {}, 2);
+  });
+
+  registerLayer({
+    id: "city-ward",
+    group: "political",
+    label: "City Council District",
+    coverage: inNevada,
+    emptyNote: "This point is not in a council ward this map draws. It draws the wards " +
+      "of Las Vegas, Henderson, Reno, North Las Vegas and Sparks. Carson City elects its " +
+      "mayor and supervisors by the whole city. The City card names the mayor and council " +
+      "of all 6 Nevada cities of 25,000 people or more. Ground a city has added since its " +
+      "map was drawn can be in no ward here.",
+    overlay: {
+      load: loadNvCityWards,
+      // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+      style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadNvCityWards, point).then(function (feature) {
+        if (!feature) return null;
+        var result = { seq: seq, props: feature.properties || {}, council: null };
+        // the roster failing is not this layer failing: the ward still
+        // answers, and the card says the names did not load
+        return loadNvCityCouncils().then(function (roster) {
+          result.council = roster ? roster[String(result.props.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    render: function (result) {
+      var p = result.props;
+      var council = result.council;
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: String(p.label),
+        note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+      }));
+      // Card convention: identity -> officeholder. The member this ward's
+      // own voters elect; the mayor the whole city elects is named on the
+      // City card.
+      var seats = (council && council.seats) || [];
+      var mine = seats.filter(function (s) {
+        return s.byWard && s.ward != null && String(s.ward) === String(p.ward);
+      });
+      var mayor = null;
+      seats.forEach(function (s) { if (!mayor && s.role === "Mayor" && !s.byWard) mayor = s; });
+      var people = council ? nvCouncilPeople(council, mine) : [];
+      if (people.length) wrap.appendChild(renderPersonRows(people));
+      var rows = [];
+      if (result.rosterFailed) {
+        rows.push({
+          label: "Council member",
+          value: "The list of council members did not load, so no name is shown."
         });
       }
+      if (council) {
+        var unnamed = mine.filter(function (s) { return s.unnamed; });
+        if (unnamed.length) {
+          rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+        }
+        if (mayor) {
+          rows.push({
+            label: "Elected by the whole city",
+            value: "The mayor. The City card names the mayor."
+          });
+        }
+        rows.push({ label: "How the seats are elected", value: String(council.how) });
+      }
+      rows.push({
+        label: "How this line is drawn",
+        value: "Drawn from " + String(p.drawnFrom || "the map its city publishes") +
+          ". The lines are drawn here to within 4 metres; for a definitive " +
+          "answer, ask the city clerk."
+      });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? nvCouncilLink(result.council) : null;
     }
   });
 
@@ -19302,7 +19556,7 @@ function initNevadaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "nv-senate", "nv-assembly", "nv-judicial-district",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19828,11 +20082,12 @@ function initNevadaExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA",
-    "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8",
-    "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE",
-    "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE",
-    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
+    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

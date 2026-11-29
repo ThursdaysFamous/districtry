@@ -233,7 +233,16 @@ class Fetcher(object):
         import robots_policy  # noqa: PLC0415
 
         self.spec = spec
-        self.session = requests.Session()
+        key = getattr(spec, "intermediate", None)
+        if key:
+            # a host that omits its intermediate: read with the pinned one
+            # added to the roots, passed on every request (robots.txt's too),
+            # because a session's verify alone loses to REQUESTS_CA_BUNDLE
+            import aia_bundle  # noqa: PLC0415
+            import scraper_common  # noqa: PLC0415
+            self.session = scraper_common._robots_client(aia_bundle.ca_bundle(spec.label, key))
+        else:
+            self.session = requests.Session()
         self.session.headers["User-Agent"] = spec.user_agent
         gate = robots_policy.RobotsGate(self.session, spec.user_agent)
         probe = spec.layer + "/query"

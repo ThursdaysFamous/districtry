@@ -26,6 +26,7 @@
       "layer_ids": [
         "ak-house",
         "ak-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -58,6 +59,7 @@
         "al-house",
         "al-judicial-circuit",
         "al-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -127,6 +129,7 @@
       "layer_ids": [
         "az-house",
         "az-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -205,6 +208,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "co-house",
         "co-judicial-district",
         "co-senate",
@@ -434,6 +438,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -722,6 +727,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -754,6 +760,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "me-house",
@@ -869,6 +876,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-commissioner",
         "county-subdivision",
@@ -939,6 +947,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1141,6 +1150,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1173,6 +1183,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1579,6 +1590,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1648,6 +1660,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "municipality",
@@ -1679,6 +1692,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1798,6 +1812,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",

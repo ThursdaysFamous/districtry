@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "al-senate", "al-judicial-circuit", "county", "al-house",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "municipality", "city-ward", "tribal-government", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,7 @@ GEOMETRY_FILES = {
     "zip-index.json": (653, 653),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (3, 3),  # Alabama's tribal land (scripts/build_tribal_areas.py) — the Poarch Creek Reservation and Off-Reservation Trust Land and the MOWA Choctaw (state) Reservation, at the Census's own detail (13 KB). The trust land's sliver in Florida is drawn with it. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "al-judicial-districts.json": (41, 41),  # The 41 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in al/data/source/courts/al-courts.txt.
+    "al-city-wards.json": (95, 95),  # The council districts and wards of fourteen cities (95 in all), pre-built by al/scripts/build_al_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -121,6 +122,7 @@ ROSTER_FILES = {
     "tribal-councils.json": 1,  # The council of the Poarch Band of Creek Indians, from the band's own page, keyed by the Census AIANNH code of its land (2865) — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json. The band's site turns this project's weekly reader away, so the council was read once by hand in a web browser on 2026-11-25 (data/tribal-council-browser-reads.json) and the card gives that date. The same council Florida's card names for the trust land's sliver there. Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "statewide-officials.json": 5,  # The officers Alabama elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from al/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "al-district-judges.json": 41,  # The judges of each of the 41 court districts, keyed by district, 149 seats read 2026-11-27 from the state's own court website into al/data/source/courts/al-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "al-city-councils.json": 24,  # The mayor and council of each of Alabama's twenty-four cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by al/scripts/build_al_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Montgomery pages by al/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

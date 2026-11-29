@@ -19,7 +19,9 @@ TIGERweb, the state outline the coverage wash covers), **U.S. House** (4 distric
 geometry joined to the public-domain unitedstates/congress-legislators roster), **Nevada Senate**
 and **Assembly** (21 and 42 districts, TIGERweb's 2026 state legislative districts joined to each
 chamber's own member list), the TIGERweb fabric drawn from mirrored tile archives — **City**
-(`municipality`, 19 incorporated places), **School District** (`school-district-unified`, 17) and
+(`municipality`, 19 incorporated places, naming the mayor and council of the six cities of 25,000 people
+or more from each city's own pages), **City Council District** (`city-ward`, the wards of Las Vegas,
+Henderson, Reno, North Las Vegas and Sparks), **School District** (`school-district-unified`, 17) and
 **ZIP Code** — and three nearest-N layers from the USGS National Map (**Police Station**,
 **Fire & EMS Station**, **Post Office**).
 
@@ -65,15 +67,41 @@ drawn; the county subdivisions are drawn by the Census County Division layer, wh
 they govern nobody.
 
 **CARSON CITY IS A CITY AND A COUNTY IN ONE GOVERNMENT** (county FIPS 32510, place 3209700), run
-by an elected mayor and board of supervisors, and both its County and City cards say so.
+by an elected mayor and board of supervisors, and both its County and City cards say so; the City card
+names them.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 17 unified districts for Nevada, as many as its 16
 counties and Carson City, and no elementary or secondary ones. No trustee is named yet (gap
 `nv-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Recorded as gaps `nv-county-officials` and
-`nv-municipal-officeholders`.
+**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
+office is empty. Recorded as gap `nv-county-officials`.
+
+**THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Las Vegas,
+Henderson, Reno, North Las Vegas, Sparks and Carson City (35 seats). `data/source/nv-city-council-seats.json`
+writes them down by hand from each city's own pages, and `nv/scripts/build_nv_city_councils.py`, through
+the fleet module `scripts/city_councils.py`, re-reads every page it cites on each build and refuses to
+write unless every name is on its page; the builder's docstring says how each city elects, from each
+city's charter. **WHO ELECTS EACH SEAT**: the council members of the first five cities are elected by
+their ward's own voters (Las Vegas 6, Henderson 4, Reno 6, North Las Vegas 4, Sparks 5) and each mayor by
+the whole city; Reno's council chooses one of its members as vice mayor each November. Carson City's
+mayor and four supervisors are all elected by the whole city, each supervisor living in the ward the seat
+is for. **RENO'S PAGE FILLS ITSELF IN** from the site's directory feed, read the way the page reads it
+(`nv/scripts/reno_council_feed.py`). **HENDERSON'S, NORTH LAS VEGAS'S AND CARSON CITY'S SITES REFUSE THIS
+PROJECT'S READER** and a browser identity alike (Akamai "Access Denied"), so each page was read once by
+hand in Adam's Chrome (`data/source/councils/`); the card says so, and the weekly job does not re-read
+them. A member's own e-mail address and number ship where the city's page prints them beside that member
+alone; Sparks' council office line does not. The card ships network-first as `nv-city-councils.json`, and
+the weekly re-read is `.github/workflows/watch-city-council-pages.yml`. Every other city names nobody (gap
+`nv-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS THE WARDS OF LAS VEGAS, HENDERSON, RENO, NORTH LAS VEGAS AND
+SPARKS** (`city-ward`, since 2026-11-28), from each city's own published layer and, for North Las Vegas,
+which publishes none this project could read, from Clark County's ward layer; built by
+`nv/scripts/build_nv_city_wards.py` through `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m),
+cache-first as `nv-city-wards.json`. Every map but Henderson's holds 2020 populations within 5% of each
+other; Henderson's hold 71,616 to 90,148, 23.3% apart, and are the map the city publishes, which Clark
+County's layer draws the same. The quarterly re-read is a row in `WATCH.md`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF 20 NATIONS AND NAMES THE COUNCILS OF 12** (`tribal-areas.json`,
 since 2026-11-12). The Census keeps 27 reservations and 8 off-reservation trust lands in Nevada,
@@ -155,7 +183,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Nevada (`nevada`) — https://districtry.com/nv/
 - Geocoders: address Photon (Nevada-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Nevada-bounded, serial >=1s queue)
 - Ground truth: 39.16384,-119.76637 (Nevada State Capitol, 101 North Carson Street, Carson City) → county Carson City; us-house 2; nv-senate 16; nv-assembly 40; nv-judicial-district 1st Judicial District. Negative point 42.15000,-115.50000 (Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
 - Scheduled workflows: `update-nv-congress-roster.yml` (Mon 20:21 UTC); `update-nv-legislature-roster.yml` (Tue 20:21 UTC); `nv-validate-sources.yml` (1st of month 22:11 UTC).
 - Source registry: `nv/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -220,8 +248,9 @@ others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
-seat says it is vacant; the County, municipality and school district cards carry no roster and
-**say so on the card**. External strings always render through `sanitize()`/`textContent`.
+seat says it is vacant; the County and school district cards carry no roster and **say so on the
+card**, and the City card names the mayor and council of the six cities of 25,000 people or more and
+says so on the card for every other city. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

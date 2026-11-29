@@ -190,6 +190,12 @@ PROVENANCE = [
         "source_url": "https://www.pacourts.us/courts/courts-of-common-pleas/common-pleas-judges",
         "note": "The Common Pleas judges of each district, read from the feed the Unified Judicial System's Common Pleas Judges page fills from by scripts/build_state_courts.py --fetch pa, which stops if a district lists more judges than 42 Pa.C.S. section 911 sets. The monthly re-read is a row in pa/WATCH.md.",
     },
+    {
+        "layer": "municipality",
+        "app_file": "pa-municipal-officials.json",
+        "source_url": "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel",
+        "note": "Every municipality's mayor and governing body from the Department of Community and Economic Development's list of local officials (its whole-state CSV export), names and titles only; rebuilt weekly by pa/scripts/build_pa_municipal_officials.py (update-pa-municipal-officials.yml).",
+    },
 ]
 
 # Pennsylvania's envelope, as index.html writes it for the ZIP layer

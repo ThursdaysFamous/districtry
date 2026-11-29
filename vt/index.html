@@ -4675,15 +4675,16 @@ function initVermontExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "county": "co", "vt-senate": "vts",
     "school-district-secondary": "sh", "vt-house": "vth", "school-district-unified": "su",
-    "school-district-elementary": "se", "municipality": "mu", "zip-code": "zp",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "school-district-elementary": "se", "municipality": "mu", "city-ward": "cw",
+    "zip-code": "zp", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["vt-senate"],
     "state-house": ["vt-house"], "county": ["county"], "municipality": ["municipality"],
-    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
+    "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
@@ -4706,7 +4707,8 @@ function initVermontExplorer() {
   // files host (ENGINE files-origin and fetch-retry); the deploy copies exactly
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
-    "vt-senate-districts.json", "vt-house-districts.json", "zip-index.json" ];
+    "vt-senate-districts.json", "vt-house-districts.json", "vt-city-wards.json",
+    "zip-index.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11610,6 +11612,7 @@ function initVermontExplorer() {
     "school-district-unified", // 64 unified districts, about 216 km2 of land on average, drawn from a mirrored tile archive; with the 56 elementary districts they cover the state's land
     "school-district-elementary", // 56 elementary districts, about 180 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "municipality",      // 256 towns, cities, gores and grants, about 93 km2 of land on average, drawn from a tile archive mirrored from TIGERweb
+    "city-ward",         // 8 wards and 4 districts of the City of Burlington, the one city of 25,000 people or more, whose wards and districts each elect a councilor, ranked just after Town or City, which they divide, so a ward draws on top of its city
     "zip-code",          // 265 ZIP Code Tabulation Areas that reach into Vermont (504 in the app's bounding box), about 90 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16866,10 +16869,15 @@ function initVermontExplorer() {
    * towns, every one of which is a general-purpose government over its whole
    * ground, and the villages are not drawn.
    *
-   * NO OFFICEHOLDER YET. Vermont's towns are governed by select boards and
-   * town meetings and its cities by councils and mayors, and no statewide
-   * list of them has been read for this app, so the card names the town or
-   * city and no one in it. Recorded as gap vt-municipal-officeholders.
+   * BURLINGTON NAMES ITS MAYOR AND COUNCIL SINCE 2026-11-28. Vermont's
+   * towns are governed by select boards and town meetings and its cities by
+   * councils and mayors, and no statewide list of them has been read for this
+   * app. The one city of 25,000 people or more, Burlington, is written down
+   * from the city's own pages and proved against them on every build
+   * (vt/scripts/build_vt_city_councils.py, data/app/vt-city-councils.json);
+   * each councilor says whether a ward's or a district's voters elect them,
+   * and the Burlington Ward layer draws both. Every other town or city names
+   * no one. Recorded as gap vt-municipal-officeholders.
    * ---------- */
   var loadMunicipalities = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 1,
@@ -16899,6 +16907,89 @@ function initVermontExplorer() {
   function vtPlaceIsWater(props) {
     var geoid = findPropCI(props, ["geoid"]);
     return geoid != null && /^\d{5}00000$/.test(String(geoid));
+  }
+
+  // The mayor and City Council of Vermont's one city of 25,000 people or
+  // more, Burlington, keyed by the city's Census place id; every seat says
+  // who elects it and which page names it.
+  var loadVtCityCouncils = makeCached(function () {
+    return fetchJSONWithRetry("data/app/vt-city-councils.json", {}, 2);
+  });
+  // A Vermont city is both a county subdivision and an incorporated place,
+  // and the Census gives the two records the same five-digit code (Burlington
+  // is subdivision 5000710675 and place 5010675, measured 2026-11-28), so a
+  // city's council is found by its state code and that code.
+  function vtCouncilKey(geoid) {
+    var g = String(geoid || "");
+    return /^\d{10}$/.test(g) ? g.slice(0, 2) + g.slice(5) : null;
+  }
+  var VT_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function vtDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return Number(m[3]) + " " + VT_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+  // "Ward 3", or, for a district the city names, "East District"
+  function vtWardName(council, ward) {
+    var w = String(ward);
+    var word = String((council.wardWords && council.wardWords[w]) || council.wardWord || "Ward");
+    return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+  }
+  // The seat as the council names it: "Mayor", "City Councilor, Ward 3"
+  function vtSeatBadge(seat) {
+    var role = String(seat.role);
+    if (role === "Mayor" || role === "Vice Mayor") return role;
+    return role + ", " + String(seat.seat);
+  }
+  function vtCouncilPeople(council, seats) {
+    return seats.map(function (seat) {
+      return {
+        name: String(seat.name),
+        badge: vtSeatBadge(seat),
+        note: seat.byWard && seat.ward != null
+          ? "elected by " + vtWardName(council, seat.ward)
+          : "elected by the whole city",
+        phone: seat.phone,
+        phonesExtra: seat.phonesExtra,
+        email: seat.email
+      };
+    });
+  }
+  // Below the names: how the seats are elected, where the names come from
+  // and when they were read, and that the ward layer draws the wards.
+  function vtCouncilAfter(council, withWards) {
+    var read = council.read ? vtDate(council.read) : null;
+    var rows = [
+      { label: "How the seats are elected", value: String(council.how) },
+      {
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") +
+          (read ? " Read on " + read + "." : "") +
+          " If a seat has changed hands since, the city's own website or clerk says who holds it now."
+      }
+    ];
+    if (withWards) {
+      rows.push({
+        label: "Which ward and district this point is in",
+        value: "The Burlington Ward layer draws " + String(council.name) +
+          "'s wards and districts and names the councilors for this point's ward and district."
+      });
+    }
+    return rows;
+  }
+  // The council's own page, as the city links it.
+  function vtCouncilLink(council) {
+    var label = String(council.name) + "'s " + String(council.body);
+    if (council.page) return { label: label, url: String(council.page) };
+    var seats = (council && council.seats) || [];
+    for (var i = 0; i < seats.length; i++) {
+      if (seats[i].role !== "Mayor" && seats[i].sourceUrl) {
+        return { label: label, url: String(seats[i].sourceUrl) };
+      }
+    }
+    return null;
   }
 
   registerLayer({
@@ -16952,14 +17043,26 @@ function initVermontExplorer() {
             }
           }
         }
-        return {
+        var result = {
           seq: seq,
           name: name,
           kind: subdivisionKind(name, base),
           county: countyName,
           funcstat: String(findPropCI(props, ["funcstat"]) || ""),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        if (result.kind !== "city") return result;
+        // A roster that fails to load leaves the city card standing and says
+        // so, rather than taking the boundary answer down with it.
+        return loadVtCityCouncils().then(function (roster) {
+          var key = vtCouncilKey(result.geoid);
+          result.council = (roster && key) ? roster[key] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -16984,14 +17087,152 @@ function initVermontExplorer() {
         rows.push({ label: "County", value: String(result.county) });
       }
       if (status) rows.push({ label: "Government", value: status.row });
-      var officials = "Not named here. No statewide list of Vermont's select boards, councils and mayors has been read for this app, and it does not guess in the meantime, so this town or city's own website is the current source.";
-      if (status) officials = status.officials;
+      var council = result.council;
+      if (council) {
+        // Card convention: identity -> officeholders. Each seat names who
+        // elects it, its ward's or district's own voters or the whole city.
+        wrap.appendChild(renderFieldStack(rows));
+        var seats = council.seats || [];
+        wrap.appendChild(renderPersonRows(vtCouncilPeople(council, seats)));
+        wrap.appendChild(renderFieldStack(vtCouncilAfter(council,
+          seats.some(function (s) { return s.byWard; }))));
+        return wrap;
+      }
+      var officials = "Not named here. This app names the mayor and council of Vermont's one city of 25,000 people or more, Burlington, from the city's own website. No statewide list of Vermont's select boards, councils and mayors has been read for this app, and it does not guess in the meantime, so this town or city's own website is the current source.";
+      if (result.rosterFailed) officials = "The list of Burlington's mayor and councilors did not load, so no name is shown. This city's own website names its officials.";
+      else if (status) officials = status.officials;
       else if (kind && VT_KIND_OFFICIALS.hasOwnProperty(kind)) officials = VT_KIND_OFFICIALS[kind];
       rows.push({ label: "Your local officials", value: officials });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? vtCouncilLink(result.council) : null;
     }
   });
+
+  /* ---------- 5c. Burlington Ward ----------
+   * The eight wards and four districts of the City of Burlington, Vermont's
+   * one city of 25,000 people or more, read from the city's own map of its
+   * wards (City Wards 2024 on its map server), because no state office
+   * publishes one. Each district is two wards, as the city charter sets them
+   * (24 App. V.S.A. chapter 3, section 2, restated by Act M-8 of 2026), so the
+   * districts are the city's wards joined in those pairs. Pre-built by
+   * vt/scripts/build_vt_city_wards.py through scripts/city_ward_maps.py, which
+   * holds the map to the Census outline of the city, so a click is answered
+   * in the browser and no point is sent anywhere. Each card says whose map it
+   * is drawn from, and that it is drawn here to within 4 metres. Lake
+   * Champlain, which the Census outline takes in, is in no ward.
+   *
+   * A POINT IN BURLINGTON IS IN ONE WARD AND ONE DISTRICT, and each elects a
+   * councilor of its own, so this card reads every ward and district holding
+   * the point (featureSetAt, as Tennessee's card does for Memphis's two kinds
+   * of district) and names both councilors. The map lights the ward, because
+   * the engine lights one feature per layer.
+   *
+   * The councilors are the roster the Town or City card reads
+   * (data/app/vt-city-councils.json), each proved on the city's own page when
+   * the roster was built; vt/scripts/build_vt_city_councils.py --check holds
+   * every drawn ward and district to a seat its voters elect.
+   * ---------- */
+  var loadVtCityWards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/vt-city-wards.json", {}, 2);
+  });
+
+  registerLayer({
+    id: "city-ward",
+    group: "political",
+    label: "Burlington Ward",
+    coverage: inVermont,
+    emptyNote: "This point is not in a ward this map draws. It draws the eight wards and " +
+      "four districts of Burlington, Vermont's one city of 25,000 people or more, whose " +
+      "wards and districts each elect a city councilor. The Town or City card names " +
+      "Burlington's mayor and council. Lake Champlain, which the Census counts in the " +
+      "city, is in no ward here.",
+    overlay: {
+      load: loadVtCityWards,
+      // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+      style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+    },
+    query: function (point, seq) {
+      // every ward and district holding the point: one of each in Burlington
+      return featureSetAt(loadVtCityWards, point).then(function (geo) {
+        var feats = (geo && geo.features) ? geo.features : [];
+        var hits = [];
+        for (var i = 0; i < feats.length; i++) {
+          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+            hits.push(feats[i].properties || {});
+          }
+        }
+        if (!hits.length) return null;
+        var result = { seq: seq, props: hits[0], districts: hits, council: null };
+        // the roster failing is not this layer failing: the ward still
+        // answers, and the card says the names did not load
+        return loadVtCityCouncils().then(function (roster) {
+          result.council = roster ? roster[String(result.props.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    render: function (result) {
+      var p = result.props;
+      var council = result.council;
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: String(p.label),
+        note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+      }));
+      // Card convention: identity -> officeholder. The councilor this ward's
+      // own voters elect, then the district holding the point under its own
+      // label with the councilor its voters elect; the mayor the whole city
+      // elects is named on the Town or City card.
+      var seats = (council && council.seats) || [];
+      function electedBy(d) {
+        return seats.filter(function (s) { return s.byWard && String(s.ward) === String(d.ward); });
+      }
+      var mine = electedBy(p);
+      if (mine.length) wrap.appendChild(renderPersonRows(vtCouncilPeople(council, mine)));
+      (result.districts || []).slice(1).forEach(function (d) {
+        if (String(d.geoid) !== String(p.geoid)) return;
+        wrap.appendChild(renderSectionLabel(String(d.label)));
+        var theirs = electedBy(d);
+        if (theirs.length) wrap.appendChild(renderPersonRows(vtCouncilPeople(council, theirs), { tinted: true }));
+      });
+      var rows = [];
+      if (result.rosterFailed) {
+        rows.push({
+          label: "City councilors",
+          value: "The list of city councilors did not load, so no name is shown."
+        });
+      }
+      if (council) {
+        rows.push({
+          label: "The mayor",
+          value: "The mayor is elected by the whole city. The Town or City card names the mayor."
+        });
+        rows = rows.concat(vtCouncilAfter(council, false));
+      }
+      rows.push({
+        label: "How this line is drawn",
+        value: "Drawn from " + String(p.drawnFrom || "the map its city publishes") +
+          ". The lines are drawn here to within 4 metres; for a definitive " +
+          "answer, ask the city clerk."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? vtCouncilLink(result.council) : null;
+    }
+  });
+
 
   /* ---------- 6. School districts — all three of TIGER's tilings ----------
    * Measured 2026-11-12 against TIGERweb School/MapServer for STATE='50':
@@ -19109,7 +19350,7 @@ function initVermontExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "vt-senate", "vt-house",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "municipality", "zip-code",
+    "county", "municipality", "city-ward", "zip-code",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19635,11 +19876,11 @@ function initVermontExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#2F6B3A": "#6FBE7B",
-    "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1",
-    "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#8163AE": "#CAAAFE",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269",
-    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
+    "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same
