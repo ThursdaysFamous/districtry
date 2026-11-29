@@ -1,0 +1,111 @@
+  /* ---------- Voting Precinct, drawn county by county ----------
+   * One copy for every state where no state office publishes one map of its
+   * precincts, so scripts/statewide_precincts.py's CountyLayers reads each
+   * county's own layer into data/app/<tag>-precincts.json (Arizona's first,
+   * 2026-11-29). Each feature carries key, countyFips and county, and
+   * optionally number, name and part as the county writes them, and edited,
+   * a date.
+   *
+   * registerCountyPrecinctLayer(opts) registers the layer:
+   *   opts.id, opts.label  as registerLayer's
+ *   opts.style       the overlay's style, written in the state's module where
+ *                    generate_metro_files.py holds it to the concept's colours
+   *   opts.file        the precinct file
+   *   opts.coverage    the state's coverage test, so the layer hides outside
+   *                    the state
+   *   opts.emptyNote   what the card says at a point in no drawn precinct:
+   *                    which counties the map draws, and which it does not
+   *   opts.sources     county GEOID -> the sentence saying whose map it is
+   *   opts.editedBy    county GEOID -> "precinct" where the county's layer
+   *                    dates each precinct, or "file" where the date is the
+   *                    county's download's; any other county's date is its
+   *                    layer's
+   *   opts.exactness   the sentence saying how exact the line is
+   *   opts.whereToVote {label, url}, the state's where-to-vote page
+   * The state's builder holds each sources sentence and the exactness
+   * sentence to what it built (statewide_precincts.check_card), so they are
+   * written in the state's own module, beside the call.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why.
+   * ---------- */
+  var COUNTY_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Precinct 0572 Washington", "Precinct 235" (a county that names none),
+  // "Precinct Beatty #01" (a county whose name carries the number)
+  function countyPrecinctTitle(props) {
+    function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+    var num = text(props.number);
+    var name = text(props.name);
+    if (!num && !name) return null;
+    return "Precinct " + (num && name ? num + " " + name : num || name);
+  }
+
+  function registerCountyPrecinctLayer(opts) {
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    var editedBy = opts.editedBy || {};
+    function own(map, key) {
+      return key != null && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    }
+    registerLayer({
+      id: opts.id,
+      group: "geography",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: load, style: opts.style },
+      hoverName: function (feature) {
+        return countyPrecinctTitle(feature.properties || {});
+      },
+      query: function (point, seq) {
+        return queryFeatureAt(load, point).then(function (feature) {
+          if (!feature) return null;
+          var props = feature.properties || {};
+          function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+          return {
+            seq: seq,
+            title: countyPrecinctTitle(props),
+            part: text(props.part),
+            countyFips: text(props.countyFips),
+            county: text(props.county),
+            edited: text(props.edited)
+          };
+        });
+      },
+      render: function (result) {
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: result.title || "Unknown precinct",
+          note: result.county
+        }));
+        var rows = [{ label: "Who it elects", value: COUNTY_PRECINCT_ELECTS }];
+        if (result.part) {
+          rows.push({
+            label: "Part of the precinct",
+            value: "Part " + result.part + ", which the county numbers separately within the precinct."
+          });
+        }
+        var source = own(opts.sources || {}, result.countyFips);
+        if (source) rows.push({ label: "The county's copy", value: source });
+        if (result.edited) {
+          var by = own(editedBy, result.countyFips);
+          var day = statewideDate(result.edited);
+          rows.push({
+            label: "Last edited",
+            value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
+              : by === "file" ? "The county last updated the file on " + day + "."
+              : "The county last edited its precinct layer on " + day + "."
+          });
+        }
+        rows.push({ label: "How exact this line is", value: opts.exactness });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function () {
+        return opts.whereToVote ? { label: opts.whereToVote.label, url: opts.whereToVote.url } : null;
+      }
+    });
+  }

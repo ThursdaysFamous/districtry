@@ -3,7 +3,7 @@
 Build one state's election-precinct file from the one layer that state
 publishes for every precinct, for the app to read same-origin.
 
-Fifteen states use this, each through a short builder of its own
+Sixteen states use this, each through a short builder of its own
 (<tag>/scripts/build_<tag>_precincts.py): Kentucky, North Carolina, Indiana,
 South Carolina, Arkansas and Tennessee, all measured 2026-10-15 to publish a
 current statewide precinct layer from a government office (the research is
@@ -11,10 +11,11 @@ current statewide precinct layer from a government office (the research is
 project's shared folder), Louisiana since 2026-10-21, Georgia and Virginia
 since 2026-10-30, and Utah, Maryland, Montana, New Mexico, Washington and
 Alaska since 2026-11-29 (research:
-/mnt/project-files/research/precinct-sources-phase2-states-2026-11-29.md). A
-state's builder says where its layer is, how to read one record and what to
-expect; everything else lives here once, because fifteen copies of Minnesota's
-builder would be fifteen readers of one question. A state whose layer overlaps
+/mnt/project-files/research/precinct-sources-phase2-states-2026-11-29.md),
+and Arizona, county by county, since the same day. A state's builder says
+where its layer is, how to read one record and what to expect; everything
+else lives here once, because sixteen copies of Minnesota's builder would be
+sixteen readers of one question. A state whose layer overlaps
 itself passes resolve_overlaps (Virginia's, shared since Utah) as its resolve
 step.
 
@@ -30,6 +31,14 @@ edition) names a `fetcher` instead of reading an ArcGIS layer. ShapefileZip
 is that fetcher: robots.txt first, the listing page held to the edition the
 builder names, the whole zip read through mapshaper, and the file's own
 digest kept in the record. Everything after the fetch is the same code.
+
+A STATE THAT PUBLISHES NO STATEWIDE LAYER AT ALL (Arizona, 2026-11-29, on
+Adam's "Every county" of that day) is drawn from the counties that publish
+their own: CountyLayers is its fetcher, reading each county's layer in turn,
+`counties_drawn` narrows every county check to the counties read, and
+`clip_to_county` cuts each precinct to its own county's outline first,
+because a county's map can reach into a county this file does not draw, or
+over the state line, where no neighbour's precinct takes the ground back.
 
 A STATE WHOSE LAYER CUTS A PRECINCT INTO PIECES ALONG OTHER LINES (Virginia,
 2026-10-30: the Department of Elections publishes each precinct cut wherever
@@ -148,10 +157,12 @@ class Spec(object):
                  required=("key", "name", "countyFips"), extra_check=None,
                  multipart_records=0, part_latest=(), card_claims=(),
                  fetcher=None, tiling_floor_by_county=None, resolve=None,
-                 trim_drawn=False, counties_file="state-counties.json"):
+                 trim_drawn=False, counties_file="state-counties.json",
+                 counties_drawn=None, clip_to_county=False):
         self.tag = tag
         self.label = label
-        self.layer = layer.rstrip("/")
+        # None for a state drawn county by county (CountyLayers names each layer)
+        self.layer = layer.rstrip("/") if layer else None
         self.user_agent = user_agent
         self.out_fields = out_fields
         self.expect = expect
@@ -221,6 +232,15 @@ class Spec(object):
         # for a state whose precincts nest in another unit, that unit's file
         # (Alaska's House districts), read with the same GEOID and NAME
         self.counties_path = os.path.join(self.instance, "data", "app", counties_file)
+        # A state with no statewide layer, drawn county by county: the GEOIDs
+        # of the counties drawn. Every check below then reads only those
+        # counties, and expect_counties still counts the whole county file.
+        self.counties_drawn = tuple(sorted(counties_drawn)) if counties_drawn else None
+        # Cut every precinct to its own county as the Census draws it, before
+        # resolving: a county's own layer can reach past its line into a
+        # county this file does not draw, or over a state line, where no
+        # neighbour's precinct is there to take the ground back (Arizona's).
+        self.clip_to_county = clip_to_county
 
 
 def fail(spec, msg):
@@ -238,6 +258,12 @@ def load_counties(spec):
     if len(out) != spec.expect_counties:
         fail(spec, "%s holds %d counties, expected %d"
              % (os.path.relpath(spec.counties_path, REPO_ROOT), len(out), spec.expect_counties))
+    drawn = getattr(spec, "counties_drawn", None)
+    if drawn:
+        unknown = sorted(set(drawn) - set(out))
+        if unknown:
+            fail(spec, "counties_drawn names %s, not in the county file" % ", ".join(unknown))
+        out = {g: out[g] for g in drawn}
     return out
 
 
@@ -367,6 +393,56 @@ def fetch_layer(spec, geometry=True):
     return records, {"layer_edited": edited, "item": meta.get("serviceItemId") or None}
 
 
+class CountyLayers(object):
+    """A state with no statewide precinct layer, drawn from each county's own
+    (Arizona's first, 2026-11-29, on Adam's "Every county" of that day). It
+    is a fetcher: `layers` maps a county's GEOID to its layer, the fields to
+    read, and optionally `where`, `page` and `measure` (the layer's area
+    field) with `measure_scale` (a layer published in degrees has areas well
+    under one, which the fingerprint's whole units would round to nothing).
+    A county that publishes a zipped shapefile instead names `zip` (with
+    `import_args` choosing its layer, and `intermediate` an aia_bundle pin)
+    and is read through ShapefileZip, whose meta carries the file's digest.
+    Each county's layer is read through fetch_layer(), robots.txt first, and
+    every record is tagged `_county` with the GEOID it came from, so the
+    state's read() knows whose fields it holds, and `_edited` with the
+    layer's own edit date where it publishes one; `_area` carries the measure
+    where one is named. The meta keeps each layer and its edit date."""
+
+    def __init__(self, layers):
+        self.layers = dict(layers)
+
+    def __call__(self, spec, geometry=True):
+        import types  # noqa: PLC0415
+        records, layers = [], {}
+        for geoid in sorted(self.layers):
+            c = self.layers[geoid]
+            fields = c["out_fields"]
+            if c.get("measure") and c["measure"] not in fields.split(","):
+                fields += "," + c["measure"]
+            shim = types.SimpleNamespace(
+                label="%s (county %s)" % (spec.label, geoid),
+                layer=(c.get("zip") or c["layer"]).rstrip("/"), user_agent=spec.user_agent,
+                out_fields=fields, where=c.get("where", "1=1"), page=c.get("page"),
+                pace=spec.pace, instance=spec.instance)
+            if c.get("zip"):
+                got, meta = ShapefileZip(import_args=c.get("import_args", ()),
+                                         intermediate=c.get("intermediate"))(shim, geometry)
+            else:
+                got, meta = fetch_layer(shim, geometry)
+            for rec in got:
+                props = dict(rec.get("properties") or {}, _county=geoid,
+                             _edited=meta.get("layer_edited"))
+                if c.get("measure"):
+                    if props.get(c["measure"]) is None:
+                        fail(spec, "a record in county %s carries no %s" % (geoid, c["measure"]))
+                    props["_area"] = float(props[c["measure"]]) * c.get("measure_scale", 1)
+                rec["properties"] = props
+            records.extend(got)
+            layers[geoid] = dict(meta, layer=shim.layer, records=len(got))
+        return records, {"layer_edited": None, "item": None, "layers": layers}
+
+
 class ShapefileZip(object):
     """A spec's fetcher for precincts published as one zipped shapefile, the
     shape Louisiana's Legislature uses. robots.txt is read first with the
@@ -375,6 +451,7 @@ class ShapefileZip(object):
     and converted to WGS84 GeoJSON through mapshaper. The meta carries the
     file's Last-Modified as `layer_edited` and its SHA-256 as `source_sha256`.
 
+    `intermediate` names an aia_bundle pin for a host whose chain omits it.
     `listing`, when given, is the page that links every edition, and
     `edition_re` a pattern with one group per part of a link's date (year,
     month, day, named y, m and d; d, or m and d, may be left out, for a
@@ -384,10 +461,13 @@ class ShapefileZip(object):
     `spec.layer` names, or the build stops: a newer edition is read by a person
     before it ships, never picked up because it appeared."""
 
-    def __init__(self, listing=None, edition_re=None, import_args=()):
+    def __init__(self, listing=None, edition_re=None, import_args=(), intermediate=None):
         self.listing = listing
         self.edition_re = re.compile(edition_re) if edition_re else None
         self.import_args = list(import_args)
+        # an aia_bundle key, for a host that leaves its intermediate out
+        # (Clark County, Nevada's download server)
+        self.intermediate = intermediate
         if bool(listing) != bool(edition_re):
             raise SystemExit("ShapefileZip: a listing and its edition pattern come together")
 
@@ -406,7 +486,13 @@ class ShapefileZip(object):
         import requests  # noqa: PLC0415  (fleet scraper dependency)
         import robots_policy  # noqa: PLC0415
 
-        session = requests.Session()
+        if self.intermediate:
+            import aia_bundle  # noqa: PLC0415
+            import scraper_common  # noqa: PLC0415
+            session = scraper_common._robots_client(aia_bundle.ca_bundle(spec.label,
+                                                                         self.intermediate))
+        else:
+            session = requests.Session()
         session.headers["User-Agent"] = spec.user_agent
         gate = robots_policy.RobotsGate(session, spec.user_agent)
 
@@ -582,7 +668,7 @@ def fingerprint(feats):
     for f in feats:
         p = f["properties"]
         measure = p.get("_measure")
-        lines.append("%s|%s|%s|%s" % (p["key"], p["name"], p["countyFips"],
+        lines.append("%s|%s|%s|%s" % (p["key"], p.get("name"), p["countyFips"],
                                       "" if measure is None else int(round(float(measure)))))
     lines.sort()
     return {"precincts": len(lines),
@@ -802,6 +888,9 @@ def write_record(spec, meta, feats, shipped_bytes, dupes):
     # can say whether the publisher replaced it in place.
     if meta.get("source_sha256"):
         record["source_sha256"] = meta["source_sha256"]
+    # A state drawn county by county (CountyLayers) records each county's layer.
+    if meta.get("layers"):
+        record["layers"] = meta["layers"]
     with open(spec.record_path, "w", encoding="utf-8") as fh:
         json.dump(record, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -877,6 +966,30 @@ def _polygonal(g):
     # they are unioned rather than collected
     from shapely.ops import unary_union  # noqa: PLC0415
     return _polygonal(unary_union(polys)) if not MultiPolygon(polys).is_valid else MultiPolygon(polys)
+
+
+def clip_to_counties(spec, feats, counties):
+    """Cut each precinct to its own county's outline in the county file, and
+    say how much ground that took. A precinct with no ground left stops the
+    build."""
+    from shapely.geometry import mapping, shape  # noqa: PLC0415
+    from shapely.validation import make_valid  # noqa: PLC0415
+
+    county = {g: make_valid(shape(c["geometry"])) for g, c in counties.items()}
+    out, cut = [], {}
+    for f in feats:
+        g = f["properties"]["countyFips"]
+        whole = _polygonal(make_valid(shape(f["geometry"])))
+        kept = _polygonal(whole.intersection(county[g]))
+        if kept.is_empty:
+            fail(spec, "precinct %s lies wholly outside its county's outline"
+                 % f["properties"]["key"])
+        cut[g] = cut.get(g, 0.0) + _m2(_polygonal(whole.difference(county[g])))
+        out.append(dict(f, geometry=json.loads(json.dumps(mapping(kept)))))
+    print("cut to each county's outline: %s" % ", ".join(
+        "%s %.2f km2" % (counties[g]["name"], m2 / 1e6) for g, m2 in sorted(cut.items())),
+        file=sys.stderr)
+    return out
 
 
 def resolve_overlaps(spec, feats, counties, cross_expected, same_expected):
@@ -1064,6 +1177,14 @@ def run_watch(spec):
         note = (" The layer's own edit date moved (%s -> %s) without changing any "
                 "precinct's key, name, county or area." % (record["layer_edited"],
                                                           meta["layer_edited"]))
+    for geoid, live_layer in sorted((meta.get("layers") or {}).items()):
+        was = (record.get("layers") or {}).get(geoid) or {}
+        if live_layer.get("layer") != was.get("layer"):
+            note += " County %s is read from a different layer than the record's." % geoid
+        elif live_layer.get("layer_edited") != was.get("layer_edited"):
+            note += (" County %s's layer edit date moved (%s -> %s) without changing any "
+                     "precinct's key, name or measure." % (geoid, was.get("layer_edited"),
+                                                          live_layer.get("layer_edited")))
     if (meta.get("source_sha256") and record.get("source_sha256")
             and meta["source_sha256"] != record["source_sha256"]):
         note += (" The file was replaced in place (SHA-256 %s -> %s) without changing any "
@@ -1091,6 +1212,8 @@ def run_build(spec, source_path=None, save_source=None):
     feats, dupes = normalise(spec, records, counties)
     if spec.extra_check:
         spec.extra_check(feats)
+    if spec.clip_to_county:
+        feats = clip_to_counties(spec, feats, counties)
     if spec.resolve:
         feats = spec.resolve(feats, counties)
     problems = gate_counts(spec, feats, counties)

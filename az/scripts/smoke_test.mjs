@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "33.44812,-112.09699"; // Arizona State Capitol, 1700 West Washington Street, Phoenix
-const OFFLINE = ["county", "us-house", "az-senate", "az-house"];
-const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11" };
+const OFFLINE = ["county", "us-house", "az-senate", "az-house", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11", "voting-precinct": "Precinct 0572 Washington" };
 const NEGATIVE_POINT = "31.00000,-111.50000"; // Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.
 const APP_NAME = "districtry Arizona";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ArizonaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct declares coverage: inArizona, so it hides in Sonora; the
+// other four anchors declare none and take the honest "no district here"
+// branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1434,6 +1435,41 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+
+  // 12. Voting Precinct, drawn county by county from each county's own map:
+  //       - In Tucson the card names the Pima precinct the shipped file puts
+  //         there, by number (Pima names none), whose map it is and the date
+  //         the county last edited that precinct.
+  //       - In Casa Grande, Pinal County, no precinct is drawn, and the card
+  //         says which counties the map draws and that no map was found for
+  //         Pinal.
+  {
+    const precincts = shipped("az-precincts.json");
+    const TUCSON = "32.22170,-110.92650"; // Tucson City Hall, 255 West Alameda Street, Pima County
+    // measured 2026-11-29: inside Pinal County's outline in state-counties.json, 36 km from its edge
+    const CASA_GRANDE = "32.87950,-111.75740";
+    const hits = propsAt(precincts, TUCSON);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${TUCSON}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    check("the Voting Precinct card in Tucson names the Pima precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "04019" && !!unit.number &&
+        text.includes("Precinct " + unit.number) && /Pima County's open data/.test(text) &&
+        /The county last edited this precinct's line on/.test(text) && /No one to public office/.test(text),
+      `unit=${unit.key} text=${text.slice(0, 200)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${CASA_GRANDE}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Casa Grande, Pinal County, is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, CASA_GRANDE).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Arizona's 15 counties/.test(none.text || "") && /Pinal/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

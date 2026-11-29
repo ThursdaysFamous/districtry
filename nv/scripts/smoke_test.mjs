@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "39.16384,-119.76637"; // Nevada State Capitol, 101 North Carson Street, Carson City
-const OFFLINE = ["county", "us-house", "nv-senate", "nv-assembly", "nv-judicial-district"];
-const EXPECT_DISTRICT = { "county": "Carson City", "us-house": "2", "nv-senate": "16", "nv-assembly": "40", "nv-judicial-district": "1st Judicial District" };
+const OFFLINE = ["county", "us-house", "nv-senate", "nv-assembly", "nv-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Carson City", "us-house": "2", "nv-senate": "16", "nv-assembly": "40", "nv-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 401.1" };
 const NEGATIVE_POINT = "42.15000,-115.50000"; // Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Nevada";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NevadaExplorer";
@@ -1314,6 +1314,36 @@ try {
         /Las Vegas, Henderson, Reno, North Las Vegas and Sparks/.test(none.text || "") &&
         /Carson City elects its mayor and supervisors by the whole city/.test(none.text || ""),
       (none.text || "").slice(0, 160));
+    await context.close();
+  }
+
+  // 12. Voting Precinct, from the Secretary of State's map of the precincts for
+  //     2026: downtown Las Vegas gives the Clark County precinct the shipped
+  //     file puts there, numbered as that map writes it, the sentence naming
+  //     the map, and the footer link to the Secretary's 2026 polling places.
+  {
+    const precincts = shipped("nv-precincts.json");
+    const LAS_VEGAS = "36.16760,-115.14650"; // downtown Las Vegas; its county is read from the file
+    const hits = propsAt(precincts, LAS_VEGAS);
+    const unit = hits[0] || {};
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${LAS_VEGAS}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Las Vegas names the Clark precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "32003" && !!unit.name &&
+        text.includes("Precinct " + unit.name) && /Clark County/.test(text) &&
+        /From the Nevada Secretary of State's map of the precincts for 2026\./.test(text) &&
+        /No one to public office/.test(text) &&
+        /2026 polling places/.test(link.text) && link.href.includes("nvsos.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(-260)}`);
     await context.close();
   }
 } finally {

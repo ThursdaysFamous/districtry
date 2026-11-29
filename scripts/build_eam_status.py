@@ -2850,7 +2850,10 @@ ANSWERS = {
         # The Clark County and Washoe County school boards elect trustees from
         # districts; no district is drawn or trustee named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 1,855 precincts from the Secretary
+        # of State's map of the precincts for 2026
+        # (nv/scripts/build_nv_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Drawn 2026-11-12: all 35 pieces the Census keeps in Nevada (27
         # reservations and 8 off-reservation trust lands), each named with its
@@ -2906,7 +2909,11 @@ ANSWERS = {
         # elected at large. Which districts have done so is not measured; no
         # board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 15 counties
+        # from each county's own layer (az/scripts/build_az_precincts.py, since
+        # 2026-11-29); Pinal, Yuma, Apache, Santa Cruz and La Paz publish none
+        # found (gap az-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Drawn 2026-11-12: all 28 pieces the Census keeps in Arizona (21
         # reservations and 7 off-reservation trust lands), each named with its
@@ -3863,7 +3870,10 @@ ANSWERS = {
         # trustee is the person with the most votes cast within the zone. No
         # trustee zone is drawn or trustee named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 976 precincts from the state's layer
+        # of every county's precincts
+        # (id/scripts/build_id_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Idaho: the
         # Census keeps 5 reservations and 2 off-reservation trust lands in

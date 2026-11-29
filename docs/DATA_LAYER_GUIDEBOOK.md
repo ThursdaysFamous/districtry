@@ -72,8 +72,8 @@ in the researched-but-unbuilt backlog.
   "virginia": ["us-house", "va-senate", "va-house", "county", "school-district-unified", "school-board-district", "county-subdivision", "supervisor-district", "zip-code", "voting-precinct", "election-results", "municipality", "school-district-elementary", "tribal-government", "police-station", "fire-station", "post-office"],
   "westvirginia": ["us-house", "wv-judicial-circuit", "wv-senate", "county", "school-district-unified", "wv-house", "county-subdivision", "zip-code", "municipality", "city-ward", "police-station", "fire-station", "post-office"],
   "pennsylvania": ["us-house", "pa-judicial-district", "pa-senate", "county", "pa-house", "school-district-unified", "zip-code", "municipality", "police-station", "fire-station", "post-office"],
-  "nevada": ["us-house", "nv-judicial-district", "county", "school-district-unified", "nv-senate", "nv-assembly", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
-  "arizona": ["us-house", "county", "az-senate", "az-house", "school-district-secondary", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
+  "nevada": ["us-house", "nv-judicial-district", "county", "school-district-unified", "nv-senate", "nv-assembly", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
+  "arizona": ["us-house", "county", "az-senate", "az-house", "school-district-secondary", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "newjersey": ["us-house", "county", "nj-senate", "nj-assembly", "school-district-secondary", "school-district-elementary", "school-district-unified", "municipality", "zip-code", "police-station", "fire-station", "post-office"],
   "newhampshire": ["us-house", "county", "nh-senate", "school-district-secondary", "school-district-unified", "nh-house", "school-district-elementary", "municipality", "zip-code", "police-station", "fire-station", "post-office"],
   "texas": ["tx-senate", "us-house", "tx-court-of-appeals", "tx-house", "county", "school-district-unified", "zip-code", "school-district-elementary", "school-district-secondary", "county-subdivision", "municipality", "tribal-government", "police-station", "fire-station", "post-office"],
@@ -90,7 +90,7 @@ in the researched-but-unbuilt backlog.
   "kansas": ["us-house", "ks-judicial-district", "ks-senate", "county", "ks-house", "school-district-unified", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "newmexico": ["us-house", "nm-judicial-district", "county", "nm-senate", "nm-house", "school-district-unified", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "nebraska": ["us-house", "ne-judicial-district", "ne-legislature", "county", "school-district-unified", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
-  "idaho": ["us-house", "id-judicial-district", "id-senate", "id-house", "county", "school-district-unified", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
+  "idaho": ["us-house", "id-judicial-district", "id-senate", "id-house", "county", "school-district-unified", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "hawaii": ["school-district-unified", "us-house", "county", "hi-senate", "hi-house", "zip-code", "county-subdivision", "police-station", "fire-station", "post-office"],
   "maine": ["us-house", "county", "me-senate", "me-house", "school-district-unified", "school-district-secondary", "zip-code", "municipality", "city-ward", "school-district-elementary", "tribal-government", "police-station", "fire-station", "post-office"],
   "montana": ["us-house", "mt-judicial-district", "mt-senate", "county", "mt-house", "school-district-secondary", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
@@ -4168,6 +4168,18 @@ trusted.
       }
   ],
   "arizona": [
+      {
+            "id": "az-precincts",
+            "concept": "Voting precincts",
+            "area": "Arizona — Pinal, Yuma, Apache, Santa Cruz and La Paz counties",
+            "counties": [],
+            "kind": "no-source",
+            "layer": "voting-precinct",
+            "summary": "The Voting Precinct layer draws the precincts of 10 of Arizona's 15 counties. It draws none in Pinal, Yuma, Apache, Santa Cruz or La Paz County.",
+            "why": "No state office publishes one map of Arizona's precincts, so each county's own map is read, and none was found that these five counties publish.",
+            "wanted": "A precinct map from each of the five counties, or one statewide precinct map from the Secretary of State.",
+            "blocker": "MEASURED 2026-11-29 by the thread filling the least complete states, on Adam's \"Every county\" of that day. Searched ArcGIS Online's public search (www.arcgis.com/sharing/rest/search, robots.txt allows it) with python-requests and the districtry-research token for 'precinct Pinal', 'election precincts Pinal County', 'voting precincts Yuma', 'precinct Yuma County', 'precinct Apache', 'precincts \"Santa Cruz\"' and 'precinct \"La Paz\"': every precinct layer named for those counties was published by TPActionGIS (\"Super Chase Precincts\", a campaign group's account), by mcmartinezaz, or by other accounts outside any county organisation, and none is read. Two web searches the same day (\"Pinal County Arizona voting precincts GIS map layer download\", \"Yuma County Arizona election precincts GIS shapefile\") returned the University of Arizona library's 2018 statewide precinct file, the Census's 2020 voting districts and old results files, nothing from either county. GET https://treasurer.pinal.gov/special-districts.aspx (a page the search linked to an Open GIS Map) with the same client -> HTTP 403, robots.txt 403 too, so Pinal's map site was not reached. The Census's 2020 voting districts are not used: they are the 2020 precincts, and Arizona's counties redrew theirs after the 2021 redistricting. NOT YET ASKED. The five counties are on /mnt/project-files/letters/least-complete-states-letter-candidates.md."
+      },
       {
             "id": "az-county-officials",
             "concept": "County government",

@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "id-precincts.json",
+        "source_url": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Voting_Precincts_Precinct_Boundaries_-_Master_Data_-_DO_NOT_SHARE_view/FeatureServer/0",
+        "note": "Every active Idaho precinct, from the state's Idaho Voting Precincts layer; pre-built by id/scripts/build_id_precincts.py through scripts/statewide_precincts.py, whose --watch reads the layer and compares it with the fingerprint recorded when the shipped file was built, and reports a moved edit date (quarterly row in id/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

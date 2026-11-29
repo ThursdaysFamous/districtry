@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "nv-precincts.json",
+        "source_url": "https://services3.arcgis.com/iA234nnoeyVpVK86/arcgis/rest/services/NVSOS/FeatureServer/0",
+        "note": "Every Nevada precinct, from the Nevada Secretary of State's NVSOS Precincts 2026 layer; pre-built by nv/scripts/build_nv_precincts.py through scripts/statewide_precincts.py, whose --watch reads the layer and compares it with the fingerprint recorded when the shipped file was built, and reports a moved edit date (quarterly row in nv/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

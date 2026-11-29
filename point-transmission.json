@@ -142,6 +142,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -453,6 +454,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1201,6 +1203,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },

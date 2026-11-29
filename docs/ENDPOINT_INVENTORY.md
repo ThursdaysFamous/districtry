@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **364 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 319 are links.
+makes from a link a reader clicks. Of **367 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 322 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -175,8 +175,8 @@ prose.
 | wv | 0 | 13 |
 | ga | 0 | 16 |
 | pa | 0 | 11 |
-| nv | 0 | 14 |
-| az | 0 | 15 |
+| nv | 0 | 15 |
+| az | 0 | 16 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
 | tx | 0 | 16 |
@@ -193,7 +193,7 @@ prose.
 | ks | 0 | 14 |
 | nm | 0 | 15 |
 | ne | 0 | 13 |
-| id | 0 | 14 |
+| id | 0 | 15 |
 | hi | 0 | 10 |
 | me | 0 | 14 |
 | mt | 0 | 17 |
@@ -523,8 +523,8 @@ measured until the next run describes it.
 | wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
 | pa | 19 | 15 | 0 |
-| nv | 23 | 17 | 0 |
-| az | 18 | 15 | 0 |
+| nv | 24 | 18 | 0 |
+| az | 28 | 16 | 0 |
 | nj | 17 | 10 | 0 |
 | nh | 19 | 11 | 0 |
 | tx | 21 | 19 | 0 |
@@ -541,7 +541,7 @@ measured until the next run describes it.
 | ks | 25 | 17 | 0 |
 | nm | 27 | 18 | 0 |
 | ne | 21 | 15 | 0 |
-| id | 20 | 16 | 0 |
+| id | 21 | 17 | 0 |
 | hi | 15 | 11 | 0 |
 | me | 20 | 14 | 0 |
 | mt | 24 | 17 | 0 |
@@ -552,9 +552,9 @@ measured until the next run describes it.
 | ak | 18 | 16 | 0 |
 | vt | 20 | 14 | 0 |
 | wy | 21 | 16 | 0 |
-| **total** | **1479** | **1633** | **12** |
+| **total** | **1491** | **1636** | **12** |
 
-**339 distinct source hosts** across the six manifests. Each instance's
+**340 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

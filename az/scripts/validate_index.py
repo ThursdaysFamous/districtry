@@ -97,8 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "county", "az-senate", "az-house",
     "school-district-secondary", "school-district-unified",
     "school-district-elementary", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,7 @@ GEOMETRY_FILES = {
     "zip-index.json": (415, 415),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (28, 28),  # Arizona's tribal land (scripts/build_tribal_areas.py) — 21 reservations and 7 pieces of off-reservation trust land, held by 21 nations, five of the reservations drawn whole across the state line, simplified by Douglas-Peucker at 3 m and held to a 25 m ceiling. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "az-city-wards.json": (38, 38),  # The council districts of six cities (38 in all), pre-built by az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py from Maricopa County Elections' map of city council districts (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "az-precincts.json": (1508, 1508),  # The precincts of 10 Arizona counties, pre-built by az/scripts/build_az_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 57 km2 in all, because the counties' maps reach past their lines and over the state line; 85 overlaps inside a county resolved and 81 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 1,508 count). 5.2 MB, 1.41 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

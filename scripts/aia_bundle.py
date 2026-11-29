@@ -121,6 +121,15 @@ INTERMEDIATES = {
         "sha256": "8c54c334b66ba4e426772af4a3f9136c19a1aec729fdb28c535c07a5a4ef22e0",
         "subject_cn": "Sectigo Public Server Authentication CA DV R36",
     },
+    # mapsrv.clarkcountynv.gov — Clark County, Nevada's GIS download server,
+    # whose leaf names this intermediate's AIA address (issuer Sectigo Public
+    # Server Authentication Root R46); read and hashed 2026-11-29 for
+    # nv/scripts/build_nv_precincts.py.
+    "sectigo-ov-r36": {
+        "url": "http://crt.sectigo.com/SectigoPublicServerAuthenticationCAOVR36.crt",
+        "sha256": "6542d176bed50f193c0ce297ae44ecd8a0a86bec2ede682769344059b4e78530",
+        "subject_cn": "Sectigo Public Server Authentication CA OV R36",
+    },
 }
 
 TIMEOUT = 60
