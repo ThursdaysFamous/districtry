@@ -1611,7 +1611,7 @@ jobs:
       - name: NC court districts still match the law they are drawn from
         if: ${{ !cancelled() }}
         run: python3 nc/scripts/build_nc_court_districts.py --check
-      # Twenty-two states' precinct layers are built by scripts/statewide_precincts.py.
+      # Twenty-three states' precinct layers are built by scripts/statewide_precincts.py.
       # --check holds each shipped file to the hash and the precincts per county
       # its builder recorded, checks every precinct names its county as the
       # county file does and every county is covered by its own precincts, and
@@ -1641,6 +1641,7 @@ jobs:
           python3 ut/scripts/build_ut_precincts.py --check
           python3 va/scripts/build_va_precincts.py --check
           python3 wa/scripts/build_wa_precincts.py --check
+          python3 wy/scripts/build_wy_precincts.py --check
       # School board districts. Arkansas, Indiana, South Carolina and Tennessee
       # publish theirs as maps, read by scripts/published_district_layers.py,
       # whose --check holds each file to its record and the card to its stated

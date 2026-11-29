@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 2 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1340,7 +1340,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1380,6 +1380,26 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Wyoming has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Wyoming — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers or names it, in the 10 counties whose own precinct map was found (Laramie, Natrona, Campbell, Fremont, Sheridan, Teton, Uinta, Carbon, Washakie and Hot Springs); in the other 13 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0" target="_blank" rel="noopener">The Cheyenne and Laramie County GIS Cooperative's layer of Laramie County's precincts, layer 0 (&quot;Precincts&quot;) of administrative_restricted_CLK on the Cooperative's own map server; 43 records joined into 42 precincts, each record dated, the latest 2022-09-15. No licence is named.</a></li>
+                    <li><a href="https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0" target="_blank" rel="noopener">The Natrona County Clerk's precinct layer, layer 0 of County_Elections/Precincts_2018 on the Natrona Regional Geospatial Cooperative's map server, described as the precinct boundaries for the 2026 elections; 61 records joined into 46 precincts, the latest record edited 2026-07-01. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7" target="_blank" rel="noopener">Campbell County's precinct layer, &quot;County Precincts&quot; (layer 7 of CampbellCountyWY_BeaconUpdated), published in Campbell County GIS's organisation; 57 records joined into 37 precincts, each record dated by the county. No licence is named.</a></li>
+                    <li><a href="https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270" target="_blank" rel="noopener">Fremont County's voter precinct layer, &quot;VOTER PRECINCTS&quot;, published by the account that publishes the county's hub, parcels and roads; 32 precincts, each named with its number. Last edited 2026-05-14. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0" target="_blank" rel="noopener">Sheridan County's precinct layer, &quot;District Precinct Boundaries with Labels for Sheridan Wyoming view&quot;, published by the account that publishes the county's GIS hub, and shown in the county's own Election Ballot Viewer; 32 precincts, each numbered. Last edited 2026-08-08. No licence is named.</a></li>
+                    <li><a href="https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1" target="_blank" rel="noopener">Teton County's voter precinct layer, &quot;WY_Teton_Voter_Precincts_view&quot; (layer 1), published by Teton County (WY) Emergency Management; 18 records, 17 precincts and one split. Last edited 2023-02-10. Given as is.</a></li>
+                    <li><a href="https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0" target="_blank" rel="noopener">Uinta County's voting precinct layer, &quot;Precints&quot;, published by the account that publishes the county's zoning, parcels and roads and its 2026 voting precinct map; 21 records joined into 14 precincts. Last edited 2026-11-03. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0" target="_blank" rel="noopener">Carbon County's election precinct layer, &quot;Election Precincts&quot;, published by the account CarbonCountyWYGIS; 29 precincts, each named with its number. Last edited 2026-05-05. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2" target="_blank" rel="noopener">Washakie County's voter precinct layer, &quot;Voter Precincts&quot; (layer 2 of WashakieCountyWY_BeaconUpdated), republished every night; 9 records joined into 5 precincts. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22" target="_blank" rel="noopener">Hot Springs County's precinct layer, &quot;Precincts &amp; Polling Place&quot; (layer 22 of HotSpringsCountyWY_BeaconUpdated), republished every night; 5 precincts (its polling places and electioneering buffers are not read). No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Wyoming — 10 of the 23 counties (63.8% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1618,6 +1638,73 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Wyoming — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers or names it, in the 10 counties whose own precinct map was found (Laramie, Natrona, Campbell, Fremont, Sheridan, Teton, Uinta, Carbon, Washakie and Hot Springs); in the other 13 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/wy/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The Cheyenne and Laramie County GIS Cooperative's layer of Laramie County's precincts, layer 0 (\"Precincts\") of administrative_restricted_CLK on the Cooperative's own map server; 43 records joined into 42 precincts, each record dated, the latest 2022-09-15. No licence is named.",
+          "url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Natrona County Clerk's precinct layer, layer 0 of County_Elections/Precincts_2018 on the Natrona Regional Geospatial Cooperative's map server, described as the precinct boundaries for the 2026 elections; 61 records joined into 46 precincts, the latest record edited 2026-07-01. No licence is named.",
+          "url": "https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Campbell County's precinct layer, \"County Precincts\" (layer 7 of CampbellCountyWY_BeaconUpdated), published in Campbell County GIS's organisation; 57 records joined into 37 precincts, each record dated by the county. No licence is named.",
+          "url": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Fremont County's voter precinct layer, \"VOTER PRECINCTS\", published by the account that publishes the county's hub, parcels and roads; 32 precincts, each named with its number. Last edited 2026-05-14. No licence is named.",
+          "url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Sheridan County's precinct layer, \"District Precinct Boundaries with Labels for Sheridan Wyoming view\", published by the account that publishes the county's GIS hub, and shown in the county's own Election Ballot Viewer; 32 precincts, each numbered. Last edited 2026-08-08. No licence is named.",
+          "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Teton County's voter precinct layer, \"WY_Teton_Voter_Precincts_view\" (layer 1), published by Teton County (WY) Emergency Management; 18 records, 17 precincts and one split. Last edited 2023-02-10. Given as is.",
+          "url": "https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Uinta County's voting precinct layer, \"Precints\", published by the account that publishes the county's zoning, parcels and roads and its 2026 voting precinct map; 21 records joined into 14 precincts. Last edited 2026-11-03. No licence is named.",
+          "url": "https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Carbon County's election precinct layer, \"Election Precincts\", published by the account CarbonCountyWYGIS; 29 precincts, each named with its number. Last edited 2026-05-05. No licence is named.",
+          "url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washakie County's voter precinct layer, \"Voter Precincts\" (layer 2 of WashakieCountyWY_BeaconUpdated), republished every night; 9 records joined into 5 precincts. No licence is named.",
+          "url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hot Springs County's precinct layer, \"Precincts & Polling Place\" (layer 22 of HotSpringsCountyWY_BeaconUpdated), republished every night; 5 precincts (its polling places and electioneering buffers are not read). No licence is named.",
+          "url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Wyoming — 10 of the 23 counties (63.8% of the 2020 population)"
       }
     },
     {

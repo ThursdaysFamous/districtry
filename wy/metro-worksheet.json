@@ -342,10 +342,64 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 10,
+      "rank_note": "260 precincts in 10 of the 23 counties, pre-built from each county's own precinct layer — 430.00 km2 mean area (median 5.63), measured 2026-11-29 on the drawn file, and ranked above City or Town, so a town and its council districts draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, as its county numbers or names it, in the 10 counties whose own precinct map was found (Laramie, Natrona, Campbell, Fremont, Sheridan, Teton, Uinta, Carbon, Washakie and Hot Springs); in the other 13 counties the card says which counties the map draws.",
+        "boundary": [
+          {
+            "label": "The Cheyenne and Laramie County GIS Cooperative's layer of Laramie County's precincts, layer 0 (\"Precincts\") of administrative_restricted_CLK on the Cooperative's own map server; 43 records joined into 42 precincts, each record dated, the latest 2022-09-15. No licence is named.",
+            "url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0"
+          },
+          {
+            "label": "The Natrona County Clerk's precinct layer, layer 0 of County_Elections/Precincts_2018 on the Natrona Regional Geospatial Cooperative's map server, described as the precinct boundaries for the 2026 elections; 61 records joined into 46 precincts, the latest record edited 2026-07-01. No licence is named.",
+            "url": "https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0"
+          },
+          {
+            "label": "Campbell County's precinct layer, \"County Precincts\" (layer 7 of CampbellCountyWY_BeaconUpdated), published in Campbell County GIS's organisation; 57 records joined into 37 precincts, each record dated by the county. No licence is named.",
+            "url": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7"
+          },
+          {
+            "label": "Fremont County's voter precinct layer, \"VOTER PRECINCTS\", published by the account that publishes the county's hub, parcels and roads; 32 precincts, each named with its number. Last edited 2026-05-14. No licence is named.",
+            "url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270"
+          },
+          {
+            "label": "Sheridan County's precinct layer, \"District Precinct Boundaries with Labels for Sheridan Wyoming view\", published by the account that publishes the county's GIS hub, and shown in the county's own Election Ballot Viewer; 32 precincts, each numbered. Last edited 2026-08-08. No licence is named.",
+            "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0"
+          },
+          {
+            "label": "Teton County's voter precinct layer, \"WY_Teton_Voter_Precincts_view\" (layer 1), published by Teton County (WY) Emergency Management; 18 records, 17 precincts and one split. Last edited 2023-02-10. Given as is.",
+            "url": "https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1"
+          },
+          {
+            "label": "Uinta County's voting precinct layer, \"Precints\", published by the account that publishes the county's zoning, parcels and roads and its 2026 voting precinct map; 21 records joined into 14 precincts. Last edited 2026-11-03. No licence is named.",
+            "url": "https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0"
+          },
+          {
+            "label": "Carbon County's election precinct layer, \"Election Precincts\", published by the account CarbonCountyWYGIS; 29 precincts, each named with its number. Last edited 2026-05-05. No licence is named.",
+            "url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Washakie County's voter precinct layer, \"Voter Precincts\" (layer 2 of WashakieCountyWY_BeaconUpdated), republished every night; 9 records joined into 5 precincts. No licence is named.",
+            "url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2"
+          },
+          {
+            "label": "Hot Springs County's precinct layer, \"Precincts & Polling Place\" (layer 22 of HotSpringsCountyWY_BeaconUpdated), republished every night; 5 precincts (its polling places and electioneering buffers are not read). No licence is named.",
+            "url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Wyoming — 10 of the 23 counties (63.8% of the 2020 population)."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City or Town",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "99 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city or town containing the point, or that the point is outside every one.",
@@ -363,7 +417,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "the 3 council wards of Cheyenne and the 3 of Casper, ranked just after City or Town, which they divide, so a ward draws on top of its city",
       "source": {
         "answers": "The Cheyenne or Casper council ward containing the point, and the members its voters elect.",
@@ -385,7 +439,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "Tribal land — Wyoming has 2 pieces, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Wind River Reservation (9,128.7 km², Fremont and Hot Springs counties) and its trust land (20.4 km², Hot Springs County), both held by the Eastern Shoshone Tribe and the Northern Arapaho Tribe together. The Census draws no tribal district on either. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on the Wind River Reservation or its trust land, and that the Eastern Shoshone Tribe and the Northern Arapaho Tribe, which share it, answer for it.",
@@ -403,7 +457,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -421,7 +475,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -439,7 +493,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -480,6 +534,10 @@
     {
       "layer": "wy-judicial-district",
       "expected": "1st Judicial District"
+    },
+    {
+      "layer": "voting-precinct",
+      "expected": "Precinct 1-3"
     }
   ],
   "negative_point": {
@@ -546,6 +604,12 @@
         "min_features": 6,
         "max_features": 6,
         "note": "The 3 council wards of Cheyenne and the 3 of Casper, pre-built by wy/scripts/build_wy_city_wards.py through scripts/city_ward_maps.py from the map each city or its joint GIS office publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "wy-precincts.json",
+        "min_features": 260,
+        "max_features": 260,
+        "note": "The precincts of 10 Wyoming counties, pre-built by wy/scripts/build_wy_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline, 12.6 km2 of it Fremont's; 107 overlaps inside a county resolved and 77 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 260 count). 1.7 MB, 0.42 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -587,7 +651,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-wy-shell-v2",
+    "cache_name": "districtry-wy-shell-v3",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

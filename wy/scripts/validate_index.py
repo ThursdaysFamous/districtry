@@ -96,9 +96,9 @@ MIN_REGISTER_LAYER = 11
 EXPECT_LAYER_IDS = [
     "us-house", "wy-judicial-district", "county", "wy-senate",
     "school-district-unified", "wy-house", "zip-code",
-    "school-district-elementary", "county-subdivision", "municipality",
-    "city-ward", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "school-district-elementary", "county-subdivision", "voting-precinct",
+    "municipality", "city-ward", "tribal-government", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -112,6 +112,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (2, 2),  # Wyoming's tribal land (scripts/build_tribal_areas.py) — the Wind River Reservation and its off-reservation trust land, at the Census's own detail (216 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "wy-judicial-districts.json": (9, 9),  # The 9 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in wy/data/source/courts/wy-courts.txt.
     "wy-city-wards.json": (6, 6),  # The 3 council wards of Cheyenne and the 3 of Casper, pre-built by wy/scripts/build_wy_city_wards.py through scripts/city_ward_maps.py from the map each city or its joint GIS office publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "wy-precincts.json": (260, 260),  # The precincts of 10 Wyoming counties, pre-built by wy/scripts/build_wy_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline, 12.6 km2 of it Fremont's; 107 overlaps inside a county resolved and 77 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 260 count). 1.7 MB, 0.42 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

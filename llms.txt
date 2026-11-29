@@ -563,7 +563,7 @@ All 14 counties and every city, town and gore: unified, elementary and secondary
 
 All 23 counties: cities and towns, unified and elementary school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Wyoming Senate and House districts and its at-large U.S. House seat, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Wyoming district lookup](https://districtry.com/wy/): 15 layers, all 23 counties.
+- [Wyoming district lookup](https://districtry.com/wy/): 16 layers, all 23 counties.
 - [Who is my U.S. representative?](https://districtry.com/wy/congress.html)
 - [Sources & data layers](https://districtry.com/wy/sources.html)
 - [Who is my Wyoming legislator?](https://districtry.com/wy/state-legislature.html)

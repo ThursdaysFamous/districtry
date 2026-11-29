@@ -15,9 +15,10 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member feed: **County** (`county`, all 23, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Wyoming Senate** and **Wyoming House** (31 and 62 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member feed), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 99 incorporated places, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Cheyenne's and Casper's 3 wards each, from each city's own map), **School District (Unified)** and **(Elementary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member feed: **County** (`county`, all 23, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Wyoming Senate** and **Wyoming House** (31 and 62 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member feed), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 99 incorporated places, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Cheyenne's and Casper's 3 wards each, from each city's own map), **School District (Unified)** and **(Elementary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 260 precincts in 10 of the 23 counties, from each county's own map).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting
+Precinct, which draws 10 of the 23, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
 `outside` and `edge` only). `wy/scripts/build_metro_outline.py --check` holds it to 23
 INSIDE anchors, one per county, and 14 OUTSIDE anchors over the state line and offshore.
@@ -120,9 +121,32 @@ names; the monthly re-read is a row in `WATCH.md`.
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
+**THE VOTING PRECINCT LAYER DRAWS 10 OF THE 23 COUNTIES, EACH FROM THE COUNTY'S OWN MAP**
+(`voting-precinct`, since 2026-11-29, on Adam's "Every county" of that day). Each county clerk keeps
+the county's precincts and no state office publishes one map of them, so
+`wy/scripts/build_wy_precincts.py` reads the layer each county publishes through the fleet module
+`scripts/statewide_precincts.py` and its `CountyLayers` fetcher: Laramie (42 precincts, from the
+Cheyenne and Laramie County GIS Cooperative's map server, the service Cheyenne's wards come from),
+Natrona (46, the county clerk's precincts for the 2026 elections, on the Natrona Regional Geospatial
+Cooperative's server), Campbell (37), Fremont (32), Sheridan (32), Teton (17 and one split, from the
+county's emergency management office), Uinta (14), Carbon (29), Washakie (5) and Hot Springs (5),
+260 in all, where 63.8% of Wyomingites lived in 2020. Campbell's, Washakie's and Hot Springs's
+layers are on the counties' Beacon property sites, which republish them every night, so Washakie
+and Hot Springs show no date and Campbell's and Laramie's precincts are each dated from their own
+records. Fremont and Carbon write each precinct as a name that carries its number (Arapahoe 8-1),
+so they are read by name. 47 records are further parts of a precinct, unioned (`union_parts`).
+The counties' maps reach past their lines (Fremont's by 13 km2), so each precinct is cut to its
+county's Census outline (`clip_to_county`), the 107 overlaps inside a county are resolved and the
+drawn lines are trimmed (`trim_drawn`); every drawn county is covered by its own precincts at
+every sample point. Douglas-Peucker at 4 m (1.7 MB, 0.42 MB gzipped). Census 2020 blocks put 16
+people in no precinct, in one Casper block where Natrona's own layer answers nothing. No terms
+name a licence. The card links the Secretary of State's voter information search. No map was
+found from the other 13 counties (gap `wy-precincts`).
+
 **NO LAYER SENDS A READER'S POINT TO A SERVER.** The four TIGERweb fabric layers answer from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
-their point query runs only when an archive cannot be read.
+their point query runs only when an archive cannot be read. Voting Precinct answers from the
+same-origin `wy-precincts.json`.
 
 **THE STATEWIDE OFFICIALS LINE** names the five officers Wyoming elects statewide (the governor, secretary
 of state, state auditor, state treasurer and superintendent of public instruction) and both U.S. senators,
@@ -143,8 +167,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Wyoming (`wyoming`) — https://districtry.com/wy/
 - Geocoders: address Photon (Wyoming-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Wyoming-bounded, serial >=1s queue)
-- Ground truth: 41.14010,-104.82024 (Wyoming State Capitol, 200 West 24th Street, Cheyenne, Laramie County) → county Laramie County; us-house Congressional District (at Large); wy-senate 8; wy-house 11; wy-judicial-district 1st Judicial District. Negative point 40.85000,-105.40000 (Larimer County, Colorado, south of the Wyoming line — outside Wyoming and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Colorado here (control: the Wyoming State Capitol returns Wyoming), none of the state's shipped boundary files contains it, and of every outline in the fleet only Colorado's does (Colorado went live in batch 3 of the state-level launch). Wyoming borders no water and no other country, and every one of its neighbours (Montana, South Dakota, Nebraska, Colorado, Utah and Idaho) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.).
-- Layers: 15 registered (political 6, safety 2, schools 2, geography 5); `registerLayer(` floor 11. Debug namespace `window.WyomingExplorer`.
+- Ground truth: 41.14010,-104.82024 (Wyoming State Capitol, 200 West 24th Street, Cheyenne, Laramie County) → county Laramie County; us-house Congressional District (at Large); wy-senate 8; wy-house 11; wy-judicial-district 1st Judicial District; voting-precinct Precinct 1-3. Negative point 40.85000,-105.40000 (Larimer County, Colorado, south of the Wyoming line — outside Wyoming and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Colorado here (control: the Wyoming State Capitol returns Wyoming), none of the state's shipped boundary files contains it, and of every outline in the fleet only Colorado's does (Colorado went live in batch 3 of the state-level launch). Wyoming borders no water and no other country, and every one of its neighbours (Montana, South Dakota, Nebraska, Colorado, Utah and Idaho) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.).
+- Layers: 16 registered (political 6, safety 2, schools 2, geography 6); `registerLayer(` floor 11. Debug namespace `window.WyomingExplorer`.
 - Scheduled workflows: `update-wy-congress-roster.yml` (Wed 23:51 UTC); `update-wy-legislature-roster.yml` (Thu 23:51 UTC); `wy-validate-sources.yml` (2nd of month 23:51 UTC).
 - Source registry: `wy/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

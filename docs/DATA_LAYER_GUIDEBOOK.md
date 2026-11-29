@@ -100,7 +100,7 @@ in the researched-but-unbuilt backlog.
   "northdakota": ["us-house", "nd-judicial-district", "nd-senate", "nd-house", "county", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "alaska": ["us-house", "ak-senate", "county", "county-subdivision", "voting-precinct", "ak-house", "school-district-unified", "zip-code", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "vermont": ["us-house", "county", "vt-senate", "school-district-secondary", "vt-house", "school-district-unified", "school-district-elementary", "municipality", "city-ward", "zip-code", "police-station", "fire-station", "post-office"],
-  "wyoming": ["us-house", "wy-judicial-district", "county", "wy-senate", "school-district-unified", "wy-house", "zip-code", "school-district-elementary", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"]
+  "wyoming": ["us-house", "wy-judicial-district", "county", "wy-senate", "school-district-unified", "wy-house", "zip-code", "school-district-elementary", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"]
 }
 ```
 <!-- ==== GUIDEBOOK:END coverage-map ==== -->
@@ -5615,6 +5615,18 @@ trusted.
             "why": "This app has not read the council list of either Wind River nation yet. Each publishes its own, which has to be read one nation at a time.",
             "wanted": "Each nation's own published list of its council, read one nation at a time.",
             "blocker": "SHIPPED 2026-11-13 as `tribal-government`: 2 pieces, held by 2 nations together, measured with scripts/tribal_areas.py --report Wyoming (control passed: Wyoming resolves to state code 56). The Wind River Reservation (9,128.7 km2) and its trust land (20.4 km2) are each joined to both the Eastern Shoshone Tribe (Fort Washakie) and the Northern Arapaho Tribe (Ethete), which the Bureau lists separately, so each card names both with their seats and sites and carries no single link. No council is carried, recorded state-wide in ROSTER_NOT_SOUGHT in scripts/build_tribal_areas.py. NO NATION'S COUNCIL PAGE HAS BEEN ASKED FOR: an entry leaves this record by its council being read into data/tribal-councils.json, or by its page being measured and recorded in ROSTER_BLOCKED or ROSTER_NOT_READ. NOT YET ASKED."
+      },
+      {
+            "id": "wy-precincts",
+            "concept": "Voting precincts",
+            "area": "Wyoming — the 13 counties with no precinct map found, Sweetwater, Albany, Park and Lincoln the largest",
+            "counties": [],
+            "kind": "no-source",
+            "layer": "voting-precinct",
+            "summary": "The Voting Precinct layer draws the precincts of 10 of Wyoming's 23 counties, where about 64% of Wyomingites live. It draws none in the other 13, among them Sweetwater, Albany, Park and Lincoln.",
+            "why": "No state office publishes one map of Wyoming's precincts, so each county's own map is read, and none was found for these 13 counties.",
+            "wanted": "A precinct map from each of the other 13 county clerks, or one statewide precinct map from the Secretary of State.",
+            "blocker": "MEASURED 2026-11-29 by the thread filling the least complete states, on Adam's \"Every county\" of that day. Searched ArcGIS Online's public search (www.arcgis.com/sharing/rest/search, robots.txt allows it) with python-requests and the districtry-research token for every item titled precinct(s) or voting district(s), or tagged precinct(s), whose extent lies inside Wyoming (two queries, each under the search's 1,000-result cap), then each county organisation's election items, and read each hit's owning account. Found and drawn: 10 counties (wy/scripts/build_wy_precincts.py names each layer); Laramie's on the Cheyenne and Laramie County GIS Cooperative's own map server (maps.clcgisc.com, robots.txt 404), found from the service Cheyenne's wards are read from. NOTHING FOUND for Sweetwater, Albany, Park, Lincoln, Converse, Goshen, Big Horn, Sublette, Platte, Johnson, Crook, Weston and Niobrara (208,579 people in 2020). SWEETWATER: only the City of Green River's \"Voting_precinct\" layer (owner cityofgreenriver, edited 2023-01-12) of the city's own precincts, not read. LINCOLN: \"PrecinctRoads\" (Lincoln County, WY) holds no precinct polygons. WESTON: \"WestonViewer_Voting\" (owner maxmasters_crook) has 10 county voting districts last edited 2016-05-25, not read. CAMPBELL is drawn from the county's Beacon layer; the City of Gillette's AAVotingWardAndPrecinctMS (gisportal.gillettewy.gov) was not read, because GET of its robots.txt with the districtry-research token was reset by the server three times, which reads as disallow. Counties' own websites were not searched for the 13, and no county clerk was asked. NOT YET ASKED, and no ask is drafted."
       }
   ]
 }

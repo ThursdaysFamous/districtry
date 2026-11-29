@@ -4318,7 +4318,10 @@ ANSWERS = {
             "school district (W.S. 21-6-215(b)); a trustee residence area only "
             "says where a trustee must live, so there is no district a voter "
             "elects a member from."),
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 23 counties
+        # from each county's own layer (wy/scripts/build_wy_precincts.py, since
+        # 2026-11-29); the other 13 publish none found (gap wy-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Wyoming: the
         # Census keeps 1 reservation and 1 off-reservation trust land in

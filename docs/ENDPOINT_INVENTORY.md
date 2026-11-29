@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **371 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 326 are links.
+makes from a link a reader clicks. Of **372 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 327 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -203,7 +203,7 @@ prose.
 | nd | 0 | 15 |
 | ak | 0 | 14 |
 | vt | 0 | 13 |
-| wy | 0 | 15 |
+| wy | 0 | 16 |
 
 ### Where each layer's shapes come from
 
@@ -551,8 +551,8 @@ measured until the next run describes it.
 | nd | 20 | 16 | 0 |
 | ak | 18 | 16 | 0 |
 | vt | 20 | 14 | 0 |
-| wy | 21 | 16 | 0 |
-| **total** | **1563** | **1640** | **12** |
+| wy | 31 | 17 | 0 |
+| **total** | **1573** | **1641** | **12** |
 
 **358 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
