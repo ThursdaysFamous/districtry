@@ -189,9 +189,11 @@ such a city has no seat elected by ward or appears on the map after all.
 """
 
 import argparse
+import contextlib
 import datetime
 import hashlib
 import html
+import io
 import json
 import os
 import re
@@ -219,6 +221,10 @@ RATE_LIMIT_WAIT = 60
 RATE_LIMIT_WAIT_MAX = 180
 TIMEOUT = 60
 TRIES = 2
+# HTTP 429 asks the client to slow down and a 5xx is the server's own failure;
+# neither is an answer about the page, so read_page asks once more
+SERVER_ERROR_WAIT = 20
+LATER_WAIT = 60
 MAX_HOPS = 8
 
 CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
@@ -674,8 +680,12 @@ def page_text(body):
 
 
 QUOTES = {"‘": "'", "’": "'", "ʼ": "'", "`": "'"}
-PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»]")
+# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29).
+PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|]")
 DASH_RE = re.compile(r"[‐-―−]")
+# A dash with a space beside it separates words, where a hyphen inside a name
+# has letters on both sides: Longview's page prints "District 1 -Derrick Conley".
+SPACED_DASH_RE = re.compile(r"(?<=\s)-|-(?=\s)")
 
 
 def norm(text):
@@ -690,6 +700,7 @@ def norm(text):
         text = text.replace(a, b)
     text = DASH_RE.sub("-", text).casefold()
     text = PUNCT_RE.sub(" ", text)
+    text = SPACED_DASH_RE.sub(" ", text)
     return " " + " ".join(text.split()) + " "
 
 
@@ -810,6 +821,9 @@ def page_contacts(body, text=None):
             shown = _visible(m.group(2))
             sent = _sent_to(hrefs[0])
             if sent is not None:
+                # MAILTO_RE stops at a space, and Mansfield's and Weslaco's
+                # links read "mailto: name@..." (2026-11-29)
+                mails |= sent
                 # a link agrees when either reading of its text prints only
                 # addresses it sends to
                 readings = [set(ADDRESS_RE.findall(t.casefold())) for t in shown]
@@ -882,7 +896,8 @@ def contacts_selftest():
         '<p>Ray Moe <a href="mailto:ray.m@example.com"><span class="__cf_email__" '
         'data-cfemail="%s">[email&#160;protected]</span></a></p>'
         '<p><a href="/cdn-cgi/l/email-protection#%s">Email Pat Hoe</a> '
-        '<a href="mailto:%%20Lou.Koe%%40example.com">Email Lou Koe</a></p>'
+        '<a href="mailto:%%20Lou.Koe%%40example.com">Email Lou Koe</a> '
+        '<a href="mailto: Max.Voe@example.com">Email Max Voe</a></p>'
         '<p>Lee Moe 555-555-0106 ext. 12, home 1-555-555-0107, Fax: 555-555-0108</p>'
         '<script>var d = {"email": "dee.loe\\u0040example.com", "phone": "555-555-0109"};</script>'
         % (cf("kim.poe@example.com"), cf("im.poe@example.com"), cf("ray.moe@example.com"),
@@ -900,7 +915,12 @@ def contacts_selftest():
     expect("an extension and a leading 1 are not part of a number",
            {"5555550106", "5555550107"} <= pc["numbers"])
     expect("a mail link's address is proved, case folded and with its escapes read",
-           email_on("jane.doe@example.com", pc) and email_on("lou.koe@example.com", pc))
+           email_on("jane.doe@example.com", pc) and email_on("lou.koe@example.com", pc)
+           and email_on("max.voe@example.com", pc))
+    text = norm("District 1 -Jo Ann Doe| District 2 Sue Gooden-Davis")
+    expect("a pipe or a spaced dash separates words, a hyphen in a name does not",
+           on_page("Jo Ann Doe", text) and on_page("Gooden-Davis", text)
+           and not on_page("Gooden Davis", text))
     expect("a mail link that sends elsewhere is refused, both addresses",
            {"sam.roe@example.com", "sam.r@example.com"} <= pc["bad_mails"])
     expect("a Cloudflare-protected address is decoded",
@@ -954,7 +974,12 @@ def read_page(spec, url):
     """(client, final url, body). Retries once on a network failure, and once
     after waiting on HTTP 429, which asks the client to slow down rather than
     answering the request (Maryville's site answered one read with it on
-    2026-10-16); any other HTTP error is an answer and is not retried."""
+    2026-10-16), or on a server error (HTTP 5xx): Texas's CivicPlus sites
+    answered three to six of about 200 reads with HTTP 500 on each of two
+    builds on 2026-11-29, a different few each time, and served each of them
+    when read again, and Pharr's answered a third build with Cloudflare's 522
+    (its server did not answer Cloudflare). Any other HTTP error is an answer
+    and is not retried."""
     headers = spec.browser.get(url)
     client = "browser" if headers else "token"
     if not headers:
@@ -965,17 +990,19 @@ def read_page(spec, url):
             final, body = get(spec, url, dict(headers))
             return client, final, body
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt + 1 >= TRIES:
+            if not (e.code == 429 or 500 <= e.code <= 599) or attempt + 1 >= TRIES:
                 raise
-            wait = _retry_after(e)
-            print("%s: %s answered HTTP 429 (too many requests); waiting %d s and "
-                  "asking once more" % (spec.label, url, wait), file=sys.stderr)
+            wait = _retry_after(e) if e.code == 429 else SERVER_ERROR_WAIT
+            print("%s: %s answered HTTP %d; waiting %d s and asking once more"
+                  % (spec.label, url, e.code, wait), file=sys.stderr)
             last = e
             time.sleep(wait)
         except (urllib.error.URLError, OSError, RuntimeError) as e:
             last = e
             if attempt + 1 < TRIES:
-                time.sleep(5)
+                # Sherman's and Lancaster's hosts reset a read twice five
+                # seconds apart on 2026-11-29 and served it minutes later
+                time.sleep(SERVER_ERROR_WAIT)
     raise last
 
 
@@ -1008,14 +1035,30 @@ def read_excerpt(spec, url):
 
 
 def read_all(spec, cities, prior):
-    """Read every page. Returns (record pages, problems, carried pages)."""
+    """Read every page. Returns (record pages, problems, carried pages).
+
+    A page that fails for a network or server error is asked for once more
+    after every other page, LATER_WAIT seconds on: Texas's 119 cities lost one
+    to six of about 200 pages that way on each of seven builds on 2026-11-29,
+    a different few each time, and each was served when read again minutes
+    later. So is a page whose host's robots.txt could not be read (Baytown's
+    and Burleson's timed out three times on one build and served it minutes
+    later): robots.txt is read again first, so a host that disallows the page
+    refuses it again and nothing is fetched past a refusal."""
     pages = pages_of(cities)
     out, problems, carried = {}, [], []
     today = datetime.date.today().isoformat()
     first = True
-    for url, seats in sorted(pages.items()):
+    queue = [(url, seats, False) for url, seats in sorted(pages.items())]
+    waited = False
+    for url, seats, last_try in queue:
         excerpt = url in spec.excerpts
-        if not excerpt:
+        if last_try and not waited:
+            print("%s: asking once more for %d page(s) that could not be read, after %d s"
+                  % (spec.label, sum(1 for q in queue if q[2]), LATER_WAIT), file=sys.stderr)
+            time.sleep(LATER_WAIT)
+            waited = True
+        elif not excerpt:
             if not first:
                 time.sleep(PACE_SECONDS)
             first = False
@@ -1027,6 +1070,9 @@ def read_all(spec, cities, prior):
                 client, final, body = read_page(spec, url)
                 read = today
         except SystemExit as e:
+            if not excerpt and not last_try:
+                queue.append((url, seats, True))
+                continue
             entry = (prior or {}).get(url)
             problems.append(("unread", url, "robots.txt refused this client: %s" % e))
             if entry:
@@ -1034,6 +1080,9 @@ def read_all(spec, cities, prior):
                 carried.append(url)
             continue
         except (urllib.error.URLError, OSError, RuntimeError) as e:
+            if not excerpt and not last_try:
+                queue.append((url, seats, True))
+                continue
             entry = (prior or {}).get(url)
             problems.append(("unread", url, "%s: %s" % (type(e).__name__, e)))
             if entry:
@@ -1232,9 +1281,46 @@ def contacts_said(cities):
             % (emails, phones, two))
 
 
+def reread_selftest():
+    """Problems with read_all's second asking, held to three made-up pages: one
+    that fails once and is read the second time, one whose robots.txt fails
+    once, and one that fails both times and is reported. --check runs it;
+    nothing is fetched or slept."""
+    g = globals()
+    saved = {k: g[k] for k in ("read_page", "LATER_WAIT", "PACE_SECONDS")}
+    calls = {}
+
+    def fake(_spec, url):
+        calls[url] = calls.get(url, 0) + 1
+        if url.endswith("/robots") and calls[url] == 1:
+            raise SystemExit(1)
+        if url.endswith("/down") or calls[url] == 1:
+            raise urllib.error.URLError("made up")
+        return "token", url, b"<p>Jo Doe</p>"
+    seat = {"seat": "Mayor", "by": "city", "name": "Jo Doe", "from": "a"}
+    cities = {"1": {"name": "X", "sources": {"a": "https://x.example/flaky", "b": "https://x.example/down",
+                                             "c": "https://x.example/robots"},
+                    "seats": [seat, dict(seat, **{"from": "b"}), dict(seat, **{"from": "c"})]}}
+    g.update(read_page=fake, LATER_WAIT=0, PACE_SECONDS=0)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            out, problems, _carried = read_all(
+                argparse.Namespace(excerpts={}, readers={}, label="selftest"), cities, {})
+    finally:
+        g.update(saved)
+    if sorted(out) != ["https://x.example/flaky", "https://x.example/robots"] or calls != {
+            "https://x.example/flaky": 2, "https://x.example/down": 2,
+            "https://x.example/robots": 2} \
+            or [k for k, _u, _m in problems] != ["unread"]:
+        return ["read_all's second asking: read %s after %r, reported %r"
+                % (sorted(out), calls, problems)]
+    return []
+
+
 def run_check(spec):
     cities = load_seats(spec)
-    problems = contacts_selftest() + check_seats(spec, cities) + check_contacts(spec, cities)
+    problems = (contacts_selftest() + reread_selftest() + check_seats(spec, cities)
+                + check_contacts(spec, cities))
     report(spec, problems, "--check")
     pages = load_record(spec)
     problems = check_record(spec, cities, pages)

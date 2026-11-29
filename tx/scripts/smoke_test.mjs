@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "tx-senate", "tx-house", "tx-court-of-app
 const EXPECT_DISTRICT = { "county": "Travis County", "us-house": "37", "tx-senate": "14", "tx-house": "49", "tx-court-of-appeals": "3rd Court of Appeals District" };
 const NEGATIVE_POINT = "28.50000,-101.50000"; // The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Texas";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "TexasExplorer";
@@ -839,15 +839,17 @@ try {
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "4805000", NAME: "Austin city", BASENAME: "Austin", STATE: "48", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Austin city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL],
+        // Lockhart and Woodloch are under 25,000, so the card names nobody
+        // (section 12 holds the 119 that it names)
+        props: { GEOID: "4843240", NAME: "Lockhart city", BASENAME: "Lockhart", STATE: "48", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Lockhart city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city is not one of them/],
         reject: [/inactive government/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "4880144", NAME: "Woodloch town", BASENAME: "Woodloch", STATE: "48", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Woodloch town/, /Incorporated town — a general-purpose local government/, LOCAL],
+        want: [/Woodloch town/, /Incorporated town — a general-purpose local government/, LOCAL, /this town is not one of them/],
         reject: [/Incorporated city/]
       },
       {
@@ -1380,6 +1382,108 @@ try {
         !card.error && names.every((n) => n && text.includes(n)) && missing.length === 0 &&
           leaked.length === 0 && /Where the names come from/.test(text),
         `missing=${missing} leaked=${leaked} ${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+  // 12. THE 119 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR
+  //     AND COUNCIL, AND 45 CITIES' DISTRICTS ARE DRAWN (tx-city-councils.json
+  //     and tx-city-wards.json, since 2026-11-29). The district at each point
+  //     and every name are read from the shipped files, so the fixture moves
+  //     with a rebuild. Each city point is the Census's internal point of the
+  //     place (TIGERweb, read 2026-11-29) or a point
+  //     tx/scripts/build_tx_city_wards.py holds inside a district.
+  //       - The City card at the State Capitol names Austin's mayor and ten
+  //         district members and says the City Council District layer draws
+  //         its districts; in Plano it names all 8, elected by the whole city;
+  //         in Wichita Falls it names all 7, says this app does not draw its
+  //         districts and that the page was read once by hand; in College
+  //         Station it names 6 and says one seat is not named.
+  //       - The district card names the district's own members alone and
+  //         says the City card names the mayor; in Victoria, where a district
+  //         and a super district hold the point, it names both members.
+  //       - In Plano, Richardson and Mesquite no district is drawn, and the
+  //         card says how many cities it draws.
+  {
+    const wards = shipped("tx-city-wards.json");
+    const councils = shipped("tx-city-councils.json");
+    const PLANO = "33.05077,-96.74794";
+    const WICHITA_FALLS = "33.90665,-98.52585";
+    const COLLEGE_STATION = "30.58516,-96.29636";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "4805000", word: "Austin", count: 11,
+        want: [/The City Council District layer draws Austin's districts/, /elected by District/],
+        reject: [/read once by hand/, /does not draw/, /Seats not named/, /Not named here/] },
+      { point: PLANO, geoid: "4858016", word: "Plano", count: 8,
+        want: [/elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: WICHITA_FALLS, geoid: "4879000", word: "Wichita Falls", count: 7,
+        want: [/This app does not draw Wichita Falls's districts/, /read once by hand in a web browser/],
+        reject: [/City Council District layer draws/, /Not named here/] },
+      { point: COLLEGE_STATION, geoid: "4815976", word: "College Station", count: 6,
+        want: [/Seats not named/, /That is 1 of the 7 seats/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const MAYOR = "The mayor. The City card names the mayor.";
+    const cases = [
+      { point: "29.63765,-95.45922", geoid: "4835000", labels: ["District K"], word: "Houston", members: 1 },
+      { point: "30.35630,-97.77793", geoid: "4805000", labels: ["District 10"], word: "Austin", members: 1 },
+      { point: "32.66792,-96.90849", geoid: "4821628", labels: ["District 5"], word: "Duncanville", members: 1 },
+      { point: "28.83885,-96.96975", geoid: "4875428", labels: ["District 4", "Super District 6"], word: "Victoria", members: 2 }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const units = hits.map((h) => String(h.ward));
+      const mine = rec.seats.filter((s) => s.byWard && units.includes(String(s.ward)));
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && units.includes(String(s.ward))) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      const unit = hits[0] || {};
+      check(`the City Council District card in ${c.word} names ${c.labels.join(" and ")} and their own members alone`,
+        !info.error && hits.length === c.labels.length &&
+          c.labels.every((l) => hits.some((h) => h.label === l) && text.includes(l)) &&
+          hits.every((h) => h.geoid === c.geoid) &&
+          mine.length === c.members && own.length === c.members &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(MAYOR) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `units=${units} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [
+      ["Plano, which elects every place at large", PLANO],
+      ["Richardson, whose places the whole city elects", "32.97229,-96.70807"],
+      ["Mesquite, whose districts are not drawn", "32.75955,-96.58416"]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says how many cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /45 Texas cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
       await context.close();
     }
   }

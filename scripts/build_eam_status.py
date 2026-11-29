@@ -3004,8 +3004,11 @@ ANSWERS = {
         # has a page, so those counties count and the rest do not.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # The 119 cities and towns of 25,000 or more name their mayor and
+        # council (tx/scripts/build_tx_city_councils.py, since 2026-11-29), and
+        # the City Council District layer draws the districts of 45 of the 63
+        # whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         "school-district-boundaries": answers(
             "school-district-unified", "school-district-elementary",
             "school-district-secondary"),
@@ -4472,6 +4475,11 @@ CITY_ROSTERS = {
     # Ocala's, Palm Bay's, Plantation's, Sunrise's, Venice's, Wellington's and
     # Weston's pages read once by hand.
     "fl": [("fl/data/app/fl-city-councils.json", "geoid7")],
+    # Each city's or town's own pages, read for the 119 of 25,000 or more and
+    # proved on every build (tx/scripts/build_tx_city_councils.py,
+    # 2026-11-29); 24 cities' pages read once by hand, Plano's and
+    # Pflugerville's through the CivicPlus feed each page reads.
+    "tx": [("tx/data/app/tx-city-councils.json", "geoid7")],
     # Every Pennsylvania municipality's mayor and governing body, keyed by
     # Census county subdivision. A city's or borough's Census place code is its
     # subdivision code ("42" and the last five digits), so the one file answers
@@ -5382,6 +5390,33 @@ WARD_MAPS = {
                        "and the whole city elect in the general election",
             "1276600": "West Palm Beach's page says commissioners are elected in city-wide "
                        "elections, one for each district"}),
+    # Forty-five of the sixty-three Texas cities at the floor whose seats a
+    # district's own voters elect are drawn from the map each city, or its
+    # county, publishes (tx/scripts/build_tx_city_wards.py, 2026-11-29); the
+    # other eighteen publish none this project can read (UNDRAWN in
+    # tx/scripts/build_tx_city_councils.py). Plano, Richardson and the others
+    # that tie a seat to a place the whole city elects label their seats
+    # "Place", which the sweep does not read as a district.
+    "tx": dict(
+        drawn={"4804000", "4805000", "4805372", "4806128", "4807000", "4810912",
+               "4814920", "4817000", "4819000", "4821628", "4824000", "4825452",
+               "4827000", "4828068", "4829000", "4829336", "4830464", "4830920",
+               "4832372", "4835000", "4837000", "4839952", "4841212", "4841440",
+               "4841464", "4845000", "4845744", "4848072", "4850256", "4850820",
+               "4853388", "4858820", "4863284", "4864472", "4865000", "4866644",
+               "4868636", "4870808", "4872176", "4872368", "4872392", "4872530",
+               "4874144", "4875428", "4877272"},
+        drawn_file=("tx/data/app/tx-city-wards.json", "geoid"),
+        # Balch Springs, Cibolo, Greenville and The Colony label the seats
+        # their districts elect "Place", and Corsicana labels them "Precinct",
+        # so the sweep cannot find them and they are declared.
+        declared={"4805372", "4814920", "4817060", "4830920", "4872530"},
+        owed={"4802272": "Alvin", "4808236": "Big Spring", "4810768": "Brownsville",
+              "4815364": "Cleburne", "4817060": "Corsicana", "4819792": "Del Rio",
+              "4819972": "Denton", "4835528": "Huntsville", "4839148": "Killeen",
+              "4843012": "Little Elm", "4843888": "Longview", "4845072": "Lufkin",
+              "4845384": "McAllen", "4847892": "Mesquite", "4848804": "Missouri City",
+              "4856000": "Pasadena", "4876000": "Waco", "4879000": "Wichita Falls"}),
 }
 
 

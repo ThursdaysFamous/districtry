@@ -1,20 +1,20 @@
 name: Watch city council pages
 
-# The mayors and councils of the 508 cities above 25,000 people in Alabama,
+# The mayors and councils of the 627 cities above 25,000 people in Alabama,
 # Alaska, Arizona, Arkansas, Colorado, Florida, Idaho, Kansas, Maine, Maryland, Missouri,
 # Montana, Nebraska, Nevada, New Mexico, North Carolina, North Dakota,
-# Oklahoma, South Carolina, South Dakota, Tennessee, Utah, Vermont, Washington and Wyoming are written down by hand from each city's own pages, because no state office in any of the twenty-five publishes who
+# Oklahoma, South Carolina, South Dakota, Tennessee, Texas, Utah, Vermont, Washington and Wyoming are written down by hand from each city's own pages, because no state office in any of the twenty-six publishes who
 # sits on a city council (Alaska's list predates its October 2026 elections)
 # and each city publishes its own council its own way
 # (scripts/city_councils.py says why a person reads the pages rather than a
-# parser per city). This job re-reads every page the twenty-five seats files cite,
+# parser per city). This job re-reads every page the twenty-six seats files cite,
 # once a week, and checks that every name, and every e-mail address
 # and number written against a member, is still on the page its seat cites.
 # Adam chose weekly over quarterly on 2026-10-16. Kansas, Nebraska, North
 # Dakota and South Dakota joined on 2026-11-27, and Alaska, Vermont, Maine,
 # Wyoming, Montana, Nevada, New Mexico, Maryland, Idaho, Alabama, Missouri,
-# Colorado, Utah, Washington and Arizona on 2026-11-28, and Florida on
-# 2026-11-29; a
+# Colorado, Utah, Washington and Arizona on 2026-11-28, and Florida and Texas
+# on 2026-11-29; a
 # page of theirs that was read once by hand in Adam's Chrome, or rendered
 # once, is not re-read here, and
 # each state's WATCH.md carries its re-read.
@@ -52,6 +52,7 @@ name: Watch city council pages
 #   sd/data/app/sd-city-councils.json
 #   tn/data/app/tn-city-councils.json
 #   tn/data/app/tn-special-school-boards.json
+#   tx/data/app/tx-city-councils.json
 #   ut/data/app/ut-city-councils.json
 #   vt/data/app/vt-city-councils.json
 #   wa/data/app/wa-city-councils.json
@@ -209,6 +210,9 @@ jobs:
             echo
             echo "### Florida"
             python3 fl/scripts/build_fl_city_councils.py --watch 2>&1 || code=1
+            echo
+            echo "### Texas"
+            python3 tx/scripts/build_tx_city_councils.py --watch 2>&1 || code=1
             echo
             echo "### Pennsylvania county boards"
             python3 pa/scripts/build_pa_county_commissioners.py --watch 2>&1 || code=1

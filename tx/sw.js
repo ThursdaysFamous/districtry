@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-tx-shell-v4";
+const CACHE_NAME = "districtry-tx-shell-v5";
 
 const SHELL_URLS = [
   "./",
@@ -52,6 +52,7 @@ const GEOMETRY_URLS = [
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
   "./data/app/tx-judicial-districts.json",
+  "./data/app/tx-city-wards.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -63,6 +64,7 @@ const ROSTER_URLS = [
   "./data/app/tx-house-members.json",
   "./data/app/tx-county-officials.json",
   "./data/app/tx-county-commissioners.json",
+  "./data/app/tx-city-councils.json",
   "./data/app/tribal-councils.json",
   "./data/app/coverage-gaps.json",
   "./data/app/statewide-officials.json",

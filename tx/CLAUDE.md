@@ -20,10 +20,13 @@ the coverage wash covers), **U.S. House** (38 districts, TIGERweb geometry joine
 public-domain unitedstates/congress-legislators roster), **Texas Senate** and **Texas House**
 (31 and 150 districts, TIGERweb's 2026 state legislative districts joined to each chamber's own
 member list), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village**
-(`municipality`, 1,230 incorporated places), the three **School District** tilings and **ZIP
+(`municipality`, 1,230 incorporated places, its card naming the mayor and council of the 119 of
+25,000 people or more), the three **School District** tilings and **ZIP
 Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire &
-EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's
-tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page).
+EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's
+tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page)
+and **City Council District** (`city-ward`, 267 districts in 45 of the 119 cities, each from a
+map the city or its county publishes, joined to the City card's roster).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -137,15 +140,43 @@ fails so the miss is seen. A seat the county's page lists as vacant ships as `va
 name and the card reads "Vacant" under it (Jeff Davis County's precinct 4, read 2026-11-17, on Adam's
 rule of 2026-11-16 that a seat a government source shows vacant is shown); the builder refuses a page
 naming fewer than two of the four. No commissioner precinct is drawn, so the card names all four and
-says it cannot say which represents the point. No other county officer and no municipal
-official is named yet, and the cards say so. Recorded as gaps `tx-county-officials` and
-`tx-municipal-officeholders`. **Each county whose commissioners are read has a page of its own
+says it cannot say which represents the point. No other county officer is named yet, and the
+cards say so. Recorded as gap `tx-county-officials`. **Each county whose commissioners are read has a page of its own
 since 2026-11-17** (Adam's "merge" of that day): `tx/county-commissioner/<county>.html`, 237 pages
 from `scripts/build_county_pages.py`, naming the county judge as a section above the four
 precincts. A county whose commissioners are not read has no page, because a page naming one member
 of a five-member court answers nobody searching for that court; its County card still names the
 judge. Uvalde's page says the courts office's directory names no judge there. Both weekly jobs
 regenerate the pages.
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 119 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE,
+AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF 45** (since 2026-11-29). No state office
+lists any city's officials, so each city's own pages are written down in
+`tx/data/source/tx-city-council-seats.json` and proved against those pages on every build by
+`tx/scripts/build_tx_city_councils.py` through `scripts/city_councils.py`: 864 seats, shipped
+network-first as `tx-city-councils.json`. Every seat says whether its district's voters or the whole
+city elect it, from the city's own page or its charter (charters on library.municode.com were read
+once by hand and the words relied on are kept in `tx/data/source/councils/charters/`). Sixty-three
+cities elect members by district; Plano, Richardson and others tie each seat to a place or district
+that the whole city elects, so their districts are not drawn; the rest elect at large. The sites of
+Beaumont, Brownsville, Carrollton, Cedar Park, Cleburne, Del Rio, Denton, Euless, Hurst, Hutto,
+Keller, Laredo, League City, Leander, Lewisville, Lubbock, McKinney, New Braunfels, North Richland
+Hills, Pearland, Richardson, Rockwall, Wichita Falls and Wylie refuse this project's reader, so their
+pages were read once by hand in Adam's Chrome and are kept as dated excerpts in
+`tx/data/source/councils/`; Plano's and Pflugerville's pages are read through the CivicPlus feed each
+fills itself in from. The printed addresses of San Angelo's Harry Thomas, Weslaco's Josh Pedraza and Pete
+Garcia Jr., Lancaster's Betty Gooden-Davis, Irving's District 4 and Socorro's Districts 2 to 4 are
+left off because a mail link beside each sends somewhere else or nowhere (the builder's docstring
+says how for each). `tx/scripts/build_tx_city_wards.py` through `scripts/city_ward_maps.py`
+builds `tx-city-wards.json` (267 districts in 45 cities, Victoria's two super districts among them),
+each from the city's own map or its county's (Dallas County's for Duncanville, Farmers Branch, Irving
+and Lancaster, Bell County's for Temple), checked against the Census outline of the city and the
+2020 blocks (the builder's docstring records each map's spread; Greenville's 45.8%, La Porte's,
+Seguin's and Balch Springs's above 15%). Eighteen cities elect by district and publish no map this
+project can read, so they are not drawn (`UNDRAWN` in the council builder) and their cards say so.
+`watch-city-council-pages.yml` re-reads the pages weekly; `WATCH.md` carries the hand-read pages,
+the cities whose 2026 winners take office in December 2026 or January 2027, and the district maps.
+The rest of Texas's cities, towns and villages stay in gap `tx-municipal-officeholders`.
 
 **THE CENSUS COUNTY DIVISION LAYER DRAWS ALL 862 OF TEXAS'S COUNTY SUBDIVISIONS, AND THE CARD SAYS
 THEY GOVERN NOBODY** (`county-subdivision`, since 2026-11-27, under the County layer, the done
@@ -214,7 +245,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Texas (`texas`) — https://districtry.com/tx/
 - Geocoders: address Photon (Texas-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Texas-bounded, serial >=1s queue)
 - Ground truth: 30.27467,-97.74035 (Texas State Capitol, 1100 Congress Avenue, Austin, Travis County) → county Travis County; us-house 37; tx-senate 14; tx-house 49; tx-court-of-appeals 3rd Court of Appeals District. Negative point 28.50000,-101.50000 (The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
+- Layers: 16 registered (political 6, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
 - Scheduled workflows: `update-tx-congress-roster.yml` (Mon 20:33 UTC); `update-tx-legislature-roster.yml` (Tue 20:33 UTC); `update-tx-county-officials.yml` (Wed 20:33 UTC); `update-tx-county-commissioners.yml` (Thu 20:33 UTC); `tx-validate-sources.yml` (1st of month 22:23 UTC).
 - Source registry: `tx/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -270,7 +301,8 @@ and this instance's own module code, between the `chamber-factory` and `hover-ex
 A layer module is registered via `registerLayer({ id, group, label, overlay, query, render })`;
 the three chamber layers use the fenced factory helper `registerIlgaChamber` (which renders a
 vacancy record as a vacant seat with its reason and source), the County and municipality cards
-are bespoke `registerLayer` blocks, the school layer `registerPolygonLayer`, and the three
+are bespoke `registerLayer` blocks, the City Council District layer the engine's
+`registerCityWardLayer`, the school layer `registerPolygonLayer`, and the three
 nearest-N layers `registerNearestPointLayer`. Two invariants pervade the code: the
 **stale-async guard** (`if (seq !== state.sequence) return;` after every await) and **per-layer
 failure isolation** (a layer's failure shows a Retry inside its own card, never breaks the
@@ -280,8 +312,9 @@ others).
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district number + the chamber's own member list on a roster miss, and a vacant
 seat says it is vacant; the County card names the county judge, names the four commissioners
-where the county's own website is read and says they are not named elsewhere, and the municipality and school district cards carry no roster and **say so on the
-card**. External strings always render through `sanitize()`/`textContent`.
+where the county's own website is read and says they are not named elsewhere, and the school
+district card carries no roster, nor does the municipality card outside the 119 cities and towns of
+25,000 or more, and each **says so on the card**. External strings always render through `sanitize()`/`textContent`.
 Roster refreshes always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline
@@ -304,6 +337,10 @@ Clerk's vacancy list) and `tx-{senate,house}-members.json`
 `tx-county-commissioners.json` (`tx/scripts/build_tx_county_commissioners.py`, from each listed
 county's own website) —
 count-guarded, refreshed weekly by CI as reviewed PRs. `scripts/validate_chamber_rosters.py` holds both chamber files to one record per seat.
+`tx-city-councils.json` (`tx/scripts/build_tx_city_councils.py`) is kept by hand from each city's
+own pages and proved against them on every build; the weekly job re-reads the pages and reports a
+change rather than rebuilding. `tx-city-wards.json` (`tx/scripts/build_tx_city_wards.py`) is
+re-read quarterly by hand (`WATCH.md`).
 
 robots.txt is read before the first fetch through `scripts/robots_policy.py`, with the same client
 the fetches send, and a stated Crawl-delay is honoured.
