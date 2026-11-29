@@ -4676,8 +4676,9 @@ function initMontanaExplorer() {
   var LAYER_CODES = { "us-house": "us", "mt-judicial-district": "mtj", "mt-senate": "mts",
     "county": "co", "mt-house": "mth", "school-district-secondary": "sh",
     "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4685,7 +4686,8 @@ function initMontanaExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["mt-senate"],
     "state-house": ["mt-house"], "trial-court-district": ["mt-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
@@ -4710,7 +4712,7 @@ function initMontanaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "mt-senate-districts.json", "mt-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json" ];
+    "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json", "mt-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11616,6 +11618,7 @@ function initMontanaExplorer() {
     "school-district-elementary", // 233 elementary districts, about 1,066 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "zip-code",          // 373 ZIP Code Tabulation Areas that reach into Montana (476 in the app's bounding box), about 1,011 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 194 census county divisions, about 1,943 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 728 precincts in all 56 counties, pre-built from the state's precinct layer — 522.64 km2 mean area (median 87.18), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 1,943 km2 of land), and ranked above City, so a city and its council districts draw on top
     "municipality",      // 127 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, ranked just after City or Town, which they divide, so a ward draws on top of its city
     "tribal-government", // Tribal land — Montana has 14 pieces, 7 reservations and 7 pieces of off-reservation trust land, held by eight nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Crow Reservation (9,262.3 km², Big Horn and Yellowstone counties), the Fort Peck Indian Reservation (8,551.9 km²), the Blackfeet Indian Reservation (6,214.1 km²), the Flathead Reservation (5,329.7 km²), the Fort Belknap Reservation (2,520.5 km²) and the Northern Cheyenne Indian Reservation (1,805.5 km²); the smallest is the Blackfeet trust land (0.300 km²). Two pieces cross the state line and are drawn whole: the Northern Cheyenne trust land (89.8% in Montana) and the Turtle Mountain Off-Reservation Trust Land (232.4 km² in Montana, 53.4% of it), whose nation is seated in North Dakota. The Census draws tribal districts on the Flathead, Fort Peck, Northern Cheyenne and Fort Belknap land. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -17806,6 +17809,92 @@ function initMontanaExplorer() {
     }
   });
 
+  /* ---------- 7a2. Voting Precinct — the counties' precincts, from the State Library ----------
+   * Montana's 728 precincts in all 56 counties, from the Voting Precincts
+   * layer of the Montana Spatial Data Infrastructure, which the Montana State
+   * Library keeps from each county's precinct map. Pre-built by
+   * mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py
+   * (data/app/mt-precincts.json, same-origin), so a click is answered in the
+   * browser and no point is sent anywhere.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Each county names its
+   * precincts its own way ("PRECINCT #15", "77A", "TROY SOUTH 8"), and the
+   * card prints the name the Secretary of State uses, with the date the
+   * state's copy of that precinct was last updated, because 22 counties had
+   * not sent the state a map redrawn after the 2023 legislative districts.
+   * ---------- */
+  var loadMtPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-precincts.json", {}, 2);
+  });
+
+  var MT_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // A county's name that already says precinct ("PRECINCT #15", "PCT 11",
+  // "PREC_9.1") is printed alone; any other gets the word in front.
+  function mtPrecinctTitle(name) {
+    if (name == null || String(name) === "") return null;
+    name = String(name);
+    return /(^|[^A-Z])(PRECINCT|PREC|PCT)([^A-Z]|$)/i.test(name) ? name : "Precinct " + name;
+  }
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting Precinct",
+    overlay: {
+      load: loadMtPrecincts,
+      // the finest tiling on this map: a light stroke, so it reads under the
+      // broader boundaries rather than competing with them
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      return mtPrecinctTitle((feature.properties || {}).name);
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMtPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return {
+          seq: seq,
+          name: text(props.name),
+          updated: text(props.updated),
+          county: text(props.county)
+        };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: mtPrecinctTitle(result.name) || "Unknown precinct",
+        note: result.county
+      }));
+      var rows = [{ label: "Who it elects", value: MT_PRECINCT_ELECTS }];
+      rows.push({
+        label: "The state's copy",
+        value: result.updated
+          ? "The Montana State Library's map was last updated for this precinct on " +
+            statewideDate(result.updated) + "."
+          : "The state's map gives no date for this precinct."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The state's lines are drawn here to within 4 metres. For a definitive " +
+          "answer, ask your county election office."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "Find where to vote",
+        url: "https://voterportal.mt.gov/WhereToVote.aspx"
+      };
+    }
+  });
+
   /* ---------- 7b. Judicial District — Montana's judicial districts, whole counties ----------
    * 22 judicial districts of whole counties, dissolved from this app's own
    * county
@@ -19823,7 +19912,7 @@ function initMontanaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "mt-senate", "mt-house", "mt-judicial-district",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20349,13 +20438,13 @@ function initMontanaExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D",
-    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
-    "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
+    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

@@ -324,10 +324,28 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 9,
+      "rank_note": "2,040 precincts in the 23 counties and Baltimore City, pre-built from the state's precinct layer — 13.39 km2 mean area (median 2.54), measured 2026-11-29 on the drawn file: smaller on average than an election district (about 87 km2 of land), and ranked above City, so a city and its council districts draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, its county and, where the county numbers its precincts that way, its election district.",
+        "boundary": [
+          {
+            "label": "Maryland Department of Planning — Maryland Precincts 2026, the precinct maps the State Board of Elections collected from each county and Baltimore City in 2026, put into one layer on MD iMAP (last updated 13 July 2026); 2,040 precincts, pre-built for the state by md/scripts/build_md_precincts.py and shipped with the app. Each record gives the date the Department received the county's map, which the card prints. Neighbouring counties' maps overlap along 211 pairs of precincts (12.42 km2, most of it between Allegany and Garrett), and each overlap is given to the precinct whose county the Census draws there. No licence is named.",
+            "url": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Maryland — statewide."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "157 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city, town or village containing the point, or that the point is outside every one.",
@@ -345,7 +363,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "the council districts of Baltimore (14), Bowie (4), College Park (4) and Salisbury (5) and the wards of Annapolis (8) and Laurel (2), ranked just after City, Town or Village, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The Baltimore, Bowie, College Park or Salisbury council district or the Annapolis or Laurel ward containing the point, and the members its voters elect.",
@@ -383,7 +401,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -401,7 +419,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -419,7 +437,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -459,7 +477,10 @@
     },
     {
       "layer": "md-appellate-circuit",
-      "expected": "5th Appellate Judicial Circuit"
+      "expected": "5th Appellate Judicial Circuit"    },
+    {
+      "layer": "voting-precinct",
+      "expected": "Precinct 06-001"
     }
   ],
   "negative_point": {
@@ -520,6 +541,12 @@
         "min_features": 37,
         "max_features": 37,
         "note": "The council districts of Baltimore (14), Bowie (4), College Park (4) and Salisbury (5) and the wards of Annapolis (8) and Laurel (2), pre-built by md/scripts/build_md_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "md-precincts.json",
+        "min_features": 2040,
+        "max_features": 2040,
+        "note": "Every Maryland precinct, pre-built by md/scripts/build_md_precincts.py through scripts/statewide_precincts.py from the Department of Planning's Maryland Precincts 2026 layer (Douglas-Peucker at 4 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,040 count on the fetch and the drawn file). 7.6 MB, 1.92 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -561,7 +588,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-md-shell-v2",
+    "cache_name": "districtry-md-shell-v3",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

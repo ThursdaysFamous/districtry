@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 8
 EXPECT_LAYER_IDS = [
     "us-house", "wa-superior-court", "county", "wa-senate", "wa-house",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (50, 50),  # Washington's tribal land (scripts/build_tribal_areas.py) — 28 reservations and 22 pieces of off-reservation trust land, held by 29 nations, one of them the Washington part of a trust land whose nation is seated in Oregon. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "wa-judicial-districts.json": (32, 32),  # The 32 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in wa/data/source/courts/wa-courts.txt.
     "wa-city-wards.json": (39, 39),  # The council districts and wards of eight cities (39 in all), pre-built by wa/scripts/build_wa_city_wards.py through scripts/city_ward_maps.py from the map each one, or the county that runs its elections, publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "wa-precincts.json": (8117, 8117),  # Every Washington precinct with a shape, pre-built by wa/scripts/build_wa_precincts.py through scripts/statewide_precincts.py from the Secretary of State's statewide precinct file for the 2026 general election (Douglas-Peucker at 8 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped, 4 m measuring 2.90 MB; overlaps between counties' drawings resolved and the strips simplifying left trimmed; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 8,117 count, after Pierce County's 31-924, which the file carries with no shape, is left out and Whatcom's 239, two records, is joined). 10.6 MB, 2.35 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

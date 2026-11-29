@@ -98,6 +98,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "wa-precincts.json",
+        "source_url": "https://www.sos.wa.gov/sites/default/files/2026-10/Statewide_Precincts_2026General_0.zip",
+        "note": "Every Washington precinct with a shape, from the Secretary of State's statewide precinct file for the 2026 general election on the Precinct Shapefiles page; pre-built by wa/scripts/build_wa_precincts.py through scripts/statewide_precincts.py, whose --watch reads the listing and the file and compares them with the fingerprint recorded when the shipped file was built (quarterly row in wa/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

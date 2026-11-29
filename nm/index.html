@@ -4675,8 +4675,9 @@ function initNewMexicoExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "nm-judicial-district": "nmj", "county": "co",
     "nm-senate": "nms", "nm-house": "nmh", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4685,8 @@ function initNewMexicoExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["nm-senate"],
     "state-house": ["nm-house"], "trial-court-district": ["nm-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4709,7 @@ function initNewMexicoExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "nm-senate-districts.json", "nm-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "nm-judicial-districts.json", "nm-city-wards.json" ];
+    "tribal-areas.json", "nm-judicial-districts.json", "nm-city-wards.json", "nm-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11611,6 +11613,7 @@ function initNewMexicoExplorer() {
     "school-district-unified", // 89 school districts, drawn from a tile archive mirrored from TIGERweb
     "zip-code",          // 379 ZIP Code Tabulation Areas that reach into New Mexico (474 in the app's bounding box), about 829 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 130 census county divisions, about 2,417 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 2,169 precincts in all 33 counties, pre-built from the Secretary of State's precinct layer — 145.19 km2 mean area (median 1.74), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 2,417 km2 of land), and ranked above City, so a city and its council districts draw on top
     "municipality",      // 105 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the council districts of Albuquerque (9), Rio Rancho (6), Santa Fe (4), Hobbs (6), Clovis (4), Carlsbad (4) and Alamogordo (6) and the wards of Roswell (5), ranked just after City, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — New Mexico has 37 pieces, 24 reservations and 13 pieces of off-reservation trust land, held by 24 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Navajo Nation Reservation (11,376.8 km² in New Mexico, 19.5% of it, mostly San Juan and McKinley counties) and its trust land (4,869.5 km², 99.4% of it), the Jicarilla Apache Nation Reservation (3,418.8 km², Rio Arriba and Sandoval counties), the Laguna Pueblo (1,989.0 km²), the Mescalero Reservation (1,864.2 km², Otero County) and the Zuni Reservation (1,654.8 km², 96.9% of it); the smallest is the Fort Sill Apache Indian Reservation (0.121 km², Luna County). Four pieces cross the state line and are drawn whole: the Navajo Nation's reservation and trust land, the Ute Mountain Reservation and the Zuni Reservation. The Navajo Nation is seated in Arizona, the Ute Mountain Ute Tribe in Colorado and the Fort Sill Apache Tribe in Oklahoma. The Census draws tribal subdivisions on the Navajo Nation alone, 54 chapters on its New Mexico ground. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -17749,6 +17752,77 @@ function initNewMexicoExplorer() {
     }
   });
 
+  /* ---------- 7a2. Voting Precinct — the Secretary of State's precincts ----------
+   * New Mexico's 2,177 precincts in all 33 counties, from the Voting Precinct
+   * layer of the Secretary of State's map of political subdivisions, which
+   * the Earth Data Analysis Center at the University of New Mexico keeps for
+   * the Secretary. Pre-built by nm/scripts/build_nm_precincts.py through
+   * scripts/statewide_precincts.py (data/app/nm-precincts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. The layer gives no date, so
+   * the card says so rather than print one.
+   * ---------- */
+  var loadNmPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-precincts.json", {}, 2);
+  });
+
+  var NM_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting Precinct",
+    overlay: {
+      load: loadNmPrecincts,
+      // the finest tiling on this map: a light stroke, so it reads under the
+      // broader boundaries rather than competing with them
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.name != null && String(p.name) !== "" ? "Precinct " + String(p.name) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadNmPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return { seq: seq, name: text(props.name), county: text(props.county) };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.name ? "Precinct " + result.name : "Unknown precinct",
+        note: result.county
+      }));
+      wrap.appendChild(renderFieldStack([
+        { label: "Who it elects", value: NM_PRECINCT_ELECTS },
+        {
+          label: "The state's copy",
+          value: "From the Secretary of State's map of political subdivisions, which gives no " +
+            "date for its precincts."
+        },
+        {
+          label: "How exact this line is",
+          value: "The state's lines are drawn here to within 8 metres. For a definitive " +
+            "answer, ask your county clerk."
+        }
+      ]));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "Find where to vote",
+        url: "https://voterportal.servis.sos.state.nm.us/WhereToVote.aspx"
+      };
+    }
+  });
+
   /* ---------- 7b. Judicial District — New Mexico's judicial districts, whole counties ----------
    * 13 judicial districts of whole counties, dissolved from this app's own
    * county
@@ -19769,7 +19843,7 @@ function initNewMexicoExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "nm-senate", "nm-house", "nm-judicial-district",
     "school-district-unified", "county", "county-subdivision", "municipality",
-    "city-ward", "zip-code", "tribal-government", "police-station", "fire-station",
+    "city-ward", "voting-precinct", "zip-code", "tribal-government", "police-station", "fire-station",
     "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20295,12 +20369,12 @@ function initNewMexicoExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

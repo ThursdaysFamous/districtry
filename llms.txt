@@ -353,7 +353,7 @@ All 88 counties: cities and villages, school districts, ZIP codes, and the neare
 
 All 39 counties: cities and towns, school districts, ZIP codes, and the nearest police station, fire station and post office — plus Washington's 49 legislative districts, each electing one senator and two representatives, and its U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Washington district lookup](https://districtry.com/wa/): 14 layers, all 39 counties.
+- [Washington district lookup](https://districtry.com/wa/): 15 layers, all 39 counties.
 - [Who is my U.S. representative?](https://districtry.com/wa/congress.html)
 - [Sources & data layers](https://districtry.com/wa/sources.html)
 - [Who is my Washington legislator?](https://districtry.com/wa/state-legislature.html)
@@ -383,7 +383,7 @@ All 64 counties: cities and towns, school districts, ZIP codes, and the nearest 
 
 All 23 counties and Baltimore City: cities, towns and villages, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Maryland Senate, House of Delegates and U.S. House districts, with who holds each seat. County, municipal and school board officials are not named yet, and the Data gaps panel says why.
 
-- [Maryland district lookup](https://districtry.com/md/): 13 layers, all 23 counties and Baltimore City.
+- [Maryland district lookup](https://districtry.com/md/): 14 layers, all 23 counties and Baltimore City.
 - [Who is my U.S. representative?](https://districtry.com/md/congress.html)
 - [Sources & data layers](https://districtry.com/md/sources.html)
 - [Who is my Maryland legislator?](https://districtry.com/md/state-legislature.html)
@@ -423,7 +423,7 @@ All 9 planning regions and 169 towns: unified, elementary and secondary school d
 
 All 29 counties: cities and towns, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Utah Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Utah district lookup](https://districtry.com/ut/): 14 layers, all 29 counties.
+- [Utah district lookup](https://districtry.com/ut/): 15 layers, all 29 counties.
 - [Who is my U.S. representative?](https://districtry.com/ut/congress.html)
 - [Sources & data layers](https://districtry.com/ut/sources.html)
 - [Who is my Utah legislator?](https://districtry.com/ut/state-legislature.html)
@@ -443,7 +443,7 @@ All 105 counties: cities, school districts, ZIP codes, and the nearest police st
 
 All 33 counties: cities, towns and villages, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the New Mexico Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [New Mexico district lookup](https://districtry.com/nm/): 14 layers, all 33 counties.
+- [New Mexico district lookup](https://districtry.com/nm/): 15 layers, all 33 counties.
 - [Who is my U.S. representative?](https://districtry.com/nm/congress.html)
 - [Sources & data layers](https://districtry.com/nm/sources.html)
 - [Who is my New Mexico legislator?](https://districtry.com/nm/state-legislature.html)
@@ -493,7 +493,7 @@ All 16 counties and every city, town, plantation and unorganized territory: unif
 
 All 56 counties: cities and towns, elementary, high school and unified school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Montana Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Montana district lookup](https://districtry.com/mt/): 16 layers, all 56 counties.
+- [Montana district lookup](https://districtry.com/mt/): 17 layers, all 56 counties.
 - [Who is my U.S. representative?](https://districtry.com/mt/congress.html)
 - [Sources & data layers](https://districtry.com/mt/sources.html)
 - [Who is my Montana legislator?](https://districtry.com/mt/state-legislature.html)
@@ -543,7 +543,7 @@ All 53 counties: cities, unified and elementary school districts, ZIP codes, and
 
 All 30 boroughs and census areas: cities, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Alaska Senate and House districts and its at-large U.S. House seat, with who holds each seat. Tribal lands are not drawn yet, and borough, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Alaska district lookup](https://districtry.com/ak/): 13 layers, all 30 boroughs and census areas.
+- [Alaska district lookup](https://districtry.com/ak/): 14 layers, all 30 boroughs and census areas.
 - [Who is my U.S. representative?](https://districtry.com/ak/congress.html)
 - [Sources & data layers](https://districtry.com/ak/sources.html)
 - [Who is my Alaska legislator?](https://districtry.com/ak/state-legislature.html)

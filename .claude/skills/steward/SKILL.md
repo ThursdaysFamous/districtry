@@ -284,14 +284,20 @@ python3 scripts/build_state_courts.py --selftest                     # the share
 python3 scripts/build_state_courts.py --check                        # the same for Kansas, Nebraska, North Dakota, Ohio and South Dakota, and each judge list against its kept excerpt and the drawn districts
 python3 nc/scripts/build_nc_court_districts.py --check              # North Carolina's superior and district court districts against the kept text of G.S. 7A-41 and 7A-133: the parse, the judge counts, each district's area from the county file and the 2010 pieces, the interior points, and a county file that has not moved
 python3 ar/scripts/build_ar_precincts.py --check                     # a statewide precinct layer: hash and per-county counts against its record, each county covered by its own precincts, the card's stated wording
+python3 ak/scripts/build_ak_precincts.py --check                     # the same for Alaska, grouped by House district
 python3 ga/scripts/build_ga_precincts.py --check                     # the same for Georgia, and each precinct's note on what the 2026 ballots say about its county matches the county map check's record
 python3 in/scripts/build_in_precincts.py --check                     # the same for Indiana
 python3 ky/scripts/build_ky_precincts.py --check                     # the same for Kentucky
 python3 la/scripts/build_la_precincts.py --check                     # the same for Louisiana
+python3 md/scripts/build_md_precincts.py --check                     # the same for Maryland, with its overlap counts and its water floors
+python3 mt/scripts/build_mt_precincts.py --check                     # the same for Montana, with its overlap counts and each precinct's own date
 python3 nc/scripts/build_nc_precincts.py --check                     # the same for North Carolina
+python3 nm/scripts/build_nm_precincts.py --check                     # the same for New Mexico, with its overlap counts and Sandoval's joined pieces
 python3 sc/scripts/build_sc_precincts.py --check                     # the same for South Carolina
 python3 tn/scripts/build_tn_precincts.py --check                     # the same for Tennessee
+python3 ut/scripts/build_ut_precincts.py --check                     # the same for Utah, and its overlap counts across and within counties
 python3 va/scripts/build_va_precincts.py --check                     # the same for Virginia
+python3 wa/scripts/build_wa_precincts.py --check                     # the same for Washington, with its overlap counts and the strips it trims
 python3 ar/scripts/build_ar_school_board_districts.py --check        # a published school board map: hash and per-board counts against its record, the builder's test points in the districts it names, the card's stated wording
 python3 in/scripts/build_in_school_board_districts.py --check        # the same for Indiana (Indianapolis Public Schools)
 python3 sc/scripts/build_sc_school_board_districts.py --check        # the same for South Carolina
