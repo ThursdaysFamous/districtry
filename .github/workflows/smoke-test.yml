@@ -167,6 +167,15 @@ jobs:
           python3 scripts/build_tribal_areas.py --check
           python3 scripts/tribal_council_scraper.py --selftest
 
+      # The register of source terms in LICENSE-DATA.md: every file an entry
+      # names must exist, every entry's quote must still be in the file it
+      # cites, and the page's table must match data/licence-register.json.
+      - name: Licence register matches the tree
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/build_licence_register.py --selftest
+          python3 scripts/build_licence_register.py --check
+
       # The Statewide officials card in every live app: each shipped roster
       # must carry the offices its seed lists, the names the seed gives (or
       # none, for an office whose page could not be read), a date each name

@@ -36,7 +36,7 @@ python3 scripts/generate_metro_files.py [--check]
 python3 scripts/compose_app.py [--check]
 ```
 
-`.github/workflows/smoke-test.yml` is the source of truth for the full battery and its order; `.claude/skills/steward/SKILL.md` mirrors it as local commands with the reason for each gate. Enumerate the battery through that skill or `scripts/validate_gate_counts.py`, never a pattern of your own. MEASURED 2026-11-29: a static gate is one NAMED step in the `static` job, which is **163**; counted as script invocations the whole battery is **459 — 405 that need no browser and 54 that boot Chromium** (a smoke test per live instance, two root-page tests and two fleet probes). The steward skill mirrors it EXACTLY as of 2026-11-29, **459 invocations for 459** (`scripts/validate_steward_mirror.py` compares the two). Re-measure after every edit to the battery and every merge into a branch that touches it; never increment a remembered figure. `validate_gate_counts.py` prints the current values when they differ.
+`.github/workflows/smoke-test.yml` is the source of truth for the full battery and its order; `.claude/skills/steward/SKILL.md` mirrors it as local commands with the reason for each gate. Enumerate the battery through that skill or `scripts/validate_gate_counts.py`, never a pattern of your own. MEASURED 2026-11-29 (after the licence register's step): a static gate is one NAMED step in the `static` job, which is **164**; counted as script invocations the whole battery is **461 — 407 that need no browser and 54 that boot Chromium** (a smoke test per live instance, two root-page tests and two fleet probes). The steward skill mirrors it EXACTLY as of 2026-11-29, **461 invocations for 461** (`scripts/validate_steward_mirror.py` compares the two). Re-measure after every edit to the battery and every merge into a branch that touches it; never increment a remembered figure. `validate_gate_counts.py` prints the current values when they differ.
 
 - `smoke_test.mjs` is one end-to-end script, not a framework; there are no individual tests to select.
 - After a failure, re-run only what failed while you fix it.
@@ -66,6 +66,7 @@ All inside each `index.html`, in one IIFE, ES5 style (`var`, `function` expressi
 - **Scraper → builder pairs**: a `*_scraper.py` writes intermediate JSON, a `build_*.py` writes `data/app/*.json` with count guards and refuses to write when too few records resolve. `check_roster_retention.py` fails when a field stops being published.
 - **Roster refreshes never commit to main**: each weekly workflow re-scrapes, rebuilds, validates and opens a pull request as `BOT_PR_TOKEN` (so CI runs on it). The county board jobs share `.github/actions/bot-pr`. If bot PRs stop showing checks, check that token first.
 - The "verified" date lives in each `metro-worksheet.json` as `verified_date`.
+- **Source terms go in the register**: a source that states terms (a credit or notice, free of charge only, or shown on districtry only) gets an entry in `data/licence-register.json` in the change that ships its file; `scripts/build_licence_register.py --check` holds each entry to the tree and writes LICENSE-DATA.md's register from it.
 
 ## Honesty and data rules (non-negotiable)
 
