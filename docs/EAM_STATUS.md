@@ -48,7 +48,7 @@ different thing from one it failed.
 | ar | **EAM·** | 75 | 75/75 | 775 | 737 | all | 22 | all | 13 of 14 levels |
 | az | **EAM·** | 15 | 15/15 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | ca | **--M·** | — | — | 296 | 296 | — | 23 | all | 9 of 14 levels |
-| co | **EAM·** | 64 | 64/64 § | 0 | 0 | by record | 17 | all | 9 of 14 levels |
+| co | **EAM·** | 64 | 64/64 § | 0 | 0 | by record | 18 | all | 10 of 14 levels |
 | ct | **--M·** | — | — | 0 | 0 | — | 13 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 12 | all | 9 of 14 levels |
 | fl | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 20 | all | 10 of 14 levels |
@@ -183,12 +183,11 @@ per county, so each one is named under its state below.
 - **Examined by a statewide record:** `co-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 64 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `co/data/app/co-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `co-city-wards.json`, `co-district-judges.json`, `co-house-districts.json`, `co-judicial-districts.json`, `co-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `co/data/app/population/`, `state-counties.json`
-- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `co-city-wards.json`, `co-district-judges.json`, `co-house-districts.json`, `co-judicial-districts.json`, `co-precincts.json`, `co-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `co/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 64 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 24 of 28 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 4 more name a body elected by ward or district whose wards are not drawn; unanswered: Commerce City city, Englewood city, Northglenn city, Windsor town
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Colorado has no sub-county general-purpose government — outside a city or town the county governs. The 209 sub-county units the Census publishes for Colorado are census county divisions: statistical areas, not governments (measured 2026-11-12).

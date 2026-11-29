@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-co-shell-v3";
+const CACHE_NAME = "districtry-co-shell-v4";
 
 const SHELL_URLS = [
   "./",
@@ -53,6 +53,7 @@ const GEOMETRY_URLS = [
   "./data/app/tribal-areas.json",
   "./data/app/co-judicial-districts.json",
   "./data/app/co-city-wards.json",
+  "./data/app/co-precincts.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI

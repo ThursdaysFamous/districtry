@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "co-judicial-district", "co-senate", "county", "co-house",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (2, 2),  # Colorado's tribal land (scripts/build_tribal_areas.py) — the Southern Ute and Ute Mountain reservations, the second drawn whole into New Mexico and Utah, at the Census's own detail (89 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "co-judicial-districts.json": (23, 23),  # The 23 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in co/data/source/courts/co-courts.txt.
     "co-city-wards.json": (90, 90),  # The council wards and districts of nineteen cities and towns (90 in all), pre-built by co/scripts/build_co_city_wards.py through scripts/city_ward_maps.py from the map each one publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "co-precincts.json": (2222, 2222),  # The precincts of 19 Colorado counties, pre-built by co/scripts/build_co_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 42.6 km2 in all, 22.2 km2 of it Pitkin's; 237 overlaps inside a county resolved and 237 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,222 count). 4.4 MB, 0.99 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

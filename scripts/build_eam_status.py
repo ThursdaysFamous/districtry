@@ -3286,7 +3286,10 @@ ANSWERS = {
         # put such a plan to its voters. No director district is drawn or
         # director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 19 of the 64 counties
+        # from each county's own layer (co/scripts/build_co_precincts.py, since
+        # 2026-11-29); the other 45 publish none found or none this project may read (gap co-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Colorado: the Census keeps two
         # reservations in Colorado (Southern Ute and Ute Mountain),
