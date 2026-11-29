@@ -792,11 +792,13 @@ def card_claims(spec):
     return ("drawn here to within %s metres" % spec.interval,) + spec.card_claims
 
 
-def check_card(spec, what="precinct card"):
+def check_card(spec, what="precinct card", engine_block=None):
     """The sentences the precinct card must carry, looked for in the module
     that loads this builder's file: from the module comment above its loader
-    to the next module's. Returns the problems found. `what` names the card
-    in the messages, for the school board builders that share this."""
+    to the next module's, and in the composed `engine_block` fence of the same
+    file when the card's sentences live in a shared engine block. Returns the
+    problems found. `what` names the card in the messages, for the school
+    board builders that share this."""
     path = os.path.join(spec.instance, "index.html")
     with open(path, encoding="utf-8") as fh:
         html = fh.read()
@@ -809,7 +811,14 @@ def check_card(spec, what="precinct card"):
     end = html.find("/* ----------", at)
     if start < 0 or end < 0:
         return ["%s/index.html: no module comment around the loader of %s" % (spec.tag, ref)]
-    module = re.sub(r'"\s*\+\s*"', "", html[start:end])
+    module = html[start:end]
+    if engine_block:
+        begin = html.find("ENGINE:BEGIN %s ====" % engine_block)
+        stop = html.find("ENGINE:END %s ====" % engine_block)
+        if not 0 <= begin < stop:
+            return ["%s/index.html has no %s engine fence" % (spec.tag, engine_block)]
+        module += html[begin:stop]
+    module = re.sub(r'"\s*\+\s*"', "", module)
     return ["the %s in %s/index.html does not say %r" % (what, spec.tag, claim)
             for claim in card_claims(spec) if claim not in module]
 

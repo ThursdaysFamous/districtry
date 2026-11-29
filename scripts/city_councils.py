@@ -156,7 +156,8 @@ THE FILES:
     election results, a zip of tab-separated files) is turned into text by a
     reader the builder names, and its size and hash are the file's as it was
     downloaded.
-  * the app's file (<tag>/data/app/<out_file>): each city by its Census id,
+  * the app's file (<tag>/data/app/<out_file>), which every app reads through
+    the one shared card, engine/index.html/city-council-cards.txt: each city by its Census id,
     `{name, body, how, read, seats}` (`note`, `page` and `wardWord` where set, and
     `wardsDrawn: false` for a city whose wards elect seats and are not drawn),
     every seat `{seat, name, role, byWard, sourceUrl}` plus `ward` where it has
@@ -1099,7 +1100,7 @@ def app_doc(cities, pages, undrawn=()):
                  "read": min(reads), "seats": []}
         if any(pages[c["sources"][s["from"]]].get("client") == "hand" for s in c["seats"]):
             entry["readByHand"] = True
-        for key in ("note", "page", "wardWord"):
+        for key in ("note", "page", "wardWord", "wardWords"):
             if c.get(key):
                 entry[key] = c[key]
         if geoid in undrawn:

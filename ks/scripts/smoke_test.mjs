@@ -850,8 +850,8 @@ try {
         name: "a seat the city says is to be filled prints as vacant, with who elects it",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2033625", NAME: "Hutchinson city", BASENAME: "Hutchinson", STATE: "20", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Scott Meggers/, /elected to the council by Northeast District/, /Vacant/, /says this seat is to be filled/,
-          /elected by Southwest District/],
+        want: [/Scott Meggers/, /elected to the council by the Northeast District/, /Vacant/, /own page shows this seat as vacant/,
+          /elected by the Southwest District/],
         reject: [/Not named here/]
       },
       {

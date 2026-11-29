@@ -1172,13 +1172,13 @@ try {
     const missing = names.filter((n) => !text.includes(n));
     check(`the Town or City card in Portland names all ${names.length} of its mayor and councilors as the shipped file lists them`,
       !info.error && names.length === 9 && missing.length === 0 && /Portland city/.test(text) &&
-        /How the seats are elected/.test(text) && /Read on 28 November 2026/.test(text) &&
+        /How the seats are elected/.test(text) && /Read on November 28, 2026/.test(text) &&
         /City Council District layer draws Portland's districts/.test(text),
       `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
 
     const cases = [
-      { point: PORTLAND, rec: portland, label: "District 4", word: "Portland", whole: /The mayor and three more councilors/ },
+      { point: PORTLAND, rec: portland, label: "District 4", word: "Portland", whole: /The mayor and three city councilors\./ },
       { point: LEWISTON, rec: councils["2338740"] || { seats: [] }, label: "Ward 2", word: "Lewiston", whole: /Elected by the whole city\s*The mayor\./ }
     ];
     for (const c of cases) {

@@ -1308,7 +1308,7 @@ try {
         !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
           mine.length === c.members && vacant === (c.vacant ? 1 : 0) &&
           own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
-          (!c.vacant || /Vacant[\s\S]*this seat is to be filled/.test(text)) &&
+          (!c.vacant || /Vacant[\s\S]*own page shows this seat as vacant/.test(text)) &&
           /Elected by the whole city\s*The mayor\./.test(text) &&
           !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
         `unit=${unit.label} own=${own} vacant=${vacant} text=${text.slice(0, 200)}`);

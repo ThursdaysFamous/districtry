@@ -1287,7 +1287,7 @@ try {
         reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
           /Which ward/, /Not named here/] },
       { point: BELLEVUE, geoid: "5305210", word: "Bellevue", count: 6,
-        want: [/Vacant/, /the city's own page says this seat is to be filled/],
+        want: [/Vacant/, /Bellevue's own page shows this seat as vacant/],
         reject: [/read once by hand/, /City Council District layer draws/, /does not draw/, /Not named here/] }
     ];
     for (const c of cities) {
@@ -1305,16 +1305,16 @@ try {
       await context.close();
     }
 
-    const MAYOR_AND = (n) => `The mayor and ${n} members at large. The City card names them.`;
+    const MAYOR_AND = (n) => `The mayor and ${n} council members. The City card names them.`;
     const cases = [
-      { point: "47.63020,-122.36361", geoid: "5363000", label: "District 7", word: "Seattle", whole: MAYOR_AND(2) },
-      { point: "47.18859,-122.46300", geoid: "5370000", label: "District 5", word: "Tacoma", whole: MAYOR_AND(3) },
-      { point: "47.90718,-122.21694", geoid: "5322640", label: "District 5", word: "Everett", whole: MAYOR_AND(2) },
-      { point: "46.23627,-119.10700", geoid: "5353545", label: "District 6", word: "Pasco", whole: "One member at large. The City card names that member." },
-      { point: "47.16556,-122.26682", geoid: "5356695", label: "District 3", word: "Puyallup", whole: "One member at large. The City card names that member." },
+      { point: "47.63020,-122.36361", geoid: "5363000", label: "District 7", word: "Seattle", whole: MAYOR_AND("two") },
+      { point: "47.18859,-122.46300", geoid: "5370000", label: "District 5", word: "Tacoma", whole: MAYOR_AND("three") },
+      { point: "47.90718,-122.21694", geoid: "5322640", label: "District 5", word: "Everett", whole: MAYOR_AND("two") },
+      { point: "46.23627,-119.10700", geoid: "5353545", label: "District 6", word: "Pasco", whole: "One council member. The City card names that council member." },
+      { point: "47.16556,-122.26682", geoid: "5356695", label: "District 3", word: "Puyallup", whole: "One council member. The City card names that council member." },
       { point: "47.52897,-122.74112", geoid: "5307695", label: "District 7", word: "Bremerton", whole: "The mayor. The City card names the mayor." },
-      { point: "47.70461,-117.45264", geoid: "5367000", label: "District 3", word: "Spokane", whole: "The mayor and one member at large. The City card names them." },
-      { point: "46.72722,-117.15324", geoid: "5356625", label: "Ward 3", word: "Pullman", whole: "The mayor and one member at large. The City card names them." }
+      { point: "47.70461,-117.45264", geoid: "5367000", label: "District 3", word: "Spokane", whole: "The mayor and the Council President. The City card names them." },
+      { point: "46.72722,-117.15324", geoid: "5356625", label: "Ward 3", word: "Pullman", whole: "The mayor and one council member. The City card names them." }
     ];
     for (const c of cases) {
       const rec = councils[c.geoid] || { seats: [] };

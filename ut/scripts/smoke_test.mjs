@@ -1248,11 +1248,11 @@ try {
 
     const cases = [
       { point: "40.71967,-111.84725", geoid: "4967000", label: "District 7", word: "Salt Lake City", whole: "The mayor. The City card names the mayor." },
-      { point: "40.23806,-111.65780", geoid: "4962470", label: "District 5", word: "Provo", whole: "The mayor and 2 members at large. The City card names them." },
+      { point: "40.23806,-111.65780", geoid: "4962470", label: "District 5", word: "Provo", whole: "The mayor and two council members. The City card names them." },
       { point: "40.64580,-112.00823", geoid: "4940470", label: "District 4", word: "Kearns", whole: "The mayor. The City card names the mayor." },
       { point: "40.69153,-112.06903", geoid: "4947290", label: "District 5", word: "Magna", whole: null },
       { point: "40.60239,-111.79229", geoid: "4916270", label: "District 4", word: "Cottonwood Heights", whole: "The mayor. The City card names the mayor." },
-      { point: "40.69325,-111.89876", geoid: "4971070", label: "District 5", word: "South Salt Lake", whole: "The mayor and 2 members at large. The City card names them." }
+      { point: "40.69325,-111.89876", geoid: "4971070", label: "District 5", word: "South Salt Lake", whole: "The mayor and two council members. The City card names them." }
     ];
     for (const c of cases) {
       const rec = councils[c.geoid] || { seats: [] };

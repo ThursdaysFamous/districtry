@@ -1453,7 +1453,7 @@ try {
         want: [/read once by hand in a web browser/, /Council, At large/],
         reject: [/City Council District layer draws/, /does not draw/, /Not named here/] },
       { point: INDEPENDENCE, geoid: "2935000", word: "Independence city", count: 6,
-        want: [/Vacant/, /the city shows this seat as vacant/, /Councilmember, District 1/,
+        want: [/Vacant/, /Independence's own page shows this seat as vacant/, /Councilmember, District 1/,
           /City Council District layer draws Independence's districts/],
         reject: [/read once by hand/, /does not draw/, /Not named here/] },
       { point: KC, geoid: "2938000", word: "Kansas City city", count: 13,
@@ -1477,9 +1477,9 @@ try {
     }
 
     const cases = [
-      { point: STL, geoid: "2965000", label: "Ward 14", word: "St. Louis", whole: "The mayor and one member elected citywide. The City card names them." },
-      { point: KC, geoid: "2938000", label: "District 6", word: "Kansas City", whole: "The mayor and 6 members elected citywide. The City card names them." },
-      { point: "37.14321,-93.25893", geoid: "2970000", label: "Zone 4", word: "Springfield", whole: "The mayor and 4 members elected citywide. The City card names them." },
+      { point: STL, geoid: "2965000", label: "Ward 14", word: "St. Louis", whole: "The mayor and one alderperson. The City card names them." },
+      { point: KC, geoid: "2938000", label: "District 6", word: "Kansas City", whole: "The mayor and five councilmembers. The City card names them." },
+      { point: "37.14321,-93.25893", geoid: "2970000", label: "Zone 4", word: "Springfield", whole: "The mayor and four council members. The City card names them." },
       { point: "39.21906,-94.40313", geoid: "2942032", label: "Ward 4", word: "Liberty", whole: "The mayor. The City card names the mayor." },
       { point: "38.80475,-90.29141", geoid: "2924778", label: "Ward 9", word: "Florissant", whole: "The mayor. The City card names the mayor." }
     ];
@@ -1487,9 +1487,11 @@ try {
       const rec = councils[c.geoid] || { seats: [] };
       const hits = propsAt(wards, c.point);
       const unit = hits[0] || {};
-      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      // a seat tied to the ward is named on its card, whoever elects it
+      // (Kansas City's at-large member for each district)
+      const mine = rec.seats.filter((s) => s.ward === unit.ward);
       const own = mine.filter((s) => s.name).map((s) => s.name);
-      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.ward !== unit.ward && s.name).map((s) => s.name);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
       const info = await cardText(page, "city-ward");

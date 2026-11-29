@@ -1221,7 +1221,7 @@ try {
       const missing = names.filter((n) => !text.includes(n));
       check(`the City card at ${c.name} names all ${names.length} of its mayor and members as the shipped file lists them`,
         !info.error && names.length === rec.seats.length && names.length > 0 && missing.length === 0 &&
-          /How the seats are elected/i.test(text) && /Read on 28 November 2026/.test(text),
+          /How the seats are elected/i.test(text) && /Read on November 28, 2026/.test(text),
         `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
       await context.close();
     }
@@ -1236,7 +1236,7 @@ try {
       check(`the Anchorage Assembly District card names ${at.label || "?"} and its ${mine.length} members`,
         !info.error && at.label === "Assembly District 4" && mine.length === 2 &&
           mine.every((n) => text.includes(n)) && text.includes(at.label) &&
-          /elected by the whole municipality/.test(text) && /Municipality of Anchorage's own map/.test(text),
+          /Elected by the whole municipality\s*The mayor\./.test(text) && /Municipality of Anchorage's own map/.test(text),
         `ward=${at.label} members=${mine} text=${text.slice(0, 160)}`);
       await context.close();
     }
