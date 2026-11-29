@@ -3394,7 +3394,10 @@ ANSWERS = {
         # districts, one member elected from each. City boards and local acts
         # are not read. No board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 11 of the 67 counties
+        # (al/scripts/build_al_precincts.py, since 2026-11-29); the other 56 publish
+        # none found or readable (gap al-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Alabama: the Census keeps the Poarch Band of
         # Creek Indians' reservation and trust land and one state reservation

@@ -1611,7 +1611,7 @@ jobs:
       - name: NC court districts still match the law they are drawn from
         if: ${{ !cancelled() }}
         run: python3 nc/scripts/build_nc_court_districts.py --check
-      # Twenty-three states' precinct layers are built by scripts/statewide_precincts.py.
+      # Twenty-four states' precinct layers are built by scripts/statewide_precincts.py.
       # --check holds each shipped file to the hash and the precincts per county
       # its builder recorded, checks every precinct names its county as the
       # county file does and every county is covered by its own precincts, and
@@ -1621,6 +1621,7 @@ jobs:
         run: |
           python3 ar/scripts/build_ar_precincts.py --check
           python3 ak/scripts/build_ak_precincts.py --check
+          python3 al/scripts/build_al_precincts.py --check
           python3 az/scripts/build_az_precincts.py --check
           python3 co/scripts/build_co_precincts.py --check
           python3 fl/scripts/build_fl_precincts.py --check

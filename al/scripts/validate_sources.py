@@ -97,6 +97,72 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3",
+        "note": "The Mobile County Commission's layer of the county's voting districts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0",
+        "note": "The City of Madison's layer of Madison County's 2026 precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0",
+        "note": "Baldwin County's precincts as published by Keet Consulting Services, the private firm that keeps the county's voter address files, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0",
+        "note": "Shelby County's layer of its 2026 voter precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1",
+        "note": "The Lee County Commission's layer of the county's voting precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9",
+        "note": "Houston County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0",
+        "note": "Lauderdale County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1",
+        "note": "Elmore County's layer of its voting precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7",
+        "note": "Russell County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7",
+        "note": "Dale County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121",
+        "note": "The Pike County Communications District's layer of the county's precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/4",

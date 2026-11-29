@@ -4675,8 +4675,9 @@ function initAlabamaExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "al-senate": "als", "al-judicial-circuit": "alj",
     "county": "co", "al-house": "alh", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4685,8 @@ function initAlabamaExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["al-senate"],
     "state-house": ["al-house"], "trial-court-district": ["al-judicial-circuit"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4709,7 @@ function initAlabamaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "al-senate-districts.json", "al-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "al-judicial-districts.json", "al-city-wards.json" ];
+    "tribal-areas.json", "al-judicial-districts.json", "al-city-wards.json", "al-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11613,6 +11615,7 @@ function initAlabamaExplorer() {
     "zip-code",          // 658 ZIP Code Tabulation Areas that reach into Alabama (953 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 390 census county divisions, about 336 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "municipality",      // 465 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
+    "voting-precinct",   // 442 precincts in 11 of the 67 counties, pre-built from each county's published precinct layer — 55.07 km2 mean area (median 36.08), measured 2026-11-29 on the drawn file, and ranked above City or Town, so a town and its council districts draw on top
     "city-ward",         // the council districts and wards of fourteen cities, ranked just after City, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Alabama has 3 pieces held by two nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Poarch Creek Reservation (1.079 km², Escambia and Elmore counties) and the Poarch Creek Off-Reservation Trust Land (0.529 km² in Alabama, 98.6% of it, mostly Escambia County, the rest in Florida and drawn whole), both held by the Poarch Band of Creek Indians; and the MOWA Choctaw (state) Reservation (2.694 km², Washington and Mobile counties), held by the MOWA Band of Choctaw Indians, which the State of Alabama recognizes and the United States does not. The Census draws no tribal district on any of it. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16885,6 +16888,123 @@ function initAlabamaExplorer() {
     tryNext();
   }
   /* ==== ENGINE:END next-election ==== */
+
+  /* ==== ENGINE:BEGIN county-precincts ==== */
+  /* ---------- Voting Precinct, drawn county by county ----------
+   * One copy for every state where no state office publishes one map of its
+   * precincts, so scripts/statewide_precincts.py's CountyLayers reads each
+   * county's own layer into data/app/<tag>-precincts.json (Arizona's first,
+   * 2026-11-29). Each feature carries key, countyFips and county, and
+   * optionally number, name and part as the county writes them, and edited,
+   * a date.
+   *
+   * registerCountyPrecinctLayer(opts) registers the layer:
+   *   opts.id, opts.label  as registerLayer's
+   *   opts.style       the overlay's style, written in the state's module where
+   *                    generate_metro_files.py holds it to the concept's colours
+   *   opts.file        the precinct file
+   *   opts.coverage    the state's coverage test, so the layer hides outside
+   *                    the state
+   *   opts.emptyNote   what the card says at a point in no drawn precinct:
+   *                    which counties the map draws, and which it does not
+   *   opts.sources     county GEOID -> the sentence saying whose map it is
+   *   opts.editedBy    county GEOID -> "precinct" where the county's layer
+   *                    dates each precinct, "file" where the date is the
+   *                    county's download's, or "copy" where the layer is
+   *                    someone else's copy of the county's precincts (a
+   *                    contractor's), so the date is the copy's; any other
+   *                    county's date is its layer's
+   *   opts.exactness   the sentence saying how exact the line is
+   *   opts.whereToVote {label, url}, the state's where-to-vote page
+   * The state's builder holds each sources sentence and the exactness
+   * sentence to what it built (statewide_precincts.check_card), so they are
+   * written in the state's own module, beside the call.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why.
+   * ---------- */
+  var COUNTY_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Precinct 0572 Washington", "Precinct 235" (a county that names none),
+  // "Precinct Beatty #01" (a county whose name carries the number)
+  function countyPrecinctTitle(props) {
+    function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+    var num = text(props.number);
+    var name = text(props.name);
+    if (!num && !name) return null;
+    return "Precinct " + (num && name ? num + " " + name : num || name);
+  }
+
+  function registerCountyPrecinctLayer(opts) {
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    var editedBy = opts.editedBy || {};
+    function own(map, key) {
+      return key != null && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    }
+    registerLayer({
+      id: opts.id,
+      group: "geography",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: load, style: opts.style },
+      hoverName: function (feature) {
+        return countyPrecinctTitle(feature.properties || {});
+      },
+      query: function (point, seq) {
+        return queryFeatureAt(load, point).then(function (feature) {
+          if (!feature) return null;
+          var props = feature.properties || {};
+          function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+          return {
+            seq: seq,
+            title: countyPrecinctTitle(props),
+            part: text(props.part),
+            countyFips: text(props.countyFips),
+            county: text(props.county),
+            edited: text(props.edited)
+          };
+        });
+      },
+      render: function (result) {
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: result.title || "Unknown precinct",
+          note: result.county
+        }));
+        var rows = [{ label: "Who it elects", value: COUNTY_PRECINCT_ELECTS }];
+        if (result.part) {
+          rows.push({
+            label: "Part of the precinct",
+            value: "Part " + result.part + ", which the county numbers separately within the precinct."
+          });
+        }
+        var source = own(opts.sources || {}, result.countyFips);
+        if (source) rows.push({ label: "The county's copy", value: source });
+        if (result.edited) {
+          var by = own(editedBy, result.countyFips);
+          var day = statewideDate(result.edited);
+          rows.push({
+            label: "Last edited",
+            value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
+              : by === "file" ? "The county last updated the file on " + day + "."
+              : by === "copy" ? "This copy was last edited on " + day + "."
+              : "The county last edited its precinct layer on " + day + "."
+          });
+        }
+        rows.push({ label: "How exact this line is", value: opts.exactness });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function () {
+        return opts.whereToVote ? { label: opts.whereToVote.label, url: opts.whereToVote.url } : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END county-precincts ==== */
   // Statewide officials: the line at the top of the results naming the
   // officers this state elects statewide and its two U.S. senators,
   // anywhere inside the app's widest outline.
@@ -17285,6 +17405,77 @@ function initAlabamaExplorer() {
     },
     primaryLink: function (result) {
       return result && result.council ? alCouncils.link(result.council) : null;
+    }
+  });
+
+  /* ---------- 5a. Voting Precinct — each county's precinct map ----------
+   * The precincts of 11 of Alabama's 67 counties, because no state office
+   * publishes one map of Alabama's precincts: Mobile, Madison, Baldwin,
+   * Shelby, Lee, Houston, Lauderdale, Elmore, Russell, Dale and Pike. Six are
+   * read from a government office's layer (Madison County's from the City of
+   * Madison, Pike's from the county's 911 communications district); the
+   * other five from the copies Keet Consulting Services, the private firm
+   * that keeps those counties' voter address files, publishes, because no
+   * county office publishes one (Adam's choice, 2026-11-29). Pre-built by
+   * al/scripts/build_al_precincts.py through scripts/statewide_precincts.py's
+   * CountyLayers (data/app/al-precincts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. Each precinct is
+   * cut to its own county as the Census Bureau draws it.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. The card prints each
+   * precinct's number as the county or the firm writes it, whose map it is,
+   * and the date that layer was last edited; for the firm's copies it says
+   * the copy's date, not the county's. A point in any other county gets the
+   * empty card, which says which counties the map draws. The card is the
+   * engine's county-precincts block.
+   * ---------- */
+  registerCountyPrecinctLayer({
+    id: "voting-precinct",
+    label: "Voting Precinct",
+    file: "data/app/al-precincts.json",
+    // the finest tiling on the map: a light stroke, so it reads under the
+    // broader boundaries rather than competing with them
+    style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 },
+    coverage: inAlabama,
+    emptyNote: "This point is in no precinct this map draws. It draws the precincts of 11 of " +
+      "Alabama's 67 counties: Mobile, Madison, Baldwin, Shelby, Lee, Houston, Lauderdale, " +
+      "Elmore, Russell, Dale and Pike. A few small pieces of those counties, most of them " +
+      "narrow strips along their edges where a county's map stops short of the Census " +
+      "Bureau's county line, are in no precinct here either. There, or anywhere else, ask " +
+      "your county's board of registrars which precinct you are in.",
+    // whose map each county's precincts are drawn from, by county GEOID;
+    // al/scripts/build_al_precincts.py refuses to build unless each is here
+    sources: {
+      "01003": "From the copy of Baldwin County's precincts that Keet Consulting Services, a " +
+        "private firm that keeps the county's voter address files, publishes; no county " +
+        "office publishes one.",
+      "01045": "From the copy of Dale County's precincts that Keet Consulting Services, a " +
+        "private firm that keeps the county's voter address files, publishes; no county " +
+        "office publishes one.",
+      "01051": "From Elmore County's layer of its voting precincts.",
+      "01069": "From the copy of Houston County's precincts that Keet Consulting Services, a " +
+        "private firm that keeps the county's voter address files, publishes; no county " +
+        "office publishes one.",
+      "01077": "From the copy of Lauderdale County's precincts that Keet Consulting Services, a " +
+        "private firm that keeps the county's voter address files, publishes; no county " +
+        "office publishes one.",
+      "01081": "From the Lee County Commission's layer of the county's voting precincts.",
+      "01089": "From the City of Madison's layer of Madison County's 2026 precincts.",
+      "01097": "From the Mobile County Commission's layer of the county's voting districts.",
+      "01109": "From the Pike County Communications District's layer of the county's precincts.",
+      "01113": "From the copy of Russell County's precincts that Keet Consulting Services, a " +
+        "private firm that keeps the county's voter address files, publishes; no county " +
+        "office publishes one.",
+      "01117": "From Shelby County's layer of its 2026 voter precincts."
+    },
+    editedBy: { "01003": "copy", "01045": "copy", "01069": "copy", "01077": "copy", "01113": "copy" },
+    exactness: "The county's lines are drawn here to within 4 metres, and at the county's edge " +
+      "the line is the Census Bureau's county line. For a definitive answer, ask your " +
+      "county's board of registrars.",
+    whereToVote: {
+      label: "Find your polling place, from the Secretary of State",
+      url: "https://myinfo.alabamavotes.gov/voterview"
     }
   });
 
@@ -19765,7 +19956,7 @@ function initAlabamaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "al-senate", "al-house", "al-judicial-circuit",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20291,12 +20482,12 @@ function initAlabamaExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

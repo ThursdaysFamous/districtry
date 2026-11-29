@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">14 layers — 6 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1341,7 +1341,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1392,6 +1392,27 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">In Alabama's twenty-four cities of 25,000 people or more (Huntsville, Birmingham, Montgomery, Mobile, Tuscaloosa, Hoover, Auburn, Dothan, Decatur, Madison, Florence, Vestavia Hills, Phenix City, Prattville, Gadsden, Alabaster, Northport, Opelika, Enterprise, Daphne, Homewood, Trussville, Bessemer and Athens), the mayor and every member of the council, written down from each city's own pages and proved against those pages by al/scripts/build_al_city_councils.py, which fails when a name is no longer on the page it cites (al/data/app/al-city-councils.json, 172 seats read 2026-11-28; Montgomery's pages refuse automated readers and were read once by hand, and the card says so; Dothan's website did not answer, so its six commissioners are named from the city's own map of its commission districts and its mayor is not named). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of fourteen cities are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap al-municipal-officeholders.</td>
                 <td data-label="Where it applies">Alabama — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers it, in the 11 counties whose precinct map was found (Mobile, Madison, Baldwin, Shelby, Lee, Houston, Lauderdale, Elmore, Russell, Dale and Pike); in the other 56 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3" target="_blank" rel="noopener">The Mobile County Commission's layer of the county's voting districts, &quot;VoterPrecincts&quot; (layer 3 of Political_Boundaries_of_Mobile_County), described as the authoritative source for all election data, for public use; 80 voting districts. Last edited 2025-01-30. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0" target="_blank" rel="noopener">The City of Madison's layer of Madison County's 2026 precincts, &quot;Precincts_2026&quot;, which draws all 79 of the county's precincts. Last edited 2026-04-20. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0" target="_blank" rel="noopener">Baldwin County's precincts as published by Keet Consulting Services, the private firm that keeps the county's voter address files, &quot;AL05_Precincts&quot;; 63 precincts. Last edited 2026-02-18. No licence is named.</a></li>
+                    <li><a href="https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0" target="_blank" rel="noopener">Shelby County's layer of its 2026 voter precincts, &quot;VoterPrecinct2026&quot;, published by a Shelby County account from the county's GIS production database; 38 precincts. Last edited 2026-11-02. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1" target="_blank" rel="noopener">The Lee County Commission's layer of the county's voting precincts, &quot;ElectoralDistricts_Voting_Precincts&quot;; 25 precincts. Last edited 2026-10-29. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9" target="_blank" rel="noopener">Houston County's precincts as published by Keet Consulting Services, &quot;AL38_Precincts&quot; (layer 9 of Houston_otherlayers_gdb); 27 precincts. Last edited 2023-04-12. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0" target="_blank" rel="noopener">Lauderdale County's precincts as published by Keet Consulting Services, &quot;AL41_precinct_part_polygons&quot;; 96 records joined into 32 precincts. Last edited 2026-07-31. No licence is named.</a></li>
+                    <li><a href="https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1" target="_blank" rel="noopener">Elmore County's layer of its voting precincts, &quot;VotingPrecinctsNEW&quot;, published in Elmore County GIS's organisation; 29 precincts (three unnumbered records inside precinct 0331 are left out). Last edited 2025-04-03. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7" target="_blank" rel="noopener">Russell County's precincts as published by Keet Consulting Services, &quot;AL57_Precincts&quot;; 17 precincts. Last edited 2022-12-27. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7" target="_blank" rel="noopener">Dale County's precincts as published by Keet Consulting Services, &quot;AL26_Precincts&quot;; 18 precincts. Last edited 2022-12-20. No licence is named.</a></li>
+                    <li><a href="https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121" target="_blank" rel="noopener">The Pike County Communications District's layer of the county's precincts, &quot;PikeCountyALPrecinctsRDOct23&quot;; 34 precincts. Last edited 2023-10-24. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Alabama — 11 of the 67 counties (37.1% of the 2020 population).</td>
               </tr>
               <tr id="layer-post-office">
                 <th scope="row"><span class="layer-name">Post Office</span><code>post-office</code></th>
@@ -1619,6 +1640,78 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Alabama — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/al/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers it, in the 11 counties whose precinct map was found (Mobile, Madison, Baldwin, Shelby, Lee, Houston, Lauderdale, Elmore, Russell, Dale and Pike); in the other 56 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/al/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/al/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The Mobile County Commission's layer of the county's voting districts, \"VoterPrecincts\" (layer 3 of Political_Boundaries_of_Mobile_County), described as the authoritative source for all election data, for public use; 80 voting districts. Last edited 2025-01-30. No licence is named.",
+          "url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City of Madison's layer of Madison County's 2026 precincts, \"Precincts_2026\", which draws all 79 of the county's precincts. Last edited 2026-04-20. No licence is named.",
+          "url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Baldwin County's precincts as published by Keet Consulting Services, the private firm that keeps the county's voter address files, \"AL05_Precincts\"; 63 precincts. Last edited 2026-02-18. No licence is named.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Shelby County's layer of its 2026 voter precincts, \"VoterPrecinct2026\", published by a Shelby County account from the county's GIS production database; 38 precincts. Last edited 2026-11-02. No licence is named.",
+          "url": "https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Lee County Commission's layer of the county's voting precincts, \"ElectoralDistricts_Voting_Precincts\"; 25 precincts. Last edited 2026-10-29. No licence is named.",
+          "url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Houston County's precincts as published by Keet Consulting Services, \"AL38_Precincts\" (layer 9 of Houston_otherlayers_gdb); 27 precincts. Last edited 2023-04-12. No licence is named.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Lauderdale County's precincts as published by Keet Consulting Services, \"AL41_precinct_part_polygons\"; 96 records joined into 32 precincts. Last edited 2026-07-31. No licence is named.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Elmore County's layer of its voting precincts, \"VotingPrecinctsNEW\", published in Elmore County GIS's organisation; 29 precincts (three unnumbered records inside precinct 0331 are left out). Last edited 2025-04-03. No licence is named.",
+          "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Russell County's precincts as published by Keet Consulting Services, \"AL57_Precincts\"; 17 precincts. Last edited 2022-12-27. No licence is named.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Dale County's precincts as published by Keet Consulting Services, \"AL26_Precincts\"; 18 precincts. Last edited 2022-12-20. No licence is named.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Pike County Communications District's layer of the county's precincts, \"PikeCountyALPrecinctsRDOct23\"; 34 precincts. Last edited 2023-10-24. No licence is named.",
+          "url": "https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Alabama — 11 of the 67 counties (37.1% of the 2020 population)"
       }
     },
     {

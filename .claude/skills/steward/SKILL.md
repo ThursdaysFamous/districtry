@@ -285,6 +285,7 @@ python3 scripts/build_state_courts.py --check                        # the same 
 python3 nc/scripts/build_nc_court_districts.py --check              # North Carolina's superior and district court districts against the kept text of G.S. 7A-41 and 7A-133: the parse, the judge counts, each district's area from the county file and the 2010 pieces, the interior points, and a county file that has not moved
 python3 ar/scripts/build_ar_precincts.py --check                     # a statewide precinct layer: hash and per-county counts against its record, each county covered by its own precincts, the card's stated wording
 python3 ak/scripts/build_ak_precincts.py --check                     # the same for Alaska, grouped by House district
+python3 al/scripts/build_al_precincts.py --check                     # the same for Alabama, county by county
 python3 az/scripts/build_az_precincts.py --check                     # the same for Arizona, county by county
 python3 co/scripts/build_co_precincts.py --check                     # the same for Colorado, county by county
 python3 fl/scripts/build_fl_precincts.py --check                     # the same for Florida, county by county
