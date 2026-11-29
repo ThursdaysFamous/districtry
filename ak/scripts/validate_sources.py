@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "ak-precincts.json",
+        "source_url": "https://www.elections.alaska.gov/doc/maps/AK_Election_Precincts_2023Final.zip",
+        "note": "Every Alaska precinct, from the Division of Elections' 2023 Final Proclamation Plan Precinct Shapefiles on its District and Precinct Maps page; pre-built by ak/scripts/build_ak_precincts.py through scripts/statewide_precincts.py, whose --watch reads the listing and the file and compares them with the fingerprint recorded when the shipped file was built (quarterly row in ak/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

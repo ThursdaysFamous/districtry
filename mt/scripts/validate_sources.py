@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "mt-precincts.json",
+        "source_url": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_administrative_boundaries_map_v1/MapServer/10",
+        "note": "Every Montana precinct, from the Voting Precincts layer the Montana State Library keeps in the Montana Spatial Data Infrastructure from each county's precinct map; pre-built by mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in mt/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

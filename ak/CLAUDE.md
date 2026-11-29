@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member pages: **Borough or Census Area** (`county`, all 30, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alaska Senate** and **Alaska House** (20 lettered and 40 numbered districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 149 incorporated places), **School District** (52 unified districts) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member pages: **Borough or Census Area** (`county`, all 30, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alaska Senate** and **Alaska House** (20 lettered and 40 numbered districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 149 incorporated places), **School District** (52 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 402 precincts from the Division of Elections' file, grouped by House district), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every borough or census area is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -122,11 +122,26 @@ Oklahoma's, drawn from a tile archive mirrored from TIGERweb's layer 1. The card
 and its borough or census area and says no one is elected from it and that Alaska has no government
 between the borough and the city.
 
+**THE VOTING PRECINCT LAYER DRAWS ALL 402 PRECINCTS, GROUPED BY HOUSE DISTRICT, NOT BOROUGH**
+(`voting-precinct`, since 2026-11-29). The Division of Elections' District and Precinct Maps page links one
+precinct file for the 2023 final redistricting plan; the builder reads the listing on every fetch and stops if it
+links a newer plan's file, and the card names the plan. An Alaska precinct is numbered within its House district
+("08-035 Bear Creek") and crosses borough lines, so the builder reads `ak-house-districts.json` as its grouping
+(`counties_file`) and checks that points inside each House district land in that district's precincts. Eight
+records are wound backwards and are read through mapshaper's `-clean rewind`, which changes no precinct's area;
+the 11 parts of Aleutians No. 1 past the 180th meridian are left out, as everywhere here; six small overlaps
+(2,640 m2) are resolved. Every record's edit date is the day the layer was loaded, so the card prints the plan,
+not a date. Pre-built by `ak/scripts/build_ak_precincts.py` through `scripts/statewide_precincts.py` at
+Douglas-Peucker 16 m, past the fleet's 4, 8 and 12 m because the lines follow the coastline (12 m measured
+2.86 MB gzipped; 8.0 MB, 2.44 MB gzipped at 16 m), so a click is answered from the file; the card links the
+Division's precinct locator. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE ALASKA**, as it does in every app. A ZCTA carries no state
 field, so the coverage test reads the shipped outline rather than the service, and the smoke test asserts
 both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -152,8 +167,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Alaska (`alaska`) — https://districtry.com/ak/
 - Geocoders: address Photon (Alaska-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alaska-bounded, serial >=1s queue)
-- Ground truth: 58.30196,-134.41035 (Alaska State Capitol, 120 4th Street, Juneau, Juneau City and Borough) → county Juneau City and Borough; us-house Congressional District (at Large); ak-senate B; ak-house 4. Negative point 57.70000,-140.50000 (the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
+- Ground truth: 58.30196,-134.41035 (Alaska State Capitol, 120 4th Street, Juneau, Juneau City and Borough) → county Juneau City and Borough; us-house Congressional District (at Large); ak-senate B; ak-house 4; voting-precinct Precinct 04-115 Juneau No. 2. Negative point 57.70000,-140.50000 (the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 14 registered (political 5, safety 2, schools 1, geography 6); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
 - Scheduled workflows: `update-ak-congress-roster.yml` (Wed 23:33 UTC); `update-ak-legislature-roster.yml` (Thu 23:33 UTC); `ak-validate-sources.yml` (2nd of month 23:33 UTC).
 - Source registry: `ak/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

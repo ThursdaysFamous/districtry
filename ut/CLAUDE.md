@@ -14,7 +14,7 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own data: **County** (`county`, all 29, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (4 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Utah Senate** and **Utah House** (29 and 75 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member file), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 255 incorporated places, its card naming the mayor and council of the 38 of 25,000 people or more), **School District** (41) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **City Council District** (`city-ward`, 80 districts in 17 of the 38 cities and metro townships of 25,000 or more, from each one's own map, joined to the City card's roster) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own data: **County** (`county`, all 29, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (4 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Utah Senate** and **Utah House** (29 and 75 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member file), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 255 incorporated places, its card naming the mayor and council of the 38 of 25,000 people or more), **School District** (41) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **Voting Precinct** (`voting-precinct`, 3,331 ballot areas from the state's voter database), **City Council District** (`city-ward`, 80 districts in 17 of the 38 cities and metro townships of 25,000 or more, from each one's own map, joined to the City card's roster) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -107,6 +107,22 @@ tile archive mirrored from TIGERweb's layer 1. The card names the division witho
 names its county, and says no one is elected from it and that Utah has no township governments, so
 outside a city or town the county governs.
 
+**THE VOTING PRECINCT LAYER DRAWS THE 3,331 BALLOT AREAS IN THE STATE'S VOTER DATABASE**
+(`voting-precinct`, since 2026-11-29). The Lieutenant Governor's Office of Elections loads every
+county's precinct and subprecinct map into VISTA, the statewide voter database, and the Utah
+Geospatial Resource Center publishes it as one layer, VistaBallotAreas (3,341 records in all 29
+counties, measured 2026-11-29). Where a district line crosses a precinct the county splits it into
+subprecincts, one per ballot, so the layer holds 3,331 ballot areas in 2,783 precincts, and the card
+names the precinct, the ballot area and the date the county's map took effect in VISTA. Ten records
+are further pieces of an area already read (six areas in Wasatch County, one in Weber) and are
+joined. The layer overlaps itself: Summit County's 22DVS:30 and Wasatch County's 26-330 and 26-331
+overlap by 1.13 km2 along the county line, and six pairs inside one county by 17 m2, so the shared
+`statewide_precincts.resolve_overlaps` (Virginia's) gives each overlap to one area and the build
+stops if the counts change. Pre-built by `ut/scripts/build_ut_precincts.py` through the fleet module
+`scripts/statewide_precincts.py` at Douglas-Peucker 4 m (7.7 MB, 1.88 MB gzipped), so a click is
+answered from the file; the card links the state's where-to-vote lookup. The quarterly re-check is
+in `WATCH.md`.
+
 **THE COURT LAYER DRAWS UTAH'S 8 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`ut-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
 `state-counties.json` by `scripts/build_state_courts.py` from the courts' map of judicial districts;
@@ -122,7 +138,8 @@ and 9). No job refreshes the names; the monthly re-read is a row in `WATCH.md`.
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built
+file, and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -145,8 +162,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Utah (`utah`) — https://districtry.com/ut/
 - Geocoders: address Photon (Utah-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Utah-bounded, serial >=1s queue)
-- Ground truth: 40.77749,-111.88800 (Utah State Capitol, 350 State Street, Salt Lake City, Salt Lake County) → county Salt Lake County; us-house 1; ut-senate 8; ut-house 22; ut-judicial-district 3rd Judicial District. Negative point 41.45000,-110.90000 (Uinta County, Wyoming, north of Evanston and about 12 km east of the Utah line — outside Utah and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Utah), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Utah and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.UtahExplorer`.
+- Ground truth: 40.77749,-111.88800 (Utah State Capitol, 350 State Street, Salt Lake City, Salt Lake County) → county Salt Lake County; us-house 1; ut-senate 8; ut-house 22; ut-judicial-district 3rd Judicial District; voting-precinct Precinct SLC008. Negative point 41.45000,-110.90000 (Uinta County, Wyoming, north of Evanston and about 12 km east of the Utah line — outside Utah and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Utah), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Utah and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.UtahExplorer`.
 - Scheduled workflows: `update-ut-congress-roster.yml` (Mon 23:19 UTC); `update-ut-legislature-roster.yml` (Tue 23:19 UTC); `ut-validate-sources.yml` (1st of month 23:49 UTC).
 - Source registry: `ut/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

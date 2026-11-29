@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "58.30196,-134.41035"; // Alaska State Capitol, 120 4th Street, Juneau, Juneau City and Borough
-const OFFLINE = ["county", "us-house", "ak-senate", "ak-house"];
-const EXPECT_DISTRICT = { "county": "Juneau City and Borough", "us-house": "Congressional District (at Large)", "ak-senate": "B", "ak-house": "4" };
+const OFFLINE = ["county", "us-house", "ak-senate", "ak-house", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Juneau City and Borough", "us-house": "Congressional District (at Large)", "ak-senate": "B", "ak-house": "4", "voting-precinct": "Precinct 04-115 Juneau No. 2" };
 const NEGATIVE_POINT = "57.70000,-140.50000"; // the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alaska";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 14;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlaskaExplorer";

@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "nm-precincts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Political/MapServer/0",
+        "note": "Every New Mexico precinct, from the Voting Precinct layer of the Secretary of State's NMSOS_Political map service, run by the Earth Data Analysis Center at the University of New Mexico; pre-built by nm/scripts/build_nm_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

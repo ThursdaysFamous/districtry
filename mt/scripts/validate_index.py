@@ -97,8 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "mt-judicial-district", "mt-senate", "county", "mt-house",
     "school-district-secondary", "school-district-unified",
     "school-district-elementary", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -112,6 +112,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (14, 14),  # Montana's tribal land (scripts/build_tribal_areas.py) — seven reservations and seven pieces of off-reservation trust land, held by eight nations, two pieces drawn whole across the state line, simplified by one Douglas-Peucker run at 3 m because as published they came to 1.47 MB (614 KB, 167 KB gzipped; worst stray from the Census's line 3.7 m against a 25 m ceiling). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "mt-judicial-districts.json": (22, 22),  # The 22 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mt/data/source/courts/mt-courts.txt.
     "mt-city-wards.json": (23, 23),  # The 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, pre-built by mt/scripts/build_mt_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "mt-precincts.json": (728, 728),  # Every Montana precinct, pre-built by mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py from the Montana State Library's Voting Precincts layer (Douglas-Peucker at 4 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 728 count on the fetch and the drawn file). 5.5 MB, 1.48 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

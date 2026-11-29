@@ -3181,7 +3181,10 @@ ANSWERS = {
         # district-based elections. Which districts have done so is not
         # measured; no director district is drawn or director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 8,117 precincts with a shape from the
+        # Secretary of State's statewide precinct file for the 2026 general
+        # election (wa/scripts/build_wa_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Drawn 2026-11-12: all 50 pieces the Census keeps in Washington (28
         # reservations and 22 off-reservation trust lands), each named with its
@@ -3324,7 +3327,11 @@ ANSWERS = {
         # 3-2B-01). The other counties' sections are not read. No board district
         # is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 2,040 precincts from Maryland
+        # Precincts 2026, the layer the Department of Planning builds from the
+        # maps the State Board of Elections collects from each county
+        # (md/scripts/build_md_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Maryland has no tribal land. The Census publishes no federal or "
@@ -3502,7 +3509,11 @@ ANSWERS = {
         # board districts, and each member is elected from the district the
         # member lives in. No board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 3,331 ballot areas in 2,783
+        # precincts from VistaBallotAreas, the layer UGRC keeps with the
+        # Lieutenant Governor's Office of Elections from the state's voter
+        # database (ut/scripts/build_ut_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Utah: the Census keeps 7 reservations and 2
         # off-reservation trust lands in Utah,
@@ -3754,7 +3765,10 @@ ANSWERS = {
         # from single-member districts, and a smaller district may do the same.
         # No board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 2,169 precincts from the Voting
+        # Precinct layer of the Secretary of State's map of political
+        # subdivisions (nm/scripts/build_nm_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report "New
         # Mexico": the Census keeps 24 reservations and 13 off-reservation trust
@@ -3999,7 +4013,10 @@ ANSWERS = {
         # Which districts have done so is not measured; no trustee district is
         # drawn or trustee named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 728 precincts from the Voting
+        # Precincts layer the Montana State Library keeps from each county's map
+        # (mt/scripts/build_mt_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Montana: the
         # Census keeps 7 reservations and 7 off-reservation trust lands in
@@ -4177,7 +4194,10 @@ ANSWERS = {
         # section's voters. Borough and city school boards are not read. No
         # section is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 402 precincts from the Division of
+        # Elections' precinct file for the 2023 final redistricting plan
+        # (ak/scripts/build_ak_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Alaska: the
         # Census keeps 1 reservation and no off-reservation trust land in

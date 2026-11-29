@@ -36,6 +36,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -740,6 +741,7 @@
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -963,6 +965,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1164,6 +1167,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1605,6 +1609,7 @@
         "ut-house",
         "ut-judicial-district",
         "ut-senate",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1704,6 +1709,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "wa-house",
         "wa-senate",
         "wa-superior-court",
