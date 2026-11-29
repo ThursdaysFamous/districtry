@@ -1230,11 +1230,11 @@ try {
     }
 
     const cases = [
-      { point: POINT, geoid: "0820000", label: "District 10", word: "Denver", whole: "The mayor and 2 members at large. The City card names them." },
-      { point: "39.60201,-104.68433", geoid: "0804000", label: "Ward 6", word: "Aurora", whole: "The mayor and 4 members at large. The City card names them." },
+      { point: POINT, geoid: "0820000", label: "District 10", word: "Denver", whole: "The mayor and two council members. The City card names them." },
+      { point: "39.60201,-104.68433", geoid: "0804000", label: "Ward 6", word: "Aurora", whole: "The mayor and four council members. The City card names them." },
       { point: "40.59029,-105.09110", geoid: "0827425", label: "District 6", word: "Fort Collins", whole: "The mayor. The City card names the mayor." },
-      { point: "38.22325,-104.63695", geoid: "0862000", label: "District 4", word: "Pueblo", whole: "The mayor and 3 members at large. The City card names them." },
-      { point: "40.42704,-104.76863", geoid: "0832155", label: "Ward 4", word: "Greeley", whole: "The mayor and 2 members at large. The City card names them." },
+      { point: "38.22325,-104.63695", geoid: "0862000", label: "District 4", word: "Pueblo", whole: "The mayor and three council members. The City card names them." },
+      { point: "40.42704,-104.76863", geoid: "0832155", label: "Ward 4", word: "Greeley", whole: "The mayor and two council members. The City card names them." },
       { point: "39.32689,-104.89786", geoid: "0812415", label: "District 6", word: "Castle Rock", whole: "The mayor. The City card names the mayor." }
     ];
     for (const c of cases) {

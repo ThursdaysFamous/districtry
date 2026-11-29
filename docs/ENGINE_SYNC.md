@@ -256,11 +256,11 @@ rather than re-running the failed sibling run.
 > in the changelog. A changelog that promises a clean adoption and doesn't
 > deliver one costs every sibling a red CI run and a manual repair.
 
-## Current ENGINE block inventory (78 in index.html + 3 in sw.js)
+## Current ENGINE block inventory (79 in index.html + 3 in sw.js)
 
 index.html: `app-token`, `arcgis-loader`, `arcgis-paged-loader`, `basemap`,
 `body-map-toolbar`, `brand-names`, `cached-loaders`, `card-helpers`,
-`chamber-factory`, `compare-stats`, `county-layer-dispatcher`,
+`chamber-factory`, `city-council-cards`, `compare-stats`, `county-layer-dispatcher`,
 `coverage-gaps`, `cps-network-factory`, `districtry-behavior`,
 `districtry-theme`, `election-results`, `exports`,
 `extract-district-number`, `feedback`, `fetch-retry`, `files-origin`,
@@ -300,7 +300,8 @@ count line is a claim
 adding `map-zoom-steps`, the zoom step sizes every app builds its map
 with: the list was missing every block added since mid-October. Re-synced 2026-11-15 while adding `next-election`, the block that names
 the next election at a selected point: the list also missed
-`statewide-officials`.)
+`statewide-officials`. `city-council-cards` joined 2026-11-29: the City card's council rows
+and the City Council District layer for every state whose roster `scripts/city_councils.py` writes.)
 
 (`basemap` — promoted 2026-08-26, the day the basemap went vector: the
 CARTO-vector-with-raster-fallback boot, the WebGL2 probe and half-added-layer

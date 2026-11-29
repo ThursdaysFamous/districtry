@@ -887,8 +887,8 @@ try {
         service: "Places_CouSub_ConCity_SubMCD/MapServer/4",
         props: { GEOID: "4501360", NAME: "Anderson city", BASENAME: "Anderson", STATE: "45", LSADC: "25", FUNCSTAT: "A" },
         want: [/Anderson city/, /Tonya Winbush/, /Council, Seat 5/, /elected by District 5/,
-          /Anderson Observer/, /only as pictures in PDF files/],
-        reject: [/this point is in/, /Not named here/]
+          /Anderson Observer/, /only as pictures in PDF files/, /This app does not draw Anderson's districts yet/],
+        reject: [/layer draws Anderson's districts/, /Not named here/]
       },
       {
         name: "a town names itself a town, not a city, and names nobody",

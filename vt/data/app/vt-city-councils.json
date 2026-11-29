@@ -133,6 +133,12 @@
     "ward": "South"
    }
   ],
-  "wardWord": "Ward"
+  "wardWord": "Ward",
+  "wardWords": {
+   "Central": "District",
+   "East": "District",
+   "North": "District",
+   "South": "District"
+  }
  }
 }

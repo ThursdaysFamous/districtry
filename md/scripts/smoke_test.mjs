@@ -1169,11 +1169,11 @@ try {
       { point: ANNAPOLIS, geoid: "2401600", label: "Ward 1", word: "Annapolis", members: 1,
         whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ },
       { point: BOWIE, geoid: "2408775", label: "District 2", word: "Bowie", members: 1,
-        whole: /Elected by the whole city\s*The mayor and 2 members at large\. The City card names them\./ },
+        whole: /Elected by the whole city\s*The mayor and two councilmembers\. The City card names them\./ },
       { point: COLLEGE_PARK, geoid: "2418750", label: "District 3", word: "College Park", members: 2,
         whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ },
       { point: LAUREL, geoid: "2445900", label: "Ward 1", word: "Laurel", members: 2,
-        whole: /Elected by the whole city\s*The mayor and one member at large\. The City card names them\./ },
+        whole: /Elected by the whole city\s*The mayor and one councilmember\. The City card names them\./ },
       { point: SALISBURY, geoid: "2469925", label: "District 2", word: "Salisbury", members: 1,
         whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ }
     ];

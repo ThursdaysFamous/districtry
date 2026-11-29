@@ -195,7 +195,7 @@ class Spec(object):
             expect_groups=len(self.cities), read=None, out_file=out_file, group="geoid",
             group_nouns=("city", "cities"), card_noun="city council district card",
             interval=interval, pace=pace, card_claims=card_claims, inside=inside,
-            outside=outside)
+            outside=outside, engine_block="city-council-cards")
 
     def _ward_cities(self):
         with open(self.seats_path, encoding="utf-8") as fh:
@@ -568,7 +568,7 @@ def run_check(spec):
         problems.append("the record holds a map for %s, which the builder no longer reads; "
                         "run the build" % key)
     problems += psb.check_points(base, feats)
-    problems += sp.check_card(base, base.card_noun)
+    problems += sp.check_card(base, base.card_noun, base.engine_block)
     if problems:
         for p in problems:
             print("%s --check: FAIL: %s" % (spec.label, p))
@@ -609,7 +609,7 @@ def run_watch(spec):
 
 def run_build(spec, source_path=None, save_source=None):
     base = spec.base
-    stale = sp.check_card(base, base.card_noun)
+    stale = sp.check_card(base, base.card_noun, base.engine_block)
     if stale:
         fail(spec, "; ".join(stale) + " — change the card before building, so the file "
              "and what the card says about it ship together")

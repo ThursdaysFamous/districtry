@@ -1101,7 +1101,7 @@ try {
     const missing = names.filter((n) => !text.includes(n));
     check(`the Town or City card in Burlington names all ${names.length} of its mayor and councilors as the shipped file lists them`,
       !info.error && names.length === 13 && missing.length === 0 && /Burlington city/.test(text) &&
-        /How the seats are elected/.test(text) && /Read on 28 November 2026/.test(text),
+        /How the seats are elected/.test(text) && /Read on November 28, 2026/.test(text),
       `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
 
@@ -1116,7 +1116,7 @@ try {
     check(`the Burlington Ward card names ${ward.label || "?"} and ${district.label || "?"} and their councilors`,
       !info.error && hits.length === 2 && ward.label === "Ward 7" && district.label === "North District" &&
         both.length === 2 && both.every((n) => text.includes(n)) && text.includes("North District") &&
-        /elected by the whole city/.test(text) && /City of Burlington's own map of its wards/.test(text),
+        /Elected by the whole city\s*The mayor\./.test(text) && /City of Burlington's own map of its wards/.test(text),
       `ward=${ward.label} district=${district.label} members=${both} text=${text.slice(0, 160)}`);
     await context.close();
 

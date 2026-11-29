@@ -1238,7 +1238,7 @@ try {
           /Commissioner, District 6/, /City Council District layer draws Dothan's districts/],
         reject: [/read once by hand/, /does not draw/] },
       { point: TUSCALOOSA, geoid: "0177256", word: "Tuscaloosa city", count: 7,
-        want: [/Vacant/, /the city's own page says this seat is to be filled/, /Councilor, District 5/],
+        want: [/Vacant/, /Tuscaloosa's own page shows this seat as vacant/, /Councilor, District 5/],
         reject: [/read once by hand/, /does not draw/, /Not named here/] }
     ];
     for (const c of cities) {
