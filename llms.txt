@@ -272,7 +272,7 @@ All 159 counties: county commission and school board districts where the county'
 
 All 67 counties: cities, boroughs and townships, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Pennsylvania Senate, House and U.S. House districts, with who holds each seat. County, municipal and school board officials are not named yet, and the Data gaps panel says why.
 
-- [Pennsylvania district lookup](https://districtry.com/pa/): 11 layers, all 67 counties.
+- [Pennsylvania district lookup](https://districtry.com/pa/): 12 layers, all 67 counties.
 - [Who is my U.S. representative?](https://districtry.com/pa/congress.html)
 - [Sources & data layers](https://districtry.com/pa/sources.html)
 - [Who is my Pennsylvania legislator?](https://districtry.com/pa/state-legislature.html)

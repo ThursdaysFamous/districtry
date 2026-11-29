@@ -95,8 +95,8 @@ MIN_REGISTER_LAYER = 9
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "pa-senate", "pa-judicial-district", "county", "pa-house",
-    "school-district-unified", "zip-code", "municipality", "police-station",
-    "fire-station", "post-office",
+    "school-district-unified", "zip-code", "voting-precinct", "municipality",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -108,6 +108,7 @@ GEOMETRY_FILES = {
     "pa-house-districts.json": (203, 203),  # The 203 Pennsylvania House districts, TIGERweb layer 2, the 2022 plan.
     "zip-index.json": (1820, 1820),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "pa-judicial-districts.json": (60, 60),  # The 60 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in pa/data/source/courts/pa-courts.txt.
+    "pa-precincts.json": (5939, 5939),  # The precincts of 22 Pennsylvania counties, pre-built by pa/scripts/build_pa_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 29.6 km2 in all, 5.1 km2 of it Berks's; 623 overlaps inside a county resolved and 549 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 5,939 count). 7.7 MB, 1.65 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

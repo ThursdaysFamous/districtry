@@ -1402,6 +1402,7 @@
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },

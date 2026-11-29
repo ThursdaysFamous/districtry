@@ -298,6 +298,7 @@ python3 mt/scripts/build_mt_precincts.py --check                     # the same 
 python3 nc/scripts/build_nc_precincts.py --check                     # the same for North Carolina
 python3 nm/scripts/build_nm_precincts.py --check                     # the same for New Mexico, with its overlap counts and Sandoval's joined pieces
 python3 nv/scripts/build_nv_precincts.py --check                     # the same for Nevada, with its overlap counts, its joined pieces and Douglas County's floor for Lake Tahoe
+python3 pa/scripts/build_pa_precincts.py --check                     # the same for Pennsylvania, county by county
 python3 sc/scripts/build_sc_precincts.py --check                     # the same for South Carolina
 python3 tn/scripts/build_tn_precincts.py --check                     # the same for Tennessee
 python3 ut/scripts/build_ut_precincts.py --check                     # the same for Utah, and its overlap counts across and within counties

@@ -2807,7 +2807,10 @@ ANSWERS = {
         # districts, one member from each. Which districts use a region plan is
         # not measured; no region is drawn or director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 22 of the 67 counties
+        # from each county's own layer (pa/scripts/build_pa_precincts.py, since
+        # 2026-11-29); the other 45 publish none found or none this project may use (gap pa-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Pennsylvania has no tribal land. The Census publishes no federal or state "

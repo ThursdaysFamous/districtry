@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">11 layers — 4 political and legislative, 2 public safety, 1 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">12 layers — 4 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1306,7 +1306,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1335,6 +1335,38 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Pennsylvania. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct (election district) containing the point, as its county names or numbers it, in the 22 counties whose own precinct map was found and may be used (Philadelphia, Allegheny, Montgomery, Bucks, Delaware, Chester, York, Berks, Dauphin, Erie, Cumberland, Washington, Centre, Franklin, Schuylkill, Cambria, Pike, Bedford, Union, McKean, Snyder and Wyoming); in the other 45 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Political_Divisions/FeatureServer/0" target="_blank" rel="noopener">The City of Philadelphia's political division layer, &quot;Political_Divisions&quot;, published by the account maps.phl.data; 1,703 divisions, each numbered by ward and division. Last edited 2026-09-10. The city gives it as is; the user holds the city harmless.</a></li>
+                    <li><a href="https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Allegheny_County_Election_Districts/FeatureServer/0" target="_blank" rel="noopener">Allegheny County's voting district layer, &quot;Allegheny County Voting District Boundaries&quot;, published by the account GISHelp; 1,327 districts. Last edited 2025-11-21. The county gives it for information, as is; the user indemnifies the county.</a></li>
+                    <li><a href="https://gis.montcopa.org/arcgis/rest/services/Voters/Montgomery_County_Voting_Districts/FeatureServer/1" target="_blank" rel="noopener">Montgomery County's voting district layer, &quot;Montgomery_County_Voting_Districts&quot; on the county's own map server, credited to Montgomery County GIS; 431 districts. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Bucks County's voting precinct layer, &quot;Bucks County Voting Precincts&quot;, published by the account BucksCountyGIS; 304 precincts. Last edited 2024-05-30. Its terms say &quot;Not for commercial use or resale&quot;; this project is free and sells nothing.</a></li>
+                    <li><a href="https://services3.arcgis.com/n2RXARD7dbpeC4OO/arcgis/rest/services/Delaware_County_Voting_Areas/FeatureServer/1" target="_blank" rel="noopener">Delaware County's voting precinct layer, &quot;Delaware County Voting Areas&quot;, published by the Delaware County Planning Department; 383 precincts in 384 records. Last edited 2026-10-26. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/ElectionPollingPlaces/FeatureServer/1" target="_blank" rel="noopener">Chester County's voting precinct layer, &quot;Election Polling Places and Precincts&quot; (layer 1), published by ChescoMaps; 230 precincts. Last edited 2026-10-05. Shared by the county under the Creative Commons Attribution-NonCommercial-ShareAlike licence (CC BY-NC-SA; the county names no version); this copy, cut to the county line and simplified to 4 metres, is shared under the same licence.</a></li>
+                    <li><a href="https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/DIST_Precinct/FeatureServer/0" target="_blank" rel="noopener">York County's precinct layer, &quot;DIST_Precinct&quot; in the OPEN_DATA folder of the York County Planning Commission's map server; 161 precincts in 162 records. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Election_Precincts_Public/FeatureServer/0" target="_blank" rel="noopener">Berks County's election precinct layer, &quot;Berks County Election Precincts&quot;, published by the account BerksCountyGIS (County of Berks); 205 precincts. Last edited 2023-04-24. Its terms forbid copying the data in its original format and require any product that incorporates it to say: Information is based on geospatial data from the County of Berks.</a></li>
+                    <li><a href="https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_VotingDistricts/FeatureServer/0" target="_blank" rel="noopener">Dauphin County's voting district layer, &quot;Voting Districts&quot;, credited to Dauphin County IT/GIS and Dauphin County Elections and Voter Registration; 158 districts. Last edited 2024-01-26. Its licence field says N/A.</a></li>
+                    <li><a href="https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/Polling_App_Layer/FeatureServer/1" target="_blank" rel="noopener">Erie County's voting precinct layer, &quot;voting_precincts_poly&quot; in the Polling_App_Layer service, published by the account mcamp_eriecopa; 149 precincts, each given only as a number. Last edited 2026-11-04. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Cumberland County's voting precinct layer, &quot;Voting Precincts&quot;, published by the account gis_ccpa; 119 precincts. Last edited 2026-11-28. No licence is named.</a></li>
+                    <li><a href="https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Elections_Precincts/FeatureServer/0" target="_blank" rel="noopener">Washington County's election precinct layer, &quot;Elections Precincts of Washington County PA&quot;, published by the account jursachr_washco; 180 precincts. Last edited 2024-06-20. The county gives it for information; a user who passes it to a third party indemnifies the county.</a></li>
+                    <li><a href="https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/22" target="_blank" rel="noopener">Centre County's voting precinct layer, layer 22 of the OpenData service on the county's own map server; 87 precincts in 91 records. No licence is named.</a></li>
+                    <li><a href="https://fcgis.franklincountypa.gov/fcgishosting/rest/services/FranklinGIS/ReferenceLayers/MapServer/6" target="_blank" rel="noopener">Franklin County's local election district layer, &quot;FC_LocalElectionsBdy&quot; in the ReferenceLayers service on the county's own map server; 73 districts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Elect_Precincts/FeatureServer/0" target="_blank" rel="noopener">Schuylkill County's election precinct layer, &quot;Elect_Precincts&quot;, published by the account mgaeta_schuylkill; 125 precincts. Last edited 2025-07-11. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/GIS_Layers/FeatureServer/10" target="_blank" rel="noopener">Cambria County's voting precinct layer, &quot;Voting Precincts&quot; in the GIS_Layers service of the Cambria County GIS Center (account countygis); 125 precincts in 126 records. Last edited 2026-11-25. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Pike_County_Voting_Districts/FeatureServer/0" target="_blank" rel="noopener">Pike County's voting district layer, &quot;Pike County Voting Districts&quot;, published by the account jyoder_PikeCounty; 17 districts. Last edited 2026-10-15. No licence is named.</a></li>
+                    <li><a href="https://services2.arcgis.com/tXFMtuwRfEDEFdnG/arcgis/rest/services/Voting_Precinct/FeatureServer/0" target="_blank" rel="noopener">Bedford County's voting precinct layer, &quot;Voting_Precinct&quot;, published by the account ATCS_bedford (Bedford County Map &amp; Resource Gallery); 40 precincts. Last edited 2026-11-04. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9" target="_blank" rel="noopener">Union County's voting precinct layer, &quot;VotingPrecincts&quot; (layer 9), credited to the Union County Geospatial Information &amp; Technology Department, which holds Union's 27 precincts and Snyder's 25. Last edited 2025-12-09. For information; not a legal document.</a></li>
+                    <li><a href="https://gis.mckeancountypa.gov/server/rest/services/Voter_Polling_Place_and_Precinct_Map/FeatureServer/5" target="_blank" rel="noopener">McKean County's voter precinct layer, layer 5 of &quot;Voter Polling Place and Precinct Map&quot; on the county's own map server; 42 precincts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9" target="_blank" rel="noopener">Snyder County's voting precincts, read from Union County's &quot;VotingPrecincts&quot; layer where COUNTY is Snyder County; 25 precincts. Last edited 2025-12-09. For information; not a legal document.</a></li>
+                    <li><a href="https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/VOTING_gdb/FeatureServer/1" target="_blank" rel="noopener">Wyoming County's voting district layer, &quot;VOTING_gdb&quot; (layer 1), published by the account WyomingCounty; 28 districts, named by ward. Last edited 2023-05-15. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Pennsylvania — 22 of the 67 counties (63.3% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City, Borough or Township</span><code>municipality</code></th>
@@ -1529,6 +1561,133 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Pennsylvania. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/pa/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct (election district) containing the point, as its county names or numbers it, in the 22 counties whose own precinct map was found and may be used (Philadelphia, Allegheny, Montgomery, Bucks, Delaware, Chester, York, Berks, Dauphin, Erie, Cumberland, Washington, Centre, Franklin, Schuylkill, Cambria, Pike, Bedford, Union, McKean, Snyder and Wyoming); in the other 45 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/pa/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/pa/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The City of Philadelphia's political division layer, \"Political_Divisions\", published by the account maps.phl.data; 1,703 divisions, each numbered by ward and division. Last edited 2026-09-10. The city gives it as is; the user holds the city harmless.",
+          "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Political_Divisions/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Allegheny County's voting district layer, \"Allegheny County Voting District Boundaries\", published by the account GISHelp; 1,327 districts. Last edited 2025-11-21. The county gives it for information, as is; the user indemnifies the county.",
+          "url": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Allegheny_County_Election_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Montgomery County's voting district layer, \"Montgomery_County_Voting_Districts\" on the county's own map server, credited to Montgomery County GIS; 431 districts. No licence is named.",
+          "url": "https://gis.montcopa.org/arcgis/rest/services/Voters/Montgomery_County_Voting_Districts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Bucks County's voting precinct layer, \"Bucks County Voting Precincts\", published by the account BucksCountyGIS; 304 precincts. Last edited 2024-05-30. Its terms say \"Not for commercial use or resale\"; this project is free and sells nothing.",
+          "url": "https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Delaware County's voting precinct layer, \"Delaware County Voting Areas\", published by the Delaware County Planning Department; 383 precincts in 384 records. Last edited 2026-10-26. No licence is named.",
+          "url": "https://services3.arcgis.com/n2RXARD7dbpeC4OO/arcgis/rest/services/Delaware_County_Voting_Areas/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Chester County's voting precinct layer, \"Election Polling Places and Precincts\" (layer 1), published by ChescoMaps; 230 precincts. Last edited 2026-10-05. Shared by the county under the Creative Commons Attribution-NonCommercial-ShareAlike licence (CC BY-NC-SA; the county names no version); this copy, cut to the county line and simplified to 4 metres, is shared under the same licence.",
+          "url": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/ElectionPollingPlaces/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "York County's precinct layer, \"DIST_Precinct\" in the OPEN_DATA folder of the York County Planning Commission's map server; 161 precincts in 162 records. No licence is named.",
+          "url": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/DIST_Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Berks County's election precinct layer, \"Berks County Election Precincts\", published by the account BerksCountyGIS (County of Berks); 205 precincts. Last edited 2023-04-24. Its terms forbid copying the data in its original format and require any product that incorporates it to say: Information is based on geospatial data from the County of Berks.",
+          "url": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Election_Precincts_Public/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Dauphin County's voting district layer, \"Voting Districts\", credited to Dauphin County IT/GIS and Dauphin County Elections and Voter Registration; 158 districts. Last edited 2024-01-26. Its licence field says N/A.",
+          "url": "https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_VotingDistricts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Erie County's voting precinct layer, \"voting_precincts_poly\" in the Polling_App_Layer service, published by the account mcamp_eriecopa; 149 precincts, each given only as a number. Last edited 2026-11-04. No licence is named.",
+          "url": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/Polling_App_Layer/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cumberland County's voting precinct layer, \"Voting Precincts\", published by the account gis_ccpa; 119 precincts. Last edited 2026-11-28. No licence is named.",
+          "url": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washington County's election precinct layer, \"Elections Precincts of Washington County PA\", published by the account jursachr_washco; 180 precincts. Last edited 2024-06-20. The county gives it for information; a user who passes it to a third party indemnifies the county.",
+          "url": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Elections_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Centre County's voting precinct layer, layer 22 of the OpenData service on the county's own map server; 87 precincts in 91 records. No licence is named.",
+          "url": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/22"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Franklin County's local election district layer, \"FC_LocalElectionsBdy\" in the ReferenceLayers service on the county's own map server; 73 districts. No licence is named.",
+          "url": "https://fcgis.franklincountypa.gov/fcgishosting/rest/services/FranklinGIS/ReferenceLayers/MapServer/6"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Schuylkill County's election precinct layer, \"Elect_Precincts\", published by the account mgaeta_schuylkill; 125 precincts. Last edited 2025-07-11. No licence is named.",
+          "url": "https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Elect_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cambria County's voting precinct layer, \"Voting Precincts\" in the GIS_Layers service of the Cambria County GIS Center (account countygis); 125 precincts in 126 records. Last edited 2026-11-25. No licence is named.",
+          "url": "https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/GIS_Layers/FeatureServer/10"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pike County's voting district layer, \"Pike County Voting Districts\", published by the account jyoder_PikeCounty; 17 districts. Last edited 2026-10-15. No licence is named.",
+          "url": "https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Pike_County_Voting_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Bedford County's voting precinct layer, \"Voting_Precinct\", published by the account ATCS_bedford (Bedford County Map & Resource Gallery); 40 precincts. Last edited 2026-11-04. No licence is named.",
+          "url": "https://services2.arcgis.com/tXFMtuwRfEDEFdnG/arcgis/rest/services/Voting_Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Union County's voting precinct layer, \"VotingPrecincts\" (layer 9), credited to the Union County Geospatial Information & Technology Department, which holds Union's 27 precincts and Snyder's 25. Last edited 2025-12-09. For information; not a legal document.",
+          "url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "McKean County's voter precinct layer, layer 5 of \"Voter Polling Place and Precinct Map\" on the county's own map server; 42 precincts. No licence is named.",
+          "url": "https://gis.mckeancountypa.gov/server/rest/services/Voter_Polling_Place_and_Precinct_Map/FeatureServer/5"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Snyder County's voting precincts, read from Union County's \"VotingPrecincts\" layer where COUNTY is Snyder County; 25 precincts. Last edited 2025-12-09. For information; not a legal document.",
+          "url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Wyoming County's voting district layer, \"VOTING_gdb\" (layer 1), published by the account WyomingCounty; 28 districts, named by ward. Last edited 2023-05-15. No licence is named.",
+          "url": "https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/VOTING_gdb/FeatureServer/1"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Pennsylvania — 22 of the 67 counties (63.3% of the 2020 population)"
       }
     },
     {
