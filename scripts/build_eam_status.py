@@ -2640,7 +2640,10 @@ ANSWERS = {
         # them (gap mo-township-officers).
         "sub-county-government": OPEN,
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 114 counties and the
+        # City of St. Louis (mo/scripts/build_mo_precincts.py, since 2026-11-29); the other
+        # 104 publish none found or usable (gap mo-voting-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Missouri has no tribal land. The Census publishes no federal or "

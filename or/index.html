@@ -16556,7 +16556,9 @@ function initOregonExplorer() {
    *                    dates each precinct, "file" where the date is the
    *                    county's download's, or "copy" where the layer is
    *                    someone else's copy of the county's precincts (a
-   *                    contractor's), so the date is the copy's; any other
+   *                    contractor's), so the date is the copy's, or "layer"
+   *                    where the layer is an election board's or a city's,
+   *                    not the county's (Missouri's, 2026-11-29); any other
    *                    county's date is its layer's
    *   opts.exactness   the sentence saying how exact the line is
    *   opts.whereToVote {label, url}, the state's where-to-vote page
@@ -16636,6 +16638,7 @@ function initOregonExplorer() {
             value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
               : by === "file" ? "The county last updated the file on " + day + "."
               : by === "copy" ? "This copy was last edited on " + day + "."
+              : by === "layer" ? "This layer was last edited on " + day + "."
               : "The county last edited its precinct layer on " + day + "."
           });
         }

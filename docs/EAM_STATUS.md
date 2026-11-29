@@ -66,7 +66,7 @@ different thing from one it failed.
 | me | **EAM·** | 16 | 16/16 § | 0 | 0 | by record | 15 | all | 8 of 14 levels |
 | mi | **EAM·** | 83 | 83/83 | 619 | 617 | all | 73 | all | 13 of 14 levels |
 | mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 29 | all | 13 of 14 levels |
-| mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 20 | all | 8 of 14 levels |
+| mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 21 | all | 9 of 14 levels |
 | ms | **EAM·** | 82 | 82/82 | 410 | 409 | all | 26 | all | 8 of 14 levels |
 | mt | **EAM·** | 56 | 56/56 § | 0 | 0 | by record | 18 | all | 11 of 14 levels |
 | nc | **EAMC** | 100 | 100/100 | 373 | 584 | all | 23 | all | all 14 levels |
@@ -403,13 +403,12 @@ per county, so each one is named under its state below.
 ### mo — EAM·
 
 - **Watched, not rewritten:** `mo/data/app/mo-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `mo-city-wards.json`, `mo-commission-counties.json`, `mo-commission-districts.json`, `mo-district-judges.json`, `mo-house-districts.json`, `mo-judicial-districts.json`, `mo-senate-districts.json`, `mo-state-outline.json`, `mo/data/app/population/`, `state-counties.json`
-- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (14):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `mo-city-wards.json`, `mo-commission-counties.json`, `mo-commission-districts.json`, `mo-district-judges.json`, `mo-house-districts.json`, `mo-judicial-districts.json`, `mo-precincts.json`, `mo-senate-districts.json`, `mo-state-outline.json`, `mo/data/app/population/`, `state-counties.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 43 of 114 counties name a governing body and draw it where it is elected by district; 71 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 22 of 27 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 5 more name a body elected by ward or district whose wards are not drawn; unanswered: Blue Springs city, Grandview city, Jefferson City city, O'Fallon city, St. Peters city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **13. Tribal governments** — Missouri has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-10-21 with a control on the state's own code.

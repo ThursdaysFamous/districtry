@@ -295,6 +295,7 @@ python3 in/scripts/build_in_precincts.py --check                     # the same 
 python3 ky/scripts/build_ky_precincts.py --check                     # the same for Kentucky
 python3 la/scripts/build_la_precincts.py --check                     # the same for Louisiana
 python3 md/scripts/build_md_precincts.py --check                     # the same for Maryland, with its overlap counts and its water floors
+python3 mo/scripts/build_mo_precincts.py --check                     # the same for Missouri, county by county
 python3 mt/scripts/build_mt_precincts.py --check                     # the same for Montana, with its overlap counts and each precinct's own date
 python3 nc/scripts/build_nc_precincts.py --check                     # the same for North Carolina
 python3 nm/scripts/build_nm_precincts.py --check                     # the same for New Mexico, with its overlap counts and Sandoval's joined pieces

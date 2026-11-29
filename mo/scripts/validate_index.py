@@ -97,8 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "mo-senate", "mo-judicial-circuit", "county", "mo-house",
     "county-commissioner", "school-district-unified",
     "school-district-elementary", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "police-station", "fire-station",
-    "post-office",
+    "voting-precinct", "municipality", "city-ward", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -113,6 +113,7 @@ GEOMETRY_FILES = {
     "mo-commission-districts.json": (86, 86),  # The county commission districts of the 43 counties whose map viewer, download, posted township map, GIS office or clerk publishes or sends them (mo/scripts/build_mo_commission_districts.py), two per county, clipped to the Census Bureau's county lines.
     "mo-judicial-districts.json": (46, 46),  # The 46 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mo/data/source/courts/mo-courts.txt.
     "mo-city-wards.json": (110, 110),  # The council wards and districts of nineteen cities (110 in all), pre-built by mo/scripts/build_mo_city_wards.py through scripts/city_ward_maps.py from the map each city or its county's election board publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "mo-precincts.json": (2634, 2634),  # The precincts of 10 Missouri counties and the City of St. Louis, pre-built by mo/scripts/build_mo_precincts.py through scripts/statewide_precincts.py's CountyLayers, Jackson County's from two layers (Kansas City's board's and the county's) (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline; 905 overlaps inside a county resolved and 527 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,634 count). 3.2 MB, 0.64 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

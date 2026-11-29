@@ -4676,8 +4676,8 @@ function initMissouriExplorer() {
   var LAYER_CODES = { "us-house": "us", "mo-senate": "mos", "mo-judicial-circuit": "moj",
     "county": "co", "mo-house": "moh", "county-commissioner": "cm",
     "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw", "police-station": "ps",
-    "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4686,8 +4686,8 @@ function initMissouriExplorer() {
     "state-house": ["mo-house"], "trial-court-district": ["mo-judicial-circuit"],
     "county": ["county"], "county-board": ["county-commissioner"],
     "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
-    "city-council": ["city-ward"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"] };
@@ -4711,7 +4711,7 @@ function initMissouriExplorer() {
   var BOUNDARY_FILES = [ "metro-outline.json", "mo-state-outline.json", "zip-index.json",
     "state-counties.json", "congress-districts.json", "mo-senate-districts.json",
     "mo-house-districts.json", "mo-commission-districts.json", "mo-judicial-districts.json",
-    "mo-city-wards.json" ];
+    "mo-city-wards.json", "mo-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11617,6 +11617,7 @@ function initMissouriExplorer() {
     "school-district-elementary", // 71 elementary districts, about 177 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified tiling leaves
     "zip-code",          // 1,040 ZIP Code Tabulation Areas overlapping Missouri, of the 1,977 in the state's own bounding box, in a mirrored tile archive (measured 2026-10-26); about 163 km2 of land on average for the 1,977, and ranked by them, which are what the map draws where the archive is not used (on the raster basemap); the layer hides outside Missouri
     "county-subdivision", // 1,394 records tiling the state — 1,393 townships and the City of St. Louis, which the Census files as its own — about 128 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 2,634 precincts in 10 of the 114 counties and the City of St. Louis, pre-built from each election authority's published precinct layer — 6.01 km2 mean area (median 0.91), measured 2026-11-29 on the drawn file, and ranked above City, Town or Village, so a city and its council districts draw on top
     "municipality",      // 947 incorporated places, about 8 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive
     "city-ward",         // the council districts and wards of nineteen cities, ranked just after City, which they divide, so a ward draws on top of its city
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16889,6 +16890,126 @@ function initMissouriExplorer() {
     tryNext();
   }
   /* ==== ENGINE:END next-election ==== */
+
+  /* ==== ENGINE:BEGIN county-precincts ==== */
+  /* ---------- Voting Precinct, drawn county by county ----------
+   * One copy for every state where no state office publishes one map of its
+   * precincts, so scripts/statewide_precincts.py's CountyLayers reads each
+   * county's own layer into data/app/<tag>-precincts.json (Arizona's first,
+   * 2026-11-29). Each feature carries key, countyFips and county, and
+   * optionally number, name and part as the county writes them, and edited,
+   * a date.
+   *
+   * registerCountyPrecinctLayer(opts) registers the layer:
+   *   opts.id, opts.label  as registerLayer's
+   *   opts.style       the overlay's style, written in the state's module where
+   *                    generate_metro_files.py holds it to the concept's colours
+   *   opts.file        the precinct file
+   *   opts.coverage    the state's coverage test, so the layer hides outside
+   *                    the state
+   *   opts.emptyNote   what the card says at a point in no drawn precinct:
+   *                    which counties the map draws, and which it does not
+   *   opts.sources     county GEOID -> the sentence saying whose map it is
+   *   opts.editedBy    county GEOID -> "precinct" where the county's layer
+   *                    dates each precinct, "file" where the date is the
+   *                    county's download's, or "copy" where the layer is
+   *                    someone else's copy of the county's precincts (a
+   *                    contractor's), so the date is the copy's, or "layer"
+   *                    where the layer is an election board's or a city's,
+   *                    not the county's (Missouri's, 2026-11-29); any other
+   *                    county's date is its layer's
+   *   opts.exactness   the sentence saying how exact the line is
+   *   opts.whereToVote {label, url}, the state's where-to-vote page
+   * The state's builder holds each sources sentence and the exactness
+   * sentence to what it built (statewide_precincts.check_card), so they are
+   * written in the state's own module, beside the call.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why.
+   * ---------- */
+  var COUNTY_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Precinct 0572 Washington", "Precinct 235" (a county that names none),
+  // "Precinct Beatty #01" (a county whose name carries the number)
+  function countyPrecinctTitle(props) {
+    function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+    var num = text(props.number);
+    var name = text(props.name);
+    if (!num && !name) return null;
+    return "Precinct " + (num && name ? num + " " + name : num || name);
+  }
+
+  function registerCountyPrecinctLayer(opts) {
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    var editedBy = opts.editedBy || {};
+    function own(map, key) {
+      return key != null && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    }
+    registerLayer({
+      id: opts.id,
+      group: "geography",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: load, style: opts.style },
+      hoverName: function (feature) {
+        return countyPrecinctTitle(feature.properties || {});
+      },
+      query: function (point, seq) {
+        return queryFeatureAt(load, point).then(function (feature) {
+          if (!feature) return null;
+          var props = feature.properties || {};
+          function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+          return {
+            seq: seq,
+            title: countyPrecinctTitle(props),
+            part: text(props.part),
+            countyFips: text(props.countyFips),
+            county: text(props.county),
+            edited: text(props.edited)
+          };
+        });
+      },
+      render: function (result) {
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: result.title || "Unknown precinct",
+          note: result.county
+        }));
+        var rows = [{ label: "Who it elects", value: COUNTY_PRECINCT_ELECTS }];
+        if (result.part) {
+          rows.push({
+            label: "Part of the precinct",
+            value: "Part " + result.part + ", which the county numbers separately within the precinct."
+          });
+        }
+        var source = own(opts.sources || {}, result.countyFips);
+        if (source) rows.push({ label: "The county's copy", value: source });
+        if (result.edited) {
+          var by = own(editedBy, result.countyFips);
+          var day = statewideDate(result.edited);
+          rows.push({
+            label: "Last edited",
+            value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
+              : by === "file" ? "The county last updated the file on " + day + "."
+              : by === "copy" ? "This copy was last edited on " + day + "."
+              : by === "layer" ? "This layer was last edited on " + day + "."
+              : "The county last edited its precinct layer on " + day + "."
+          });
+        }
+        rows.push({ label: "How exact this line is", value: opts.exactness });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function () {
+        return opts.whereToVote ? { label: opts.whereToVote.label, url: opts.whereToVote.url } : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END county-precincts ==== */
   // Statewide officials: the line at the top of the results naming the
   // officers this state elects statewide and its two U.S. senators,
   // anywhere inside the app's widest outline.
@@ -17916,6 +18037,71 @@ function initMissouriExplorer() {
     primaryLink: function (result) {
       return result && result.council && String(result.funcstat || "").toUpperCase() !== "I"
         ? moCouncils.link(result.council) : null;
+    }
+  });
+
+  /* ---------- 6a. Voting Precinct — each election authority's precinct map ----------
+   * The precincts of 10 of Missouri's 114 counties and the City of St.
+   * Louis, because no state office publishes one map of Missouri's precincts:
+   * St. Louis County, Jackson (Kansas City's part from the Kansas City Board
+   * of Election Commissioners, the rest from the county), St. Charles, the
+   * City of St. Louis, Greene, Clay, Jefferson, Jasper, Franklin, Buchanan
+   * and Cape Girardeau. Pre-built by mo/scripts/build_mo_precincts.py through
+   * scripts/statewide_precincts.py's CountyLayers (data/app/mo-precincts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere. Each precinct is cut to its own county as the Census Bureau
+   * draws it.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. The card prints each
+   * precinct's number or name as the election authority writes it, whose map
+   * it is, and the date that layer was last edited. A point in any other
+   * county gets the empty card, which says which counties the map draws. The
+   * card is the engine's county-precincts block.
+   * ---------- */
+  registerCountyPrecinctLayer({
+    id: "voting-precinct",
+    label: "Voting Precinct",
+    file: "data/app/mo-precincts.json",
+    // the finest tiling on the map: a light stroke, so it reads under the
+    // broader boundaries rather than competing with them
+    style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 },
+    coverage: inMissouri,
+    emptyNote: "This point is in no precinct this map draws. It draws the precincts of 10 of " +
+      "Missouri's 114 counties and the City of St. Louis: St. Louis County, Jackson (with " +
+      "Kansas City), St. Charles, the City of St. Louis, Greene, Clay, Jefferson, Jasper, " +
+      "Franklin, Buchanan and Cape Girardeau. A few small pieces of those counties, most of " +
+      "them narrow strips along their edges where a county's map stops short of the Census " +
+      "Bureau's county line, are in no precinct here either. There, or anywhere else, ask " +
+      "your county clerk, or your board of election commissioners where you have one, which " +
+      "precinct you are in.",
+    // whose map each county's precincts are drawn from, by county GEOID;
+    // mo/scripts/build_mo_precincts.py refuses to build unless each is here
+    sources: {
+      "29021": "From Buchanan County's layer of its voting precincts.",
+      "29031": "From Cape Girardeau County's layer of its voting districts.",
+      "29047": "From the Clay County Board of Election Commissioners' layer of its precincts " +
+        "for the 3 November 2026 election.",
+      "29071": "From Franklin County's layer of its precincts for the 3 November 2026 election.",
+      "29077": "From the sample ballot map on Greene County's election website.",
+      "29095": "Inside Kansas City from the Kansas City Board of Election Commissioners' layer " +
+        "of the city's precincts; in the rest of the county from Jackson County's layer of " +
+        "its precincts.",
+      "29097": "From Jasper County's layer of its voting precincts.",
+      "29099": "From Jefferson County's layer of its voting precincts, which the county clerk " +
+        "and the county assessor keep.",
+      "29183": "From St. Charles County's layer of its voting precincts.",
+      "29189": "From the St. Louis County Board of Election Commissioners' layer of its " +
+        "precincts for the 3 November 2026 election.",
+      "29510": "From the City of St. Louis's layer of its 2024 precincts."
+    },
+    editedBy: { "29047": "layer", "29077": "layer", "29095": "layer", "29189": "layer", "29510": "layer" },
+    exactness: "The county's lines are drawn here to within 4 metres, and at the county's edge " +
+      "the line is the Census Bureau's county line. For a definitive answer, ask your county " +
+      "clerk or board of election commissioners.",
+    whereToVote: {
+      label: "Find your polling place, from the Secretary of State",
+      url: "https://voteroutreach.sos.mo.gov/portal"
     }
   });
 
@@ -20149,7 +20335,7 @@ function initMissouriExplorer() {
     // Missouri runs two school tilings that partition the state between
     // them, so the two sit together.
     "school-district-unified", "school-district-elementary",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20676,12 +20862,13 @@ function initMissouriExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6FB2": "#74BBFF", "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
-    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3B8FD4": "#A2D2FF", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
+    "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same
