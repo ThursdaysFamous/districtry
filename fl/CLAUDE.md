@@ -24,11 +24,12 @@ member pages), the TIGERweb fabric drawn from mirrored tile archives — **City,
 25,000 people or more), **School District** (67, one per county) and **ZIP Code** — three
 nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post
 Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the
-Bureau of Indian Affairs' list and to each nation's own council page) and **City Council
+Bureau of Indian Affairs' list and to each nation's own council page), **City Council
 District** (`city-ward`, 108 districts in 24 of the 103 cities, each from a map the city or its
-county publishes, joined to the City card's roster).
+county publishes, joined to the City card's roster) and **Voting Precinct** (`voting-precinct`, 3,653 precincts and
+precinct parts in 15 of the 67 counties, from each county's own map).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting Precinct, which draws 15 of the 67, so
 `metro-outline.json` is the state outline (two rings, 67 counties inside, measured by its
 `--check`) and the wash has no lighter band (`coverage_key` with `outside` and `edge` only).
 
@@ -150,13 +151,37 @@ say why (`FL_UNNAMED`; gap `fl-circuit-judges`). They are kept as a dated excerp
 are elected for six-year terms (Florida Constitution, Article V, section 10). No job refreshes the
 names; the monthly re-read is a row in `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS 15 OF THE 67 COUNTIES, EACH FROM THE COUNTY'S OWN MAP**
+(`voting-precinct`, since 2026-11-29, on Adam's "Every county" of that day). Each Supervisor of
+Elections keeps the county's precincts and no state office publishes one map of them, so
+`fl/scripts/build_fl_precincts.py` reads the layer each county or its Supervisor publishes through the
+fleet module `scripts/statewide_precincts.py` and its `CountyLayers` fetcher: Palm Beach (812),
+Miami-Dade (757, numbered without names), Hillsborough (446), Broward (346), Pinellas (288), Orange
+(263), Volusia (156 precincts in 220 lettered parts, each part drawn), Osceola (141), Leon (137),
+Alachua (63), St. Johns (55), Highlands (37), Putnam (37), Sumter (33) and Nassau (18), 3,653 in all,
+where 56.5% of Floridians lived in 2020. Palm Beach's layer has an 813th record numbered NP, the
+county's ground outside its 812 numbered precincts (the Everglades, Lake Okeechobee, the sea), which
+is not read as a precinct. The counties' maps reach past their lines (Miami-Dade's by 123 km2 over the
+Atlantic), so each precinct is cut to its county's Census outline (`clip_to_county`); Leon's precinct
+9000 lies wholly inside its precinct 5207, whose outline has no hole for it, so the builder's own
+`resolve` cuts it out of 5207 before the 635 overlaps inside a county are resolved, and the drawn lines
+are trimmed (`trim_drawn`). Douglas-Peucker at 4 m (5.4 MB, 1.16 MB gzipped). The maps leave water and
+the Everglades of Broward and Palm Beach out of every precinct, so seven counties have cover floors of
+their own, and Census 2020 blocks put 1,481 people in Palm Beach, 603 in Broward (526 of them in a
+0.14 km2 piece of North Lauderdale the layer leaves out) and 18 in Hillsborough in no precinct. The card
+prints each precinct as its county numbers it, whose map it is and the date the county last edited it
+(Leon's map service dates each precinct), and links the Division of Elections' page of each
+Supervisor's precinct lookup. No precinct map was found from the other 52 counties, Duval, Lee, Polk,
+Brevard and Pasco the largest (gap `fl-precincts`), and a point there gets the empty card, which says
+which counties the map draws. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE FLORIDA.** A ZCTA carries no state field, so over the line the live
 service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline, and
 the smoke test asserts both halves. The archive keeps 1,013 of the 1,102 ZCTAs in the app's box
 (measured 2026-11-11).
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The TIGERweb fabric layers answer from
-same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the TIGERweb fabric layers from same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
 **THE STATEWIDE OFFICIALS LINE** names the five officers Florida elects statewide (the governor,
@@ -204,8 +229,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Florida (`florida`) — https://districtry.com/fl/
 - Geocoders: address Photon (Florida-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Florida-bounded, serial >=1s queue)
-- Ground truth: 30.43817,-84.28164 (Florida State Capitol, 400 South Monroe Street, Tallahassee, Leon County) → county Leon County; us-house 2; fl-senate 3; fl-house 9; fl-judicial-circuit 2nd Judicial Circuit. Negative point 27.00000,-85.50000 (Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
+- Ground truth: 30.43817,-84.28164 (Florida State Capitol, 400 South Monroe Street, Tallahassee, Leon County) → county Leon County; us-house 2; fl-senate 3; fl-house 9; fl-judicial-circuit 2nd Judicial Circuit; voting-precinct Precinct 5103. Negative point 27.00000,-85.50000 (Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
 - Scheduled workflows: `update-fl-congress-roster.yml` (Mon 20:47 UTC); `update-fl-legislature-roster.yml` (Wed 20:47 UTC); `fl-validate-sources.yml` (1st of month 22:53 UTC).
 - Source registry: `fl/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

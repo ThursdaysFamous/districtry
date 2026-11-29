@@ -137,7 +137,7 @@
       "wi": "ward", "ia": "precinct", "mi": "precinct", "mn": "voting-precinct", "ky": "voting-precinct",
       "in": "voting-precinct", "nc": "voting-precinct", "sc": "voting-precinct", "tn": "voting-precinct",
       "ar": "voting-precinct", "la": "voting-precinct", "va": "voting-precinct", "ga": "voting-precinct",
-      "ut": "voting-precinct", "md": "voting-precinct", "id": "voting-precinct", "nv": "voting-precinct", "az": "voting-precinct", "ak": "voting-precinct", "wa": "voting-precinct", "nm": "voting-precinct", "mt": "voting-precinct"
+      "ut": "voting-precinct", "md": "voting-precinct", "fl": "voting-precinct", "id": "voting-precinct", "nv": "voting-precinct", "az": "voting-precinct", "ak": "voting-precinct", "wa": "voting-precinct", "nm": "voting-precinct", "mt": "voting-precinct"
     },
     "election-results": { "il": "election-results", "ca": "election-results", "mn": "election-results", "nc": "election-results", "ny": "election-results", "va": "election-results" },
     "early-voting": { "il": "early-voting", "ny": "early-voting", "ca": "early-voting" },

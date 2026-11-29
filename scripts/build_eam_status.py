@@ -3092,7 +3092,10 @@ ANSWERS = {
         # School board members are elected from residence districts; no
         # school board district is drawn yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 15 of the 67 counties
+        # from each county's own layer (fl/scripts/build_fl_precincts.py, since
+        # 2026-11-29); the other 52 publish none found (gap fl-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # SHIPPED 2026-11-12: the 7 reservations and 4 trust lands the Census
         # keeps in Florida, each named with its government, and the Seminole

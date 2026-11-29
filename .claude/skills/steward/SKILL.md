@@ -286,6 +286,7 @@ python3 nc/scripts/build_nc_court_districts.py --check              # North Caro
 python3 ar/scripts/build_ar_precincts.py --check                     # a statewide precinct layer: hash and per-county counts against its record, each county covered by its own precincts, the card's stated wording
 python3 ak/scripts/build_ak_precincts.py --check                     # the same for Alaska, grouped by House district
 python3 az/scripts/build_az_precincts.py --check                     # the same for Arizona, county by county
+python3 fl/scripts/build_fl_precincts.py --check                     # the same for Florida, county by county
 python3 ga/scripts/build_ga_precincts.py --check                     # the same for Georgia, and each precinct's note on what the 2026 ballots say about its county matches the county map check's record
 python3 id/scripts/build_id_precincts.py --check                     # the same for Idaho
 python3 in/scripts/build_in_precincts.py --check                     # the same for Indiana
