@@ -180,7 +180,7 @@ prose.
 | nj | 0 | 12 |
 | nh | 0 | 12 |
 | tx | 0 | 15 |
-| fl | 0 | 13 |
+| fl | 0 | 14 |
 | oh | 0 | 12 |
 | wa | 0 | 14 |
 | ma | 0 | 13 |
@@ -528,7 +528,7 @@ measured until the next run describes it.
 | nj | 17 | 10 | 0 |
 | nh | 19 | 11 | 0 |
 | tx | 20 | 17 | 0 |
-| fl | 18 | 16 | 0 |
+| fl | 19 | 18 | 0 |
 | oh | 18 | 14 | 0 |
 | wa | 25 | 16 | 0 |
 | ma | 18 | 12 | 0 |
@@ -552,9 +552,9 @@ measured until the next run describes it.
 | ak | 17 | 15 | 0 |
 | vt | 20 | 14 | 0 |
 | wy | 21 | 16 | 0 |
-| **total** | **1471** | **1623** | **12** |
+| **total** | **1472** | **1625** | **12** |
 
-**333 distinct source hosts** across the six manifests. Each instance's
+**334 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

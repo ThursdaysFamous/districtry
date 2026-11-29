@@ -62,7 +62,7 @@ hand from each city's own pages, and `me/scripts/build_me_city_councils.py`, thr
 name is on its page; the builder's docstring says how each city elects and what shows it. **PORTLAND'S
 COUNCIL BIOS PAGE FILLS ITSELF IN**: it lists nine staff records by id and its script fetches each from
 CivicPlus's content service with a read-only key the page gives every visitor, so
-`me/scripts/portland_council_feed.py` reads the page through that feed the way the page does, and the
+`scripts/civicplus_staff_feed.py` reads the page through that feed the way the page does, and the
 build proves each name, e-mail address and number against the feed's text. www.portlandmaine.gov sends its
 certificate without the intermediate that signed it, so it is read with the one pinned as
 `netsol-rsa-ov-ca3` in `scripts/aia_bundle.py`, never with verification off. **WHO ELECTS EACH SEAT**:

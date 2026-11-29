@@ -3052,8 +3052,11 @@ ANSWERS = {
         # district is drawn, so the level stays open (gap fl-county-officials).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
-        # No city council is named yet.
-        "local-government": depth(),
+        # The 103 cities, towns and villages of 25,000 or more name their mayor
+        # and council (fl/scripts/build_fl_city_councils.py, since 2026-11-29),
+        # and the City Council District layer draws the districts of 24 of the
+        # 31 whose seats a district's own voters elect.
+        "local-government": depth("city-ward"),
         # Florida's constitution makes each county one school district, and
         # TIGER carries the 67 as unified districts and nothing else.
         "school-district-boundaries": answers("school-district-unified"),
@@ -4463,6 +4466,12 @@ CITY_ROSTERS = {
     # Buckeye's, Queen Creek's, Sierra Vista's and Kingman's pages read once
     # by hand.
     "az": [("az/data/app/az-city-councils.json", "geoid7")],
+    # Each city's, town's or village's own pages, read for the 103 of 25,000
+    # or more and proved on every build (fl/scripts/build_fl_city_councils.py,
+    # 2026-11-29); Davie's, Delray Beach's, Lauderhill's, North Lauderdale's,
+    # Ocala's, Palm Bay's, Plantation's, Sunrise's, Venice's, Wellington's and
+    # Weston's pages read once by hand.
+    "fl": [("fl/data/app/fl-city-councils.json", "geoid7")],
     # Every Pennsylvania municipality's mayor and governing body, keyed by
     # Census county subdivision. A city's or borough's Census place code is its
     # subdivision code ("42" and the last five digits), so the one file answers
@@ -5319,6 +5328,60 @@ WARD_MAPS = {
         at_large={"0477000": "Tucson's city clerk's elections page says each ward nominates "
                              "its member in the primary and the whole city elects in the "
                              "general election"}),
+    # Twenty-four of the thirty-one Florida cities at the floor whose seats a
+    # district's own voters elect are drawn from the map each city, or its
+    # county, publishes (fl/scripts/build_fl_city_wards.py, 2026-11-29); the
+    # other seven publish none this project can read (UNDRAWN in
+    # fl/scripts/build_fl_city_councils.py). Eighteen more tie seats to
+    # districts that the whole city elects, each in its page's or charter's
+    # words, kept in the seats file's `how`.
+    "fl": dict(
+        drawn={"1207875", "1216475", "1216525", "1216725", "1217200", "1224000",
+               "1224125", "1224300", "1225175", "1232000", "1236550", "1239081",
+               "1239875", "1245000", "1245060", "1249450", "1251075", "1253000",
+               "1253150", "1254700", "1255775", "1258050", "1263650", "1264175"},
+        drawn_file=("fl/data/app/fl-city-wards.json", "geoid"),
+        # Miami Gardens labels its district seats "Residential Area Seat 1" to
+        # "Seat 4", so the sweep cannot find it and it is declared.
+        declared={"1245060"},
+        owed={"1235000": "Jacksonville", "1271000": "Tampa", "1255925": "Pensacola",
+              "1270675": "Tamarac", "1249425": "North Lauderdale",
+              "1278250": "Winter Garden", "1207525": "Bonita Springs"},
+        at_large={
+            "1200950": "Altamonte Springs's page says its commissioners are elected at large",
+            "1207950": "Bradenton's charter elects the mayor and every council member by the "
+                       "city at large, one council member from each ward",
+            "1210275": "Cape Coral's page says council members qualify in their districts "
+                       "and are elected at large",
+            "1213275": "Coconut Creek's page says each commissioner represents a district "
+                       "and is elected at large",
+            "1221150": "Estero's charter elects one council member from each district by the "
+                       "voters of the village at large",
+            "1227322": "Greenacres's page says its council members are elected by all the "
+                       "city's voters",
+            "1243975": "Melbourne's page says the mayor and council members are elected by a "
+                       "city-wide vote",
+            "1248625": "New Smyrna Beach's charter elects each zone's commissioner in a "
+                       "citywide election",
+            "1249675": "North Port's election page says commissioners are elected at large "
+                       "to the district seat in which they reside",
+            "1250750": "Ocala's charter elects its five council members at large",
+            "1254200": "Palm Coast's page says the mayor and council members are elected at "
+                       "large",
+            "1254450": "Palm Springs's page says the council is elected by the voters of the "
+                       "village, one member from each district",
+            "1255125": "Parkland's page says commissioners live in their districts and are "
+                       "elected at large",
+            "1258575": "Port Orange's charter elects council members from the city at large, "
+                       "one residing in each district",
+            "1258715": "Port St. Lucie's charter elects one member residing in each district "
+                       "at large",
+            "1260975": "Riviera Beach's charter divides the city into four voting districts "
+                       "and makes the election city-wide",
+            "1263000": "St. Petersburg's charter has each district nominate in the primary "
+                       "and the whole city elect in the general election",
+            "1276600": "West Palm Beach's page says commissioners are elected in city-wide "
+                       "elections, one for each district"}),
 }
 
 

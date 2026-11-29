@@ -1,13 +1,15 @@
 #!/usr/bin/env python3
 """
-Turn a page of the City of Portland, Maine's website into the text its
-councilors' names and contacts are proved against, for
-me/scripts/build_me_city_councils.py.
+Turn a CivicPlus page that lists staff records into the text its council
+members' names and contacts are proved against: Portland, Maine's for
+me/scripts/build_me_city_councils.py and Dania Beach, Florida's for
+fl/scripts/build_fl_city_councils.py. It was me/scripts/portland_council_feed.py
+until 2026-11-29, when Florida's builder came to need it too.
 
-    python3 me/scripts/portland_council_feed.py             # self-test, offline
-    python3 me/scripts/portland_council_feed.py PAGE.html   # a saved page's items as text
+    python3 scripts/civicplus_staff_feed.py             # self-test, offline
+    python3 scripts/civicplus_staff_feed.py PAGE.html   # a saved page's items as text
 
-The city's website (CivicPlus) sends a page with its content left out: the
+Portland's website (CivicPlus) sends a page with its content left out: the
 page lists the content items it shows by id, and a script in the browser
 fetches each one from CivicPlus's content service with a read-only key the
 page gives every visitor (the `userToken` of its `hcmsReadOnlyConfiguration`,
@@ -39,11 +41,11 @@ import time
 import urllib.parse
 import urllib.request
 
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "scripts"))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import scraper_common as sc  # noqa: E402
 
 USER_AGENT = "districtry/1.0 (+https://districtry.com/me/)"
-LABEL = "portland_council_feed"
+LABEL = "civicplus_staff_feed"
 TIMEOUT = 60
 PACE = 1.0
 CONFIG_RE = re.compile(r'hcmsReadOnlyConfiguration:\{baseUrl:"([a-z0-9.\-]+)",appName:"([a-z0-9\-]+)",'

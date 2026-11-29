@@ -1,0 +1,7 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/lakeland/codes/code_of_ordinances?nodeId=PTICHRELA_DIVIAMCHLA1976_ADPR_S9CICO
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29. Version: Apr 1, 2026 (current).)
+AMENDED CHARTER OF THE CITY OF LAKELAND, 1976
+Sec. 9. - City commission.
+The city commission shall consist of seven (7) electors of the city, including the mayor, elected at large, all of whom shall hold office for four (4) years or until their successor takes office. One each of the commissioners shall have been for one (1) year immediately prior to taking office, a resident of that part of said city described as follows:
+District A: ... (the section then describes Districts A to D by street boundaries)
