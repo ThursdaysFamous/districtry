@@ -1441,9 +1441,11 @@ try {
 
     const MAYOR = "The mayor. The City card names the mayor.";
     const cases = [
-      { point: "29.63765,-95.45922", geoid: "4835000", labels: ["District K"], word: "Houston", members: 1 },
+      { point: "29.63765,-95.45922", geoid: "4835000", labels: ["District K"], word: "Houston", members: 1,
+        whole: "The mayor and five council members" },
       { point: "30.35630,-97.77793", geoid: "4805000", labels: ["District 10"], word: "Austin", members: 1 },
-      { point: "32.66792,-96.90849", geoid: "4821628", labels: ["District 5"], word: "Duncanville", members: 1 },
+      { point: "32.66792,-96.90849", geoid: "4821628", labels: ["District 5"], word: "Duncanville", members: 1,
+        whole: "The mayor and one councilmember" },
       { point: "28.83885,-96.96975", geoid: "4875428", labels: ["District 4", "Super District 6"], word: "Victoria", members: 2 }
     ];
     for (const c of cases) {
@@ -1465,7 +1467,7 @@ try {
           hits.every((h) => h.geoid === c.geoid) &&
           mine.length === c.members && own.length === c.members &&
           own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
-          text.includes(MAYOR) &&
+          text.includes(c.whole || MAYOR) &&
           !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
         `units=${units} own=${own} text=${text.slice(0, 200)}`);
       await context.close();
