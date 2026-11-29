@@ -97,8 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "school-district-secondary", "or-judicial-district",
     "or-senate", "county", "or-house", "school-district-elementary",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "voting-precinct", "municipality", "tribal-government", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "zip-index.json": (427, 427),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (18, 18),  # Oregon's tribal land (scripts/build_tribal_areas.py) — 10 reservations and 8 pieces of off-reservation trust land, held by 11 nations, two pieces drawn whole across the state line, at the Census's own detail (469 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "or-judicial-districts.json": (27, 27),  # The 27 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in or/data/source/courts/or-courts.txt.
+    "or-precincts.json": (874, 874),  # The precincts of 16 Oregon counties, pre-built by or/scripts/build_or_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline, 17.2 km2 of it Klamath's; 335 overlaps inside a county resolved and 190 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 874 count). 4.1 MB, 0.98 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

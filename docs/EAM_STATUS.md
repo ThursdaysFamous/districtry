@@ -79,7 +79,7 @@ different thing from one it failed.
 | ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 39 | all | 10 of 14 levels |
 | oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 15 | all | 8 of 14 levels |
 | ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 22 | all | 10 of 14 levels |
-| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 16 | all | 9 of 14 levels |
+| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 17 | all | 11 of 14 levels |
 | ri | **--M·** | — | — | 0 | 0 | — | 13 | all | 9 of 14 levels |
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 22 | all | 13 of 14 levels |
@@ -585,12 +585,11 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `or-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 36 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (9):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `or-district-judges.json`, `or-house-districts.json`, `or-judicial-districts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
-- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `or-district-judges.json`, `or-house-districts.json`, `or-judicial-districts.json`, `or-precincts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 36 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 24 units at 25,000+ name a governing body; unanswered: Albany city, Beaverton city, Bend city, Corvallis city, Eugene city, Forest Grove city, Grants Pass city, Gresham city and 16 more
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Oregon has no sub-county general-purpose government — outside a city the county governs. The 212 sub-county units the Census publishes for Oregon are census county divisions: statistical areas, not governments (measured 2026-11-12).

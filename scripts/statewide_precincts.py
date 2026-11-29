@@ -158,7 +158,7 @@ class Spec(object):
                  multipart_records=0, part_latest=(), card_claims=(),
                  fetcher=None, tiling_floor_by_county=None, resolve=None,
                  trim_drawn=False, counties_file="state-counties.json",
-                 counties_drawn=None, clip_to_county=False):
+                 counties_drawn=None, clip_to_county=False, union_parts=False):
         self.tag = tag
         self.label = label
         # None for a state drawn county by county (CountyLayers names each layer)
@@ -189,6 +189,11 @@ class Spec(object):
         # parts, of which the largest (for a date, the latest) is kept.
         self.multipart_records = multipart_records
         self.part_latest = tuple(part_latest)
+        # True unions a precinct's parts, each polygon repaired on its own,
+        # instead of listing them in one MultiPolygon: a layer whose parts
+        # cross themselves and overlap loses ground when the list is repaired
+        # whole (Oregon's Multnomah splits did).
+        self.union_parts = union_parts
         # Sentences the card must carry beyond the interval, each stating
         # something this builder knows (an edition, a file's date).
         self.card_claims = tuple(card_claims)
@@ -596,8 +601,17 @@ def _join_part(spec, prior, out, geom, with_geometry):
         if values:
             p[field] = max(values)
     if with_geometry:
-        prior["geometry"] = {"type": "MultiPolygon",
-                             "coordinates": _polygons(prior["geometry"]) + _polygons(geom)}
+        polys = _polygons(prior["geometry"]) + _polygons(geom)
+        prior["geometry"] = (_union_polygons(polys) if spec.union_parts
+                             else {"type": "MultiPolygon", "coordinates": polys})
+
+
+def _union_polygons(polys):
+    from shapely.geometry import Polygon, mapping  # noqa: PLC0415
+    from shapely.ops import unary_union  # noqa: PLC0415
+    from shapely.validation import make_valid  # noqa: PLC0415
+    return mapping(_polygonal(unary_union(
+        [_polygonal(make_valid(Polygon(rings[0], rings[1:]))) for rings in polys])))
 
 
 def normalise(spec, records, counties, with_geometry=True):

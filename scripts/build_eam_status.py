@@ -3440,7 +3440,10 @@ ANSWERS = {
         # zones. Which districts have done so is not measured; no zone is drawn
         # or director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 16 of the 36 counties
+        # from each county's own layer (or/scripts/build_or_precincts.py, since
+        # 2026-11-29); the other 20 publish none found (gap or-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Oregon: the Census keeps 10 reservations and
         # 8 off-reservation trust lands in Oregon,
