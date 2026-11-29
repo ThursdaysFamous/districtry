@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "nm-judicial-district", "county", "nm-senate", "nm-house",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (37, 37),  # New Mexico's tribal land (scripts/build_tribal_areas.py) — 24 reservations and 13 pieces of off-reservation trust land, held by 24 nations, four pieces drawn whole across the state line, simplified by one Douglas-Peucker run at 3 m because the Navajo Nation drawn whole made 3.63 MB (1.30 MB, 343 KB gzipped; worst stray from the Census's line 3.5 m against a 25 m ceiling). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "nm-judicial-districts.json": (13, 13),  # The 13 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in nm/data/source/courts/nm-courts.txt.
     "nm-city-wards.json": (44, 44),  # The council districts of Albuquerque (9), Rio Rancho (6), Santa Fe (4), Hobbs (6), Clovis (4), Carlsbad (4) and Alamogordo (6) and the wards of Roswell (5), pre-built by nm/scripts/build_nm_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "nm-precincts.json": (2169, 2169),  # Every New Mexico precinct, pre-built by nm/scripts/build_nm_precincts.py through scripts/statewide_precincts.py from the Secretary of State's Voting Precinct layer (Douglas-Peucker at 8 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped, 4 m measuring 2.55 MB; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,169 count after joining Sandoval's eight further pieces). 6.8 MB, 1.78 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

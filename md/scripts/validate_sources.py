@@ -163,6 +163,12 @@ PROVENANCE = [
         "note": "Each circuit's justice of the Supreme Court of Maryland and judge of the Appellate Court of Maryland, read from the Maryland Manual by scripts/build_state_courts.py --fetch md, which stops unless every circuit has exactly one of each. The monthly re-read is a row in md/WATCH.md.",
     },
     {
+        "layer": "voting-precinct",
+        "app_file": "md-precincts.json",
+        "source_url": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+        "note": "Every Maryland precinct, from Maryland Precincts 2026, the layer the Department of Planning builds on MD iMAP from the precinct maps the State Board of Elections collects from each county and Baltimore City; pre-built by md/scripts/build_md_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in md/WATCH.md).",
+    },
+    {
         "layer": "city-ward",
         "app_file": "md-city-wards.json",
         "source_url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/Baltimore_City_Council_District/FeatureServer/80",

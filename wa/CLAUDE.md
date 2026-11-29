@@ -20,7 +20,8 @@ public-domain unitedstates/congress-legislators roster), **Washington Senate Dis
 **Washington House District** (`wa-senate`, `wa-house`, the same 49 districts, joined to the
 Legislature's member pages), the TIGERweb fabric drawn from mirrored tile archives — **City or
 Town** (`municipality`, 281 incorporated places, its card naming the mayor and council of the 45 of
-25,000 people or more), **School District** (295 unified districts) and **ZIP Code** — three
+25,000 people or more), **School District** (295 unified districts) and **ZIP Code** — **Voting
+Precinct** (`voting-precinct`, 8,117 precincts from the Secretary of State's statewide file), three
 nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post
 Office**), **City Council District** (`city-ward`, 39 districts in 8 of the 45 cities of 25,000 or
 more, from each one's own map or its county's, joined to the City card's roster) and **Tribal
@@ -151,12 +152,26 @@ kept as a dated excerpt in `data/source/courts/wa-courts.txt` and shipped networ
 Constitution, Article IV, section 5). No job refreshes the names; the monthly re-read is a row in
 `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS 8,117 PRECINCTS FROM THE SECRETARY OF STATE'S FILE FOR THE 2026
+GENERAL ELECTION** (`voting-precinct`, since 2026-11-29). The Secretary of State's Precinct Shapefiles page
+lists one statewide file per election, dissolved from VoteWA's precinct splits; the builder reads the listing
+on every fetch and stops if a newer edition than the one it names is listed, and the card names the edition.
+Pierce County's 31-924 has no shape and is left out; Whatcom's 239 is two records, joined. Each county draws
+its own side of a county line, so 520 pairs of precincts in different counties overlap (42.39 km2) and 814
+inside one county (0.99 km2); the shared `statewide_precincts.resolve_overlaps` gives each to one precinct,
+`trim_drawn` gives back the thin strips simplifying leaves, and the build stops if the counts change. Seven
+counties on Puget Sound and the San Juan Islands keep lower cover floors for the water the precincts leave
+undrawn. Pre-built by `wa/scripts/build_wa_precincts.py` through `scripts/statewide_precincts.py` at
+Douglas-Peucker 8 m, because 4 m measured 2.90 MB gzipped (10.6 MB, 2.35 MB gzipped), so a click is answered
+from the file; the card links VoteWA's where-to-vote page. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE WASHINGTON.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves. The archive keeps 606 of the 740 ZCTAs in the app's box,
 and the ZIP search lists 602 of them (measured 2026-11-11).
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built
+file, and the TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -181,8 +196,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Washington (`washington`) — https://districtry.com/wa/
 - Geocoders: address Photon (Washington-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Washington-bounded, serial >=1s queue)
-- Ground truth: 47.03579,-122.90494 (The Legislative Building, Olympia, Thurston County. Measured 2026-11-11 against the shipped files: 3,815 m inside its legislative district and 13,515 m inside its congressional district and county.) → county Thurston County; us-house 10; wa-senate 22; wa-house 22; wa-superior-court Thurston County Superior Court. Negative point 48.42840,-123.36560 (Victoria, British Columbia, across the Strait of Juan de Fuca — outside Washington and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Legislative Building in Olympia returns Washington), none of the state's shipped boundary files contains it, and none of the outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.WashingtonExplorer`.
+- Ground truth: 47.03579,-122.90494 (The Legislative Building, Olympia, Thurston County. Measured 2026-11-11 against the shipped files: 3,815 m inside its legislative district and 13,515 m inside its congressional district and county.) → county Thurston County; us-house 10; wa-senate 22; wa-house 22; wa-superior-court Thurston County Superior Court; voting-precinct Precinct OLYMPIA 10. Negative point 48.42840,-123.36560 (Victoria, British Columbia, across the Strait of Juan de Fuca — outside Washington and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Legislative Building in Olympia returns Washington), none of the state's shipped boundary files contains it, and none of the outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 8. Debug namespace `window.WashingtonExplorer`.
 - Scheduled workflows: `update-wa-congress-roster.yml` (Tue 21:23 UTC); `update-wa-legislature-roster.yml` (Thu 21:23 UTC); `wa-validate-sources.yml` (1st of month 23:37 UTC).
 - Source registry: `wa/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

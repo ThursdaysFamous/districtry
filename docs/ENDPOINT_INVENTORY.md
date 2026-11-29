@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **358 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 313 are links.
+makes from a link a reader clicks. Of **364 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 319 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -182,26 +182,26 @@ prose.
 | tx | 0 | 16 |
 | fl | 0 | 14 |
 | oh | 0 | 12 |
-| wa | 0 | 14 |
+| wa | 0 | 15 |
 | ma | 0 | 13 |
 | co | 0 | 14 |
-| md | 0 | 13 |
+| md | 0 | 14 |
 | al | 0 | 14 |
 | or | 0 | 15 |
 | ct | 0 | 13 |
-| ut | 0 | 14 |
+| ut | 0 | 15 |
 | ks | 0 | 14 |
-| nm | 0 | 14 |
+| nm | 0 | 15 |
 | ne | 0 | 13 |
 | id | 0 | 14 |
 | hi | 0 | 10 |
 | me | 0 | 14 |
-| mt | 0 | 16 |
+| mt | 0 | 17 |
 | ri | 0 | 13 |
 | de | 0 | 11 |
 | sd | 0 | 14 |
 | nd | 0 | 15 |
-| ak | 0 | 13 |
+| ak | 0 | 14 |
 | vt | 0 | 13 |
 | wy | 0 | 15 |
 
@@ -530,31 +530,31 @@ measured until the next run describes it.
 | tx | 21 | 19 | 0 |
 | fl | 19 | 18 | 0 |
 | oh | 18 | 14 | 0 |
-| wa | 25 | 16 | 0 |
+| wa | 26 | 17 | 0 |
 | ma | 18 | 12 | 0 |
 | co | 37 | 16 | 0 |
-| md | 24 | 15 | 0 |
+| md | 25 | 16 | 0 |
 | al | 32 | 17 | 0 |
 | or | 20 | 15 | 0 |
 | ct | 18 | 12 | 0 |
-| ut | 35 | 17 | 0 |
+| ut | 36 | 18 | 0 |
 | ks | 25 | 17 | 0 |
-| nm | 26 | 17 | 0 |
+| nm | 27 | 18 | 0 |
 | ne | 21 | 15 | 0 |
 | id | 20 | 16 | 0 |
 | hi | 15 | 11 | 0 |
 | me | 20 | 14 | 0 |
-| mt | 23 | 16 | 0 |
+| mt | 24 | 17 | 0 |
 | ri | 18 | 12 | 0 |
 | de | 16 | 11 | 0 |
 | sd | 20 | 17 | 0 |
 | nd | 20 | 16 | 0 |
-| ak | 17 | 15 | 0 |
+| ak | 18 | 16 | 0 |
 | vt | 20 | 14 | 0 |
 | wy | 21 | 16 | 0 |
-| **total** | **1473** | **1627** | **12** |
+| **total** | **1479** | **1633** | **12** |
 
-**334 distinct source hosts** across the six manifests. Each instance's
+**339 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

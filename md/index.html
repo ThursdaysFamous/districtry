@@ -4675,8 +4675,8 @@ function initMarylandExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "md-appellate-circuit": "mdc", "us-house": "us", "county": "co",
     "school-district-unified": "su", "md-senate": "mds", "md-house": "mdh", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw", "police-station": "ps",
-    "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4684,8 @@ function initMarylandExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["md-senate"],
     "state-house": ["md-house"], "supreme-court-district": ["md-appellate-circuit"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"] };
@@ -4707,7 +4708,7 @@ function initMarylandExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "md-senate-districts.json", "md-house-districts.json", "zip-index.json",
-    "md-judicial-districts.json", "md-city-wards.json" ];
+    "md-judicial-districts.json", "md-city-wards.json", "md-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11611,6 +11612,7 @@ function initMarylandExplorer() {
     "md-house",          // 71 delegate units: 29 whole districts electing three delegates and 42 subdistricts electing one or two
     "zip-code",          // 478 ZIP Code Tabulation Areas that reach into Maryland (1131 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 290 county subdivisions, 289 election districts and Baltimore city, about 87 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 2,040 precincts in the 23 counties and Baltimore City, pre-built from the state's precinct layer — 13.39 km2 mean area (median 2.54), measured 2026-11-29 on the drawn file: smaller on average than an election district (about 87 km2 of land), and ranked above City, so a city and its council districts draw on top
     "municipality",      // 157 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the council districts of Baltimore (14), Bowie (4), College Park (4) and Salisbury (5) and the wards of Annapolis (8) and Laurel (2), ranked just after City, Town or Village, which they divide, so a district draws on top of its city
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -17607,6 +17609,94 @@ function initMarylandExplorer() {
     }
   });
 
+  /* ---------- 7a2. Voting Precinct — the State Board of Elections' precincts ----------
+   * Maryland's 2,040 precincts in 23 counties and Baltimore City, from the
+   * Department of Planning's "Maryland Precincts 2026" layer: each county's
+   * precinct map as the State Board of Elections collected it, put into one
+   * statewide layer by the Department of Planning. Pre-built by
+   * md/scripts/build_md_precincts.py through scripts/statewide_precincts.py
+   * (data/app/md-precincts.json, same-origin), so a click is answered in the
+   * browser and no point is sent anywhere.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Most counties number a
+   * precinct by its election district and its place in it ("01-003"), and
+   * the card names the district where the label has that form; Baltimore
+   * City has no election districts, and the card prints every label as the
+   * state's layer does.
+   * ---------- */
+  var loadMdPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/md-precincts.json", {}, 2);
+  });
+
+  var MD_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting Precinct",
+    overlay: {
+      load: loadMdPrecincts,
+      // the finest tiling on this map: a light stroke, so it reads under the
+      // broader boundaries rather than competing with them
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.name != null && String(p.name) !== "" ? "Precinct " + String(p.name) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMdPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return {
+          seq: seq,
+          name: text(props.name),
+          district: text(props.district),
+          received: text(props.received),
+          county: text(props.county)
+        };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.name ? "Precinct " + result.name : "Unknown precinct",
+        note: result.county
+      }));
+      var rows = [{ label: "Who it elects", value: MD_PRECINCT_ELECTS }];
+      if (result.district) {
+        rows.push({
+          label: "Election district",
+          value: "District " + result.district + ": the county numbers each precinct by the " +
+            "election district it is in."
+        });
+      }
+      rows.push({
+        label: "The state's copy",
+        value: result.received
+          ? "The Maryland Department of Planning received this county's precinct map on " +
+            statewideDate(result.received) + "."
+          : "The state's map gives no date for this county's precinct map."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The state's lines are drawn here to within 4 metres. For a definitive " +
+          "answer, ask your local board of elections."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "Find where to vote",
+        url: "https://voterservices.elections.maryland.gov/PollingPlaceSearch"
+      };
+    }
+  });
+
   /* ---------- 7b. Appellate Circuit — Maryland's appellate judicial circuits, whole counties ----------
    * 7 appellate judicial circuits of whole counties, dissolved from this app's
    * own county
@@ -19634,7 +19724,7 @@ function initMarylandExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "md-senate", "md-house", "md-appellate-circuit",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20160,11 +20250,12 @@ function initMarylandExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8A692C": "#DDB061", "#8C2E4A": "#F47294", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8A692C": "#DDB061",
+    "#8C2E4A": "#F47294", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

@@ -162,7 +162,14 @@ PROVENANCE = [
         "app_file": "ut-district-judges.json",
         "source_url": "https://www.utcourts.gov/en/courts/other-court-info/judges-bios/district-courts.html",
         "note": "The district judges of each district, read from the Utah State Courts' page of district court judges by scripts/build_state_courts.py --fetch ut (court commissioners are not kept). The monthly re-read is a row in ut/WATCH.md.",
-    },    {
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "ut-precincts.json",
+        "source_url": "https://services1.arcgis.com/99lidPhWCzftIe9K/ArcGIS/rest/services/VistaBallotAreas/FeatureServer/0",
+        "note": "Every Utah ballot area (precincts and the subprecincts counties split them into), from VistaBallotAreas, the layer the Utah Geospatial Resource Center keeps with the Lieutenant Governor's Office of Elections from VISTA, the state's voter database; pre-built by ut/scripts/build_ut_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in ut/WATCH.md).",
+    },
+    {
         "layer": "city-ward",
         "app_file": "ut-city-wards.json",
         "source_url": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/ResidentReprsentation/FeatureServer/0",
