@@ -151,6 +151,21 @@ the card says how many seats it leaves unnamed: 185 supervisors in 46 districts,
 are re-cased by `platinum_canvass.name_case`; nothing else about a candidate is read. Never fetch the
 Secretary of State's candidate portal lists: they print candidates' home addresses and personal contacts.
 
+**THE SPECIAL DISTRICT LAYER DRAWS THE MAP'S 31 OTHER ELECTED DISTRICTS AND NAMES WHAT THE RESULTS SETTLE**
+(`special-district`, since 2026-11-30). The map is 31 layers of the same NMSOS_Special service (four arroyo flood
+control districts, two conservancy districts, six special hospital districts, the Lower Rio Grande Public Water
+Works Authority, eleven water and sanitation districts, seven watershed districts), pre-built by
+`nm/scripts/build_nm_special_districts.py` through `scripts/published_district_layers.py` with
+`statewide_precincts.CountyLayers` as its fetcher, keyed by layer. The four boards elected by numbered district
+(Albuquerque Metropolitan Arroyo Flood Control 5, Artesia 5, Nor-Lea 5, the water works authority 7) are drawn by
+district, so the card marks the point's seat. The members are read by
+`nm/scripts/build_nm_special_district_boards.py` from the same results files, through the conservation builder's
+functions, with the Secretary of State's proclamation of the 2025 regular local election (a scanned PDF, read page
+by page as images) saying which seats were on that ballot: every 2025 winner, a 2023 winner only where that seat
+was not on the 2025 ballot, nobody elected earlier; 62 members of 24 boards. Every special district race in the
+results is listed by name in `RACES` or `NOT_DRAWN`, and the build stops on any other, so a new race is read by a
+person first (gap `nm-special-district-boards` holds what stays open).
+
 **THE COURT LAYER DRAWS NEW MEXICO'S 13 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`nm-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
 `state-counties.json` by `scripts/build_state_courts.py` from the Judicial Branch's Courts by
@@ -200,7 +215,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: New Mexico (`newmexico`) — https://districtry.com/nm/
 - Geocoders: address Photon (New Mexico-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, New Mexico-bounded, serial >=1s queue)
 - Ground truth: 35.68226,-105.93964 (New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County) → county Santa Fe County; us-house 3; nm-senate 25; nm-house 47; nm-judicial-district 1st Judicial District; voting-precinct Precinct 36. Negative point 31.25000,-108.60000 (Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 16 registered (political 6, safety 2, schools 1, geography 7); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
+- Layers: 17 registered (political 6, safety 2, schools 1, geography 8); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
 - Scheduled workflows: `update-nm-congress-roster.yml` (Wed 22:05 UTC); `update-nm-legislature-roster.yml` (Thu 22:05 UTC); `nm-validate-sources.yml` (2nd of month 22:05 UTC).
 - Source registry: `nm/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

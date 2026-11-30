@@ -329,6 +329,8 @@ python3 mt/scripts/build_mt_conservation_districts.py --check        # Montana's
 python3 mt/scripts/build_mt_conservation_boards.py --check           # Montana's district boards against the directory PDF they were read from: 58 boards, every seat, no contact detail
 python3 nm/scripts/build_nm_conservation_districts.py --check        # New Mexico's conservation districts against their record, the coverage of each county, and the card's statement of which towns the map leaves out
 python3 nm/scripts/build_nm_conservation_supervisors.py --check      # New Mexico's elected supervisors against the election results they were read from: names the results settle, no one else
+python3 nm/scripts/build_nm_special_districts.py --check          # New Mexico's other elected special districts against their record: 31 districts, the four boards elected by district with every district once
+python3 nm/scripts/build_nm_special_district_boards.py --check    # their board members against the election results and the 2025 proclamation: only names the two settle, every special district race listed or refused
 python3 ar/scripts/build_ar_city_wards.py --check                    # Arkansas's city wards against their record and the card's stated wording
 python3 nc/scripts/build_nc_city_wards.py --check                    # a city ward layer from each city's own map: hash against the record, every map read from where the builder now reads it
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma

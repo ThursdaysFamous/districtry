@@ -3798,13 +3798,19 @@ ANSWERS = {
         # conservation districts from the Secretary of State's map of special
         # districts and names the supervisors the 2023 and 2025 regular local
         # election results elected (nm/scripts/build_nm_conservation_districts.py
-        # and build_nm_conservation_supervisors.py, since 2026-11-30). The level
-        # stays open because the same map draws watershed, water and
-        # sanitation, hospital, flood control and conservancy districts whose
-        # boards are also on those ballots, and none is drawn yet (gap
-        # nm-special-district-boards). The layer is
-        # named here so the unclaimed-layer print does not list it.
-        "special-districts": Entry("open", ("conservation-district",)),
+        # and build_nm_conservation_supervisors.py, since 2026-11-30). The
+        # Special District layer draws the same map's 31 other elected
+        # districts (hospital, water and sanitation, flood control, watershed,
+        # conservancy and the Lower Rio Grande water works) and names the
+        # members the two results settle, 62 in 24 boards
+        # (nm/scripts/build_nm_special_districts.py and
+        # build_nm_special_district_boards.py, since 2026-11-30). The level
+        # stays open: the two conservancy districts' boards are in neither
+        # result, most boards name only their 2025 winners, and nine districts
+        # whose races are on those ballots are not on the map (gap
+        # nm-special-district-boards). Both layers are named here so the
+        # unclaimed-layer print does not list them.
+        "special-districts": Entry("open", ("conservation-district", "special-district")),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report "New
         # Mexico": the Census keeps 24 reservations and 13 off-reservation trust
         # lands in New Mexico,

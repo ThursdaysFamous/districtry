@@ -185,11 +185,12 @@ def clean(raw):
     return re.sub(r"\s+", " ", WRITE_IN.sub(" ", raw)).strip().upper()
 
 
-SUFFIX = {"JR": "Jr", "SR": "Sr"}
+SUFFIX = {"JR": "Jr", "SR": "Sr", "Ii": "II", "Iii": "III", "Iv": "IV"}
 
 
 def display(raw):
-    """The fleet's canvass casing, and Jr/Sr cased as words rather than initials."""
+    """The fleet's canvass casing, Jr/Sr cased as words rather than initials, and
+    II/III/IV as numerals rather than words."""
     words = name_case(clean(raw)).split()
     return " ".join(SUFFIX.get(w, w) for w in words)
 

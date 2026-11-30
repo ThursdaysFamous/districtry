@@ -114,6 +114,18 @@ PROVENANCE = [
         "note": "Each district's elected supervisors from the Secretary of State's official results of the 2025 regular local election (this export) and the 2023 one (eid 2858), with their recounts (2899, 2860), read by nm/scripts/build_nm_conservation_supervisors.py, whose --watch fetches the four exports again and names the election whose conservation races changed (row in nm/WATCH.md after each regular local election).",
     },
     {
+        "layer": "special-district",
+        "app_file": "nm-special-districts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer",
+        "note": "New Mexico's 31 elected special districts other than the conservation districts, from 31 layers of the Secretary of State's map of special districts (NMSOS_Special: layers 1 to 4, 6, 7, 9 to 14, 17, 22 to 31, 33 to 37, 40, 42 and 43), pre-built by nm/scripts/build_nm_special_districts.py through scripts/published_district_layers.py, whose --watch compares the live layers with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
+    },
+    {
+        "layer": "special-district",
+        "app_file": "nm-special-district-boards.json",
+        "source_url": "https://www.sos.nm.gov/wp-content/uploads/2025/08/FinalProclamation_2025_English.pdf",
+        "note": "Each board's elected members from the Secretary of State's official results of the 2023 and 2025 regular local elections (eid 2858 and 2897, with their recounts 2860 and 2899), with this proclamation of the 2025 election for which seats were on that ballot, read by nm/scripts/build_nm_special_district_boards.py, whose --watch fetches the four exports again and names the election whose special district races changed (row in nm/WATCH.md after each regular local election).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
