@@ -110,6 +110,8 @@ python3 scripts/build_tribal_areas.py --selftest            # the join and popul
 python3 scripts/build_tribal_areas.py --check               # shipped tribal boundaries vs the join table, and each councils file vs data/tribal-councils.json, offline
 python3 scripts/build_statewide_officials.py --check        # each app's statewide officials roster vs its seed: offices, names, dates, two senators; offline
 python3 scripts/tribal_council_scraper.py --selftest        # the council page reader and its name checks, on fixtures
+python3 scripts/build_licence_register.py --selftest       # the register's checks catch a missing file, a moved quote, a bad class
+python3 scripts/build_licence_register.py --check          # LICENSE-DATA.md's register of source terms vs data/licence-register.json and the tree
 python3 scripts/build_brand_tokens.py --check
 python3 scripts/validate_contrast.py                     # text vs ground, both tiers
 python3 scripts/compose_app.py --check                   # engine/ vs every instance's fences
@@ -251,6 +253,27 @@ python3 nc/scripts/build_nc_city_councils.py --check                 # the same 
 python3 ok/scripts/build_ok_city_councils.py --check                 # the same for Oklahoma's 16 cities
 python3 sc/scripts/build_sc_city_councils.py --check                 # the same for South Carolina's 17 places
 python3 tn/scripts/build_tn_city_councils.py --check                 # the same for Tennessee's 28 cities
+python3 ks/scripts/build_ks_city_councils.py --check                 # the same for Kansas's 16 cities, the pages read once by hand or rendered once held to their dated excerpts
+python3 ne/scripts/build_ne_city_councils.py --check                 # the same for Nebraska's 7 cities
+python3 nd/scripts/build_nd_city_councils.py --check                 # the same for North Dakota's 7 cities
+python3 sd/scripts/build_sd_city_councils.py --check                 # the same for South Dakota's 3 cities
+python3 ak/scripts/build_ak_city_councils.py --check                 # the same for Alaska's 3 cities, Anchorage's read from the feed its members page fills itself in from
+python3 vt/scripts/build_vt_city_councils.py --check                 # the same for Burlington, read with the intermediate its server leaves out pinned
+python3 me/scripts/build_me_city_councils.py --check                 # the same for Maine's 4 cities, Portland's read from the feed its Council Bios page fills itself in from
+python3 wy/scripts/build_wy_city_councils.py --check                 # the same for Wyoming's 4 cities
+python3 mt/scripts/build_mt_city_councils.py --check                 # the same for Montana's 6 cities, Bozeman's from a page read once by hand
+python3 nv/scripts/build_nv_city_councils.py --check                 # the same for Nevada's 6 cities, Reno's read from the feed its council page fills itself in from
+python3 nm/scripts/build_nm_city_councils.py --check                 # the same for New Mexico's 10 cities, Las Cruces' from a page read once by hand
+python3 md/scripts/build_md_city_councils.py --check                 # the same for Maryland's 10 cities, Gaithersburg's from a page read once by hand
+python3 id/scripts/build_id_city_councils.py --check                 # the same for Idaho's 13 cities, Meridian's and Nampa's from pages read once by hand
+python3 al/scripts/build_al_city_councils.py --check                 # the same for Alabama's 24 cities, Montgomery's from pages read once by hand
+python3 mo/scripts/build_mo_city_councils.py --check                 # the same for Missouri's 27 cities, Kansas City's, Kirkwood's and Grandview's from pages read once by hand
+python3 co/scripts/build_co_city_councils.py --check                 # the same for Colorado's 28 cities and towns, Loveland's, Englewood's and Fountain's from pages read once by hand
+python3 ut/scripts/build_ut_city_councils.py --check                 # the same for Utah's 38 cities and metro townships, Cottonwood Heights' and Taylorsville's from pages read once by hand, Sandy's through its feed
+python3 wa/scripts/build_wa_city_councils.py --check                 # the same for Washington's 45 cities, seven of them from pages read once by hand, Everett's and Issaquah's with the pinned browser client
+python3 az/scripts/build_az_city_councils.py --check                 # the same for Arizona's 31 cities and towns, nine of them from pages read once by hand, Avondale's and Prescott's with the pinned browser client
+python3 fl/scripts/build_fl_city_councils.py --check                 # the same for Florida's 103 cities, towns and villages, eleven of them from pages read once by hand, Dania Beach's through its feed
+python3 tx/scripts/build_tx_city_councils.py --check                 # the same for Texas's 119 cities and towns, 24 of them from pages read once by hand, Plano's and Pflugerville's through their feed
 python3 ky/scripts/build_ky_county_districts.py --selftest           # the precinct-placing rules: ballots first, 2022 only where it agrees, one empty district filled, Army posts left out
 python3 ky/scripts/build_ky_county_districts.py --check              # the shipped magisterial and council districts hash to their record and cover each drawn county
 python3 ar/scripts/build_ar_townships.py --check                     # Arkansas's townships: hash and per-county counts against their record, every name a township, every county covered by its own
@@ -259,16 +282,32 @@ python3 in/scripts/build_in_appeals_districts.py --check             # the same 
 python3 ok/scripts/build_ok_judicial_districts.py --check            # the same for Oklahoma's judicial districts
 python3 sc/scripts/build_sc_judicial_circuits.py --check             # the same for South Carolina's judicial circuits
 python3 tn/scripts/build_tn_judicial_districts.py --check            # the same for Tennessee's judicial districts
+python3 scripts/build_state_courts.py --selftest                     # the shared court reader's name and title rules, on fixed cases
+python3 scripts/build_state_courts.py --check                        # the same for Kansas, Nebraska, North Dakota, Ohio and South Dakota, and each judge list against its kept excerpt and the drawn districts
 python3 nc/scripts/build_nc_court_districts.py --check              # North Carolina's superior and district court districts against the kept text of G.S. 7A-41 and 7A-133: the parse, the judge counts, each district's area from the county file and the 2010 pieces, the interior points, and a county file that has not moved
 python3 ar/scripts/build_ar_precincts.py --check                     # a statewide precinct layer: hash and per-county counts against its record, each county covered by its own precincts, the card's stated wording
+python3 ak/scripts/build_ak_precincts.py --check                     # the same for Alaska, grouped by House district
+python3 az/scripts/build_az_precincts.py --check                     # the same for Arizona, county by county
+python3 co/scripts/build_co_precincts.py --check                     # the same for Colorado, county by county
+python3 fl/scripts/build_fl_precincts.py --check                     # the same for Florida, county by county
 python3 ga/scripts/build_ga_precincts.py --check                     # the same for Georgia, and each precinct's note on what the 2026 ballots say about its county matches the county map check's record
+python3 id/scripts/build_id_precincts.py --check                     # the same for Idaho
 python3 in/scripts/build_in_precincts.py --check                     # the same for Indiana
 python3 ky/scripts/build_ky_precincts.py --check                     # the same for Kentucky
 python3 la/scripts/build_la_precincts.py --check                     # the same for Louisiana
+python3 md/scripts/build_md_precincts.py --check                     # the same for Maryland, with its overlap counts and its water floors
+python3 mt/scripts/build_mt_precincts.py --check                     # the same for Montana, with its overlap counts and each precinct's own date
 python3 nc/scripts/build_nc_precincts.py --check                     # the same for North Carolina
+python3 nm/scripts/build_nm_precincts.py --check                     # the same for New Mexico, with its overlap counts and Sandoval's joined pieces
+python3 nv/scripts/build_nv_precincts.py --check                     # the same for Nevada, with its overlap counts, its joined pieces and Douglas County's floor for Lake Tahoe
+python3 or/scripts/build_or_precincts.py --check                     # the same for Oregon, county by county
+python3 pa/scripts/build_pa_precincts.py --check                     # the same for Pennsylvania, county by county
 python3 sc/scripts/build_sc_precincts.py --check                     # the same for South Carolina
 python3 tn/scripts/build_tn_precincts.py --check                     # the same for Tennessee
+python3 ut/scripts/build_ut_precincts.py --check                     # the same for Utah, and its overlap counts across and within counties
 python3 va/scripts/build_va_precincts.py --check                     # the same for Virginia
+python3 wa/scripts/build_wa_precincts.py --check                     # the same for Washington, with its overlap counts and the strips it trims
+python3 wy/scripts/build_wy_precincts.py --check                     # the same for Wyoming, county by county
 python3 ar/scripts/build_ar_school_board_districts.py --check        # a published school board map: hash and per-board counts against its record, the builder's test points in the districts it names, the card's stated wording
 python3 in/scripts/build_in_school_board_districts.py --check        # the same for Indiana (Indianapolis Public Schools)
 python3 sc/scripts/build_sc_school_board_districts.py --check        # the same for South Carolina
@@ -287,6 +326,27 @@ python3 nc/scripts/build_nc_city_wards.py --check                    # a city wa
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma
 python3 sc/scripts/build_sc_city_wards.py --check                    # the same for South Carolina
 python3 tn/scripts/build_tn_city_wards.py --check                    # the same for Tennessee
+python3 ks/scripts/build_ks_city_wards.py --check                    # the same for Kansas
+python3 ne/scripts/build_ne_city_wards.py --check                    # the same for Nebraska
+python3 nd/scripts/build_nd_city_wards.py --check                    # the same for North Dakota
+python3 sd/scripts/build_sd_city_wards.py --check                    # the same for South Dakota
+python3 ak/scripts/build_ak_city_wards.py --check                    # the same for Alaska
+python3 vt/scripts/build_vt_city_wards.py --check                    # the same for Vermont
+python3 me/scripts/build_me_city_wards.py --check                    # the same for Maine
+python3 wy/scripts/build_wy_city_wards.py --check                    # the same for Wyoming
+python3 mt/scripts/build_mt_city_wards.py --check                    # the same for Montana
+python3 nv/scripts/build_nv_city_wards.py --check                    # the same for Nevada
+python3 nm/scripts/build_nm_city_wards.py --check                    # the same for New Mexico
+python3 md/scripts/build_md_city_wards.py --check                    # the same for Maryland
+python3 id/scripts/build_id_city_wards.py --check                    # the same for Idaho
+python3 al/scripts/build_al_city_wards.py --check                    # the same for Alabama
+python3 mo/scripts/build_mo_city_wards.py --check                    # the same for Missouri
+python3 co/scripts/build_co_city_wards.py --check                    # the same for Colorado
+python3 ut/scripts/build_ut_city_wards.py --check                    # the same for Utah
+python3 wa/scripts/build_wa_city_wards.py --check                    # the same for Washington
+python3 az/scripts/build_az_city_wards.py --check                    # the same for Arizona, each district cut to its city's Census outline
+python3 fl/scripts/build_fl_city_wards.py --check                    # the same for Florida
+python3 tx/scripts/build_tx_city_wards.py --check                    # the same for Texas, Port Arthur's districts cut to its city's Census outline
 python3 ky/scripts/build_ky_conservation_boards.py --check           # the County card's conservation board: a board for every county, every district citing a page the record read, no field the card does not show
 python3 nc/scripts/build_nc_conservation_boards.py --check           # the same for North Carolina
 python3 sc/scripts/build_sc_conservation_boards.py --check           # the same for South Carolina
@@ -322,6 +382,11 @@ python3 wv/scripts/build_wv_city_councils.py --check             # Charleston's 
 python3 ca/scripts/build_ca_county_officials.py --check         # California's boards of supervisors outside San Francisco as shipped: one record for each of the 57 counties, San Francisco left to the city's own roster, five numbered seats each, and every name a person's
 python3 tx/scripts/build_tx_county_officials.py --check         # Texas's county judges as shipped: one record for each of the 254 counties, one county judge's seat each, every name a person's, and every record carrying the directory file's address and date
 python3 tx/scripts/build_tx_county_commissioners.py --check     # Texas's county commissioners as shipped: every record a county the builder reads, four numbered seats with four different names that pass the fleet's name test, and the county's own page and read date on each
+python3 pa/scripts/build_pa_county_commissioners.py --check     # Pennsylvania's county boards on the County card: every county the layer draws, every hand-read name in its kept excerpt
+python3 fl/scripts/build_fl_county_commissioners.py --check     # the same for Florida
+python3 az/scripts/build_az_county_supervisors.py --check       # the same for Arizona's supervisors
+python3 ak/scripts/build_ak_borough_officials.py --check        # Alaska's Borough card mayor and assembly: every borough the layer draws, every hand-read name in its kept excerpt
+python3 pa/scripts/build_pa_municipal_officials.py --check      # Pennsylvania's municipal officials on the City, Borough or Township card: the file's shape, floors and name rules
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed
 python3 ms/scripts/build_ms_judges.py --selftest                 # the judges' parse and the change table's staleness tests, on literals

@@ -1,0 +1,721 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://avondaleaz.gov/government/mayor-council/": {
+   "bytes": 168922,
+   "client": "browser",
+   "final": "https://avondaleaz.gov/government/mayor-council/",
+   "names": [
+    "Curtis Nielson",
+    "Gloria Solorio",
+    "Jeannette Garcia",
+    "Max White",
+    "Mike Pineda",
+    "Shari Weise",
+    "Tina Conde"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e428ee47ef95d8e1e9f1884eaadf360e8027549e7a06e4be81ffbd58d1b31860"
+  },
+  "https://prescott-az.gov/prescott-city-clerk/city-council/": {
+   "bytes": 268470,
+   "client": "browser",
+   "emails": [
+    "jay.ruby@prescott-az.gov",
+    "jim.garing@prescott-az.gov",
+    "lois.fruhwirth@prescott-az.gov",
+    "mary.frederickson@prescott-az.gov",
+    "mayorcatheyrusing@prescott-az.gov",
+    "patrick.grady@prescott-az.gov",
+    "ted.gambogi@prescott-az.gov"
+   ],
+   "final": "https://prescott-az.gov/prescott-city-clerk/city-council/",
+   "names": [
+    "Cathey Rusing",
+    "Jay Ruby",
+    "Jim Garing",
+    "Lois Fruhwirth",
+    "Mary Frederickson",
+    "Patrick Grady",
+    "Ted Gambogi"
+   ],
+   "read": "2026-11-28",
+   "sha256": "12e413cbca816f8cce1ade7a550a15dd46f42648a26785afb18e9e0b31368549"
+  },
+  "https://sahuaritaaz.gov/274/Town-Council": {
+   "bytes": 140393,
+   "client": "token",
+   "emails": [
+    "dmorales@sahuaritaaz.gov",
+    "dpriolo@sahuaritaaz.gov",
+    "elytle@sahuaritaaz.gov",
+    "klisk@sahuaritaaz.gov",
+    "sgillespie@sahuaritaaz.gov",
+    "tmurphy@sahuaritaaz.gov"
+   ],
+   "final": "https://sahuaritaaz.gov/274/Town-Council",
+   "names": [
+    "Deborah Morales",
+    "Diana Priolo",
+    "Edgar Lytle",
+    "Kim Lisk",
+    "Steven Gillespie",
+    "Tom Murphy"
+   ],
+   "phones": [
+    "5203447140",
+    "5203447141",
+    "5203447142",
+    "5203447143",
+    "5203447144",
+    "5203447146"
+   ],
+   "read": "2026-11-28",
+   "sha256": "80ad471d46509a01a58e26594aabbb5616ff09a19b04ae8a1ce0874c9b3bc5fd"
+  },
+  "https://surpriseaz.gov/city-council": {
+   "bytes": 433337,
+   "client": "token",
+   "final": "https://surpriseaz.gov/city-council",
+   "names": [
+    "Chris Judd",
+    "Earle Greenberg",
+    "Jack Hastings",
+    "Johnny Melton",
+    "Kevin Sartor",
+    "Nick Haney",
+    "Patrick Duffy"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6ddca9a5cbac16b0e9f36f3783b566fb90936e9199b7b5d21e755b1e70a21ba0"
+  },
+  "https://www.apachejunctionaz.gov/282/Our-City-Council": {
+   "bytes": 107403,
+   "client": "token",
+   "emails": [
+    "bjohnson@apachejunctionaz.gov",
+    "bsoller@apachejunctionaz.gov",
+    "dcross@apachejunctionaz.gov",
+    "pheck@apachejunctionaz.gov",
+    "rschroeder@apachejunctionaz.gov",
+    "tnesser@apachejunctionaz.gov",
+    "walterchip@aol.com"
+   ],
+   "final": "https://www.apachejunctionaz.gov/282/Our-City-Council",
+   "names": [
+    "Bambi Johnson",
+    "Bryan Soller",
+    "Chip Wilson",
+    "Darryl Cross",
+    "Peter Heck",
+    "Robert Schroeder",
+    "Tess Nesser"
+   ],
+   "phones": [
+    "4802537297",
+    "4802548883",
+    "4803182131",
+    "4805409680",
+    "6023616135",
+    "6025319710",
+    "6028209583"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d95526d60ca2769ad17e808625b8f18b5a27805a88b251f082f7a7b521bf874d"
+  },
+  "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council": {
+   "bytes": 1082,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/buckeye-council-2026-11-28.txt",
+   "final": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+   "names": [
+    "Clay Goodman",
+    "Craig Heustis",
+    "Curtis Beard",
+    "Eric Orsborn",
+    "Jamaine Berry",
+    "Patrick HagEstad",
+    "Tony Youngker"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f4aabf2d6dab389f5e20856f1cbd85c04b6f7de296a9c54a44db0a3b0e9ad036"
+  },
+  "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/": {
+   "bytes": 94279,
+   "client": "token",
+   "final": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/",
+   "names": [
+    "Britnee Kidwell",
+    "Gene O'Neill",
+    "Jackie Miller",
+    "Jason Newlin",
+    "Karen Dallman",
+    "Pamela Smith",
+    "Rodney Head"
+   ],
+   "read": "2026-11-28",
+   "sha256": "769c0d8c55ca7bd68ed3dc4a5af1a51a9d7abf8d42c16fdfe31fdd34e88546c9"
+  },
+  "https://www.casagrandeaz.gov/353/City-Council": {
+   "bytes": 110739,
+   "client": "token",
+   "emails": [
+    "anthony_edwards@casagrandeaz.gov",
+    "bob_huddleston@casagrandeaz.gov",
+    "brent_bedillon@casagrandeaz.gov",
+    "lfitzgibbons@casagrandeaz.gov",
+    "mherman@casagrandeaz.gov",
+    "rebecca_romo@casagrandeaz.gov",
+    "sean_dugan@casagrandeaz.gov"
+   ],
+   "final": "https://www.casagrandeaz.gov/353/City-Council",
+   "names": [
+    "Anthony Edwards",
+    "Brent BeDillon",
+    "Lisa Navarro Fitzgibbons",
+    "Matt Herman",
+    "Rebecca Romo",
+    "Robert Huddleston",
+    "Sean Dugan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7b006ced57103d667faaade7723604287fb035abf3cf544b0f8454e30489f2b7"
+  },
+  "https://www.chandleraz.gov/government/mayor-and-council": {
+   "bytes": 224713,
+   "client": "token",
+   "emails": [
+    "angel.encinas@chandleraz.gov",
+    "christine.ellis@chandleraz.gov",
+    "jane.poston@chandleraz.gov",
+    "jennifer.hawkins@chandleraz.gov",
+    "kevin.hartke@chandleraz.gov",
+    "matt.orlando@chandleraz.gov",
+    "od.harris@chandleraz.gov"
+   ],
+   "final": "https://www.chandleraz.gov/government/mayor-and-council",
+   "names": [
+    "Angel Encinas",
+    "Christine Ellis",
+    "Jane Poston",
+    "Jennifer Hawkins",
+    "Kevin Hartke",
+    "Matt Orlando",
+    "OD Harris"
+   ],
+   "read": "2026-11-28",
+   "sha256": "295fc9bbed198e2d13cd6bce2669077c28182780e5d832d171190fb78d9afe5b"
+  },
+  "https://www.cityofkingman.gov/government/city-administration/city-council": {
+   "bytes": 1240,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/kingman-council-2026-11-28.txt",
+   "final": "https://www.cityofkingman.gov/government/city-administration/city-council",
+   "names": [
+    "Jamie Scott Stehly",
+    "Jim Dykens",
+    "Keith Walker",
+    "Shawn Savage",
+    "Smiley Ward"
+   ],
+   "read": "2026-11-28",
+   "sha256": "00de0147a18e46da7bb8aff684b3fcb81a501f9925435d26114f98f3e6960808"
+  },
+  "https://www.cityofkingman.gov/government/city-administration/mayor": {
+   "bytes": 1240,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/kingman-council-2026-11-28.txt",
+   "final": "https://www.cityofkingman.gov/government/city-administration/mayor",
+   "names": [
+    "Ken Watkins"
+   ],
+   "read": "2026-11-28",
+   "sha256": "00de0147a18e46da7bb8aff684b3fcb81a501f9925435d26114f98f3e6960808"
+  },
+  "https://www.cityofkingman.gov/government/city-administration/vice-mayor": {
+   "bytes": 1240,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/kingman-council-2026-11-28.txt",
+   "final": "https://www.cityofkingman.gov/government/city-administration/vice-mayor",
+   "names": [
+    "Cherish Sammeli"
+   ],
+   "read": "2026-11-28",
+   "sha256": "00de0147a18e46da7bb8aff684b3fcb81a501f9925435d26114f98f3e6960808"
+  },
+  "https://www.elmirageaz.gov/mayor-council": {
+   "bytes": 300648,
+   "client": "token",
+   "final": "https://www.elmirageaz.gov/mayor-council",
+   "names": [
+    "Alexis Hermosillo",
+    "Anita Norton-McDaniel",
+    "Donna Winston",
+    "Jacquelyn Parsons",
+    "Monica Dorcey",
+    "Ryan Eldridge",
+    "Scottie Gentry"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c34805340362d6a1bad8886dc8c542b763419070ee963a36a842be47a941fa30"
+  },
+  "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council": {
+   "bytes": 111657,
+   "client": "token",
+   "final": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council",
+   "names": [
+    "Austin Aslan",
+    "David Spence",
+    "Khara House",
+    "Lori Matthews",
+    "Miranda Sweet",
+    "Moses Milazzo"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6a78cb50c02553677380fd253f0f0422f106e548148eb169b8e8226a7233b7a6"
+  },
+  "https://www.flagstaff.az.gov/979/Government": {
+   "bytes": 149603,
+   "client": "token",
+   "final": "https://www.flagstaff.az.gov/979/Government",
+   "names": [
+    "Becky Daggett"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e207ef0a6565168f26e8095db44a719439ebe9e49b6d3d0a9aa99d231d0fa662"
+  },
+  "https://www.florenceaz.gov/town-council/": {
+   "bytes": 1846584,
+   "client": "token",
+   "final": "https://www.florenceaz.gov/town-council/",
+   "names": [
+    "Greg Curl",
+    "Jose Maldonado",
+    "Keith Eaton",
+    "Les Buchner",
+    "Nicole Buccellato",
+    "Sherrie Bedford",
+    "Tony Bencina"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4ab24317ea714a13b6147c67f699545b121df4668a517be7e88714a1776de502"
+  },
+  "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council": {
+   "bytes": 1714,
+   "client": "hand",
+   "emails": [
+    "bobbi.buchli@gilbertaz.gov",
+    "chuck.bongiovanni@gilbertaz.gov",
+    "jim.torgeson@gilbertaz.gov",
+    "kenny.buckland@gilbertaz.gov",
+    "monte.lyons@gilbertaz.gov",
+    "scott.anderson@gilbertaz.gov",
+    "yung.koprowski@gilbertaz.gov"
+   ],
+   "excerpt": "az/data/source/councils/gilbert-council-2026-11-28.txt",
+   "final": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council",
+   "names": [
+    "Bobbi Buchli",
+    "Chuck Bongiovanni",
+    "Jim Torgeson",
+    "Kenny Buckland",
+    "Monte Lyons",
+    "Scott Anderson",
+    "Yung Koprowski"
+   ],
+   "read": "2026-11-28",
+   "sha256": "65bc9c79f04d2afc0f32186c777c016ce2ca9b13f2ee165474df59b3be15e31a"
+  },
+  "https://www.glendaleaz.gov/Government/City-Council": {
+   "bytes": 123273,
+   "client": "token",
+   "emails": [
+    "bturner@glendaleaz.com",
+    "dtguzman@glendaleaz.com",
+    "lbaldenegro@glendaleaz.com",
+    "lconchas@glendaleaz.com",
+    "ltolmachoff@glendaleaz.com",
+    "rmalnar@glendaleaz.com"
+   ],
+   "final": "https://www.glendaleaz.gov/Government/City-Council",
+   "names": [
+    "Bart Turner",
+    "Dianna T. Guzman",
+    "Jerry P. Weiers",
+    "Lauren Tolmachoff",
+    "Leandro Baldenegro",
+    "Lupe Conchas",
+    "Ray Malnar"
+   ],
+   "phones": [
+    "6239302244",
+    "6239302247",
+    "6239302250",
+    "6239302260",
+    "6239302878"
+   ],
+   "read": "2026-11-28",
+   "sha256": "671ce335932399bba6fcb83d013636aa138886f69aa7588401ad7b9557b9280b"
+  },
+  "https://www.goodyearaz.gov/government/mayor-and-council": {
+   "bytes": 1082,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/goodyear-council-2026-11-28.txt",
+   "final": "https://www.goodyearaz.gov/government/mayor-and-council",
+   "names": [
+    "Benita Beckles",
+    "Brannon Hampton",
+    "Joe Pizzillo",
+    "Laura Kaino",
+    "Trey Terry",
+    "Vicki Gillis",
+    "Wally Campbell"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6bc8726dd106c5021b0dcd69a899eba2f5dac2a28685067b9c6fd8c1c14411bf"
+  },
+  "https://www.lhcaz.gov/312/City-Council": {
+   "bytes": 119262,
+   "client": "token",
+   "final": "https://www.lhcaz.gov/312/City-Council",
+   "names": [
+    "Cal Sheehy",
+    "Cameron Moses",
+    "David Diaz",
+    "Michele Lin",
+    "Nancy Campbell",
+    "Neil Tinsley",
+    "Sam Scarmardo"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d89c3955217715e445710f33f6a31e47c1d26ad0948a864518d3a1bdcab1ab33"
+  },
+  "https://www.maranaaz.gov/Council/Council-Bios": {
+   "bytes": 127731,
+   "client": "token",
+   "emails": [
+    "hkai@maranaaz.gov",
+    "jmcguire@maranaaz.gov",
+    "jofficer@maranaaz.gov",
+    "jpost@maranaaz.gov",
+    "pcavanaugh@maranaaz.gov",
+    "rziegler@maranaaz.gov",
+    "tmurphy@maranaaz.gov"
+   ],
+   "final": "https://www.maranaaz.gov/Council/Council-Bios",
+   "names": [
+    "Herb Kai",
+    "Jackie McGuire",
+    "John Officer",
+    "Jon Post",
+    "Patrick Cavanaugh",
+    "Roxanne Ziegler",
+    "Teri Murphy"
+   ],
+   "read": "2026-11-28",
+   "sha256": "64de128b27b0d6df2613217a67959b2dddc42729cac7d7fd77ba9fefd15cd448"
+  },
+  "https://www.maricopa-az.gov/Departments/Mayor-Council": {
+   "bytes": 103492,
+   "client": "token",
+   "emails": [
+    "amber.liermann@maricopa-az.gov",
+    "annamarie.knorr@maricopa-az.gov",
+    "bob.marsh@maricopa-az.gov",
+    "eric.goettl@maricopa-az.gov",
+    "henry.wade@maricopa-az.gov",
+    "nancy.smith@maricopa-az.gov",
+    "vincent.manfredi@maricopa-az.gov"
+   ],
+   "final": "https://www.maricopa-az.gov/Departments/Mayor-Council",
+   "names": [
+    "Amber Liermann",
+    "AnnaMarie Knorr",
+    "Bob Marsh",
+    "Eric Goettl",
+    "Henry Wade",
+    "Nancy Smith",
+    "Vincent Manfredi"
+   ],
+   "phones": [
+    "5203166822",
+    "5203166823",
+    "5203166824",
+    "5203166825",
+    "5203166826",
+    "5203166837",
+    "5208400953"
+   ],
+   "read": "2026-11-28",
+   "sha256": "56a18fcaf54866dc0ba7c56f9eb4ba439b075b71bb44c69c1b7a45664cf92bed"
+  },
+  "https://www.mesaaz.gov/Government/Mayor-City-Council": {
+   "bytes": 148345,
+   "client": "token",
+   "final": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+   "names": [
+    "Alicia Goforth",
+    "Dorean Taylor",
+    "Francisco Heredia",
+    "Jenn Duff",
+    "Mark Freeman",
+    "Rich Adams",
+    "Scott Somers"
+   ],
+   "read": "2026-11-28",
+   "sha256": "313829da93a3e9da1c716fa07370a1ab756b8091805a7f1e5dac5d70376f2bb2"
+  },
+  "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials": {
+   "bytes": 83985,
+   "client": "token",
+   "emails": [
+    "erobb@orovalleyaz.gov",
+    "hgreene@orovalleyaz.gov",
+    "mbarrett@orovalleyaz.gov",
+    "mmurphy@orovalleyaz.gov",
+    "mwood@orovalleyaz.gov",
+    "rdailey@orovalleyaz.gov",
+    "rpina@orovalleyaz.gov"
+   ],
+   "final": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials",
+   "names": [
+    "Elizabeth Robb",
+    "Harry \"Mo\" Greene II",
+    "Mary Murphy",
+    "Matt Wood",
+    "Melanie Barrett",
+    "Rhonda Piña",
+    "Rosa Dailey"
+   ],
+   "phones": [
+    "5202294966",
+    "5202294994",
+    "5203087780",
+    "5203089077",
+    "5203089541",
+    "5203677124",
+    "5209653695"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2345ac934ff8cab3799bc4db34215ab1017fe935bf690822bee260072311f343"
+  },
+  "https://www.peoriaaz.gov/government/mayor-and-city-council": {
+   "bytes": 1163,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/peoria-council-2026-11-28.txt",
+   "final": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+   "names": [
+    "Denette Dunn",
+    "Jason Beck",
+    "Jennifer Crawford",
+    "Jon Edwards",
+    "Matt Bullock",
+    "Michael Finn",
+    "Rick Stokes"
+   ],
+   "read": "2026-11-28",
+   "sha256": "916cd92902868883a7b14e069588f2cc9767d42781832613c00b298df365ee98"
+  },
+  "https://www.phoenix.gov/administration/mayorcouncil.html": {
+   "bytes": 335581,
+   "client": "token",
+   "final": "https://www.phoenix.gov/administration/mayorcouncil.html",
+   "names": [
+    "Ann O'Brien",
+    "Anna Hernandez",
+    "Betty Guardado",
+    "Debra Stark",
+    "Jim Waring",
+    "Kate Gallego",
+    "Kesha Hodge Washington",
+    "Kevin Robinson",
+    "Laura Pastor"
+   ],
+   "read": "2026-11-28",
+   "sha256": "264a0d97f995f8bd29aba4b4bece01d0e81210d4098e0e4b277e8a77c84dc570"
+  },
+  "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php": {
+   "bytes": 168250,
+   "client": "token",
+   "emails": [
+    "jkiehl@prescottvalley-az.gov",
+    "jthornton@prescottvalley-az.gov",
+    "kfreund@prescottvalley-az.gov",
+    "kpalguta@prescottvalley-az.gov",
+    "kschumacher@prescottvalley-az.gov",
+    "mgreer@prescottvalley-az.gov",
+    "mzurcher@prescottvalley-az.gov"
+   ],
+   "final": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php",
+   "names": [
+    "Janell Kiehl",
+    "Jason Thornton",
+    "Kell Palguta",
+    "Ken Freund",
+    "Kendall Schumacher",
+    "Matt Zurcher",
+    "Michael Greer"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0cea756075250cdbeb1799a9e3fa27143ed7cac32aef8491b158fd0d298052bd"
+  },
+  "https://www.queencreekaz.gov/government/town-council": {
+   "bytes": 1606,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/queen-creek-council-2026-11-28.txt",
+   "final": "https://www.queencreekaz.gov/government/town-council",
+   "names": [
+    "Bryan McClure",
+    "Dawn Oliphant",
+    "Jeff Brown",
+    "Julia Wheatley",
+    "Leah Martineau",
+    "Robin Benning",
+    "Travis Padilla"
+   ],
+   "read": "2026-11-28",
+   "sha256": "da82f547613f2214af56c07b6fc05205a93ff64c2f576073b0ee430ac6199c48"
+  },
+  "https://www.sanluisaz.gov/government/mayor_council/": {
+   "bytes": 240452,
+   "client": "token",
+   "emails": [
+    "erosales@sanluisaz.gov",
+    "jvargas@sanluisaz.gov",
+    "lcabrera@sanluisaz.gov",
+    "lservin@sanluisaz.gov",
+    "mcruz@sanluisaz.gov",
+    "nriedel@sanluisaz.gov",
+    "tdelahoya@sanluisaz.gov"
+   ],
+   "final": "https://www.sanluisaz.gov/government/mayor_council/",
+   "names": [
+    "Esteban C. Rosales",
+    "Javier Vargas",
+    "Lizeth Servin",
+    "Luis E. Cabrera",
+    "Maria Cecilia Cruz",
+    "Nieves Riedel",
+    "Tadeo Azael De La Hoya"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3da871531988565200192952c82a0301452c2069fe570ba4c5336656fdff30aa"
+  },
+  "https://www.scottsdaleaz.gov/council": {
+   "bytes": 380758,
+   "client": "token",
+   "emails": [
+    "lborowsky@scottsdaleaz.gov"
+   ],
+   "final": "https://www.scottsdaleaz.gov/council",
+   "names": [
+    "Adam Kwasman",
+    "Barry Graham",
+    "Jan Dubauskas",
+    "Kathy Littlefield",
+    "Lisa Borowsky",
+    "Maryann McAllen",
+    "Solange Whitehead"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4f641b4547bbba15f1db2abe333ccca6eece04453c0bbfdc4ef917dfdcbbe1c8"
+  },
+  "https://www.sierravistaaz.gov/government/city-council": {
+   "bytes": 1694,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/sierra-vista-council-2026-11-28.txt",
+   "final": "https://www.sierravistaaz.gov/government/city-council",
+   "names": [
+    "Angelica Landry",
+    "Brian Miers",
+    "Carolyn Flowers",
+    "Clea McCaa",
+    "Faye Jackson",
+    "Ken Kilmurray",
+    "Mark Rodriguez"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8047656ddc041aa3ec0f47a313df7ca83d3de5aba3d37e27d13606460b471a0b"
+  },
+  "https://www.tempe.gov/government/mayor-and-city-council": {
+   "bytes": 1594,
+   "client": "hand",
+   "emails": [
+    "arlene_chin@tempe.gov",
+    "bobby_nichols@tempe.gov",
+    "brooke_st.george@tempe.gov",
+    "corey_woods@tempe.gov",
+    "doreen_garlid@tempe.gov",
+    "nikki_amberg@tempe.gov",
+    "randy_keating@tempe.gov"
+   ],
+   "excerpt": "az/data/source/councils/tempe-council-2026-11-28.txt",
+   "final": "https://www.tempe.gov/government/mayor-and-city-council",
+   "names": [
+    "Arlene Chin",
+    "Bobby Nichols",
+    "Brooke St. George",
+    "Corey D. Woods",
+    "Doreen Garlid",
+    "Nikki Amberg",
+    "Randy Keating"
+   ],
+   "phones": [
+    "4803508209",
+    "4803508253",
+    "4803508793",
+    "4803508796",
+    "4803508797",
+    "4803508798",
+    "4803508926"
+   ],
+   "read": "2026-11-28",
+   "sha256": "383c5ba0b8386553996c74012c1b5fa706458a6ba30e8b58a499c073189936ad"
+  },
+  "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager": {
+   "bytes": 169927,
+   "client": "token",
+   "emails": [
+    "mayor.romero@tucsonaz.gov"
+   ],
+   "final": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+   "names": [
+    "Kevin Dahl",
+    "Lane Santa Cruz",
+    "Miranda Schubert",
+    "Nikki Lee",
+    "Paul Cunningham",
+    "Regina Romero",
+    "Selina Barajas"
+   ],
+   "phones": [
+    "5207913199",
+    "5207914040",
+    "5207914201",
+    "5207914231",
+    "5207914601",
+    "5207914687",
+    "5207914711"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ab8485785fbbef4a1aab5bf3f159cfa5fac2f269f4e97ebe52772e6af6456640"
+  },
+  "https://www.yumaaz.gov/government/mayor-and-council": {
+   "bytes": 1039,
+   "client": "hand",
+   "excerpt": "az/data/source/councils/yuma-council-2026-11-28.txt",
+   "final": "https://www.yumaaz.gov/government/mayor-and-council",
+   "names": [
+    "Martinez, Mark",
+    "McClendon, Leslie",
+    "Morales, Arturo",
+    "Morris, Chris",
+    "Nicholls, Douglas J.",
+    "Smith, Carol",
+    "Watts, Karen"
+   ],
+   "read": "2026-11-28",
+   "sha256": "df2e1bc8de2b68ccda275f2f5fc0392c57f11397590ad2799c2930a0bd642c81"
+  }
+ }
+}

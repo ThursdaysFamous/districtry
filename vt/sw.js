@@ -49,6 +49,7 @@ const GEOMETRY_URLS = [
   "./data/app/congress-districts.json",
   "./data/app/vt-senate-districts.json",
   "./data/app/vt-house-districts.json",
+  "./data/app/vt-city-wards.json",
   "./data/app/zip-index.json",
 ];
 
@@ -59,6 +60,8 @@ const ROSTER_URLS = [
   "./data/app/congress-roster.json",
   "./data/app/vt-senate-members.json",
   "./data/app/vt-house-members.json",
+  "./data/app/vt-county-judges.json",
+  "./data/app/vt-city-councils.json",
   "./data/app/coverage-gaps.json",
   "./data/app/statewide-officials.json",
 ];

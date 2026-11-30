@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "me-senate", "me-house"];
 const EXPECT_DISTRICT = { "county": "Kennebec County", "us-house": "2", "me-senate": "15", "me-house": "59" };
 const NEGATIVE_POINT = "43.50000,-69.40000"; // the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maine";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 14;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MaineExplorer";
@@ -1143,6 +1143,72 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("8 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND PORTLAND'S DISTRICTS AND LEWISTON'S WARDS ARE DRAWN
+  //     (me-city-councils.json and me-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped files,
+  //     so the fixture moves with a rebuild. Each point is 1,300 m or more
+  //     inside its district or ward on the city's own map
+  //     (city_ward_maps --check holds it there).
+  //       - The Town or City card in Portland names all 9 and says how the
+  //         seats are elected.
+  //       - The district card in Portland names District 4's councilor and
+  //         says the mayor and three more are elected by the whole city; the
+  //         ward card in Lewiston names Ward 2's councilor.
+  //       - The State House, in Augusta: the Town or City card names no one
+  //         and says why, and no district or ward is drawn.
+  {
+    const wards = shipped("me-city-wards.json");
+    const councils = shipped("me-city-councils.json");
+    const PORTLAND = "43.68828,-70.27127";
+    const LEWISTON = "44.12481,-70.17712";
+    const portland = councils["2360545"] || { seats: [] };
+    const names = portland.seats.filter((s) => s.name).map((s) => s.name);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${PORTLAND}&layers=municipality`);
+    let info = await cardText(page, "municipality");
+    let text = info.text || "";
+    const missing = names.filter((n) => !text.includes(n));
+    check(`the Town or City card in Portland names all ${names.length} of its mayor and councilors as the shipped file lists them`,
+      !info.error && names.length === 9 && missing.length === 0 && /Portland city/.test(text) &&
+        /How the seats are elected/.test(text) && /Read on November 28, 2026/.test(text) &&
+        /City Council District layer draws Portland's districts/.test(text),
+      `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
+    await context.close();
+
+    const cases = [
+      { point: PORTLAND, rec: portland, label: "District 4", word: "Portland", whole: /The mayor and three city councilors\./ },
+      { point: LEWISTON, rec: councils["2338740"] || { seats: [] }, label: "Ward 2", word: "Lewiston", whole: /Elected by the whole city\s*The mayor\./ }
+    ];
+    for (const c of cases) {
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = c.rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = c.rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      context = await browser.newContext({ serviceWorkers: "block" });
+      page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      info = await cardText(page, "city-ward");
+      text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own councilor alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === 1 &&
+          text.includes(own[0]) && !others.some((n) => text.includes(n)) && c.whole.test(text) &&
+          text.includes(`City of ${c.word}'s own map of its`),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${POINT}&layers=municipality,city-ward`);
+    info = await cardText(page, "municipality");
+    const none = await cardText(page, "city-ward");
+    check("the State House, in Augusta, names no city official and is in no drawn district or ward, and both cards say why",
+      propsAt(wards, POINT).length === 0 && !info.error && /Augusta city/.test(info.text || "") &&
+        /four cities of 25,000 people or more, Portland, Lewiston, Bangor and South Portland/.test(info.text || "") &&
+        !names.some((n) => (info.text || "").includes(n)) &&
+        !none.error && /not in a council district or ward this map draws/.test(none.text || ""),
+      `${(info.text || "").slice(0, 120)} | ${(none.text || "").slice(0, 80)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

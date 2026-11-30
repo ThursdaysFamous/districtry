@@ -14,9 +14,10 @@ that must be read with a browser's client together with the measurement that
 allows it. Everything else lives here once. Used by
 ar/scripts/build_ar_city_councils.py, nc/scripts/build_nc_city_councils.py,
 ok/scripts/build_ok_city_councils.py, sc/scripts/build_sc_city_councils.py and
-tn/scripts/build_tn_city_councils.py (all 2026-10-16), whose --watch the
-weekly job .github/workflows/watch-city-council-pages.yml runs (Adam's choice
-of 2026-10-16 over a quarterly re-read by hand).
+tn/scripts/build_tn_city_councils.py (all 2026-10-16), and by
+ks/, ne/, nd/ and sd/scripts/build_<tag>_city_councils.py (2026-11-27),
+whose --watch the weekly job .github/workflows/watch-city-council-pages.yml
+runs (Adam's choice of 2026-10-16 over a quarterly re-read by hand).
 
 WHY A PERSON READS THE PAGES. No state office in Arkansas, North Carolina,
 Oklahoma, South Carolina or Tennessee publishes who sits on each city council,
@@ -95,6 +96,21 @@ reports the first as CONTACT GONE and the second as CONTACT REFUSED, naming
 the city and the seat and never the value; errors and logs never print a
 value.
 
+A PAGE READ ONCE BY HAND (Adam, 2026-11-25: a thread may open a public page
+that refuses automated readers ONCE in his own Chrome and read it, never as a
+weekly source). Such a page is kept as a dated excerpt in the instance's
+data/source/, named by the builder's `excerpts`, whose first line says who
+read it and on which day ("Read once by hand in Adam's Chrome on
+2026-11-27 ...") and which quotes the page's address. The build proves the
+seats it cites against the excerpt as text, never fetches the page, records
+the excerpt's own date and hash with the client "hand", and marks the city
+`readByHand` in the app's file so the card says so; --check fails when an
+excerpt changes without a build. A page that fills itself in, rendered once
+by this project's own reader in a browser engine with its token, is kept the
+same way with the client "rendered" (first line "Rendered once by this
+project's own reader ..."). --watch cannot re-read either, says how many it
+passed over, and the instance's WATCH.md carries their re-read.
+
 A PAGE THAT CANNOT BE READ KEEPS WHAT IT LAST SAID, the operator's ruling of
 2026-09-19 (a refusal stops the fetch and never unpublishes what was fetched
 while the page was serving). Its record entry is carried forward with the
@@ -140,7 +156,8 @@ THE FILES:
     election results, a zip of tab-separated files) is turned into text by a
     reader the builder names, and its size and hash are the file's as it was
     downloaded.
-  * the app's file (<tag>/data/app/<out_file>): each city by its Census id,
+  * the app's file (<tag>/data/app/<out_file>), which every app reads through
+    the one shared card, engine/index.html/city-council-cards.txt: each city by its Census id,
     `{name, body, how, read, seats}` (`note`, `page` and `wardWord` where set, and
     `wardsDrawn: false` for a city whose wards elect seats and are not drawn),
     every seat `{seat, name, role, byWard, sourceUrl}` plus `ward` where it has
@@ -148,8 +165,10 @@ THE FILES:
     and `vacant` or `unnamed` in place of `name` for a seat that names
     nobody. `role` is "Mayor" or "Vice Mayor" for a seat labelled so, whether
     the voters elect its holder to it or the council chooses one of its
-    members (the city's `how` says which), and for every other seat the
-    city's `member` word, or "Council member" where it has none.
+    members (the city's `how` says which), "Chief Executive" for the head of
+    a consolidated city and county that calls the office so (Butte-Silver
+    Bow), and for every other seat the city's `member` word, or "Council
+    member" where it has none.
 
 `--check` is offline and is what the instance's own checks run: the contact
 reader passes its self-test on a page made up for it; the seats file is well
@@ -170,12 +189,15 @@ such a city has no seat elected by ward or appears on the map after all.
 """
 
 import argparse
+import contextlib
 import datetime
 import hashlib
 import html
+import io
 import json
 import os
 import re
+import ssl
 import subprocess
 import sys
 import time
@@ -189,6 +211,7 @@ REPO_ROOT = os.path.dirname(FLEET_SCRIPTS)
 if FLEET_SCRIPTS not in sys.path:
     sys.path.insert(0, FLEET_SCRIPTS)
 
+import aia_bundle  # noqa: E402
 import scraper_common as sc  # noqa: E402
 import undeliverable  # noqa: E402
 
@@ -198,11 +221,15 @@ RATE_LIMIT_WAIT = 60
 RATE_LIMIT_WAIT_MAX = 180
 TIMEOUT = 60
 TRIES = 2
+# HTTP 429 asks the client to slow down and a 5xx is the server's own failure;
+# neither is an answer about the page, so read_page asks once more
+SERVER_ERROR_WAIT = 20
+LATER_WAIT = 60
 MAX_HOPS = 8
 
 CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
              "wardWords", "member", "officeLines", "officeMailboxes"}
-OFFICES = ("Mayor", "Vice Mayor")
+OFFICES = ("Mayor", "Vice Mayor", "Chief Executive")
 SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
              "email", "phone", "phonesExtra"}
 
@@ -210,7 +237,7 @@ SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
 # word a one-letter label stands for. A label is never invented: a number the
 # page prints without one carries none.
 PHONE_LABELS = ("cell", "home", "mobile", "office", "work", "business", "text",
-                "town hall", "city office")
+                "town hall", "city office", "voicemail")
 # A number as a page prints it: ten digits in the usual groupings, with a
 # leading 1 allowed, which ten_digits() drops.
 PHONE_RE = re.compile(r"(?<![\d])(?:\+?1[\s.\-]?)?\(?\d{3}\)?[\s.\-]{0,3}\d{3}[\s.\-]{1,3}\d{4}(?![\d])")
@@ -266,13 +293,24 @@ class Spec(object):
     fewest seats that may carry an e-mail address and a number, set at about
     two thirds of what the pages printed when the contacts were written down,
     so a seats file that loses most of its contacts fails rather than
-    shipping cards that quietly stopped offering them."""
+    shipping cards that quietly stopped offering them. `excerpts` is
+    {page: file} for a page this project's reader cannot read, kept as a
+    dated excerpt in the instance's data/source/ (A PAGE READ ONCE BY HAND,
+    below). `intermediates` is {host: key} for a host that sends its
+    certificate without the intermediate that signed it: the host is read
+    with that pinned intermediate from scripts/aia_bundle.py added to the
+    roots, never with verification turned off."""
 
     def __init__(self, tag, label, user_agent, seats_file, out_file, seats,
                  browser=None, wards_file=None, undrawn=None, readers=None,
-                 min_emails=0, min_phones=0):
+                 min_emails=0, min_phones=0, excerpts=None, intermediates=None):
         self.tag = tag
         self.label = label
+        self.intermediates = dict(intermediates or {})
+        for host, key in self.intermediates.items():
+            if key not in aia_bundle.INTERMEDIATES:
+                raise SystemExit("%s: FATAL: %s names an intermediate scripts/aia_bundle.py "
+                                 "does not pin: %s" % (label, host, key))
         self.user_agent = user_agent
         self.seats = dict(seats)
         self.min_emails = min_emails
@@ -286,6 +324,8 @@ class Spec(object):
         self.out_path = os.path.join(self.instance, "data", "app", out_file)
         self.wards_path = (os.path.join(self.instance, "data", "app", wards_file)
                            if wards_file else None)
+        self.excerpts = {url: os.path.join(self.instance, "data", "source", rel)
+                         for url, rel in (excerpts or {}).items()}
 
 
 def fail(spec, msg):
@@ -554,14 +594,39 @@ class _NoRedirect(urllib.request.HTTPRedirectHandler):
         return None
 
 
+_BUNDLES = {}
+
+
+def _bundle(spec, url):
+    """The CA bundle for a host the spec reads with a pinned intermediate, or
+    None. getattr: other builders hand get() spec-like objects of their own."""
+    key = getattr(spec, "intermediates", {}).get(urllib.parse.urlsplit(url).hostname)
+    if key and key not in _BUNDLES:
+        _BUNDLES[key] = aia_bundle.ca_bundle(spec.label, key)
+    return _BUNDLES.get(key) if key else None
+
+
+def remove_bundles():
+    """Delete the CA bundle files get() wrote (aia_bundle.ca_bundle leaves each
+    to its caller)."""
+    for path in _BUNDLES.values():
+        os.unlink(path)
+    _BUNDLES.clear()
+
+
 def get(spec, url, headers):
     """GET one redirect hop at a time, reading each hop's robots.txt with the
     same client first. Returns (final url, body). A robots refusal raises
     SystemExit, as scraper_common's seam does everywhere."""
-    opener = urllib.request.build_opener(_NoRedirect)
     for _hop in range(MAX_HOPS):
+        bundle = _bundle(spec, url)
         sc.require_robots_once(url, headers["User-Agent"], headers=headers,
-                               label=spec.label)
+                               label=spec.label, verify=bundle)
+        handlers = [_NoRedirect]
+        if bundle:
+            handlers.append(urllib.request.HTTPSHandler(
+                context=ssl.create_default_context(cafile=bundle)))
+        opener = urllib.request.build_opener(*handlers)
         req = urllib.request.Request(url, headers=headers)
         try:
             with opener.open(req, timeout=TIMEOUT) as resp:
@@ -569,7 +634,9 @@ def get(spec, url, headers):
         except urllib.error.HTTPError as e:
             loc = e.headers.get("Location")
             if e.code in (301, 302, 303, 307, 308) and loc:
-                url = urllib.parse.urljoin(url, loc)
+                # a server may send its Location with bare spaces (Bristol Bay
+                # Borough's results PDF, 2026-11-28); a browser encodes them
+                url = urllib.parse.urljoin(url, loc).replace(" ", "%20")
                 continue
             raise
     raise RuntimeError("more than %d redirects" % MAX_HOPS)
@@ -613,8 +680,12 @@ def page_text(body):
 
 
 QUOTES = {"‘": "'", "’": "'", "ʼ": "'", "`": "'"}
-PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»]")
+# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29).
+PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|]")
 DASH_RE = re.compile(r"[‐-―−]")
+# A dash with a space beside it separates words, where a hyphen inside a name
+# has letters on both sides: Longview's page prints "District 1 -Derrick Conley".
+SPACED_DASH_RE = re.compile(r"(?<=\s)-|-(?=\s)")
 
 
 def norm(text):
@@ -622,10 +693,14 @@ def norm(text):
     # does, so a page that writes "Mc\u00adDaniel" shows McDaniel
     # (Bradford Special School District's board page, 2026-10-26).
     text = unicodedata.normalize("NFKC", text).replace("\u00ad", "")
+    # A zero-width space marks a break between words and shows nothing:
+    # Aberdeen's council page writes "\u200bAlan Johnson" (2026-11-27).
+    text = text.replace("\u200b", " ").replace("\ufeff", "")
     for a, b in QUOTES.items():
         text = text.replace(a, b)
     text = DASH_RE.sub("-", text).casefold()
     text = PUNCT_RE.sub(" ", text)
+    text = SPACED_DASH_RE.sub(" ", text)
     return " " + " ".join(text.split()) + " "
 
 
@@ -746,6 +821,9 @@ def page_contacts(body, text=None):
             shown = _visible(m.group(2))
             sent = _sent_to(hrefs[0])
             if sent is not None:
+                # MAILTO_RE stops at a space, and Mansfield's and Weslaco's
+                # links read "mailto: name@..." (2026-11-29)
+                mails |= sent
                 # a link agrees when either reading of its text prints only
                 # addresses it sends to
                 readings = [set(ADDRESS_RE.findall(t.casefold())) for t in shown]
@@ -818,7 +896,8 @@ def contacts_selftest():
         '<p>Ray Moe <a href="mailto:ray.m@example.com"><span class="__cf_email__" '
         'data-cfemail="%s">[email&#160;protected]</span></a></p>'
         '<p><a href="/cdn-cgi/l/email-protection#%s">Email Pat Hoe</a> '
-        '<a href="mailto:%%20Lou.Koe%%40example.com">Email Lou Koe</a></p>'
+        '<a href="mailto:%%20Lou.Koe%%40example.com">Email Lou Koe</a> '
+        '<a href="mailto: Max.Voe@example.com">Email Max Voe</a></p>'
         '<p>Lee Moe 555-555-0106 ext. 12, home 1-555-555-0107, Fax: 555-555-0108</p>'
         '<script>var d = {"email": "dee.loe\\u0040example.com", "phone": "555-555-0109"};</script>'
         % (cf("kim.poe@example.com"), cf("im.poe@example.com"), cf("ray.moe@example.com"),
@@ -836,7 +915,12 @@ def contacts_selftest():
     expect("an extension and a leading 1 are not part of a number",
            {"5555550106", "5555550107"} <= pc["numbers"])
     expect("a mail link's address is proved, case folded and with its escapes read",
-           email_on("jane.doe@example.com", pc) and email_on("lou.koe@example.com", pc))
+           email_on("jane.doe@example.com", pc) and email_on("lou.koe@example.com", pc)
+           and email_on("max.voe@example.com", pc))
+    text = norm("District 1 -Jo Ann Doe| District 2 Sue Gooden-Davis")
+    expect("a pipe or a spaced dash separates words, a hyphen in a name does not",
+           on_page("Jo Ann Doe", text) and on_page("Gooden-Davis", text)
+           and not on_page("Gooden Davis", text))
     expect("a mail link that sends elsewhere is refused, both addresses",
            {"sam.roe@example.com", "sam.r@example.com"} <= pc["bad_mails"])
     expect("a Cloudflare-protected address is decoded",
@@ -890,7 +974,12 @@ def read_page(spec, url):
     """(client, final url, body). Retries once on a network failure, and once
     after waiting on HTTP 429, which asks the client to slow down rather than
     answering the request (Maryville's site answered one read with it on
-    2026-10-16); any other HTTP error is an answer and is not retried."""
+    2026-10-16), or on a server error (HTTP 5xx): Texas's CivicPlus sites
+    answered three to six of about 200 reads with HTTP 500 on each of two
+    builds on 2026-11-29, a different few each time, and served each of them
+    when read again, and Pharr's answered a third build with Cloudflare's 522
+    (its server did not answer Cloudflare). Any other HTTP error is an answer
+    and is not retried."""
     headers = spec.browser.get(url)
     client = "browser" if headers else "token"
     if not headers:
@@ -901,33 +990,89 @@ def read_page(spec, url):
             final, body = get(spec, url, dict(headers))
             return client, final, body
         except urllib.error.HTTPError as e:
-            if e.code != 429 or attempt + 1 >= TRIES:
+            if not (e.code == 429 or 500 <= e.code <= 599) or attempt + 1 >= TRIES:
                 raise
-            wait = _retry_after(e)
-            print("%s: %s answered HTTP 429 (too many requests); waiting %d s and "
-                  "asking once more" % (spec.label, url, wait), file=sys.stderr)
+            wait = _retry_after(e) if e.code == 429 else SERVER_ERROR_WAIT
+            print("%s: %s answered HTTP %d; waiting %d s and asking once more"
+                  % (spec.label, url, e.code, wait), file=sys.stderr)
             last = e
             time.sleep(wait)
         except (urllib.error.URLError, OSError, RuntimeError) as e:
             last = e
             if attempt + 1 < TRIES:
-                time.sleep(5)
+                # Sherman's and Lancaster's hosts reset a read twice five
+                # seconds apart on 2026-11-29 and served it minutes later
+                time.sleep(SERVER_ERROR_WAIT)
     raise last
 
 
+# The first line of an excerpt says who read the page and on which day, and
+# the client the record names follows from it.
+EXCERPT_HEADS = (("Read once by hand in Adam's Chrome on ", "hand"),
+                 ("Rendered once by this project's own reader", "rendered"))
+EXCERPT_DATE_RE = re.compile(r"\bon (\d{4}-\d{2}-\d{2})\b")
+
+
+def read_excerpt(spec, url):
+    """(client, read date, body) for a page kept as an excerpt. Raises
+    RuntimeError when the excerpt does not say who read it, on which day, or
+    which page it is."""
+    path = spec.excerpts[url]
+    with open(path, "rb") as fh:
+        body = fh.read()
+    text = body.decode("utf-8")
+    first = text.split("\n", 1)[0]
+    client = next((c for head, c in EXCERPT_HEADS if first.startswith(head)), None)
+    date = EXCERPT_DATE_RE.search(first)
+    if not client or not date:
+        raise RuntimeError("%s does not begin by saying who read the page and on which day "
+                           "(%s)" % (os.path.relpath(path, REPO_ROOT),
+                                     " or ".join(repr(h) for h, _c in EXCERPT_HEADS)))
+    if url not in text:
+        raise RuntimeError("%s does not name the page it is an excerpt of, %s"
+                           % (os.path.relpath(path, REPO_ROOT), url))
+    return client, date.group(1), body
+
+
 def read_all(spec, cities, prior):
-    """Read every page. Returns (record pages, problems, carried pages)."""
+    """Read every page. Returns (record pages, problems, carried pages).
+
+    A page that fails for a network or server error is asked for once more
+    after every other page, LATER_WAIT seconds on: Texas's 119 cities lost one
+    to six of about 200 pages that way on each of seven builds on 2026-11-29,
+    a different few each time, and each was served when read again minutes
+    later. So is a page whose host's robots.txt could not be read (Baytown's
+    and Burleson's timed out three times on one build and served it minutes
+    later): robots.txt is read again first, so a host that disallows the page
+    refuses it again and nothing is fetched past a refusal."""
     pages = pages_of(cities)
     out, problems, carried = {}, [], []
     today = datetime.date.today().isoformat()
     first = True
-    for url, seats in sorted(pages.items()):
-        if not first:
-            time.sleep(PACE_SECONDS)
-        first = False
+    queue = [(url, seats, False) for url, seats in sorted(pages.items())]
+    waited = False
+    for url, seats, last_try in queue:
+        excerpt = url in spec.excerpts
+        if last_try and not waited:
+            print("%s: asking once more for %d page(s) that could not be read, after %d s"
+                  % (spec.label, sum(1 for q in queue if q[2]), LATER_WAIT), file=sys.stderr)
+            time.sleep(LATER_WAIT)
+            waited = True
+        elif not excerpt:
+            if not first:
+                time.sleep(PACE_SECONDS)
+            first = False
         try:
-            client, final, body = read_page(spec, url)
+            if excerpt:
+                client, read, body = read_excerpt(spec, url)
+                final = url
+            else:
+                client, final, body = read_page(spec, url)
+                read = today
         except SystemExit as e:
+            if not excerpt and not last_try:
+                queue.append((url, seats, True))
+                continue
             entry = (prior or {}).get(url)
             problems.append(("unread", url, "robots.txt refused this client: %s" % e))
             if entry:
@@ -935,6 +1080,9 @@ def read_all(spec, cities, prior):
                 carried.append(url)
             continue
         except (urllib.error.URLError, OSError, RuntimeError) as e:
+            if not excerpt and not last_try:
+                queue.append((url, seats, True))
+                continue
             entry = (prior or {}).get(url)
             problems.append(("unread", url, "%s: %s" % (type(e).__name__, e)))
             if entry:
@@ -942,7 +1090,8 @@ def read_all(spec, cities, prior):
                 carried.append(url)
             continue
         reader = spec.readers.get(url)
-        plain = reader(body) if reader else page_text(body)
+        plain = (body.decode("utf-8") if excerpt else
+                 reader(body) if reader else page_text(body))
         text = norm(plain)
         wanted = {proof_name(s) for _g, s in seats if proof_name(s)}
         found = sorted(n for n in wanted if on_page(n, text))
@@ -950,13 +1099,15 @@ def read_all(spec, cities, prior):
             if proof_name(s) and proof_name(s) not in found:
                 problems.append(("missing", url, "%s, %s: %r is not on the page"
                                  % (cities[geoid]["name"], s["seat"], proof_name(s))))
-        entry = {"read": today, "client": client, "final": final, "bytes": len(body),
+        entry = {"read": read, "client": client, "final": final, "bytes": len(body),
                  "sha256": hashlib.sha256(body).hexdigest(), "names": found}
+        if excerpt:
+            entry["excerpt"] = os.path.relpath(spec.excerpts[url], REPO_ROOT)
         line = "%d of %d names found" % (len(found), len(wanted))
         want_e = sum(1 for _g, s in seats if s.get("email"))
         want_p = sum(len(seat_numbers(s)) for _g, s in seats)
         if want_e or want_p:
-            markup = not reader and body[:5] != b"%PDF-"
+            markup = not reader and not excerpt and body[:5] != b"%PDF-"
             contacts = page_contacts(body, None if markup else plain)
             emails, phones, contact_problems = prove_contacts(cities, seats, contacts)
             problems += [(kind, url, msg) for kind, msg in contact_problems]
@@ -996,7 +1147,9 @@ def app_doc(cities, pages, undrawn=()):
         reads = [pages[c["sources"][s["from"]]]["read"] for s in c["seats"]]
         entry = {"name": c["name"], "body": c["body"], "how": c["how"],
                  "read": min(reads), "seats": []}
-        for key in ("note", "page", "wardWord"):
+        if any(pages[c["sources"][s["from"]]].get("client") == "hand" for s in c["seats"]):
+            entry["readByHand"] = True
+        for key in ("note", "page", "wardWord", "wardWords"):
             if c.get(key):
                 entry[key] = c[key]
         if geoid in undrawn:
@@ -1032,7 +1185,21 @@ def check_record(spec, cities, pages):
         entry = pages.get(url)
         if not entry:
             continue
-        want_client = "browser" if url in spec.browser else "token"
+        if url in spec.excerpts:
+            try:
+                want_client, want_read, body = read_excerpt(spec, url)
+            except (OSError, RuntimeError) as e:
+                problems.append(str(e))
+                continue
+            if (entry.get("sha256") != hashlib.sha256(body).hexdigest()
+                    or entry.get("read") != want_read):
+                problems.append("%s has changed since the build last proved it; run the build"
+                                % os.path.relpath(spec.excerpts[url], REPO_ROOT))
+        else:
+            want_client = "browser" if url in spec.browser else "token"
+            if entry.get("excerpt"):
+                problems.append("the record proves %s against an excerpt and the builder now "
+                                "reads the page; run the build" % url)
         if entry.get("client") != want_client:
             problems.append("%s was last read with the %s client and the builder now reads it "
                             "with the %s client; run the build"
@@ -1114,9 +1281,46 @@ def contacts_said(cities):
             % (emails, phones, two))
 
 
+def reread_selftest():
+    """Problems with read_all's second asking, held to three made-up pages: one
+    that fails once and is read the second time, one whose robots.txt fails
+    once, and one that fails both times and is reported. --check runs it;
+    nothing is fetched or slept."""
+    g = globals()
+    saved = {k: g[k] for k in ("read_page", "LATER_WAIT", "PACE_SECONDS")}
+    calls = {}
+
+    def fake(_spec, url):
+        calls[url] = calls.get(url, 0) + 1
+        if url.endswith("/robots") and calls[url] == 1:
+            raise SystemExit(1)
+        if url.endswith("/down") or calls[url] == 1:
+            raise urllib.error.URLError("made up")
+        return "token", url, b"<p>Jo Doe</p>"
+    seat = {"seat": "Mayor", "by": "city", "name": "Jo Doe", "from": "a"}
+    cities = {"1": {"name": "X", "sources": {"a": "https://x.example/flaky", "b": "https://x.example/down",
+                                             "c": "https://x.example/robots"},
+                    "seats": [seat, dict(seat, **{"from": "b"}), dict(seat, **{"from": "c"})]}}
+    g.update(read_page=fake, LATER_WAIT=0, PACE_SECONDS=0)
+    try:
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            out, problems, _carried = read_all(
+                argparse.Namespace(excerpts={}, readers={}, label="selftest"), cities, {})
+    finally:
+        g.update(saved)
+    if sorted(out) != ["https://x.example/flaky", "https://x.example/robots"] or calls != {
+            "https://x.example/flaky": 2, "https://x.example/down": 2,
+            "https://x.example/robots": 2} \
+            or [k for k, _u, _m in problems] != ["unread"]:
+        return ["read_all's second asking: read %s after %r, reported %r"
+                % (sorted(out), calls, problems)]
+    return []
+
+
 def run_check(spec):
     cities = load_seats(spec)
-    problems = contacts_selftest() + check_seats(spec, cities) + check_contacts(spec, cities)
+    problems = (contacts_selftest() + reread_selftest() + check_seats(spec, cities)
+                + check_contacts(spec, cities))
     report(spec, problems, "--check")
     pages = load_record(spec)
     problems = check_record(spec, cities, pages)
@@ -1160,8 +1364,11 @@ def run_watch(spec):
               "that has gone from its page, or that a link on it now contradicts, comes off "
               "its seat until the page prints it beside the member again" % spec.label)
         raise SystemExit(1)
-    print("%s --watch: every name and contact is still on the page it cites (%d pages read)"
-          % (spec.label, len(pages)))
+    kept = sorted(u for u in pages if u in spec.excerpts)
+    print("%s --watch: every name and contact is still on the page it cites (%d pages read%s)"
+          % (spec.label, len(pages),
+             ", %d of them excerpts this job cannot re-read, which are re-read by hand "
+             "(the instance's WATCH.md)" % len(kept) if kept else ""))
 
 
 def run_build(spec):

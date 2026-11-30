@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 4 political and legislative, 2 public safety, 3 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">14 layers — 5 political and legislative, 2 public safety, 3 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1227,6 +1227,18 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">me-house-members.json, rebuilt weekly by CI from the House's own export of its sitting members (legislature.maine.gov): each representative's name, party (&quot;Unenrolled&quot; is Maine's word for a member enrolled in no party), e-mail address and telephone. The export's home address, town and ZIP code columns are never read, and it links no member page, so the card links the House's member list. A district the export lists nobody for keeps a dated record and its card says no member is listed (District 46 on 2026-11-12).</td>
                 <td data-label="Where it applies">Maine — statewide, all 151 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Portland council district or Lewiston ward containing the point, and the councilor its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112" target="_blank" rel="noopener">City of Portland — Council Districts, layer 112 of Political/Council_Districts on the city's own map server: 5 districts, the map the city's printed district maps say is effective June 2022</a></li>
+                    <li><a href="https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0" target="_blank" rel="noopener">City of Lewiston — Wards - City Council, layer 0 of Public/Wards_council on the city's own map server: 7 wards, the same shapes as the city's printed ward map effective January 1, 2024</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The councilor each district or ward elects, from the same roster the Town or City card reads (me/data/app/me-city-councils.json), written down from each city's own pages and proved against them by me/scripts/build_me_city_councils.py, whose --check holds every drawn district and ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Portland and Lewiston. Bangor elects every councilor at large and South Portland's whole city elects each district's councilor, so neither is drawn.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1366,7 +1378,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 529 features for Maine, measured 2026-11-12: 430 towns, 23 cities, 29 plantations, 42 unorganized territories, one gore and four records of the Passamaquoddy Tribe's and the Penobscot Nation's reservations. Every part of the state's land is in one of them, so this layer is the state's whole municipal map. The cities are also incorporated places, so the Census marks their subdivision record fictitious and the city itself is the government. An unorganized territory or a gore has no local government of its own, and a reservation is governed by its tribe, so their cards say that instead of naming a town government.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Maine's local officials was read in this pass; the card names the town or city and links nothing it has not verified. Recorded as gap me-municipal-officeholders.</td>
+                <td data-label="Who it names">In Maine's four cities of 25,000 people or more (Portland, Lewiston, Bangor and South Portland), the mayor and every city councilor, written down from each city's own pages and proved against those pages by me/scripts/build_me_city_councils.py, which fails when a name is no longer on the page it cites; each councilor's own e-mail address and number where the city's page prints them beside that councilor alone. Every other town, city and plantation names no one: no statewide roster of Maine's local officials was read. Recorded as gap me-municipal-officeholders.</td>
                 <td data-label="Where it applies">Maine — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1558,7 +1570,7 @@ table.matrix code {
       "@id": "https://districtry.com/me/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "Town or City",
-      "description": "The town or city containing the point. NO OFFICEHOLDER YET. No statewide roster of Maine's local officials was read in this pass; the card names the town or city and links nothing it has not verified. Recorded as gap me-municipal-officeholders.",
+      "description": "The town or city containing the point. In Maine's four cities of 25,000 people or more (Portland, Lewiston, Bangor and South Portland), the mayor and every city councilor, written down from each city's own pages and proved against those pages by me/scripts/build_me_city_councils.py, which fails when a name is no longer on the page it cites; each councilor's own e-mail address and number where the city's page prints them beside that councilor alone. Every other town, city and plantation names no one: no statewide roster of Maine's local officials was read. Recorded as gap me-municipal-officeholders.",
       "url": "https://districtry.com/me/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/me/sources.html#catalog"
@@ -1573,6 +1585,33 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Maine — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/me/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Portland council district or Lewiston ward containing the point, and the councilor its voters elect. The councilor each district or ward elects, from the same roster the Town or City card reads (me/data/app/me-city-councils.json), written down from each city's own pages and proved against them by me/scripts/build_me_city_councils.py, whose --check holds every drawn district and ward to a seat its voters elect.",
+      "url": "https://districtry.com/me/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/me/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Portland — Council Districts, layer 112 of Political/Council_Districts on the city's own map server: 5 districts, the map the city's printed district maps say is effective June 2022",
+          "url": "https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Lewiston — Wards - City Council, layer 0 of Public/Wards_council on the city's own map server: 7 wards, the same shapes as the city's printed ward map effective January 1, 2024",
+          "url": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Portland and Lewiston. Bangor elects every councilor at large and South Portland's whole city elects each district's councilor, so neither is drawn"
       }
     },
     {

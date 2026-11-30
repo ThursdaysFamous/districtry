@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -53,8 +53,41 @@ TIGERweb's county subdivisions (layer 1). Measured 2026-11-12 across the 529 rec
 cities, 29 plantations (a smaller form of local government run by elected assessors), 42 unorganized
 territories, one gore and four reservation records (the Passamaquoddy Tribe's and the Penobscot
 Nation's). An unorganized territory or a gore has no local government of its own and a reservation is
-governed by its tribe, so their cards say that instead of naming a town government. No select board,
-council or mayor is named yet (gap `me-municipal-officeholders`).
+governed by its tribe, so their cards say that instead of naming a town government.
+
+**THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Portland,
+Lewiston, Bangor and South Portland (33 seats). `data/source/me-city-council-seats.json` writes them down by
+hand from each city's own pages, and `me/scripts/build_me_city_councils.py`, through the fleet module
+`scripts/city_councils.py`, re-reads every page it cites on each build and refuses to write unless every
+name is on its page; the builder's docstring says how each city elects and what shows it. **PORTLAND'S
+COUNCIL BIOS PAGE FILLS ITSELF IN**: it lists nine staff records by id and its script fetches each from
+CivicPlus's content service with a read-only key the page gives every visitor, so
+`scripts/civicplus_staff_feed.py` reads the page through that feed the way the page does, and the
+build proves each name, e-mail address and number against the feed's text. www.portlandmaine.gov sends its
+certificate without the intermediate that signed it, so it is read with the one pinned as
+`netsol-rsa-ov-ca3` in `scripts/aia_bundle.py`, never with verification off. **WHO ELECTS EACH SEAT**:
+Portland's five districts and Lewiston's seven wards each elect a councilor by their own voters, and the
+whole city elects Portland's three at-large councilors and each city's mayor; Bangor's nine councilors are
+all elected at large, and the council chair serves as mayor; South Portland's charter (section 207) has the
+whole city elect all seven councilors, five of whom must live in their district, and the council's
+chairman is designated mayor (section 211). A councilor's own e-mail address and number ship where the
+city's page prints them beside that councilor alone; an office line does not. The card ships
+network-first as `me-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. A Maine city is a county subdivision and a place with the
+same five-digit code (Portland: subdivision 2300560545, place 2360545), so the Town or City card finds a
+city's council by the state code and that code. Every other town, city and plantation names nobody (gap
+`me-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS PORTLAND'S 5 DISTRICTS AND LEWISTON'S 7 WARDS** (`city-ward`,
+since 2026-11-28, under the fleet's city council concept), each from its city's own map server (Portland's
+Political/Council_Districts layer 112, Lewiston's Public/Wards_council layer 0), built by
+`me/scripts/build_me_city_wards.py` through `scripts/city_ward_maps.py`, cache-first as `me-city-wards.json`.
+Both maps were redrawn after the 2020 census, and their 2020 populations show it (Portland's districts 2.3%
+apart, Lewiston's wards 6.9%; the Census's own 2020 voting districts are the older lines). Portland's
+District 1 takes in the city's islands and Casco Bay out to the city line, so 18.6% of the drawn districts
+lies outside the Census outline of the city, in the bay. Bangor and South Portland are not drawn, because
+no seat there is elected by a district's own voters, and the card says so. The quarterly re-read is a row
+in `WATCH.md`.
 
 **THREE SCHOOL LAYERS.** Measured 2026-11-12: 187 unified districts and 74 elementary districts, which
 between them cover the state's land, and three secondary districts (Five Town, Moosabec and Mount
@@ -109,7 +142,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Maine (`maine`) — https://districtry.com/me/
 - Geocoders: address Photon (Maine-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Maine-bounded, serial >=1s queue)
 - Ground truth: 44.30710,-69.78167 (Maine State House, 210 State Street, Augusta, Kennebec County) → county Kennebec County; us-house 2; me-senate 15; me-house 59. Negative point 43.50000,-69.40000 (the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 4, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
+- Layers: 14 registered (political 5, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
 - Scheduled workflows: `update-me-congress-roster.yml` (Wed 22:37 UTC); `update-me-legislature-roster.yml` (Thu 22:37 UTC); `me-validate-sources.yml` (2nd of month 22:37 UTC).
 - Source registry: `me/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -171,8 +204,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and **say so
+on the card**, and the Town or City card names the mayor and council of the four cities of 25,000 people or
+more and says so on the card for every other place. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

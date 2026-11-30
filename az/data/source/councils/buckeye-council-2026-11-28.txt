@@ -1,0 +1,23 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.buckeyeaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer, the members' biographies and the staff contacts left out; notes in square brackets are this project's, not the page's.
+
+https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council
+
+Get to Know Your Elected Officials
+
+The Buckeye City Council and Mayor are committed to serving the people of Buckeye. The Mayor is elected at large for four-year terms, and the council is elected by district for four-year terms.
+
+[Two staff assistants' contacts follow here; they are the staff's, not the members'.]
+
+Eric Orsborn, Mayor
+
+Tony Youngker, City Council District 1
+
+Jamaine Berry, City Council District 2
+
+Curtis Beard, City Council District 3
+
+Patrick HagEstad, City Council District 4
+
+Craig Heustis, City Council District 5
+
+Clay Goodman, City Council District 6 (Vice Mayor for 2026)
