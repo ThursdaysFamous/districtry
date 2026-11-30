@@ -1,0 +1,5 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/baytown/codes/code_of_ordinances?nodeId=PTICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+The mayor shall be elected by the qualified voters from the city at large and the six (6) council members shall be elected from single-member districts by the qualified voters from each of the six (6) districts as provided in subsection (c) hereof.
+The city shall be divided into six (6) city council single-member districts.

@@ -87,17 +87,18 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 10
+MIN_REGISTER_LAYER = 12
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
 # count above — this per-id list is the direct module-loss guard. Emitted in
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
-    "us-house", "mt-senate", "county", "mt-house",
+    "us-house", "mt-judicial-district", "mt-senate", "county", "mt-house",
     "school-district-secondary", "school-district-unified",
-    "school-district-elementary", "zip-code", "municipality",
-    "tribal-government", "police-station", "fire-station", "post-office",
+    "school-district-elementary", "zip-code", "county-subdivision",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -109,6 +110,9 @@ GEOMETRY_FILES = {
     "mt-house-districts.json": (100, 100),  # The 100 Montana House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower), simplified in one topology with the Senate districts.
     "zip-index.json": (368, 368),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (14, 14),  # Montana's tribal land (scripts/build_tribal_areas.py) — seven reservations and seven pieces of off-reservation trust land, held by eight nations, two pieces drawn whole across the state line, simplified by one Douglas-Peucker run at 3 m because as published they came to 1.47 MB (614 KB, 167 KB gzipped; worst stray from the Census's line 3.7 m against a 25 m ceiling). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
+    "mt-judicial-districts.json": (22, 22),  # The 22 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mt/data/source/courts/mt-courts.txt.
+    "mt-city-wards.json": (23, 23),  # The 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, pre-built by mt/scripts/build_mt_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "mt-precincts.json": (728, 728),  # Every Montana precinct, pre-built by mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py from the Montana State Library's Voting Precincts layer (Douglas-Peucker at 4 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 728 count on the fetch and the drawn file). 5.5 MB, 1.48 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -118,6 +122,8 @@ ROSTER_FILES = {
     "mt-house-members.json": 100,  # Montana House roster, one record per district, refreshed weekly by update-mt-legislature-roster.yml.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "statewide-officials.json": 5,  # The officers Montana elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from mt/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
+    "mt-district-judges.json": 22,  # The judges of each of the 22 court districts, keyed by district, 53 seats read 2026-11-27 from the state's own court website into mt/data/source/courts/mt-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "mt-city-councils.json": 6,  # The mayor and City Council or Commission of each of Montana's six cities of 25,000 people or more, Butte-Silver Bow's chief executive and Council of Commissioners among them, keyed by Census place id, written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, Bozeman's hand-read page by mt/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

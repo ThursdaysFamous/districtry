@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">11 layers — 4 political and legislative, 2 public safety, 1 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1205,6 +1205,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">congress-roster.json, rebuilt weekly by CI from the public-domain unitedstates/congress-legislators dataset — including each member's district office and Washington office.</td>
                 <td data-label="Where it applies">Idaho — statewide, all 2 districts.</td>
+              </tr>
+              <tr id="layer-id-judicial-district">
+                <th scope="row"><span class="layer-name">Judicial District</span><code>id-judicial-district</code></th>
+                <td data-label="What it answers">The judicial district covering the point, its counties, and the district judges the Idaho Supreme Court's judicial directory lists for it.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://legislature.idaho.gov/statutesrules/idstat/title1/t1ch8/" target="_blank" rel="noopener">Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following Idaho Code sections 1-802 to 1-808, which name each district's counties, read 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">Each district's administrative district judge and district judges are named from the Idaho Supreme Court's judicial directory, read 2026-11-27 with this project's own client from the data the page carries inline, and kept as text in id/data/source/courts/id-courts.txt; a seat the directory prints as vacant shows as vacant. No weekly job re-reads the page, so the card gives the date. How judges are chosen is from the Idaho Constitution, Article V, section 11.</td>
+                <td data-label="Where it applies">Idaho — statewide, all 44 counties.</td>
               </tr>
               <tr id="layer-id-senate">
                 <th scope="row"><span class="layer-name">Idaho Senate District</span><code>id-senate</code></th>
@@ -1227,6 +1238,19 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">id-house-members.json, rebuilt weekly by CI from the Legislature's own membership page (legislature.idaho.gov/house/membership/): both representatives each district elects, in Seat A and Seat B, with name, party, e-mail address at house.idaho.gov and page, and the Statehouse telephone the page marks as answered during the session only, which the card prints with that label. The page's home addresses are never read.</td>
                 <td data-label="Where it applies">Idaho — statewide, all 35 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Boise, Meridian or Nampa council district containing the point, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/BoiseCityCouncilDistricts/FeatureServer/0" target="_blank" rel="noopener">City of Boise — layer 0 of BoiseCityCouncilDistricts in the city's own ArcGIS Online organisation: 6 districts, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.meridiancity.org/server/rest/services/Council_Districts/FeatureServer/2" target="_blank" rel="noopener">City of Meridian — Council Districts in City, layer 2 of Council_Districts on the city's own map server: 6 districts, read 2026-11-28.</a></li>
+                    <li><a href="https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37" target="_blank" rel="noopener">City of Nampa — City Council District, layer 37 of Public/NampaOpenData on the city's own map server, read through the address its Council District Lookup uses: 6 districts, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (id/data/app/id-city-councils.json), written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Boise, Meridian and Nampa, which Idaho Code section 50-707A requires to elect by district. Idaho's other ten cities of 25,000 people or more elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1306,7 +1330,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1336,6 +1360,28 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Idaho. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code.</td>
               </tr>
+              <tr id="layer-county-subdivision">
+                <th scope="row"><span class="layer-name">Census County Division</span><code>county-subdivision</code></th>
+                <td data-label="What it answers">The census county division containing the point, and its county.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 170 features for Idaho, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Idaho has no township governments, so outside a city the county governs. The card names the division and its county and says it governs nobody.</td>
+                <td data-label="Where it applies">Idaho — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, named as its county names it, its county, and the date the state's layer gives for it becoming active.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Voting_Precincts_Precinct_Boundaries_-_Master_Data_-_DO_NOT_SHARE_view/FeatureServer/0" target="_blank" rel="noopener">State of Idaho — Idaho Voting Precincts, layer 0 of the view service behind the ArcGIS Online item Idaho Voting Precincts Boundaries (owner State_of_Idaho, organisation State of Idaho), which the Secretary of State and the Office of Information Technology Services put together from the county clerks' maps; last edited 2026-09-02: 976 active precincts in all 44 counties, read 2026-11-29; pre-built for the state by id/scripts/build_id_precincts.py and shipped with the app. No licence is named; its use constraints say the two offices keep it as a public service and take no legal responsibility for its accuracy.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Idaho — statewide.</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city containing the point, or that the point is outside every one.</td>
@@ -1344,7 +1390,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 199 records: 198 active cities and the city of Lost River, which the Census records as an inactive government, measured 2026-11-12. MOST OF IDAHO IS IN NO INCORPORATED CITY (about 1% of its land, 1,967.8 of 214,050.8 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census records the city of Lost River's government as inactive, and its card says so. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Idaho's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap id-municipal-officeholders.</td>
+                <td data-label="Who it names">In Idaho's thirteen cities of 25,000 people or more (Boise, Meridian, Nampa, Idaho Falls, Caldwell, Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls, Lewiston, Eagle and Moscow), the mayor and every member of the council, written down from each city's own pages and proved against those pages by id/scripts/build_id_city_councils.py, which fails when a name is no longer on the page it cites (id/data/app/id-city-councils.json, 89 seats read 2026-11-28; Meridian's and Nampa's pages refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of Boise, Meridian and Nampa are drawn on the City Council District layer. Every other city names no one yet, recorded as gap id-municipal-officeholders.</td>
                 <td data-label="Where it applies">Idaho — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1397,6 +1443,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Idaho — statewide, all 2 districts"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/id/sources.html#dataset-id-judicial-district",
+      "identifier": "id-judicial-district",
+      "name": "Judicial District",
+      "description": "The judicial district covering the point, its counties, and the district judges the Idaho Supreme Court's judicial directory lists for it. Each district's administrative district judge and district judges are named from the Idaho Supreme Court's judicial directory, read 2026-11-27 with this project's own client from the data the page carries inline, and kept as text in id/data/source/courts/id-courts.txt; a seat the directory prints as vacant shows as vacant. No weekly job re-reads the page, so the card gives the date. How judges are chosen is from the Idaho Constitution, Article V, section 11.",
+      "url": "https://districtry.com/id/sources.html#layer-id-judicial-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/id/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following Idaho Code sections 1-802 to 1-808, which name each district's counties, read 2026-11-27.",
+          "url": "https://legislature.idaho.gov/statutesrules/idstat/title1/t1ch8/"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Idaho — statewide, all 44 counties"
       }
     },
     {
@@ -1511,10 +1579,54 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/id/sources.html#dataset-county-subdivision",
+      "identifier": "county-subdivision",
+      "name": "Census County Division",
+      "description": "The census county division containing the point, and its county. NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Idaho has no township governments, so outside a city the county governs. The card names the division and its county and says it governs nobody.",
+      "url": "https://districtry.com/id/sources.html#layer-county-subdivision",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/id/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 170 features for Idaho, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Idaho — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/id/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, named as its county names it, its county, and the date the state's layer gives for it becoming active. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/id/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/id/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "State of Idaho — Idaho Voting Precincts, layer 0 of the view service behind the ArcGIS Online item Idaho Voting Precincts Boundaries (owner State_of_Idaho, organisation State of Idaho), which the Secretary of State and the Office of Information Technology Services put together from the county clerks' maps; last edited 2026-09-02: 976 active precincts in all 44 counties, read 2026-11-29; pre-built for the state by id/scripts/build_id_precincts.py and shipped with the app. No licence is named; its use constraints say the two offices keep it as a public service and take no legal responsibility for its accuracy.",
+          "url": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Voting_Precincts_Precinct_Boundaries_-_Master_Data_-_DO_NOT_SHARE_view/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Idaho — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/id/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City",
-      "description": "The incorporated city containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Idaho's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap id-municipal-officeholders.",
+      "description": "The incorporated city containing the point, or that the point is outside every one. In Idaho's thirteen cities of 25,000 people or more (Boise, Meridian, Nampa, Idaho Falls, Caldwell, Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls, Lewiston, Eagle and Moscow), the mayor and every member of the council, written down from each city's own pages and proved against those pages by id/scripts/build_id_city_councils.py, which fails when a name is no longer on the page it cites (id/data/app/id-city-councils.json, 89 seats read 2026-11-28; Meridian's and Nampa's pages refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of Boise, Meridian and Nampa are drawn on the City Council District layer. Every other city names no one yet, recorded as gap id-municipal-officeholders.",
       "url": "https://districtry.com/id/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/id/sources.html#catalog"
@@ -1529,6 +1641,38 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Idaho — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/id/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Boise, Meridian or Nampa council district containing the point, and the member its voters elect. The member each district elects, from the same roster the City card reads (id/data/app/id-city-councils.json), written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/id/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/id/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Boise — layer 0 of BoiseCityCouncilDistricts in the city's own ArcGIS Online organisation: 6 districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/BoiseCityCouncilDistricts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Meridian — Council Districts in City, layer 2 of Council_Districts on the city's own map server: 6 districts, read 2026-11-28.",
+          "url": "https://gis.meridiancity.org/server/rest/services/Council_Districts/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Nampa — City Council District, layer 37 of Public/NampaOpenData on the city's own map server, read through the address its Council District Lookup uses: 6 districts, read 2026-11-28.",
+          "url": "https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Boise, Meridian and Nampa, which Idaho Code section 50-707A requires to elect by district. Idaho's other ten cities of 25,000 people or more elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here"
       }
     },
     {

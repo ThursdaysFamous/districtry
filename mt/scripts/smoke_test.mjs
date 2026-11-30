@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "46.58566,-112.01822"; // Montana State Capitol, 1301 East 6th Avenue, Helena, Lewis and Clark County
-const OFFLINE = ["county", "us-house", "mt-senate", "mt-house"];
-const EXPECT_DISTRICT = { "county": "Lewis and Clark County", "us-house": "2", "mt-senate": "41", "mt-house": "82" };
+const OFFLINE = ["county", "us-house", "mt-senate", "mt-house", "mt-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Lewis and Clark County", "us-house": "2", "mt-senate": "41", "mt-house": "82", "mt-judicial-district": "1st Judicial District", "voting-precinct": "PRECINCT 13" };
 const NEGATIVE_POINT = "49.15000,-107.00000"; // Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Montana";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MontanaExplorer";
@@ -844,27 +844,31 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3035600", NAME: "Helena city", BASENAME: "Helena", STATE: "30", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Helena city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Helena city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /How the seats are elected/, /elected by the whole city/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3000700", NAME: "Alberton town", BASENAME: "Alberton", STATE: "30", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Alberton town/, /Incorporated town — a general-purpose local government/, /Not named here/],
+        want: [/Alberton town/, /Incorporated town — a general-purpose local government/, /Not named here/,
+          /Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena/],
         reject: [/Incorporated city/]
       },
       {
         name: "Butte-Silver Bow names itself a city and a county in one consolidated government",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3011397", NAME: "Butte-Silver Bow (balance)", BASENAME: "Butte-Silver Bow", STATE: "30", LSADC: "00", FUNCSTAT: "F" },
-        want: [/Butte-Silver Bow/, /a city and a county in one consolidated government/],
-        reject: [/Incorporated city/, /inactive government/]
+        want: [/Butte-Silver Bow/, /a city and a county in one consolidated government/,
+          /Chief Executive/, /Commissioner, District 1/, /elected by the whole of Butte-Silver Bow/],
+        reject: [/Incorporated city/, /inactive government/, /Not named here/]
       },
       {
         name: "an inactive town says it is not a working government and who governs there",
@@ -900,6 +904,27 @@ try {
         props: { GEOID: "3013830", NAME: "Helena High School District", STATE: "30", LOGRADE: "09", HIGRADE: "12" },
         want: [/Helena High School District/, /Grade 9 to grade 12/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Helena/, /Lewis and Clark County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Helena CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Helena/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Helena/, /Lewis and Clark County/],
+        reject: [/Government/]
       }
     ];
 
@@ -986,6 +1011,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Helena CCD, Lewis and Clark
+  //     County (TIGERweb's layer 1, read 2026-11-27, which the archive is
+  //     mirrored from). An archive that stopped being read would send the
+  //     click to the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Helena/, /Lewis and Clark County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1181,6 +1230,97 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("14 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND BILLINGS' AND MISSOULA'S WARDS AND BUTTE-SILVER BOW'S DISTRICTS
+  //     ARE DRAWN (mt-city-councils.json and mt-city-wards.json, since
+  //     2026-11-28). The ward at each point and every name are read from the
+  //     shipped files, so the fixture moves with a rebuild. Each ward point is
+  //     600 m or more inside its ward on the map it is drawn from
+  //     (city_ward_maps --check holds it there).
+  //       - The City or Town card at the Capitol, in Helena, names all 5 and
+  //         says nothing of wards; in Billings it names all 11 and says the
+  //         City Council District layer draws its wards; in Butte-Silver Bow
+  //         it names the chief executive and the 12 commissioners and says
+  //         the whole of Butte-Silver Bow elects the chief executive; in
+  //         Bozeman it says the page was read once by hand.
+  //       - The ward card in Billings and in Missoula names the ward's two
+  //         members alone and says the whole city elects the mayor; in
+  //         Butte-Silver Bow it names the district's one commissioner and says
+  //         the whole of Butte-Silver Bow elects the chief executive.
+  //       - In Great Falls no ward is drawn, and the ward card says why.
+  {
+    const wards = shipped("mt-city-wards.json");
+    const councils = shipped("mt-city-councils.json");
+    const BILLINGS = "45.79208,-108.51280";
+    const MISSOULA = "46.86325,-114.00059";
+    const BUTTE = "45.98981,-112.52402";
+    const BOZEMAN = "45.68392,-111.05755";
+    const GREAT_FALLS = "47.50252,-111.29997";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "3035600", word: "Helena city", count: 5,
+        want: [/elected by the whole city/], reject: [/this point is in/] },
+      { point: BILLINGS, geoid: "3006550", word: "Billings city", count: 11,
+        want: [/City Council District layer draws Billings's wards|City Council District layer draws Billings' wards/, /Council Member, Ward 1/], reject: [] },
+      { point: BUTTE, geoid: "3011397", word: "Butte-Silver Bow", count: 13,
+        want: [/Chief Executive/, /elected by the whole of Butte-Silver Bow/, /Commissioner, District 1/,
+          /City Council District layer draws Butte-Silver Bow's districts/], reject: [/elected by the whole city/] },
+      { point: BOZEMAN, geoid: "3008950", word: "Bozeman city", count: 5,
+        want: [/read once by hand in a web browser/, /Commissioner, Deputy Mayor/], reject: [/this point is in/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City or Town card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: BILLINGS, geoid: "3006550", label: "Ward 1", word: "Billings", own: 2,
+        whole: /Elected by the whole city\s*The mayor\./, drawn: "City of Billings' own map of its wards" },
+      { point: MISSOULA, geoid: "3050200", label: "Ward 3", word: "Missoula", own: 2,
+        whole: /Elected by the whole city\s*The mayor\./, drawn: "City of Missoula's own map of its wards" },
+      { point: BUTTE, geoid: "3011397", label: "District 7", word: "Butte-Silver Bow", own: 1,
+        whole: /Elected by the whole of Butte-Silver Bow\s*The chief executive\./,
+        drawn: "Butte-Silver Bow's own map of its commissioner districts" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === c.own &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          c.whole.test(text) && text.includes(c.drawn),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${GREAT_FALLS}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in Great Falls is in no drawn ward, and the ward card says Great Falls elects at large",
+      propsAt(wards, GREAT_FALLS).length === 0 && !none.error &&
+        /not in a council ward or commissioner district this map draws/.test(none.text || "") &&
+        /Great Falls, Bozeman and Helena elect every member by the whole city/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

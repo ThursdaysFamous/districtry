@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/riviera_beach/codes/code_of_ordinances?nodeId=PTICICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+PART I - CITY CHARTER
+Only electors of the city who have resided continuously in the city for one year preceding the date of filing for office shall be eligible to hold the office of mayor or councilperson, except that the candidates for districts 1, 2, 3, and 4 must reside within the respective district for the required one-year period.
+The City of Riviera Beach shall be divided into four voting districts, however, the election shall be city-wide. The mayor and the candidates in group 5 shall be elected at large and without regard to districts.

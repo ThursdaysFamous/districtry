@@ -1,0 +1,33 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.cityofkingman.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). Three pages, each opened once, text as each page showed it, the site's navigation and footer and the biographies left out; notes in square brackets are this project's, not the pages'.
+
+https://www.cityofkingman.gov/government/city-administration/city-council
+
+Council Members
+Councilman Jim Dykens
+E-Mail Councilman Dykens
+Councilman Shawn Savage
+E-Mail Councilman Savage
+Councilwoman Jamie Scott Stehly
+E-Mail Councilwoman Scott Stehly
+Councilman Keith Walker
+E-Mail Councilman Walker
+Councilman Smiley Ward
+E-Mail Councilman Ward
+
+https://www.cityofkingman.gov/government/city-administration/mayor
+
+Mayor Ken Watkins
+
+Ken Watkins is the 23rd and current Mayor of the City of Kingman, Arizona.
+
+E-Mail Mayor Watkins
+
+https://www.cityofkingman.gov/government/city-administration/vice-mayor
+
+Vice Mayor Cherish Sammeli
+
+[The page says she] was elected to the city council in 2020.
+
+E-Mail Vice Mayor Sammeli
+
+[None of the three pages prints an e-mail address in its text, and none says how the council is elected.]

@@ -67,6 +67,7 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(_HERE)),
                                 "scripts"))
 from scraper_common import require_robots_once  # noqa: E402  (FLEET_SHARED)
+import aia_bundle  # noqa: E402  (FLEET_SHARED — the one copy of the pins)
 
 try:
     import requests
@@ -140,6 +141,12 @@ PROVENANCE = [
     },
     {
         "layer": "county",
+        "app_file": "vt-county-judges.json",
+        "source_url": "https://www.vermontjudiciary.org/court-locations",
+        "note": "Each county's probate judge (the judge its probate division page lists) and two assistant judges (its civil division page), read from the Vermont Judiciary's court location pages by vt/scripts/build_vt_county_judges.py --fetch into vt/data/source/vt-county-judges.txt; the fetch stops unless all 14 counties give one and two. No weekly job; the monthly re-read is a row in vt/WATCH.md.",
+    },
+    {
+        "layer": "county",
         "app_file": "state-counties.json",
         "source_url": STATE_COUNTY,
         "note": "The 14 counties pre-built from TIGERweb by vt/scripts/build_state_counties.py (Douglas-Peucker at 5 m, held to an 8 m fidelity ceiling).",
@@ -149,6 +156,12 @@ PROVENANCE = [
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 14 counties by vt/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "vt-city-wards.json",
+        "source_url": "https://maps.burlingtonvt.gov/arcgis/rest/services/City_Wards_2024/FeatureServer/0",
+        "note": "Burlington's 8 wards from the City of Burlington's own map server, and its 4 districts, the wards joined two to a district as the city charter sets them, pre-built by vt/scripts/build_vt_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from vt/data/source/vt-city-council-seats.json; the quarterly --watch row in vt/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and vt/scripts/build_vt_city_councils.py is what notices one of those changing.",
     },
 ]
 
@@ -284,14 +297,35 @@ class Findings(object):
         return "ok"
 
 
+# Hosts that send their certificate without the intermediate that signed it,
+# read with the one scripts/aia_bundle.py pins (Burlington's map server,
+# measured 2026-11-28), never with verification off.
+PINNED_CHAINS = {"maps.burlingtonvt.gov": "ssl2buy-emea-rsa-dv"}
+_BUNDLES = {}
+
+
+def _verify_for(url):
+    """The CA bundle path to read `url` with, or None for the default store."""
+    from urllib.parse import urlsplit
+
+    key = PINNED_CHAINS.get(urlsplit(url).hostname or "")
+    if key and key not in _BUNDLES:
+        _BUNDLES[key] = aia_bundle.ca_bundle("vt-validate-sources", key)
+    return _BUNDLES.get(key) if key else None
+
+
 def http_get(url, want_json=True, params=None):
     """GET with a sane UA; returns (ok, payload_or_error). Never raises."""
     if requests is None:
         return False, "requests not installed"
     ua = "districtry source validator (+https://districtry.com/vt/)"
     try:
+        verify = _verify_for(url)
+    except Exception as e:  # the pinned intermediate could not be fetched: a finding
+        return False, "pinned intermediate unavailable: %s" % e
+    try:
         require_robots_once(url, ua, headers={"User-Agent": ua},
-                            label="vt-validate-sources")
+                            label="vt-validate-sources", verify=verify)
     except SystemExit:
         # require_robots_once has printed why and exits on a refusal or an
         # unreadable policy. Here that is one source's finding rather than the
@@ -303,6 +337,7 @@ def http_get(url, want_json=True, params=None):
             params=params,
             timeout=HTTP_TIMEOUT,
             headers={"User-Agent": ua},
+            verify=verify if verify else True,
         )
     except Exception as e:  # network/TLS/proxy errors are a finding, not a crash
         return False, "request failed: %s" % e

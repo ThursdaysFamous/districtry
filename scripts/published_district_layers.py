@@ -112,7 +112,7 @@ class Spec(object):
                  interval="4", pace=0.0, page=None, where="1=1",
                  measure_field=None, skipped_records=0, multipart_records=0,
                  part_latest=(), required=None, extra_check=None, card_claims=(),
-                 inside=(), outside=()):
+                 inside=(), outside=(), engine_block=None):
         self.tag = tag
         self.label = label
         self.layer = layer.rstrip("/")
@@ -143,6 +143,9 @@ class Spec(object):
         # geometry, so a check that needs the shapes must skip itself there.
         self.extra_check = extra_check
         self.card_claims = tuple(card_claims)
+        # the engine block whose composed fence also carries the card's
+        # sentences, for a card drawn by a shared engine block
+        self.engine_block = engine_block
         # (lng, lat, key, why): the point must fall in the district with that key
         self.inside = tuple(inside)
         # (lng, lat, why): the point must fall in no district at all
@@ -402,7 +405,7 @@ def run_check(spec):
         problems.append("the shipped file's districts per %s differ from the record"
                         % spec.group_nouns[0])
     problems += check_points(spec, feats)
-    problems += sp.check_card(spec, spec.card_noun)
+    problems += sp.check_card(spec, spec.card_noun, spec.engine_block)
     if problems:
         for p in problems:
             print("%s --check: FAIL: %s" % (spec.label, p))
@@ -444,7 +447,7 @@ def run_watch(spec):
 
 
 def run_build(spec, source_path=None, save_source=None):
-    stale = sp.check_card(spec, spec.card_noun)
+    stale = sp.check_card(spec, spec.card_noun, spec.engine_block)
     if stale:
         fail(spec, "; ".join(stale) + " — change the card before building, so the file "
              "and what the card says about it ship together")

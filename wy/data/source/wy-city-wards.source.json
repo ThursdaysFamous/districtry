@@ -1,0 +1,47 @@
+{
+ "districts_per_geoid": {
+  "5613150": 3,
+  "5613900": 3
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 6,
+  "sha256": "b65c6a30d1567b356ec8b25e231fc057d863994005594406b7a9435d8726889a"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "a830a809a5008d4beb4bcde5322b704d2bf4977b28f046d713ff92fa0ac4eaac",
+ "sources": {
+  "5613150": {
+   "city": "Casper",
+   "covers_place_pct": 73.5,
+   "field": "WARDID",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "35f7bdc7bf91e65c70d95cc9423683084c66db52faccfa782395c6d156e6f0b9"
+   },
+   "item": null,
+   "layer": "https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "5613900": {
+   "city": "Cheyenne",
+   "covers_place_pct": 99.3,
+   "field": "district",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "40cfaced16174b6a9c1c5f2c28f3a206d96a03bc21ac072d962c1e4b94dde5f5"
+   },
+   "item": "0942214deffe4c78a3669f125e4f1aeb",
+   "layer": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1",
+   "layer_edited": null,
+   "outside_place_pct": 2.0,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  }
+ }
+}

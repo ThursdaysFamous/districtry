@@ -1,0 +1,219 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://bangormaine.gov/Directory.aspx?DID=9": {
+   "bytes": 91273,
+   "client": "token",
+   "emails": [
+    "angela.walker@bangormaine.gov",
+    "anthony.cote@bangormaine.gov",
+    "daniel.carson@bangormaine.gov",
+    "joseph.pratt@bangormaine.gov",
+    "michael.beck@bangormaine.gov",
+    "susan.faloon@bangormaine.gov",
+    "susan.hawes@bangormaine.gov",
+    "terry.dinkins@bangormaine.gov",
+    "wayne.mallar@bangormaine.gov"
+   ],
+   "final": "https://bangormaine.gov/m/directory/department?did=9",
+   "names": [
+    "Angela Walker",
+    "Anthony Cote",
+    "Daniel Carson",
+    "Joseph Pratt",
+    "Michael Beck",
+    "Susan Faloon",
+    "Susan Hawes",
+    "Terry Dinkins",
+    "Wayne Mallar"
+   ],
+   "read": "2026-11-28",
+   "sha256": "de89b47fdba1c6e9649da348bd1f5cf44a4fda3b5674ec45e209458eadc9b6dd"
+  },
+  "https://southportland.gov/Directory.aspx?did=39": {
+   "bytes": 108491,
+   "client": "token",
+   "emails": [
+    "cscott@southportland.gov",
+    "etipton@southportland.gov",
+    "jwalker@southportland.gov",
+    "mpride@southportland.gov",
+    "nwest@southportland.gov",
+    "rcoleman@southportland.gov",
+    "rmatthews@southportland.gov"
+   ],
+   "final": "https://southportland.gov/m/directory/department?did=39",
+   "names": [
+    "Carter Scott",
+    "Elyse Tipton",
+    "Jessica L. Walker",
+    "Misha C. Pride",
+    "Natalie West",
+    "Rachael Coleman",
+    "Richard T. Matthews"
+   ],
+   "phones": [
+    "2072167543",
+    "2072720762",
+    "2076328983",
+    "2077497817",
+    "2078072734"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6a9dc8b690b204ecaed5d5c283b52a7fd8493b3bb23e505c80b068efce8868c9"
+  },
+  "https://www.lewistonmaine.gov/1182/Mayor-Carl-L-Sheline": {
+   "bytes": 86340,
+   "client": "token",
+   "emails": [
+    "csheline@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1182/Mayor-Carl-L-Sheline",
+   "names": [
+    "Carl L. Sheline"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d249bb024fd8e2f1186e7a58c320a6873c1974f0b11caacbac0b60fadfcda2bf"
+  },
+  "https://www.lewistonmaine.gov/1184/Ward-3-Councilor-Scott-A-Harriman": {
+   "bytes": 95802,
+   "client": "token",
+   "emails": [
+    "sharriman@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1184/Ward-3-Councilor-Scott-A-Harriman",
+   "names": [
+    "Scott A. Harriman"
+   ],
+   "read": "2026-11-28",
+   "sha256": "232f4c265bd2015fcf001f5387afbbc8cc84ee88c8b54aa49721edbb83fe49e5"
+  },
+  "https://www.lewistonmaine.gov/1340/Ward-1-Councilor-Joshua-Nagine": {
+   "bytes": 97410,
+   "client": "token",
+   "emails": [
+    "jnagine@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1340/Ward-1-Councilor-Joshua-Nagine",
+   "names": [
+    "Joshua Nagine"
+   ],
+   "phones": [
+    "2072402779"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8c85fe36d27abe8a347bfb8b1e7920b9ba72831b4d5cfd6b36b2b47ea1c05319"
+  },
+  "https://www.lewistonmaine.gov/1341/Ward-2-Councilor-Susan-Longchamps": {
+   "bytes": 95097,
+   "client": "token",
+   "emails": [
+    "slongchamps@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1341/Ward-2-Councilor-Susan-Longchamps",
+   "names": [
+    "Susan Longchamps"
+   ],
+   "phones": [
+    "2073765300"
+   ],
+   "read": "2026-11-28",
+   "sha256": "842a4dd1c71d295bb845783c4ea053f23324e707583b35e1dfc30d1cf0691e44"
+  },
+  "https://www.lewistonmaine.gov/1342/Ward-4-Councilor-Michael-Roy": {
+   "bytes": 94739,
+   "client": "token",
+   "emails": [
+    "mroy@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1342/Ward-4-Councilor-Michael-Roy",
+   "names": [
+    "Michael Roy"
+   ],
+   "phones": [
+    "2077138577"
+   ],
+   "read": "2026-11-28",
+   "sha256": "43f05d9d2165ae391de45ac03c6752c1eb791fe97b0f111bbffff11861c59c52"
+  },
+  "https://www.lewistonmaine.gov/1344/Ward-6-Councilor-David-Chittim": {
+   "bytes": 96530,
+   "client": "token",
+   "emails": [
+    "dchittim@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1344/Ward-6-Councilor-David-Chittim",
+   "names": [
+    "David Chittim"
+   ],
+   "read": "2026-11-28",
+   "sha256": "396f55137f9cc1a167fb300145342a998324f9108d04eb99747b50581bbdebb2"
+  },
+  "https://www.lewistonmaine.gov/1419/WARD-7-Councilor-Bret-Martel": {
+   "bytes": 93314,
+   "client": "token",
+   "emails": [
+    "bmartel@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1419/WARD-7-Councilor-Bret-Martel",
+   "names": [
+    "Bret Martel"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6a90424d7e5f1a95ea09e79ffce187796a2be4251bc73cb08b6f55165f1cac57"
+  },
+  "https://www.lewistonmaine.gov/1421/Ward-5-Councilor-Chrissy-Noble": {
+   "bytes": 94702,
+   "client": "token",
+   "emails": [
+    "cnoble@lewistonmaine.gov"
+   ],
+   "final": "https://www.lewistonmaine.gov/1421/Ward-5-Councilor-Chrissy-Noble",
+   "names": [
+    "Chrissy Noble"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cbcb21a06ef64aec2e3e5f54dc50749943bf458e48362c5978008b4ecd5ca70a"
+  },
+  "https://www.portlandmaine.gov/council-bios": {
+   "bytes": 349722,
+   "client": "token",
+   "emails": [
+    "abullett@portlandmaine.gov",
+    "afournier@portlandmaine.gov",
+    "bgrant@portlandmaine.gov",
+    "ksykes@portlandmaine.gov",
+    "mdion@portlandmaine.gov",
+    "pali@portlandmaine.gov",
+    "rphillips@portlandmaine.gov",
+    "smichniewicz@portlandmaine.gov",
+    "wpelletier@portlandmaine.gov"
+   ],
+   "final": "https://www.portlandmaine.gov/council-bios",
+   "names": [
+    "Anna Bullett",
+    "April Fournier",
+    "Ben Grant",
+    "Kate Sykes",
+    "Mark Dion",
+    "Pious Ali",
+    "Regina Phillips",
+    "Sarah Michniewicz",
+    "Wesley Pelletier"
+   ],
+   "phones": [
+    "2072721044",
+    "2073108703",
+    "2073707448",
+    "2075585764",
+    "2077568241",
+    "2078074283",
+    "2078234822",
+    "2078748689",
+    "2079393344"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fefa989b3524d656dfa98384e1977c31c21786276eafa1c10576db441d77f567"
+  }
+ }
+}

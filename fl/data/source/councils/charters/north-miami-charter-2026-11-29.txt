@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/north_miami/codes/code_of_ordinances?nodeId=PTICHNOMI
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+PART I - CHARTER OF THE CITY OF NORTH MIAMI
+The city shall be governed by a mayor and city council. The council shall consist of four (4) councilmembers and a mayor. Four (4) single member districts shall be created for the election of four (4) councilmembers, with such districts to be determined by city ordinance.
+Each candidate for council shall run in one (1) of four (4) districts designated as Districts 1, 2, 3, and 4. The mayor shall be elected at large.

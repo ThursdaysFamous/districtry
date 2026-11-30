@@ -14,7 +14,7 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the General Assembly's own data: **County** (`county`, the 23 counties and Baltimore City, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maryland Senate** (`md-senate`, 47 districts) and **Maryland House of Delegates** (`md-house`, 141 delegates elected from 71 districts and subdistricts), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 157 incorporated places), **School District** (24, one per county and Baltimore City) and **ZIP Code** — and three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**).
+or the General Assembly's own data: **County** (`county`, the 23 counties and Baltimore City, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maryland Senate** (`md-senate`, 47 districts) and **Maryland House of Delegates** (`md-house`, 141 delegates elected from 71 districts and subdistricts), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 157 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Baltimore, Bowie, College Park and Salisbury and the wards of Annapolis and Laurel), **School District** (24, one per county and Baltimore City) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,040 precincts from the Department of Planning's statewide layer), and three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county or Baltimore City is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -72,21 +72,89 @@ Baltimore City, and TIGER holds those 24 as unified districts and nothing on its
 secondary layers (measured 2026-11-12). No school board member is named yet (gap
 `md-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Each county is governed by an elected county council (with an
-elected county executive in most charter counties) or by elected county commissioners, and elects
-officers such as a sheriff, a state's attorney, a clerk of the circuit court and a register of
-wills. Recorded as gaps `md-county-officials` and `md-municipal-officeholders`.
+**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
+office is empty. Each county is governed by an elected county council (with an elected county
+executive in most charter counties) or by elected county commissioners, and elects officers such as
+a sheriff, a state's attorney, a clerk of the circuit court and a register of wills. Recorded as gap
+`md-county-officials`. Baltimore City's County card points to the City card, which names its mayor
+and council.
+
+**THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Baltimore,
+Frederick, Gaithersburg, Rockville, Bowie, Hagerstown, Annapolis, College Park, Salisbury and Laurel
+(80 seats). `data/source/md-city-council-seats.json` writes them down by hand from each city's own
+pages, and `md/scripts/build_md_city_councils.py`, through the fleet module `scripts/city_councils.py`,
+re-reads every page it cites on each build and refuses to write unless every name is on its page; the
+builder's docstring says how each city elects. **THE MARYLAND MANUAL IS NOT THE SOURCE**: it lists
+every municipality's officials, but on 2026-11-28 it was behind the city's own page in five of the
+ten. **WHO ELECTS EACH SEAT**: one member per district in Baltimore (14, with the Council President
+elected by the whole city), Salisbury (5) and Frederick (5, with 2 at large), one per ward in
+Annapolis (8), two per district in College Park (4), two per ward in Laurel (2, with 1 at large), one
+per district in Bowie (4, with 2 at large), and every member at large in Gaithersburg, Rockville and
+Hagerstown; each mayor is elected by the whole city. **GAITHERSBURG'S SITE REFUSES THIS PROJECT'S
+READER** (HTTP 403), so its page was read once by hand in Adam's Chrome (`data/source/councils/`); the
+card says so, and the weekly job does not re-read it. A member's own e-mail address and number ship
+where the city's page prints them beside that member alone; an office line or office mailbox does
+not. The card ships network-first as `md-city-councils.json`, and the weekly re-read is
+`.github/workflows/watch-city-council-pages.yml`. Every other city, town and village names nobody
+(gap `md-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS SIX CITIES** (`city-ward`, since 2026-11-28): the districts of
+Baltimore, Bowie, College Park and Salisbury and the wards of Annapolis and Laurel, each from the
+city's own published layer, built by `md/scripts/build_md_city_wards.py` through
+`scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as `md-city-wards.json` (37
+districts). **FREDERICK IS NOT DRAWN**: the map its council page links to draws no districts and the
+layer behind it is no longer on the city's map server; its City card says so. Bowie's (14.1%),
+College Park's (42.5%) and Laurel's (20.8%) 2020 populations are far apart; College Park's charter
+sizes districts by population plus recent voters, and Laurel's layer says its lines date from 2012.
+The quarterly re-read is a row in `WATCH.md`.
 
 **THERE IS NO TRIBAL LAND TO DRAW.** The Census keeps no reservation, trust land or state
 reservation in Maryland (measured 2026-11-12 with `scripts/tribal_areas.py --report Maryland`), so
 the state is recorded as covered in `data/tribal-government-join.json`, with nothing to draw.
 
+**THE ELECTION DISTRICT LAYER DRAWS ALL 290 OF MARYLAND'S COUNTY SUBDIVISIONS**
+(`county-subdivision`, since 2026-11-27, under the County layer, the done standard's level 14): 289
+of the counties' election districts, which the Census records as legal areas with no functioning
+government (LSADC 28, FUNCSTAT N, measured that day), and Baltimore city (FUNCSTAT F), an
+independent city outside every county. The layer is Oklahoma's, drawn from a tile archive mirrored
+from TIGERweb's layer 1. The card names the district and its county and says it has no government
+and that outside a city, town or village the county governs; in Baltimore city it says the city's
+own government governs.
+
+**THE VOTING PRECINCT LAYER DRAWS ALL 2,040 PRECINCTS** (`voting-precinct`, since 2026-11-29). The
+State Board of Elections collects each county's precinct map and the Department of Planning puts them
+into one layer on MD iMAP, "Maryland Precincts 2026" (last updated 13 July 2026), with the date it
+received each county's map; the card prints the precinct, its county, that date and, where the county
+numbers its precincts by election district ("01-003"), the district (1,715 of 1,719 such precincts lie
+in the Census's district of that number, measured 2026-11-29; Baltimore City has no election districts).
+Neighbouring counties draw their shared lines differently: 211 pairs of precincts overlap across county
+lines (12.42 km2, 6.86 km2 of it between Allegany and Garrett) and 371 pairs inside counties, so the
+shared `statewide_precincts.resolve_overlaps` gives each overlap to one precinct and the build stops if
+the counts change. The Census's counties carry the Chesapeake Bay, which the precincts leave undrawn, so
+eleven counties and Baltimore City keep a cover floor of their own, each beside its water share.
+Pre-built by `md/scripts/build_md_precincts.py` through `scripts/statewide_precincts.py` at
+Douglas-Peucker 4 m (7.6 MB, 1.92 MB gzipped), so a click is answered from the file; the card links the
+State Board's polling place search. The quarterly re-check is in `WATCH.md`.
+
+**THE APPELLATE CIRCUIT LAYER DRAWS MARYLAND'S 7 APPELLATE JUDICIAL CIRCUITS AND NAMES THE JUSTICE
+AND JUDGE EACH ONE RETAINS** (`md-appellate-circuit`, since 2026-11-27). Each circuit is whole
+counties (Baltimore City alone is the 6th), dissolved from `state-counties.json` by
+`scripts/build_state_courts.py` from Article IV, section 14 of the Constitution as the Maryland
+State Archives' Maryland Manual prints it. The Manual's pages for the Supreme Court of Maryland and
+the Appellate Court of Maryland name each circuit's justice and Appellate Court judge (14 on
+2026-11-27); the fetch stops unless every circuit has one of each and the Appellate Court eight
+at-large judges, who are not listed. They are kept as a dated excerpt in
+`data/source/courts/md-courts.txt` and shipped network-first as `md-district-judges.json`. The
+Governor appoints with the Senate's consent and the circuit's voters retain them for ten-year terms
+(Article IV, section 5A). Circuit court judges, elected by each county, are not drawn here. No job
+refreshes the names; the monthly re-read is a row in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE MARYLAND.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -110,8 +178,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Maryland (`maryland`) — https://districtry.com/md/
 - Geocoders: address Photon (Maryland-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Maryland-bounded, serial >=1s queue)
-- Ground truth: 38.97864,-76.49077 (Maryland State House, 100 State Circle, Annapolis, Anne Arundel County) → county Anne Arundel County; us-house 3; md-senate 30; md-house 30A. Negative point 38.35000,-74.95000 (The Atlantic about 15 km east of Ocean City — outside Maryland and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Maryland), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 10 registered (political 3, safety 2, schools 1, geography 4); `registerLayer(` floor 8. Debug namespace `window.MarylandExplorer`.
+- Ground truth: 38.97864,-76.49077 (Maryland State House, 100 State Circle, Annapolis, Anne Arundel County) → county Anne Arundel County; us-house 3; md-senate 30; md-house 30A; md-appellate-circuit 5th Appellate Judicial Circuit; voting-precinct Precinct 06-001. Negative point 38.35000,-74.95000 (The Atlantic about 15 km east of Ocean City — outside Maryland and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Maryland), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 14 registered (political 5, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.MarylandExplorer`.
 - Scheduled workflows: `update-md-congress-roster.yml` (Mon 22:31 UTC); `update-md-legislature-roster.yml` (Tue 22:31 UTC); `md-validate-sources.yml` (1st of month 23:25 UTC).
 - Source registry: `md/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -176,8 +244,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City, Town or Village card names the mayor and council of the ten
+cities of 25,000 people or more and says so on the card for every other place. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

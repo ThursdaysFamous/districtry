@@ -1,0 +1,1026 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://cityofls.net/city-council": {
+   "bytes": 151691,
+   "client": "token",
+   "emails": [
+    "dana.arth@cityofls.net",
+    "donnie.funk@cityofls.net",
+    "hillary.shields@cityofls.net",
+    "melanie.adkins@cityofls.net",
+    "mia.prier@cityofls.net",
+    "nyauna.cravens@cityofls.net",
+    "shari.frazier@cityofls.net",
+    "trish.carlyle@cityofls.net"
+   ],
+   "final": "https://cityofls.net/city-council",
+   "names": [
+    "Dana Arth",
+    "Donnie Funk",
+    "Hillary Shields",
+    "J. Beto Lopez",
+    "Melanie Adkins",
+    "Mia Prier",
+    "Nyauna Cravens",
+    "Shari Frazier",
+    "Trish Carlyle"
+   ],
+   "phones": [
+    "8163082061",
+    "8165165661",
+    "8165206726",
+    "8168750142",
+    "8169143392",
+    "8169350977",
+    "8169697372"
+   ],
+   "read": "2026-11-28",
+   "sha256": "599393ce02d0b52302facb7f7305c61406c6b3ff71063f2855f133141de0e75a"
+  },
+  "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0/query?where=1%3D1&outFields=DISTRICTID%2CNAME%2CREPNAME&returnGeometry=false&f=json": {
+   "bytes": 749,
+   "client": "token",
+   "final": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0/query?where=1%3D1&outFields=DISTRICTID%2CNAME%2CREPNAME&returnGeometry=false&f=json",
+   "names": [
+    "Vacant"
+   ],
+   "read": "2026-11-28",
+   "sha256": "950ba5ee2d62984e33ad7f3b6529d94b5736d108605d84b08216a81447ebdbb5"
+  },
+  "https://libertymissouri.gov/6/City-Council": {
+   "bytes": 102782,
+   "client": "token",
+   "final": "https://libertymissouri.gov/6/City-Council",
+   "names": [
+    "Adam Travis",
+    "Gene Gentrup",
+    "Greg Canuteson",
+    "Harold A. Phillips",
+    "Jeff Watt",
+    "Kelley Wrenn Pozel",
+    "Kevin Graham",
+    "Michael Hagan",
+    "Shelton Ponder"
+   ],
+   "phones": [
+    "8162130298",
+    "8163098483",
+    "8163099242",
+    "8163483654",
+    "8165072195",
+    "8166789583",
+    "8166797249",
+    "8166992813",
+    "8168049288"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ea492b48af8c14e57927a81fbb8e86105774092ec7030b0bbaff83c05df72b85"
+  },
+  "https://ucitymo.org/452/City-Council-Contact-Info": {
+   "bytes": 110022,
+   "client": "token",
+   "emails": [
+    "bsmotherson@gmail.com",
+    "dancy4ucity@gmail.com",
+    "fullerucity@gmail.com",
+    "lisabrennerucity@gmail.com",
+    "steve_mcmahon@att.net",
+    "tiemanucity@gmail.com"
+   ],
+   "final": "https://ucitymo.org/452/City-Council-Contact-Info",
+   "names": [
+    "Bwayne Smotherson",
+    "Christina Dancy",
+    "Dennis Fuller",
+    "John Tieman",
+    "Lisa Brenner",
+    "Steve McMahon",
+    "Terry Crow"
+   ],
+   "phones": [
+    "3143077270",
+    "3144226576",
+    "3144391080",
+    "3145058606",
+    "3147076167",
+    "3147269572",
+    "3148633249"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c75e40896149fdd54b711faea22d302d5930e9496f1365b84fa86612bafc07bf"
+  },
+  "https://www.ballwin.mo.us/Mayor-and-Board-of-Aldermen/": {
+   "bytes": 90591,
+   "client": "token",
+   "final": "https://www.ballwin.mo.us/206/Mayor-Board-of-Aldermen",
+   "names": [
+    "David Siegel",
+    "Frank Fleming",
+    "Janet Rodriguez Judd",
+    "Jim Lehmkuhl",
+    "Lori A. Kelling",
+    "Mark R. Stallmann",
+    "Mark Weaver",
+    "Michael Finley",
+    "Tequila Gray"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c2762a893a6b0b95302cad2faba20b557e6b314128259688acd6ea623104deb7"
+  },
+  "https://www.bluespringsmo.gov/government/mayor_council/index.php": {
+   "bytes": 229734,
+   "client": "token",
+   "emails": [
+    "bmarkworth@bluespringsmo.gov",
+    "clievsay@bluespringsmo.gov",
+    "gericson@bluespringsmo.gov",
+    "jkaylor@bluespringsmo.gov",
+    "jrowan@bluespringsmo.gov",
+    "ktholen@bluespringsmo.gov",
+    "nbrummel@bluespringsmo.gov"
+   ],
+   "final": "https://www.bluespringsmo.gov/government/mayor_council/index.php",
+   "names": [
+    "Brian Markworth",
+    "Chris Lievsay",
+    "Galen Ericson",
+    "Jeremy Rowan",
+    "Jerry Kaylor",
+    "Katie Tholen",
+    "Nick Brummel"
+   ],
+   "phones": [
+    "8162108293",
+    "8162601357",
+    "8162957751",
+    "8164429898",
+    "8165605557",
+    "8167642997",
+    "8168785150"
+   ],
+   "read": "2026-11-28",
+   "sha256": "69f3832c9bff97b199457d8a38c67b61ec4e153762ece85ceaaacf9efff4cc30"
+  },
+  "https://www.chesterfield.mo.us/city-council": {
+   "bytes": 240637,
+   "client": "token",
+   "final": "https://www.chesterfield.mo.us/city-council",
+   "names": [
+    "A.J. Moll",
+    "Barbara McGuinness",
+    "Dan Hurt",
+    "Gary Budoor",
+    "Lane Koch",
+    "Mary Ann Mastorakos",
+    "Merrell Hansen",
+    "Michael Moore",
+    "Patricia Tocco"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2386f385294166dfd2e0ff29391769170f9c6154bcf78cde676782e83a3f4fb3"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/mayor/": {
+   "bytes": 287703,
+   "client": "token",
+   "emails": [
+    "rguard@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/mayor/",
+   "names": [
+    "Robbie Guard"
+   ],
+   "phones": [
+    "5734503396"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e6fe4454fe2293db46f8417c7ce550f8ebb838780384fe682981f86e5f5ecd32"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-1/": {
+   "bytes": 285752,
+   "client": "token",
+   "emails": [
+    "dschaaf@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-1/",
+   "names": [
+    "DeWayne Schaaf"
+   ],
+   "phones": [
+    "5733821623"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f50b07d454d8ed7529a7fbb59cffbfaa4142aef3371e200a2d6bd2a0cad9f7a2"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-2/": {
+   "bytes": 286599,
+   "client": "token",
+   "emails": [
+    "trandle@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-2/",
+   "names": [
+    "Tameka Randle"
+   ],
+   "phones": [
+    "5732754442"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f5dc180494a3ed395fb6d9918143062342dbdca074953d79de84056eedce91f9"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-3/": {
+   "bytes": 286918,
+   "client": "token",
+   "emails": [
+    "nthomas@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-3/",
+   "names": [
+    "Nate Thomas"
+   ],
+   "phones": [
+    "5734502631"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c83d918e121f7487a7e51a8d09b69573ba2e1c61de08404b94760c64e7513446"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-4/": {
+   "bytes": 285910,
+   "client": "token",
+   "emails": [
+    "dcantrell@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-4/",
+   "names": [
+    "David J. Cantrell"
+   ],
+   "phones": [
+    "5732705525"
+   ],
+   "read": "2026-11-28",
+   "sha256": "be1e251c0718650c699598769ee2f1542499541b1e42acd083edccc752865e15"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-5/": {
+   "bytes": 286222,
+   "client": "token",
+   "emails": [
+    "bjohnson@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-5/",
+   "names": [
+    "Bryan Johnson"
+   ],
+   "phones": [
+    "3142214457"
+   ],
+   "read": "2026-11-28",
+   "sha256": "59d3ac7293bde1da88d1412de164043aca6e07a3ebfb5cbebe89e6afe8873aed"
+  },
+  "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-6/": {
+   "bytes": 285425,
+   "client": "token",
+   "emails": [
+    "mbliss@cityofcape.org"
+   ],
+   "final": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-6/",
+   "names": [
+    "Mark Bliss"
+   ],
+   "phones": [
+    "5735794961"
+   ],
+   "read": "2026-11-28",
+   "sha256": "550774af7159842a9d0d8d99cd5b49cab13253b59aed04ce90a0f7b9d14135c1"
+  },
+  "https://www.cityofwildwood.com/150/City-Council": {
+   "bytes": 121009,
+   "client": "token",
+   "final": "https://www.cityofwildwood.com/150/City-Council",
+   "names": [
+    "Bob Mabry",
+    "Chris Means",
+    "Cliff Albers",
+    "Ed Marshall",
+    "Jason Bachert",
+    "Jim Kranz",
+    "Joe Farmer",
+    "John Snyder",
+    "Katie Dodwell",
+    "Matt Trottier",
+    "Phil Owen",
+    "Rob Rambaud",
+    "Scott Ottenberg",
+    "Tim Kummer",
+    "Tracey Nyhan",
+    "Vicki Wroblewski"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7d7caea3762597081ffe856d90bcc70e83e57a6a5b11fcc0acdee1c8956a0241"
+  },
+  "https://www.cityofwildwood.com/210/Mayors-Office": {
+   "bytes": 147550,
+   "client": "token",
+   "final": "https://www.cityofwildwood.com/210/Mayors-Office",
+   "names": [
+    "Joe Garritano"
+   ],
+   "read": "2026-11-28",
+   "sha256": "70a67a0b46d501cd48a3f06e12644bd0ad0c87bd877f67cb3e6216454a56cc03"
+  },
+  "https://www.como.gov/city-council/": {
+   "bytes": 624388,
+   "client": "token",
+   "final": "https://www.como.gov/city-council/",
+   "names": [
+    "Barbara Buffaloe",
+    "Betsy Peters",
+    "Christina Hartman",
+    "Jacque Sample",
+    "Sharon Geuea Jones",
+    "Valerie Carroll",
+    "Vera Elwood"
+   ],
+   "read": "2026-11-28",
+   "sha256": "829f73ec5db3e4dfe98279318fde7f480c82c34b379a400a49f474425e46af55"
+  },
+  "https://www.florissantmo.com/166/City-Council": {
+   "bytes": 124152,
+   "client": "token",
+   "final": "https://www.florissantmo.com/166/City-Council",
+   "names": [
+    "Andrew Harris",
+    "Jackie Pagano",
+    "Jeff Caputa",
+    "Joseph Eagan",
+    "Keith Schildroth",
+    "Paul Manganelli",
+    "Tanya Parson",
+    "Tom O'Donnell",
+    "Tommy Siam"
+   ],
+   "phones": [
+    "3142391568",
+    "3142469150",
+    "3143930458",
+    "3146066578",
+    "3146438879",
+    "3146917856",
+    "3147572594",
+    "3148371315",
+    "3148392927"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1fb8781d5e37ae3bdfbb532a1b7d304562b14583500e89a4d6b8e47d42ae5564"
+  },
+  "https://www.florissantmo.com/167/Mayor": {
+   "bytes": 118410,
+   "client": "token",
+   "final": "https://www.florissantmo.com/167/Mayor",
+   "names": [
+    "Timothy Lowery"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bc8ca200fcf260a301248062e3782684b5b1494869705ac03aed75622f2ede0a"
+  },
+  "https://www.gladstone.mo.us/CityGovernment/": {
+   "bytes": 16496,
+   "client": "token",
+   "final": "https://www.gladstone.mo.us/CityGovernment/",
+   "names": [
+    "Cameron Nave",
+    "Les Smith",
+    "Spencer Davis",
+    "Tina Spallo"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e3a7ab3e5186df1057e97a787811d781eaf066b5617b066f3ca9473c8e8afeb1"
+  },
+  "https://www.gladstone.mo.us/CityGovernment/moore.php": {
+   "bytes": 13815,
+   "client": "token",
+   "final": "https://www.gladstone.mo.us/CityGovernment/moore.php",
+   "names": [
+    "Jean Moore"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c4fa806091cbcbd61acb377ef0ce27e1a866e53e4b3dbcbc8e1632334927fe1e"
+  },
+  "https://www.grandview.org/government/city-government/mayor-and-aldermen": {
+   "bytes": 705,
+   "client": "hand",
+   "excerpt": "mo/data/source/councils/grandview-board-2026-11-28.txt",
+   "final": "https://www.grandview.org/government/city-government/mayor-and-aldermen",
+   "names": [
+    "Annette Turnbaugh",
+    "Damon Randolph",
+    "Irene Kendrick",
+    "John Maloney",
+    "Leonard Jones",
+    "Rodney Mcduffie II",
+    "Sandra Champion Jones"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b29109d88456ea5a5aa964957a81fafd2fb7ca9a89136007b987f1e3a5d724b7"
+  },
+  "https://www.hazelwoodmo.org/242/City-Council": {
+   "bytes": 110825,
+   "client": "token",
+   "final": "https://www.hazelwoodmo.org/242/City-Council",
+   "names": [
+    "Charles McGhee",
+    "Jen M. Hatton",
+    "Kevin Foley",
+    "Lesli Henderson",
+    "Lisa M. Matlock",
+    "Lisa Simpson",
+    "Matthew G. Robinson",
+    "Robert C. Smith",
+    "William C. Hoops"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8b1c5141acf5a623050233bf6350b93978febc49ba72fc902e1d1a34da09bc4a"
+  },
+  "https://www.independencemo.gov/government/councilmember-brice-stewart": {
+   "bytes": 48922,
+   "client": "token",
+   "emails": [
+    "bstewart@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/councilmember-brice-stewart",
+   "names": [
+    "Brice Stewart"
+   ],
+   "phones": [
+    "8163257220"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d15014f3794394c761547b705e2b977c6e67f6ae422618dae92a57d53084b35d"
+  },
+  "https://www.independencemo.gov/government/councilmember-cody-atkinson": {
+   "bytes": 47759,
+   "client": "token",
+   "emails": [
+    "catkinson@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/councilmember-cody-atkinson",
+   "names": [
+    "Cody Atkinson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "51dc289914b832659f8da9420da5e4fb5635314d0a502556cf63e15d59775375"
+  },
+  "https://www.independencemo.gov/government/councilmember-heather-wiley": {
+   "bytes": 49109,
+   "client": "token",
+   "emails": [
+    "hwiley@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/councilmember-heather-wiley",
+   "names": [
+    "Heather Wiley"
+   ],
+   "phones": [
+    "8163252163"
+   ],
+   "read": "2026-11-28",
+   "sha256": "751acb2e8dc5b658426d686fd29420e89a42412ecaebb8da456ba5d0a8efbded"
+  },
+  "https://www.independencemo.gov/government/councilmember-jackie-dorman": {
+   "bytes": 49322,
+   "client": "token",
+   "emails": [
+    "jdorman@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/councilmember-jackie-dorman",
+   "names": [
+    "Jackie Dorman"
+   ],
+   "read": "2026-11-28",
+   "sha256": "014a238b68f715cfbb3ffef4cb918b363dfafbdedb23eeca9e2426389b134482"
+  },
+  "https://www.independencemo.gov/government/councilmember-jennie-vaught": {
+   "bytes": 48855,
+   "client": "token",
+   "emails": [
+    "jvaught@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/councilmember-jennie-vaught",
+   "names": [
+    "Jennie Vaught"
+   ],
+   "phones": [
+    "8163252165"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8ab16cb38134f81552d026c4e34f0eaccdc98c85599fb70d90654f468d527121"
+  },
+  "https://www.independencemo.gov/government/mayor-kevin-king": {
+   "bytes": 48968,
+   "client": "token",
+   "emails": [
+    "kking@indepmo.org"
+   ],
+   "final": "https://www.independencemo.gov/government/mayor-kevin-king",
+   "names": [
+    "Kevin King"
+   ],
+   "phones": [
+    "8163257027"
+   ],
+   "read": "2026-11-28",
+   "sha256": "254a76cdc68247dce09ac67b71619440538173a4dbb871706284b14951b0392b"
+  },
+  "https://www.jeffersoncitymo.gov/government/council_members.php": {
+   "bytes": 126419,
+   "client": "token",
+   "emails": [
+    "cholt@jeffersoncitymo.gov",
+    "cleuckel@jeffersoncitymo.gov",
+    "hdulle@jeffersoncitymo.gov",
+    "jahlers@jeffersoncitymo.gov",
+    "jallen@jeffersoncitymo.gov",
+    "mikelester@jeffersoncitymo.gov",
+    "mjob@jeffersoncitymo.gov",
+    "rhoselton@jeffersoncitymo.gov",
+    "skampeter@jeffersoncitymo.gov",
+    "tyoung@jeffersoncitymo.gov"
+   ],
+   "final": "https://www.jeffersoncitymo.gov/government/council_members.php",
+   "names": [
+    "Chris Leuckel",
+    "Cody Holt",
+    "Hal Dulle",
+    "Jeff Ahlers",
+    "Julie Allen",
+    "Mackenzie Job",
+    "Mike Lester",
+    "Randy Hoselton",
+    "Shane Kampeter",
+    "Treaka Young"
+   ],
+   "read": "2026-11-28",
+   "sha256": "706260bb3f8ebee2e44a9778634f823e4c449f26b5945ffba03be44a9a136561"
+  },
+  "https://www.jeffersoncitymo.gov/meetings_and_agendas/mayor.php": {
+   "bytes": 121934,
+   "client": "token",
+   "emails": [
+    "rfitzwater@jeffersoncitymo.gov"
+   ],
+   "final": "https://www.jeffersoncitymo.gov/meetings_and_agendas/mayor.php",
+   "names": [
+    "Ron Fitzwater"
+   ],
+   "phones": [
+    "5736346303"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2c10df4ae6ccbffddfc18d23533f24334e46bacea1ce79d03c3716bcdb648735"
+  },
+  "https://www.joplinmo.gov/government/city-council": {
+   "bytes": 194433,
+   "client": "token",
+   "emails": [
+    "charles.copple@joplinmo.org",
+    "eli.moran@joplinmo.org",
+    "josh.bard@joplinmo.org",
+    "josh.detar@joplinmo.org",
+    "keenan.cortez@joplinmo.org",
+    "mary.price@joplinmo.org",
+    "rob.obrian@joplinmo.org",
+    "ryan.jackson@joplinmo.org"
+   ],
+   "final": "https://www.joplinmo.gov/government/city-council",
+   "names": [
+    "Charles Copple",
+    "Eli Moran",
+    "Josh DeTar",
+    "Joshua Bard",
+    "Keenan T. Cortez, Sr.",
+    "Mary Price",
+    "Rob O'Brian",
+    "Ryan Jackson",
+    "Vacant Council Seat"
+   ],
+   "phones": [
+    "4174830033",
+    "4175405644",
+    "4177069220",
+    "4178258119"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ebbfd97db8b2628f97ce26fb16e32b16658766e88bfad07bfb0603d084469621"
+  },
+  "https://www.kcmo.gov/city-hall/city-officials/city-council-members": {
+   "bytes": 992,
+   "client": "hand",
+   "excerpt": "mo/data/source/councils/kansas-city-members-2026-11-28.txt",
+   "final": "https://www.kcmo.gov/city-hall/city-officials/city-council-members",
+   "names": [
+    "Crispin Rea",
+    "Darrell Curls",
+    "Eric Bunch",
+    "Johnathan Duncan",
+    "Kevin McManus",
+    "Kevin O'Neill",
+    "Lindsay French",
+    "Melissa Patterson Hazley",
+    "Melissa Robinson",
+    "Nathan Willett",
+    "Quinton Lucas",
+    "Ryana Parks-Shaw",
+    "Wes Rogers"
+   ],
+   "read": "2026-11-28",
+   "sha256": "058991982f851289e5502c11d5f84f41d3dc7588c6fedfc5056f66d1dd41c79d"
+  },
+  "https://www.kirkwoodmo.org/government/mayor-city-council": {
+   "bytes": 1020,
+   "client": "hand",
+   "emails": [
+    "arnoldjl@kirkwoodmo.org",
+    "burketsa@kirkwoodmo.org",
+    "gibbonew@kirkwoodmo.org",
+    "jaksetgm@kirkwoodmo.org",
+    "lavenddj@kirkwoodmo.org",
+    "mcleanmg@kirkwoodmo.org",
+    "schaefpw@kirkwoodmo.org"
+   ],
+   "excerpt": "mo/data/source/councils/kirkwood-council-2026-11-28.txt",
+   "final": "https://www.kirkwoodmo.org/government/mayor-city-council",
+   "names": [
+    "Deb Lavender",
+    "Gina Jaksetic",
+    "Justin Arnold",
+    "Liz Gibbons",
+    "Mark McLean",
+    "Paul Schaefer",
+    "Sheila Burkett"
+   ],
+   "phones": [
+    "3148225804"
+   ],
+   "read": "2026-11-28",
+   "sha256": "326a5469d0952585dfc5ff911c2c115fd0b4dcab244a388fadc0093ff9a76971"
+  },
+  "https://www.marylandheights.com/about_us/mayor_and_city_council/index.php": {
+   "bytes": 84739,
+   "client": "token",
+   "final": "https://www.marylandheights.com/about_us/mayor_and_city_council/index.php",
+   "names": [
+    "Abbie Dannegger",
+    "Chuck Caverly",
+    "Howard Abrams",
+    "Kim Baker",
+    "Mike Moeller",
+    "Nancy Medvick",
+    "Norm Rhea",
+    "Steve Borgmann",
+    "Susan Taylor"
+   ],
+   "phones": [
+    "3143928334",
+    "3143939448",
+    "3144847627",
+    "3145660424",
+    "3146192450",
+    "3147038987",
+    "3147390096",
+    "3148786730",
+    "3149521702"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4301e83eddae3d0892a95b07fb74ff47024c250a6f66d0b4aabee238c5e42ea7"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/mayor_bill_hennessy.php": {
+   "bytes": 81074,
+   "client": "token",
+   "emails": [
+    "bhennessy@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/mayor_bill_hennessy.php",
+   "names": [
+    "Bill Hennessy"
+   ],
+   "phones": [
+    "6363795500"
+   ],
+   "read": "2026-11-28",
+   "sha256": "15991eb48af926ba934292479385e6145f42e93718e33696bf5f0c54d98493bc"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/ward_1_councilmembers.php": {
+   "bytes": 81987,
+   "client": "token",
+   "emails": [
+    "owexler@ofallonmo.gov",
+    "swilcox@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/ward_1_councilmembers.php",
+   "names": [
+    "Oliver Wexler",
+    "Scott Wilcox"
+   ],
+   "phones": [
+    "6363795581",
+    "6363795582"
+   ],
+   "read": "2026-11-28",
+   "sha256": "53baa00a54e8e116c36174732166324958850ed2c474272e784c5f8b2b96645c"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/ward_2_councilmembers.php": {
+   "bytes": 81968,
+   "client": "token",
+   "emails": [
+    "bboyer@ofallonmo.gov",
+    "syates@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/ward_2_councilmembers.php",
+   "names": [
+    "Brian Boyer",
+    "Scott Yates"
+   ],
+   "phones": [
+    "6363795583",
+    "6363795591"
+   ],
+   "read": "2026-11-28",
+   "sha256": "df6f39f6f3cc5e54a39d681b1f2b42d8ca85e075d49416ae04d127ccf463b21f"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/ward_3_councilmembers.php": {
+   "bytes": 82189,
+   "client": "token",
+   "emails": [
+    "dlink@ofallonmo.gov",
+    "skoskela@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/ward_3_councilmembers.php",
+   "names": [
+    "Doug Link",
+    "Steve Koskela"
+   ],
+   "phones": [
+    "6363795585",
+    "6363795586"
+   ],
+   "read": "2026-11-28",
+   "sha256": "012bc8bbcb69b02e957316f60ed3fd406acd461f337d4489c94db48f408d205a"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/ward_4_councilmembers.php": {
+   "bytes": 82337,
+   "client": "token",
+   "emails": [
+    "ataylor@ofallonmo.gov",
+    "cspencer@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/ward_4_councilmembers.php",
+   "names": [
+    "Amanda Taylor",
+    "Cori Spencer"
+   ],
+   "phones": [
+    "6362334031",
+    "6363795580",
+    "6363795587"
+   ],
+   "read": "2026-11-28",
+   "sha256": "966ee9230c9e54dd5580bfa89670d6cc34c830bc0e753c5240e11f17244a023b"
+  },
+  "https://www.ofallonmo.gov/government/elected_officials/ward_5_councilmembers.php": {
+   "bytes": 82257,
+   "client": "token",
+   "emails": [
+    "dcook@ofallonmo.gov",
+    "jpalmer@ofallonmo.gov"
+   ],
+   "final": "https://www.ofallonmo.gov/government/elected_officials/ward_5_councilmembers.php",
+   "names": [
+    "Debbie Cook",
+    "John Palmer"
+   ],
+   "phones": [
+    "6363795584",
+    "6363795588"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c528161e15f0150530765d753037075bcd1c0577823014ac0286f002a1ae392a"
+  },
+  "https://www.raytown.mo.us/government/elected_officials/index.php": {
+   "bytes": 154943,
+   "client": "token",
+   "final": "https://www.raytown.mo.us/government/elected_officials/index.php",
+   "names": [
+    "Bonnaye Mims",
+    "Diane Krizek",
+    "Greg Walters",
+    "Janet Emerson",
+    "Jim Aziere",
+    "Josh Morales",
+    "Latrice Thomas",
+    "Loretha Hayden",
+    "Theresa Garza",
+    "Theresa Tush"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c1e77fa5ae9d99ae845c2d0e1fc6610768d3c8e6b93953838b3456309ead76a6"
+  },
+  "https://www.raytown.mo.us/government/elected_officials/mayor.php": {
+   "bytes": 153444,
+   "client": "token",
+   "emails": [
+    "mayor_mike_mcdonough@raytown.mo.us"
+   ],
+   "final": "https://www.raytown.mo.us/government/elected_officials/mayor.php",
+   "names": [
+    "Mike McDonough"
+   ],
+   "phones": [
+    "8167376005"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6472a5eb4589a7f149a51effda5285eaa03f8cc6ba7b50d010914df411220d15"
+  },
+  "https://www.springfieldmo.gov/145/City-Council": {
+   "bytes": 98719,
+   "client": "token",
+   "final": "https://www.springfieldmo.gov/145/City-Council",
+   "names": [
+    "Abe McGull",
+    "Brandon Jenson",
+    "Bruce Adib-Yazdi",
+    "Callie Carroll",
+    "Craig Hosmer",
+    "Derek Lee",
+    "Heather Hardinger",
+    "Jeff Schrag",
+    "Monica Horton"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7f8cca76dcef7d30692b0e2db40c00da1ea42a2a95dd1e78c103c270d5f5d210"
+  },
+  "https://www.stcharlescitymo.gov/255/Mayor": {
+   "bytes": 116664,
+   "client": "token",
+   "final": "https://www.stcharlescitymo.gov/255/Mayor",
+   "names": [
+    "Dan Borgmeyer"
+   ],
+   "phones": [
+    "6369493269"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2f7639ed2979b05fd09ae225afdadcc23f58c6c0b238a1ffa56b183b36f452be"
+  },
+  "https://www.stcharlescitymo.gov/256/City-Council": {
+   "bytes": 127766,
+   "client": "token",
+   "final": "https://www.stcharlescitymo.gov/256/City-Council",
+   "names": [
+    "Bart Haberstroh",
+    "Brian Gould",
+    "Chris Kyle",
+    "Denise Mitchell",
+    "Justin Foust",
+    "Mark A. Hollander",
+    "Michael Galba",
+    "Steve Hollander",
+    "Tom Bruening",
+    "Vince Ratchford"
+   ],
+   "phones": [
+    "3147920887",
+    "6362066294",
+    "6362501705",
+    "6362501706",
+    "6362840641",
+    "6362880121",
+    "6363548528",
+    "6363670702",
+    "6366341643",
+    "6368295527"
+   ],
+   "read": "2026-11-28",
+   "sha256": "db7571fa6a1957030d7c996ec55fccb962b75b2ca1f9dbace7df9514914e68d4"
+  },
+  "https://www.stjosephmo.gov/171/City-Council-Mayor": {
+   "bytes": 104564,
+   "client": "token",
+   "final": "https://www.stjosephmo.gov/171/City-Council-Mayor",
+   "names": [
+    "Andrew Trout",
+    "Collin Clibon",
+    "Gary Wilkinson",
+    "Jason Eslinger",
+    "Larry Miller",
+    "Madison Davis",
+    "Marty Novak",
+    "Randy Schultz",
+    "Russell Moore"
+   ],
+   "phones": [
+    "8162443906",
+    "8162443913",
+    "8162444628",
+    "8162449250",
+    "8162612934",
+    "8163414502",
+    "8163414504",
+    "8163414506",
+    "8163902860"
+   ],
+   "read": "2026-11-28",
+   "sha256": "efd1f5ed54673194e0a93b0289b83036c834065c7e637c6837e9c6e9ea968258"
+  },
+  "https://www.stlouis-mo.gov/government/departments/aldermen/president/president.cfm": {
+   "bytes": 62900,
+   "client": "token",
+   "final": "https://www.stlouis-mo.gov/government/departments/aldermen/representation/profile.cfm?id=1314",
+   "names": [
+    "Megan E Green"
+   ],
+   "phones": [
+    "3146224114"
+   ],
+   "read": "2026-11-28",
+   "sha256": "735d9c57b5b7d258f36f93ce5574560e28893fc6ed2eb5f553f84579d323d807"
+  },
+  "https://www.stlouis-mo.gov/government/departments/aldermen/representation/index.cfm": {
+   "bytes": 42797,
+   "client": "token",
+   "final": "https://www.stlouis-mo.gov/government/departments/aldermen/representation/index.cfm",
+   "names": [
+    "Alisha Sonnier",
+    "Anne Schweitzer",
+    "Bret Narayan",
+    "Cara Spencer",
+    "Daniela Velazquez",
+    "Jami Cox Antwi",
+    "Laura Keys",
+    "Matt Devoti",
+    "Michael Browning",
+    "Pamela Boyd",
+    "Rasheen Aldridge",
+    "Shameem Clark Hubbard",
+    "Shane Cohn",
+    "Sharon Tyus",
+    "Thomas Oldenburg"
+   ],
+   "phones": [
+    "3148960204"
+   ],
+   "read": "2026-11-28",
+   "sha256": "54848fbc4e87a07b42964473f383d487f4e1cb84b486de8b252bfc76e9580432"
+  },
+  "https://www.stpetersmo.net/290/Mayor-Board-of-Aldermen": {
+   "bytes": 113440,
+   "client": "browser",
+   "final": "https://www.stpetersmo.net/290/Mayor-Board-of-Aldermen",
+   "names": [
+    "Dave Kuppler",
+    "John 'Rocky' Reitmeyer",
+    "Joyce Townsend",
+    "Judy Bateman",
+    "Len Pagano",
+    "Melissa Reimer",
+    "Nick Trupiano",
+    "Patrick Barclay",
+    "Randy Green"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a709e4a67eb6d5884b8236574f3653e5d98fcb3e4e7d8dc630bf9515df58a64e"
+  },
+  "https://www.wentzvillemo.gov/government/mayor-aldermen/": {
+   "bytes": 280058,
+   "client": "token",
+   "emails": [
+    "chantel.summers@wentzvillemo.gov",
+    "frank.martell@wentzvillemo.gov",
+    "linda.roth@wentzvillemo.gov",
+    "michael.hays@wentzvillemo.gov",
+    "michael.lovell@wentzvillemo.gov",
+    "nick.guccione@wentzvillemo.gov",
+    "robert.hussey@wentzvillemo.gov"
+   ],
+   "final": "https://www.wentzvillemo.gov/government/mayor-aldermen/",
+   "names": [
+    "Chantel Summers",
+    "Frank Martell",
+    "Linda Roth",
+    "Michael Hays",
+    "Michael Lovell",
+    "Nick Guccione",
+    "Robert Hussey"
+   ],
+   "phones": [
+    "6362425665",
+    "6364970524",
+    "6364972852",
+    "6366390039",
+    "6366390354",
+    "6366550931",
+    "6368566948"
+   ],
+   "read": "2026-11-28",
+   "sha256": "037f52e7c9633dd3c4695f07d787f202c6c69f60a0f068f93829324e6112cd35"
+  }
+ }
+}
