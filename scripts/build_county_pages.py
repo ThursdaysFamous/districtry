@@ -659,6 +659,28 @@ INSTANCES = [
                           "general election in the Maine Secretary of State's "
                           "results, dated to it, or the appointee a government "
                           "source names in their place"),
+    # MONTANA NAMES ELECTION WINNERS too, from the Secretary of State's results
+    # of the 2020, 2022 and 2024 generals (a seat filled on 3 November 2026 to
+    # finish a term names that winner), with each seat on the 2026 ballot for
+    # a full term marked as changing on 1 January 2027 (Adam's "names now" of
+    # 2026-11-30). Most counties elect every commissioner countywide; six
+    # elect by district, which the app does not draw, so every page opens the
+    # County layer. Butte-Silver Bow's council is named on the city card and
+    # has no page here. Anaconda-Deer Lodge's record names its own body.
+    dict(tag="mt", state="Montana", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Montana boards of county commissioners",
+         app_name="districtry Montana", app_url="https://districtry.com/mt/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("mt_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Montana Secretary of State's "
+                          "election results, dated to it"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5177,6 +5199,140 @@ def me_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+MT_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2020, 2022 or 2024, in the "
+           "Montana Secretary of State's election results, each dated to that "
+           "election; a seat filled on November 3, 2026, to finish a term names "
+           "the winner of that race. Election winners are not a list the county "
+           "keeps up to date: a commissioner who has left since, and anyone "
+           "appointed in their place, may not be shown.")
+MT_STANDFIRST = ("Who won each seat on the %(heading)s, from the Montana "
+                 "Secretary of State's election results.")
+MT_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Montana's election results.")
+MT_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Montana's official results,\nand this page dates "
+                 "each name to that election rather than claiming the seat is "
+                 "still held.")
+MT_RECORDS_URL = "https://electionresults.mt.gov/ResultsList.aspx"
+MT_NUMBER = {3: "three", 5: "five"}
+
+
+def mt_commissioners(inst):
+    """Montana: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, `elected` (countywide | byDistrict),
+    `elected2026`, `districts`, `ballot2026` (full-term seats on the 2026
+    ballot, or null where the state's 2026 results carry none of the county's
+    own races) and a `seats` list of {seat, name, election, party?, finish? |
+    finished?, changes?} (mt/scripts/build_mt_county_commissioners.py).
+
+    A seat whose term ends on December 31, 2026 says so beside its date; the
+    page closes with who votes for each seat and what changes in January."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "mt-county-commissioners.json")
+    doc = _read(path)
+    meta = doc.get("_source") or {}
+    asof = _mn_date(meta.get("read"))
+    spelling = meta.get("spelling") or {}
+    workbook = meta.get("workbook") or {}
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        full = (rec.get("county") or "").strip()
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("mt-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts = []
+        for seat in seats:
+            when = _mn_date(seat.get("election"))
+            if not when or not (seat.get("name") or "").strip():
+                problems.append("mt %s County %r names %r with no election date"
+                                % (name, seat.get("seat"), seat.get("name")))
+                continue
+            note = "Elected %s%s." % (when, ", to finish a term"
+                                      if seat.get("finish") or seat.get("finished") else "")
+            if seat.get("changes"):
+                note += " Term ends December 31, 2026."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            districts.append(district(seat.get("seat") or "Board seat", [member]))
+        if not _count_named(districts, []):
+            problems.append("mt %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        size = MT_NUMBER.get(len(seats), str(len(seats)))
+        if rec.get("elected") == "byDistrict":
+            closing = ["Each commissioner is elected by the voters of one district. "
+                       "This site has no map of the districts; the county's "
+                       "election office can say which district an address is in."]
+        elif rec.get("districts"):
+            closing = ["A commissioner must live in the district the seat is named "
+                       "for, but every commissioner is elected by the whole county, "
+                       "so all %s represent every address in it." % size]
+        else:
+            closing = ["Every commissioner is elected by the whole county, so all "
+                       "%s represent every address in it." % size]
+        if rec.get("elected2026") == "byDistrict":
+            closing.append("The race on the November 3, 2026, ballot was on the "
+                           "ballots of only part of the county, so the seat it fills "
+                           "answers to one district from January 2027.")
+        changing = rec.get("ballot2026")
+        if changing is None:
+            closing.append("The Secretary of State's results for the November 3, "
+                           "2026, election do not include this county's own races, "
+                           "so this page cannot say which seats change hands on "
+                           "January 1, 2027.")
+        elif changing:
+            one = changing == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for a "
+                           "full term %s office on January 1, 2027, in place of %s "
+                           "above whose term ends December 31, 2026. %s not named "
+                           "here until then."
+                           % ("" if one else "s", "takes" if one else "take",
+                              "the seat" if one else "each seat",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Montana Secretary of State's election results</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(MT_RECORDS_URL), esc(asof)))
+        if full in workbook:
+            book = workbook[full]
+            source_html += (' The %s, races are read from <a href="%s" rel="noopener" '
+                            'target="_blank">the precinct-by-precinct results</a> '
+                            "the Secretary of State publishes for that election, "
+                            "because the results site's page for this county did "
+                            "not load." % (esc(_mn_date(book.get("election")) or ""),
+                                           esc(book.get("url") or "")))
+        spelled = [s["name"] for s in seats if s.get("name") in spelling]
+        if spelled:
+            url = spelling[spelled[0]].get("url") or ""
+            source_html += (' The spelling of %s is the county\'s own, from <a href="%s" '
+                            'rel="noopener" target="_blank">its commissioners\' page</a>.'
+                            % (esc(" and ".join([", ".join(spelled[:-1]), spelled[-1]])
+                                   if len(spelled) > 1 else spelled[0]), esc(url)))
+        entry = {"districts": districts, "extras": [], "skipped": [],
+                 "slug": county_slug(name), "at_large": False,
+                 "source_file": path,
+                 "lede": esc(MT_LEDE), "standfirst": MT_STANDFIRST,
+                 "desc": MT_DESC, "disclaimer": MT_DISCLAIMER,
+                 "cta_note": ("Opens the map with the county layer on, whose "
+                              "card lists this board from the same records."),
+                 "source_html": source_html, "closing": closing}
+        if rec.get("body") == "County Commissioners":
+            # Anaconda-Deer Lodge, a consolidated city and county, by its own name
+            entry["heading"] = entry["page_title"] = "Anaconda-%s County Commissioners" % name
+        out[name] = entry
+    note = ("%d of Montana's 56 counties, every seat named from the state's "
+            "election results (Butte-Silver Bow's council is on the city card)" % len(out))
+    return out, problems, nameless, [path], note
+
+
 # Every adapter returns (counties, problems, nameless, paths_read, note):
 #   counties    {county name: record} — the pages to write.
 #   problems    anything that should fail the build, in words.
@@ -5210,6 +5366,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "nm_commissioners": nm_commissioners,
             "id_commissioners": id_commissioners,
             "me_commissioners": me_commissioners,
+            "mt_commissioners": mt_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

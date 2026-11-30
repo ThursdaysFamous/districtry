@@ -140,6 +140,9 @@ CONTACT_NOTE = {
     # appointees, each dated to their appointment where a notice gives it.
     "me": "with the general election in the state's results that named each "
           "one or the appointment that seated them, and no contact details yet",
+    # Montana's the same, from the Secretary of State's results site.
+    "mt": "with the general election in the state's results that named each "
+          "one, and no contact details yet",
 }
 DEFAULT_CONTACT_NOTE = "with whatever contact details that county publishes"
 # The unit each instance's per-county pages are one per, where it is not a

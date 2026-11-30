@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), **Conservation District** (`conservation-district`, 58 districts from the Department of Natural Resources and Conservation's map, naming each board's supervisors from its directory), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners but Butte-Silver Bow's from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), **Conservation District** (`conservation-district`, 58 districts from the Department of Natural Resources and Conservation's map, naming each board's supervisors from its directory), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -88,10 +88,20 @@ between them cover the state's land, and 97 secondary districts, which run the h
 ground as the elementary districts, so a reader there is in two districts at once. No school board member
 is named yet (gap `mt-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the office
-is empty. Each county is governed by an elected board of county commissioners and elects officers such
-as a clerk and recorder, a treasurer, a sheriff and a county attorney; Butte-Silver Bow and Anaconda-Deer
-Lodge are the exceptions above. Recorded as gap `mt-county-officials`.
+**THE COUNTY CARD NAMES EACH BOARD OF COUNTY COMMISSIONERS** (`mt-county-commissioners.json`, since
+2026-11-30, Adam's "names now"): 167 members in 55 counties, each the winner of the seat's most recent
+general election, 2020, 2022 or 2024 (6-year terms, MCA 7-4-2105), or of a 2026 race to finish a term,
+on the Secretary of State's results site, read by `mt/scripts/build_mt_county_commissioners.py`
+(Treasure County's 2024 races from that year's precinct workbook, because the site's page for it fails).
+Butte-Silver Bow's Council of Commissioners stays on the City Council District card. The builder measures
+who votes for each seat against the county's largest federal or statewide race: most counties elect every
+commissioner countywide (MCA 7-4-2104); Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt and
+Rosebud elect by district, which is not drawn (gap `mt-commission-district-maps`, with the State Library's
+district file as the lead), and Chouteau's 2026 seat answers to one district from January 2027. Glacier,
+Petroleum and Powder River's results name no lasting district, so their seats show as "Commissioner". The
+57 seats on the 3 November 2026 ballot for a full term change on 1 January 2027 and are marked; Meagher's
+and Roosevelt's 2026 results carry no county race. A winner who has left since, and an appointee, are not
+in any result: the card says so. The county's other officers are gap `mt-county-officials`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF EIGHT NATIONS AND NAMES NO COUNCIL YET** (`tribal-areas.json`,
 since 2026-11-13). The Census keeps seven reservations and seven trust lands in Montana, measured

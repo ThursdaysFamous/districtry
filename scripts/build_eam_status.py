@@ -4042,8 +4042,13 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("mt-senate", "mt-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's board of county commissioners but Butte-Silver Bow's
+        # (named on the City Council District card) is named on the County
+        # card, each member the winner of the seat's most recent general
+        # election on the Secretary of State's results site
+        # (mt/scripts/build_mt_county_commissioners.py, since 2026-11-30). Six
+        # counties elect by district, which is not drawn (gap
+        # mt-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena,

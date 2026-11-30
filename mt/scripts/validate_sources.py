@@ -114,6 +114,12 @@ PROVENANCE = [
         "note": "Each district's supervisors from the department's Conservation District Directory (a PDF, created 2026-02-27), read by mt/scripts/build_mt_conservation_boards.py, whose --watch reads the live PDF the way the build does and names each board whose seats changed (quarterly row in mt/WATCH.md, and a re-read in January after newly elected supervisors take office).",
     },
     {
+        "layer": "county",
+        "app_file": "mt-county-commissioners.json",
+        "source_url": "https://electionresults.mt.gov/ResultsList.aspx",
+        "note": "Every county's board of county commissioners except Butte-Silver Bow's, each member the winner of the seat's most recent general election, 2020, 2022 or 2024, from the Secretary of State's election results county by county (Treasure County's 2024 races from the state's 2024 precinct-by-precinct workbook, its county page answering with the site's error page), with the 3 November 2026 results marking the seats that change on 1 January 2027, read by mt/scripts/build_mt_county_commissioners.py (row in mt/WATCH.md for January 2027 and after each general election).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

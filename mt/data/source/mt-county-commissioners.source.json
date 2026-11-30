@@ -1,0 +1,5775 @@
+{
+ "record": {
+  "byDistrict": [
+   "Big Horn County",
+   "Blaine County",
+   "Deer Lodge County",
+   "Madison County",
+   "Roosevelt County",
+   "Rosebud County"
+  ],
+  "changing": 57,
+  "counties": 55,
+  "elections": {
+   "2020": "23b0294f8eae6a0236041dc463b8e353309f2ff12ea0cc5e23fcb8f9ab6647af",
+   "2022": "8aa1dcce83a92e172890cb533699049c456de40477a928caedb848f8ff4e1670",
+   "2024": "969a974cce65e48fa56b446a86272c3eb41aabf133cf87e772becc421e5c882e"
+  },
+  "finishing": 5,
+  "members": 167,
+  "read": "2026-11-30",
+  "shipped_sha256": "76345b9a970de45f1d1a51a3d639547247bce6c55a65b2ff27581f355ae20434",
+  "witness": "464a6efe0ead4479b21b254004e49a4ec2ddf8c08ed6aba8d68c6bbf6dd97dea"
+ },
+ "source": {
+  "elections": {
+   "2020": {
+    "Beaverhead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "C. THOMAS RICE",
+         "Republican",
+         4843
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Beaverhead County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 4843
+      }
+     ],
+     "everyVoter": 5665,
+     "local": true,
+     "sha256": "807ee9752fb3080ec657e80cf17e03ed14d46bcb74e9c31ca0aa8c9250a4fd14"
+    },
+    "Big Horn": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GEORGE REALBIRD III",
+         "",
+         1332
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 1332
+      }
+     ],
+     "everyVoter": 4794,
+     "local": true,
+     "sha256": "75c502152452368e04dd2ee235f893ace69e6ae43b6d5354b153c74362f465ac"
+    },
+    "Blaine": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DOLORES PLUMAGE",
+         "Democrat",
+         927
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 927
+      }
+     ],
+     "everyVoter": 3135,
+     "local": true,
+     "sha256": "fcd632443a4c9a78516bb770f479414961f40bcd3baa84d1c1be1310fab30325"
+    },
+    "Broadwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DEBI RANDOLPH",
+         "",
+         1918
+        ],
+        [
+         "ROSS S JOHNSON",
+         "",
+         1747
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Broadwater County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 3665
+      }
+     ],
+     "everyVoter": 4110,
+     "local": true,
+     "sha256": "2db0597953993fc697bacf9cc8c4e5e391c7cdfcc3394af23376f6ce1609ac05"
+    },
+    "Carbon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GORDON SIRRINE",
+         "",
+         2698
+        ],
+        [
+         "LEZA VARGAS",
+         "",
+         917
+        ],
+        [
+         "SCOTT MILLER",
+         "",
+         2968
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Carbon County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 6583
+      }
+     ],
+     "everyVoter": 7076,
+     "local": true,
+     "sha256": "8805d977967343299a3e96bfe0eb7dc10e825fdbfa5721f8fa95d8b98c57a905"
+    },
+    "Carter": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RODNEY TAUCK",
+         "Republican",
+         731
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Carter County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 731
+      }
+     ],
+     "everyVoter": 864,
+     "local": true,
+     "sha256": "a49e8d724809f7e58ec02cc6c5a6a4562dfe914698d8779882fc52657c2eabbc"
+    },
+    "Cascade": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JAMES L. LARSON (JIM)",
+         "Republican",
+         24161
+        ],
+        [
+         "JIM STONE",
+         "Democrat",
+         14192
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Cascade County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 38353
+      }
+     ],
+     "everyVoter": 40039,
+     "local": true,
+     "sha256": "894f78294f2a6e0fd75c59bb0dbcc7a958160c8b7f4328d78020144f67913fcb"
+    },
+    "Chouteau": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RICK DARLINGTON",
+         "Republican",
+         2495
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Chouteau County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 2495
+      }
+     ],
+     "everyVoter": 2992,
+     "local": true,
+     "sha256": "3db6f44ecb8ac4a7bae7875c1e84c74807fa3ffbdf47e0e2c9d792643cbb291d"
+    },
+    "Custer": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEVIN R. KRAUSZ",
+         "",
+         4912
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Custer County - COUNTY COMMISSIONER DISTRICT 3",
+       "total": 4912
+      }
+     ],
+     "everyVoter": 5869,
+     "local": true,
+     "sha256": "0b369184f51306ca9f18dc0be58589936e9255de508eadd2c3c9a1c0f26789d9"
+    },
+    "Daniels": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "L LEE HUMBERT",
+         "Republican",
+         595
+        ],
+        [
+         "CLIFFORD HAMES",
+         "Democrat",
+         404
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Daniels County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 999
+      }
+     ],
+     "everyVoter": 1030,
+     "local": true,
+     "sha256": "8ce010882eae57951fc16b31448e308892866ec0eacd9ecd5b2ab8fb8c69bb7a"
+    },
+    "Dawson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRAD S. MITCHELL",
+         "Republican",
+         2681
+        ],
+        [
+         "TERESEA OLSON",
+         "Independent",
+         2086
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Dawson County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 4767
+      }
+     ],
+     "everyVoter": 4826,
+     "local": true,
+     "sha256": "38bd512ae31f052b1c41a21c6c78d2a7a4508729653dc1a5a85ac00ade87d2a4"
+    },
+    "Deer Lodge": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TERRY VERMEIRE",
+         "",
+         1074
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 1074
+      },
+      {
+       "candidates": [
+        [
+         "STEVE M. GATES",
+         "",
+         674
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 674
+      },
+      {
+       "candidates": [
+        [
+         "KEVIN A. HART",
+         "",
+         572
+        ],
+        [
+         "MARY KAE ELDRIDGE",
+         "",
+         225
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 797
+      }
+     ],
+     "everyVoter": 4891,
+     "local": true,
+     "sha256": "3b85226acf619df40bf27f4cbf6c4a990d1d154d851be93430cc5e1781f50699"
+    },
+    "Fallon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEVIN J. BRAUN",
+         "Republican",
+         766
+        ],
+        [
+         "CHUCK LEE",
+         "Independent",
+         94
+        ],
+        [
+         "PETE J. RISING",
+         "Independent",
+         58
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Fallon County - COUNTY COMMISSIONER DISTRICT I",
+       "total": 918
+      }
+     ],
+     "everyVoter": 1576,
+     "local": true,
+     "sha256": "a9efc5d46e7180cb79c2087002a6274b454efb8997665d2efa0a4fa4c3f35e56"
+    },
+    "Fergus": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROSS BUTCHER",
+         "",
+         5220
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Fergus County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 5220
+      }
+     ],
+     "everyVoter": 6534,
+     "local": true,
+     "sha256": "8bc4108b95bbc9df2f29c09256fd9c5fd4ede2834d2942e55e5cd385205448f0"
+    },
+    "Flathead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRAD ABELL",
+         "Republican",
+         38309
+        ],
+        [
+         "KRISTEN LARSON",
+         "Democrat",
+         20281
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Flathead County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 58590
+      }
+     ],
+     "everyVoter": 60041,
+     "local": true,
+     "sha256": "3f97546a1b86364e754d99c4f74eb15fa9a91e4d0d102db58becad38a7fc53a1"
+    },
+    "Gallatin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CARTER ATKINSON",
+         "Republican",
+         30099
+        ],
+        [
+         "ZACH BROWN",
+         "Democrat",
+         37594
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Gallatin County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 67693
+      }
+     ],
+     "everyVoter": 71369,
+     "local": true,
+     "sha256": "6de8917438bf6de956aa8233d45089fe13e958fe09845cbf8d4a13c292d130c3"
+    },
+    "Garfield": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JERRY COLLINS",
+         "",
+         603
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Garfield County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 603
+      }
+     ],
+     "everyVoter": 813,
+     "local": true,
+     "sha256": "4ddf75e4318697322dcbac4c014701484f8c87ede0af2c456a03e420b5ffa021"
+    },
+    "Glacier": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRIAN GALLUP",
+         "Democrat",
+         2239
+        ],
+        [
+         "MARY JO BREMNER",
+         "Independent",
+         2829
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Glacier County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 5068
+      }
+     ],
+     "everyVoter": 5719,
+     "local": true,
+     "sha256": "8d500df017a726a4d31c9cb2332625dd2e2a6ef593f58d70060eb412ab0117f8"
+    },
+    "Golden Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "NORA ISABEL MELIUS",
+         "Democrat",
+         244
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Golden Valley County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 244
+      }
+     ],
+     "everyVoter": 504,
+     "local": true,
+     "sha256": "9363cf36537cff4c0a318f4c5c91871468b62d7031e8dfaff31b2d73804661be"
+    },
+    "Granite": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BLANCHE MCLURE",
+         "Republican",
+         1849
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Granite County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 1849
+      }
+     ],
+     "everyVoter": 2102,
+     "local": true,
+     "sha256": "72679b1adafeefd186319de76fb14c60aff7fcd0a80c3b25cb6b451d48377e12"
+    },
+    "Hill": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MARK L WICKS",
+         "Republican",
+         3382
+        ],
+        [
+         "JACOB \"JAKE\" STRISSEL",
+         "Democrat",
+         3595
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Hill County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 6977
+      }
+     ],
+     "everyVoter": 7223,
+     "local": true,
+     "sha256": "6dfc2bb42602aa72a64961a797f727bf7fe7d4e5951879fa3663a68588c6f20a"
+    },
+    "Jefferson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CORY KIRSCH",
+         "",
+         6684
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Jefferson County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 6684
+      }
+     ],
+     "everyVoter": 8173,
+     "local": true,
+     "sha256": "29f7c12f04e9ab606f6bac5fb5bbf7bdbfd522b1ddb4d08c96d834e1e11c6c8f"
+    },
+    "Judith Basin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JAMES D MOORE",
+         "",
+         1186
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Judith Basin County - COUNTY COMMISSIONER - DISTRICT 1",
+       "total": 1186
+      }
+     ],
+     "everyVoter": 1348,
+     "local": true,
+     "sha256": "6604e6207ca0a4d0c8feffd79a3a9ef851e6bdf2df495f58d472c1b6f9140c0a"
+    },
+    "Lake": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "WILLIAM \"BILL\" BARRON",
+         "Republican",
+         12455
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Lake County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 12455
+      }
+     ],
+     "everyVoter": 16628,
+     "local": true,
+     "sha256": "e7963287b093ea2a333f563b4444dc470b37f03d6906d59453b98bd0bbf7807f"
+    },
+    "Lewis and Clark": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MIKE FASBENDER",
+         "",
+         17950
+        ],
+        [
+         "TOM ROLFE",
+         "",
+         19977
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Lewis & Clark County - COUNTY COMMISSIONER DISTRICT #2",
+       "total": 37927
+      }
+     ],
+     "everyVoter": 42509,
+     "local": true,
+     "sha256": "94d229889c2e549f5d9c36b830d6910278fbb4387a3e57aa1258ceb9fb42e10c"
+    },
+    "Liberty": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MAUREEN \"MORB\" WICKS",
+         "Democrat",
+         831
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Liberty County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 831
+      }
+     ],
+     "everyVoter": 1088,
+     "local": true,
+     "sha256": "48b528b0d72f95a5b671c0b16d17651a22022674a89a6948a5f8fdc53d2966f4"
+    },
+    "Lincoln": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MARK L PECK",
+         "Republican",
+         10004
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COMMISSIONER DISTRICT NO. 1",
+       "total": 10004
+      }
+     ],
+     "everyVoter": 11747,
+     "local": true,
+     "sha256": "5bc693b843a1768a1c3c1b6b2646c3389b466b55aaf32edd8a21379c045b1dea"
+    },
+    "Madison": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN W ALLHANDS",
+         "",
+         1063
+        ],
+        [
+         "ELLIS THOMPSON",
+         "",
+         940
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 2003
+      }
+     ],
+     "everyVoter": 6118,
+     "local": true,
+     "sha256": "2008ec05eeca8cf0960757259c49cd3f5d82d5f32510446920008b6ed1fc28bb"
+    },
+    "McCone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ALAN K STEMPEL",
+         "Republican",
+         979
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "McCone County - COUNTY COMMISSIONER DISTRICT #2",
+       "total": 979
+      }
+     ],
+     "everyVoter": 1128,
+     "local": true,
+     "sha256": "eba1ede203cc5865431f764acaf1114ae12ba7829d1287607687108e5e8caf61"
+    },
+    "Meagher": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BEN HURWITZ",
+         "Republican",
+         880
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Meagher County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 880
+      }
+     ],
+     "everyVoter": 1118,
+     "local": true,
+     "sha256": "fbc07fe1cb440b37d903b0e006752821f1624a849a8df38ccde890bd2ed8a583"
+    },
+    "Mineral": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DUANE H SIMONS",
+         "Republican",
+         1259
+        ],
+        [
+         "JUDY STANG",
+         "Independent",
+         1154
+        ]
+       ],
+       "finish": false,
+       "seat": "West End District",
+       "title": "Mineral County - COUNTY COMMISSIONER WEST END DISTRICT",
+       "total": 2413
+      }
+     ],
+     "everyVoter": 2563,
+     "local": true,
+     "sha256": "be849fdb6ed4f872cc6c103d8e92adb09f0d72bbe68923da902535ab01a57e54"
+    },
+    "Missoula": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ALAN C. AULT",
+         "Republican",
+         27940
+        ],
+        [
+         "JUANITA VERO",
+         "Democrat",
+         40555
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Missoula County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 68495
+      }
+     ],
+     "everyVoter": 71797,
+     "local": true,
+     "sha256": "6037aea38ccdedbdaf85e87a23714590b9ddd409d3a3f6cb8020d912cb9b3528"
+    },
+    "Musselshell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROBERT S PANCRATZ",
+         "Republican",
+         1671
+        ],
+        [
+         "NICOLE M BORNER",
+         "Independent",
+         1109
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Musselshell County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 2780
+      },
+      {
+       "candidates": [
+        [
+         "MIKE GOFFENA",
+         "Republican",
+         2560
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 2560
+      },
+      {
+       "candidates": [
+        [
+         "MICHAEL TURLEY",
+         "Republican",
+         2499
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DISTRICT #3",
+       "total": 2499
+      }
+     ],
+     "everyVoter": 2881,
+     "local": true,
+     "sha256": "e3aa09b7f2212147b29a0f561049882d0e6f76983cd6a3730dc2a4f134b583b9"
+    },
+    "Park": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BILL BERG",
+         "",
+         5424
+        ],
+        [
+         "LUKE JERGENSON",
+         "",
+         5200
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Park County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 10624
+      },
+      {
+       "candidates": [
+        [
+         "CLINT TINSLEY",
+         "",
+         5574
+        ],
+        [
+         "T. PHILLIP BOWERS",
+         "",
+         4823
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Park County - COUNTY COMMISSIONER DISTRICT 3",
+       "total": 10397
+      }
+     ],
+     "everyVoter": 11607,
+     "local": true,
+     "sha256": "c7e65adf1b167077f1637dba0ddb07cf2ece73ad68f923557b2cffb9bcde1d2e"
+    },
+    "Petroleum": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAUL MCKENNA",
+         "",
+         184
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Petroleum County - COUNTY COMMISSIONER DISTRICT 3",
+       "total": 184
+      }
+     ],
+     "everyVoter": 351,
+     "local": true,
+     "sha256": "6374b8206248623e4b804f97b573e1028ea4b209a66d02ed686229b112ef7376"
+    },
+    "Phillips": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RICHARD DUNBAR",
+         "Republican",
+         2065
+        ]
+       ],
+       "finish": false,
+       "seat": "District C",
+       "title": "Phillips County - COUNTY COMMISSIONER DISTRICT C",
+       "total": 2065
+      }
+     ],
+     "everyVoter": 2382,
+     "local": true,
+     "sha256": "6b9332e10b649f95276b3de10c166d25a0629e58f48d7faba03dee9bba0eedb2"
+    },
+    "Pondera": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "THOMAS A. KUKA",
+         "Republican",
+         2638
+        ]
+       ],
+       "finish": false,
+       "seat": "Western District",
+       "title": "Pondera County - COUNTY COMMISSIONER WESTERN DISTRICT",
+       "total": 2638
+      }
+     ],
+     "everyVoter": 3005,
+     "local": true,
+     "sha256": "0a6bc5047000b1314fd1bdb8754a84b309ae8811d71bc8eaace3c050de1e5c0e"
+    },
+    "Powder River": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROD SCHAFFER",
+         "Republican",
+         492
+        ],
+        [
+         "JOHN W. OLSON",
+         "Independent",
+         603
+        ]
+       ],
+       "finish": false,
+       "seat": "At large",
+       "title": "Powder River County - COUNTY COMMISSIONER",
+       "total": 1095
+      }
+     ],
+     "everyVoter": 1138,
+     "local": true,
+     "sha256": "ea838d97bcca6e52b6dccc1031367d01253bb16d05862ced265f3ec4b821526d"
+    },
+    "Powell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN SAGER",
+         "Republican",
+         2761
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Powell County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 2761
+      }
+     ],
+     "everyVoter": 3187,
+     "local": true,
+     "sha256": "5cbab52dedb729f6d351d3d75175658f7407a61c19109a32308e05ce4286cb83"
+    },
+    "Prairie": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CHRISTINE W KELTNER",
+         "Republican",
+         595
+        ],
+        [
+         "JUDI CRAMER",
+         "Democrat",
+         118
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Prairie County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 713
+      }
+     ],
+     "everyVoter": 747,
+     "local": true,
+     "sha256": "c7fe3c76910304d9174f070db3f1dd5c3bfc045fce70978884497c9a2153459e"
+    },
+    "Ravalli": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN HULS",
+         "Republican",
+         23091
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "Ravalli County - COUNTY COMMISSIONER DISTRICT 2",
+       "total": 23091
+      }
+     ],
+     "everyVoter": 28574,
+     "local": true,
+     "sha256": "141c85715616c1a23dc97e50b8ef352106e555f4a0b149b208b4ed6c4a5c00e4"
+    },
+    "Richland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LOREN H. YOUNG",
+         "Republican",
+         5149
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Richland County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 5149
+      }
+     ],
+     "everyVoter": 5798,
+     "local": true,
+     "sha256": "df3ac83df01516b69fbbf6e09e0bdb0239bb07c4b378c147416726890bf5298b"
+    },
+    "Roosevelt": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GORDON OELKERS",
+         "",
+         1389
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 1389
+      }
+     ],
+     "everyVoter": 4033,
+     "local": true,
+     "sha256": "f502a365fdce355ac0a683a1634ddd39386196457714c6ee057f222f5b325b5f"
+    },
+    "Rosebud": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROBERT E. LEE",
+         "Republican",
+         1234
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 1234
+      }
+     ],
+     "everyVoter": 3774,
+     "local": true,
+     "sha256": "fcbdf73f138bf24bcd3561210d74e9b016ba1f0b263270353b3ace0d2258d0cb"
+    },
+    "Sanders": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "A. BEN \"TONY\" COX",
+         "",
+         3934
+        ],
+        [
+         "CHRISTOPHER STOUGH",
+         "",
+         3069
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Sanders County - COUNTY COMMISSIONER DISTRICT #3",
+       "total": 7003
+      }
+     ],
+     "everyVoter": 7622,
+     "local": true,
+     "sha256": "7fb91130288e931b063112dc0d01fcbb9abeb3690ec5261f631a7cbf3e861c77"
+    },
+    "Sheridan": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JON BOLSTAD",
+         "Republican",
+         1774
+        ]
+       ],
+       "finish": true,
+       "seat": "District 2",
+       "title": "Sheridan County - COUNTY COMMISSIONER DISTRICT 2 UNEXPIRED 2 YEAR TERM",
+       "total": 1774
+      },
+      {
+       "candidates": [
+        [
+         "DALE TLUSTOSCH",
+         "Republican",
+         649
+        ],
+        [
+         "CHRIS WESTERGARD",
+         "Independent",
+         906
+        ],
+        [
+         "DARIN (D.A.) MICHELS",
+         "Independent",
+         199
+        ],
+        [
+         "DONALD SEAL",
+         "Independent",
+         113
+        ],
+        [
+         "LANNY NORDHAGEN",
+         "Independent",
+         124
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Sheridan County - COUNTY COMMISSIONER DISTRICT 3",
+       "total": 1991
+      }
+     ],
+     "everyVoter": 2030,
+     "local": true,
+     "sha256": "1e97558d685111ce347ac1d83986129827a2a4d1fbf26288f3ee6a0d6e37d0c2"
+    },
+    "Silver Bow": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "HATTIE THATCHER",
+         "",
+         1067
+        ],
+        [
+         "MIKE MAESAR",
+         "",
+         482
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DIST # 3",
+       "total": 1549
+      },
+      {
+       "candidates": [
+        [
+         "JOHN M. SORICH",
+         "",
+         824
+        ],
+        [
+         "TERRY L. SCHULTZ",
+         "",
+         449
+        ]
+       ],
+       "finish": false,
+       "seat": "District 4",
+       "title": "COUNTY COMMISSIONER DIST # 4",
+       "total": 1273
+      },
+      {
+       "candidates": [
+        [
+         "DANIEL P. OLSEN",
+         "",
+         909
+        ],
+        [
+         "JUSTIN FORTUNE",
+         "",
+         1055
+        ]
+       ],
+       "finish": false,
+       "seat": "District 5",
+       "title": "COUNTY COMMISSIONER DIST #5",
+       "total": 1964
+      },
+      {
+       "candidates": [
+        [
+         "JAMES A. \"JIM\" FISHER",
+         "",
+         841
+        ],
+        [
+         "MARY BOOTH",
+         "",
+         505
+        ]
+       ],
+       "finish": false,
+       "seat": "District 6",
+       "title": "COUNTY COMMISSIONER DIST # 6",
+       "total": 1346
+      },
+      {
+       "candidates": [
+        [
+         "JOHN O. RIORDAN",
+         "",
+         622
+        ],
+        [
+         "NORMA DUFFY",
+         "",
+         517
+        ]
+       ],
+       "finish": false,
+       "seat": "District 8",
+       "title": "COUNTY COMMISSIONER DIST # 8",
+       "total": 1139
+      },
+      {
+       "candidates": [
+        [
+         "DAN CALLAHAN",
+         "",
+         1506
+        ]
+       ],
+       "finish": false,
+       "seat": "District 12",
+       "title": "COUNTY COMMISSIONER DIST #12",
+       "total": 1506
+      }
+     ],
+     "everyVoter": 18824,
+     "local": true,
+     "sha256": "bd32c69786e0d0b269786c5c9d4450cc7a4ad38c67f710e14f528b0767bce53f"
+    },
+    "Stillwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "STEVE RIVELAND",
+         "Republican",
+         5062
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Stillwater County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 5062
+      }
+     ],
+     "everyVoter": 5744,
+     "local": true,
+     "sha256": "df3fc4c680723bd2e23db926aa66118a3f3322fd9ffef4318a735bff7826382b"
+    },
+    "Sweet Grass": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MELANIE CAMERON ROE",
+         "Republican",
+         2263
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Sweet Grass County - COUNTY COMMISSIONER DIST #1",
+       "total": 2263
+      }
+     ],
+     "everyVoter": 2459,
+     "local": true,
+     "sha256": "345966a0ac7e1389c5257c8ae33baeb60648d80048892b3b18e95089af1d3a29"
+    },
+    "Teton": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "R.F. SAM CARLSON",
+         "Republican",
+         3005
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Teton County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 3005
+      }
+     ],
+     "everyVoter": 3706,
+     "local": true,
+     "sha256": "21f143a8e269d5fd0107af3f2257b89df3a977b7066e993a8d5f8b80ca9bb232"
+    },
+    "Toole": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TERRY TOMSHECK",
+         "Republican",
+         1850
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Toole County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 1850
+      }
+     ],
+     "everyVoter": 2123,
+     "local": true,
+     "sha256": "779594609960e6a4376d5c850f57999e1e3c1ca3355742a5a6b860279a6391e9"
+    },
+    "Treasure": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RUTH L BAKER",
+         "Republican",
+         261
+        ],
+        [
+         "MARK MANNING",
+         "Democrat",
+         195
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Treasure County - COUNTY COMMISSIONER DISTRICT # 1",
+       "total": 456
+      }
+     ],
+     "everyVoter": 464,
+     "local": true,
+     "sha256": "80844f64b8d3cb2629ec165e47bae4648f6ad020234ff87588066c4e879e3273"
+    },
+    "Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAUL TWETEN",
+         "",
+         3586
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Valley County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 3586
+      }
+     ],
+     "everyVoter": 4261,
+     "local": true,
+     "sha256": "d40f598bbf8265fc7a391e7218bd466ea61f113bc02cad4e509631c38248fdc0"
+    },
+    "Wheatland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JEFF SELL",
+         "Republican",
+         955
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Wheatland County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 955
+      }
+     ],
+     "everyVoter": 1068,
+     "local": true,
+     "sha256": "0f3a84c9b6a45f1cb93a8f2411b90d15f1dd954f8b8201a313366b2b8f6471e7"
+    },
+    "Wibaux": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "EDWARD J ANDERSON",
+         "Republican",
+         351
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Wibaux County - COUNTY COMMISSIONER DISTRICT 1",
+       "total": 351
+      }
+     ],
+     "everyVoter": 598,
+     "local": true,
+     "sha256": "e7f396c6b0b2b0933e10935a0b83003827929ed56c9b46dc89deca511031383b"
+    },
+    "Yellowstone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOHN OSTLUND",
+         "Republican",
+         52747
+        ],
+        [
+         "DARRYL S. WILSON",
+         "Democrat",
+         28437
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "Yellowstone County - COUNTY COMMISSIONER DISTRICT #1",
+       "total": 81184
+      }
+     ],
+     "everyVoter": 84109,
+     "local": true,
+     "sha256": "0d203589927021792156f752c84b0c90c43b74c375e07c7a5e52ac967e4f4ed6"
+    }
+   },
+   "2022": {
+    "Beaverhead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MICHAEL J. MCGINLEY",
+         "Republican",
+         3715
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 3715
+      }
+     ],
+     "everyVoter": 4527,
+     "local": true,
+     "sha256": "ae5ba1c4cb2c49bdde002ac12b9d4866b6103486ecd20637875b63892009af90"
+    },
+    "Big Horn": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LAWRENCE PETE BIGHAIR",
+         "",
+         445
+        ],
+        [
+         "SIDNEY \"CHIP\" FITZPATRICK",
+         "",
+         427
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 872
+      }
+     ],
+     "everyVoter": 3246,
+     "local": true,
+     "sha256": "1211ebb4ea8e1989c3d7e55b9b11aca4fcdd7f6e400258f32f7bd6acd3a96314"
+    },
+    "Blaine": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SHANE FOX",
+         "Republican",
+         747
+        ],
+        [
+         "TODD A JORGENSEN",
+         "Democrat",
+         148
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 895
+      }
+     ],
+     "everyVoter": 1855,
+     "local": true,
+     "sha256": "3a8f94dc0264a2ce6db4cfc4813a4c960369a00c850f73436863d1527adfe1c7"
+    },
+    "Broadwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LINDSEY RICHTMYER",
+         "",
+         1876
+        ],
+        [
+         "MICHAEL L. DELGER",
+         "",
+         1333
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 3209
+      }
+     ],
+     "everyVoter": 3430,
+     "local": true,
+     "sha256": "d16a2aee1dee56f6534003fb5a1817e9a8d992ccd4ec7f818fbf7e0550d1e93c"
+    },
+    "Carbon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SCOTT BLAIN",
+         "",
+         4667
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 4667
+      }
+     ],
+     "everyVoter": 5833,
+     "local": true,
+     "sha256": "66400aff42a5bab56554a7db0ebad743108eda102adedafb888a3b8254a331c3"
+    },
+    "Carter": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAMELA J CASTLEBERRY",
+         "Republican",
+         671
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 671
+      }
+     ],
+     "everyVoter": 759,
+     "local": true,
+     "sha256": "e78839c6b6e23335aa1d4d058f86857fdb031b9294048a165632c8d40c039a3b"
+    },
+    "Cascade": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOE BRIGGS",
+         "Republican",
+         20919
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 20919
+      },
+      {
+       "candidates": [
+        [
+         "RAE \"RAE\" GRULKOWSKI",
+         "Republican",
+         15812
+        ],
+        [
+         "DON RYAN",
+         "Democrat",
+         12728
+        ]
+       ],
+       "finish": true,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3 UNEXPIRED TERM",
+       "total": 28540
+      }
+     ],
+     "everyVoter": 29079,
+     "local": true,
+     "sha256": "334dfc3ce846879689ee4e1a2f53f8f0300fe5c791177a3da6f96985a8e6cff9"
+    },
+    "Chouteau": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CLAY RIEHL",
+         "Republican",
+         1845
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 1845
+      }
+     ],
+     "everyVoter": 2290,
+     "local": true,
+     "sha256": "d3c22f04224d7f8d1db0a663a15934f7c6fab159287fb4503910a3e9bfcece48"
+    },
+    "Custer": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DOUG J LEIDHOLT",
+         "",
+         2119
+        ],
+        [
+         "JASON STROUF",
+         "",
+         2318
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 4437
+      },
+      {
+       "candidates": [
+        [
+         "JASON B. TWITCHELL",
+         "",
+         2072
+        ],
+        [
+         "JEFF FAYCOSH",
+         "",
+         2247
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 4319
+      }
+     ],
+     "everyVoter": 4561,
+     "local": true,
+     "sha256": "ab1d4ba7800188e888fed974942d2b6b6742636dd91aa9a1040030d33b7adccf"
+    },
+    "Daniels": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GARY LINDER",
+         "Republican",
+         617
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 617
+      }
+     ],
+     "everyVoter": 761,
+     "local": true,
+     "sha256": "bbfe1e792e4914245415aa4c433f4727c739613e0271708b4584600d915f7d0c"
+    },
+    "Dawson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DENNIS ZANDER",
+         "Republican",
+         2831
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 2831
+      }
+     ],
+     "everyVoter": 3554,
+     "local": true,
+     "sha256": "6011f72e86735ea97d6c400acd5827c0847b976c0952561e92578cc9c8cb8c3a"
+    },
+    "Deer Lodge": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAUL SMITH",
+         "",
+         249
+        ],
+        [
+         "TOM GALLAGHER",
+         "",
+         317
+        ]
+       ],
+       "finish": false,
+       "seat": "District 4",
+       "title": "COUNTY COMMISSIONER DISTRICT 4",
+       "total": 566
+      },
+      {
+       "candidates": [
+        [
+         "MIKE HUOTTE",
+         "",
+         837
+        ]
+       ],
+       "finish": false,
+       "seat": "District 5",
+       "title": "COUNTY COMMISSIONER DISTRICT 5",
+       "total": 837
+      }
+     ],
+     "everyVoter": 3978,
+     "local": true,
+     "sha256": "67867addbc58443687eac9afdb5802c37999018daf6e72a2a2c3e5ab762df288"
+    },
+    "Fallon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROY ROST",
+         "Republican",
+         658
+        ],
+        [
+         "DEANNA HERBST",
+         "Independent",
+         577
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT II",
+       "total": 1235
+      }
+     ],
+     "everyVoter": 1241,
+     "local": true,
+     "sha256": "341e301184dab7743ded3d73c7cb53d07628671b6228939f795394c8f0eba2ff"
+    },
+    "Fergus": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JENNIFER SAUNDERS",
+         "",
+         2937
+        ],
+        [
+         "RICHARD W. VAUGHN",
+         "",
+         2268
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 5205
+      }
+     ],
+     "everyVoter": 5425,
+     "local": true,
+     "sha256": "ee4397cabd4ce62f433d57318566f0e87c37f4345b775d216f52ad030640e37d"
+    },
+    "Flathead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAMELA J. HOLMQUIST",
+         "Republican",
+         29008
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 29008
+      }
+     ],
+     "everyVoter": 47725,
+     "local": true,
+     "sha256": "22867a6f80a27f65121b478ea0a8d551ed975c98d5ec30ca0158ef95271ded3e"
+    },
+    "Gallatin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOE FLYNN",
+         "Republican",
+         24035
+        ],
+        [
+         "JENNIFER BOYER",
+         "Democrat",
+         27951
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 51986
+      }
+     ],
+     "everyVoter": 52845,
+     "local": true,
+     "sha256": "3a5fcde48ff1ad08663be92bbd84ea178fc4582fd73ce0eed643f687db1f1c5f"
+    },
+    "Garfield": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CARLA R MCWILLIAMS",
+         "",
+         417
+        ],
+        [
+         "STEPHANIE M SMOTHERMAN",
+         "",
+         247
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 664
+      }
+     ],
+     "everyVoter": 658,
+     "local": true,
+     "sha256": "d4c908fc37eddfcc00c80dbd261f19838e7359281e7604659eb007102408ab12"
+    },
+    "Glacier": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "VERNON 'NAPI' BILLEDEAUX",
+         "Democrat",
+         2492
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DIST #3",
+       "total": 2492
+      }
+     ],
+     "everyVoter": 3072,
+     "local": true,
+     "sha256": "2bfccd87553056598949c44b149914c7c4e92fb9dbe0f07ff0eba5b77aa4ef53"
+    },
+    "Golden Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEVIN WINETEER",
+         "Republican",
+         403
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 403
+      }
+     ],
+     "everyVoter": 446,
+     "local": true,
+     "sha256": "ba0d9aa868075b5f22db0f4386d8640028a52937383d3ec9f68cd8d91cf74431"
+    },
+    "Granite": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SCOTT C ADLER",
+         "Republican",
+         954
+        ],
+        [
+         "GAIL JUNE LEEPER",
+         "Independent",
+         794
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1748
+      }
+     ],
+     "everyVoter": 1782,
+     "local": true,
+     "sha256": "c2abcece2246a3c5640efd895bb9acd12ff939145998a3ba02c6259164223922"
+    },
+    "Hill": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DIANE MCLEAN",
+         "Republican",
+         1800
+        ],
+        [
+         "SHERI WILLIAMS",
+         "Democrat",
+         1935
+        ],
+        [
+         "LES ODEGARD",
+         "Independent",
+         1422
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 5157
+      }
+     ],
+     "everyVoter": 5141,
+     "local": true,
+     "sha256": "76f2473178f394940bf62d7b0e3d7ab2edbf2b885b9d08ea49f68ea89646c9ea"
+    },
+    "Jefferson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN HAGERTY",
+         "",
+         4034
+        ],
+        [
+         "MARY JANACARO HENSLEIGH",
+         "",
+         1799
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 5833
+      }
+     ],
+     "everyVoter": 6479,
+     "local": true,
+     "sha256": "1aed19c80b2bd32164a601d982371cc0e2601359bece148725aecc992624e6bb"
+    },
+    "Judith Basin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DON HAJENGA",
+         "",
+         921
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER - DISTRICT 2",
+       "total": 921
+      }
+     ],
+     "everyVoter": 1094,
+     "local": true,
+     "sha256": "b83f5d3dae7b15d91454ddc092aee130fbdea0b8ad0f979d6fdd9de3b144e67b"
+    },
+    "Lake": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "STEPHEN STANLEY",
+         "Republican",
+         9116
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 9116
+      }
+     ],
+     "everyVoter": 13318,
+     "local": true,
+     "sha256": "059ebe2e6f575602c5bd91abc2e598cf00464ae29d4134f01781a1151280a767"
+    },
+    "Lewis and Clark": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CANDACE PAYNE",
+         "",
+         16515
+        ],
+        [
+         "CURT DALLAS",
+         "",
+         13968
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 30483
+      }
+     ],
+     "everyVoter": 33323,
+     "local": true,
+     "sha256": "080117c5f1d510ed518ddd59c94bcb2c634ec1938da4a02cfe83bb436119a660"
+    },
+    "Liberty": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JUSTIN M WICKUM",
+         "Republican",
+         699
+        ],
+        [
+         "SHANE GAGNON",
+         "Democrat",
+         222
+        ]
+       ],
+       "finish": true,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1 - UNEXPIRED TERM",
+       "total": 921
+      },
+      {
+       "candidates": [
+        [
+         "JOETTE WOODS",
+         "Republican",
+         802
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 802
+      }
+     ],
+     "everyVoter": 917,
+     "local": true,
+     "sha256": "d3a759b6227fd1baebe6896dc349237456837616f58f333bee4da2fbaba754a3"
+    },
+    "Lincoln": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRENT TESKE",
+         "Republican",
+         6980
+        ]
+       ],
+       "finish": true,
+       "seat": "District 1",
+       "title": "COMMISSIONER DISTRICT 1 UNEXPIRED TERM",
+       "total": 6980
+      },
+      {
+       "candidates": [
+        [
+         "JIM C. HAMMONS",
+         "Republican",
+         7521
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 7521
+      }
+     ],
+     "everyVoter": 9333,
+     "local": true,
+     "sha256": "b68685b7edbe4d4f1bb5cb76d977c19184bde6e73593a71725dc3f8180bf18d5"
+    },
+    "Madison": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "HEIDI L WOODS",
+         "",
+         482
+        ],
+        [
+         "RONALD E NYE",
+         "",
+         687
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COMMISSIONER DIST #2",
+       "total": 1169
+      },
+      {
+       "candidates": [
+        [
+         "BILL TODD",
+         "",
+         687
+        ],
+        [
+         "BRIAN S CONKLIN",
+         "",
+         617
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DIST # 3",
+       "total": 1304
+      }
+     ],
+     "everyVoter": 5031,
+     "local": true,
+     "sha256": "c2ce2452117d0d2cd4d1c93078e9a8263fd53a7da41b1a5221e325b18ac9ecb1"
+    },
+    "McCone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LONNY R JENSEN",
+         "Republican",
+         872
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 872
+      }
+     ],
+     "everyVoter": 927,
+     "local": true,
+     "sha256": "a0d719cc2511ee96af61968319ed0c80bde5a6f99f4340237d97a9ea6072b589"
+    },
+    "Meagher": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ERROL GALT",
+         "Republican",
+         792
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 792
+      }
+     ],
+     "everyVoter": 913,
+     "local": true,
+     "sha256": "da58abd8cfae01f3760a1040514186a8229bd036d5f6a9066067359909b84ec5"
+    },
+    "Mineral": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROMAN ZYLAWY",
+         "Republican",
+         1710
+        ]
+       ],
+       "finish": false,
+       "seat": "East End District",
+       "title": "COUNTY COMMISSIONER EAST END DISTRICT",
+       "total": 1710
+      }
+     ],
+     "everyVoter": 2184,
+     "local": true,
+     "sha256": "20ff07ba985115349b114f4627713d83ae26f581e8396c037aec90936612ba50"
+    },
+    "Missoula": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KIM CHAMBERS",
+         "Republican",
+         22929
+        ],
+        [
+         "DAVE STROHMAIER",
+         "Democrat",
+         32717
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 55646
+      }
+     ],
+     "everyVoter": 56540,
+     "local": true,
+     "sha256": "08319efba59ba5bdfc73c61648c13b9a5c760f30fcb4dabe5f27bc946e47fbb0"
+    },
+    "Musselshell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MIKE GOFFENA",
+         "Republican",
+         2010
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 2010
+      }
+     ],
+     "everyVoter": 2259,
+     "local": true,
+     "sha256": "d4f79afa8373c63d94fc330738e06a45abc7652f0f4e9696e9689fbda449b807"
+    },
+    "Park": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MICHAEL STORY",
+         "",
+         4589
+        ],
+        [
+         "STEVE CALDWELL",
+         "",
+         3797
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 8386
+      }
+     ],
+     "everyVoter": 9017,
+     "local": true,
+     "sha256": "4ffd47b9639dc6ba1bb01b170e2d07c36b02107285a69343adde21cec156820a"
+    },
+    "Petroleum": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CRAIG IVERSON",
+         "",
+         255
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 255
+      }
+     ],
+     "everyVoter": 289,
+     "local": true,
+     "sha256": "4a8c6540b286df33b6c0cc745fd50679e07ae3dda7f2298c0531e54f1f7ffe08"
+    },
+    "Phillips": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOHN F. CARNAHAN",
+         "Republican",
+         1516
+        ]
+       ],
+       "finish": false,
+       "seat": "District A",
+       "title": "COUNTY COMMISSIONER DISTRICT A",
+       "total": 1516
+      }
+     ],
+     "everyVoter": 1755,
+     "local": true,
+     "sha256": "b7b1b09e7a75307ec744137274de78c4809279cec94eb6d841dca6ccda662ea8"
+    },
+    "Pondera": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ZANE DRISHINSKI",
+         "Republican",
+         1777
+        ]
+       ],
+       "finish": false,
+       "seat": "Central District",
+       "title": "COUNTY COMMISSIONER CENTRAL DISTRICT",
+       "total": 1777
+      }
+     ],
+     "everyVoter": 1606,
+     "local": true,
+     "sha256": "6e6a46b5c15f18a6bee4c10442da917b28b0f699a3ff81784673d5d093d72fe0"
+    },
+    "Powder River": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LORI FORTNER",
+         "Republican",
+         818
+        ]
+       ],
+       "finish": false,
+       "seat": "At large",
+       "title": "COUNTY COMMISSIONER",
+       "total": 818
+      }
+     ],
+     "everyVoter": 899,
+     "local": true,
+     "sha256": "6f40c3b9f3e12c5678fce7184cc7d4eee2f3c062f99a347a84f35a127b10fbcc"
+    },
+    "Powell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RALPH E. (REM) MANNIX JR.",
+         "Republican",
+         2132
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 2132
+      }
+     ],
+     "everyVoter": 2573,
+     "local": true,
+     "sha256": "be7f2952e67daea1aeb6de3276030c1ecdc73a2360485960eea13c31e6417aba"
+    },
+    "Prairie": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DENNIS TESKE",
+         "Republican",
+         399
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 399
+      }
+     ],
+     "everyVoter": 609,
+     "local": true,
+     "sha256": "ab17ae25c5f36f8ec559621f579d2f8dd0e12fc3c5217d8fdce34dcbb9e39f57"
+    },
+    "Ravalli": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GREG CHILCOTT",
+         "Republican",
+         18326
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 18326
+      },
+      {
+       "candidates": [
+        [
+         "JEFF BURROWS",
+         "Republican",
+         16505
+        ],
+        [
+         "MARLIN OSTRANDER SR",
+         "Libertarian",
+         5044
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 21549
+      }
+     ],
+     "everyVoter": 23567,
+     "local": true,
+     "sha256": "0039296fe12a4166aecaf6f08c615ce1b3b668afe338af7da9cdc478ea2d3e39"
+    },
+    "Richland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SHANE GORDER",
+         "Republican",
+         3061
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 3061
+      }
+     ],
+     "everyVoter": 3754,
+     "local": true,
+     "sha256": "a73827c8fe6486166f76a633634b25e23c5917b67ea29c95b289031c887fda8a"
+    },
+    "Roosevelt": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEN E. HENTGES",
+         "",
+         318
+        ],
+        [
+         "ROBERT D. TOAVS",
+         "",
+         383
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 701
+      }
+     ],
+     "everyVoter": 2578,
+     "local": true,
+     "sha256": "491ff8cb66002f9292a0868e08e3b4d7a95463f215e58362730c373d1fd6f27d"
+    },
+    "Rosebud": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SCOTT HEIN",
+         "Republican",
+         789
+        ],
+        [
+         "DOUG MARTENS",
+         "Democrat",
+         313
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1102
+      }
+     ],
+     "everyVoter": 2706,
+     "local": true,
+     "sha256": "db8d434fe69bda16ec0cb6d01f11c407b42d899799099c18129d9e8f7421da8b"
+    },
+    "Sanders": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOHN HOLLAND",
+         "",
+         3383
+        ],
+        [
+         "MAHLON LEE",
+         "",
+         2834
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 6217
+      },
+      {
+       "candidates": [
+        [
+         "ADAM BACHE",
+         "",
+         2518
+        ],
+        [
+         "DAN ROWAN",
+         "",
+         3695
+        ]
+       ],
+       "finish": true,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1 - 2 YEAR UNEXPIRED TERM",
+       "total": 6213
+      }
+     ],
+     "everyVoter": 6624,
+     "local": true,
+     "sha256": "05199e92ee04827f4b279c8e98e7a643ff8a62a8d7212c2dd2d02da1ae8bfbc4"
+    },
+    "Sheridan": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JON BOLSTAD",
+         "Republican",
+         1199
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1199
+      }
+     ],
+     "everyVoter": 1611,
+     "local": true,
+     "sha256": "f009853e2351cfd19e189e4cfb54911d4d95e5d2ceb50429dae9126e8c0eab9c"
+    },
+    "Silver Bow": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SHAWN FREDRICKSON",
+         "",
+         1288
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COMMISSIONER DIST. #1",
+       "total": 1288
+      },
+      {
+       "candidates": [
+        [
+         "MICHELE SHEA",
+         "",
+         1198
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COMMISSIONER DIST. #2",
+       "total": 1198
+      },
+      {
+       "candidates": [
+        [
+         "JOSHUA F. O'NEILL",
+         "",
+         821
+        ]
+       ],
+       "finish": false,
+       "seat": "District 7",
+       "title": "COMMISSIONER DIST. #7",
+       "total": 821
+      },
+      {
+       "candidates": [
+        [
+         "ERIC A. MANKINS",
+         "",
+         989
+        ]
+       ],
+       "finish": false,
+       "seat": "District 9",
+       "title": "COMMISSIONER DIST. #9",
+       "total": 989
+      },
+      {
+       "candidates": [
+        [
+         "BRIAN MCGREGOR",
+         "",
+         252
+        ],
+        [
+         "WILLIAM O. BILL ANDERSEN",
+         "",
+         284
+        ]
+       ],
+       "finish": false,
+       "seat": "District 10",
+       "title": "COMMISSIONER DIST. #10",
+       "total": 536
+      },
+      {
+       "candidates": [
+        [
+         "JEFFREY (NATE) WATSON",
+         "",
+         393
+        ],
+        [
+         "TOMMY WALKER",
+         "",
+         469
+        ]
+       ],
+       "finish": false,
+       "seat": "District 11",
+       "title": "COMMISSIONER DIST. #11",
+       "total": 862
+      }
+     ],
+     "everyVoter": 14147,
+     "local": true,
+     "sha256": "bd45681cc380839700e30541d66c6fea29e46e293d346768eeae50dbc971a750"
+    },
+    "Stillwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JEFF RUFFATTO",
+         "Republican",
+         3831
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 3831
+      }
+     ],
+     "everyVoter": 4528,
+     "local": true,
+     "sha256": "27f3c65b5c2b29580a5788778c5689bb62ebb24e28a1eb2a6e9d73d8c5acac2a"
+    },
+    "Sweet Grass": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "WILLIAM WALLACE",
+         "Republican",
+         1554
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1554
+      }
+     ],
+     "everyVoter": 1861,
+     "local": true,
+     "sha256": "45893e2530388578a943db3f03b18c4efdda212c8e1d5ce774baf189d22d5c5a"
+    },
+    "Teton": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOE DELLWO",
+         "",
+         1632
+        ],
+        [
+         "RHEA BRUTOSKY",
+         "",
+         1175
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 2807
+      }
+     ],
+     "everyVoter": 2910,
+     "local": true,
+     "sha256": "ffdf91583009121cba82ed7dac5f760eb38b74ee993e6ad1346bce40b00ab165"
+    },
+    "Toole": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MARY ANN HARWOOD",
+         "Republican",
+         1489
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1489
+      },
+      {
+       "candidates": [
+        [
+         "TERRY KIMMET",
+         "Republican",
+         1460
+        ]
+       ],
+       "finish": true,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3 UNEXPIRED TERM",
+       "total": 1460
+      }
+     ],
+     "everyVoter": 1657,
+     "local": true,
+     "sha256": "d01691634be21bcf222a508403dc7f3731983a4208e1d8099a2b91440b83c0a8"
+    },
+    "Treasure": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MARLO MOEHR",
+         "Republican",
+         365
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT # 2",
+       "total": 365
+      }
+     ],
+     "everyVoter": 422,
+     "local": true,
+     "sha256": "2424556e64e0f0d974ff1029fb15ec5bfcf2a0e3ee0ab90416af72fae141e671"
+    },
+    "Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JERRY J DAVENPORT",
+         "",
+         1531
+        ],
+        [
+         "JOHN FAHLGREN",
+         "",
+         1568
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 3099
+      }
+     ],
+     "everyVoter": 3220,
+     "local": true,
+     "sha256": "a70fe4cc4fca9dad4662361cc49aed4f8e8d486c58ef41d7fff461d11ef093ad"
+    },
+    "Wheatland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LARRY BERG",
+         "Republican",
+         771
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 771
+      }
+     ],
+     "everyVoter": 841,
+     "local": true,
+     "sha256": "6d4a44de11b5583808c29139d34639b4c54b4f8bf2d510adad73275c45b97128"
+    },
+    "Wibaux": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DARIN MISKE",
+         "Republican",
+         412
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 412
+      }
+     ],
+     "everyVoter": 439,
+     "local": true,
+     "sha256": "8ebe30db50dd0dd281cd8c1ac665ed47048da399eba838acba48a1693147532d"
+    },
+    "Yellowstone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MARK MORSE",
+         "Republican",
+         44246
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 44246
+      }
+     ],
+     "everyVoter": 60779,
+     "local": true,
+     "sha256": "48ff5add1a38dd0603c7153a98ed599a33a57f30647bcc3f0d9977921afd619c"
+    }
+   },
+   "2024": {
+    "Beaverhead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOHN H JACKSON",
+         "Republican",
+         4718
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 4718
+      }
+     ],
+     "everyVoter": 5841,
+     "local": true,
+     "sha256": "4834ce47208f0ea88e48ae533a73e6e8e22e4fc9bcfa938477badfc31485a60c"
+    },
+    "Big Horn": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ELLIS MURDOCK",
+         "Non-Partisan",
+         657
+        ],
+        [
+         "LARRY VANDERSLOOT",
+         "Non-Partisan",
+         839
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 1496
+      }
+     ],
+     "everyVoter": 4470,
+     "local": true,
+     "sha256": "76b7573b8738f31d785e6d90f01aea9e8359b73f58cc27ca317ac0bec23d98ae"
+    },
+    "Blaine": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MILES G. HUTTON",
+         "Republican",
+         699
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 699
+      }
+     ],
+     "everyVoter": 3057,
+     "local": true,
+     "sha256": "787fde2c0357f9febff9bde7d8463cfbd2306e2c70eb5924e3dfdb3bc0e6b8a2"
+    },
+    "Broadwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DARREL FOLKVORD",
+         "Non-Partisan",
+         1937
+        ],
+        [
+         "JESSE SWENSON",
+         "Non-Partisan",
+         2392
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DISTRICT 3",
+       "total": 4329
+      }
+     ],
+     "everyVoter": 4842,
+     "local": true,
+     "sha256": "3ac36ebdeeea90dfac848c788f0065b64439b409ab4f55e4abd4ffcd59c85f01"
+    },
+    "Carbon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BILL E BULLOCK",
+         "Non-Partisan",
+         4655
+        ],
+        [
+         "NORMA J SHULTZ",
+         "Non-Partisan",
+         2024
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER #3",
+       "total": 6679
+      }
+     ],
+     "everyVoter": 7388,
+     "local": true,
+     "sha256": "d37117ab90f0b1f379d6a936d317b2d3fe2fe1afd0f3e5048d21116c3a1620b1"
+    },
+    "Carter": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN DINSTEL",
+         "Republican",
+         751
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 751
+      }
+     ],
+     "everyVoter": 854,
+     "local": true,
+     "sha256": "46ef045b0b95be620b9f2624aa2488186019e455d8fbdd00f2a5ad205032fce6"
+    },
+    "Cascade": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ERIC HINEBAUCH",
+         "Republican",
+         20858
+        ],
+        [
+         "DON RYAN",
+         "Democrat",
+         13940
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 34798
+      }
+     ],
+     "everyVoter": 37877,
+     "local": true,
+     "sha256": "c9a2f04468487fa9a4eb6af5f1377b2e7bc6840366857fd0124b79514500744c"
+    },
+    "Chouteau": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROBERT PASHA",
+         "Republican",
+         2351
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 2351
+      }
+     ],
+     "everyVoter": 2961,
+     "local": true,
+     "sha256": "907d3f90aa0a0a8e3eb1c3243be4df3b0a5fc7a256354e976190e950e81844d7"
+    },
+    "Custer": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEVIN R KRAUSZ",
+         "Non-Partisan",
+         4850
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 4850
+      }
+     ],
+     "everyVoter": 5820,
+     "local": true,
+     "sha256": "6a76cbbc6ff9a45a2307a4a7d643db0842cad39b48a58254fc363eab9cf13b7f"
+    },
+    "Daniels": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TAMMI FLADAGER",
+         "Republican",
+         792
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 792
+      }
+     ],
+     "everyVoter": 954,
+     "local": true,
+     "sha256": "d5384d756277e8b2e8f107fd665aa422508038ad774b2a0328f356bb1fbe1c16"
+    },
+    "Dawson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOE SHARBONO",
+         "Republican",
+         3934
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 3934
+      }
+     ],
+     "everyVoter": 4653,
+     "local": true,
+     "sha256": "1b1e013681d5dc4c47c4cac6516b06f184b7febe8a1a417876e9ee9d3b6c75ee"
+    },
+    "Deer Lodge": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MICHAEL \"MIKE\" BEAUSOLEIL",
+         "Non-Partisan",
+         933
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT 1",
+       "total": 933
+      },
+      {
+       "candidates": [
+        [
+         "STEVE M. GATES",
+         "Non-Partisan",
+         676
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 676
+      },
+      {
+       "candidates": [
+        [
+         "DAVID GALLE",
+         "Non-Partisan",
+         301
+        ],
+        [
+         "KEVIN A. HART",
+         "Non-Partisan",
+         478
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 779
+      },
+      {
+       "candidates": [
+        [
+         "EDWARD G. BEAUDETTE",
+         "Non-Partisan",
+         672
+        ],
+        [
+         "CON MALEE",
+         "Non-Partisan",
+         528
+        ]
+       ],
+       "finish": true,
+       "seat": "District 5",
+       "title": "COUNTY COMMISSIONER DISTRICT 5 UNEXPIRED TERM",
+       "total": 1200
+      }
+     ],
+     "everyVoter": 4910,
+     "local": true,
+     "sha256": "e06e6ac8c12c0eaf011898764453c23bd7b33a97dc67a602d68600365cafe4c5"
+    },
+    "Fallon": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MANDI VARNER",
+         "Republican",
+         1261
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT III",
+       "total": 1261
+      }
+     ],
+     "everyVoter": 1507,
+     "local": true,
+     "sha256": "cf36b1ba879d1eb54ae6de2932bef2e0c5c299f8f24600dae2b4705b38774995"
+    },
+    "Fergus": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KEN SHAVER",
+         "Non-Partisan",
+         2146
+        ],
+        [
+         "TRAVIS WILLSON",
+         "Non-Partisan",
+         3620
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 5766
+      }
+     ],
+     "everyVoter": 6763,
+     "local": true,
+     "sha256": "ffa61622187d396f2b94ab16e4e703905f9831e14e21ea0e88b14885b8936312"
+    },
+    "Flathead": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RANDY BRODEHL",
+         "Republican",
+         40721
+        ],
+        [
+         "JAMES LOCKWOOD",
+         "Democrat",
+         19767
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 60488
+      }
+     ],
+     "everyVoter": 63542,
+     "local": true,
+     "sha256": "8fe711933ffcdd573dfecfcf1ea1fe7651cb2e18b15c522cf90be1026f7529fd"
+    },
+    "Gallatin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAVID DICKEY",
+         "Republican",
+         30703
+        ],
+        [
+         "SCOTT MACFARLANE",
+         "Democrat",
+         34843
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 65546
+      }
+     ],
+     "everyVoter": 70555,
+     "local": true,
+     "sha256": "5c4f4d91a9d9a7599815c2fcccecfbec8bd529daae718059c3792662c3abe279"
+    },
+    "Garfield": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KELLY WITT",
+         "Non-Partisan",
+         573
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 573
+      }
+     ],
+     "everyVoter": 800,
+     "local": true,
+     "sha256": "273d04146d97bf259265f60f3cdaf766574737ddf895a36b28e61e55b24a6b33"
+    },
+    "Glacier": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SAM BIRD III",
+         "Democrat",
+         4187
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 4187
+      }
+     ],
+     "everyVoter": 5134,
+     "local": true,
+     "sha256": "f5c0414838f5cc891666479d6d758b42769f8f809a65b9d48c8cc709460dfa03"
+    },
+    "Golden Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ANTHONY \"TONY\" SCHAFF",
+         "Republican",
+         468
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 468
+      }
+     ],
+     "everyVoter": 520,
+     "local": true,
+     "sha256": "6c67c998c70662c51b27d41308a9d9ac79ebff0f69aa507533c11b82e60748b5"
+    },
+    "Granite": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "PAUL KULASKI",
+         "Republican",
+         1323
+        ],
+        [
+         "DAN VILLA",
+         "Independent",
+         755
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 2078
+      }
+     ],
+     "everyVoter": 2185,
+     "local": true,
+     "sha256": "5edeea822ad7dd17e41bfbe98cfae5db4a92098bbc0a375f97910b5a668ca2cb"
+    },
+    "Hill": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BILL LANIER",
+         "Democrat",
+         3673
+        ],
+        [
+         "SAMUEL AYRES",
+         "Libertarian",
+         2489
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 6162
+      }
+     ],
+     "everyVoter": 6832,
+     "local": true,
+     "sha256": "5fb7d2c63b4522013fa19e7f3cbfff1dd91ff9bb3e3431f6a768b5ddec555920"
+    },
+    "Jefferson": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CRAIG DOOLITTLE",
+         "Non-Partisan",
+         6576
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 6576
+      }
+     ],
+     "everyVoter": 8353,
+     "local": true,
+     "sha256": "e06e3f4ac925680717abce608ec8cf8bb83506727db2198f6b81115d0525470e"
+    },
+    "Judith Basin": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "CODY MCDONALD",
+         "Non-Partisan",
+         812
+        ],
+        [
+         "JAMES STEVENSON",
+         "Non-Partisan",
+         449
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER - DISTRICT 3",
+       "total": 1261
+      }
+     ],
+     "everyVoter": 1360,
+     "local": true,
+     "sha256": "e20d27b0200900249368bbc541fecf92f49712ef27faf9c0c244a7d9564ba2b8"
+    },
+    "Lake": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "GALE L. DECKER",
+         "Republican",
+         11894
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 11894
+      }
+     ],
+     "everyVoter": 16993,
+     "local": true,
+     "sha256": "7c33a3dfe8e35a0a7ba180e41afe9241ba7c89a0c3e86c470cffc775d2475c9c"
+    },
+    "Lewis and Clark": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOE DOOLING",
+         "Non-Partisan",
+         14546
+        ],
+        [
+         "ANDY HUNTHAUSEN",
+         "Non-Partisan",
+         23982
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 38528
+      }
+     ],
+     "everyVoter": 42389,
+     "local": true,
+     "sha256": "5cf7c00bf96fccc6b033c6b49e6ebbbbe0a2fe4ad3065889da34800897b094d3"
+    },
+    "Liberty": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LARRY HENDRICKSON",
+         "Republican",
+         651
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 651
+      }
+     ],
+     "everyVoter": 1002,
+     "local": true,
+     "sha256": "ea3464211a74a448a961482b50647bb2459b32763272788b315bba305b5d7a69"
+    },
+    "Lincoln": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "NOEL DURAM",
+         "Republican",
+         7638
+        ],
+        [
+         "DOUG DAVIES",
+         "Democrat",
+         1563
+        ],
+        [
+         "BRIAN PHILLIPS",
+         "Independent",
+         2272
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DISTRICT 3",
+       "total": 11473
+      }
+     ],
+     "everyVoter": 11819,
+     "local": true,
+     "sha256": "79f4ecce25004999aba4bd031c684fa86f47a7859b67fc54f8e942f6eb6f42c0"
+    },
+    "Madison": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DUKE GILMAN",
+         "Non-Partisan",
+         1719
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COMMISSIONER DISTRICT 1",
+       "total": 1719
+      }
+     ],
+     "everyVoter": 6514,
+     "local": true,
+     "sha256": "009e335ef4220ec9ada2a6bf0f79f1f557e1f3b9677fdf30e8a634e3f7799c15"
+    },
+    "McCone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TY R TAYLOR",
+         "Republican",
+         956
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 956
+      }
+     ],
+     "everyVoter": 1085,
+     "local": true,
+     "sha256": "c5f7ea906fee234d04346484d67e7192bcc38390a209eba8cd035e76669cc25d"
+    },
+    "Meagher": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROD BREWER",
+         "Republican",
+         1047
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 1047
+      }
+     ],
+     "everyVoter": 1180,
+     "local": true,
+     "sha256": "c5fda9620ca88497cac23b76267ea20ecafa882797d04b147c1239abfce9fca4"
+    },
+    "Mineral": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SHAWN SMALLEY",
+         "Republican",
+         2217
+        ]
+       ],
+       "finish": false,
+       "seat": "Central District",
+       "title": "COUNTY COMMISSIONER CENTRAL DISTRICT",
+       "total": 2217
+      }
+     ],
+     "everyVoter": 2849,
+     "local": true,
+     "sha256": "99f37c27f70c09637b08d0de2baff6a37cc2ed203ba474b803c3199296b37ba2"
+    },
+    "Missoula": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "KRIS CULDICE",
+         "Republican",
+         28322
+        ],
+        [
+         "JOSH SLOTNICK",
+         "Democrat",
+         41273
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DISTRICT 3",
+       "total": 69595
+      }
+     ],
+     "everyVoter": 73372,
+     "local": true,
+     "sha256": "296869e1d5fb56daf5fe879e7db7dd96d5fee040bffe9bb1071c805fade44b21"
+    },
+    "Musselshell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MICHAEL \"MIKE\" TURLEY",
+         "Republican",
+         2557
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 2557
+      }
+     ],
+     "everyVoter": 3012,
+     "local": true,
+     "sha256": "f7ebcfa5f46a5eefcad520a35bc1378c52c81f65498229bbd8eb145f02c25da3"
+    },
+    "Park": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SABINA STRAUSS",
+         "Non-Partisan",
+         2969
+        ],
+        [
+         "BRYAN WELLS",
+         "Non-Partisan",
+         7575
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 10544
+      },
+      {
+       "candidates": [
+        [
+         "CARL BERNTSEN",
+         "Non-Partisan",
+         5276
+        ],
+        [
+         "JENNIFER VERMILLION",
+         "Non-Partisan",
+         5410
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 10686
+      }
+     ],
+     "everyVoter": 11816,
+     "local": true,
+     "sha256": "755970a02eae6a372ba2ad451dcb4357485e01fa8f5e8332126f145924ecde39"
+    },
+    "Petroleum": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "SIGRID PUGRUD",
+         "Non-Partisan",
+         276
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 276
+      }
+     ],
+     "everyVoter": 330,
+     "local": true,
+     "sha256": "f6d10e007821a80f71505a532e488d427d066e5cc80c2ee7c42a3a0b18d478ea"
+    },
+    "Phillips": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRUCE CHRISTOFFERSON",
+         "Republican",
+         1813
+        ]
+       ],
+       "finish": false,
+       "seat": "District B",
+       "title": "COUNTY COMMISSIONER DISTRICT B",
+       "total": 1813
+      }
+     ],
+     "everyVoter": 2200,
+     "local": true,
+     "sha256": "330d9e88548b222ea137b7f52adb88a5d5ec4af3052528f1150d315b31e39c57"
+    },
+    "Pondera": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JIM MORREN",
+         "Republican",
+         2416
+        ]
+       ],
+       "finish": false,
+       "seat": "Eastern District",
+       "title": "COUNTY COMMISSIONER EASTERN DISTRICT",
+       "total": 2416
+      }
+     ],
+     "everyVoter": 2866,
+     "local": true,
+     "sha256": "ae342cd124bb68499f7e10b4ecf429bc093b060862cd51a687beab70b43cbc30"
+    },
+    "Powder River": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LEE RANDALL",
+         "Republican",
+         922
+        ]
+       ],
+       "finish": false,
+       "seat": "At large",
+       "title": "COUNTY COMMISSIONER",
+       "total": 922
+      }
+     ],
+     "everyVoter": 1110,
+     "local": true,
+     "sha256": "32e767aef8dda154181047855e92d8d3dae3f92bb17443ee9f477f3dbd63a2af"
+    },
+    "Powell": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "WILLIAM \"BILL\" HOOKER",
+         "Republican",
+         2532
+        ],
+        [
+         "CHRISTOPHER EYER",
+         "Democrat",
+         608
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 3140
+      },
+      {
+       "candidates": [
+        [
+         "DWIGHT \"IKE\" BACON",
+         "Republican",
+         2753
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 2753
+      }
+     ],
+     "everyVoter": 3301,
+     "local": true,
+     "sha256": "f07a47325d3fcd3b01d6623ad4fb2cd7b33951aa6d1e57657415267078bb6095"
+    },
+    "Prairie": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TODD DEVLIN",
+         "Republican",
+         596
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 596
+      }
+     ],
+     "everyVoter": 693,
+     "local": true,
+     "sha256": "44c8de8e37560c265508abd46deae4a99c6d34da143f5078021b4ddb08320c30"
+    },
+    "Ravalli": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN HULS",
+         "Republican",
+         23732
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT #2",
+       "total": 23732
+      }
+     ],
+     "everyVoter": 30047,
+     "local": true,
+     "sha256": "2c7aec4a4af59515404ff5b21726759e8c076e47efbbf990658c3f3751be6b0b"
+    },
+    "Richland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DUANE MITCHELL",
+         "Republican",
+         4045
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 4045
+      }
+     ],
+     "everyVoter": 5309,
+     "local": true,
+     "sha256": "65ed3c5711507bd6b7b25e34fd58588e52d2718036336a4bc3406ea1528698e9"
+    },
+    "Roosevelt": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DEAN MAHLUM",
+         "Non-Partisan",
+         387
+        ],
+        [
+         "DOUGLAS MAROTTEK",
+         "Non-Partisan",
+         784
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 1171
+      }
+     ],
+     "everyVoter": 3958,
+     "local": true,
+     "sha256": "37ae58800635a1655dd747b2991b1b901d2b813456ab10b3323f6041cc868a19"
+    },
+    "Rosebud": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ED JOINER",
+         "Democrat",
+         717
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 717
+      }
+     ],
+     "everyVoter": 3724,
+     "local": true,
+     "sha256": "4286477d69f504486eb76e80c3036a33feda643df9a359e67fafb1153efddbb3"
+    },
+    "Sanders": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "DAN ROWAN",
+         "Non-Partisan",
+         6371
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 6371
+      }
+     ],
+     "everyVoter": 8106,
+     "local": true,
+     "sha256": "454e16eba1410ad12bafcf6cd5e865da02ef6c9be37c3cd5594dabd59d2037cb"
+    },
+    "Sheridan": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "LISELLE REED",
+         "Republican",
+         1050
+        ],
+        [
+         "LES SEVERSON",
+         "Independent",
+         795
+        ]
+       ],
+       "finish": false,
+       "seat": "District 1",
+       "title": "COUNTY COMMISSIONER DISTRICT #1",
+       "total": 1845
+      }
+     ],
+     "everyVoter": 1912,
+     "local": true,
+     "sha256": "f9003af0ca6e303b70680e8cc81bbcbdd8d6403031df4214d7faf3addb6fde5d"
+    },
+    "Silver Bow": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JOHN P. MORGAN",
+         "Non-Partisan",
+         1510
+        ]
+       ],
+       "finish": true,
+       "seat": "District 1",
+       "title": "COMMISSIONER DIST. #1 (UNEXPIRED TERM)",
+       "total": 1510
+      },
+      {
+       "candidates": [
+        [
+         "KEVIN CULLEN",
+         "Non-Partisan",
+         336
+        ],
+        [
+         "HATTIE THATCHER",
+         "Non-Partisan",
+         1117
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COMMISSIONER DIST. #3",
+       "total": 1453
+      },
+      {
+       "candidates": [
+        [
+         "WILLIAM (BILL) BOYLE",
+         "Non-Partisan",
+         669
+        ],
+        [
+         "MATT MOORE",
+         "Non-Partisan",
+         515
+        ]
+       ],
+       "finish": false,
+       "seat": "District 4",
+       "title": "COMMISSIONER DIST #4",
+       "total": 1184
+      },
+      {
+       "candidates": [
+        [
+         "JUSTIN FORTUNE",
+         "Non-Partisan",
+         780
+        ],
+        [
+         "RUSSELL O'LEARY",
+         "Non-Partisan",
+         1203
+        ]
+       ],
+       "finish": false,
+       "seat": "District 5",
+       "title": "COMMISSIONER DIST. #5",
+       "total": 1983
+      },
+      {
+       "candidates": [
+        [
+         "JAMES A \"JIM\" FISHER",
+         "Non-Partisan",
+         1169
+        ]
+       ],
+       "finish": false,
+       "seat": "District 6",
+       "title": "COMMISSIONER DIST #6",
+       "total": 1169
+      },
+      {
+       "candidates": [
+        [
+         "TRUDY M HEALY",
+         "Non-Partisan",
+         562
+        ],
+        [
+         "JOHN O. RIORDAN",
+         "Non-Partisan",
+         487
+        ]
+       ],
+       "finish": false,
+       "seat": "District 8",
+       "title": "COMMISSIONER DIST #8",
+       "total": 1049
+      },
+      {
+       "candidates": [
+        [
+         "DAN CALLAHAN",
+         "Non-Partisan",
+         1066
+        ],
+        [
+         "CHRISTY HAYS PICKETT",
+         "Non-Partisan",
+         540
+        ]
+       ],
+       "finish": false,
+       "seat": "District 12",
+       "title": "COMMISSIONER DIST #12",
+       "total": 1606
+      }
+     ],
+     "everyVoter": 18418,
+     "local": true,
+     "sha256": "fd403d934beca3b346ec2ffe38c132b52e92336e7337951dfaa668070938d627"
+    },
+    "Stillwater": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ROGER WEBB",
+         "Republican",
+         5065
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 5065
+      }
+     ],
+     "everyVoter": 5932,
+     "local": true,
+     "sha256": "aaef2b547dfa9a01f719425b4892a6187da6b3c890a0f7bded0b8ecdd889d8ff"
+    },
+    "Sweet Grass": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JAMES \"JV\" MOODY",
+         "Republican",
+         2100
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 2100
+      }
+     ],
+     "everyVoter": 2402,
+     "local": true,
+     "sha256": "c23e700139c25069cbb516d8d3a5bb70e7a0844a1e114e9ba9b7029117ee72de"
+    },
+    "Teton": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "BRIAN BEDORD",
+         "Non-Partisan",
+         2115
+        ],
+        [
+         "RICHARD \"DICK\" SNELLMAN",
+         "Non-Partisan",
+         1112
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 3227
+      }
+     ],
+     "everyVoter": 3606,
+     "local": true,
+     "sha256": "45e3653d79bdac04a9cb4c1371969ba56733ec3454e1e664a800b400a1252620"
+    },
+    "Toole": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "TERRY A KIMMET",
+         "Republican",
+         1796
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 1796
+      }
+     ],
+     "everyVoter": 2046,
+     "local": true,
+     "sha256": "447d3b2888faf6ceec86f488f587ff124420c5891d99020acbfe416472af8e62"
+    },
+    "Treasure": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "RUTH BAUE",
+         "Republican",
+         314
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "Treasure County Commissioner District # 3",
+       "total": 314
+      }
+     ],
+     "everyVoter": 447,
+     "from": "workbook",
+     "local": true,
+     "sha256": "f4cb237ed8713e1e553e6c163a3a0a3816905cec90e6ec84efdccbcb0869b98b"
+    },
+    "Valley": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "JEFF ALSBERG",
+         "Non-Partisan",
+         2313
+        ],
+        [
+         "MITCHELL L WILLETT",
+         "Non-Partisan",
+         1538
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 3851
+      }
+     ],
+     "everyVoter": 4093,
+     "local": true,
+     "sha256": "b0c44487b96ae791e11677fb301dac1014e9e97ef01bf765c1e22df17bd81b4b"
+    },
+    "Wheatland": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "ADAM JONES",
+         "Republican",
+         977
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT 3",
+       "total": 977
+      }
+     ],
+     "everyVoter": 1086,
+     "local": true,
+     "sha256": "b73d896a754600a51b85d7c2641ab9925bf5bfb2c1c55adca97757760b83522f"
+    },
+    "Wibaux": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "AL KNIGHT",
+         "Republican",
+         439
+        ]
+       ],
+       "finish": false,
+       "seat": "District 2",
+       "title": "COUNTY COMMISSIONER DISTRICT 2",
+       "total": 439
+      }
+     ],
+     "everyVoter": 550,
+     "local": true,
+     "sha256": "a077d45b63de0b7ee1ee13b12f1068f4b07871186b858607619040deba9472ba"
+    },
+    "Yellowstone": {
+     "contests": [
+      {
+       "candidates": [
+        [
+         "MIKE WATERS",
+         "Republican",
+         62865
+        ]
+       ],
+       "finish": false,
+       "seat": "District 3",
+       "title": "COUNTY COMMISSIONER DISTRICT #3",
+       "total": 62865
+      }
+     ],
+     "everyVoter": 81985,
+     "local": true,
+     "sha256": "489b0a4e55a88979518a9bc86b540e9f4dd3d14635401d049d19925d8bac9f2f"
+    }
+   }
+  },
+  "read": "2026-11-30",
+  "witness": {
+   "Beaverhead": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "MARK BOKA",
+        "Republican",
+        3865
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 3865
+     },
+     {
+      "candidates": [
+       [
+        "KELLY ROWE",
+        "Republican",
+        3820
+       ]
+      ],
+      "finish": true,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT 3 UNEXPIRED TERM",
+      "total": 3820
+     }
+    ],
+    "everyVoter": 4531,
+    "local": true,
+    "sha256": "5ee65516eea5f2b098e5b38a0f19478d56fe466cce6192bab571f5cafa3d095a"
+   },
+   "Big Horn": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "HEYWOOD BIG DAY III",
+        "Non-Partisan",
+        684
+       ],
+       [
+        "GEORGE REAL BIRD III",
+        "Non-Partisan",
+        606
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 1290
+     }
+    ],
+    "everyVoter": 3489,
+    "local": true,
+    "sha256": "e40ac97b72ffebe9584515c465813c2fa4c0b6665c48aca8f5c7f621c07f6c27"
+   },
+   "Blaine": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CURTIS HORN",
+        "Democrat",
+        562
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 562
+     }
+    ],
+    "everyVoter": 2229,
+    "local": true,
+    "sha256": "e7b6fa21a123238a3847d18c17696aca478f8bb84918d41f5d1b7fd5467ef665"
+   },
+   "Broadwater": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DEBI RANDOLPH",
+        "Non-Partisan",
+        1892
+       ],
+       [
+        "TIM RAVNDAL",
+        "Non-Partisan",
+        1599
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COMMISSIONER DISTRICT 1",
+      "total": 3491
+     }
+    ],
+    "everyVoter": 3736,
+    "local": true,
+    "sha256": "9cd88d373b949f983123f82b16a892ed7d172a17a15dd24cb82e8527c16817db"
+   },
+   "Carbon": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CHRISTINE MILLER",
+        "Non-Partisan",
+        1977
+       ],
+       [
+        "KIRSTIN SWEET",
+        "Non-Partisan",
+        3514
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER #1",
+      "total": 5491
+     }
+    ],
+    "everyVoter": 6155,
+    "local": true,
+    "sha256": "07f8501c78c0feb09022f6efafe1dffe6379f34aa14ac254064f53e30508e609"
+   },
+   "Carter": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TRACEY WALKER",
+        "Republican",
+        636
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 636
+     }
+    ],
+    "everyVoter": 693,
+    "local": true,
+    "sha256": "c7838f90d083adea89fa6acee00573708e9d7fddd3c9e0d4d09d43a507b2a45b"
+   },
+   "Cascade": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TOM LYNCH",
+        "Republican",
+        16561
+       ],
+       [
+        "BARBARA BESSETTE",
+        "Democrat",
+        12474
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT 2",
+      "total": 29035
+     }
+    ],
+    "everyVoter": 29559,
+    "local": true,
+    "sha256": "10df283d911341c613793fd9f895cf0bbb6bf42479b511d83a15529f98b40556"
+   },
+   "Chouteau": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "RICK DARLINGTON",
+        "Republican",
+        268
+       ],
+       [
+        "TANYA M SCHMOCKEL",
+        "Democrat",
+        160
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "County Commissioner District 1",
+      "total": 428
+     }
+    ],
+    "everyVoter": 2283,
+    "local": true,
+    "sha256": "1748aaf293045d054474294ec7068df666c848e03a343f852aa2a4e2131a5255"
+   },
+   "Custer": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JASON STROUF",
+        "Non-Partisan",
+        3707
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 3707
+     },
+     {
+      "candidates": [
+       [
+        "JEFF FAYCOSH",
+        "Non-Partisan",
+        3671
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT 2",
+      "total": 3671
+     }
+    ],
+    "everyVoter": 4320,
+    "local": true,
+    "sha256": "14a4aabbaf269461be61e2650ae5c2f4fdb021274c398dc970142596ebd98d2e"
+   },
+   "Daniels": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "MICHEL THIEVIN",
+        "Republican",
+        726
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 726
+     }
+    ],
+    "everyVoter": 808,
+    "local": true,
+    "sha256": "c90fa1971a9be0d1adccb091ecfaad926474e68780a225b2e74c342925cc9181"
+   },
+   "Dawson": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "SCOTT EATON",
+        "Republican",
+        2800
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 2800
+     }
+    ],
+    "everyVoter": 3368,
+    "local": true,
+    "sha256": "738723924ae9ff2a6fc63686494e94c6c1af48ea6fd4875ef2188f507295fa18"
+   },
+   "Deer Lodge": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BRIAN RILEY",
+        "Non-Partisan",
+        557
+       ]
+      ],
+      "finish": false,
+      "seat": "District 4",
+      "title": "COUNTY COMMISSIONER DISTRICT 4",
+      "total": 557
+     },
+     {
+      "candidates": [
+       [
+        "EDWARD G. BEAUDETTE",
+        "Non-Partisan",
+        707
+       ],
+       [
+        "JARED OTTO",
+        "Non-Partisan",
+        301
+       ]
+      ],
+      "finish": false,
+      "seat": "District 5",
+      "title": "COUNTY COMMISSIONER DISTRICT 5",
+      "total": 1008
+     }
+    ],
+    "everyVoter": 4018,
+    "local": true,
+    "sha256": "5dcbb133bd90e9d133b0b8a7f2aae46287bec6da1a676ce987fbe27be788affd"
+   },
+   "Fallon": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "KEVIN J BRAUN",
+        "Republican",
+        923
+       ],
+       [
+        "BOB THIELEN",
+        "Independent",
+        196
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER I",
+      "total": 1119
+     }
+    ],
+    "everyVoter": 1179,
+    "local": true,
+    "sha256": "444e9e3328447c9b9bdf04aacbdb1565c4c7713f89679fc4f179cef00625d30f"
+   },
+   "Fergus": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "ROSS BUTCHER",
+        "Non-Partisan",
+        3021
+       ],
+       [
+        "ANGIE WRIGHT",
+        "Non-Partisan",
+        2229
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 5250
+     }
+    ],
+    "everyVoter": 5403,
+    "local": true,
+    "sha256": "eab0cf044ab337dd7f75705334818a17bd6cd171a1526b47fd42a65b5ea0ea08"
+   },
+   "Flathead": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BRAD ABELL",
+        "Republican",
+        32443
+       ],
+       [
+        "NATHAN DUGAN",
+        "Democrat",
+        19468
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 51911
+     }
+    ],
+    "everyVoter": 52849,
+    "local": true,
+    "sha256": "376d2adc8b40f65ed8f3d6efc748020b907a216b6cc0ba2344cfe527c94bb154"
+   },
+   "Gallatin": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DANIEL HILL",
+        "Republican",
+        23191
+       ],
+       [
+        "ZACH BROWN",
+        "Democrat",
+        33222
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 56413
+     },
+     {
+      "candidates": [
+       [
+        "COLTER METCALF",
+        "Republican",
+        34291
+       ]
+      ],
+      "finish": true,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT 3 (UNEXPIRED TERM)",
+      "total": 34291
+     }
+    ],
+    "everyVoter": 57787,
+    "local": true,
+    "sha256": "8a05e58b56441db6926596a0a0c41135e0394680bb6ce233dce92c51ca8dff7d"
+   },
+   "Garfield": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JERRY COLLINS",
+        "Non-Partisan",
+        407
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT 2",
+      "total": 407
+     }
+    ],
+    "everyVoter": 653,
+    "local": true,
+    "sha256": "eb3ebb67513dd21354cff0c095d5e9b5e6b9b01e4b31fae60d8ce495d8a127e3"
+   },
+   "Glacier": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "MARY JO BREMNER",
+        "Democrat",
+        2525
+       ],
+       [
+        "CHARLES C FARMER",
+        "Independent",
+        1287
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DIST. #2",
+      "total": 3812
+     }
+    ],
+    "everyVoter": 4019,
+    "local": true,
+    "sha256": "e9e31a66cb5f10f7c026954cf843c1996861372f8d3995c4a50d8f2a6043c81d"
+   },
+   "Golden Valley": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "RUSS PEARCE",
+        "Republican",
+        356
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 356
+     }
+    ],
+    "everyVoter": 389,
+    "local": true,
+    "sha256": "0e33ef939d265b40aec726b23da887f87c18a7f901bedfc4ae0b21544089859e"
+   },
+   "Granite": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BLANCHE MCLURE",
+        "Republican",
+        1222
+       ],
+       [
+        "ELENA GAGLIANO",
+        "Libertarian",
+        116
+       ],
+       [
+        "JUSTINE RICHMOND",
+        "Independent",
+        440
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 1778
+     }
+    ],
+    "everyVoter": 1832,
+    "local": true,
+    "sha256": "4dc38d6042fe758356df0d1e6ea4a721db9ce1b7bf189c200337180370c4d564"
+   },
+   "Hill": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CHRISTINE WOLD",
+        "Republican",
+        2475
+       ],
+       [
+        "JACOB \"JAKE\" STRISSEL",
+        "Democrat",
+        2623
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 5098
+     },
+     {
+      "candidates": [
+       [
+        "MORGAN OLSON",
+        "Republican",
+        2691
+       ],
+       [
+        "PERRY C. ATCHISON",
+        "Democrat",
+        2354
+       ]
+      ],
+      "finish": true,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT 3 (UNEXPIRED TERM)",
+      "total": 5045
+     }
+    ],
+    "everyVoter": 5135,
+    "local": true,
+    "sha256": "efa3d2e608be3a82aa8d1358bab780134bf23978656ea6f929d6b99427e7e842"
+   },
+   "Jefferson": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CORY KIRSCH",
+        "Non-Partisan",
+        4527
+       ],
+       [
+        "RICHARD RHODES",
+        "Non-Partisan",
+        1392
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT 2",
+      "total": 5919
+     }
+    ],
+    "everyVoter": 6819,
+    "local": true,
+    "sha256": "1e06a21cb96095ee02b75d8c4f295f33096224a403a55bc07c69aeed9d4f5f72"
+   },
+   "Judith Basin": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BRUCE R. BELLUOMINI",
+        "Non-Partisan",
+        434
+       ],
+       [
+        "FRED REED",
+        "Non-Partisan",
+        635
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER - DISTRICT 1",
+      "total": 1069
+     }
+    ],
+    "everyVoter": 1164,
+    "local": true,
+    "sha256": "a07c203e7776dc4310a8257028e29a71e199c0640e671bc79162cf52c4c03bf1"
+   },
+   "Lake": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "WILLIAM \"BILL\" BARRON",
+        "Republican",
+        10226
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 10226
+     }
+    ],
+    "everyVoter": 14040,
+    "local": true,
+    "sha256": "24d2a4ac973fbcb52ffd6b328907f72c7f29b78c6c8b467474db708854bb3bb9"
+   },
+   "Lewis and Clark": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BRENT COLBERT",
+        "Non-Partisan",
+        9426
+       ],
+       [
+        "JAKOB MILES",
+        "Non-Partisan",
+        8459
+       ],
+       [
+        "TOM ROLFE",
+        "Non-Partisan",
+        12780
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT #2",
+      "total": 30665
+     }
+    ],
+    "everyVoter": 34998,
+    "local": true,
+    "sha256": "993d1c6751e2d317d952995637a866eeb98a6f948f2da0d694840d3cd7eec92b"
+   },
+   "Liberty": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JUSTIN WICKUM",
+        "Republican",
+        687
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 687
+     }
+    ],
+    "everyVoter": 773,
+    "local": true,
+    "sha256": "64ec876ef8dcbe6a151a0799be82ebf071d8fc9aa177bd7e131b1e2d59287307"
+   },
+   "Lincoln": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "STUART CRISMORE",
+        "Republican",
+        8225
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COMMISSIONER DISTRICT 1",
+      "total": 8225
+     }
+    ],
+    "everyVoter": 9986,
+    "local": true,
+    "sha256": "45601262ab41f9403d44c12a8f8a9cf1ca643b727a6cd9bb62f6dd03613cccce"
+   },
+   "Madison": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DANIEL H. HIGH",
+        "Non-Partisan",
+        946
+       ],
+       [
+        "RONALD E. NYE",
+        "Non-Partisan",
+        626
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COMMISSION DIST #2",
+      "total": 1572
+     },
+     {
+      "candidates": [
+       [
+        "DAVID CLARK",
+        "Non-Partisan",
+        950
+       ],
+       [
+        "BILL TODD",
+        "Non-Partisan",
+        647
+       ]
+      ],
+      "finish": false,
+      "seat": "District 3",
+      "title": "COMMISSIONER DIST 3",
+      "total": 1597
+     }
+    ],
+    "everyVoter": 5262,
+    "local": true,
+    "sha256": "0d19d79546af20ec20e100a4ca2413ea4522defe790a61c6c28fe4e2b01fe2bf"
+   },
+   "McCone": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "ALAN STEMPEL",
+        "Republican",
+        663
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT #2",
+      "total": 663
+     }
+    ],
+    "everyVoter": 854,
+    "local": true,
+    "sha256": "8b35cd268215cd18d35cede570ffa5a3c452e221de350071eecd0113c838a21a"
+   },
+   "Meagher": {
+    "contests": [],
+    "everyVoter": 930,
+    "local": false,
+    "sha256": "d627c0bd7a6efdd7d3ea9d1ed2a2ed72f32fcf69e411e6119ab49c549615ecac"
+   },
+   "Mineral": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DAN CLEMTS",
+        "Republican",
+        1250
+       ],
+       [
+        "BRUCE MOATS",
+        "Independent",
+        1095
+       ]
+      ],
+      "finish": true,
+      "seat": "Central District",
+      "title": "COUNTY COMMISSIONER CENTRAL DISTRICT (UNEXPIRED TERM)",
+      "total": 2345
+     },
+     {
+      "candidates": [
+       [
+        "DUANE SIMONS",
+        "Republican",
+        1843
+       ]
+      ],
+      "finish": false,
+      "seat": "West End District",
+      "title": "COUNTY COMMISSIONER WEST END",
+      "total": 1843
+     }
+    ],
+    "everyVoter": 2410,
+    "local": true,
+    "sha256": "bae4137798b8c3a72f418db0afbfb7ca714baa961f0b81b0b2de359cfee90357"
+   },
+   "Missoula": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JUANITA VERO",
+        "Democrat",
+        44717
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 44717
+     }
+    ],
+    "everyVoter": 61859,
+    "local": true,
+    "sha256": "9fac3a088b6fcbf0eafbd427276b574aa1e024ab92c408d469a404e51eb2f7a8"
+   },
+   "Musselshell": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "E. MARK OLSON",
+        "Republican",
+        2129
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 2129
+     }
+    ],
+    "everyVoter": 2419,
+    "local": true,
+    "sha256": "c40a9423cd7ec027d9a614bd11fdd7548bd3effab4a5da1542f3a95f15efad46"
+   },
+   "Park": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "FRANK H O'CONNOR",
+        "Non-Partisan",
+        4912
+       ],
+       [
+        "MIKE STORY",
+        "Non-Partisan",
+        4231
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 9143
+     }
+    ],
+    "everyVoter": 9610,
+    "local": true,
+    "sha256": "9fd9b635c20534be3db0c1e763148db834a5d446e62bf791e54dd8fa9c2ba6c9"
+   },
+   "Petroleum": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DEBBIE HALE",
+        "Non-Partisan",
+        212
+       ],
+       [
+        "TYLER HEINLEIN",
+        "Non-Partisan",
+        30
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COUNTY COMMISSIONER DISTRICT 2",
+      "total": 242
+     }
+    ],
+    "everyVoter": 252,
+    "local": true,
+    "sha256": "bbdab9e966b584f2357fc15b957af42c9a4f236e762942d88f3b4b6c5dce94c0"
+   },
+   "Phillips": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BRIDGETTE KLUCK",
+        "Republican",
+        1509
+       ]
+      ],
+      "finish": false,
+      "seat": "District C",
+      "title": "COUNTY COMMISSIONER DISTRICT C",
+      "total": 1509
+     }
+    ],
+    "everyVoter": 1699,
+    "local": true,
+    "sha256": "54c12586382f1530ec0bdbcbae73766e7784995fe5cc50945549813ad24e24d3"
+   },
+   "Pondera": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "WILLIAM \"BILL\" BREDING",
+        "Republican",
+        1879
+       ]
+      ],
+      "finish": false,
+      "seat": "Western District",
+      "title": "COUNTY COMMISSIONER WESTERN DISTRICT",
+      "total": 1879
+     }
+    ],
+    "everyVoter": 2236,
+    "local": true,
+    "sha256": "2bcf02990c8e95754146b4746132c23eec20ef3f3a0d60abbebf698decaf1221"
+   },
+   "Powder River": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TRENTON SCHAFFER",
+        "Republican",
+        343
+       ],
+       [
+        "JOHN W. OLSON",
+        "Independent",
+        533
+       ]
+      ],
+      "finish": false,
+      "seat": "At large",
+      "title": "COUNTY COMMISSIONER",
+      "total": 876
+     }
+    ],
+    "everyVoter": 883,
+    "local": true,
+    "sha256": "2010382ee6325248c1695832b67d43febdc2f57757ff0c5f3361a3a3930ddeae"
+   },
+   "Powell": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TROY MCQUEARY",
+        "Republican",
+        2289
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 2289
+     },
+     {
+      "candidates": [
+       [
+        "JOSHUA H. GARRISON",
+        "Republican",
+        2235
+       ]
+      ],
+      "finish": true,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT #3 (UNEXPIRED TERM)",
+      "total": 2235
+     }
+    ],
+    "everyVoter": 2617,
+    "local": true,
+    "sha256": "a2ddec039d2e9142512ff7738d5d062f894803ff2f6920a5e47d748de0811937"
+   },
+   "Prairie": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "HARRY MCNALL",
+        "Republican",
+        474
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT#1",
+      "total": 474
+     }
+    ],
+    "everyVoter": 582,
+    "local": true,
+    "sha256": "cdb689a7d1186f27db30a91e08e1e39c7e0c4b5a2cb0e63bf66b0fae96e3b93e"
+   },
+   "Ravalli": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "STEPHEN KOWAL",
+        "Republican",
+        18408
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 18408
+     },
+     {
+      "candidates": [
+       [
+        "JEFF BURROWS",
+        "Republican",
+        17939
+       ]
+      ],
+      "finish": false,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT 3",
+      "total": 17939
+     }
+    ],
+    "everyVoter": 24363,
+    "local": true,
+    "sha256": "3fcae5bca98908e62cf9bfe70efee899d36b247fb828e44a641da76927c0778c"
+   },
+   "Richland": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "HEIDY MACGRADY",
+        "Republican",
+        3138
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 3138
+     }
+    ],
+    "everyVoter": 3651,
+    "local": true,
+    "sha256": "27b6108542edf4cc7a52ebd168cf4a3c1032ef662786024e3d2a9f5ce068e08a"
+   },
+   "Roosevelt": {
+    "contests": [],
+    "everyVoter": 2551,
+    "local": false,
+    "sha256": "c84b10c9cece2cfe02b3a9db7f205a37693e32b58cbd733f7aa7963be381edff"
+   },
+   "Rosebud": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "KURT SEWARD",
+        "Republican",
+        793
+       ],
+       [
+        "JENNIFER H. ANDERSON",
+        "Independent",
+        333
+       ],
+       [
+        "RODNEY DRESBACH",
+        "Independent",
+        57
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 1183
+     }
+    ],
+    "everyVoter": 2791,
+    "local": true,
+    "sha256": "757396124aa829b8db3f00be7347a76dc49e07734b3379af0cbfdb3d7caf87e8"
+   },
+   "Sanders": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "BOB ABEL",
+        "Non-Partisan",
+        2280
+       ],
+       [
+        "A. BEN \"TONY\" COX",
+        "Non-Partisan",
+        3870
+       ]
+      ],
+      "finish": false,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT #3",
+      "total": 6150
+     }
+    ],
+    "everyVoter": 6677,
+    "local": true,
+    "sha256": "17cc1a1fe77bec1949719342ee301205ca4d6c7bb06b86a8c54603228b64618c"
+   },
+   "Sheridan": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TAD ELSE",
+        "Independent",
+        797
+       ],
+       [
+        "CHRIS \"WESTY\" WESTERGARD",
+        "Independent",
+        747
+       ]
+      ],
+      "finish": false,
+      "seat": "District 3",
+      "title": "COUNTY COMMISSIONER DISTRICT #3",
+      "total": 1544
+     }
+    ],
+    "everyVoter": 1548,
+    "local": true,
+    "sha256": "475362a7db337b06c1b4308ba165c2f8eb76507c2302afbdd80661e77a26aab7"
+   },
+   "Silver Bow": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JOHN P. MORGAN",
+        "Non-Partisan",
+        1327
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COMMISSIONER DIST. #1",
+      "total": 1327
+     },
+     {
+      "candidates": [
+       [
+        "MICHELE SHEA",
+        "Non-Partisan",
+        1231
+       ]
+      ],
+      "finish": false,
+      "seat": "District 2",
+      "title": "COMMISSIONER DIST. #2",
+      "total": 1231
+     },
+     {
+      "candidates": [
+       [
+        "READY S. FROST",
+        "Non-Partisan",
+        296
+       ],
+       [
+        "JOSHUA O'NEILL",
+        "Non-Partisan",
+        650
+       ]
+      ],
+      "finish": false,
+      "seat": "District 7",
+      "title": "COMMISSIONER DIST. #7",
+      "total": 946
+     },
+     {
+      "candidates": [
+       [
+        "ERIC ALLEN MANKINS",
+        "Non-Partisan",
+        638
+       ],
+       [
+        "ALLISON ANDERSEN",
+        "Non-Partisan",
+        633
+       ]
+      ],
+      "finish": false,
+      "seat": "District 9",
+      "title": "COMMISSIONER DIST. #9",
+      "total": 1271
+     },
+     {
+      "candidates": [
+       [
+        "BUTCH GERBRANDT",
+        "Non-Partisan",
+        557
+       ]
+      ],
+      "finish": false,
+      "seat": "District 10",
+      "title": "COMMISSIONER DIST. #10",
+      "total": 557
+     },
+     {
+      "candidates": [
+       [
+        "MITZI ROSSILLON",
+        "Non-Partisan",
+        548
+       ],
+       [
+        "TOMMY WALKER",
+        "Non-Partisan",
+        361
+       ]
+      ],
+      "finish": false,
+      "seat": "District 11",
+      "title": "COMMISSIONER DIST. #11",
+      "total": 909
+     }
+    ],
+    "everyVoter": 14858,
+    "local": true,
+    "sha256": "a0e74ed0c8d8899507b9970ae3f498af9e237629169a7ffeed9e94eeda57c1bd"
+   },
+   "Stillwater": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CHRIS \"JOE\" GROVER",
+        "Republican",
+        3931
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 3931
+     }
+    ],
+    "everyVoter": 4545,
+    "local": true,
+    "sha256": "41de836b8f50ae70710256cc88dbbbb5b880a0cbe07c0d4ea355aa41fd204087"
+   },
+   "Sweet Grass": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "ANGIE ROBERTS",
+        "Republican",
+        1627
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 1627
+     }
+    ],
+    "everyVoter": 1929,
+    "local": true,
+    "sha256": "b9d50a387c31e8aa4de31434d6036b3a806dfcd7a112b6986a8f833859d0ac61"
+   },
+   "Teton": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "TERESA (RESA) FORSETH",
+        "Non-Partisan",
+        1363
+       ],
+       [
+        "MELISSA SEVERINSEN",
+        "Non-Partisan",
+        1192
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 2555
+     }
+    ],
+    "everyVoter": 2862,
+    "local": true,
+    "sha256": "512f06fe1ac7329309d5dfb03522b20d09c74a29017b12e1a5b701b6e6218292"
+   },
+   "Toole": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "MICHELLE MARTIN EDWARDS",
+        "Republican",
+        1407
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 1407
+     }
+    ],
+    "everyVoter": 1600,
+    "local": true,
+    "sha256": "5c194199989d8559e0062e6dda7ebf063d726d0403f75454a6d3db74e3d81010"
+   },
+   "Treasure": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "DAVE MCNANEY",
+        "Republican",
+        330
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT # 1",
+      "total": 330
+     }
+    ],
+    "everyVoter": 361,
+    "local": true,
+    "sha256": "60cc2d0fb1f677c1ec5f31c3bda477172c2e234d21de2ee197561ade4158cfee"
+   },
+   "Valley": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JOHN ROGENES",
+        "Non-Partisan",
+        1347
+       ],
+       [
+        "PAUL TWETEN",
+        "Non-Partisan",
+        1603
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 2950
+     }
+    ],
+    "everyVoter": 3103,
+    "local": true,
+    "sha256": "4ca47b6dcea823c71d7ecdcfab8eb57b22a7b0fb5a7a8ce1741e0f80efab5a83"
+   },
+   "Wheatland": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "JEFF SELL",
+        "Democrat",
+        656
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 656
+     }
+    ],
+    "everyVoter": 861,
+    "local": true,
+    "sha256": "cecd82a242ecc2d3d032fc8a2d60a37c5e860b2831a462d2b8435bffeb64be41"
+   },
+   "Wibaux": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "EDWARD ANDERSON",
+        "Republican",
+        392
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT 1",
+      "total": 392
+     }
+    ],
+    "everyVoter": 458,
+    "local": true,
+    "sha256": "88e687220622c3e578b6b3188d154f137bce08abba98c331f24d54e5634c4b3a"
+   },
+   "Yellowstone": {
+    "contests": [
+     {
+      "candidates": [
+       [
+        "CHRIS WHITE",
+        "Republican",
+        37200
+       ],
+       [
+        "DANNY CHORIKI",
+        "Democrat",
+        23249
+       ]
+      ],
+      "finish": false,
+      "seat": "District 1",
+      "title": "COUNTY COMMISSIONER DISTRICT #1",
+      "total": 60449
+     }
+    ],
+    "everyVoter": 63463,
+    "local": true,
+    "sha256": "8e8c8d887ebab4e1dacbf43dc7d3b4ab211109e321f527e7a1e06b948f00601c"
+   }
+  }
+ }
+}

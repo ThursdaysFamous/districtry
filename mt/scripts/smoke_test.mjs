@@ -1109,25 +1109,63 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap mt-county-officials), so the card must name the
-  //    county and say how a Montana county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election on the Secretary
+  //    of State's results site (mt-county-commissioners.json, keyed by county
+  //    GEOID). Four points, each measured 2026-11-30 inside its county on the
+  //    shipped county file: the Capitol (Lewis and Clark, elected countywide
+  //    with seats named for districts), Hardin (45.7319,-107.6123, Big Horn,
+  //    elected by district), Cut Bank (48.6330,-112.3261, Glacier, whose seats
+  //    the results tell apart by election only, shown as "Commissioner") and
+  //    Butte (46.0038,-112.5348, Silver Bow, whose council is on the City
+  //    Council District card and has no record here). Who sits on each board
+  //    is read from the shipped files, so the fixture moves with a rebuild;
+  //    what is asserted is that the card names every one of them, marks each
+  //    seat whose term ends on December 31, 2026, says where the names come
+  //    from and who votes for each seat, and still says the other county
+  //    officers are not named.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /clerk and recorder/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const boards = shipped("mt-county-commissioners.json");
+    const cases = [
+      ["the Capitol", POINT, /elected by the whole county, so all three represent this point/],
+      ["Hardin", "45.7319,-107.6123", /elected by the voters of one district/],
+      ["Cut Bank", "48.6330,-112.3261", /Every commissioner is elected by the whole county, so all three/],
+    ];
+    for (const [where, point, voters] of cases) {
+      const at = propsAt(counties, point)[0] || {};
+      const board = boards[at.GEOID] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+      const changing = board.seats.filter((s) => s.changes).length;
+      // the seat notes only: the "From January 2027" row says the phrase too
+      const marks = (text.match(/· term ends December 31, 2026/g) || []).length;
+      const want = [/Board of County Commissioners/i, /Secretary of State's election results/,
+        /appointed in their place/, /From January 2027/, voters,
+        /Other county officials/, /None of them is named here yet/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County card at ${where} names every commissioner, marks the seats changing on January 1, 2027 and says who votes for each seat`,
+        !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length >= 3 &&
+          unnamed.length === 0 && marks === changing && changing > 0 && missing.length === 0,
+        `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const at = propsAt(counties, "46.0038,-112.5348")[0] || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=46.0038,-112.5348&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("the County card in Butte points to the City Council District card for Butte-Silver Bow's council and names no board",
+        !info.error && at.GEOID === "30093" && !boards["30093"] &&
+          /Council of Commissioners/.test(text) && /City Council District card/.test(text) &&
+          !/Where these names come from/.test(text) && !/No commissioner for this county/.test(text),
+        `geoid=${at.GEOID} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

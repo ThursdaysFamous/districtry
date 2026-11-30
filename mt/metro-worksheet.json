@@ -240,14 +240,14 @@
       "area_rank": 4,
       "rank_note": "56 counties, pre-built from TIGERweb; the instance's offline anchor layer",
       "source": {
-        "answers": "Which county contains the point.",
+        "answers": "Which county contains the point and who holds each seat on its board of county commissioners.",
         "boundary": [
           {
             "label": "U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 56 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.",
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Montana county is governed by an elected board of county commissioners, and also elects officers such as a clerk and recorder, a treasurer, a sheriff and a county attorney. Butte-Silver Bow and Anaconda-Deer Lodge are each a city and a county in one consolidated government. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap mt-county-officials.",
+        "people": "mt-county-commissioners.json: every county's board of county commissioners except Butte-Silver Bow's (named on the City Council District layer), each member the winner of the seat's most recent general election, 2020, 2022 or 2024, in the Secretary of State's election results county by county, read by mt/scripts/build_mt_county_commissioners.py: 167 members in 55 counties, read 2026-11-30, with the 57 seats on the 3 November 2026 ballot for a full term marked as changing on 1 January 2027 and the 5 seats filled that day to finish a term naming their winners. Six counties (Big Horn, Blaine, Deer Lodge, Madison, Roosevelt, Rosebud) elect each commissioner by district, which the builder measures; there is no district map here (gap mt-commission-district-maps). The county's other officers (clerk and recorder, treasurer, sheriff, county attorney) are not named: gap mt-county-officials.",
         "applies": "Montana — statewide, all 56 counties."
       }
     },
@@ -659,6 +659,11 @@
         "note": "The mayor and City Council or Commission of each of Montana's six cities of 25,000 people or more, Butte-Silver Bow's chief executive and Council of Commissioners among them, keyed by Census place id, written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, Bozeman's hand-read page by mt/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       },
       {
+        "file": "mt-county-commissioners.json",
+        "min_keys": 56,
+        "note": "Every Montana county's board of county commissioners except Butte-Silver Bow's, keyed by county GEOID beside `_source`, which is why min_keys is 56: it asserts all 55 counties are present, and the builder's own floor (167 members, each board's size measured from its districts in the results) is held by its --check in CI. Each member is the winner of the seat's most recent general election, 2020, 2022 or 2024, in the Secretary of State's election results county by county, by mt/scripts/build_mt_county_commissioners.py, whose --check holds this file to the record of the pages it was read from: 167 members, read 2026-11-30. The 57 seats on the 3 November 2026 ballot for a full term are marked as changing on 1 January 2027; rebuilt by hand after the new members take office to name them (mt/WATCH.md). Network-first: a new member must reach a returning visitor at once."
+      },
+      {
         "file": "mt-conservation-boards.json",
         "min_keys": 58,
         "note": "The supervisors of each of Montana's 58 conservation districts, keyed by the district's key on the map, read from the Department of Natural Resources and Conservation's Conservation District Directory by mt/scripts/build_mt_conservation_boards.py, whose --check holds this file to the record of the PDF it was read from: 374 seats, read 2026-11-30 from the directory created 2026-02-27. No names of staff, no addresses, telephone numbers or e-mail addresses. Rebuilt by hand when the department posts a new directory (mt/WATCH.md). Network-first: a new supervisor must reach a returning visitor at once."
@@ -666,7 +671,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-mt-shell-v4",
+    "cache_name": "districtry-mt-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",
