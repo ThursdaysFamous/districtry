@@ -1,0 +1,64 @@
+{
+ "districts_per_geoid": {
+  "3006550": 5,
+  "3011397": 12,
+  "3050200": 6
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 23,
+  "sha256": "2481195bbd4c8c56fe825bbf9c2ec6e579199c69a4de210dbf7f3bdb80121ae2"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "b182953d7d51f630f1cb666d24b507b6a8bc087179d9f65555df8816a10aedce",
+ "sources": {
+  "3006550": {
+   "city": "Billings",
+   "covers_place_pct": 99.4,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "4931657c0e65467e9114bbf1dddd757ab3b64187ebacef5d1f25778a345c974b"
+   },
+   "item": null,
+   "layer": "https://billingsgis.com/arcgis_public/rest/services/ArcOnline_Public/Election_Districts_EXT/MapServer/3",
+   "layer_edited": null,
+   "outside_place_pct": 0.8,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "3011397": {
+   "city": "Butte-Silver Bow",
+   "covers_place_pct": 100.0,
+   "field": "District",
+   "fingerprint": {
+    "districts": 12,
+    "sha256": "55a0673f608a1513a6cd98237784ee1e80823f9c249720904719fdcd162b244a"
+   },
+   "item": "8bd47032cc504325b184a1be0a07609f",
+   "layer": "https://services.arcgis.com/fx7Bgf8S8sf5BcNs/arcgis/rest/services/Commissioner_Districts/FeatureServer/0",
+   "layer_edited": "2023-03-21T00:16:05Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 12,
+   "where": "1=1"
+  },
+  "3050200": {
+   "city": "Missoula",
+   "covers_place_pct": 99.6,
+   "field": "WardNumber",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "b6999b05b4f9769e95b520597bca82c7d69091ce74e24b366a1cecbbb3321beb"
+   },
+   "item": "cf9398f7fe4a461eac50d3c0056ebbe0",
+   "layer": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/ArcGIS/rest/services/Council_Wards_mso/FeatureServer/1",
+   "layer_edited": "2026-11-26T08:02:50Z",
+   "outside_place_pct": 3.5,
+   "part_records_joined": 5,
+   "records": 11,
+   "where": "1=1"
+  }
+ }
+}

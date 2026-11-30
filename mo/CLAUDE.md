@@ -20,8 +20,10 @@ the City of St. Louis, Census TIGERweb, the state outline the lighter wash cover
 governing body and its other elected officers), **U.S. House** (8 districts, TIGERweb geometry
 joined to the public-domain unitedstates/congress-legislators roster), **Missouri Senate** and
 **Missouri House** (34 and 163 districts, the state's own maps of the 2022 plans joined to each
-chamber's own publications), **County Commission District** (`county-commissioner`, 84 districts
-in the 42 counties whose own published maps, files or clerks give the lines, joined to the County card's roster),
+chamber's own publications), **County Commission District** (`county-commissioner`, 86 districts
+in the 43 counties whose own published maps, files or clerks give the lines, joined to the County card's roster),
+**City Council District** (`city-ward`, 110 wards in 19 of the 27 cities of 25,000 or more, from each city's
+own map or St. Louis County's election board, joined to the City card's roster),
 the TIGERweb fabric, drawn and answered from tile files this site serves (`scripts/mirror_tiger_tiles.py`) — **Township** (`county-subdivision`, 1,394,
 shown under the County layer), **City, Town or Village** (`municipality`, 947), **School District
 (Unified)** (445), **School District (Elementary)** (71) and **ZIP Code** — and three nearest-N layers
@@ -68,7 +70,7 @@ county commission — a presiding commissioner elected countywide and two distri
 seven seats in Clay County — St. Louis, St. Charles and Jefferson counties by a county executive
 and a seven-member council, Jackson County by a county executive and a nine-member legislature,
 and the City of St. Louis by its mayor and Board of Aldermen, whose fourteen ward aldermen the
-roster does not name (gap `mo-st-louis-aldermen`). The builder reads the PDF with `pdftotext -tsv`
+roster does not name (the City card names them, from the Board's own page). The builder reads the PDF with `pdftotext -tsv`
 (poppler-utils, installed by the workflow) and orders each page's two columns itself. **ONE NAME THE
 ROSTER PRINTS IS NOT SHIPPED**: Jackson County's voters recalled County Executive Frank White Jr. on
 30 September 2025, after the edition was printed, so `STALE` carries the office and the card says it
@@ -82,7 +84,7 @@ two commission districts are drawn by its commission "without dividing municipal
 (RSMo 49.010), and no statewide map of them was found. Townships are not a substitute: tested
 against three counties' own maps on 2026-10-21, Franklin's twelve townships fall whole inside its
 districts, while Buchanan splits 2 of 12 and Clay 2 of 7. Since 2026-10-23 the County Commission
-District layer draws 42 counties (`mo/scripts/build_mo_commission_districts.py`, `--check` in CI):
+District layer draws 43 counties (`mo/scripts/build_mo_commission_districts.py`, `--check` in CI):
 21 from the commissioner district layer of the county's own map viewer, Cole from MidMO GIS's
 download, Lawrence from its posted map, whose line runs along whole townships drawn from TIGER, and Cass
 from the shapefile its GIS office e-mailed on 2026-10-23 (kept as sent in `mo/data/source/raw/`, held
@@ -100,10 +102,12 @@ townships, and Bollinger, from the plat page its clerk's office e-mailed on 2026
 township through Marble Hill and was traced from the page onto Census blocks (`mo/data/source/bollinger-commission-blocks.json`;
 the scans are not committed, only their SHA-256 in the builder). Since 2026-11-24 it also draws Cedar, from the township
 map its clerk's voter registration office e-mailed on 2026-11-23, whose red line runs along whole townships,
-drawn from TIGER's townships. **The card says the line is not checked against the
+drawn from TIGER's townships. Since 2026-11-25 it also draws Grundy, from its clerk's list of the townships and
+Trenton wards in each district, sent with a plat page whose red line follows them, drawn from TIGER's townships and,
+inside Trenton township, the Census Bureau's 2020 Trenton Ward 1-4 voting districts, which tile it. **The card says the line is not checked against the
 county's election records**, because no viewer dates its lines and Missouri sets no redistricting
 date; the Secretary of State's per-jurisdiction precinct reports (SUN0000590, not ordered) would be
-that check. The layer hides in the other 72 counties and the City of St. Louis, which stay in gap
+that check. The layer hides in the other 71 counties and the City of St. Louis, which stay in gap
 `mo-county-commission-district-lines`; a county joins when its own map proves the lines.
 
 **TWO SCHOOL LAYERS TILE THE STATE BETWEEN THEM.** TIGER holds 445 unified and 71 elementary
@@ -116,6 +120,39 @@ counties are active governments (FUNCSTAT A), 16 in Dade County are inactive, 1,
 government (N), one is the City of St. Louis (F) and one, Barton County's City township, is
 recorded as partly consolidated (B); the card states each in the Census's own terms. No township
 officer is named yet (gap `mo-township-officers`).
+
+**THE COURT LAYER DRAWS MISSOURI'S 46 JUDICIAL CIRCUITS AND NAMES EVERY CIRCUIT'S CIRCUIT JUDGES**
+(`mo-judicial-circuit`, since 2026-11-28). Each circuit is whole counties (the city of St. Louis is
+the 22nd on its own), dissolved from `state-counties.json` by `scripts/build_state_courts.py` from
+the courts' circuit table (courts.mo.gov file 281, the table behind the Local Courts page's circuit
+map). Judges come from the courts' Find a Court/Person directory, asked once for every person whose
+position is Circuit Judge; a judge's circuit is the one the judge's courthouses lie in (`mo_judges`;
+`MO_HOUSES` names the two courthouses whose names carry no county). 157 judges on 2026-11-28; the
+fetch stops unless every circuit has at least one judge and exactly one presiding judge. The
+directory lists people, not seats, so no seat is called vacant. They are kept as a dated excerpt in
+`data/source/courts/mo-courts.txt` and shipped network-first as `mo-district-judges.json`. Terms are
+six years; the 6th, 7th, 16th, 21st, 22nd and 31st Circuits use the nonpartisan court plan (Missouri
+Constitution, Article V, section 25). Associate circuit judges are not named. No job refreshes the
+names; the monthly re-read is a row in `WATCH.md`.
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 27 CITIES OF 25,000 PEOPLE OR MORE, AND THE CITY
+COUNCIL DISTRICT LAYER DRAWS THE WARDS OF NINETEEN** (since 2026-11-28). No state office lists any
+city's officials (the Missouri Roster lists the cities by class and names no one), so each city's own
+pages are written down in `mo/data/source/mo-city-council-seats.json` and proved against those pages
+on every build by `mo/scripts/build_mo_city_councils.py` through `scripts/city_councils.py`: 251
+seats, St. Louis's fourteen ward aldermen among them, shipped network-first as
+`mo-city-councils.json`. Every seat says whether its ward's voters or the whole city elect it, and the
+builder's docstring quotes what shows it for each city. Kansas City's, Kirkwood's and Grandview's
+pages refuse every client this project has (HTTP 403 from Akamai), so each was read once by hand in
+Adam's Chrome and is kept as a dated excerpt in `mo/data/source/councils/`; St. Peters's is read
+with the pinned Chrome headers, the one client its host serves (`user-agent-measurements.json`).
+`mo/scripts/build_mo_city_wards.py` through `scripts/city_ward_maps.py` builds `mo-city-wards.json`
+(110 wards) from twelve cities' own layers and, for Ballwin, Chesterfield, Florissant, Hazelwood,
+Maryland Heights, University City and Wildwood, the St. Louis County Election Board's layer, each held
+to the Census outline of its city. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview
+elect by ward and are not drawn (`UNDRAWN` in the councils builder says why); Joplin, Kirkwood and
+Gladstone elect every member citywide. `watch-city-council-pages.yml` re-reads the pages weekly;
+`WATCH.md` carries the hand-read pages and the ward maps.
 
 **THE ZIP LAYER HIDES OUTSIDE MISSOURI.** A ZCTA carries no state field, so over the line the live
 service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline, and
@@ -135,8 +172,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Missouri (`missouri`) — https://districtry.com/mo/
 - Geocoders: address Photon (Missouri-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Missouri-bounded, serial >=1s queue)
-- Ground truth: 38.57910,-92.17290 (Missouri State Capitol, 201 W. Capitol Avenue, Jefferson City, Cole County) → county Cole County; us-house 3; mo-senate 6; mo-house 60. Negative point 40.30000,-95.95000 (Nemaha County, NEBRASKA, about 25 km from Missouri's outline and west of the Missouri River — outside Missouri and inside permalink_gate (maxLat 40.80, minLng -96.00), so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state and county layers name Nebraska and Nemaha County (STATE 31) here (control: the State Capitol returns Missouri and Cole County). THIS POINT WAS IN FRANKLIN COUNTY, KANSAS (38.6156, -95.2678) UNTIL KANSAS'S GO-LIVE (batch 3 of the state-level launch), which made the old point a routing case. NEBRASKA'S OUTLINE HAS COVERED THIS ONE SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Missouri and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 13 registered (political 4, safety 2, schools 2, geography 5); `registerLayer(` floor 10. Debug namespace `window.MissouriExplorer`.
+- Ground truth: 38.57910,-92.17290 (Missouri State Capitol, 201 W. Capitol Avenue, Jefferson City, Cole County) → county Cole County; us-house 3; mo-senate 6; mo-house 60; mo-judicial-circuit 19th Judicial Circuit. Negative point 40.30000,-95.95000 (Nemaha County, NEBRASKA, about 25 km from Missouri's outline and west of the Missouri River — outside Missouri and inside permalink_gate (maxLat 40.80, minLng -96.00), so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state and county layers name Nebraska and Nemaha County (STATE 31) here (control: the State Capitol returns Missouri and Cole County). THIS POINT WAS IN FRANKLIN COUNTY, KANSAS (38.6156, -95.2678) UNTIL KANSAS'S GO-LIVE (batch 3 of the state-level launch), which made the old point a routing case. NEBRASKA'S OUTLINE HAS COVERED THIS ONE SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Missouri and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
+- Layers: 15 registered (political 6, safety 2, schools 2, geography 5); `registerLayer(` floor 11. Debug namespace `window.MissouriExplorer`.
 - Scheduled workflows: `update-mo-congress-roster.yml` (Mon 18:37 UTC); `update-mo-legislature-roster.yml` (Tue 18:37 UTC); `update-mo-county-officials.yml` (Wed 18:37 UTC); `mo-validate-sources.yml` (1st of month 21:13 UTC).
 - Source registry: `mo/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -206,8 +243,8 @@ layer's failure shows a Retry inside its own card, never breaks the others).
 roster source exists, cards link to the official body instead of inventing a name. Both chamber
 cards degrade to the district number + the chamber's own member list on a roster miss, and
 a vacant seat says it is vacant; an office the roster prints as vacant is shown as vacant; the
-school-district, township and municipality cards carry no roster at all and **say so on the
-card**. External strings always render through `sanitize()`/`textContent`. Roster refreshes
+school-district and township cards carry no roster at all, nor does the municipality card outside
+the 27 cities of 25,000 or more, and each **says so on the card**. External strings always render through `sanitize()`/`textContent`. Roster refreshes
 always land as PRs for review — never as direct commits to main.
 
 ## Data pipeline

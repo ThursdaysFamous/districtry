@@ -1,0 +1,39 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 2040,
+  "sha256": "5f015fd3537cb89c7175fea65b1b3f6bbe4b5939cf3578c11a441a44e3794b2e"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+ "layer_edited": null,
+ "part_records_joined": 0,
+ "precincts_per_county": {
+  "24001": 30,
+  "24003": 200,
+  "24005": 258,
+  "24009": 18,
+  "24011": 8,
+  "24013": 51,
+  "24015": 28,
+  "24017": 34,
+  "24019": 46,
+  "24021": 74,
+  "24023": 19,
+  "24025": 63,
+  "24027": 67,
+  "24029": 10,
+  "24031": 260,
+  "24033": 355,
+  "24035": 11,
+  "24037": 30,
+  "24039": 23,
+  "24041": 12,
+  "24043": 49,
+  "24045": 70,
+  "24047": 20,
+  "24510": 304
+ },
+ "shipped_sha256": "3722ca485b1f87b067bb1337906edc2d1b59830843ed6233f160b2865b3fe13b"
+}

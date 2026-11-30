@@ -1,0 +1,167 @@
+{
+ "04001": {
+  "county": "Apache County",
+  "members": [
+   "Joe Shirley Jr.",
+   "Alton Joe Shepherd",
+   "Nelson Davis"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.apachecountyaz.gov/"
+ },
+ "04003": {
+  "county": "Cochise County",
+  "members": [
+   "Tom Crosby",
+   "Kathleen Gomez",
+   "Frank Antenori"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.cochise.az.gov/514/Board-of-Supervisors"
+ },
+ "04005": {
+  "county": "Coconino County",
+  "members": [
+   "Patrice Horstman",
+   "Jeronimo Vasquez",
+   "Tammy Ontiveros",
+   "Judy Begay",
+   "Lena Fowler"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors"
+ },
+ "04007": {
+  "county": "Gila County",
+  "members": [
+   "Steve Christensen",
+   "Tim R. Humphrey",
+   "Woody Cline"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php"
+ },
+ "04009": {
+  "county": "Graham County",
+  "members": [
+   "Paul David",
+   "John Howard",
+   "Clay Mack"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.graham.az.gov/191/Board-of-Supervisors"
+ },
+ "04011": {
+  "county": "Greenlee County",
+  "members": [],
+  "read": "2026-11-28",
+  "unnamed": "The county's website presents a security certificate that has expired, so browsers warn before opening it and this app does not read past that warning."
+ },
+ "04012": {
+  "county": "La Paz County",
+  "members": [],
+  "read": "2026-11-28",
+  "unnamed": "The address the county's website used now shows a page offering the domain for sale, and no other website of the county's was found."
+ },
+ "04013": {
+  "county": "Maricopa County",
+  "members": [
+   "Mark Stewart",
+   "Thomas Galvin",
+   "Kate Brophy McGee",
+   "Debbie Lesko",
+   "Steve Gallardo"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors"
+ },
+ "04015": {
+  "county": "Mohave County",
+  "members": [
+   "Travis Lingenfelter",
+   "Rich Lettman",
+   "Sonny Borrelli",
+   "Don Martin",
+   "Ron Gould"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/"
+ },
+ "04017": {
+  "county": "Navajo County",
+  "members": [
+   "Fern Benally",
+   "Alberto L. Peshlakai",
+   "Jason E. Whiting",
+   "Daryl Seymore",
+   "Dawnafe Whitesinger"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership"
+ },
+ "04019": {
+  "county": "Pima County",
+  "members": [
+   "Rex Scott",
+   "Matt Heinz",
+   "Jennifer Allen",
+   "Steve Christy",
+   "Andrés Cano"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.pima.gov/"
+ },
+ "04021": {
+  "county": "Pinal County",
+  "members": [
+   "Rich Vitiello",
+   "Mike Goodman",
+   "Stephen Q. Miller",
+   "Jeffrey McClure",
+   "Jeff Serdy"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors"
+ },
+ "04023": {
+  "county": "Santa Cruz County",
+  "members": [
+   "Luis Carlos Davis",
+   "Rudy Molera",
+   "John Fanning"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.santacruzcountyaz.gov/"
+ },
+ "04025": {
+  "county": "Yavapai County",
+  "members": [
+   "Brooks Compton",
+   "Dee Jenkins",
+   "Nikki Check",
+   "Chris Kuknyo",
+   "Mary Mallory"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings"
+ },
+ "04027": {
+  "county": "Yuma County",
+  "members": [
+   "Martin Porchas",
+   "Jonathan W. Lines",
+   "Darren Simmons",
+   "Marco A. \"Tony\" Reyes",
+   "Lynne Pancrazi"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members"
+ }
+}

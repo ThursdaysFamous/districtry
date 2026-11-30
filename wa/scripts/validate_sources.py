@@ -98,6 +98,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "wa-precincts.json",
+        "source_url": "https://www.sos.wa.gov/sites/default/files/2026-10/Statewide_Precincts_2026General_0.zip",
+        "note": "Every Washington precinct with a shape, from the Secretary of State's statewide precinct file for the 2026 general election on the Precinct Shapefiles page; pre-built by wa/scripts/build_wa_precincts.py through scripts/statewide_precincts.py, whose --watch reads the listing and the file and compares them with the fingerprint recorded when the shipped file was built (quarterly row in wa/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -169,6 +175,66 @@ PROVENANCE = [
             "Its --check is offline and holds the shipped file to one INSIDE "
             "anchor per county plus OUTSIDE anchors over the state line."
         ),
+    },
+    {
+        "layer": "wa-superior-court",
+        "app_file": "wa-judicial-districts.json",
+        "source_url": "https://www.courts.wa.gov/court_dir/?fa=court_dir.judicialdistricts",
+        "note": "Washington's 32 superior courts, dissolved from the 39 counties by scripts/build_state_courts.py from the Judicial Districts Reference List (excerpt in wa/data/source/courts/wa-courts.txt, read 2026-11-27).",
+    },
+    {
+        "layer": "wa-superior-court",
+        "app_file": "wa-district-judges.json",
+        "source_url": "https://www.courts.wa.gov/court_dir/",
+        "note": "The superior court judges of each court, read from its counties' Court Directory pages by scripts/build_state_courts.py --fetch wa, which stops if counties sharing a court disagree or a court lists more judges than RCW 2.08.061 to 2.08.065 allow. The monthly re-read is a row in wa/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services.arcgis.com/ZOyb2t4B0UYuYNYH/arcgis/rest/services/Seattle_City_Council_Districts_including_Water/FeatureServer/1",
+        "note": "Seattle's 7 council districts from the city's own layer on ArcGIS Online (the layer that includes water, so houseboats and piers are in a district), pre-built by wa/scripts/build_wa_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from wa/data/source/wa-city-council-seats.json; the quarterly --watch row in wa/WATCH.md compares each map with the fingerprint recorded when the shipped file was built.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services3.arcgis.com/SCwJH1pD8WSn5T5y/arcgis/rest/services/City_Council_Districts/FeatureServer/0",
+        "note": "Tacoma's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services6.arcgis.com/z6WYi9VRHfgwgtyW/arcgis/rest/services/Everett_City_Council_Districts/FeatureServer/0",
+        "note": "Everett's 5 council districts from Snohomish County's layer on ArcGIS Online (the county runs Everett's elections), pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://gis.pasco-wa.gov/gs/rest/services/Citybase_Published_Layers/Council_Districts/FeatureServer/11",
+        "note": "Pasco's 6 council districts from the city's own map server (the at-large record left out), pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services8.arcgis.com/5K6vnOH0GkPyJs6A/arcgis/rest/services/P_Council/FeatureServer/0",
+        "note": "Puyallup's 3 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services6.arcgis.com/qt3UCV9x5kB4CwRA/arcgis/rest/services/City_Council_Outlines/FeatureServer/0",
+        "note": "Bremerton's 7 council districts from Kitsap County's layer on ArcGIS Online (the county runs Bremerton's elections), pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services.arcgis.com/3PDwyTturHqnGCu0/arcgis/rest/services/City_Council/FeatureServer/2",
+        "note": "Spokane's 3 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wa-city-wards.json",
+        "source_url": "https://services7.arcgis.com/Tg1NKl9jSAarBGJc/arcgis/rest/services/Council_Wards/FeatureServer/12",
+        "note": "Pullman's 3 council wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
 ]
 

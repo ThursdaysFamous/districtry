@@ -1,0 +1,2212 @@
+{
+ "_about": "The mayor and council of each of Colorado's twenty-eight cities and towns of 25,000 people or more (Census 2020), written down by hand from each one's own pages and proved against them on every build by co/scripts/build_co_city_councils.py. Each seat names the page it was read from; by is 'ward' where a ward's or district's own voters elect the seat and 'city' where the whole city or town does. A member's own e-mail address and number ship where the page prints them beside that member alone.",
+ "cities": {
+  "0820000": {
+   "name": "Denver",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The council's members page names the elected council member for each of the city's eleven districts, and two members elected to serve the entire City and County of Denver. The mayor is elected separately.",
+   "note": "As listed on the City and County of Denver's own website, from the council members' pages and the Mayor's Office page.",
+   "page": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info",
+   "sources": {
+    "mayor": "https://www.denvergov.org/Government/Elected-Officials/Mayor",
+    "d1": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-P-Sandoval-Council-District-1",
+    "d2": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Kevin-Flynn-Council-District-2",
+    "d3": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Jamie-Torres-Council-District-3",
+    "d4": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Diana-Romero-Campbell-District-4",
+    "d5": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-Sawyer-Council-District-5",
+    "d6": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Paul-Kashmann-Council-District-6",
+    "d7": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Flor-Alvidrez-District-7",
+    "d8": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-8",
+    "d9": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-9",
+    "d10": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Chris-Hinds-Council-District-10",
+    "d11": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Stacie-Gilmore-Council-District-11",
+    "al1": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/GonzalesGutierrezAtLarge",
+    "al2": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/mejia-at-large"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Johnston",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Amanda P. Sandoval",
+     "phone": "720-337-7701",
+     "email": "district1@denvergov.org",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Kevin Flynn",
+     "phone": "720-337-2222",
+     "email": "kevin.flynn@denvergov.org",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jamie Torres",
+     "phone": "(720)337-3333",
+     "email": "district3@denvergov.org",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Diana Romero Campbell",
+     "phone": "(720) 337-4444",
+     "email": "district4@denvergov.org",
+     "from": "d4"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Amanda Sawyer",
+     "phone": "(720) 337-5555",
+     "email": "denvercouncil5@denvergov.org",
+     "from": "d5"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Paul Kashmann",
+     "phone": "720-337-6666",
+     "email": "paul.kashmann@denvergov.org",
+     "from": "d6"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Flor Alvidrez",
+     "phone": "720.337.7777",
+     "email": "district7@denvergov.org",
+     "from": "d7"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Shontel M. Lewis",
+     "phone": "720-337-8888",
+     "email": "district8@denvergov.org",
+     "from": "d8"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Darrell Watson",
+     "phone": "(720) 337-7709",
+     "email": "district9@denvergov.org",
+     "from": "d9"
+    },
+    {
+     "seat": "District 10",
+     "by": "ward",
+     "ward": "10",
+     "name": "Chris Hinds",
+     "phone": "720-337-7710",
+     "email": "district10@denvergov.org",
+     "from": "d10"
+    },
+    {
+     "seat": "District 11",
+     "by": "ward",
+     "ward": "11",
+     "name": "Stacie Gilmore",
+     "phone": "720-337-7711",
+     "email": "stacie.gilmore@denvergov.org",
+     "from": "d11"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Serena Gonzales-Gutierrez",
+     "phone": "720-337-7712",
+     "email": "g-gutierrez.atlarge@denvergov.org",
+     "from": "al1"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Melissa Mejía",
+     "from": "al2"
+    }
+   ]
+  },
+  "0816000": {
+   "name": "Colorado Springs",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The council's page says City Council has nine members: one from each of the city's six council districts and three elected at large. The mayor is elected separately.",
+   "note": "As listed on the City of Colorado Springs's own website, from the council's page and the Mayor's Office page.",
+   "sources": {
+    "council": "https://coloradosprings.gov/get-know-your-councilmembers",
+    "mayor": "https://coloradosprings.gov/mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Yemi Mobolade",
+     "from": "mayor"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Lynette Crow-Iverson",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Brian Risley",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "David Leinweber",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Dave Donelson",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Ken Casey",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Brandy Williams",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Kimberly Gold",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Nancy Henjum",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Roland Rainey",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "allcouncil@coloradosprings.gov"
+   ]
+  },
+  "0804000": {
+   "name": "Aurora",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says the council has a mayor and ten members: six are ward council members, and the other four are elected at large, like the mayor.",
+   "sources": {
+    "council": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Coffman",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Gianina Horton",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Amy Wiles",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Ruben Medina",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Stephanie Hancock",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Angela Lawson",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Françoise Bergan",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Rob Andrews",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Alison Coombs",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Curtis Gardner",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Alli Jackson",
+     "from": "council"
+    }
+   ]
+  },
+  "0827425": {
+   "name": "Fort Collins",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The council's page says it has six district councilmembers and a mayor elected at large.",
+   "sources": {
+    "council": "https://www.fortcollins.gov/Government/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Emily Francis",
+     "phone": "970-556-4748",
+     "email": "efrancis@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Chris Conway",
+     "phone": "970-829-6956",
+     "email": "cconway@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Julie Pignataro",
+     "phone": "970-556-2869",
+     "email": "jpignataro@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Josh Fudge",
+     "phone": "970-829-2506",
+     "email": "jfudge@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Melanie Potyondy",
+     "phone": "970-217-5817",
+     "email": "mpotyondy@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Amy Hoeven",
+     "phone": "970-817-1926",
+     "email": "ahoeven@fortcollins.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Anne Nelsen",
+     "phone": "970-817-8784",
+     "email": "anelsen@fortcollins.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "cityleaders@fortcollins.gov"
+   ]
+  },
+  "0843000": {
+   "name": "Lakewood",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it is made up of the mayor, who is elected at large, and ten council members, two from each of the city's five wards.",
+   "sources": {
+    "council": "https://www.lakewoodco.gov/Local-Government/City-Council/City-Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Wendi Strom",
+     "phone": "303-987-7040",
+     "email": "wendi.strom@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Jeslin Shahrezaei",
+     "phone": "303-987-7728",
+     "email": "jeslin.shahrezaei@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Glenda Sinks",
+     "phone": "303-987-7729",
+     "email": "glenda.sinks@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Isabel Cruz",
+     "phone": "303-987-7739",
+     "email": "isabel.cruz@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Liz Black",
+     "phone": "303-987-7738",
+     "email": "liz.black@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Ken Cruz",
+     "phone": "303-987-7740",
+     "email": "ken.cruz@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Roger Low",
+     "phone": "303-987-7743",
+     "email": "roger.low@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Bill Furman",
+     "phone": "303-987-7748",
+     "email": "bill.furman@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "David Rein",
+     "phone": "303-987-7766",
+     "email": "david.rein@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Jacob LaBure",
+     "phone": "303-987-7776",
+     "email": "jacob.labure@lakewoodco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Paula Nystrom",
+     "phone": "303-987-7767",
+     "email": "paula.nystrom@lakewoodco.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "citycouncilmembers@lakewoodco.gov"
+   ]
+  },
+  "0877290": {
+   "name": "Thornton",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it is made up of the mayor, elected at large, and eight council members, two elected from each of the city's four wards.",
+   "sources": {
+    "council": "https://www.thorntonco.gov/government/mayor-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jan Kulmann",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Justin Martinez",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Cherish Salazar",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Roberta Ayala",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "John Alge",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "David Acunto",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Devin Byrd",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Chris Russell",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Drew Morris",
+     "from": "council"
+    }
+   ]
+  },
+  "0803455": {
+   "name": "Arvada",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The city's elections page says the mayor and the at-large council members are voted on by all residents, and only a district's residents may vote for its seat; each of the four districts has one member, and two members represent the city at large.",
+   "note": "As listed on the City of Arvada's own website, from the City Council page.",
+   "sources": {
+    "council": "https://www.arvadaco.gov/157/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Lauren Simpson",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Randy Moorman",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Shawna Ambrose",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Rebecka Lovisone",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Bob Fifer",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Sharon Davis",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Michael Griffith",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "council@arvada.org"
+   ]
+  },
+  "0883835": {
+   "name": "Westminster",
+   "body": "City Council",
+   "member": "Councillor",
+   "how": "The city's results of the November 2025 election list one contest for city councillor and one for mayor, each counted across the whole city, so the mayor and all six councillors are elected at large.",
+   "sources": {
+    "council": "https://www.westminsterco.gov/158/Our-Councilors"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Claire Carmelia",
+     "phone": "720-504-6019",
+     "email": "ccarmeli@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Sarah Nurmela",
+     "phone": "720-460-9277",
+     "email": "snurmela@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Obi Ezeadi",
+     "phone": "720-447-5606",
+     "email": "oezeadi@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Amber Hott",
+     "phone": "720-474-3785",
+     "email": "ahott@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Kristine Ireland",
+     "phone": "(303) 517-1970",
+     "email": "kireland@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Jack Johnson",
+     "phone": "719-423-9886",
+     "email": "jejohnso@westminsterco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Adam Barajas",
+     "phone": "720-336-8170",
+     "email": "abarajas@westminsterco.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "0862000": {
+   "name": "Pueblo",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The city charter (section 3-1) says the council has seven members, four elected by district and three elected from the city at large. The mayor is elected separately.",
+   "note": "As listed on the City of Pueblo's own website, from the council members page and the mayor's page.",
+   "sources": {
+    "council": "https://www.pueblo.us/585/Council-Members",
+    "mayor": "https://www.pueblo.us/2941/Mayor-Heather-Graham"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Heather Graham",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Dianne Danti",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Joe Latino",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Ted Hernandez",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Roger Gomez",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Mark Aliff",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Selena Ruiz-Gomez",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Brett Boston",
+     "from": "council"
+    }
+   ]
+  },
+  "0832155": {
+   "name": "Greeley",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it has seven elected members, the mayor included, and names one member for each of four wards and one at large; the city's news of the 2023 swearing-in says Melissa McDonald, now mayor pro tem, was elected at large.",
+   "sources": {
+    "council": "https://greeleyco.gov/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dale Hall",
+     "phone": "970-657-0310",
+     "email": "dale.hall@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Melissa McDonald",
+     "phone": "970-657-7821",
+     "email": "melissa.mcdonald@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Ryan Roth",
+     "phone": "970-888-1191",
+     "email": "ryan.roth@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Craig Huddleston",
+     "phone": "970-381-7918",
+     "email": "craig.huddleston@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Deb DeBoutez",
+     "phone": "970-336-4296",
+     "email": "deb.deboutez@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Johnny Olson",
+     "phone": "970-336-4293",
+     "email": "johnny.olson@greeleygov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Brian Rudy",
+     "phone": "970-888-1885",
+     "email": "brian.rudy@greeleygov.com",
+     "from": "council"
+    }
+   ]
+  },
+  "0812815": {
+   "name": "Centennial",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The council's page says residents elect the mayor at large and eight council members, two from each of the city's four districts.",
+   "sources": {
+    "council": "https://www.centennialco.gov/Government/Mayor-Council/Elected-Officials"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Christine Sweetland",
+     "phone": "303-754-3350",
+     "email": "csweetland@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Cindy Sandhu",
+     "phone": "303-754-3451",
+     "email": "csandhu@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Amy Tharp",
+     "phone": "303-754-3354",
+     "email": "atharp@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Steve Carmine",
+     "phone": "303-754-3359",
+     "email": "scarmine@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Ashish Vaidya",
+     "phone": "303-754-3346",
+     "email": "avaidya@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Ryan Dwiggins",
+     "phone": "303-754-3407",
+     "email": "rdwiggins@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Richard Holt",
+     "phone": "303-754-3367",
+     "email": "rholt@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Durrell Middleton",
+     "phone": "303-754-3412",
+     "email": "dmiddleton@centennialco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Don Sheehan",
+     "phone": "303-754-3311",
+     "email": "dsheehan@centennialco.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "0807850": {
+   "name": "Boulder",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's questions page says all council members are elected at large, each by and for the entire city, and that the council has nine members, including a mayor and mayor pro tem.",
+   "sources": {
+    "council": "https://bouldercolorado.gov/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Aaron Brockett",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Taishya Adams",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Matt Benjamin",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Rob Kaplan",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Tina Marquis",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Ryan Schuchard",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Nicole Speer",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Tara Winer",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "unnamed": "Not named here: the council's page lists eight of the council's nine members.",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "303-441-3002"
+   ]
+  },
+  "0845970": {
+   "name": "Longmont",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The city's wards page says the voters of each of the three wards elect one council member, and the other council members and the mayor are elected by the whole city.",
+   "sources": {
+    "council": "https://longmontcolorado.gov/government/mayor-city-council-members/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Susie Hidalgo-Fahring",
+     "phone": "303-774-3619",
+     "email": "susie.hidalgo-fahring@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Diane Crist",
+     "phone": "303-774-3614",
+     "email": "diane.crist@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Matthew Popkin",
+     "phone": "303-774-3617",
+     "email": "matthew.popkin@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Alex Kalkhofer",
+     "phone": "303-774-3612",
+     "email": "alex.kalkhofer@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Sean McCoy",
+     "phone": "303-774-3618",
+     "email": "sean.mccoy@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Jake Marsing",
+     "phone": "303-774-3615",
+     "email": "jake.marsing@longmontcolorado.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Crystal Prieto",
+     "phone": "303-774-3613",
+     "email": "crystal.prieto@longmontcolorado.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "0846465": {
+   "name": "Loveland",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says the city is divided into four wards, with two council members elected from each ward, and the mayor is elected at large by all Loveland voters.",
+   "note": "As listed on the City of Loveland's own website, read once by hand because the site refuses this app's automated reader.",
+   "sources": {
+    "council": "https://www.lovgov.org/city-government/city-council/council-members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Patrick McFall",
+     "phone": "cell 970-290-0102",
+     "phonesExtra": [
+      "voicemail 970-962-2190"
+     ],
+     "email": "patrick.mcfall@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Jen Swanty",
+     "phone": "cell 970-294-9663",
+     "phonesExtra": [
+      "voicemail 970-962-2192"
+     ],
+     "email": "jen.swanty@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Geoff Frahm",
+     "phone": "cell 970-290-5510",
+     "phonesExtra": [
+      "voicemail 970-962-2191"
+     ],
+     "email": "geoff.frahm@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Andrea Samson",
+     "phone": "cell 970-599-1192",
+     "phonesExtra": [
+      "voicemail 970-962-2198"
+     ],
+     "email": "andrea.samson@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Sarah Rothberg",
+     "phone": "cell 970-528-0412",
+     "phonesExtra": [
+      "voicemail 970-962-2193"
+     ],
+     "email": "sarah.rothberg@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Caitlin Wyrick",
+     "phone": "cell 970-689-2016",
+     "phonesExtra": [
+      "voicemail 970-962-2195"
+     ],
+     "email": "caitlin.wyrick@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Kalina Middleton",
+     "phone": "cell 970-852-5462",
+     "phonesExtra": [
+      "voicemail 970-962-2194"
+     ],
+     "email": "kalina.middleton@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Laura Light-Kovacs",
+     "phone": "cell 970-402-3709",
+     "phonesExtra": [
+      "voicemail 970-962-2196"
+     ],
+     "email": "laura.light-kovacs@cityofloveland.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Zeke Cortez",
+     "phone": "cell 970-541-9520",
+     "phonesExtra": [
+      "voicemail 970-962-2197"
+     ],
+     "email": "zeke.cortez@cityofloveland.org",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "970-962-2199"
+   ],
+   "officeMailboxes": [
+    "ccouncil@cityofloveland.org"
+   ]
+  },
+  "0809280": {
+   "name": "Broomfield",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it has ten council members elected from five wards, two from each ward, and a mayor elected at large.",
+   "note": "As listed on the City and County of Broomfield's own website, from the council members page.",
+   "page": "https://www.broomfield.org/128/City-Council",
+   "sources": {
+    "members": "https://www.broomfield.org/954/Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Guyleen Castriotta",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Julie Twiss",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Katie Peterson",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Paloma Delgadillo",
+     "phone": "720-916-6406",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Austin Ward",
+     "phone": "303-817-0991",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jean Lim",
+     "phone": "303-349-2745",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Sarah Braun",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Laurie Anderson",
+     "phone": "920-378-9654",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Sean McKenzie",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Heidi Henkel",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Todd Cohen",
+     "from": "members"
+    }
+   ],
+   "officeLines": [
+    "303-438-6300"
+   ]
+  },
+  "0812415": {
+   "name": "Castle Rock",
+   "body": "Town Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The council's page says it has six councilmembers, each elected from the district in which they reside, and a mayor elected at large.",
+   "sources": {
+    "council": "https://www.crgov.com/2270/Meet-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jason Gray",
+     "phone": "303-663-4401",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Ryan Hollingshead",
+     "phone": "720-733-3585",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Laura Cavey",
+     "phone": "303-663-4406",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Kevin Bracken",
+     "phone": "303-663-4402",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Mark Davis",
+     "phone": "720-733-2278",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Max Brooks",
+     "phone": "303-663-4403",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Tim Dietz",
+     "phone": "303-663-4405",
+     "from": "council"
+    }
+   ]
+  },
+  "0831660": {
+   "name": "Grand Junction",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The city's council candidate guidelines say the city's voters elect the members from Districts A to E as well as the two at-large members; a district member must live in the district. The council chooses its president, who is also known as the mayor.",
+   "sources": {
+    "council": "https://www.gjcity.org/313/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "District A",
+     "by": "city",
+     "ward": "A",
+     "name": "Cody Kennedy",
+     "from": "council"
+    },
+    {
+     "seat": "District B",
+     "by": "city",
+     "ward": "B",
+     "name": "Jason Nguyen",
+     "from": "council"
+    },
+    {
+     "seat": "District C",
+     "by": "city",
+     "ward": "C",
+     "name": "Anna Stout",
+     "from": "council"
+    },
+    {
+     "seat": "District D",
+     "by": "city",
+     "ward": "D",
+     "name": "Laurel Lutz",
+     "from": "council"
+    },
+    {
+     "seat": "District E",
+     "by": "city",
+     "ward": "E",
+     "name": "Robert Ballard",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Ben Van Dyke",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Scott Beilfuss",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "970-244-1504"
+   ],
+   "officeMailboxes": [
+    "council@gjcity.org"
+   ]
+  },
+  "0816495": {
+   "name": "Commerce City",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "Ward",
+   "how": "The council's page says it has nine members: a mayor, one member representing each of the city's four wards, and four members at large.",
+   "sources": {
+    "council": "https://www.c3gov.com/Government/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Steve Douglas",
+     "phone": "(720) 379-6919",
+     "email": "sdouglas@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "José Guardiola",
+     "phone": "(720) 249-8869",
+     "email": "jguardiola@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Rocky Teter",
+     "phone": "(303) 810-4336",
+     "email": "rteter@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Joanna Sandoval",
+     "phone": "(720) 663-9347",
+     "email": "jsandoval@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Susan Noble",
+     "phone": "(720) 773-1773",
+     "email": "snoble@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Craig Kim",
+     "phone": "(571) 293-1419",
+     "email": "ckim@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Charles Dukes",
+     "phone": "(720) 815-6521",
+     "email": "cdukes@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Stefanie Trujillo",
+     "phone": "(720) 574-2263",
+     "email": "strujillo@c3gov.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Lori Young",
+     "phone": "(720) 204-2905",
+     "email": "lyoung@c3gov.com",
+     "from": "council"
+    }
+   ]
+  },
+  "0857630": {
+   "name": "Parker",
+   "body": "Town Council",
+   "member": "Councilmember",
+   "how": "The town's description of the council says its six councilmembers are elected at large, not by districts or wards, to four-year staggered terms; the mayor is elected as well.",
+   "sources": {
+    "council": "https://www.parkerco.gov/90/Mayor-and-Town-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Joshua Rivero",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Anne Barrington",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "John Diak",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Erik Frandsen",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Laura Hefta",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Todd Hendreks",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Brandi Wilks",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "303.841.0353"
+   ],
+   "officeMailboxes": [
+    "elected@parkeronline.org"
+   ]
+  },
+  "0845255": {
+   "name": "Littleton",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The council's page says it has seven members: one for each of the four legislative districts, two at large, and the mayor.",
+   "sources": {
+    "council": "https://www.littletonco.gov/Government/Littleton-Leadership/City-Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Kyle Schlachter",
+     "phone": "720-773-0401",
+     "email": "kschlachter@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Merrill Stillwell",
+     "email": "mstillwell@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Robert Reichardt",
+     "phone": "303-803-4412",
+     "email": "rreichardt@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Amanda Henderson",
+     "email": "ahenderson@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Andrea Peters",
+     "phone": "720-935-1958",
+     "email": "apeters@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Pam Grove",
+     "phone": "303-263-1152",
+     "email": "pgrove@littletonco.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Joel R. Zink",
+     "phone": "720-507-4646",
+     "email": "jzink@littletonco.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "0808675": {
+   "name": "Brighton",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it has nine members: the mayor, elected at large, and two representatives from each of the city's four wards.",
+   "sources": {
+    "council": "https://www.brightonco.gov/203/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Greg Mills",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Rhianon Collins",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Tom Green",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Jim Snyder",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Ann Taddeo",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Chris Fiedler",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Melinda Carbajal",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Lloyd Worth",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Peter Padilla",
+     "from": "council"
+    }
+   ]
+  },
+  "0854330": {
+   "name": "Northglenn",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "The council's page says it has nine members: two elected from each of the city's four wards, and the mayor, elected at large.",
+   "sources": {
+    "council": "https://www.northglenn.org/government/city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Meredith Leighty",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Megan Burns",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Madison Leighty",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Adam Nowicki",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Joshua Sievers",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Katherine E. Goff",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Richard Kondo",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Shannon Lukeman-Hiromasa",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Jody Roper",
+     "from": "council"
+    }
+   ]
+  },
+  "0824785": {
+   "name": "Englewood",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The city's election page says one council member is elected from each of the four districts and the other three at large, and the council chooses the mayor and mayor pro tem from its members. The mayor holds the third at-large seat: the council's page names the four district members and two at-large members besides him.",
+   "note": "As listed on the City of Englewood's own website, read once by hand because the site refuses this app's automated reader.",
+   "sources": {
+    "council": "https://www.englewoodco.gov/government/city-council/city-council-members",
+    "mayor": "https://www.englewoodco.gov/government/city-council/othoniel-sierra-mayor",
+    "d3": "https://www.englewoodco.gov/government/city-council/city-council-members/aaron-martinez-district-3"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Othoniel Sierra",
+     "phone": "720-551-3301",
+     "email": "osierra@englewoodco.gov",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Rick Somerson",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Jack Bethel",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Aaron Martinez",
+     "phone": "720-837-1810",
+     "email": "amartinez@englewoodco.gov",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Steven Ward",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Rita Russell",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Tena Prange",
+     "from": "council"
+    }
+   ]
+  },
+  "0885485": {
+   "name": "Windsor",
+   "body": "Town Board",
+   "member": "Board member",
+   "wardWord": "District",
+   "how": "The board's page says it has a mayor elected at large and six board members, one from each of six voting districts; the town's results of its April 2026 election say the residents of Districts 2, 4 and 6 voted for their district's representative.",
+   "sources": {
+    "board": "https://www.windsorco.gov/149/Town-Board-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Julie Cline",
+     "phone": "970-545-1864",
+     "email": "jcline@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Ron Steinbach",
+     "phone": "970-290-1980",
+     "email": "rsteinbach@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Brian Jones",
+     "email": "bjones@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Lainie Peltz",
+     "email": "lpeltz@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Ken Symsack",
+     "email": "ksymsack@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Rick Klimek",
+     "phone": "970-301-1783",
+     "email": "rklimek@windsorgov.com",
+     "from": "board"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Jason Hallett",
+     "phone": "970-692-7819",
+     "email": "jhallett@windsorgov.com",
+     "from": "board"
+    }
+   ]
+  },
+  "0884440": {
+   "name": "Wheat Ridge",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "Jefferson County's statement of votes for November 2025 shows each district's council contest on the ballots of that district's precincts only and the mayor's contest across the city; the council's page names two members for each of the city's four districts.",
+   "note": "As listed on the City of Wheat Ridge's own website, from each district's page and the Mayor's page.",
+   "page": "https://www.ci.wheatridge.co.us/128/City-Council",
+   "sources": {
+    "mayor": "https://www.ci.wheatridge.co.us/88/Mayor",
+    "d1": "https://www.ci.wheatridge.co.us/1711/District-I",
+    "d2": "https://www.ci.wheatridge.co.us/1712/District-II",
+    "d3": "https://www.ci.wheatridge.co.us/1713/District-III",
+    "d4": "https://www.ci.wheatridge.co.us/1714/District-IV"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Korey Stites",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Jenny Snell",
+     "phone": "(832) 771-6128",
+     "from": "d1"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Kathleen Martell",
+     "phone": "(303) 638-4551",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Rachel Hultin",
+     "phone": "(303) 667-0609",
+     "from": "d2"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Scott Ohm",
+     "phone": "(720) 722-1173",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Patrick Quinn",
+     "phone": "(303) 594-4556",
+     "from": "d3"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Susan Wood",
+     "phone": "303-968-7574",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Dan Larson",
+     "phone": "(303) 585-1122",
+     "from": "d4"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Mike Okada",
+     "phone": "(303) 929-0525",
+     "from": "d4"
+    }
+   ]
+  },
+  "0841835": {
+   "name": "Lafayette",
+   "body": "City Council",
+   "member": "Councilor",
+   "how": "The council's page says its seven members are elected in odd-numbered years, four seats at a time, the three councilors with the most votes serving four years and the fourth two, so all are elected by the whole city; the council selects the mayor and mayor pro tem from its members.",
+   "sources": {
+    "council": "https://lafayetteco.gov/247/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Saul Tapia Vega",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Tim Barnes",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Kyle Beaulieu",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Crystal Gallegos",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "David Fridland",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Adam Gianola",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Annmarie Jensen",
+     "from": "council"
+    }
+   ]
+  },
+  "0824950": {
+   "name": "Erie",
+   "body": "Town Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The town's charter page says Erie has three districts with two councillors each, the councillor with the most votes in each district taking the four-year seat, and a mayor elected at large.",
+   "sources": {
+    "council": "https://www.erieco.gov/318/Town-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Andrew J. Moore",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Anil Pesaramelli",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "John Mortellaro",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Dan Hoback",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Brandon Bell",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Emily Baer",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Brian O'Connor",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "303-926-2777"
+   ]
+  },
+  "0827865": {
+   "name": "Fountain",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Ward",
+   "how": "El Paso County's official results of the November 2025 election count the mayor's and the at-large contests across the whole city and each ward's contest in that ward alone; the council's page names one member for each of the three wards and three at large.",
+   "note": "As listed on the City of Fountain's own website, read once by hand because the site's robots.txt asks automated readers to stay out.",
+   "sources": {
+    "council": "https://fountain.colorado.gov/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Sharon Thompson",
+     "phone": "(719) 308-4793",
+     "email": "sthompson@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Gordon Rick",
+     "phone": "(719) 820-0331",
+     "email": "grick@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Tamara Estes",
+     "phone": "(719) 329-4315",
+     "email": "tjestes@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Marcia Gieck",
+     "phone": "(719) 967-3473",
+     "email": "mgieck@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Sean Verhoeff",
+     "phone": "(719) 214-5654",
+     "email": "sverhoeff@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Jennifer Herzberg",
+     "phone": "(719) 308-1041",
+     "email": "jherzberg@fountaincolorado.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Audra Ruffennach",
+     "phone": "(719) 214-4654",
+     "email": "aruffennach@fountaincolorado.org",
+     "from": "council"
+    }
+   ]
+  }
+ }
+}

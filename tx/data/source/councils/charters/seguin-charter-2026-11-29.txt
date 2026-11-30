@@ -1,0 +1,5 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/seguin/codes/code_of_ordinances?nodeId=PTICH_ARTIIIELOF_S3.01NUSETECO
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+Section 3.01. - Number, selection and term of councilmembers. The legislative and governing body of the city shall be known as the council of the City of Seguin and shall consist of a Mayor and eight (8) council members. Effective with the election of all council members on May 7, 1994, the city shall be divided in eight (8) districts.
+(a) ... At each election, there shall be elected one councilmember from each of four (4) alternating districts. The mayor shall be elected at every second election. Councilmembers shall be elected by voters in their respective districts. The mayor shall be elected by the city at large.

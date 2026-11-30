@@ -1,0 +1,14 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://www.cityofnampa.us/108/City-Council
+(the city's site answers this project's reader with HTTP 403, robots.txt included). The page's photo caption, its paragraph on districts and its member links, as the page prints them:
+
+City Council
+Nampa City Council members (L-R): Debbie Skaug (District 1), Natalie Jangula (District 2), David Bills (District 3), Mayor Darl Bruner, Dale Reynolds (District 4), Victor Rodriguez (District 5), and Sebastian Griffin (District 6).
+Looking for information on Nampa's council districts?
+For the first time in Nampa's history, on November 7, 2023, residents began voting for council members by district, as part of Idaho Code section 50-707A.
+Debbie Skaug
+Natalie Jangula
+David Bills
+Dale Reynolds
+Victor Rodriguez
+Sebastian Griffin
+Identify Your City Council District: https://nampa.maps.arcgis.com/apps/instant/lookup/index.html?appid=f03cbc4e1cf240b3b1d0cc1735cdde85&locale=en-US

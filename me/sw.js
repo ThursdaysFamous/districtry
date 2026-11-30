@@ -49,6 +49,7 @@ const GEOMETRY_URLS = [
   "./data/app/congress-districts.json",
   "./data/app/me-senate-districts.json",
   "./data/app/me-house-districts.json",
+  "./data/app/me-city-wards.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
 ];
@@ -60,6 +61,7 @@ const ROSTER_URLS = [
   "./data/app/congress-roster.json",
   "./data/app/me-senate-members.json",
   "./data/app/me-house-members.json",
+  "./data/app/me-city-councils.json",
   "./data/app/coverage-gaps.json",
   "./data/app/statewide-officials.json",
 ];

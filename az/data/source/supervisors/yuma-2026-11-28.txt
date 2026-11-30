@@ -1,0 +1,27 @@
+Read by hand in Adam's Chrome, 2026-11-28, two pages (the home page and its Government page opened once to find their links):
+https://www.yumacountyaz.gov/government/board-of-supervisors/board-members
+https://www.yumacountyaz.gov/government/board-of-supervisors
+(the county's server answers this project's own reader with 403 Forbidden)
+
+From the Board Members page:
+Supervisor
+District #1
+Martin Porchas
+Supervisor
+District #2
+Johnathan Lines
+Jonathan Wilton Lines is a respected business owner, public servant, and community leader
+Supervisor
+District #3
+Darren Simmons
+Supervisor
+District #4
+Marco A. "Tony" Reyes
+Supervisor
+District #5
+Lynne Pancrazi
+
+From the Board of Supervisors page:
+Five members of the board are elected to serve four-year terms. Each is elected from one of the five supervisorial districts of the county.
+Martin Porchas serves as the District 1 Supervisor for Yuma County and is the Chairman of the Board of Supervisors for 2026.
+Jonathan W. Lines serves as the District 2 Supervisor for Yuma County and is the Vice-Chairman of the Board of Supervisors for 2026.

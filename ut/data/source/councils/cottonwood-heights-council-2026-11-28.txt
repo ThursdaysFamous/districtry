@@ -1,0 +1,36 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.cottonwoodheights.utah.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). Text as the page showed it, the site's navigation and footer left out.
+
+https://www.cottonwoodheights.utah.gov/your-government/elected-officials
+
+Cottonwood Heights has a council/manager form of government, with four council members and a mayor who acts as chairman of the council. The mayor also serves as city representative in signing legal documents and attending city events.
+
+2026 Conflict of Interest Disclosures
+
+Mayor Gay Lynn Bennion
+Councilmember Matt Holton
+Councilmember Suzanne Hyland
+Councilmember Shawn Newell
+Councilmember Ellen Birrell
+
+Elected Officials
+Gay Lynn Bennion
+Mayor (2026 - 2029)
+801-944-7087
+
+Matt Holton
+District 1 (2024-2027)
+801-944-7089
+
+Suzanne Hyland
+District 2 (2024-2027)
+801-944-7086
+
+Shawn Newell
+District 3 (2022-2029)
+801-300-3068
+
+Ellen Birrell
+District 4 (2022-2029)
+385-910-5942
+
+The page links its district map at https://cottonwood-heights-maps-chcity.hub.arcgis.com/app/2f4adf07dfbd4643b32c19532b372ce1

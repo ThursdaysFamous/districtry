@@ -1,0 +1,20 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.shorelinewa.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council
+[opened as https://www.shorelinewa.gov/government/city-council, which redirects here]
+
+Councilmembers
+
+Mayor Betsy Robertson
+Deputy Mayor Eben Pobee
+Annette Ademasu
+Laura Mork
+Chris Roberts
+Keith Scully
+Valerie Snider
+
+About City Council
+
+As the City's governing body, Shoreline's seven elected part-time City Councilmembers establish City policies and laws, adopt an annual budget, approve appropriations, contract for services and grant franchises. City Councilmembers serve staggered four-year terms; roughly half the Council is up for election every two years. All Councilmembers are "at-large" meaning that they serve the City as a whole as opposed to a specific district.
+
+The City Council chooses a Mayor and Deputy Mayor from among its members at the first meeting of the new year following an election. The Mayor presides at Council meetings and represents the City at ceremonial functions and inter-governmental meetings. The Deputy Mayor presides in the Mayor's absence.

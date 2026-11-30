@@ -37,7 +37,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofallenpark.org/government/elected_officials.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2603000": {
   "name": "Ann Arbor",
@@ -160,7 +160,7 @@
    }
   ],
   "sourceUrl": "https://www.deltami.gov/government/township_board/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2604929020": {
   "name": "Flint",
@@ -204,7 +204,7 @@
    }
   ],
   "sourceUrl": "https://www.flinttownship.org/government/board_of_trustees/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2604933300": {
   "name": "Grand Blanc",
@@ -242,7 +242,7 @@
    }
   ],
   "sourceUrl": "https://www.grandblanctwpmi.gov/306/Township-Board",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2606020": {
   "name": "Bay City",
@@ -367,7 +367,7 @@
    }
   ],
   "sourceUrl": "https://www.delhitownshipmi.gov/233/Board-of-Trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2606553140": {
   "name": "Meridian",
@@ -417,7 +417,7 @@
   "office": {
    "phone": "517-853-4250"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2607508760": {
   "name": "Blackman",
@@ -455,7 +455,7 @@
    }
   ],
   "sourceUrl": "https://blackmantwp.com/elected-officials/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2608112240": {
   "name": "Byron",
@@ -502,7 +502,7 @@
   "office": {
    "phone": "616-878-9066"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2608131240": {
   "name": "Gaines",
@@ -553,7 +553,7 @@
    "email": "info@gainestownship.org",
    "phone": "616-698-6640"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2608164660": {
   "name": "Plainfield",
@@ -594,7 +594,7 @@
   "office": {
    "phone": "616-364-8466"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2609915340": {
   "name": "Chesterfield",
@@ -632,7 +632,7 @@
    }
   ],
   "sourceUrl": "https://www.chesterfieldtwp.org/242/Elected-Officials",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2609916520": {
   "name": "Clinton",
@@ -677,7 +677,7 @@
    }
   ],
   "sourceUrl": "https://www.clintontownship.com/318/Board-of-Trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2609950480": {
   "name": "Macomb",
@@ -715,7 +715,7 @@
    }
   ],
   "sourceUrl": "https://www.macomb-mi.gov/148/Board-of-Trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2609972820": {
   "name": "Shelby",
@@ -761,7 +761,8 @@
   "office": {
    "phone": "586-731-5154"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-23",
+  "preservedSince": "2026-11-30"
  },
  "2609984120": {
   "name": "Washington",
@@ -799,7 +800,7 @@
    }
   ],
   "sourceUrl": "https://www.washingtontownship.org/doing_business/trustees.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612509110": {
   "name": "Bloomfield",
@@ -844,7 +845,7 @@
    }
   ],
   "sourceUrl": "https://www.bloomfieldtwp.org/government/board-of-trustees/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612517640": {
   "name": "Commerce",
@@ -889,7 +890,7 @@
    }
   ],
   "sourceUrl": "https://www.commercetwp.com/government/board-of-trustees/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612540400": {
   "name": "Independence",
@@ -943,7 +944,7 @@
   "office": {
    "email": "board@indtwp.com"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612561100": {
   "name": "Orion",
@@ -988,7 +989,7 @@
    }
   ],
   "sourceUrl": "https://www.oriontownship.org/government/board_of_trustees/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612584240": {
   "name": "Waterford",
@@ -1030,7 +1031,7 @@
   "office": {
    "email": "trustees@waterfordmi.gov"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2612586860": {
   "name": "White Lake",
@@ -1075,7 +1076,7 @@
    }
   ],
   "sourceUrl": "https://www.whitelaketwp.com/bc-tb",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2613901360": {
   "name": "Allendale",
@@ -1123,7 +1124,7 @@
    }
   ],
   "sourceUrl": "https://allendalemi.gov/board-of-trustees/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2613931880": {
   "name": "Georgetown",
@@ -1164,7 +1165,7 @@
   "office": {
    "email": "board@georgetown-mi.gov"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2613938660": {
   "name": "Holland",
@@ -1202,7 +1203,7 @@
    }
   ],
   "sourceUrl": "https://hct.holland.mi.us/elected-a-appointed/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2614570540": {
   "name": "Saginaw",
@@ -1243,7 +1244,7 @@
   "office": {
    "phone": "989-791-9800"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616164560": {
   "name": "Pittsfield",
@@ -1286,7 +1287,7 @@
    }
   ],
   "sourceUrl": "https://www.pittsfield-mi.gov/118/Board-of-Trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616189160": {
   "name": "Ypsilanti",
@@ -1327,7 +1328,7 @@
   "office": {
    "email": "trustees.info@ypsitownship.org"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616311220": {
   "name": "Brownstown",
@@ -1365,7 +1366,7 @@
    }
   ],
   "sourceUrl": "http://brownstown-mi.org/government/township_departments/board_of_trustees/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616313120": {
   "name": "Canton",
@@ -1403,7 +1404,7 @@
    }
   ],
   "sourceUrl": "https://www.cantonmi.gov/206",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616359000": {
   "name": "Northville",
@@ -1441,7 +1442,8 @@
    }
   ],
   "sourceUrl": "https://www.twp.northville.mi.us/your-government/board-of-trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-23",
+  "preservedSince": "2026-11-30"
  },
  "2616365080": {
   "name": "Plymouth",
@@ -1489,7 +1491,7 @@
   "office": {
    "email": "group-boardoftrustees@plymouthtownshipmi.gov"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616367625": {
   "name": "Redford",
@@ -1537,7 +1539,7 @@
    }
   ],
   "sourceUrl": "https://www.redfordtwp.gov/160/Board-of-Trustees",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2616381660": {
   "name": "Van Buren",
@@ -1585,7 +1587,7 @@
    }
   ],
   "sourceUrl": "https://vbtmi.gov/government/elected_officials.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2621000": {
   "name": "Dearborn",
@@ -1669,7 +1671,7 @@
    }
   ],
   "sourceUrl": "https://www.dearbornheightsmi.gov/231/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2624120": {
   "name": "East Lansing",
@@ -1712,7 +1714,7 @@
    "email": "council@cityofeastlansing.com",
    "phone": "517-319-6869"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2624290": {
   "name": "Eastpointe",
@@ -1742,7 +1744,7 @@
    }
   ],
   "sourceUrl": "https://www.eastpointemi.gov/government/mayor_and_council/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2627440": {
   "name": "Farmington Hills",
@@ -1790,7 +1792,7 @@
   "office": {
    "phone": "248-871-2410"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2629000": {
   "name": "Flint",
@@ -1890,7 +1892,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofflint.com/city-council/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2631420": {
   "name": "Garden City",
@@ -1928,7 +1930,7 @@
    }
   ],
   "sourceUrl": "https://gardencitymi.org/256/Mayor-City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2636280": {
   "name": "Hamtramck",
@@ -1972,7 +1974,7 @@
    }
   ],
   "sourceUrl": "https://hamtramckcity.gov/city/city-council/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2638640": {
   "name": "Holland",
@@ -2026,7 +2028,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofholland.com/941/ContactLearn-about-Council-Members",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2640680": {
   "name": "Inkster",
@@ -2077,7 +2079,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofinkstermi.gov/368/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2642160": {
   "name": "Kalamazoo",
@@ -2122,7 +2124,7 @@
    }
   ],
   "sourceUrl": "https://www.kalamazoocity.org/Government/Mayor-Vice-Mayor-and-City-Commissioners",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2642820": {
   "name": "Kentwood",
@@ -2164,7 +2166,7 @@
   "vacant": [
    "Ward 1"
   ],
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2646000": {
   "name": "Lansing",
@@ -2230,7 +2232,7 @@
    }
   ],
   "sourceUrl": "https://www.lansingmi.gov/council-members",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2647800": {
   "name": "Lincoln Park",
@@ -2270,7 +2272,7 @@
    }
   ],
   "sourceUrl": "https://www.citylp.com/162/Elected-Officials",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2649000": {
   "name": "Livonia",
@@ -2308,7 +2310,7 @@
    }
   ],
   "sourceUrl": "https://www.livonia.gov/1653/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2650560": {
   "name": "Madison Heights",
@@ -2353,7 +2355,7 @@
    }
   ],
   "sourceUrl": "https://www.madisonheightsmi.gov/408/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2653780": {
   "name": "Midland",
@@ -2398,7 +2400,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofmidlandmi.gov/422/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2656320": {
   "name": "Muskegon",
@@ -2442,7 +2444,7 @@
    }
   ],
   "sourceUrl": "https://muskegon-mi.gov/city-services/elected-officials/city-commission/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2659440": {
   "name": "Novi",
@@ -2480,7 +2482,7 @@
    }
   ],
   "sourceUrl": "https://cityofnovi.org/government/city-council/",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2659920": {
   "name": "Oak Park",
@@ -2510,7 +2512,7 @@
    }
   ],
   "sourceUrl": "https://www.oakparkmi.gov/departments/city-council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2665440": {
   "name": "Pontiac",
@@ -2555,7 +2557,7 @@
    }
   ],
   "sourceUrl": "https://www.pontiac.mi.us/government/city_council/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2665560": {
   "name": "Portage",
@@ -2659,7 +2661,7 @@
    }
   ],
   "sourceUrl": "https://www.porthuron.org/government/city_council.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2669420": {
   "name": "Romulus",
@@ -2803,7 +2805,7 @@
   "office": {
    "phone": "248-246-3203"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2670520": {
   "name": "Saginaw",
@@ -2849,7 +2851,7 @@
    }
   ],
   "sourceUrl": "https://www.saginaw-mi.com/230/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2670760": {
   "name": "St. Clair Shores",
@@ -2864,14 +2866,8 @@
     "email": "walby.kip@scsmi.net"
    },
    {
-    "name": "Ronald J. Frederick",
-    "role": "Mayor Pro Tem",
-    "phone": "586-808-3478",
-    "email": "rfrederick@scsmi.net"
-   },
-   {
     "name": "Linda C. Bertges",
-    "role": "Council Member",
+    "role": "Mayor Pro Tem",
     "phone": "248-767-9961",
     "email": "bertgesl@scsmi.net"
    },
@@ -2880,6 +2876,12 @@
     "role": "Council Member",
     "phone": "586-777-0611",
     "email": "caronj@scsmi.net"
+   },
+   {
+    "name": "Ronald J. Frederick",
+    "role": "Council Member",
+    "phone": "586-808-3478",
+    "email": "rfrederick@scsmi.net"
    },
    {
     "name": "David J. Rubello",
@@ -2899,7 +2901,7 @@
    }
   ],
   "sourceUrl": "https://www.scsmi.net/167/City-Council",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2674900": {
   "name": "Southfield",
@@ -2951,7 +2953,7 @@
    }
   ],
   "sourceUrl": "https://www.cityofsouthfield.com/government/city-council/elected-officials",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2674960": {
   "name": "Southgate",
@@ -2992,7 +2994,7 @@
    }
   ],
   "sourceUrl": "https://www.southgatemi.gov/government/city_council/index.php",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2676460": {
   "name": "Sterling Heights",
@@ -3047,7 +3049,7 @@
   "office": {
    "email": "citycouncil@sterling-heights.net"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2679000": {
   "name": "Taylor",
@@ -3091,7 +3093,7 @@
    }
   ],
   "sourceUrl": "https://www.cityoftaylor.com/1669/City-Council-Members",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2680700": {
   "name": "Troy",
@@ -3143,7 +3145,7 @@
    "phone": "248-524-3500",
    "email": "citycouncilemail@troymi.gov"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2682960": {
   "name": "Walker",
@@ -3186,7 +3188,7 @@
    }
   ],
   "sourceUrl": "https://www.walker.city/325/Elected-City-Officials",
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2684000": {
   "name": "Warren",
@@ -3249,7 +3251,7 @@
    "email": "citycouncil@cityofwarren.org",
    "phone": "586-258-2060"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2686000": {
   "name": "Westland",
@@ -3304,7 +3306,7 @@
   "office": {
    "phone": "734-467-3185"
   },
-  "readAt": "2026-11-23"
+  "readAt": "2026-11-30"
  },
  "2688900": {
   "name": "Wyandotte",

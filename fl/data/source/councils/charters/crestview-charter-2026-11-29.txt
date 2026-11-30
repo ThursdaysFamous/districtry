@@ -1,0 +1,7 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/crestview/codes/code_of_ordinances?nodeId=PTICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+PART I - CHARTER
+The city shall have a council-city manager form of government. There shall be a city council, which shall be the governing body of the city with all legislative powers of the city vested therein, consisting of five council members. All council members shall be elected by votes cast by city electors (article VI, section 6.02). The council member from Precinct 1 shall reside in Precinct 1, the council member from Precinct 2 shall reside in Precinct 2, and the council member from Precinct 3 shall reside in Precinct 3. ... The two council members at large may be elected without regard to the territorial limits of precincts. ...
+There shall also be a mayor who is elected at-large and who shall not be a member of the city council.
+Sec. 6.02. - Electors. Any person, who is a resident of the city, is a qualified Florida elector, and who has been assigned a voter registration number by the county supervisor of elections to vote ...

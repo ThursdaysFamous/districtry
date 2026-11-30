@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "vt-senate", "vt-house"];
 const EXPECT_DISTRICT = { "county": "Washington County", "us-house": "Congressional District (at Large)", "vt-senate": "Washington", "vt-house": "Washington-4" };
 const NEGATIVE_POINT = "45.15000,-72.55000"; // Quebec, Canada, north of the Vermont line — outside Vermont and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Vermont State House returns Vermont), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Vermont";
-const EXPECT_LAYERS = 12;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "VermontExplorer";
@@ -1039,24 +1039,97 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap vt-county-officials), so the card must name the
-  //    county and say that Vermont's counties have no county board and that
-  //    their elected officers are not named, rather than leave a reader to
-  //    assume the list is empty. Which county holds the Capitol is read from
-  //    the shipped county file, so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S ELECTED JUDGES AND SAYS WHO IS NOT
+  //    NAMED. The probate judge and the two assistant judges come from the
+  //    shipped vt-county-judges.json (the Judiciary's court location pages),
+  //    so the fixture is read from that file and moves with a rebuild; the
+  //    sheriff and state's attorney are not named (gap vt-county-officials),
+  //    and the card must say so. Which county holds the Capitol is read from
+  //    the shipped county file. A second open fails the judges file and
+  //    holds the card to naming nobody and saying the list did not load.
   {
     const counties = shipped("state-counties.json");
     const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/Vermont's counties have no county board/, /two assistant judges/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    const judges = shipped("vt-county-judges.json")[at.GEOID] || {};
+    const names = [judges.probate].concat(judges.assistant || []).filter(Boolean);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    let info = await cardText(page, "county");
+    let text = info.text || "";
+    const want = [/Vermont's counties have no county board/, /Probate judge/, /Assistant judge/,
+      /sheriff and the state's attorney are not named/];
+    const missing = want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+    check("the County card at the Capitol names the county's probate judge and two assistant judges",
+      !info.error && !!at.NAME && text.includes(at.NAME) && names.length === 3 && missing.length === 0,
+      `file=${at.NAME} names=${names} missing=${missing} text=${text.slice(0, 160)}`);
+    await context.close();
+
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/vt-county-judges.json", (r) => r.abort());
+    });
+    info = await cardText(page, "county");
+    text = info.text || "";
+    check("the County card still answers when the judges list fails, naming no one",
+      !info.error && text.includes(at.NAME || "?") && /did not load/.test(text) && !names.some((n) => text.includes(n)),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 10. BURLINGTON NAMES ITS MAYOR AND COUNCIL, AND ITS WARDS AND DISTRICTS
+  //     ARE DRAWN (vt-city-councils.json and vt-city-wards.json, since
+  //     2026-11-28). The ward and district at the point and every name are read
+  //     from the shipped files, so the fixture moves with a rebuild. The point
+  //     is 541 m inside Ward 7, which is in the North District
+  //     (city_ward_maps --check holds it in both).
+  //       - The Town or City card names all 13 and says how the seats are
+  //         elected.
+  //       - The ward card names Ward 7's councilor and, under the North
+  //         District, that district's councilor.
+  //       - The Capitol, in Montpelier: the Town or City card names no one and
+  //         says why, and no ward is drawn.
+  {
+    const wards = shipped("vt-city-wards.json");
+    const councils = shipped("vt-city-councils.json");
+    const BURLINGTON = "44.50795,-73.23673";
+    const rec = councils["5010675"] || { seats: [] };
+    const names = rec.seats.filter((s) => s.name).map((s) => s.name);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${BURLINGTON}&layers=municipality`);
+    let info = await cardText(page, "municipality");
+    let text = info.text || "";
+    const missing = names.filter((n) => !text.includes(n));
+    check(`the Town or City card in Burlington names all ${names.length} of its mayor and councilors as the shipped file lists them`,
+      !info.error && names.length === 13 && missing.length === 0 && /Burlington city/.test(text) &&
+        /How the seats are elected/.test(text) && /Read on November 28, 2026/.test(text),
+      `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
+    await context.close();
+
+    const hits = propsAt(wards, BURLINGTON);
+    const by = (d) => rec.seats.filter((s) => s.byWard && s.ward === d.ward).map((s) => s.name);
+    const ward = hits[0] || {}, district = hits[1] || {};
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${BURLINGTON}&layers=city-ward`);
+    info = await cardText(page, "city-ward");
+    text = info.text || "";
+    const both = by(ward).concat(by(district));
+    check(`the Burlington Ward card names ${ward.label || "?"} and ${district.label || "?"} and their councilors`,
+      !info.error && hits.length === 2 && ward.label === "Ward 7" && district.label === "North District" &&
+        both.length === 2 && both.every((n) => text.includes(n)) && text.includes("North District") &&
+        /Elected by the whole city\s*The mayor\./.test(text) && /City of Burlington's own map of its wards/.test(text),
+      `ward=${ward.label} district=${district.label} members=${both} text=${text.slice(0, 160)}`);
+    await context.close();
+
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${POINT}&layers=municipality,city-ward`);
+    info = await cardText(page, "municipality");
+    const none = await cardText(page, "city-ward");
+    check("the Capitol, in Montpelier, names no city official and is in no drawn ward, and both cards say why",
+      propsAt(wards, POINT).length === 0 && !info.error && /Montpelier city/.test(info.text || "") &&
+        /one city of 25,000 people or more, Burlington/.test(info.text || "") &&
+        !names.some((n) => (info.text || "").includes(n)) &&
+        !none.error && /not in a ward this map draws/.test(none.text || ""),
+      `${(info.text || "").slice(0, 120)} | ${(none.text || "").slice(0, 80)}`);
     await context.close();
   }
 } finally {

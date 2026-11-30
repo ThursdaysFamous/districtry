@@ -1,0 +1,90 @@
+name: Update Pennsylvania municipal officials
+
+# Weekly refresh of pa/data/app/pa-municipal-officials.json, which the City,
+# Borough or Township card reads: the mayor and governing body of every
+# Pennsylvania municipality, from the Department of Community and Economic
+# Development's list of local officials, which each municipality updates
+# itself. If anything changed it opens a pull request rather than committing to
+# main.
+#
+# One report page, two form posts and one CSV export from apps.dced.pa.gov
+# (11 MB), and one attribute query to TIGERweb. The export carries home
+# addresses, telephone numbers and e-mail addresses; the builder reads names,
+# titles, term years and update dates only, and never prints a row.
+#
+# robots.txt: apps.dced.pa.gov's (read 2026-11-28) disallows only /lguda/
+# paths; the builder reads it before its first fetch with the User-Agent its
+# fetches send.
+#
+# THE REBUILT FILE IS CARRIED ACROSS THE BRANCH CUT RATHER THAN FETCHED A
+# SECOND TIME, the update-ilga-roster.yml pattern. A run where main changed the
+# same file meanwhile errors at the checkout instead of pushing, which is right.
+
+on:
+  schedule:
+    - cron: "7 20 * * 4" # Thursday 20:07 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update-roster:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Pushed and PR-opened as BOT_PR_TOKEN so the resulting PR actually runs
+      # CI. A PR opened with the default GITHUB_TOKEN fires no workflows.
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.BOT_PR_TOKEN || github.token }}
+          # full history: build_sitemap.py dates each page by its own last commit
+          fetch-depth: 0
+          filter: blob:none  # every commit, old file contents only on demand
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Install dependencies
+        run: pip install -c scripts/requirements.txt requests
+
+      - name: Rebuild Pennsylvania municipal officials
+        run: python3 pa/scripts/build_pa_municipal_officials.py
+
+      - name: Validate app + data files
+        run: |
+          python3 pa/scripts/validate_index.py pa/index.html
+          python3 pa/scripts/build_pa_municipal_officials.py --check
+
+      - name: Check for changes
+        id: diff
+        run: |
+          if git diff --quiet -- pa/data/app/; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cut the branch from main and regenerate
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          branch="bot/pa-municipal-officials-update"
+          git fetch origin main
+          git checkout -B "$branch" FETCH_HEAD
+          # docs/EAM_STATUS.md scores the municipalities this file names
+          python3 scripts/build_eam_status.py
+          python3 scripts/build_about_page.py
+          python3 scripts/build_sitemap.py
+          git add pa/data/app/pa-municipal-officials.json docs/EAM_STATUS.md about.html sitemap.xml
+
+      - name: Open or update pull request
+        if: steps.diff.outputs.changed == 'true'
+        uses: ./.github/actions/bot-pr
+        with:
+          branch: bot/pa-municipal-officials-update
+          commit: "Update Pennsylvania municipal officials from the state's list of local officials"
+          title: "Update Pennsylvania municipal officials from the state's list of local officials"
+          body: "Automated weekly refresh of the City, Borough or Township card's officials, rebuilt by `pa/scripts/build_pa_municipal_officials.py` from the Department of Community and Economic Development's list of local officials, which each municipality updates itself. Names and titles only. Please review the diff before merging: a name that disappears with no replacement is a municipality that removed it from the list."
+          token: ${{ secrets.BOT_PR_TOKEN || github.token }}

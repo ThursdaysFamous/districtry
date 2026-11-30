@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places), **School District** (89 unified districts) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell), **School District** (89 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,169 precincts from the Secretary of State's statewide layer), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -51,8 +51,35 @@ incorporated places (layer 4): 105 records, 48 villages, 37 cities and 20 towns,
 government, about 1% of the state's land (3,067.3 of 314,199.6 km2, measured 2026-11-12). An empty card
 says the point is outside every city, town and village and that the county is the local government
 there. **LOS ALAMOS IS A COUNTY AND A MUNICIPALITY IN ONE GOVERNMENT**, run by an elected county
-council, and its County card says so. No mayor or council member is named yet (gap
-`nm-municipal-officeholders`).
+council, and its County card says so.
+
+**THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Albuquerque,
+Las Cruces, Rio Rancho, Santa Fe, Roswell, Farmington, Hobbs, Clovis, Carlsbad and Alamogordo (81
+seats). `data/source/nm-city-council-seats.json` writes them down by hand from each city's own pages,
+and `nm/scripts/build_nm_city_councils.py`, through the fleet module `scripts/city_councils.py`,
+re-reads every page it cites on each build and refuses to write unless every name is on its page; the
+builder's docstring says how each city elects. **WHO ELECTS EACH SEAT**: every member of these ten
+bodies but the mayor is elected by one district's or ward's own voters, one per district in
+Albuquerque (9), Las Cruces (6), Rio Rancho (6), Farmington (4), Hobbs (6) and Alamogordo (6), two per
+district or ward in Santa Fe (4), Roswell (5 wards), Clovis (4) and Carlsbad (4); each mayor is elected
+by the whole city. Rio Rancho's District 2 is vacant (its councilor resigned effective 19 November
+2026). **LAS CRUCES' SITE REFUSES THIS PROJECT'S READER** (HTTP 403), so its page was read once by hand
+in Adam's Chrome (`data/source/councils/`); the card says so, and the weekly job does not re-read it.
+A member's own e-mail address and number ship where the city's page prints them beside that member
+alone; an office line or office mailbox does not. The card ships network-first as
+`nm-city-councils.json`, and the weekly re-read is `.github/workflows/watch-city-council-pages.yml`.
+Every other city, town and village names nobody (gap `nm-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS EIGHT CITIES** (`city-ward`, since 2026-11-28): the districts
+of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell,
+each from the city's own published layer, built by `nm/scripts/build_nm_city_wards.py` through
+`scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as `nm-city-wards.json` (44
+districts). **LAS CRUCES AND FARMINGTON ARE NOT DRAWN**: Las Cruces publishes its districts only on
+its own map server, whose robots.txt disallows this project's reader, and Farmington's map server did
+not answer (the gap's blocker has the measurements); their City cards say so. Every drawn map but
+Alamogordo's holds 2020 populations within 9% of each other; Alamogordo's spread is 20.0%, on a layer
+the city rewrote in October 2026 with its current commissioners. The quarterly re-read is a row in
+`WATCH.md`.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 89 unified districts for New Mexico and nothing on its
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school board
@@ -82,11 +109,51 @@ worst stray 3.5 m against a 25 m ceiling (`SIMPLIFY` in `scripts/build_tribal_ar
 Arizona land; the other nations are not carried yet (`ROSTER_NOT_SOUGHT` in
 `scripts/build_tribal_areas.py`), recorded in gap `nm-tribal-government`.
 
+**THE CENSUS COUNTY DIVISION LAYER DRAWS ALL 130 OF NEW MEXICO'S COUNTY SUBDIVISIONS, AND THE CARD
+SAYS THEY GOVERN NOBODY** (`county-subdivision`, since 2026-11-27, under the County layer, the done
+standard's level 14). Every one is a census county division (LSADC 22, FUNCSTAT S, measured that
+day): an area the Census Bureau draws to report its counts. The layer is Oklahoma's, drawn from a
+tile archive mirrored from TIGERweb's layer 1. The card names the division without TIGER's "CCD",
+names its county, and says no one is elected from it and that New Mexico has no township
+governments, so outside a city, town or village the county governs.
+
+**THE VOTING PRECINCT LAYER DRAWS ALL 2,169 PRECINCTS, AND THE CARD SAYS THE STATE'S COPY GIVES NO
+DATE** (`voting-precinct`, since 2026-11-29). The Secretary of State's GIS Voting District Data page links
+an interactive map of political subdivisions kept by the Earth Data Analysis Center at the University of New
+Mexico, and its Voting Precinct layer (NMSOS_Political layer 0) is the source, found through the map's own
+configuration. The layer carries no description and no date; each record holds a 2020 census population, and
+its 2,169 precincts are not the Census's 1,977 voting districts of 2020. Sandoval County's 165 records were
+loaded later (no population or area filled) and hold 157 precincts, eight of them in pieces that are joined.
+The layer overlaps itself in six places along the Grant-Hidalgo and Hidalgo-Luna lines (104,138 m2) and twice
+inside Sandoval, so the shared `statewide_precincts.resolve_overlaps` gives each to one precinct and the build
+stops if the counts change. Pre-built by `nm/scripts/build_nm_precincts.py` through
+`scripts/statewide_precincts.py` at Douglas-Peucker 8 m, because 4 m measured 2.55 MB gzipped (6.8 MB, 1.78 MB
+gzipped), so a click is answered from the file; the card links the Secretary of State's where-to-vote page.
+The quarterly re-check is in `WATCH.md`.
+
+**THE COURT LAYER DRAWS NEW MEXICO'S 13 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
+(`nm-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
+`state-counties.json` by `scripts/build_state_courts.py` from the Judicial Branch's Courts by
+District page. The judges come from the District Court Staggered Terms list the Judicial Performance
+Evaluation Commission keeps (a PDF linked from the Judicial Terms and Retention Schedule page,
+renamed with each update, so the fetch finds it from the page): 103 judges and one division it names
+Vacant (the Third's Division 4), list updated 2026-11-23 and read 2026-11-27. The fetch stops unless
+each district's divisions run from 1 with none skipped, and stops on any answer that is not a PDF:
+nmcourts.gov answered this client with a managed challenge during the same day's work, and the
+Eleventh District's own site did so throughout. THE DISTRICT SITES ARE OLDER: read the same day,
+they agree with the list except two divisions (the Third's Division 4 still shows a judge the list
+names Vacant, and the Thirteenth's Division 3 shows the judge the list's appointee replaced), and
+they mark fewer chief judges. They are kept as a dated excerpt in `data/source/courts/nm-courts.txt`
+and shipped network-first as `nm-district-judges.json`. Judges are first chosen in a partisan
+election and then retained for six-year terms. No job refreshes the names; the monthly re-read is a
+row in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE NEW MEXICO.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -112,8 +179,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: New Mexico (`newmexico`) — https://districtry.com/nm/
 - Geocoders: address Photon (New Mexico-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, New Mexico-bounded, serial >=1s queue)
-- Ground truth: 35.68226,-105.93964 (New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County) → county Santa Fe County; us-house 3; nm-senate 25; nm-house 47. Negative point 31.25000,-108.60000 (Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 11 registered (political 4, safety 2, schools 1, geography 4); `registerLayer(` floor 8. Debug namespace `window.NewMexicoExplorer`.
+- Ground truth: 35.68226,-105.93964 (New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County) → county Santa Fe County; us-house 3; nm-senate 25; nm-house 47; nm-judicial-district 1st Judicial District; voting-precinct Precinct 36. Negative point 31.25000,-108.60000 (Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
 - Scheduled workflows: `update-nm-congress-roster.yml` (Wed 22:05 UTC); `update-nm-legislature-roster.yml` (Thu 22:05 UTC); `nm-validate-sources.yml` (2nd of month 22:05 UTC).
 - Source registry: `nm/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -175,8 +242,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City, Town or Village card names the mayor and council of the ten
+cities of 25,000 people or more and says so on the card for every other place. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 
