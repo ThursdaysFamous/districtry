@@ -4675,16 +4675,17 @@ function initVermontExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "county": "co", "vt-senate": "vts",
     "school-district-secondary": "sh", "vt-house": "vth", "school-district-unified": "su",
-    "school-district-elementary": "se", "municipality": "mu", "city-ward": "cw",
-    "zip-code": "zp", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "school-district-elementary": "se", "municipality": "mu", "voting-precinct": "vp",
+    "city-ward": "cw", "zip-code": "zp", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["vt-senate"],
     "state-house": ["vt-house"], "county": ["county"], "municipality": ["municipality"],
-    "city-council": ["city-ward"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
@@ -4708,7 +4709,7 @@ function initVermontExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "vt-senate-districts.json", "vt-house-districts.json", "vt-city-wards.json",
-    "zip-index.json" ];
+    "vt-voting-districts.json", "zip-index.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11613,7 @@ function initVermontExplorer() {
     "school-district-unified", // 64 unified districts, about 216 km2 of land on average, drawn from a mirrored tile archive; with the 56 elementary districts they cover the state's land
     "school-district-elementary", // 56 elementary districts, about 180 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "municipality",      // 256 towns, cities, gores and grants, about 93 km2 of land on average, drawn from a tile archive mirrored from TIGERweb
+    "voting-precinct",   // Every Vermont town and city as one voting district, and the 27 wards of the six places that have them, from the Vermont Center for Geographic Information's statewide layer, pre-built with the app: 268 districts, 90.6 km2 mean area (median 101.5), measured 2026-11-30 on the drawn file; ranked just after Town or City, which it matches or divides, and before the council wards.
     "city-ward",         // 8 wards and 4 districts of the City of Burlington, the one city of 25,000 people or more, whose wards and districts each elect a councilor, ranked just after Town or City, which they divide, so a ward draws on top of its city
     "zip-code",          // 265 ZIP Code Tabulation Areas that reach into Vermont (504 in the app's bounding box), about 90 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -17567,6 +17569,88 @@ function initVermontExplorer() {
       "(Elementary) card names the district that runs the lower grades.")
   });
 
+  /* ---------- 6z. Voting District — VCGI's map of municipal voting districts ----------
+   * Every Vermont town and city, and the wards of the six that have them,
+   * from the Vermont Center for Geographic Information's statewide layer of
+   * municipal voting districts (compiled from the towns and the Secretary of
+   * State, current as of June 2023). Pre-built by
+   * vt/scripts/build_vt_voting_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/vt-voting-districts.json, same-origin), so a click is answered
+   * in the browser and no point is sent anywhere. Nearly every town votes as
+   * one district, so for most points the district is the town; the layer
+   * leaves out the nine unincorporated towns, gores and grants, whose
+   * residents vote in a nearby town.
+   * ---------- */
+  var loadVtVotingDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/vt-voting-districts.json", {}, 2);
+  });
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting District",
+    emptyNote: "No voting district is drawn here. The map of municipal voting districts " +
+      "leaves out Vermont's nine unincorporated towns, gores and grants, whose residents " +
+      "vote in a nearby town; the county's town clerks can say which.",
+    overlay: {
+      load: loadVtVotingDistricts,
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadVtVotingDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return { seq: seq, label: text(p.label), town: text(p.town), ward: text(p.ward),
+          wards: typeof p.wards === "number" ? p.wards : null };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.label || "Voting district",
+        note: result.ward ? result.town : null
+      }));
+      var rows = [];
+      if (result.ward) {
+        rows.push({
+          label: "Voting district",
+          // Brattleboro numbers its three "districts"; the others call them wards
+          value: result.ward + ", one of " + result.town + "'s " + result.wards +
+            (/^District/.test(result.ward) ? " districts" : " wards") +
+            ", the districts its local elections are held in."
+        });
+      } else {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This town") + " votes as one district: it has no wards " +
+            "on the map of municipal voting districts."
+        });
+      }
+      rows.push({
+        label: "Where this comes from",
+        value: "The Vermont Center for Geographic Information's statewide map of municipal " +
+          "voting districts, compiled from Vermont's towns and cities and the Secretary of " +
+          "State and current as of June 2023."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The lines are drawn here to within 4 metres. The town or city clerk can " +
+          "say which district an address is in."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "Polling places", url: "https://sos.vermont.gov/elections/voters/polling-places/" };
+    }
+  });
+
   /* ---------- 7. ZIP Code — TIGERweb ZCTAs ----------
    * Drawn from a tile archive of the ZCTAs inside Vermont, mirrored by
    * scripts/mirror_tiger_tiles.py. The live fallback below is what the
@@ -19548,7 +19632,7 @@ function initVermontExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "vt-senate", "vt-house",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "municipality", "city-ward", "zip-code",
+    "county", "municipality", "voting-precinct", "city-ward", "zip-code",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20074,11 +20158,12 @@ function initVermontExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
-    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
-    "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
+    "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

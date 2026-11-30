@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-mt-shell-v3";
+const CACHE_NAME = "districtry-mt-shell-v4";
 
 const SHELL_URLS = [
   "./",
@@ -53,6 +53,7 @@ const GEOMETRY_URLS = [
   "./data/app/tribal-areas.json",
   "./data/app/mt-judicial-districts.json",
   "./data/app/mt-city-wards.json",
+  "./data/app/mt-conservation-districts.json",
   "./data/app/mt-precincts.json",
 ];
 
@@ -67,6 +68,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/mt-district-judges.json",
   "./data/app/mt-city-councils.json",
+  "./data/app/mt-conservation-boards.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

@@ -94,11 +94,11 @@ MIN_REGISTER_LAYER = 12
 # count above — this per-id list is the direct module-loss guard. Emitted in
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
-    "us-house", "mt-judicial-district", "mt-senate", "county", "mt-house",
-    "school-district-secondary", "school-district-unified",
-    "school-district-elementary", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "us-house", "mt-judicial-district", "mt-senate", "county",
+    "conservation-district", "mt-house", "school-district-secondary",
+    "school-district-unified", "school-district-elementary", "zip-code",
+    "county-subdivision", "voting-precinct", "municipality", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -112,6 +112,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (14, 14),  # Montana's tribal land (scripts/build_tribal_areas.py) — seven reservations and seven pieces of off-reservation trust land, held by eight nations, two pieces drawn whole across the state line, simplified by one Douglas-Peucker run at 3 m because as published they came to 1.47 MB (614 KB, 167 KB gzipped; worst stray from the Census's line 3.7 m against a 25 m ceiling). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "mt-judicial-districts.json": (22, 22),  # The 22 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mt/data/source/courts/mt-courts.txt.
     "mt-city-wards.json": (23, 23),  # The 5 council wards of Billings, the 6 of Missoula and the 12 commissioner districts of Butte-Silver Bow, pre-built by mt/scripts/build_mt_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "mt-conservation-districts.json": (58, 58),  # Montana's 58 conservation districts, pre-built by mt/scripts/build_mt_conservation_districts.py through scripts/published_district_layers.py from the Department of Natural Resources and Conservation's map (Douglas-Peucker at 4 m; a 23,200-point agreement gate, one group per district, and a coverage check against the county file, all measured 2026-11-30; Yellowstone National Park left out). 2.2 MB, 670 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the map and the department's directory both count 58.
     "mt-precincts.json": (728, 728),  # Every Montana precinct, pre-built by mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py from the Montana State Library's Voting Precincts layer (Douglas-Peucker at 4 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 728 count on the fetch and the drawn file). 5.5 MB, 1.48 MB gzipped, fetched only when a reader switches the layer on.
 }
 
@@ -124,6 +125,7 @@ ROSTER_FILES = {
     "statewide-officials.json": 5,  # The officers Montana elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from mt/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "mt-district-judges.json": 22,  # The judges of each of the 22 court districts, keyed by district, 53 seats read 2026-11-27 from the state's own court website into mt/data/source/courts/mt-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
     "mt-city-councils.json": 6,  # The mayor and City Council or Commission of each of Montana's six cities of 25,000 people or more, Butte-Silver Bow's chief executive and Council of Commissioners among them, keyed by Census place id, written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, Bozeman's hand-read page by mt/WATCH.md. Network-first: a new member must reach a returning visitor at once.
+    "mt-conservation-boards.json": 58,  # The supervisors of each of Montana's 58 conservation districts, keyed by the district's key on the map, read from the Department of Natural Resources and Conservation's Conservation District Directory by mt/scripts/build_mt_conservation_boards.py, whose --check holds this file to the record of the PDF it was read from: 374 seats, read 2026-11-30 from the directory created 2026-02-27. No names of staff, no addresses, telephone numbers or e-mail addresses. Rebuilt by hand when the department posts a new directory (mt/WATCH.md). Network-first: a new supervisor must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

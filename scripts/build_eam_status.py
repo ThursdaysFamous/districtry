@@ -2640,7 +2640,10 @@ ANSWERS = {
         # them (gap mo-township-officers).
         "sub-county-government": OPEN,
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 114 counties and the
+        # City of St. Louis (mo/scripts/build_mo_precincts.py, since 2026-11-29); the other
+        # 104 publish none found or usable (gap mo-voting-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Missouri has no tribal land. The Census publishes no federal or "
@@ -3394,7 +3397,10 @@ ANSWERS = {
         # districts, one member elected from each. City boards and local acts
         # are not read. No board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 11 of the 67 counties
+        # (al/scripts/build_al_precincts.py, since 2026-11-29); the other 56 publish
+        # none found or readable (gap al-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Alabama: the Census keeps the Poarch Band of
         # Creek Indians' reservation and trust land and one state reservation
@@ -3788,7 +3794,23 @@ ANSWERS = {
         # Precinct layer of the Secretary of State's map of political
         # subdivisions (nm/scripts/build_nm_precincts.py, since 2026-11-29).
         "precincts": answers("voting-precinct"),
-        "special-districts": OPEN,
+        # The Conservation District layer draws the 47 soil and water
+        # conservation districts from the Secretary of State's map of special
+        # districts and names the supervisors the 2023 and 2025 regular local
+        # election results elected (nm/scripts/build_nm_conservation_districts.py
+        # and build_nm_conservation_supervisors.py, since 2026-11-30). The
+        # Special District layer draws the same map's 31 other elected
+        # districts (hospital, water and sanitation, flood control, watershed,
+        # conservancy and the Lower Rio Grande water works) and names the
+        # members the two results settle, 62 in 24 boards
+        # (nm/scripts/build_nm_special_districts.py and
+        # build_nm_special_district_boards.py, since 2026-11-30). The level
+        # stays open: the two conservancy districts' boards are in neither
+        # result, most boards name only their 2025 winners, and nine districts
+        # whose races are on those ballots are not on the map (gap
+        # nm-special-district-boards). Both layers are named here so the
+        # unclaimed-layer print does not list them.
+        "special-districts": Entry("open", ("conservation-district", "special-district")),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report "New
         # Mexico": the Census keeps 24 reservations and 13 off-reservation trust
         # lands in New Mexico,
@@ -3985,7 +4007,13 @@ ANSWERS = {
         # use which method is not measured; no subdistrict is drawn or director
         # named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting District layer draws the towns of the six counties the
+        # Census Bureau's 2020 voting districts cover and the wards of five
+        # places from their own maps (me/scripts/build_me_voting_districts.py,
+        # since 2026-11-30). It stays open because the other ten counties have
+        # no list of the towns that vote by ward (gap me-voting-districts); the
+        # layer is named here so the unclaimed-layer print does not list it.
+        "precincts": Entry("open", ("voting-precinct",)),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Maine: the
         # Census keeps 4 reservations and 4 off-reservation trust lands in
@@ -4039,7 +4067,17 @@ ANSWERS = {
         # Precincts layer the Montana State Library keeps from each county's map
         # (mt/scripts/build_mt_precincts.py, since 2026-11-29).
         "precincts": answers("voting-precinct"),
-        "special-districts": OPEN,
+        # The Conservation District layer draws the 58 conservation districts
+        # from the Department of Natural Resources and Conservation's map and
+        # names every board's supervisors from its directory
+        # (mt/scripts/build_mt_conservation_districts.py and
+        # build_mt_conservation_boards.py, since 2026-11-30). The level stays
+        # open because Montana's fire, hospital, library, park, water and
+        # sewer, irrigation, drainage and resort area districts also elect
+        # their boards (Census 2022 Individual State Descriptions), and no card
+        # names them (gap mt-special-district-boards). The layer is named here
+        # so the unclaimed-layer print does not list it.
+        "special-districts": Entry("open", ("conservation-district",)),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Montana: the
         # Census keeps 7 reservations and 7 off-reservation trust lands in
         # Montana,
@@ -4267,7 +4305,12 @@ ANSWERS = {
         # that town's members. Which districts are apportioned this way is not
         # measured; no member is named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting District layer draws every town and city as one district
+        # and the 27 wards of the six places that have them, from the Vermont
+        # Center for Geographic Information's statewide layer of municipal
+        # voting districts (vt/scripts/build_vt_voting_districts.py, since
+        # 2026-11-30).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Vermont has no tribal land. The Census publishes no federal or "

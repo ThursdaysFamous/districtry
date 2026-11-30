@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "al-senate", "al-house", "al-judicial-cir
 const EXPECT_DISTRICT = { "county": "Montgomery County", "us-house": "2", "al-senate": "26", "al-house": "77", "al-judicial-circuit": "15th Judicial Circuit" };
 const NEGATIVE_POINT = "29.95000,-88.00000"; // The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alabama";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlabamaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inAlabama, so it hides in the Gulf; the
+// anchors declare no coverage() test and take the honest "no district here"
+// branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1295,6 +1296,54 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+  // 12. VOTING PRECINCT, DRAWN COUNTY BY COUNTY (al-precincts.json, since
+  //     2026-11-29):
+  //       - At a point in Madison County the card names the precinct the
+  //         shipped file puts there, by number, whose map it is (the City of
+  //         Madison's layer of the county's precincts), and links the
+  //         Secretary of State's voter information page.
+  //       - At a point in Jefferson County no precinct is drawn (no county
+  //         office publishes its precincts as a map that was found), and the
+  //         card says which counties the map draws.
+  {
+    const precincts = shipped("al-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Madison's outline
+    // 16.5 km from its edge (895 m inside precinct 4, where the City of
+    // Madison's own layer also answers 4), and inside Jefferson's 12.5 km
+    const MADISON = "34.73040,-86.58610";
+    const JEFFERSON = "33.51860,-86.81040";
+    const hits = propsAt(precincts, MADISON);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${MADISON}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Madison County names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "01089" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /City of Madison's layer of Madison County's 2026 precincts/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("alabamavotes.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${JEFFERSON}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Jefferson County is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, JEFFERSON).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /11 of Alabama's 67 counties/.test(none.text || "") && /board of registrars/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

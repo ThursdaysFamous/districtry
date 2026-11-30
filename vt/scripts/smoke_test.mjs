@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "vt-senate", "vt-house"];
 const EXPECT_DISTRICT = { "county": "Washington County", "us-house": "Congressional District (at Large)", "vt-senate": "Washington", "vt-house": "Washington-4" };
 const NEGATIVE_POINT = "45.15000,-72.55000"; // Quebec, Canada, north of the Vermont line — outside Vermont and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Vermont State House returns Vermont), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Vermont";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 14;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "VermontExplorer";

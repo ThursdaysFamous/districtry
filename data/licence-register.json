@@ -332,6 +332,16 @@
       "terms": "Jackson County's precincts only: credit \"Jackson County Elections and Jackson County GIS\" in any work derived from its data, which the card prints.",
       "recorded_in": "or/scripts/build_or_precincts.py",
       "quote": "Jackson County Elections and Jackson County GIS in any subsequent works derived from its data"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "vt/data/app/vt-voting-districts.json"
+      ],
+      "publisher": "Vermont Center for Geographic Information (VCGI)",
+      "terms": "The item's licence field is a disclaimer that names no restriction (VCGI and the State of Vermont make no representations about the data), and its credit line is \"Vermont Municipalities\"; the card credits VCGI and the municipalities.",
+      "recorded_in": "vt/scripts/build_vt_voting_districts.py",
+      "quote": "its credit line is \"Vermont Municipalities\""
     }
   ]
 }

@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member lists: **County** (`county`, all 14, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Vermont Senate** and **Vermont House** (16 named districts electing 30 senators and 109 named districts electing 150 representatives, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 256 county subdivisions), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — and three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**).
+or the Legislature's own member lists: **County** (`county`, all 14, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (the at-large district, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Vermont Senate** and **Vermont House** (16 named districts electing 30 senators and 109 named districts electing 150 representatives, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 256 county subdivisions), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting District** (`voting-precinct`, every town and city and the wards of six, from the Vermont Center for Geographic Information's statewide layer) and three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -74,6 +74,21 @@ ships network-first as `vt-city-councils.json`, and the weekly re-read is
 same five-digit code, so the Town or City card finds Burlington's council by the state code and that code.
 Every other town or city names nobody (gap `vt-municipal-officeholders`).
 
+**THE VOTING DISTRICT LAYER DRAWS EVERY TOWN AND CITY, AND THE WARDS OF THE SIX THAT HAVE THEM**
+(`voting-precinct`, since 2026-11-30, on Adam's choice of 2026-11-30 to draw the split towns' wards and say every
+other town votes as one district). The source is the Vermont Center for Geographic Information's statewide layer
+of municipal voting districts (ArcGIS item fae5aad934a74108812dbe8ecd6232d4), compiled from the towns and the
+Secretary of State and current as of June 2023: 268 records for 247 towns and cities. Burlington (8 wards),
+Saint Albans City (6), Rutland City (4), Montpelier (3), Barre City (3) and Brattleboro (3 districts numbered 7 to
+9) have wards; every other town is one district, Barre Town and Vergennes being recorded as "only one town-wide
+ward". The nine unincorporated towns, gores and grants are left out (their residents vote in a nearby town), so
+Essex, Bennington and Windham counties have lower coverage floors. Pre-built by
+`vt/scripts/build_vt_voting_districts.py` through `scripts/published_district_layers.py` at Douglas-Peucker 4 m
+(0.44 MB, 115 KB gzipped); its `WARDS` table fails the build if a place gains or loses wards. The card names no
+officeholder and links the Secretary of State's polling places page; it never reads a polling place's name or
+address. Burlington's wards on this layer named the same ward as the city's own 2024 ward map at 2,675 of 2,676 sampled points inside the city's wards (2026-11-30); the layer's Burlington also takes in the city's part of Lake Champlain. The
+quarterly re-check is in `WATCH.md`.
+
 **THE BURLINGTON WARD LAYER DRAWS BURLINGTON'S 8 WARDS AND 4 DISTRICTS** (`city-ward`, since 2026-11-28, under
 the fleet's city council concept), from the city's City_Wards_2024 layer, the map the charter describes for
 every election since the 2024 annual meeting (24 of the charter's 27 approximate coordinates lie within 5 m of
@@ -131,7 +146,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Vermont (`vermont`) — https://districtry.com/vt/
 - Geocoders: address Photon (Vermont-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Vermont-bounded, serial >=1s queue)
 - Ground truth: 44.26216,-72.58085 (Vermont State House, 115 State Street, Montpelier, Washington County) → county Washington County; us-house Congressional District (at Large); vt-senate Washington; vt-house Washington-4. Negative point 45.15000,-72.55000 (Quebec, Canada, north of the Vermont line — outside Vermont and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Vermont State House returns Vermont), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 13 registered (political 4, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.VermontExplorer`.
+- Layers: 14 registered (political 4, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.VermontExplorer`.
 - Scheduled workflows: `update-vt-congress-roster.yml` (Wed 23:43 UTC); `update-vt-legislature-roster.yml` (Thu 23:43 UTC); `vt-validate-sources.yml` (2nd of month 23:43 UTC).
 - Source registry: `vt/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

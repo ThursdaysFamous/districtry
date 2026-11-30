@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "me-senate", "me-house"];
 const EXPECT_DISTRICT = { "county": "Kennebec County", "us-house": "2", "me-senate": "15", "me-house": "59" };
 const NEGATIVE_POINT = "43.50000,-69.40000"; // the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maine";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MaineExplorer";

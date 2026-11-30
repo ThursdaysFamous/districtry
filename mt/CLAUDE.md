@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), **Conservation District** (`conservation-district`, 58 districts from the Department of Natural Resources and Conservation's map, naming each board's supervisors from its directory), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -130,6 +130,26 @@ Lake County keeps a cover floor of its own because the Census's county carries F
 1.48 MB gzipped), so a click is answered from the file; the card links the Secretary of State's where-to-vote
 page. The quarterly re-check is in `WATCH.md`.
 
+**THE CONSERVATION DISTRICT LAYER DRAWS ALL 58 DISTRICTS AND NAMES EACH BOARD'S SUPERVISORS**
+(`conservation-district`, since 2026-11-30; Montana's answer to the done standard's special-district
+level). The lines are the Department of Natural Resources and Conservation's CARDD_Administrative
+layer 2, pre-built by `mt/scripts/build_mt_conservation_districts.py` through
+`scripts/published_district_layers.py` at Douglas-Peucker 4 m (2.2 MB, 670 KB gzipped; Yellowstone
+National Park, the 59th record, is left out). The map still carries two former names, Cascade County
+(now High Plains) and Deer Lodge County (now Deer Lodge Valley); the builder renames both to the
+directory's names and fails if either changes. The map leaves about a third of Custer County and all
+or part of many cities in no district, among them the centres of Billings, Missoula, Great Falls,
+Helena, Bozeman and Kalispell; MCA 76-15-311(3) allows a city to lie only partly inside a district,
+the builder's coverage check holds Custer to its own floor, and the empty card names those places
+(gap `mt-conservation-district-map-holes`). The supervisors come from the department's Conservation
+District Directory, a PDF read with `pdftotext -layout` by `mt/scripts/build_mt_conservation_boards.py`
+into `mt-conservation-boards.json` (58 boards, 374 seats, one vacant, from the directory created
+2026-02-27): each supervisor's name, officer role and whether the seat is an urban supervisor's.
+The directory also prints addresses, telephones and e-mail addresses, and the module refuses any of
+them; associate supervisors, whom a board appoints to advise it, are left out. The other elected
+special districts (fire, hospital, library, park, water and sewer, irrigation, drainage, resort) are
+gap `mt-special-district-boards`. The re-checks are in `WATCH.md`.
+
 **THE COURT LAYER DRAWS MONTANA'S 22 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`mt-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
 `state-counties.json` by `scripts/build_state_courts.py` from the county menu on the Judicial
@@ -173,7 +193,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Montana (`montana`) — https://districtry.com/mt/
 - Geocoders: address Photon (Montana-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Montana-bounded, serial >=1s queue)
 - Ground truth: 46.58566,-112.01822 (Montana State Capitol, 1301 East 6th Avenue, Helena, Lewis and Clark County) → county Lewis and Clark County; us-house 2; mt-senate 41; mt-house 82; mt-judicial-district 1st Judicial District; voting-precinct PRECINCT 13. Negative point 49.15000,-107.00000 (Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 17 registered (political 6, safety 2, schools 3, geography 6); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
+- Layers: 18 registered (political 6, safety 2, schools 3, geography 7); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
 - Scheduled workflows: `update-mt-congress-roster.yml` (Wed 22:45 UTC); `update-mt-legislature-roster.yml` (Thu 22:45 UTC); `mt-validate-sources.yml` (2nd of month 22:45 UTC).
 - Source registry: `mt/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

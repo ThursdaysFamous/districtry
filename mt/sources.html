@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">17 layers — 6 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">18 layers — 6 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1356,7 +1356,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1374,6 +1374,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER YET. Each Montana county is governed by an elected board of county commissioners, and also elects officers such as a clerk and recorder, a treasurer, a sheriff and a county attorney. Butte-Silver Bow and Anaconda-Deer Lodge are each a city and a county in one consolidated government. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap mt-county-officials.</td>
                 <td data-label="Where it applies">Montana — statewide, all 56 counties.</td>
+              </tr>
+              <tr id="layer-conservation-district">
+                <th scope="row"><span class="layer-name">Conservation District</span><code>conservation-district</code></th>
+                <td data-label="What it answers">The conservation district covering the point and the supervisors on its board.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gis.dnrc.mt.gov/arcgis/rest/services/CARDD/CARDD_Administrative/MapServer/2" target="_blank" rel="noopener">Montana Department of Natural Resources and Conservation, Conservation and Resource Development Division: CARDD_Administrative, layer 2 (Conservation Districts), 58 districts and Yellowstone National Park in 59 records, measured 2026-11-30, pre-built by mt/scripts/build_mt_conservation_districts.py and shipped with the app. Two districts carry their former names on the map (Cascade County is now High Plains, Deer Lodge County is now Deer Lodge Valley) and the card uses the names in the department's directory. The map leaves about a third of Custer County and all or part of many cities and towns in no district; the law allows a city to lie only partly inside a district.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">mt-conservation-boards.json: each district's supervisors, with each officer's office and which supervisors are urban supervisors, read from the department's Conservation District Directory (a PDF, created 2026-02-27, read 2026-11-30) by mt/scripts/build_mt_conservation_boards.py: 58 boards, 374 seats, one vacant. The directory also prints addresses, telephone numbers and e-mail addresses; the card carries none of them and links the directory. Associate supervisors, whom a board appoints to advise it, are left out.</td>
+                <td data-label="Where it applies">Montana: statewide, all 58 districts.</td>
               </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
@@ -1535,6 +1546,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Montana — statewide, all 56 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mt/sources.html#dataset-conservation-district",
+      "identifier": "conservation-district",
+      "name": "Conservation District",
+      "description": "The conservation district covering the point and the supervisors on its board. mt-conservation-boards.json: each district's supervisors, with each officer's office and which supervisors are urban supervisors, read from the department's Conservation District Directory (a PDF, created 2026-02-27, read 2026-11-30) by mt/scripts/build_mt_conservation_boards.py: 58 boards, 374 seats, one vacant. The directory also prints addresses, telephone numbers and e-mail addresses; the card carries none of them and links the directory. Associate supervisors, whom a board appoints to advise it, are left out.",
+      "url": "https://districtry.com/mt/sources.html#layer-conservation-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Montana Department of Natural Resources and Conservation, Conservation and Resource Development Division: CARDD_Administrative, layer 2 (Conservation Districts), 58 districts and Yellowstone National Park in 59 records, measured 2026-11-30, pre-built by mt/scripts/build_mt_conservation_districts.py and shipped with the app. Two districts carry their former names on the map (Cascade County is now High Plains, Deer Lodge County is now Deer Lodge Valley) and the card uses the names in the department's directory. The map leaves about a third of Custer County and all or part of many cities and towns in no district; the law allows a city to lie only partly inside a district.",
+          "url": "https://gis.dnrc.mt.gov/arcgis/rest/services/CARDD/CARDD_Administrative/MapServer/2"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Montana: statewide, all 58 districts"
       }
     },
     {

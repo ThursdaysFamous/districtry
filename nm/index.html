@@ -4674,7 +4674,8 @@ function initNewMexicoExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "nm-judicial-district": "nmj", "county": "co",
-    "nm-senate": "nms", "nm-house": "nmh", "school-district-unified": "su", "zip-code": "zp",
+    "nm-senate": "nms", "conservation-district": "cvd", "nm-house": "nmh",
+    "school-district-unified": "su", "special-district": "spd", "zip-code": "zp",
     "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
     "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
     "post-office": "po" };
@@ -4688,8 +4689,9 @@ function initNewMexicoExplorer() {
     "municipality": ["municipality"], "city-council": ["city-ward"],
     "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
-    "police-station": ["police-station"], "fire-station": ["fire-station"],
-    "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
+    "conservation-district": ["conservation-district"], "police-station": ["police-station"],
+    "fire-station": ["fire-station"], "post-office": ["post-office"],
+    "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
   // reach of the fork's WIDEST layer, not the metro: a card that can name an
   // address outside METRO_BBOX needs that address to be geocodable, and a
@@ -4709,7 +4711,8 @@ function initNewMexicoExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "nm-senate-districts.json", "nm-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "nm-judicial-districts.json", "nm-city-wards.json", "nm-precincts.json" ];
+    "tribal-areas.json", "nm-judicial-districts.json", "nm-city-wards.json",
+    "nm-precincts.json", "nm-conservation-districts.json", "nm-special-districts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11609,8 +11612,10 @@ function initNewMexicoExplorer() {
     "nm-judicial-district", // 13 judicial districts of whole counties, 24,225 km2 mean area, measured 2026-11-27 on the drawn file — larger on average than a county, smaller than a congressional district
     "county",            // 33 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "nm-senate",         // 42 Senate districts, each electing one senator
+    "conservation-district", // The 47 soil and water conservation districts on the Secretary of State's map of special districts, pre-built with the app: 6,257 km2 mean area (median 5,636, smallest 1,260, largest 13,519), measured 2026-11-30 on the drawn file, smaller on average than a Senate district (7,498) and larger than a House district (4,499).
     "nm-house",          // 70 House districts, each electing one representative
     "school-district-unified", // 89 school districts, drawn from a tile archive mirrored from TIGERweb
+    "special-district",  // The 31 elected special districts other than the conservation districts on the Secretary of State's map of special districts, pre-built with the app, the four boards elected by district drawn by district: 990 km2 mean area (median 83, smallest 0.3, largest 11,763), measured 2026-11-30 on the drawn file, smaller on average than a House district (4,499) and larger than a ZIP Code area (about 829).
     "zip-code",          // 379 ZIP Code Tabulation Areas that reach into New Mexico (474 in the app's bounding box), about 829 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 130 census county divisions, about 2,417 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "voting-precinct",   // 2,169 precincts in all 33 counties, pre-built from the Secretary of State's precinct layer — 145.19 km2 mean area (median 1.74), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 2,417 km2 of land), and ranked above City, so a city and its council districts draw on top
@@ -17823,6 +17828,351 @@ function initNewMexicoExplorer() {
     }
   });
 
+  /* ---------- 7a3. Conservation District — the Secretary of State's map and election results ----------
+   * New Mexico's 47 soil and water conservation districts, independent
+   * subdivisions of state government under the Soil and Water Conservation
+   * District Act (73-20-25 to 73-20-48 NMSA 1978). This is the "special
+   * districts the state's own law creates" level of the fleet's done
+   * standard (docs/DONE_STANDARD.md, entry 12).
+   *
+   * THE MAP is layer 20 of the Secretary of State's map of special
+   * districts, which the Earth Data Analysis Center at the University of New
+   * Mexico keeps for the Secretary, pre-built by
+   * nm/scripts/build_nm_conservation_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/nm-conservation-districts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. The map still
+   * calls Central Tri-County by its old name, Edgewood (renamed by the Soil
+   * and Water Conservation Commission on 18 June 2024). It leaves some places
+   * in no district (measured 2026-11-30: much of the state's tribal land,
+   * parts of Otero, Sierra and Socorro counties, and all or part of 23 of the
+   * 105 Census places, most of Alamogordo and Santa Fe among them), and
+   * neighbouring districts overlap in slivers (38.7 km2 across 51 pairs), so
+   * a point can get two districts, and the card says so.
+   *
+   * THE SUPERVISORS are read from the Secretary of State's official results
+   * of the 2023 and 2025 regular local elections
+   * (nm/scripts/build_nm_conservation_supervisors.py;
+   * data/app/nm-conservation-supervisors.json), keyed by the district's key
+   * on the map. Each board has five elected seats, three filled in one
+   * election and two in the next, and two supervisors the Commission
+   * appoints, who are in no result and are not named. Where the two
+   * elections do not account for the five seats exactly, only the names the
+   * results settle are shown, and the card says how many seats it leaves
+   * unnamed.
+   * ---------- */
+  var loadNmConservationDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-conservation-districts.json", {}, 2);
+  });
+  var loadNmConservationSupervisors = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-conservation-supervisors.json", {}, 2);
+  });
+  var NM_CONSERVATION_PAGE = "https://nmdeptag.nmsu.edu/apr/soil-and-water-districts.html";
+  var NM_ELECTED_SEATS = 5;
+
+  registerLayer({
+    id: "conservation-district",
+    group: "geography",
+    label: "Conservation District",
+    emptyNote: "No soil and water conservation district covers this point on the Secretary " +
+      "of State's map of special districts. The map leaves some places in no district: " +
+      "much of the state's tribal land, parts of Otero, Sierra and Socorro counties, and " +
+      "all or part of many towns, among them most of Alamogordo and Santa Fe. The " +
+      "conservation district office for your county can say whether this point is in one.",
+    overlay: {
+      load: loadNmConservationDistricts,
+      style: { color: "#556E14", weight: 1.5, fillColor: "#9DB54A", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return featureSetAt(loadNmConservationDistricts, point).then(function (geo) {
+        var feats = (geo && geo.features) ? geo.features : [];
+        var hits = [];
+        for (var i = 0; i < feats.length; i++) {
+          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+            hits.push(feats[i].properties || {});
+          }
+        }
+        if (!hits.length) return null;
+        // The supervisors are a separate file: if it cannot be read, the
+        // district still shows and the card says the names did not load.
+        var result = { seq: seq, districts: hits, supervisors: null };
+        return loadNmConservationSupervisors().then(function (doc) {
+          result.supervisors = doc || {};
+          return result;
+        }, function () { return result; });
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      var doc = result.supervisors;
+      var boards = doc && doc.districts ? doc.districts : null;
+      if (result.districts.length > 1) {
+        wrap.appendChild(renderFieldStack([{
+          label: "More than one district",
+          value: "The Secretary of State's map puts this point inside " +
+            result.districts.length + " districts, where their lines overlap. Each is " +
+            "shown below; the district office can say which one this point is in."
+        }]));
+      }
+      result.districts.forEach(function (p) {
+        var key = p.key != null ? String(p.key) : null;
+        var board = boards && key && Object.prototype.hasOwnProperty.call(boards, key) ? boards[key] : null;
+        wrap.appendChild(renderBodyIntro({
+          title: p.label != null ? String(p.label) : "Conservation District"
+        }));
+        var rows = [];
+        var named = board && board.supervisors ? board.supervisors : [];
+        if (named.length) {
+          wrap.appendChild(renderSectionLabel("Elected supervisors"));
+          wrap.appendChild(renderPersonRows(named.map(function (m) {
+            var badge = "Elected November " + String(m.elected);
+            if (m.writeIn) badge += ", as a write-in candidate";
+            return { name: String(m.name), badge: badge };
+          })));
+          var missing = NM_ELECTED_SEATS - named.length;
+          rows.push({
+            label: "Where these names come from",
+            value: "The Secretary of State's official results of the regular local elections " +
+              "of November 2023 and November 2025, read " + String(doc.read) + ". Names are " +
+              "printed there in capitals and are shown here in ordinary case. A supervisor " +
+              "who has left since, or someone appointed to a seat, is not in the results." +
+              (missing > 0 ? " " + (missing === 1 ? "One of the five elected seats is" :
+                missing + " of the five elected seats are") + " not named here, because the " +
+                "results of those two elections do not show who holds " +
+                (missing === 1 ? "it" : "them") + " now." : "")
+          });
+        } else if (!doc) {
+          rows.push({
+            label: "Supervisors",
+            value: "The list of supervisors did not load, so no one is named here. Try again."
+          });
+        } else {
+          rows.push({
+            label: "Supervisors",
+            value: "Not named here. No board in the Secretary of State's results of the 2023 " +
+              "and 2025 regular local elections could be matched to this district by its name."
+          });
+        }
+        rows.push({
+          label: "How the board is chosen",
+          value: "Five supervisors elected for four-year terms, three at one regular local " +
+            "election and two at the next; four of them must own land in the district. Two " +
+            "more are appointed by the Soil and Water Conservation Commission for one-year " +
+            "terms and are not named here (New Mexico Department of Agriculture, Supervisor " +
+            "Handbook)."
+        });
+        rows.push({
+          label: "How exact this line is",
+          value: "The district's lines are drawn here to within 4 metres from the Secretary " +
+            "of State's map of special districts, which was digitized from the districts' " +
+            "legal descriptions."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+      });
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "Soil and water conservation districts", url: NM_CONSERVATION_PAGE };
+    }
+  });
+
+  /* ---------- 7a4. Special District — the Secretary of State's map and election results ----------
+   * New Mexico's other elected special districts: four arroyo flood control
+   * districts, two conservancy districts, six special hospital districts, the
+   * Lower Rio Grande Public Water Works Authority, eleven water and
+   * sanitation districts and seven watershed districts, 31 in all. This is
+   * the "special districts the state's own law creates" level of the fleet's
+   * done standard (docs/DONE_STANDARD.md, entry 12), beside the conservation
+   * districts the card above draws.
+   *
+   * THE MAP is the layers of the Secretary of State's map of special
+   * districts (the Earth Data Analysis Center's NMSOS_Special service) that
+   * draw them, pre-built by nm/scripts/build_nm_special_districts.py through
+   * scripts/published_district_layers.py (data/app/nm-special-districts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere. Four boards are elected by numbered district and the map draws
+   * those districts, so the card marks the seat the point votes for. A point
+   * can be inside several districts of different kinds (much of Albuquerque is
+   * in the flood control authority and the conservancy district), and each
+   * gets its own entry.
+   *
+   * THE MEMBERS are read from the Secretary of State's official results of
+   * the 2023 and 2025 regular local elections, with the proclamation of the
+   * 2025 election saying which seats were on that ballot
+   * (nm/scripts/build_nm_special_district_boards.py;
+   * data/app/nm-special-district-boards.json), keyed by the district's key.
+   * Only names the two settle are shown: every 2025 winner, a 2023 winner
+   * where that seat was not on the 2025 ballot, and nobody elected earlier.
+   * The card says, district by district, what it leaves out and why.
+   * ---------- */
+  var loadNmSpecialDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-special-districts.json", {}, 2);
+  });
+  var loadNmSpecialBoards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-special-district-boards.json", {}, 2);
+  });
+  var NM_SPECIAL_KIND = {
+    "flood": "Arroyo flood control district",
+    "conservancy": "Conservancy district",
+    "hospital": "Special hospital district",
+    "water-works": "Public water works authority",
+    "water-sanitation": "Water and sanitation district",
+    "watershed": "Watershed district"
+  };
+  var NM_SPECIAL_LEFT = {
+    "by-district": "A district marked not listed was last filled before 2023, or was on " +
+      "the 2025 ballot with no winner in the results.",
+    "2025-only": "Members elected in 2023 or earlier are not listed. Some seats filled in " +
+      "2023 were for the rest of an unexpired term that ended in 2025, and the results do " +
+      "not say which winner held one.",
+    "no-2025-seat": "No seat on this board was on the 2025 ballot, so the members elected " +
+      "in November 2023 hold their seats until at least the end of 2027 unless they have " +
+      "left. A member elected before 2023 to a longer term is not in these results.",
+    "no-result": "Not named here. The Secretary of State's proclamation put a seat on this " +
+      "board on the 2025 ballot, and neither the 2023 nor the 2025 results show a winner " +
+      "for it.",
+    "none": "Not named here. No race for this board is in the Secretary of State's results " +
+      "of the 2023 and 2025 regular local elections."
+  };
+
+  function nmSpecialMember(m, p) {
+    var badge = "";
+    if (m.seat != null) {
+      badge = String(p.seatName || "District").replace(/\s*\d+$/, "") + " " + m.seat;
+      if (p.seat != null && Number(p.seat) === Number(m.seat)) badge += ", this point's district";
+      badge += ", ";
+    } else if (m.seatName) {
+      badge = String(m.seatName) + ", ";
+    }
+    badge += "elected November " + String(m.elected);
+    if (m.writeIn) badge += ", as a write-in candidate";
+    return { name: String(m.name), badge: badge };
+  }
+
+  registerLayer({
+    id: "special-district",
+    group: "geography",
+    label: "Special District",
+    emptyNote: "No hospital, water and sanitation, flood control, watershed or conservancy " +
+      "district on the Secretary of State's map of special districts covers this point. " +
+      "Most of New Mexico is in none of them. Soil and water conservation districts are " +
+      "on their own layer.",
+    overlay: {
+      load: loadNmSpecialDistricts,
+      style: { color: "#8A4B16", weight: 1.5, fillColor: "#C27A3E", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return featureSetAt(loadNmSpecialDistricts, point).then(function (geo) {
+        var feats = (geo && geo.features) ? geo.features : [];
+        var hits = [];
+        for (var i = 0; i < feats.length; i++) {
+          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+            hits.push(feats[i].properties || {});
+          }
+        }
+        if (!hits.length) return null;
+        // The members are a separate file: if it cannot be read, the
+        // districts still show and the card says the names did not load.
+        var result = { seq: seq, districts: hits, boards: null };
+        return loadNmSpecialBoards().then(function (doc) {
+          result.boards = doc || {};
+          return result;
+        }, function () { return result; });
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      var doc = result.boards;
+      var boards = doc && doc.districts ? doc.districts : null;
+      result.districts.forEach(function (p) {
+        var key = p.district != null ? String(p.district) : null;
+        var board = boards && key && Object.prototype.hasOwnProperty.call(boards, key) ? boards[key] : null;
+        var kind = NM_SPECIAL_KIND[String(p.kind)] || "Special district";
+        wrap.appendChild(renderBodyIntro({
+          title: p.districtName != null ? String(p.districtName) : "Special District",
+          note: kind + (p.seatName != null ? ". This point is in " + String(p.seatName) + "." : ".")
+        }));
+        var rows = [];
+        var members = board && board.members ? board.members : [];
+        if (board && (members.length || board.seats)) {
+          wrap.appendChild(renderSectionLabel("Elected board"));
+          var people = [];
+          if (board.seats) {
+            for (var s = 1; s <= board.seats; s++) {
+              var held = null;
+              for (var j = 0; j < members.length; j++) {
+                if (Number(members[j].seat) === s) held = members[j];
+              }
+              if (held) {
+                people.push(nmSpecialMember(held, p));
+              } else {
+                var open = (board.openOnBallot || []).indexOf(s) !== -1;
+                var label = String(p.seatName || "District").replace(/\s*\d+$/, "") + " " + s +
+                  (p.seat != null && Number(p.seat) === s ? ", this point's district" : "");
+                people.push({ name: "Not listed", badge: label,
+                  note: open ? "On the 2025 ballot; the results show no winner" : null });
+              }
+            }
+          } else {
+            people = members.map(function (m) { return nmSpecialMember(m, p); });
+          }
+          wrap.appendChild(renderPersonRows(people));
+          rows.push({
+            label: "Where these names come from",
+            value: "The Secretary of State's official results of the regular local elections " +
+              "of November 2023 and November 2025, read " + String(doc.read) + ", and the " +
+              "proclamation of the 2025 election for which seats were on that ballot. Names " +
+              "are printed there in capitals and are shown here in ordinary case. A member " +
+              "who has left since, or someone appointed to a seat, is not in these results."
+          });
+          var allSeats = board.seats && members.length >= board.seats;
+          if (NM_SPECIAL_LEFT[String(board.basis)] && !allSeats) {
+            rows.push({ label: "Not shown", value: NM_SPECIAL_LEFT[String(board.basis)] });
+          }
+        } else if (!doc) {
+          rows.push({
+            label: "Board",
+            value: "The list of board members did not load, so no one is named here. Try again."
+          });
+        } else {
+          rows.push({
+            label: "Board",
+            value: NM_SPECIAL_LEFT[board ? String(board.basis) : "none"] || NM_SPECIAL_LEFT.none
+          });
+        }
+        // Only a board with a race on those ballots is said to be elected at
+        // the regular local election; the others' elections were not read.
+        if (board && board.basis !== "none") {
+          rows.push({
+            label: "How the board is chosen",
+            value: "Its voters elect the board at New Mexico's regular local election, held " +
+              "every November of odd-numbered years, and a term begins on January 1 after " +
+              "the election (Secretary of State, 2025 Regular Local Election Candidate Guide)."
+          });
+        }
+        rows.push({
+          label: "How exact this line is",
+          value: "The district's lines are drawn here to within 4 metres from the Secretary " +
+            "of State's map of special districts."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+      });
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "2025 local election results",
+        url: "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2897" };
+    }
+  });
+
   /* ---------- 7b. Judicial District — New Mexico's judicial districts, whole counties ----------
    * 13 judicial districts of whole counties, dissolved from this app's own
    * county
@@ -19843,8 +20193,12 @@ function initNewMexicoExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "nm-senate", "nm-house", "nm-judicial-district",
     "school-district-unified", "county", "county-subdivision", "municipality",
-    "city-ward", "voting-precinct", "zip-code", "tribal-government", "police-station", "fire-station",
-    "post-office"];
+    "city-ward",
+    // The conservation district sits after the city, as Montana's, Oklahoma's and
+    // Indiana's special districts do: a district on top of the governments a
+    // reader lives in. The other special districts follow it.
+    "conservation-district", "special-district", "voting-precinct", "zip-code", "tribal-government", "police-station",
+    "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
     for (var i = 0; i < LAYER_SIDEBAR_RANK.length; i++) pos[LAYER_SIDEBAR_RANK[i]] = i;
@@ -20372,9 +20726,10 @@ function initNewMexicoExplorer() {
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
     "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
     "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#556E14": "#9BBE4E", "#6B7280": "#B1BACE",
+    "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8A4B16": "#E99251", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
+    "#B0316E": "#FF87B8", "#C27A3E": "#FDC294", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

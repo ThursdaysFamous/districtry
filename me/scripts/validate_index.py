@@ -95,9 +95,9 @@ MIN_REGISTER_LAYER = 10
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "county", "me-senate", "me-house", "school-district-unified",
-    "school-district-secondary", "zip-code", "municipality", "city-ward",
-    "school-district-elementary", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "school-district-secondary", "zip-code", "municipality",
+    "voting-precinct", "city-ward", "school-district-elementary",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -107,6 +107,7 @@ GEOMETRY_FILES = {
     "congress-districts.json": (2, 2),  # The 2 U.S. House districts, TIGERweb layer 0 (CD120), the same map as layer 4 (CD119).
     "me-senate-districts.json": (35, 35),  # The 35 Maine Senate districts, TIGERweb layer 1 (2026 State Legislative Districts - Upper).
     "me-house-districts.json": (151, 151),  # The 151 Maine House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower).
+    "me-voting-districts.json": (166, 166),  # The voting districts of Androscoggin, Cumberland, Kennebec, Sagadahoc, Waldo and York counties: 124 towns and cities that vote as one district, 2 unorganized territories, 29 wards or districts of Portland, Lewiston, Auburn, Brunswick and Westbrook from each one's own map, 4 pieces of those towns their maps leave out, and 7 places that vote by ward drawn whole; pre-built by me/scripts/build_me_voting_districts.py through scripts/published_district_layers.py (Douglas-Peucker at 4 m; a 55,200-point agreement gate, measured 99.97%, and every populated 2020 block in one district, measured 2026-11-30). 0.83 MB, 236 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because each of the 166 records is one district.
     "me-city-wards.json": (12, 12),  # Portland's 5 council districts and Lewiston's 7 wards, pre-built by me/scripts/build_me_city_wards.py through scripts/city_ward_maps.py from the map each city publishes, each held to the Census outline of its city.
     "zip-index.json": (424, 424),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (8, 8),  # Maine's tribal land (scripts/build_tribal_areas.py) — four reservations and four pieces of off-reservation trust land, held by four nations, at the Census's own detail (557 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
