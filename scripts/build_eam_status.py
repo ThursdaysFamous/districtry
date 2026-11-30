@@ -3876,8 +3876,13 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("id-senate", "id-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's board of three county commissioners is named on the
+        # County card, each member the winner of the seat's most recent general
+        # election in the state's records (id/scripts/
+        # build_id_county_commissioners.py, since 2026-11-30). A seat is
+        # numbered by its district, but the whole county votes for every seat
+        # (measured in the 2026 results by that builder), so no district map
+        # is owed.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The thirteen cities of 25,000 or more name their mayor and council

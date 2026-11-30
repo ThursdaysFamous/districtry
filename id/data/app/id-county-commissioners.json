@@ -1,0 +1,1373 @@
+{
+ "16001": {
+  "ballot2026": {
+   "District 1": "4 year term - Vote for 1",
+   "District 2": "2 year term - Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Ada County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Ryan Davidson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Rod W. Beck",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Tom Dayley",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16003": {
+  "ballot2026": {
+   "District 1": "4 Year Term (Vote for One)",
+   "District 2": "2 Year Term (Vote for 1)"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Adams County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Joe Iveson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Daren Ward",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Viki Purdy",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16005": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bannock County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Ernie Moser",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Jeff Hough",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ken Bullock",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16007": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bear Lake County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Alan Eborn",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Rex L. Payne",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Wynn Olsen",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16009": {
+  "ballot2026": {
+   "District 1": "Four Year Term - Vote for 1",
+   "District 2": "Two Year Term - Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Benewah County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Mark L. Reynolds",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Philip R. Lampert",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Robert Short",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16011": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bingham County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Drew Jensen",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Whitney Manwaring",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Eric Jackson",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16013": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Blaine County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Lindsay Mollineaux",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Muffy Davis",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Angenie McCleary",
+    "party": "Democratic",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16015": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Boise County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Bob Callahan",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Clay Tucker",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Lindy Lindstrom",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16017": {
+  "ballot2026": {
+   "District 1": "(4-year term)",
+   "District 2": "(2-year term)"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bonner County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Brian Domke",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Asia Williams",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ron Korn",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16019": {
+  "ballot2026": {
+   "District 1": "",
+   "District 2": ""
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bonneville County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Karl T. Casperson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Jon Walker",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Michelle Mallard",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16021": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Boundary County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Lester Pinkerton",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Tim Bertling",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ben Robertson",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16023": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Butte County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Blake Van Etten",
+    "party": "Independent",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "M.H. \"Hootie\" Langseth",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Brian Harrell",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16025": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Camas County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Galen Colter",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Marshall Ralph",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Travis Kramer",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16027": {
+  "ballot2026": {
+   "District 1": "4 year term",
+   "District 2": "2 year term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Canyon County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Leslie Van Beek",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Brad Holton",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Zach Brooks",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16029": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Caribou County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Marty McCullough",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Bryce Somsen",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Mark Mathews",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16031": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Cassia County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Leonard M. Beck",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Robert J. Kunau",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Kent R. Searle",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16033": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Clark County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Nick Hillman",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Gregory A. Shenton",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "MaCoy Ward",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16035": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Clearwater County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Mitch Reggear",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Vincent Frazier",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ken Harvey",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16037": {
+  "ballot2026": {
+   "District 1": "4 year term",
+   "District 2": "2 year term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Custer County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Will Naillon",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Randy Corgatelli",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Gordon H. Vaden",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16039": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Elmore County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Franklin \"Bud\" Corbus",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Crystal Rodgers",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Albert Hofer",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16041": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Franklin County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Zan Bowles",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Robert C. Swainston",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Zachary R. Stewart",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16043": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Fremont County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Blair W. Dance",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "L. Scott Kamachi",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Rick Hill",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16045": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Gem County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Kirk Wille",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Bill Butticci",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Mark H. Rekow",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16047": {
+  "ballot2026": {
+   "District 1": "Four Year Term",
+   "District 2": "Two Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Gooding County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Vern Eames",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Mark E. Bolduc",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ron Buhler",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16049": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Idaho County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "R. Skipper \"Skip\" Brandt",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Ted S. Lindsley",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Brad Higgins",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16051": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Jefferson County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Shayne Young",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Scott B. Hancock",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Roger Clark",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16053": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Jerome County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "A. Ben Crouch",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Charles M. Howell",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Art Watkins",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16055": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Kootenai County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Marc Eberlein",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Bruce Mattare",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Leslie Duncan",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16057": {
+  "ballot2026": {
+   "District 1": "Vote for 1 (4 Year Term)",
+   "District 2": "Vote for 1 (2 Year Term)"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Latah County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Tony Johnson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Tom Lamar",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jason Stooks",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16059": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Lemhi County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Rick Carlson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Kim Caywood-Kesl",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Lynn D. Bowerman",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16061": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Lewis County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Mike Tornatore",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Justin McLeod",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Eric Hasselstrom",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16063": {
+  "ballot2026": {
+   "District 1": "Vote for 1",
+   "District 2": "Vote for 1"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Lincoln County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Tim Ridinger",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Rebecca Wood",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Nathan W. Schutte",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16065": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Madison County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Brent Mendenhall",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Dustin A. Parkinson",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Todd Smith",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16067": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Minidoka County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Sheryl Koyle",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Dan Schaeffer",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jared Orton",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16069": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Nez Perce County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Hannah Liedkie",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Douglas W. Havens",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Joe Gish",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16071": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Oneida County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Bill Lewis",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Ken Eliason",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Brian K. Jeppsen",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16073": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Owyhee County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Walt Holton",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Kelly Aberasturi",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Cindy L. Bachman",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16075": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Payette County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Anne-Marie Kelso",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Jennifer Riebe",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ken Bishop",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16077": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Power County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Jason Todd Povey",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "William \"Bill\" Lasley",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Chris Fehringer",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16079": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Shoshone County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Melissa Cowles",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "David R. Dose",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jeff Zimmerman",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16081": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Teton County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Brad Wolfe",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Mike Whitfield",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ron James",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16083": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Twin Falls County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Brent D. Reinke",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Don Hall",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Rocky Matthews",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16085": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Valley County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Katlin Caldwell",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Sherry Maupin",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Neal Thompson",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "16087": {
+  "ballot2026": {
+   "District 1": "4 Year Term",
+   "District 2": "2 Year Term"
+  },
+  "body": "Board of County Commissioners",
+  "county": "Washington County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Jim Harberd",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Nathan Marvin",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Gordon Wilkerson",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "_source": {
+  "adaUrl": "https://adacounty.id.gov/elections/election-results/",
+  "name": "Idaho Secretary of State, Elections Database (general elections of 8 November 2022 and 5 November 2024), with Ada County's official results of 5 November 2024 and each county's official results of the 3 November 2026 general for the seats that change in January 2027",
+  "read": "2026-11-30",
+  "takesOffice": "2027-01",
+  "url": "https://canvass.sos.idaho.gov/",
+  "witnessUrl": "https://results.voteidaho.gov/results/public/id/elections/nov2026"
+ }
+}

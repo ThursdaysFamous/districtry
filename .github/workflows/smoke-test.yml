@@ -1986,6 +1986,15 @@ jobs:
           python3 nm/scripts/build_nm_county_commissioners.py --check
           python3 nm/scripts/build_nm_commission_districts.py --check
 
+      # Idaho names every county's three county commissioners from the
+      # Secretary of State's 2022 and 2024 general election results, with Ada
+      # County's 2024 races from the county's own official results. Offline:
+      # the names against the saved results they were read from, and the
+      # card's wording.
+      - name: ID county commissioners match their record
+        if: ${{ !cancelled() }}
+        run: python3 id/scripts/build_id_county_commissioners.py --check
+
       # Georgia draws a county's commission or school board districts only
       # from a map office file the precinct check passed: each district
       # contest on the 2024 and 2026 ballots read against the 2024 precinct

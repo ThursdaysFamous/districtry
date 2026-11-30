@@ -616,6 +616,26 @@ INSTANCES = [
          index_provenance="each name the winner of that seat's most recent "
                           "general election in the New Mexico Secretary of "
                           "State's election records, dated to it"),
+    # IDAHO NAMES ELECTION WINNERS too, from the Secretary of State's Elections
+    # Database (the 2022 and 2024 generals; Ada County's 2024 races from the
+    # county's own official results), with Districts 1 and 2, on the
+    # 3 November 2026 ballot, marked as changing in January 2027 (Adam's
+    # "names now" of 2026-11-30). Every commissioner is elected by the whole
+    # county, so no district is drawn and every page opens the County layer.
+    dict(tag="id", state="Idaho", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Idaho boards of county commissioners",
+         app_name="districtry Idaho", app_url="https://districtry.com/id/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("id_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Idaho Secretary of State's "
+                          "election records, dated to it"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -4917,6 +4937,102 @@ def nm_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+ID_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the Idaho Secretary of State's election records (Ada County's 2024 "
+           "races from the county's own official results), each dated to that "
+           "election. They are election winners, not a list the county keeps up "
+           "to date: a commissioner who has resigned or died since, and anyone "
+           "appointed in their place, is not in those results.")
+ID_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
+                 "general election, from the Idaho Secretary of State's "
+                 "election records.")
+ID_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Idaho's election records.")
+ID_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Idaho's official results,\nand this page dates "
+                 "each name to that election rather than claiming the seat is "
+                 "still held.")
+ID_RECORDS_URL = "https://canvass.sos.idaho.gov/"
+
+
+def id_commissioners(inst):
+    """Idaho: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, party?,
+    election, changes?} for Districts 1 to 3, and the seats on the
+    3 November 2026 ballot (`ballot2026`)
+    (id/scripts/build_id_county_commissioners.py).
+
+    A seat whose term ends in January 2027 says so beside its election date,
+    and the page closes with the seats on the 2026 ballot."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "id-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("id-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts = []
+        for seat in seats:
+            when = _mn_date(seat.get("election"))
+            if not (seat.get("name") or "").strip() or not when:
+                problems.append("id %s County %r names %r with no election date"
+                                % (name, seat.get("seat"), seat.get("name")))
+                continue
+            note = "Elected %s." % when
+            if seat.get("changes"):
+                note += " Term ends January 2027."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            districts.append(district(seat.get("seat") or "Board seat", [member]))
+        if not _count_named(districts, []):
+            problems.append("id %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        changing = sorted(rec.get("ballot2026") or {})
+        closing = ["Each seat is numbered by a commissioner district, but every "
+                   "commissioner is elected by the whole county."]
+        if changing:
+            one = len(changing) == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for %s, "
+                           "%s office in January 2027, in place of each seat above "
+                           "whose term ends then. %s not named here until then."
+                           % ("" if one else "s",
+                              changing[0] if one else
+                              ", ".join(changing[:-1]) + " and " + changing[-1],
+                              "takes" if one else "take",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Idaho Secretary of State's Elections Database</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(ID_RECORDS_URL), esc(asof)))
+        if name == "Ada":
+            source_html += (" Ada County's 2024 races, which that database does "
+                            "not carry, are from the county's own official results.")
+        out[name] = {"districts": districts, "extras": [], "skipped": [],
+                     "slug": county_slug(name), "at_large": False,
+                     "source_file": path,
+                     "lede": esc(ID_LEDE), "standfirst": ID_STANDFIRST,
+                     "desc": ID_DESC, "disclaimer": ID_DISCLAIMER,
+                     "cta_note": ("Opens the map with the county layer on, whose "
+                                  "card lists this board from the same records."),
+                     "source_html": source_html, "closing": closing}
+    note = ("%d of Idaho's 44 counties, every seat named from the state's "
+            "election records" % len(out))
+    return out, problems, nameless, [path], note
+
+
 # Every adapter returns (counties, problems, nameless, paths_read, note):
 #   counties    {county name: record} — the pages to write.
 #   problems    anything that should fail the build, in words.
@@ -4948,6 +5064,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "az_supervisors": az_supervisors,
             "ga_commissioners": ga_commissioners,
             "nm_commissioners": nm_commissioners,
+            "id_commissioners": id_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

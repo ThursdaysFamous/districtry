@@ -1,0 +1,2245 @@
+{
+ "record": {
+  "ada2024": {
+   "contests": 2,
+   "sha256": "0520235cea86019b424094430c082a674dd150cfb7c6aa17270de555bc25cbc5"
+  },
+  "changing": 88,
+  "counties": 44,
+  "generals": {
+   "2022": {
+    "contests": 87,
+    "sha256": "6ab04e7682f438a82691b383be97907803fc4a5a842774551a8998425df45a21"
+   },
+   "2024": {
+    "contests": 86,
+    "sha256": "2508cf8c34d89f29c9c03b3187755ddb690093b25e0ef6e4be23bb69f62e235c"
+   }
+  },
+  "members": 132,
+  "read": "2026-11-30",
+  "shipped_sha256": "2d0532fd5aec5aad7fdd4f75ea58d122b641d2bcb3c1efae92f58831cca62592",
+  "witness": {
+   "election": "nov2026",
+   "lowestShare": [
+    0.578,
+    "Bonneville County District 2"
+   ],
+   "sha256": "83af4915eac23fe85383d5839de259fe2fb3ba8a59c256bcd1c0f9a1ab53bb2a"
+  }
+ },
+ "source": {
+  "ada2024": {
+   "contests": [
+    {
+     "contest": "ada-2024-1",
+     "county": "Ada",
+     "party": {
+      "Jonathan Lashley": "Democratic",
+      "Ryan Davidson": "Republican"
+     },
+     "seat": "District 1",
+     "votes": {
+      "Jonathan Lashley": 107471,
+      "Ryan Davidson": 145430
+     }
+    },
+    {
+     "contest": "ada-2024-3",
+     "county": "Ada",
+     "party": {
+      "Devin Gutierrez": "Democratic",
+      "Tom Dayley": "Republican"
+     },
+     "seat": "District 3",
+     "votes": {
+      "Devin Gutierrez": 104188,
+      "Tom Dayley": 147303
+     }
+    }
+   ],
+   "sha256": "0520235cea86019b424094430c082a674dd150cfb7c6aa17270de555bc25cbc5"
+  },
+  "generals": {
+   "2022": {
+    "contests": [
+     {
+      "contest": "17372",
+      "county": "Clark",
+      "party": {
+       "Gregory A. Shenton": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Gregory A. Shenton": 165
+      }
+     },
+     {
+      "contest": "17373",
+      "county": "Clark",
+      "party": {
+       "MaCoy Ward": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "MaCoy Ward": 187
+      }
+     },
+     {
+      "contest": "17378",
+      "county": "Bear Lake",
+      "party": {
+       "Rex L. Payne": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Rex L. Payne": 2007
+      }
+     },
+     {
+      "contest": "17379",
+      "county": "Bear Lake",
+      "party": {
+       "Wynn S. Olsen": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Wynn S. Olsen": 2125
+      }
+     },
+     {
+      "contest": "17385-2",
+      "county": "Adams",
+      "party": {
+       "Daren Ward": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Daren Ward": 1320
+      }
+     },
+     {
+      "contest": "17385-3",
+      "county": "Adams",
+      "party": {
+       "Lee Ann Evans": "Democratic",
+       "Viki Purdy": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Lee Ann Evans": 665,
+       "Viki Purdy": 1631
+      }
+     },
+     {
+      "contest": "17391",
+      "county": "Minidoka",
+      "party": {
+       "Dan Schaeffer": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Dan Schaeffer": 4300
+      }
+     },
+     {
+      "contest": "17392",
+      "county": "Minidoka",
+      "party": {
+       "Jared Berkeley Orton": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jared Berkeley Orton": 4208
+      }
+     },
+     {
+      "contest": "17400",
+      "county": "Gooding",
+      "party": {
+       "Mark E. Bolduc": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Mark E. Bolduc": 3617
+      }
+     },
+     {
+      "contest": "17401",
+      "county": "Gooding",
+      "party": {
+       "Ron Buhler": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ron Buhler": 3612
+      }
+     },
+     {
+      "contest": "17408",
+      "county": "Canyon",
+      "party": {
+       "Brad Holton": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Brad Holton": 47985
+      }
+     },
+     {
+      "contest": "17409",
+      "county": "Canyon",
+      "party": {
+       "Zach Brooks": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Zach Brooks": 47560
+      }
+     },
+     {
+      "contest": "17425",
+      "county": "Oneida",
+      "party": {
+       "Ken Eliason": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Ken Eliason": 1449
+      }
+     },
+     {
+      "contest": "17426",
+      "county": "Oneida",
+      "party": {
+       "Brian K. Jeppsen": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Brian K. Jeppsen": 1329
+      }
+     },
+     {
+      "contest": "17432",
+      "county": "Blaine",
+      "party": {
+       "Muffy Davis": "Democratic"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Muffy Davis": 8169
+      }
+     },
+     {
+      "contest": "17433",
+      "county": "Blaine",
+      "party": {
+       "Angenie McCleary": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Angenie McCleary": 7969
+      }
+     },
+     {
+      "contest": "17441",
+      "county": "Boise",
+      "party": {
+       "Clay Tucker": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Clay Tucker": 2925
+      }
+     },
+     {
+      "contest": "17442",
+      "county": "Boise",
+      "party": {
+       "Lindy Lindstrom": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Lindy Lindstrom": 2901
+      }
+     },
+     {
+      "contest": "17448",
+      "county": "Latah",
+      "party": {
+       "Brian A. Loomis": "Republican",
+       "Tom Lamar": "Democratic"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Brian A. Loomis": 7204,
+       "Tom Lamar": 7719
+      }
+     },
+     {
+      "contest": "17449",
+      "county": "Latah",
+      "party": {
+       "Carl Berglund": "Republican",
+       "John Bohman": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Carl Berglund": 7222,
+       "John Bohman": 7600
+      }
+     },
+     {
+      "contest": "17456",
+      "county": "Nez Perce",
+      "party": {
+       "Douglas W. Havens": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Douglas W. Havens": 10859
+      }
+     },
+     {
+      "contest": "17457",
+      "county": "Nez Perce",
+      "party": {
+       "Douglas A. Zenner": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Douglas A. Zenner": 11026
+      }
+     },
+     {
+      "contest": "17467",
+      "county": "Boundary",
+      "party": {},
+      "seat": "District 2",
+      "votes": {
+       "John L. White": 148,
+       "Steve Fioravanti": 2400,
+       "Tim Bertling": 2599
+      }
+     },
+     {
+      "contest": "17468",
+      "county": "Boundary",
+      "party": {
+       "Ben Robertson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ben Robertson": 4473
+      }
+     },
+     {
+      "contest": "17474",
+      "county": "Power",
+      "party": {
+       "William \"Bill\" Lasley": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "William \"Bill\" Lasley": 1725
+      }
+     },
+     {
+      "contest": "17475",
+      "county": "Power",
+      "party": {
+       "Delane Anderson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Delane Anderson": 1741
+      }
+     },
+     {
+      "contest": "17481",
+      "county": "Idaho",
+      "party": {
+       "Ted S. Lindsley": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Ted S. Lindsley": 6483
+      }
+     },
+     {
+      "contest": "17482",
+      "county": "Idaho",
+      "party": {
+       "Denis Duman": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Denis Duman": 6347
+      }
+     },
+     {
+      "contest": "17488",
+      "county": "Butte",
+      "party": {
+       "M.H. \"Hootie\" Langseth": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "M.H. \"Hootie\" Langseth": 900
+      }
+     },
+     {
+      "contest": "17489",
+      "county": "Butte",
+      "party": {
+       "Brian Harrell": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Brian Harrell": 892
+      }
+     },
+     {
+      "contest": "17494",
+      "county": "Shoshone",
+      "party": {
+       "David R. Dose": "Republican",
+       "Jay L. Huber": "Democratic"
+      },
+      "seat": "District 2",
+      "votes": {
+       "David R. Dose": 2492,
+       "Jay L. Huber": 1628
+      }
+     },
+     {
+      "contest": "17495",
+      "county": "Shoshone",
+      "party": {
+       "Jeffrey Zimmerman": "Republican",
+       "John Hansen": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jeffrey Zimmerman": 2664,
+       "John Hansen": 1433
+      }
+     },
+     {
+      "contest": "17502",
+      "county": "Bingham",
+      "party": {
+       "Andy Hansen": "Independent",
+       "Whitney Manwaring": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Andy Hansen": 2068,
+       "Whitney Manwaring": 9807
+      }
+     },
+     {
+      "contest": "17503",
+      "county": "Bingham",
+      "party": {
+       "Eric Jackson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Eric Jackson": 10702
+      }
+     },
+     {
+      "contest": "17511",
+      "county": "Washington",
+      "party": {
+       "Nathan Marvin": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Nathan Marvin": 3392
+      }
+     },
+     {
+      "contest": "17512",
+      "county": "Washington",
+      "party": {
+       "Gordon Wilkerson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Gordon Wilkerson": 3381
+      }
+     },
+     {
+      "contest": "17517",
+      "county": "Camas",
+      "party": {
+       "Marshall Ralph": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Marshall Ralph": 469
+      }
+     },
+     {
+      "contest": "17518",
+      "county": "Camas",
+      "party": {
+       "Travis Kramer": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Travis Kramer": 477
+      }
+     },
+     {
+      "contest": "17523",
+      "county": "Madison",
+      "party": {
+       "Dustin A. Parkinson": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Dustin A. Parkinson": 7510
+      }
+     },
+     {
+      "contest": "17524",
+      "county": "Madison",
+      "party": {
+       "Todd L. Smith": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Todd L. Smith": 7292
+      }
+     },
+     {
+      "contest": "17531",
+      "county": "Lewis",
+      "party": {
+       "Justin McLeod": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Justin McLeod": 1278
+      }
+     },
+     {
+      "contest": "17532",
+      "county": "Lewis",
+      "party": {
+       "Eric Hasselstrom": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Eric Hasselstrom": 1213
+      }
+     },
+     {
+      "contest": "17537",
+      "county": "Jefferson",
+      "party": {
+       "Scott B. Hancock": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Scott B. Hancock": 8106
+      }
+     },
+     {
+      "contest": "17538",
+      "county": "Jefferson",
+      "party": {
+       "Roger Clark": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Roger Clark": 8160
+      }
+     },
+     {
+      "contest": "17544",
+      "county": "Payette",
+      "party": {
+       "Jennifer Riebe": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Jennifer Riebe": 6675
+      }
+     },
+     {
+      "contest": "17545",
+      "county": "Payette",
+      "party": {
+       "Reece Hrizuk": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Reece Hrizuk": 6729
+      }
+     },
+     {
+      "contest": "17551",
+      "county": "Caribou",
+      "party": {
+       "Bryce Somsen": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Bryce Somsen": 1946
+      }
+     },
+     {
+      "contest": "17552",
+      "county": "Caribou",
+      "party": {
+       "Mark Mathews": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Mark Mathews": 1929
+      }
+     },
+     {
+      "contest": "17557",
+      "county": "Teton",
+      "party": {
+       "John Smaellie": "Republican",
+       "Mike Whitfield": "Democratic",
+       "Nita \"Penny\" Vasquez": "Independent"
+      },
+      "seat": "District 2",
+      "votes": {
+       "John Smaellie": 2146,
+       "Mike Whitfield": 2521,
+       "Nita \"Penny\" Vasquez": 22
+      }
+     },
+     {
+      "contest": "17558",
+      "county": "Teton",
+      "party": {
+       "Bob Heneage": "Democratic",
+       "Pete Moyer": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Bob Heneage": 2408,
+       "Pete Moyer": 2287
+      }
+     },
+     {
+      "contest": "17564",
+      "county": "Valley",
+      "party": {
+       "Joey Pietri": "Democratic",
+       "Sherry Maupin": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Joey Pietri": 2488,
+       "Sherry Maupin": 2704
+      }
+     },
+     {
+      "contest": "17565",
+      "county": "Valley",
+      "party": {
+       "Erin Greaves": "Democratic",
+       "Neal Thompson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Erin Greaves": 2344,
+       "Neal Thompson": 2858
+      }
+     },
+     {
+      "contest": "17575",
+      "county": "Fremont",
+      "party": {
+       "L. Scott Kamachi": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "L. Scott Kamachi": 3944
+      }
+     },
+     {
+      "contest": "17576",
+      "county": "Fremont",
+      "party": {
+       "Rick Hill": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Rick Hill": 3844
+      }
+     },
+     {
+      "contest": "17583",
+      "county": "Bannock",
+      "party": {
+       "Jeff Hough": "Republican",
+       "Lisa Alexander": "Democratic"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Jeff Hough": 15170,
+       "Lisa Alexander": 9999
+      }
+     },
+     {
+      "contest": "17584",
+      "county": "Bannock",
+      "party": {
+       "John Crowder": "Republican",
+       "Kathleen Lewis": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "John Crowder": 14753,
+       "Kathleen Lewis": 10412
+      }
+     },
+     {
+      "contest": "17593",
+      "county": "Jerome",
+      "party": {
+       "Charles M. Howell": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Charles M. Howell": 4297
+      }
+     },
+     {
+      "contest": "17594",
+      "county": "Jerome",
+      "party": {
+       "John P. Crozier": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "John P. Crozier": 4448
+      }
+     },
+     {
+      "contest": "17601",
+      "county": "Gem",
+      "party": {
+       "Bill Butticci": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Bill Butticci": 6587
+      }
+     },
+     {
+      "contest": "17602",
+      "county": "Gem",
+      "party": {
+       "Mark H. Rekow": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Mark H. Rekow": 6600
+      }
+     },
+     {
+      "contest": "17607",
+      "county": "Twin Falls",
+      "party": {
+       "Don Hall": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Don Hall": 19183
+      }
+     },
+     {
+      "contest": "17608",
+      "county": "Twin Falls",
+      "party": {
+       "Jack Johnson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jack Johnson": 19044
+      }
+     },
+     {
+      "contest": "17616",
+      "county": "Franklin",
+      "party": {
+       "Robert C. Swainston": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Robert C. Swainston": 3748
+      }
+     },
+     {
+      "contest": "17617",
+      "county": "Franklin",
+      "party": {
+       "R. Dirk Bowles": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "R. Dirk Bowles": 3681
+      }
+     },
+     {
+      "contest": "17622",
+      "county": "Lincoln",
+      "party": {
+       "Rebecca Wood": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Rebecca Wood": 1064
+      }
+     },
+     {
+      "contest": "17623",
+      "county": "Lincoln",
+      "party": {
+       "Nathan W. Schutte": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Nathan W. Schutte": 1172
+      }
+     },
+     {
+      "contest": "17628",
+      "county": "Kootenai",
+      "party": {
+       "Bruce Mattare": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Bruce Mattare": 50234
+      }
+     },
+     {
+      "contest": "17629",
+      "county": "Kootenai",
+      "party": {
+       "Leslie Duncan": "Republican",
+       "Ruben R Miranda": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Leslie Duncan": 46635,
+       "Ruben R Miranda": 14466
+      }
+     },
+     {
+      "contest": "17644",
+      "county": "Benewah",
+      "party": {
+       "Don \"Mike\" Ingersoll": "Independent",
+       "Philip R. Lampert": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Don \"Mike\" Ingersoll": 279,
+       "Philip R. Lampert": 2799
+      }
+     },
+     {
+      "contest": "17645",
+      "county": "Benewah",
+      "party": {
+       "Robert Short": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Robert Short": 2925
+      }
+     },
+     {
+      "contest": "17651",
+      "county": "Cassia",
+      "party": {
+       "Robert J. Kunau": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Robert J. Kunau": 5341
+      }
+     },
+     {
+      "contest": "17652",
+      "county": "Cassia",
+      "party": {
+       "Kent R. Searle": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Kent R. Searle": 5409
+      }
+     },
+     {
+      "contest": "17659",
+      "county": "Bonner",
+      "party": {
+       "Asia Williams": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Asia Williams": 15486
+      }
+     },
+     {
+      "contest": "17660",
+      "county": "Bonner",
+      "party": {
+       "Luke Omodt": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Luke Omodt": 16217
+      }
+     },
+     {
+      "contest": "17667",
+      "county": "Elmore",
+      "party": {
+       "Crystal Rodgers": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Crystal Rodgers": 5642
+      }
+     },
+     {
+      "contest": "17668",
+      "county": "Elmore",
+      "party": {
+       "Al Hofer": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Al Hofer": 5424
+      }
+     },
+     {
+      "contest": "17677",
+      "county": "Owyhee",
+      "party": {
+       "Kelly Aberasturi": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Kelly Aberasturi": 2866
+      }
+     },
+     {
+      "contest": "17678",
+      "county": "Owyhee",
+      "party": {
+       "Joe Merrick": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Joe Merrick": 2816
+      }
+     },
+     {
+      "contest": "17684",
+      "county": "Custer",
+      "party": {
+       "Adam Josiah Marvel": "Independent",
+       "Randy Corgatelli": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Adam Josiah Marvel": 312,
+       "Randy Corgatelli": 1622
+      }
+     },
+     {
+      "contest": "17692",
+      "county": "Clearwater",
+      "party": {
+       "Vincent Frazier": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Vincent Frazier": 2685
+      }
+     },
+     {
+      "contest": "17693",
+      "county": "Clearwater",
+      "party": {
+       "Rick Miller": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Rick Miller": 2735
+      }
+     },
+     {
+      "contest": "17700",
+      "county": "Bonneville",
+      "party": {
+       "Jon Walker": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Jon Walker": 23646
+      }
+     },
+     {
+      "contest": "17701",
+      "county": "Bonneville",
+      "party": {
+       "Bryon L. Reed": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Bryon L. Reed": 23271
+      }
+     },
+     {
+      "contest": "17715",
+      "county": "Ada",
+      "party": {
+       "Rod W. Beck": "Republican",
+       "Stan Ridgeway": "Democratic"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Rod W. Beck": 97360,
+       "Stan Ridgeway": 81738
+      }
+     },
+     {
+      "contest": "17716",
+      "county": "Ada",
+      "party": {
+       "Anthony (Tony) Jones": "Independent",
+       "Patricia Nilsson": "Democratic",
+       "Tom Dayley": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Anthony (Tony) Jones": 8628,
+       "Patricia Nilsson": 77127,
+       "Tom Dayley": 92251
+      }
+     },
+     {
+      "contest": "17731",
+      "county": "Lemhi",
+      "party": {
+       "Jerry D. Anderson": "Democratic",
+       "Kim Caywood-Kesl": "Republican"
+      },
+      "seat": "District 2",
+      "votes": {
+       "Jerry D. Anderson": 620,
+       "Kim Caywood-Kesl": 2989
+      }
+     },
+     {
+      "contest": "17732",
+      "county": "Lemhi",
+      "party": {
+       "Lynn D. Bowerman": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Lynn D. Bowerman": 3259
+      }
+     }
+    ],
+    "date": "2022-11-08",
+    "sha256": "6ab04e7682f438a82691b383be97907803fc4a5a842774551a8998425df45a21"
+   },
+   "2024": {
+    "contests": [
+     {
+      "contest": "19803",
+      "county": "Adams",
+      "party": {
+       "Joe Iveson": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Joe Iveson": 2223
+      }
+     },
+     {
+      "contest": "19804",
+      "county": "Adams",
+      "party": {
+       "Viki Purdy": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Viki Purdy": 2090
+      }
+     },
+     {
+      "contest": "19805",
+      "county": "Bannock",
+      "party": {
+       "Ernie Moser": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Ernie Moser": 32127
+      }
+     },
+     {
+      "contest": "19806",
+      "county": "Bannock",
+      "party": {
+       "Ken Bullock": "Republican",
+       "Tamara Code": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ken Bullock": 24531,
+       "Tamara Code": 14301
+      }
+     },
+     {
+      "contest": "19807",
+      "county": "Bear Lake",
+      "party": {
+       "Alan Eborn": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Alan Eborn": 2912
+      }
+     },
+     {
+      "contest": "19808",
+      "county": "Bear Lake",
+      "party": {
+       "Wynn Olsen": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Wynn Olsen": 2890
+      }
+     },
+     {
+      "contest": "19809",
+      "county": "Benewah",
+      "party": {
+       "Mark L. Reynolds": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Mark L. Reynolds": 4354
+      }
+     },
+     {
+      "contest": "19810",
+      "county": "Benewah",
+      "party": {
+       "Robert Short": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Robert Short": 4244
+      }
+     },
+     {
+      "contest": "19811",
+      "county": "Bingham",
+      "party": {
+       "Drew Jensen": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Drew Jensen": 17715
+      }
+     },
+     {
+      "contest": "19812",
+      "county": "Bingham",
+      "party": {
+       "Eric Jackson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Eric Jackson": 17711
+      }
+     },
+     {
+      "contest": "19813",
+      "county": "Blaine",
+      "party": {
+       "Lindsay Mollineaux": "Democratic"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Lindsay Mollineaux": 10116
+      }
+     },
+     {
+      "contest": "19814",
+      "county": "Blaine",
+      "party": {
+       "Angenie McCleary": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Angenie McCleary": 9811
+      }
+     },
+     {
+      "contest": "19815",
+      "county": "Boise",
+      "party": {
+       "Bob Callahan": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Bob Callahan": 4028
+      }
+     },
+     {
+      "contest": "19816",
+      "county": "Boise",
+      "party": {
+       "Lindy Lindstrom": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Lindy Lindstrom": 3960
+      }
+     },
+     {
+      "contest": "19817",
+      "county": "Bonner",
+      "party": {
+       "Brian Domke": "Republican",
+       "Steve Johnson": "Democratic"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Brian Domke": 20178,
+       "Steve Johnson": 8559
+      }
+     },
+     {
+      "contest": "19818",
+      "county": "Bonner",
+      "party": {
+       "Glenn Lefebvre": "Independent",
+       "Ron Korn": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Glenn Lefebvre": 8478,
+       "Ron Korn": 19420
+      }
+     },
+     {
+      "contest": "19819",
+      "county": "Bonneville",
+      "party": {
+       "Jan Brown": "Democratic",
+       "Karl T. Casperson": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Jan Brown": 12739,
+       "Karl T. Casperson": 38883
+      }
+     },
+     {
+      "contest": "19820",
+      "county": "Bonneville",
+      "party": {
+       "Michelle Mallard": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Michelle Mallard": 36977
+      }
+     },
+     {
+      "contest": "19821",
+      "county": "Boundary",
+      "party": {
+       "Lester Pinkerton": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Lester Pinkerton": 5792
+      }
+     },
+     {
+      "contest": "19822",
+      "county": "Boundary",
+      "party": {
+       "Ben Robertson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ben Robertson": 6001
+      }
+     },
+     {
+      "contest": "19823",
+      "county": "Butte",
+      "party": {
+       "Blake Van Etten": "Independent",
+       "Darrell Wheeler": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Blake Van Etten": 790,
+       "Darrell Wheeler": 678
+      }
+     },
+     {
+      "contest": "19824",
+      "county": "Butte",
+      "party": {
+       "Brian Harrell": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Brian Harrell": 1245
+      }
+     },
+     {
+      "contest": "19825",
+      "county": "Camas",
+      "party": {
+       "Galen Colter": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Galen Colter": 592
+      }
+     },
+     {
+      "contest": "19826",
+      "county": "Camas",
+      "party": {
+       "Travis Kramer": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Travis Kramer": 641
+      }
+     },
+     {
+      "contest": "19827",
+      "county": "Canyon",
+      "party": {
+       "Leslie Van Beek": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Leslie Van Beek": 79914
+      }
+     },
+     {
+      "contest": "19828",
+      "county": "Canyon",
+      "party": {
+       "Kyle Thompson": "Democratic",
+       "Zach Brooks": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Kyle Thompson": 24333,
+       "Zach Brooks": 70892
+      }
+     },
+     {
+      "contest": "19829",
+      "county": "Caribou",
+      "party": {
+       "Marty McCullough": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Marty McCullough": 3093
+      }
+     },
+     {
+      "contest": "19830",
+      "county": "Caribou",
+      "party": {
+       "Mark Mathews": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Mark Mathews": 3057
+      }
+     },
+     {
+      "contest": "19831",
+      "county": "Cassia",
+      "party": {
+       "Leonard M. Beck": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Leonard M. Beck": 8421
+      }
+     },
+     {
+      "contest": "19832",
+      "county": "Cassia",
+      "party": {
+       "Kent R. Searle": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Kent R. Searle": 8422
+      }
+     },
+     {
+      "contest": "19833",
+      "county": "Clark",
+      "party": {
+       "Nick Hillman": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Nick Hillman": 293
+      }
+     },
+     {
+      "contest": "19834",
+      "county": "Clark",
+      "party": {
+       "MaCoy Ward": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "MaCoy Ward": 303
+      }
+     },
+     {
+      "contest": "19835",
+      "county": "Clearwater",
+      "party": {
+       "Mitch Reggear": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Mitch Reggear": 3911
+      }
+     },
+     {
+      "contest": "19836",
+      "county": "Clearwater",
+      "party": {
+       "Ken Harvey": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ken Harvey": 3789
+      }
+     },
+     {
+      "contest": "19837",
+      "county": "Custer",
+      "party": {
+       "Melvin Lanier": "Independent",
+       "Will Naillon": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Melvin Lanier": 393,
+       "Will Naillon": 2161
+      }
+     },
+     {
+      "contest": "19838",
+      "county": "Custer",
+      "party": {
+       "Gordon H. Vaden": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Gordon H. Vaden": 2141
+      }
+     },
+     {
+      "contest": "19839",
+      "county": "Elmore",
+      "party": {
+       "Franklin \"Bud\" Corbus": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Franklin \"Bud\" Corbus": 8991
+      }
+     },
+     {
+      "contest": "19840",
+      "county": "Elmore",
+      "party": {
+       "Albert Hofer": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Albert Hofer": 8899
+      }
+     },
+     {
+      "contest": "19841",
+      "county": "Franklin",
+      "party": {
+       "Micheal Porter": "Independent",
+       "Zan Bowles": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Micheal Porter": 1487,
+       "Zan Bowles": 5360
+      }
+     },
+     {
+      "contest": "19842",
+      "county": "Franklin",
+      "party": {
+       "Zachary R. Stewart": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Zachary R. Stewart": 5927
+      }
+     },
+     {
+      "contest": "19843",
+      "county": "Fremont",
+      "party": {
+       "Blair W. Dance": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Blair W. Dance": 5970
+      }
+     },
+     {
+      "contest": "19844",
+      "county": "Fremont",
+      "party": {
+       "Rick Hill": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Rick Hill": 6061
+      }
+     },
+     {
+      "contest": "19845",
+      "county": "Gem",
+      "party": {
+       "Kirk Wille": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Kirk Wille": 8816
+      }
+     },
+     {
+      "contest": "19846",
+      "county": "Gem",
+      "party": {
+       "Mark H. Rekow": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Mark H. Rekow": 8966
+      }
+     },
+     {
+      "contest": "19847",
+      "county": "Gooding",
+      "party": {
+       "Vern Eames": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Vern Eames": 5108
+      }
+     },
+     {
+      "contest": "19848",
+      "county": "Gooding",
+      "party": {
+       "Ron Buhler": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ron Buhler": 5126
+      }
+     },
+     {
+      "contest": "19849",
+      "county": "Idaho",
+      "party": {
+       "R. Skipper \"Skip\" Brandt": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "R. Skipper \"Skip\" Brandt": 8082
+      }
+     },
+     {
+      "contest": "19850",
+      "county": "Idaho",
+      "party": {
+       "Brad Higgins": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Brad Higgins": 8451
+      }
+     },
+     {
+      "contest": "19851",
+      "county": "Jefferson",
+      "party": {
+       "Shayne Young": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Shayne Young": 13713
+      }
+     },
+     {
+      "contest": "19852",
+      "county": "Jefferson",
+      "party": {
+       "Roger Clark": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Roger Clark": 13673
+      }
+     },
+     {
+      "contest": "19853",
+      "county": "Jerome",
+      "party": {
+       "A. Ben Crouch": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "A. Ben Crouch": 6901
+      }
+     },
+     {
+      "contest": "19854",
+      "county": "Jerome",
+      "party": {
+       "Art Watkins": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Art Watkins": 6599
+      }
+     },
+     {
+      "contest": "19855",
+      "county": "Kootenai",
+      "party": {
+       "Marc Eberlein": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Marc Eberlein": 75963
+      }
+     },
+     {
+      "contest": "19856",
+      "county": "Kootenai",
+      "party": {
+       "Leslie Duncan": "Republican",
+       "Roger Rowland": "Independent"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Leslie Duncan": 67447,
+       "Roger Rowland": 19677
+      }
+     },
+     {
+      "contest": "19857",
+      "county": "Latah",
+      "party": {
+       "Mark Thorne": "Democratic",
+       "Tony Johnson": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Mark Thorne": 8619,
+       "Tony Johnson": 11477
+      }
+     },
+     {
+      "contest": "19858",
+      "county": "Latah",
+      "party": {
+       "Jason Stooks": "Republican",
+       "John Bohman": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jason Stooks": 10277,
+       "John Bohman": 9684
+      }
+     },
+     {
+      "contest": "19859",
+      "county": "Lemhi",
+      "party": {
+       "Rick Carlson": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Rick Carlson": 4107
+      }
+     },
+     {
+      "contest": "19860",
+      "county": "Lemhi",
+      "party": {
+       "Lynn D. Bowerman": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Lynn D. Bowerman": 4162
+      }
+     },
+     {
+      "contest": "19861",
+      "county": "Lewis",
+      "party": {
+       "Mike Tornatore": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Mike Tornatore": 1616
+      }
+     },
+     {
+      "contest": "19862",
+      "county": "Lewis",
+      "party": {
+       "Eric Hasselstrom": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Eric Hasselstrom": 1630
+      }
+     },
+     {
+      "contest": "19863",
+      "county": "Lincoln",
+      "party": {
+       "Jann M. Thomsen": "Independent",
+       "Tim Ridinger": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Jann M. Thomsen": 414,
+       "Tim Ridinger": 1458
+      }
+     },
+     {
+      "contest": "19864",
+      "county": "Lincoln",
+      "party": {
+       "Nathan W. Schutte": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Nathan W. Schutte": 1675
+      }
+     },
+     {
+      "contest": "19865",
+      "county": "Madison",
+      "party": {
+       "Brent Mendenhall": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Brent Mendenhall": 15689
+      }
+     },
+     {
+      "contest": "19866",
+      "county": "Madison",
+      "party": {
+       "Todd Smith": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Todd Smith": 15613
+      }
+     },
+     {
+      "contest": "19867",
+      "county": "Minidoka",
+      "party": {
+       "Sheryl Koyle": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Sheryl Koyle": 7024
+      }
+     },
+     {
+      "contest": "19868",
+      "county": "Minidoka",
+      "party": {
+       "Jared Orton": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jared Orton": 6899
+      }
+     },
+     {
+      "contest": "19869",
+      "county": "Nez Perce",
+      "party": {
+       "Hannah Liedkie": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Hannah Liedkie": 17181
+      }
+     },
+     {
+      "contest": "19870",
+      "county": "Nez Perce",
+      "party": {
+       "Joe Gish": "Republican",
+       "Pete Gertonson": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Joe Gish": 13623,
+       "Pete Gertonson": 6101
+      }
+     },
+     {
+      "contest": "19871",
+      "county": "Oneida",
+      "party": {
+       "Bill Lewis": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Bill Lewis": 2110
+      }
+     },
+     {
+      "contest": "19872",
+      "county": "Oneida",
+      "party": {
+       "Brian K. Jeppsen": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Brian K. Jeppsen": 2181
+      }
+     },
+     {
+      "contest": "19873",
+      "county": "Owyhee",
+      "party": {
+       "Walt Holton": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Walt Holton": 4258
+      }
+     },
+     {
+      "contest": "19874",
+      "county": "Owyhee",
+      "party": {
+       "Cindy L. Bachman": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Cindy L. Bachman": 4335
+      }
+     },
+     {
+      "contest": "19875",
+      "county": "Payette",
+      "party": {
+       "Anne-Marie Kelso": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Anne-Marie Kelso": 10165
+      }
+     },
+     {
+      "contest": "19876",
+      "county": "Payette",
+      "party": {
+       "Ken Bishop": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Ken Bishop": 10239
+      }
+     },
+     {
+      "contest": "19877",
+      "county": "Power",
+      "party": {
+       "Jason Todd Povey": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Jason Todd Povey": 2671
+      }
+     },
+     {
+      "contest": "19878",
+      "county": "Power",
+      "party": {
+       "Chris Fehringer": "Republican",
+       "Lynn Scherer": "Independent"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Chris Fehringer": 2324,
+       "Lynn Scherer": 613
+      }
+     },
+     {
+      "contest": "19879",
+      "county": "Shoshone",
+      "party": {
+       "Melissa Cowles": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Melissa Cowles": 5042
+      }
+     },
+     {
+      "contest": "19880",
+      "county": "Shoshone",
+      "party": {
+       "Jack Rupp": "Democratic",
+       "Jeff Zimmerman": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Jack Rupp": 1860,
+       "Jeff Zimmerman": 4051
+      }
+     },
+     {
+      "contest": "19881",
+      "county": "Teton",
+      "party": {
+       "Brad Wolfe": "Republican",
+       "Cindy Riegel": "Democratic"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Brad Wolfe": 3420,
+       "Cindy Riegel": 3260
+      }
+     },
+     {
+      "contest": "19882",
+      "county": "Teton",
+      "party": {
+       "Emma Ray": "Democratic",
+       "Ron James": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Emma Ray": 3189,
+       "Ron James": 3504
+      }
+     },
+     {
+      "contest": "19883",
+      "county": "Twin Falls",
+      "party": {
+       "Brent D. Reinke": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Brent D. Reinke": 27802
+      }
+     },
+     {
+      "contest": "19884",
+      "county": "Twin Falls",
+      "party": {
+       "Rocky Matthews": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Rocky Matthews": 26924
+      }
+     },
+     {
+      "contest": "19885",
+      "county": "Valley",
+      "party": {
+       "Katlin Caldwell": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Katlin Caldwell": 5236
+      }
+     },
+     {
+      "contest": "19886",
+      "county": "Valley",
+      "party": {
+       "Neal Thompson": "Republican"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Neal Thompson": 5225
+      }
+     },
+     {
+      "contest": "19887",
+      "county": "Washington",
+      "party": {
+       "Carolyn Wesner": "Democratic",
+       "Jim Harberd": "Republican"
+      },
+      "seat": "District 1",
+      "votes": {
+       "Carolyn Wesner": 789,
+       "Jim Harberd": 4576
+      }
+     },
+     {
+      "contest": "19888",
+      "county": "Washington",
+      "party": {
+       "Gordon Wilkerson": "Republican",
+       "Linda Strain": "Democratic"
+      },
+      "seat": "District 3",
+      "votes": {
+       "Gordon Wilkerson": 4367,
+       "Linda Strain": 1037
+      }
+     }
+    ],
+    "date": "2024-11-05",
+    "sha256": "2508cf8c34d89f29c9c03b3187755ddb690093b25e0ef6e4be23bb69f62e235c"
+   }
+  },
+  "read": "2026-11-30",
+  "witness": {
+   "lowestShare": [
+    0.578,
+    "Bonneville County District 2"
+   ],
+   "seats": {
+    "Ada": {
+     "District 1": "4 year term - Vote for 1",
+     "District 2": "2 year term - Vote for 1"
+    },
+    "Adams": {
+     "District 1": "4 Year Term (Vote for One)",
+     "District 2": "2 Year Term (Vote for 1)"
+    },
+    "Bannock": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Bear Lake": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Benewah": {
+     "District 1": "Four Year Term - Vote for 1",
+     "District 2": "Two Year Term - Vote for 1"
+    },
+    "Bingham": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Blaine": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Boise": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Bonner": {
+     "District 1": "(4-year term)",
+     "District 2": "(2-year term)"
+    },
+    "Bonneville": {
+     "District 1": "",
+     "District 2": ""
+    },
+    "Boundary": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Butte": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Camas": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Canyon": {
+     "District 1": "4 year term",
+     "District 2": "2 year term"
+    },
+    "Caribou": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Cassia": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Clark": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Clearwater": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Custer": {
+     "District 1": "4 year term",
+     "District 2": "2 year term"
+    },
+    "Elmore": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Franklin": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Fremont": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Gem": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Gooding": {
+     "District 1": "Four Year Term",
+     "District 2": "Two Year Term"
+    },
+    "Idaho": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Jefferson": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Jerome": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Kootenai": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Latah": {
+     "District 1": "Vote for 1 (4 Year Term)",
+     "District 2": "Vote for 1 (2 Year Term)"
+    },
+    "Lemhi": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Lewis": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Lincoln": {
+     "District 1": "Vote for 1",
+     "District 2": "Vote for 1"
+    },
+    "Madison": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Minidoka": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Nez Perce": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Oneida": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Owyhee": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Payette": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Power": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Shoshone": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Teton": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Twin Falls": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Valley": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    },
+    "Washington": {
+     "District 1": "4 Year Term",
+     "District 2": "2 Year Term"
+    }
+   },
+   "sha256": "83af4915eac23fe85383d5839de259fe2fb3ba8a59c256bcd1c0f9a1ab53bb2a"
+  }
+ }
+}

@@ -132,6 +132,10 @@ CONTACT_NOTE = {
     # none).
     "nm": "with the general election in the Secretary of State's records that "
           "named each one, and no contact details yet",
+    # Idaho's the same, from the Secretary of State's Elections Database and,
+    # for Ada County's 2024 races, the county's own official results.
+    "id": "with the general election in the state's records that named each "
+          "one, and no contact details yet",
 }
 DEFAULT_CONTACT_NOTE = "with whatever contact details that county publishes"
 # The unit each instance's per-county pages are one per, where it is not a

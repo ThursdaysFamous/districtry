@@ -1082,24 +1082,35 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap id-county-officials), so the card must name the
-  //    county and say how an Idaho county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election
+  //    (id-county-commissioners.json, keyed by county GEOID). Which county
+  //    holds the Capitol, and who its three commissioners are, are read from
+  //    the shipped files, so the fixture moves with a rebuild; what is asserted
+  //    is that the card names every one of them, marks each seat whose term
+  //    ends in January 2027, says where the names come from and that every
+  //    commissioner is elected by the whole county, and still says the other
+  //    county officers are not named.
   {
     const counties = shipped("state-counties.json");
     const at = propsAt(counties, POINT)[0] || {};
+    const boards = shipped("id-county-commissioners.json");
+    const board = boards[at.GEOID] || { seats: [] };
     const context = await browser.newContext({ serviceWorkers: "block" });
     const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected board of three county commissioners/, /None of them is named here yet/];
+    const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+    const changing = board.seats.filter((s) => s.changes).length;
+    const marks = (text.match(/term ends January 2027/g) || []).length;
+    const want = [/Board of County Commissioners/i, /Secretary of State's election records/,
+      /appointed in their place/, /From January 2027/, /elected by the whole county/,
+      /Other county officials/, /None of them is named here yet/];
     const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card at the Capitol names the county's three commissioners, marks the seats changing in January 2027, and says where the names come from",
+      !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length === 3 &&
+        unnamed.length === 0 && marks === changing && changing > 0 && missing.length === 0,
+      `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
   }
 
