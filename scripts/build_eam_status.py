@@ -4047,7 +4047,8 @@ ANSWERS = {
         # card, each member the winner of the seat's most recent general
         # election on the Secretary of State's results site
         # (mt/scripts/build_mt_county_commissioners.py, since 2026-11-30). Six
-        # counties elect by district, which is not drawn (gap
+        # counties elect by district, and Chouteau's 2026 seat answers to one
+        # district; none is drawn (_mt_county_maps_owed; gap
         # mt-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
@@ -4970,6 +4971,21 @@ def _no_layer(derive):
     return wrapped
 
 
+def _mt_county_maps_owed(B, records):
+    """Montana counties whose commission is elected by district: the six whose
+    seats each answer to one district's voters, and Chouteau, whose seat on the
+    3 November 2026 ballot did (`elected` and `elected2026` in
+    mt-county-commissioners.json, mt/scripts/build_mt_county_commissioners.py).
+    No district is drawn (gap mt-commission-district-maps)."""
+    rel = "mt/data/app/mt-county-commissioners.json"
+    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
+        boards = {re.sub(r" County$", "", (rec or {}).get("county") or ""): rec
+                  for k, rec in json.load(fh).items() if not k.startswith("_")}
+    by_district = {name for name, rec in boards.items()
+                   if "byDistrict" in (rec.get("elected"), rec.get("elected2026"))}
+    return {B.slug_of(name) for name in records if name in by_district}
+
+
 def _me_county_maps_owed(B, records):
     """Every Maine county: each commissioner is elected by the voters of one
     district (me/scripts/build_me_county_commissioners.py, WHICH SEAT IS
@@ -4992,6 +5008,7 @@ COUNTY_MAPS_OWED = {
     "ga": _ga_county_maps_owed,
     "nm": _nm_county_maps_owed,
     "me": _me_county_maps_owed,
+    "mt": _mt_county_maps_owed,
 }
 
 

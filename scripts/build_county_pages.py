@@ -5261,7 +5261,15 @@ def mt_commissioners(inst):
             member = {"name": seat["name"].strip(), "elected": note}
             if seat.get("party"):
                 member["party"] = seat["party"]
-            districts.append(district(seat.get("seat") or "Board seat", [member]))
+            label = seat.get("seat") or "Board seat"
+            same = [d for d in districts if d["label"] in (label, label + "s")]
+            if same:
+                # results that name no lasting district give every seat one
+                # label; one section holds them, so no anchor or @id repeats
+                same[0]["members"].append(member)
+                same[0]["label"] = label + "s"
+            else:
+                districts.append(district(label, [member]))
         if not _count_named(districts, []):
             problems.append("mt %s County names nobody" % name)
             nameless.add(name)
@@ -5326,7 +5334,9 @@ def mt_commissioners(inst):
                  "source_html": source_html, "closing": closing}
         if rec.get("body") == "County Commissioners":
             # Anaconda-Deer Lodge, a consolidated city and county, by its own name
-            entry["heading"] = entry["page_title"] = "Anaconda-%s County Commissioners" % name
+            entry["heading"] = "Anaconda-%s County Commissioners" % name
+            # 60 characters is a search result's title; this one drops "County"
+            entry["page_title"] = "Anaconda-%s Commissioners" % name
         out[name] = entry
     note = ("%d of Montana's 56 counties, every seat named from the state's "
             "election results (Butte-Silver Bow's council is on the city card)" % len(out))
