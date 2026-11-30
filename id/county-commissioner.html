@@ -992,7 +992,7 @@ footer.site-footer a { color: var(--accent-deep); }
   // the box empty it opens the map the page's own link below opens. The
   // address goes to the app as a HASH, never a query string, which count.js
   // would send to the analytics host. The app geocodes; this does not.
-  var MAP = "layers=county,county-commissioner";
+  var MAP = "layers=county";
   var form = document.getElementById("lookup");
   var input = document.getElementById("lookup-q");
   var status = document.getElementById("lookup-status");
@@ -1018,8 +1018,8 @@ footer.site-footer a { color: var(--accent-deep); }
 })();
 </script>
 <!-- ==== GENERATED:END question-lookup ==== -->
-    <a class="cta" href="./#layers=county,county-commissioner">Find your county commissioner →</a>
-    <p class="cta-note">Opens the map with the County and County Commission District layers on.
+    <a class="cta" href="./#layers=county">Find your county commissioner →</a>
+    <p class="cta-note">Opens the map with the County layer on.
       Search your address or ZIP, or tap your location.</p>
   </section>
 
