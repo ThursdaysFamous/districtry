@@ -35,14 +35,15 @@ project's permission and you do not need the ODbL.
 
 ### 2. State, county and municipal public records
 
-Most boundaries and every officeholder roster come from Illinois, Wisconsin,
-Iowa, Michigan, Minnesota, New York and California state agencies, county clerks,
-county GIS offices, election authorities and municipal websites — as open data portals,
-ArcGIS services, certified election canvasses, or published pages. These are
-public records, and this project asserts no ownership of them. Where a
-publisher attaches a term (an attribution requirement, a credits clause), that
-term is recorded next to the data it governs, in the builder script that
-produced the file and on the relevant `sources.html` page, and it continues to
+Most boundaries and every officeholder roster come from state agencies, county
+clerks, county GIS offices, election authorities, municipal websites and tribal
+governments in all fifty states — as open data portals, ArcGIS services,
+certified election canvasses, or published pages. These are public records, and
+this project asserts no ownership of them. Where a publisher attaches a term (an
+attribution requirement, a credits clause, a ban on commercial use), that term is
+recorded next to the data it governs, in the builder script that produced the
+file and on the relevant `sources.html` page, it is listed in the
+[register of source terms](#register-of-source-terms) below, and it continues to
 apply regardless of anything in this file.
 
 ### 3. Jo Daviess County board districts — licensed, display-only, NOT redistributable
@@ -196,6 +197,57 @@ is a deliberate, load-bearing choice made long before this licence existed:
 where OSM agreed with a public-domain federal source, OSM was used to
 *corroborate* a coordinate and the federal source was used to *supply* it. See
 `scripts/build_jefferson_board_districts.py` for the case that set the rule.
+
+## Register of source terms
+
+Every shipped data file whose source states terms beyond "public record" or
+"public domain" is listed here, sorted by what the terms allow. A data file not
+listed here carries no stated terms beyond categories 1 and 2 above. The files
+under "Show on districtry only" are excluded from the ODbL grant above, as
+sections 3, 4 and 6 already say for some of them; if you redistribute this
+project's data in bulk, leave every one of them out. The files under "Free of
+charge only" are offered under the ODbL grant only for use that is free of
+charge, because their publishers' terms forbid commercial use.
+
+<!-- ==== GENERATED:BEGIN licence-register ==== -->
+
+Generated from `data/licence-register.json` by `scripts/build_licence_register.py`; edit that file, never this list.
+
+**Show on districtry only: do not pass these on** (7 files). districtry may show these; passing them on needs the publisher's permission. Leave them out of any bulk copy.
+
+| Files | Publisher | Terms | Recorded in |
+| --- | --- | --- | --- |
+| `il/data/app/jo-daviess-county-board-districts.json` | Jo Daviess County GIS | Bought under Digital Data License Agreement #008382, which forbids redistributing the data or products derived from it; display on districtry authorized in writing (LICENSE-DATA.md section 3). | `scripts/build_jodaviess_board_districts.py` |
+| `il/data/app/whiteside-fire-districts.json`, `il/data/app/whiteside-park-districts.json` | Whiteside County GIS | The county's data licence forbids redistributing the data or products derived from it without its written permission; it gave permission to display them on districtry with credit (LICENSE-DATA.md section 6). | `scripts/build_parcel_fabric_districts.py` |
+| `wi/data/app/wi-county-officers.json`, `wi/data/app/wi-county-clerks.json` | Wisconsin Legislative Reference Bureau (Wisconsin Blue Book) | The Blue Book is all rights reserved; the Bureau said these uses were acceptable, in an informal permission scoped to what districtry asked (LICENSE-DATA.md section 4). | `LICENSE-DATA.md` |
+| `wi/data/app/wi-municipal-facts.json` | Wisconsin Legislative Reference Bureau (Wisconsin Blue Book) | Incorporation year, county and county seat taken from the Blue Book under the same informal permission; no part of the volume is republished (LICENSE-DATA.md section 4). | `wi/scripts/wi_bluebook_municipal_scraper.py` |
+| `wv/data/app/wv-city-wards.json` | City of Charleston, West Virginia | The City Clerk's office sent the ward map and gave districtry permission to show it; its covering e-mail says the city's GIS information may not be copied without permission. | `wv/scripts/build_wv_city_wards.py` |
+
+**Free of charge only** (4 files). These may be passed on only free of charge, credited, and on the terms given.
+
+| Files | Publisher | Terms | Recorded in |
+| --- | --- | --- | --- |
+| `mi/data/app/mi-lansing-wards.json` | City of Lansing, Michigan | Creative Commons Attribution-NonCommercial 4.0: credit the city, say what was changed, no commercial use. | `mi/scripts/build_mi_lansing_wards.py` |
+| `nc/data/app/nc-conservation-boards.json` | North Carolina Department of Agriculture (nc.gov terms of use) | The State grants permission to copy and distribute its information for non-commercial use, without alteration and citing the source. | `nc/scripts/build_nc_conservation_boards.py` |
+| `ok/data/app/ok-conservation-districts.json`, `ok/data/app/ok-conservation-offices.json` | Oklahoma Conservation Commission | The Commission's website terms allow only personal, non-commercial use of its content; whether they reach the map it hosts elsewhere is unstated, and a letter asks the Commission to confirm. | `ok/scripts/build_ok_conservation_districts.py` |
+
+**Pass on with the credit or notice** (90 files). These may be passed on, carrying the credit or notice their publisher asks for.
+
+| Files | Publisher | Terms | Recorded in |
+| --- | --- | --- | --- |
+| `ia/data/app/dsm-wards.json` | City of Des Moines, Iowa | The city's data terms require applications to carry its disclaimer, quoted verbatim. | `ia/scripts/build_dsm_wards.py` |
+| `mi/data/app/mi-grand-rapids-wards.json` | City of Grand Rapids, Michigan | A data use agreement that conditions use on carrying the city's disclaimer. | `mi/scripts/build_mi_grand_rapids_wards.py` |
+| `mi/data/app/mi-pontiac-wards.json` | City of Pontiac, Michigan | The item's licence field is a disclaimer, not a restriction; it is carried with the data. | `mi/scripts/build_mi_pontiac_wards.py` |
+| `ny/data/app/tompkins-legislature-districts.json` | Tompkins County, New York | Open to the public, with a credits clause naming the county's ITS GIS Division, Board of Elections and 2012 Independent Redistricting Committee. | `ny/scripts/build_tompkins_legislature.py` |
+| `il/data/app/grundy-fire-districts.json`, `il/data/app/grundy-library-districts.json`, `il/data/app/grundy-park-districts.json` | Grundy County GIS Department | Derived from the county's public map service; the county suggested, and left optional, a source notice (LICENSE-DATA.md section 5). | `LICENSE-DATA.md` |
+| 72 files, listed in `data/licence-register.json` | Illinois Broadband Office and Connected Nation (statewide library district layer) | Users must cite the data source and must indicate any changes when sharing derived products. Listed: the 72 counties that builder draws from the statewide layer (its COUNTIES and WITNESS_COUNTIES); a county it adds needs adding here. | `scripts/build_statewide_library_districts.py` |
+| `wi/data/app/mpd-districts.json`, `wi/data/app/mpd-squad-areas.json`, `wi/data/app/milwaukee-neighborhoods.json`, `wi/data/app/tid-districts.json` | City of Milwaukee | Creative Commons Attribution (CC-BY): credit the city. | `wi/scripts/build_milwaukee_city_layers.py` |
+| `wi/data/app/mps-school-board-districts.json` | City of Milwaukee | Creative Commons Attribution (CC-BY): credit the city. | `wi/scripts/build_mps_school_board_districts.py` |
+| `wi/data/app/mke-polling-places.json` | City of Milwaukee | Creative Commons Attribution (CC-BY): credit the city. | `wi/scripts/build_mke_polling_places.py` |
+| `wi/data/app/madison-neighborhood-assocs.json`, `wi/data/app/madison-tid-districts.json` | City of Madison, Wisconsin | The city's data policy is a reference-use disclaimer with no redistribution ban; the layers carry the attribution line 'City of Madison, Wisconsin'. | `wi/scripts/build_madison_city_layers.py` |
+| `wi/data/app/school-sites.json`, `wi/data/app/library-sites.json`, `wi/data/app/wtcs-districts.json` | Wisconsin Department of Public Instruction | A reference-use disclaimer that rides with the data: for reference use only, no guarantee of accuracy, not for land transactions, taxation or surveying. | `wi/scripts/build_wi_school_sites.py` |
+
+<!-- ==== GENERATED:END licence-register ==== -->
 
 ## Attribution
 

@@ -1,0 +1,277 @@
+{
+  "about": "Every shipped data file whose source states terms beyond 'public record' or 'public domain'. A file not listed here carries no stated terms and falls under LICENSE-DATA.md categories 1 and 2. scripts/build_licence_register.py --check holds each entry to the tree (every file pattern matches a file; every quote is still in the file it cites) and writes LICENSE-DATA.md's register from this file. Classes: show-only = districtry may show it, and passing it on needs the publisher's permission; free-only = may be passed on only free of charge, on its own terms; credit = may be passed on with the stated credit or notice. Audited 2026-11-29.",
+  "entries": [
+    {
+      "class": "show-only",
+      "files": [
+        "il/data/app/jo-daviess-county-board-districts.json"
+      ],
+      "publisher": "Jo Daviess County GIS",
+      "terms": "Bought under Digital Data License Agreement #008382, which forbids redistributing the data or products derived from it; display on districtry authorized in writing (LICENSE-DATA.md section 3).",
+      "recorded_in": "scripts/build_jodaviess_board_districts.py",
+      "quote": "excluded from this project's own ODbL grant"
+    },
+    {
+      "class": "show-only",
+      "files": [
+        "il/data/app/whiteside-fire-districts.json",
+        "il/data/app/whiteside-park-districts.json"
+      ],
+      "publisher": "Whiteside County GIS",
+      "terms": "The county's data licence forbids redistributing the data or products derived from it without its written permission; it gave permission to display them on districtry with credit (LICENSE-DATA.md section 6).",
+      "recorded_in": "scripts/build_parcel_fabric_districts.py",
+      "quote": "without express written permission of Whiteside"
+    },
+    {
+      "class": "show-only",
+      "files": [
+        "wi/data/app/wi-county-officers.json",
+        "wi/data/app/wi-county-clerks.json"
+      ],
+      "publisher": "Wisconsin Legislative Reference Bureau (Wisconsin Blue Book)",
+      "terms": "The Blue Book is all rights reserved; the Bureau said these uses were acceptable, in an informal permission scoped to what districtry asked (LICENSE-DATA.md section 4).",
+      "recorded_in": "LICENSE-DATA.md",
+      "quote": "These uses seem acceptable to us."
+    },
+    {
+      "class": "show-only",
+      "files": [
+        "wi/data/app/wi-municipal-facts.json"
+      ],
+      "publisher": "Wisconsin Legislative Reference Bureau (Wisconsin Blue Book)",
+      "terms": "Incorporation year, county and county seat taken from the Blue Book under the same informal permission; no part of the volume is republished (LICENSE-DATA.md section 4).",
+      "recorded_in": "wi/scripts/wi_bluebook_municipal_scraper.py",
+      "quote": "NO PART OF THE VOLUME IS REPUBLISHED"
+    },
+    {
+      "class": "show-only",
+      "files": [
+        "wv/data/app/wv-city-wards.json"
+      ],
+      "publisher": "City of Charleston, West Virginia",
+      "terms": "The City Clerk's office sent the ward map and gave districtry permission to show it; its covering e-mail says the city's GIS information may not be copied without permission.",
+      "recorded_in": "wv/scripts/build_wv_city_wards.py",
+      "quote": "be copied without permission"
+    },
+    {
+      "class": "free-only",
+      "files": [
+        "mi/data/app/mi-lansing-wards.json"
+      ],
+      "publisher": "City of Lansing, Michigan",
+      "terms": "Creative Commons Attribution-NonCommercial 4.0: credit the city, say what was changed, no commercial use.",
+      "recorded_in": "mi/scripts/build_mi_lansing_wards.py",
+      "quote": "Attribution-NonCommercial 4.0 International License"
+    },
+    {
+      "class": "free-only",
+      "files": [
+        "nc/data/app/nc-conservation-boards.json"
+      ],
+      "publisher": "North Carolina Department of Agriculture (nc.gov terms of use)",
+      "terms": "The State grants permission to copy and distribute its information for non-commercial use, without alteration and citing the source.",
+      "recorded_in": "nc/scripts/build_nc_conservation_boards.py",
+      "quote": "information for non-commercial use"
+    },
+    {
+      "class": "free-only",
+      "files": [
+        "ok/data/app/ok-conservation-districts.json",
+        "ok/data/app/ok-conservation-offices.json"
+      ],
+      "publisher": "Oklahoma Conservation Commission",
+      "terms": "The Commission's website terms allow only personal, non-commercial use of its content; whether they reach the map it hosts elsewhere is unstated, and a letter asks the Commission to confirm.",
+      "recorded_in": "ok/scripts/build_ok_conservation_districts.py",
+      "quote": "personal, non-commercial use"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "ia/data/app/dsm-wards.json"
+      ],
+      "publisher": "City of Des Moines, Iowa",
+      "terms": "The city's data terms require applications to carry its disclaimer, quoted verbatim.",
+      "recorded_in": "ia/scripts/build_dsm_wards.py",
+      "quote": "must include the following disclaimer"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "mi/data/app/mi-grand-rapids-wards.json"
+      ],
+      "publisher": "City of Grand Rapids, Michigan",
+      "terms": "A data use agreement that conditions use on carrying the city's disclaimer.",
+      "recorded_in": "mi/scripts/build_mi_grand_rapids_wards.py",
+      "quote": "conditions use on carrying the city's disclaimer"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "mi/data/app/mi-pontiac-wards.json"
+      ],
+      "publisher": "City of Pontiac, Michigan",
+      "terms": "The item's licence field is a disclaimer, not a restriction; it is carried with the data.",
+      "recorded_in": "mi/scripts/build_mi_pontiac_wards.py",
+      "quote": "licence field is a disclaimer, not a restriction"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "ny/data/app/tompkins-legislature-districts.json"
+      ],
+      "publisher": "Tompkins County, New York",
+      "terms": "Open to the public, with a credits clause naming the county's ITS GIS Division, Board of Elections and 2012 Independent Redistricting Committee.",
+      "recorded_in": "ny/scripts/build_tompkins_legislature.py",
+      "quote": "it is the licence's own Credits clause"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "il/data/app/grundy-fire-districts.json",
+        "il/data/app/grundy-library-districts.json",
+        "il/data/app/grundy-park-districts.json"
+      ],
+      "publisher": "Grundy County GIS Department",
+      "terms": "Derived from the county's public map service; the county suggested, and left optional, a source notice (LICENSE-DATA.md section 5).",
+      "recorded_in": "LICENSE-DATA.md",
+      "quote": "derived in part from public records provided by the Grundy County GIS Department"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "il/data/app/alexander-library-districts.json",
+        "il/data/app/bond-library-districts.json",
+        "il/data/app/brown-library-districts.json",
+        "il/data/app/calhoun-library-districts.json",
+        "il/data/app/carroll-library-districts.json",
+        "il/data/app/cass-library-districts.json",
+        "il/data/app/clark-library-districts.json",
+        "il/data/app/clay-library-districts.json",
+        "il/data/app/clinton-library-districts.json",
+        "il/data/app/coles-library-districts.json",
+        "il/data/app/crawford-library-districts.json",
+        "il/data/app/cumberland-library-districts.json",
+        "il/data/app/dewitt-library-districts.json",
+        "il/data/app/douglas-library-districts.json",
+        "il/data/app/edgar-library-districts.json",
+        "il/data/app/edwards-library-districts.json",
+        "il/data/app/franklin-library-districts.json",
+        "il/data/app/fulton-library-districts.json",
+        "il/data/app/gallatin-library-districts.json",
+        "il/data/app/greene-library-districts.json",
+        "il/data/app/hamilton-library-districts.json",
+        "il/data/app/hancock-library-districts.json",
+        "il/data/app/hardin-library-districts.json",
+        "il/data/app/henry-library-districts.json",
+        "il/data/app/iroquois-library-districts.json",
+        "il/data/app/jackson-library-districts.json",
+        "il/data/app/jefferson-library-districts.json",
+        "il/data/app/jersey-library-districts.json",
+        "il/data/app/jo-daviess-library-districts.json",
+        "il/data/app/johnson-library-districts.json",
+        "il/data/app/knox-library-districts.json",
+        "il/data/app/lasalle-library-districts.json",
+        "il/data/app/lee-library-districts.json",
+        "il/data/app/livingston-library-districts.json",
+        "il/data/app/logan-library-districts.json",
+        "il/data/app/macoupin-library-districts.json",
+        "il/data/app/marshall-library-districts.json",
+        "il/data/app/mason-library-districts.json",
+        "il/data/app/massac-library-districts.json",
+        "il/data/app/mcdonough-library-districts.json",
+        "il/data/app/mclean-library-districts.json",
+        "il/data/app/menard-library-districts.json",
+        "il/data/app/mercer-library-districts.json",
+        "il/data/app/monroe-library-districts.json",
+        "il/data/app/montgomery-library-districts.json",
+        "il/data/app/morgan-library-districts.json",
+        "il/data/app/moultrie-library-districts.json",
+        "il/data/app/ogle-library-districts.json",
+        "il/data/app/perry-library-districts.json",
+        "il/data/app/pike-library-districts.json",
+        "il/data/app/pulaski-library-districts.json",
+        "il/data/app/putnam-library-districts.json",
+        "il/data/app/randolph-library-districts.json",
+        "il/data/app/richland-library-districts.json",
+        "il/data/app/saline-library-districts.json",
+        "il/data/app/sangamon-library-districts.json",
+        "il/data/app/schuyler-library-districts.json",
+        "il/data/app/scott-library-districts.json",
+        "il/data/app/shelby-library-districts.json",
+        "il/data/app/st-clair-library-districts.json",
+        "il/data/app/stephenson-library-districts.json",
+        "il/data/app/tazewell-library-districts.json",
+        "il/data/app/union-library-districts.json",
+        "il/data/app/vermilion-library-districts.json",
+        "il/data/app/wabash-library-districts.json",
+        "il/data/app/warren-library-districts.json",
+        "il/data/app/washington-library-districts.json",
+        "il/data/app/wayne-library-districts.json",
+        "il/data/app/white-library-districts.json",
+        "il/data/app/whiteside-library-districts.json",
+        "il/data/app/williamson-library-districts.json",
+        "il/data/app/winnebago-library-districts.json"
+      ],
+      "publisher": "Illinois Broadband Office and Connected Nation (statewide library district layer)",
+      "terms": "Users must cite the data source and must indicate any changes when sharing derived products. Listed: the 72 counties that builder draws from the statewide layer (its COUNTIES and WITNESS_COUNTIES); a county it adds needs adding here.",
+      "recorded_in": "scripts/build_statewide_library_districts.py",
+      "quote": "Attribution Requirement:"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "wi/data/app/mpd-districts.json",
+        "wi/data/app/mpd-squad-areas.json",
+        "wi/data/app/milwaukee-neighborhoods.json",
+        "wi/data/app/tid-districts.json"
+      ],
+      "publisher": "City of Milwaukee",
+      "terms": "Creative Commons Attribution (CC-BY): credit the city.",
+      "recorded_in": "wi/scripts/build_milwaukee_city_layers.py",
+      "quote": "Both are CC-BY city datasets"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "wi/data/app/mps-school-board-districts.json"
+      ],
+      "publisher": "City of Milwaukee",
+      "terms": "Creative Commons Attribution (CC-BY): credit the city.",
+      "recorded_in": "wi/scripts/build_mps_school_board_districts.py",
+      "quote": "data.milwaukee.gov, CC-BY"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "wi/data/app/mke-polling-places.json"
+      ],
+      "publisher": "City of Milwaukee",
+      "terms": "Creative Commons Attribution (CC-BY): credit the city.",
+      "recorded_in": "wi/scripts/build_mke_polling_places.py",
+      "quote": "data.milwaukee.gov (CC-BY"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "wi/data/app/madison-neighborhood-assocs.json",
+        "wi/data/app/madison-tid-districts.json"
+      ],
+      "publisher": "City of Madison, Wisconsin",
+      "terms": "The city's data policy is a reference-use disclaimer with no redistribution ban; the layers carry the attribution line 'City of Madison, Wisconsin'.",
+      "recorded_in": "wi/scripts/build_madison_city_layers.py",
+      "quote": "reference-use disclaimer"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "wi/data/app/school-sites.json",
+        "wi/data/app/library-sites.json",
+        "wi/data/app/wtcs-districts.json"
+      ],
+      "publisher": "Wisconsin Department of Public Instruction",
+      "terms": "A reference-use disclaimer that rides with the data: for reference use only, no guarantee of accuracy, not for land transactions, taxation or surveying.",
+      "recorded_in": "wi/scripts/build_wi_school_sites.py",
+      "quote": "DPI's licence is a reference-use disclaimer"
+    }
+  ]
+}
