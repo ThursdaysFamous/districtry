@@ -636,6 +636,29 @@ INSTANCES = [
          index_provenance="each name the winner of that seat's most recent "
                           "general election in the Idaho Secretary of State's "
                           "election records, dated to it"),
+    # MAINE NAMES ELECTION WINNERS too, from the Secretary of State's county
+    # commissioner tabulations of the 2022 and 2024 generals, except four
+    # seats held by appointees whom the Governor's notice or the county's own
+    # page names; the seats on the 3 November 2026 ballot are marked as
+    # changing on 1 January 2027 (Adam's "names now" of 2026-11-30). Each
+    # commissioner is elected by one district, which the app does not draw,
+    # so every page opens the County layer and lists the towns each district
+    # tabulated.
+    dict(tag="me", state="Maine", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Maine boards of county commissioners",
+         app_name="districtry Maine", app_url="https://districtry.com/me/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("me_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Maine Secretary of State's "
+                          "results, dated to it, or the appointee a government "
+                          "source names in their place"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5033,6 +5056,127 @@ def id_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
+ME_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the Maine Secretary of State's results, each dated to that election, "
+           "except a seat marked appointed, held by the person appointed after "
+           "the elected member left. Election winners are not a list the county "
+           "keeps up to date: a commissioner who has left since, and anyone "
+           "appointed in their place, may not be shown.")
+ME_STANDFIRST = ("Who holds each seat on the %(heading)s, from the Maine "
+                 "Secretary of State's election results and, for an appointed "
+                 "member, the Governor's notice or the county's own website.")
+ME_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Maine's election results.")
+ME_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Maine's official results or was named by a "
+                 "government source as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
+ME_RECORDS_URL = ("https://www.maine.gov/sos/elections-voting/election-results-data/"
+                  "election-results-2024")
+
+
+def me_towns(seat):
+    """'Durham, Greene and part of Lewiston', as the app's card prints it."""
+    parts = list(seat.get("towns") or []) + ["part of %s" % t for t in seat.get("partOf") or []]
+    if not parts:
+        return "no town tabulated"
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def me_commissioners(inst):
+    """Maine: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, towns, partOf,
+    party?, election | appointed + source, writeIn?, changes?} and the seats
+    on the 3 November 2026 ballot (`ballot2026`)
+    (me/scripts/build_me_county_commissioners.py).
+
+    A seat whose term ends on December 31, 2026 says so beside its date, and
+    the page closes with each district's towns and the seats on the 2026
+    ballot."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "me-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("me-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts, appointed = [], []
+        for seat in seats:
+            if seat.get("source"):
+                when = _mn_date(seat.get("appointed")) if seat.get("appointed") else ""
+                note = ("Appointed %s, after the elected member left (%s)."
+                        % ("on " + when if when else "to the seat", seat["source"]))
+                appointed.append(seat)
+            else:
+                when = _mn_date(seat.get("election"))
+                if not when:
+                    problems.append("me %s County %r names %r with no election date"
+                                    % (name, seat.get("seat"), seat.get("name")))
+                    continue
+                note = ("Elected as a declared write-in %s." if seat.get("writeIn")
+                        else "Elected %s.") % when
+            if not (seat.get("name") or "").strip():
+                problems.append("me %s County %r names nobody" % (name, seat.get("seat")))
+                continue
+            if seat.get("changes"):
+                note += " Term ends December 31, 2026."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            districts.append(district(seat.get("seat") or "Board seat", [member]))
+        if not _count_named(districts, []):
+            problems.append("me %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        changing = list(rec.get("ballot2026") or [])
+        closing = ["Each commissioner is elected by the voters of one district. "
+                   "The towns the Secretary of State counted in each district's "
+                   "latest election are below; where a town is split between "
+                   "districts, the county can say which one an address is in."]
+        closing += ["%s: %s." % (seat.get("seat"), me_towns(seat)) for seat in seats]
+        if changing:
+            one = len(changing) == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for %s, "
+                           "%s office on January 1, 2027, in place of each seat above "
+                           "whose term ends December 31, 2026. %s not named here "
+                           "until then."
+                           % ("" if one else "s",
+                              changing[0] if one else
+                              ", ".join(changing[:-1]) + " and " + changing[-1],
+                              "takes" if one else "take",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Maine Secretary of State's election results</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(ME_RECORDS_URL), esc(asof)))
+        for seat in appointed:
+            source_html += (' %s\'s appointee is named by <a href="%s" rel="noopener" '
+                            'target="_blank">%s</a>.'
+                            % (esc(seat["seat"]), esc(seat["sourceUrl"]), esc(seat["source"])))
+        out[name] = {"districts": districts, "extras": [], "skipped": [],
+                     "slug": county_slug(name), "at_large": False,
+                     "source_file": path,
+                     "lede": esc(ME_LEDE), "standfirst": ME_STANDFIRST,
+                     "desc": ME_DESC, "disclaimer": ME_DISCLAIMER,
+                     "cta_note": ("Opens the map with the county layer on, whose "
+                                  "card lists this board from the same records."),
+                     "source_html": source_html, "closing": closing}
+    note = ("%d of Maine's 16 counties, every seat named from the state's "
+            "election results or a government source naming its appointee" % len(out))
+    return out, problems, nameless, [path], note
+
+
 # Every adapter returns (counties, problems, nameless, paths_read, note):
 #   counties    {county name: record} — the pages to write.
 #   problems    anything that should fail the build, in words.
@@ -5065,6 +5209,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "ga_commissioners": ga_commissioners,
             "nm_commissioners": nm_commissioners,
             "id_commissioners": id_commissioners,
+            "me_commissioners": me_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

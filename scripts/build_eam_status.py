@@ -3989,8 +3989,13 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("me-senate", "me-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's board of county commissioners is named on the County
+        # card, each member the winner of the seat's most recent general
+        # election in the Secretary of State's tabulations or an appointee a
+        # government source names (me/scripts/build_me_county_commissioners.py,
+        # since 2026-11-30). Each is elected by one district, which is not
+        # drawn: each seat lists the towns its district tabulated (gap
+        # me-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Portland, Lewiston, Bangor and South Portland, the four cities of
