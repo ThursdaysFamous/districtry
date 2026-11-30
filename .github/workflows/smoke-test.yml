@@ -1618,7 +1618,11 @@ jobs:
       # checks the card still says what the builder says it must. Vermont's
       # municipal voting districts, every town and the wards of six, are read
       # by scripts/published_district_layers.py, and its --check holds the file
-      # to its record, the wards per place and each county's coverage.
+      # to its record, the wards per place and each county's coverage. Maine's
+      # voting districts, the towns of six counties and the wards of five
+      # places from their own maps, are assembled by the same module, and its
+      # --check holds the file to its record and every populated block to one
+      # district.
       - name: The newest states' precincts match their record and cover their counties
         if: ${{ !cancelled() }}
         run: |
@@ -1648,6 +1652,7 @@ jobs:
           python3 wa/scripts/build_wa_precincts.py --check
           python3 wy/scripts/build_wy_precincts.py --check
           python3 vt/scripts/build_vt_voting_districts.py --check
+          python3 me/scripts/build_me_voting_districts.py --check
       # School board districts. Arkansas, Indiana, South Carolina and Tennessee
       # publish theirs as maps, read by scripts/published_district_layers.py,
       # whose --check holds each file to its record and the card to its stated

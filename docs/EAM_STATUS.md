@@ -63,7 +63,7 @@ different thing from one it failed.
 | la | **EAM·** | 64 | 64/64 | 560 | 559 | all | 26 | all | 9 of 14 levels |
 | ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
 | md | **EAM·** | 23 | 23/23 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
-| me | **EAM·** | 16 | 16/16 § | 0 | 0 | by record | 15 | all | 8 of 14 levels |
+| me | **EAM·** | 16 | 16/16 § | 0 | 0 | by record | 16 | all | 8 of 14 levels |
 | mi | **EAM·** | 83 | 83/83 | 619 | 617 | all | 73 | all | 13 of 14 levels |
 | mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 29 | all | 13 of 14 levels |
 | mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 21 | all | 9 of 14 levels |
@@ -377,7 +377,7 @@ per county, so each one is named under its state below.
 - **Examined by a statewide record:** `me-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 16 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `me/data/app/me-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `me-city-wards.json`, `me-house-districts.json`, `me-senate-districts.json`, `metro-outline.json`, `me/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (9):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `me-city-wards.json`, `me-house-districts.json`, `me-senate-districts.json`, `me-voting-districts.json`, `metro-outline.json`, `me/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 16 counties name a governing body
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)

@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **Voting District** (`voting-precinct`, the towns of the six counties the Census Bureau's 2020 voting districts cover and the wards of five places from their own maps), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -89,6 +89,21 @@ lies outside the Census outline of the city, in the bay. Bangor and South Portla
 no seat there is elected by a district's own voters, and the card says so. The quarterly re-read is a row
 in `WATCH.md`.
 
+**THE VOTING DISTRICT LAYER DRAWS SIX COUNTIES' TOWNS AND THE WARDS OF FIVE PLACES** (`voting-precinct`, since
+2026-11-30, on Adam's choices of 2026-11-30 to draw the split towns' wards and to find them from each city's
+own map). No state office publishes a ward map, and the Secretary of State's list of voting places is on
+maine.gov, which refuses this project's reader, so which towns vote by ward is read from the Census Bureau's
+2020 voting districts, which cover only Androscoggin, Cumberland, Kennebec, Sagadahoc, Waldo and York
+counties and split twelve places there. The layer is those counties' 138 county subdivisions from TIGERweb,
+with Portland, Lewiston, Auburn, Brunswick and Westbrook replaced by their own maps' wards or districts, each
+cut to the town's outline, and the piece of each such town its map leaves out (mostly water) a district whose
+card says to ask the clerk. Saco's published ward map is left out because its 2020 populations show it is
+not the map in force, and Saco, South Portland, Augusta, Waterville, Bath, Sanford and Belfast are drawn
+whole with their ward count. Built by `me/scripts/build_me_voting_districts.py` through
+`scripts/published_district_layers.py` (its `fetcher` assembles the maps), cache-first as
+`me-voting-districts.json`; every build and `--check` hold every populated 2020 block to exactly one
+district. The other ten counties are gap `me-voting-districts`; the quarterly re-read is a row in `WATCH.md`.
+
 **THREE SCHOOL LAYERS.** Measured 2026-11-12: 187 unified districts and 74 elementary districts, which
 between them cover the state's land, and three secondary districts (Five Town, Moosabec and Mount
 Desert), which run the higher grades over part of the elementary districts' ground, so a reader there is
@@ -142,7 +157,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Maine (`maine`) — https://districtry.com/me/
 - Geocoders: address Photon (Maine-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Maine-bounded, serial >=1s queue)
 - Ground truth: 44.30710,-69.78167 (Maine State House, 210 State Street, Augusta, Kennebec County) → county Kennebec County; us-house 2; me-senate 15; me-house 59. Negative point 43.50000,-69.40000 (the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 5, safety 2, schools 3, geography 4); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
+- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
 - Scheduled workflows: `update-me-congress-roster.yml` (Wed 22:37 UTC); `update-me-legislature-roster.yml` (Thu 22:37 UTC); `me-validate-sources.yml` (2nd of month 22:37 UTC).
 - Source registry: `me/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

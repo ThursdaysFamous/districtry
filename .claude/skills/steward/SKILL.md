@@ -309,6 +309,7 @@ python3 va/scripts/build_va_precincts.py --check                     # the same 
 python3 wa/scripts/build_wa_precincts.py --check                     # the same for Washington, with its overlap counts and the strips it trims
 python3 wy/scripts/build_wy_precincts.py --check                     # the same for Wyoming, county by county
 python3 vt/scripts/build_vt_voting_districts.py --check              # Vermont's municipal voting districts against their record: every town once, the wards of the six places that have them, each county's coverage, the card's stated wording
+python3 me/scripts/build_me_voting_districts.py --check              # Maine's voting districts in six counties against their record: every populated block in one district, the card's stated wording
 python3 ar/scripts/build_ar_school_board_districts.py --check        # a published school board map: hash and per-board counts against its record, the builder's test points in the districts it names, the card's stated wording
 python3 in/scripts/build_in_school_board_districts.py --check        # the same for Indiana (Indianapolis Public Schools)
 python3 sc/scripts/build_sc_school_board_districts.py --check        # the same for South Carolina

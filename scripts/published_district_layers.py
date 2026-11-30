@@ -112,7 +112,7 @@ class Spec(object):
                  interval="4", pace=0.0, page=None, where="1=1",
                  measure_field=None, skipped_records=0, multipart_records=0,
                  part_latest=(), required=None, extra_check=None, card_claims=(),
-                 inside=(), outside=(), engine_block=None, repair=False):
+                 inside=(), outside=(), engine_block=None, repair=False, fetcher=None):
         self.tag = tag
         self.label = label
         self.layer = layer.rstrip("/")
@@ -155,6 +155,10 @@ class Spec(object):
         # simplifying, for a layer whose export nests rings wrongly; mapshaper
         # reads nesting literally and would drop or invert the area
         self.repair = repair
+        # a layer assembled from several maps supplies fetcher(spec, geometry)
+        # -> (records, meta), records shaped as statewide_precincts.fetch
+        # returns them; sp.fetch calls it in place of reading `layer`
+        self.fetcher = fetcher
         if measure_field and measure_field not in out_fields.split(","):
             self.out_fields = out_fields + "," + measure_field
         self.instance = os.path.join(REPO_ROOT, tag)

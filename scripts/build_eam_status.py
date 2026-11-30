@@ -4000,7 +4000,13 @@ ANSWERS = {
         # use which method is not measured; no subdistrict is drawn or director
         # named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting District layer draws the towns of the six counties the
+        # Census Bureau's 2020 voting districts cover and the wards of five
+        # places from their own maps (me/scripts/build_me_voting_districts.py,
+        # since 2026-11-30). It stays open because the other ten counties have
+        # no list of the towns that vote by ward (gap me-voting-districts); the
+        # layer is named here so the unclaimed-layer print does not list it.
+        "precincts": Entry("open", ("voting-precinct",)),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Maine: the
         # Census keeps 4 reservations and 4 off-reservation trust lands in
