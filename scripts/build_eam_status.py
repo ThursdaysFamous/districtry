@@ -3801,7 +3801,8 @@ ANSWERS = {
         # and build_nm_conservation_supervisors.py, since 2026-11-30). The level
         # stays open because the same map draws watershed, water and
         # sanitation, hospital, flood control and conservancy districts whose
-        # boards are also on those ballots, and none is drawn yet. The layer is
+        # boards are also on those ballots, and none is drawn yet (gap
+        # nm-special-district-boards). The layer is
         # named here so the unclaimed-layer print does not list it.
         "special-districts": Entry("open", ("conservation-district",)),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report "New
