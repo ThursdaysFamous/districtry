@@ -445,7 +445,7 @@ All 33 counties: cities, towns and villages, school districts, ZIP codes, and th
 
 - [New Mexico district lookup](https://districtry.com/nm/): 18 layers, all 33 counties.
 - [Who is my U.S. representative?](https://districtry.com/nm/congress.html)
-- [Who are my county commissioners?](https://districtry.com/nm/county-commissioner.html): links a page per county, 33 of them, each naming every member with whatever contact details that county publishes.
+- [Who are my county commissioners?](https://districtry.com/nm/county-commissioner.html): links a page per county, 33 of them, each naming every member with the general election in the Secretary of State's records that named each one, and no contact details yet.
 - [Sources & data layers](https://districtry.com/nm/sources.html)
 - [Who is my New Mexico legislator?](https://districtry.com/nm/state-legislature.html)
 - [New Mexico district questions](https://districtry.com/nm/faq.html)
