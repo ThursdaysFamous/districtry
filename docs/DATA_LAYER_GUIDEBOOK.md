@@ -3774,6 +3774,18 @@ trusted.
   ],
   "missouri": [
       {
+            "id": "mo-conservation-district-boards",
+            "concept": "Soil and water conservation district board",
+            "area": "Missouri — all 114 soil and water conservation districts",
+            "counties": [],
+            "kind": "no-source",
+            "layer": null,
+            "summary": "This app does not draw Missouri's 114 soil and water conservation districts or name their elected supervisors.",
+            "why": "The state commission's site links each district's own website and publishes no list of supervisors, so naming them would mean reading 114 district websites one by one.",
+            "wanted": "A list of each district's supervisors from the Soil and Water Districts Commission, and a map file of the districts' lines.",
+            "blocker": "MEASURED 2026-11-30 by the thread filling gaps in the least complete states, while looking for a statewide list of conservation district boards for the done standard's special-district level, with requests sending districtry-research/1.0 (+https://districtry.com/), robots.txt read first for each host. WHO GOVERNS: the Census Bureau's 2022 Individual State Descriptions (Missouri chapter, read as text that day) say a board of four elected supervisors, plus the county agricultural extension agent serving ex officio, administers each district. THE LIST: the Soil and Water Districts Commission's district page, https://www.swcd.mo.gov, answered 200 (27,720 bytes): 'Click on one of Missouri's 114 Soil and Water Conservation Districts below to access their website', a county menu and links, and no supervisor's name; https://www.swcd.mo.gov/Adair/ answered the same page. The Department of Natural Resources' fact sheet on the Commission, https://dnr.mo.gov/print/document-search/pub1260 (PUB1260, dated 02/01/2024), answered 200 and describes the Commission's six appointed members; it names no district supervisor. The 114 districts' own websites were not read. NOT YET ASKED, and no ask is drafted."
+      },
+      {
             "id": "mo-county-commission-district-lines",
             "concept": "County commission district",
             "area": "Missouri — the 71 counties and the City of St. Louis whose commission or council district lines are not drawn",
@@ -4491,6 +4503,18 @@ trusted.
   ],
   "washington": [
       {
+            "id": "wa-conservation-district-boards",
+            "concept": "Conservation district board",
+            "area": "Washington — every conservation district",
+            "counties": [],
+            "kind": "no-source",
+            "layer": null,
+            "summary": "This app does not draw Washington's conservation districts or name their supervisors.",
+            "why": "Three of each district's five supervisors are elected locally and two are appointed by the state commission, which publishes lists of its appointments up to 2021 and no list of who sits on each board now.",
+            "wanted": "A current list of each conservation district's five supervisors from the State Conservation Commission, and a map file of the districts' lines.",
+            "blocker": "MEASURED 2026-11-30 by the thread filling gaps in the least complete states, while looking for a statewide list of conservation district boards for the done standard's special-district level, with requests sending districtry-research/1.0 (+https://districtry.com/), robots.txt read first for each host. The State Conservation Commission's page https://scc.wa.gov/elections-and-appointments/ answered 200 (66,139 bytes): each district is governed by five supervisors, 'Three are elected locally by the public, and two are appointed by the Conservation Commission', for three-year terms. It links a guide for candidates, a general election exemption (RCW 29A.04.330, cited by the page, not read) and 'lists of supervisor appointment confirmations (2018-2021) by region', three PDFs of 2018 appointees, not read for names because they cover only the appointed seats and are years old. The page names no elected supervisor and links no list of current boards. NOT YET ASKED, and no ask is drafted."
+      },
+      {
             "id": "wa-county-officials",
             "concept": "County government",
             "area": "Washington — all 39 counties",
@@ -4630,6 +4654,18 @@ trusted.
       }
   ],
   "colorado": [
+      {
+            "id": "co-conservation-district-boards",
+            "concept": "Conservation district board",
+            "area": "Colorado — every conservation district",
+            "counties": [],
+            "kind": "blocked",
+            "layer": null,
+            "summary": "This app does not draw Colorado's conservation districts or name the supervisors who run them.",
+            "why": "Each district files its list of supervisors with the state's local government division, but that division's search site asks every visitor to pass a robot check, which this app never works around.",
+            "wanted": "A published list or download of each conservation district's supervisors, and a map file of the districts' lines.",
+            "blocker": "MEASURED 2026-11-30 by the thread filling gaps in the least complete states, while looking for a statewide list of conservation district boards for the done standard's special-district level, with requests sending districtry-research/1.0 (+https://districtry.com/), robots.txt read first for each host. WHO GOVERNS: the Census Bureau's 2022 Individual State Descriptions (Colorado chapter, read as text that day) say a board of supervisors elected by landowners governs each conservation district. THE LIST: the Colorado State Conservation Board's district operations site, https://sites.google.com/state.co.us/cscb/statutory-requirements/supervisor-list, answered 200 (174,223 bytes): 'Supervisor Lists are due September 1st'; each district fills in a PDF supervisor list and uploads it on the Department of Local Affairs' site under contacts through its e-filing, which the page says keeps the district in compliance with the special district election filings of C.R.S. 32-1-809 (cited by the page, not read). The Department of Local Affairs' Local Government Information System terms page, https://dola.colorado.gov/dlg_lgis_ui_pu/publicTerms.jsf, answered 200 (14,316 bytes): it says the system 'is intended for interactive use by individuals', and the page carries a Google reCAPTCHA (a g-recaptcha element) before its Continue button. A captcha is an access control this project never solves or works around, so no filed list was read. No other statewide list was found that day. The route is an ask to the Division of Local Government or the State Conservation Board for the filed supervisor lists as one file. NOT YET ASKED, and no ask is drafted."
+      },
       {
             "id": "co-county-officials",
             "concept": "County government",
@@ -5122,6 +5158,18 @@ trusted.
       }
   ],
   "idaho": [
+      {
+            "id": "id-conservation-district-boards",
+            "concept": "Soil conservation district board",
+            "area": "Idaho — every soil and water conservation district",
+            "counties": [],
+            "kind": "no-source",
+            "layer": null,
+            "summary": "This app does not draw Idaho's soil and water conservation districts or name their supervisors.",
+            "why": "The state's conservation commission publishes a handbook for supervisors and the election law they follow, and the plans and reports districts file with it, but no list of who sits on each board.",
+            "wanted": "A list of each district's supervisors from the Idaho Soil and Water Conservation Commission, and a map file of the districts' lines.",
+            "blocker": "MEASURED 2026-11-30 by the thread filling gaps in the least complete states, while looking for a statewide list of conservation district boards for the done standard's special-district level, with requests sending districtry-research/1.0 (+https://districtry.com/), robots.txt read first for each host. The Idaho Soil and Water Conservation Commission's District Supervisor Handbook page, https://swc.idaho.gov/?p=144, answered 200 (101,436 bytes): the handbook (2011, updated 2018) and its appendices, among them 'Uniform District Election Law' and 'Recall Elections', and no supervisor's name. Its District Info page, https://swc.idaho.gov/home/district-documents-submitted/, answered 200 (93,773 bytes): the five-year plans, financial match reports and performance reports districts must file with the Commission, and no supervisor's name. The Commission's other pages, among them its staff and commissioners pages, were not read for a list. NOT YET ASKED, and no ask is drafted."
+      },
       {
             "id": "id-county-officials",
             "concept": "County government",
@@ -5631,6 +5679,18 @@ trusted.
       }
   ],
   "wyoming": [
+      {
+            "id": "wy-conservation-district-boards",
+            "concept": "Conservation district board",
+            "area": "Wyoming — every conservation district",
+            "counties": [],
+            "kind": "no-source",
+            "layer": null,
+            "summary": "This app does not draw Wyoming's conservation districts or name their supervisors.",
+            "why": "Copies of each supervisor's oath and each board appointment go to the state's agriculture department, but the department publishes no list of who sits on each board.",
+            "wanted": "A list of each conservation district's supervisors from the Wyoming Department of Agriculture, and a map file of the districts' lines.",
+            "blocker": "MEASURED 2026-11-30 by the thread filling gaps in the least complete states, while looking for a statewide list of conservation district boards for the done standard's special-district level, with requests sending districtry-research/1.0 (+https://districtry.com/), robots.txt read first for each host. The Wyoming Department of Agriculture's page https://agriculture.wy.gov/conservation-districts answered 200 (129,446 bytes) and links 'Supervisor Elections' and 'District Maps'. https://agriculture.wy.gov/supervisor-elections answered 200 (118,189 bytes): under W.S. 22-29-118 (cited by the page, not read) every supervisor, 'whether elected or appointed', takes an oath whose written copy goes to the county clerks for the first election and to the district's secretary after, and the page asks districts to send a copy to the department and to the Wyoming Association of Conservation Districts; a form for each resignation and board appointment also goes to the department. It names no supervisor and links no list. The Secretary of State's precinct-by-precinct summary of the 2024 general election for Natrona County, https://sos.wyo.gov/Elections/Docs/2024/Results/General/2024_Natrona_County_General_PbP.pdf, answered 200 (46 pages) and carries no conservation district race, so for that county the state's results files are not a route; the county clerks' own results were not read. NOT YET ASKED, and no ask is drafted."
+      },
       {
             "id": "wy-county-officials",
             "concept": "County government",
