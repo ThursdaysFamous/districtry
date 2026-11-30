@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "41.14010,-104.82024"; // Wyoming State Capitol, 200 West 24th Street, Cheyenne, Laramie County
-const OFFLINE = ["county", "us-house", "wy-senate", "wy-house", "wy-judicial-district"];
-const EXPECT_DISTRICT = { "county": "Laramie County", "us-house": "Congressional District (at Large)", "wy-senate": "8", "wy-house": "11", "wy-judicial-district": "1st Judicial District" };
+const OFFLINE = ["county", "us-house", "wy-senate", "wy-house", "wy-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Laramie County", "us-house": "Congressional District (at Large)", "wy-senate": "8", "wy-house": "11", "wy-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 1-3" };
 const NEGATIVE_POINT = "40.85000,-105.40000"; // Larimer County, Colorado, south of the Wyoming line — outside Wyoming and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Colorado here (control: the Wyoming State Capitol returns Wyoming), none of the state's shipped boundary files contains it, and of every outline in the fleet only Colorado's does (Colorado went live in batch 3 of the state-level launch). Wyoming borders no water and no other country, and every one of its neighbours (Montana, South Dakota, Nebraska, Colorado, Utah and Idaho) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.
 const APP_NAME = "districtry Wyoming";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "WyomingExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inWyoming, so it hides in Colorado; the
+// anchors declare no coverage() test and take the honest "no district here"
+// branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1234,6 +1235,52 @@ try {
       propsAt(wards, LARAMIE).length === 0 && !none.error &&
         /not in a council ward this map draws/.test(none.text || "") &&
         /Gillette's and Laramie's wards are not drawn yet/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
+  }
+  // 12. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (wy-precincts.json, since 2026-11-29):
+  //       - In downtown Casper the card names the precinct the shipped file
+  //         puts there, by number, whose map it is, and links the Secretary
+  //         of State's voter information search.
+  //       - In Rock Springs no precinct is drawn (Sweetwater County publishes
+  //         no precinct map that was found), and the card says which counties
+  //         the map draws.
+  {
+    const precincts = shipped("wy-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Natrona's outline
+    // 20.6 km from its edge (416 m inside precinct 1-2), and Sweetwater's 65.0 km
+    const CASPER = "42.84940,-106.32530";
+    const ROCK_SPRINGS = "41.58750,-109.20290";
+    const hits = propsAt(precincts, CASPER);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CASPER}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in downtown Casper names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "56025" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /Natrona County Clerk's layer of the county's precincts/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("sos.wyo.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${ROCK_SPRINGS}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Rock Springs is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, ROCK_SPRINGS).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Wyoming's 23 counties/.test(none.text || "") && /county clerk/.test(none.text || ""),
       (none.text || "").slice(0, 160));
     await context.close();
   }

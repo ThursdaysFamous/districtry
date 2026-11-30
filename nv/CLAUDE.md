@@ -22,7 +22,8 @@ chamber's own member list), the TIGERweb fabric drawn from mirrored tile archive
 (`municipality`, 19 incorporated places, naming the mayor and council of the six cities of 25,000 people
 or more from each city's own pages), **City Council District** (`city-ward`, the wards of Las Vegas,
 Henderson, Reno, North Las Vegas and Sparks), **School District** (`school-district-unified`, 17) and
-**ZIP Code** — and three nearest-N layers from the USGS National Map (**Police Station**,
+**ZIP Code** — **Voting Precinct** (`voting-precinct`, 1,855 precincts from the Secretary of State's
+statewide map), and three nearest-N layers from the USGS National Map (**Police Station**,
 **Fire & EMS Station**, **Post Office**).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
@@ -160,11 +161,28 @@ shipped network-first as `nv-district-judges.json`. Judges are elected for six-y
 Constitution, Article 6, section 5). No job refreshes the names; the monthly re-read is a row in
 `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS ALL 1,855 PRECINCTS FROM THE SECRETARY OF STATE'S MAP FOR 2026**
+(`voting-precinct`, since 2026-11-29). The Nevada Secretary of State keeps one layer of every county's
+precincts, "NVSOS Precincts 2026", in the Secretary's ArcGIS Online organisation (edited 2026-04-24 when
+read): 2,033 records for 1,855 precincts, the further records being separate pieces of a precinct, joined.
+Each county numbers its precincts its own way and the card prints the number as that map writes it
+("1328" in Clark, "141.1" in Douglas, "12.01" in the small counties). It is newer than the counties' own
+layers: compared on 2026-11-29, it agrees with Washoe's and Carson City's, draws Nye's precincts as renumbered
+since Nye's 2022 layer, and carries the three-digit numbers Douglas County adopted for 2026, which the county
+clerk's page describes. One pair of precincts overlaps across a county line and four inside counties, so the
+shared `statewide_precincts.resolve_overlaps` gives each to one precinct and the build stops if the counts
+change; Douglas County keeps a cover floor of its own because the Census's county carries its part of Lake
+Tahoe. Pre-built by `nv/scripts/build_nv_precincts.py` through `scripts/statewide_precincts.py` at
+Douglas-Peucker 4 m (3.5 MB, 0.83 MB gzipped), so a click is answered from the file. The card's footer links
+the Secretary's 2026 polling places page; nvsos.gov refuses this project's reader, so the page was opened once
+by hand in Adam's Chrome to confirm it. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE NEVADA.** A ZCTA carries no state field, so over the line the live
 service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline, and
 the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -182,8 +200,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Nevada (`nevada`) — https://districtry.com/nv/
 - Geocoders: address Photon (Nevada-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Nevada-bounded, serial >=1s queue)
-- Ground truth: 39.16384,-119.76637 (Nevada State Capitol, 101 North Carson Street, Carson City) → county Carson City; us-house 2; nv-senate 16; nv-assembly 40; nv-judicial-district 1st Judicial District. Negative point 42.15000,-115.50000 (Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
+- Ground truth: 39.16384,-119.76637 (Nevada State Capitol, 101 North Carson Street, Carson City) → county Carson City; us-house 2; nv-senate 16; nv-assembly 40; nv-judicial-district 1st Judicial District; voting-precinct Precinct 401.1. Negative point 42.15000,-115.50000 (Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
 - Scheduled workflows: `update-nv-congress-roster.yml` (Mon 20:21 UTC); `update-nv-legislature-roster.yml` (Tue 20:21 UTC); `nv-validate-sources.yml` (1st of month 22:11 UTC).
 - Source registry: `nv/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

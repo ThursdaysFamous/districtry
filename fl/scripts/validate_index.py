@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 8
 EXPECT_LAYER_IDS = [
     "fl-judicial-circuit", "us-house", "fl-senate", "county",
     "school-district-unified", "fl-house", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (11, 11),  # Florida's tribal land (scripts/build_tribal_areas.py) — seven reservations and four pieces of off-reservation trust land, held by three nations, one of them the Florida sliver of a trust land whose nation is seated in Alabama. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "fl-judicial-districts.json": (20, 20),  # The 20 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in fl/data/source/courts/fl-courts.txt.
     "fl-city-wards.json": (108, 108),  # The council and commission districts of 24 cities (108 in all), pre-built by fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "fl-precincts.json": (3653, 3653),  # The precincts of 15 Florida counties, pre-built by fl/scripts/build_fl_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 137 km2 in all, most of it Miami-Dade's map reaching over the Atlantic; one Leon precinct drawn inside another cut out of it; 635 overlaps inside a county resolved and 337 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 3,653 count; seven counties' cover floors lowered for water and, in Broward and Palm Beach, the Everglades, which their maps leave out of every precinct). 5.4 MB, 1.16 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

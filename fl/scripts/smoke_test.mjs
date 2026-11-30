@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "30.43817,-84.28164"; // Florida State Capitol, 400 South Monroe Street, Tallahassee, Leon County
-const OFFLINE = ["county", "us-house", "fl-senate", "fl-house", "fl-judicial-circuit"];
-const EXPECT_DISTRICT = { "county": "Leon County", "us-house": "2", "fl-senate": "3", "fl-house": "9", "fl-judicial-circuit": "2nd Judicial Circuit" };
+const OFFLINE = ["county", "us-house", "fl-senate", "fl-house", "fl-judicial-circuit", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Leon County", "us-house": "2", "fl-senate": "3", "fl-house": "9", "fl-judicial-circuit": "2nd Judicial Circuit", "voting-precinct": "Precinct 5103" };
 const NEGATIVE_POINT = "27.00000,-85.50000"; // Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Florida";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "FloridaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inFlorida, so it hides over the Gulf; the
+// other anchors declare no coverage() test and take the honest "no district
+// here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1365,6 +1366,66 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+
+  // 12. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (fl-precincts.json, since 2026-11-29):
+  //       - In downtown Miami the card names the Miami-Dade precinct the
+  //         shipped file puts there, by number (the county names none), whose
+  //         map it is, the date the county last edited its layer, and links
+  //         the state's precinct lookup.
+  //       - In Daytona Beach the card names the Volusia precinct and the
+  //         lettered part of it the county draws separately.
+  //       - In Jacksonville, Duval County, no precinct is drawn, and the card
+  //         says which counties the map draws.
+  {
+    const precincts = shipped("fl-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Miami-Dade's outline
+    // 11.8 km from its edge, Volusia's 7.6 km and Duval's 16.2 km
+    const MIAMI = "25.77520,-80.19600";
+    const DAYTONA = "29.21080,-81.02280";
+    const DUVAL = "30.33591,-81.66176";
+    const hits = propsAt(precincts, MIAMI);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${MIAMI}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in downtown Miami names the Miami-Dade precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "12086" && !!unit.number &&
+        text.includes("Precinct " + unit.number) && /Miami-Dade County's layer of its voting precincts/.test(text) &&
+        /The county last edited its precinct layer on/.test(text) && /No one to public office/.test(text) &&
+        /Find your precinct through your Supervisor of Elections/.test(link.text) &&
+        link.href.includes("dos.fl.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    const part = propsAt(precincts, DAYTONA)[0] || {};
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${DAYTONA}&layers=voting-precinct`);
+    const vol = await cardText(page, "voting-precinct");
+    const vtext = (vol.text || "").replace(/\s+/g, " ");
+    check("the Voting Precinct card in Daytona Beach names the Volusia precinct and the part of it the county letters",
+      !vol.error && part.countyFips === "12127" && !!part.part && vtext.includes("Precinct " + part.number) &&
+        vtext.includes("Part " + part.part + ", which the county numbers separately within the precinct.") &&
+        /Volusia County's layer of its election precincts/.test(vtext),
+      `unit=${part.key} text=${vtext.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${DUVAL}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Jacksonville, Duval County, is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, DUVAL).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /15 of Florida's 67 counties/.test(none.text || "") && /Supervisor of Elections/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

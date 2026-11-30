@@ -23,10 +23,12 @@ roster), the TIGERweb fabric drawn from mirrored tile archives — **City or Tow
 25,000 people or more), **School District (Unified)**, **(Elementary)** and **(Secondary)** and
 **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire &
 EMS Station**, **Post Office**) and **City Council District** (`city-ward`, 38 districts in 6 of
-the 31 cities, from Maricopa County Elections' map, joined to the City card's roster).
+the 31 cities, from Maricopa County Elections' map, joined to the City card's roster) and **Voting
+Precinct** (`voting-precinct`, 1,508 precincts and precinct parts in 10 of the 15 counties, from each
+county's own map).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
-`metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting
+Precinct, which draws 10 of the 15, so `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
 `outside` and `edge` only).
 
 **THE CONGRESSIONAL MAP IS THE 2022 MAP, FROM TIGERweb LAYER 0 (THE 120TH CONGRESS).** The
@@ -157,11 +159,27 @@ tile archive mirrored from TIGERweb's layer 1. The card names the division witho
 names its county, and says no one is elected from it and that Arizona has no township governments,
 so outside a city or town the county governs.
 
+**THE VOTING PRECINCT LAYER DRAWS 10 OF THE 15 COUNTIES, EACH FROM THE COUNTY'S OWN MAP**
+(`voting-precinct`, since 2026-11-29, on Adam's "Every county" of that day). No state office
+publishes one map of Arizona's precincts, so `az/scripts/build_az_precincts.py` reads the layer each
+county publishes through the fleet module `scripts/statewide_precincts.py` and its `CountyLayers`
+fetcher: Maricopa (956), Pima (265, numbered without names), Yavapai (57), Coconino (56), Cochise
+(55), Gila (39), Mohave (24), Graham (23), Navajo (19) and Greenlee (6 precincts in 14 parts, each
+part drawn), 1,508 in all, where 89% of Arizonans lived in 2020. The counties' maps reach past their
+lines into one another and over the state line (Mohave's by 31 km2), so each precinct is cut to its
+own county's Census outline (`clip_to_county`) before the 85 overlaps inside a county are resolved
+(Greenlee's the largest, 1.27 km2) and the drawn lines are trimmed (`trim_drawn`). Douglas-Peucker
+at 4 m (5.2 MB, 1.41 MB gzipped). The card prints each precinct as its county numbers and names it,
+whose map it is and the date the county last edited it, and links the state's where-to-vote page.
+No precinct map was found from Pinal, Yuma, Apache, Santa Cruz or La Paz (gap `az-precincts`), and a
+point there gets the empty card, which says so. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE ARIZONA.** A ZCTA carries no state field, so over the line the live
 service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline, and
 the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The five TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built
+file, and the five TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -179,8 +197,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Arizona (`arizona`) — https://districtry.com/az/
 - Geocoders: address Photon (Arizona-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Arizona-bounded, serial >=1s queue)
-- Ground truth: 33.44812,-112.09699 (Arizona State Capitol, 1700 West Washington Street, Phoenix) → county Maricopa County; us-house 3; az-senate 11; az-house 11. Negative point 31.00000,-111.50000 (Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.).
-- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 11. Debug namespace `window.ArizonaExplorer`.
+- Ground truth: 33.44812,-112.09699 (Arizona State Capitol, 1700 West Washington Street, Phoenix) → county Maricopa County; us-house 3; az-senate 11; az-house 11; voting-precinct Precinct 0572 Washington. Negative point 31.00000,-111.50000 (Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.).
+- Layers: 16 registered (political 5, safety 2, schools 3, geography 6); `registerLayer(` floor 11. Debug namespace `window.ArizonaExplorer`.
 - Scheduled workflows: `update-az-congress-roster.yml` (Mon 20:43 UTC); `update-az-legislature-roster.yml` (Tue 20:43 UTC); `az-validate-sources.yml` (1st of month 22:33 UTC).
 - Source registry: `az/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

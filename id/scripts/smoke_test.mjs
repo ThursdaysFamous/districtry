@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "43.61771,-116.19975"; // Idaho State Capitol, 700 West Jefferson Street, Boise, Ada County
-const OFFLINE = ["county", "us-house", "id-senate", "id-house", "id-judicial-district"];
-const EXPECT_DISTRICT = { "county": "Ada County", "us-house": "2", "id-senate": "19", "id-house": "19", "id-judicial-district": "4th Judicial District" };
+const OFFLINE = ["county", "us-house", "id-senate", "id-house", "id-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Ada County", "us-house": "2", "id-senate": "19", "id-house": "19", "id-judicial-district": "4th Judicial District", "voting-precinct": "Precinct 1921" };
 const NEGATIVE_POINT = "49.08000,-116.45000"; // British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Idaho";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "IdahoExplorer";
@@ -1288,6 +1288,36 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+
+  // 11. Voting Precinct, from the state's layer of every county's precincts:
+  //     the Capitol gives the Ada County precinct the shipped file puts there,
+  //     named as the county names it, the sentence naming the layer with the
+  //     date it gives, and the footer link to the Secretary's where-to-vote page.
+  {
+    const precincts = shipped("id-precincts.json");
+    const hits = propsAt(precincts, POINT);
+    const unit = hits[0] || {};
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card at the Capitol names the Ada precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "16001" && !!unit.name && !!unit.active &&
+        text.includes("Precinct " + unit.name) && /Ada County/.test(text) &&
+        /From the state's layer of every county's precincts/.test(text) &&
+        /It gives this precinct as active since /.test(text) &&
+        /No one to public office/.test(text) &&
+        /Where to vote, from the Secretary of State/.test(link.text) && link.href.includes("voteidaho.gov/casting-your-ballot/"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(-260)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

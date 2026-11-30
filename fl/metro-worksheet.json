@@ -324,10 +324,84 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 9,
+      "rank_note": "3,653 precincts and precinct parts in 15 of the 67 counties, pre-built from each county's own precinct layer — 10.4 km2 mean area (median 2.09), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its council districts draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, as its county numbers it, in the 15 counties whose own precinct map was found (Palm Beach, Miami-Dade, Hillsborough, Broward, Pinellas, Orange, Volusia, Osceola, Leon, Alachua, St. Johns, Highlands, Putnam, Sumter and Nassau); in the other 52 counties the card says which counties the map draws.",
+        "boundary": [
+          {
+            "label": "Palm Beach County's precinct layer, \"Precincts\" (Precincts_2026), published by Palm Beach County GIS; 812 numbered precincts (its 813th record, numbered NP, the county's ground outside them, is not read). Last edited 2026-06-15. No licence is named; its disclaimer gives it without warranty.",
+            "url": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/PRECINCTS/FeatureServer/0"
+          },
+          {
+            "label": "Miami-Dade County's precinct layer, \"Precinct\", published by Miami-Dade County (owner MDPublisher); 757 precincts. Last edited 2025-01-14. No licence is named; the county provides it as is.",
+            "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Precinct_gdb/FeatureServer/0"
+          },
+          {
+            "label": "Hillsborough County's precinct layer, \"HCSOE_2026_Precincts\", published in Hillsborough County's ArcGIS Online organisation by a Supervisor of Elections account (matthew.mchugh.soe); 446 precincts. Last edited 2026-05-28. No licence is named.",
+            "url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCSOE_2026_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Broward County's precinct layer, \"Broward County Voter Precincts 2026\", published by Broward County GIS and overwritten on 15 June 2026 with the Supervisor of Elections' changes; 346 precincts. Last edited 2026-06-23. No licence is named.",
+            "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/VoterPrecincts2026/FeatureServer/3"
+          },
+          {
+            "label": "Pinellas County's precinct layer, \"Pinellas_VotingPrecinct\", published by Pinellas County eGIS from the Supervisor of Elections' 2026 precincts; 288 precincts. Last edited 2026-07-09. No licence is named; the county offers it as is.",
+            "url": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/Pinellas_VotingPrecinct_view/FeatureServer/0"
+          },
+          {
+            "label": "Orange County's precinct layer, \"Precincts\" (OCSOE_Precincts), published by the Orange County Supervisor of Elections' organisation: the boundaries the county commission adopted on 2 June 2026, in use after 4 June 2026; 263 precincts. Last edited 2026-06-03. No licence is named.",
+            "url": "https://services8.arcgis.com/KROpZDerJ9MICPIU/arcgis/rest/services/OCSOE_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Volusia County's precinct layer, \"Election Precincts\" (Open_Data_2, layer 10), published by the County of Volusia on its own map server, each record a lettered part of a precinct; 220 precincts and parts. No licence is named.",
+            "url": "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_2/FeatureServer/10"
+          },
+          {
+            "label": "Osceola County's precinct layer, \"Osceola County Voter Precincts\", published by the account OsceolaGIS (organisation not public); 141 precincts. Last edited 2024-09-18. No licence is named.",
+            "url": "https://services6.arcgis.com/9zKHLCgIwu2HFA5O/arcgis/rest/services/Osceola_County_Voter_Precincts/FeatureServer/4"
+          },
+          {
+            "label": "Leon County's precinct layer, the Supervisor of Elections' current districts map service (SOE_DistrictsCurrent_D_WM, layer 0) on Leon County's intervector server, which dates each precinct's last change; 137 precincts. No licence is named.",
+            "url": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/0"
+          },
+          {
+            "label": "Alachua County's precinct layer, \"Voting Precincts\", published by the Alachua County Board of County Commissioners (owner AlachuaCountyGIS); 63 precincts. Last edited 2026-03-10. No licence is named.",
+            "url": "https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "St. Johns County's precinct layer, \"PRECINCT_12109\", published by the account sjcsoegis (organisation not public); 55 precincts. Last edited 2026-04-08. No licence is named.",
+            "url": "https://services.arcgis.com/1H6r6pdNYrwylBWv/arcgis/rest/services/PRECINCT_12109/FeatureServer/0"
+          },
+          {
+            "label": "Highlands County's precinct layer, \"Voting Precinct\", published by the Highlands County Board of County Commissioners (owner sa_gisadmin_HCBCC); the layer's polling-place street address field is never read; 37 precincts. Last edited 2026-08-17. No licence is named; its terms of use ask only for responsible, lawful use and give the data as is.",
+            "url": "https://services2.arcgis.com/xEhz4K4uxbjGXOPE/arcgis/rest/services/Voting_Precinct_(agol)/FeatureServer/3"
+          },
+          {
+            "label": "Putnam County's precinct layer, \"Voting Precincts\", published by the account putnam.opendata (organisation not public), credited to the Supervisor of Elections; 37 precincts. Last edited 2026-11-12. No licence is named; its disclaimer says it is not a legal representation of boundaries.",
+            "url": "https://services1.arcgis.com/YZc1OyqL6jbIOeOv/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Sumter County's precinct layer, \"Voting Precincts\", published by Sumter County BOCC GIS; the layer's NAME field is each precinct's polling place and is not printed; 33 precincts. Last edited 2026-10-20. No licence is named; the county gives it as is.",
+            "url": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Nassau County's precinct layer, \"SOE Precinct Boundary\", published by Nassau County Florida GIS from the Supervisor of Elections' and the Property Appraiser's work; 18 precincts. Last edited 2026-10-16. No licence is named.",
+            "url": "https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/SOE_Precinct_Boundary/FeatureServer/19"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Florida — 15 of the 67 counties (56.5% of the 2020 population)."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "411 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city, town or village containing the point, or that the point is outside every one.",
@@ -345,7 +419,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "the council and commission districts of 24 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The council or commission district containing the point in 24 of Florida's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.",
@@ -363,7 +437,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "Tribal land — Florida has 11 pieces held by three nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines: the Miccosukee Reservation (310.165 km² in 6 parts, all but 3.0 km² of it in Broward County and the rest in Miami-Dade) and the Miccosukee Off-Reservation Trust Land (20.341 km² in 3 parts, in Hendry, Highlands and Miami-Dade counties); the Seminole Tribe of Florida's Big Cypress Reservation (213.677 km², 174.9 km² of it in Hendry County and the rest in Broward), Brighton Reservation (148.241 km², Glades County), Immokalee Reservation (2.492 km², Collier County), Hollywood Reservation (2.049 km², Broward County), Fort Pierce Reservation (0.245 km², St. Lucie County), Tampa Reservation (0.182 km², Hillsborough County), Coconut Creek Trust Land (0.026 km²) and Seminole (FL) Trust Land (0.004 km²), the last two in Broward County; and the 0.007 km² of the Poarch Creek Off-Reservation Trust Land that lies in Florida, in Escambia County, about 1% of that trust land, whose nation is seated in Alabama. Ranked after municipalities and before the point layers, as Louisiana's and Mississippi's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Florida has 11 such areas, held by the Miccosukee Tribe of Indians, the Seminole Tribe of Florida and the Poarch Band of Creek Indians.",
@@ -381,7 +455,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -399,7 +473,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -417,7 +491,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -458,6 +532,10 @@
     {
       "layer": "fl-judicial-circuit",
       "expected": "2nd Judicial Circuit"
+    },
+    {
+      "layer": "voting-precinct",
+      "expected": "Precinct 5103"
     }
   ],
   "negative_point": {
@@ -524,6 +602,12 @@
         "min_features": 108,
         "max_features": 108,
         "note": "The council and commission districts of 24 cities (108 in all), pre-built by fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "fl-precincts.json",
+        "min_features": 3653,
+        "max_features": 3653,
+        "note": "The precincts of 15 Florida counties, pre-built by fl/scripts/build_fl_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 137 km2 in all, most of it Miami-Dade's map reaching over the Atlantic; one Leon precinct drawn inside another cut out of it; 635 overlaps inside a county resolved and 337 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 3,653 count; seven counties' cover floors lowered for water and, in Broward and Palm Beach, the Everglades, which their maps leave out of every precinct). 5.4 MB, 1.16 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -575,7 +659,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-fl-shell-v4",
+    "cache_name": "districtry-fl-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

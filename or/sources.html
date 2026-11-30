@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 5 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1339,7 +1339,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1379,6 +1379,32 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Oregon has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Oregon — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers or names it, in the 16 counties whose own precinct map was found (Multnomah, Washington, Clackamas, Lane, Marion, Jackson, Deschutes, Douglas, Yamhill, Polk, Klamath, Clatsop, Tillamook, Union, Crook and Hood River); in the other 20 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0" target="_blank" rel="noopener">Multnomah County's precinct split layer, &quot;Elections_PrecinctSplits_2024&quot;, published by the account Multnomah County Maps; 300 splits joined into 110 precincts. Last edited 2026-10-27. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/LX1Oq2Zzv8CmxRHo/arcgis/rest/services/ElectionGeography_public/FeatureServer/1" target="_blank" rel="noopener">Washington County's election geography layer, &quot;ElectionGeography_public&quot; (layer 1), published by the account Washington County, Oregon; 245 records joined into 145 precincts. Last edited 2025-02-10. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Clackamas County's voter precinct layer, &quot;Voter Precincts&quot;, published by Clackamas County GIS (CCGIS); 119 precincts (its two records numbered 0, Oswego Lake and the Willamette, are not read). Last edited 2026-09-24. The county gives it as is, with no warranty.</a></li>
+                    <li><a href="https://services3.arcgis.com/NbWCmkRTtvyr63CT/arcgis/rest/services/Election_Precinct__Public/FeatureServer/0" target="_blank" rel="noopener">Lane County's election precinct layer, &quot;Election_Precinct__Public&quot;, published by the Lane Geographic Data Consortium (LGDC); 66 precincts. Last edited 2026-10-27. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/ElectionPrecincts/FeatureServer/0" target="_blank" rel="noopener">Marion County's election precinct layer, &quot;Election Precincts&quot;, published by the account Marion County Oregon; 118 precincts. Last edited 2026-08-28. The county calls it open data, not a legal record or survey.</a></li>
+                    <li><a href="https://jcportal.jacksoncountyor.gov/server/rest/services/AdministrativeBoundary/Voting_Precincts/MapServer/0" target="_blank" rel="noopener">Jackson County's voting precinct layer, &quot;Voting_Precincts&quot; on the county's own map server; 57 records joined into 50 precincts. It asks for credit to Jackson County Elections and Jackson County GIS in any work derived from its data, which the card gives.</a></li>
+                    <li><a href="https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Voting_Precinct/FeatureServer/0" target="_blank" rel="noopener">Deschutes County's voting precinct layer, &quot;Voting Precinct&quot;, published by the account Deschutes County; 56 records joined into 50 precincts. Last edited 2026-11-27. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DCOR_Precinct_2021/FeatureServer/114" target="_blank" rel="noopener">Douglas County's precinct layer, &quot;DCOR_Precinct_2021&quot; (layer 114), published by the account Douglas County, OR, and described as the precincts from the 2020 redistricting; 29 precincts. Last edited 2022-02-22. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Election_Precincts/FeatureServer/0" target="_blank" rel="noopener">Yamhill County's election precinct layer, &quot;Election Precincts&quot;, published by the account Yamhill County; 23 precincts. Last edited 2026-09-10. No licence is named.</a></li>
+                    <li><a href="https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Precinct/FeatureServer/0" target="_blank" rel="noopener">Polk County's precinct layer, &quot;Precinct&quot; in the Klop_core folder of the county's own map server; 17 records joined into 16 precincts. Its On-Line Data License Agreement allows read-only access over the internet where Polk's disclaimer is shown, which the card prints word for word.</a></li>
+                    <li><a href="https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Precincts/FeatureServer/1" target="_blank" rel="noopener">Klamath County's voting precinct layer, &quot;County Voting Precincts&quot; in KC_Precincts, from the Klamath County GIS Department; 52 records joined into 45 precincts. Last edited 2022-09-16. Its terms say: For Reference Only.</a></li>
+                    <li><a href="https://services8.arcgis.com/l89P2qlKPxgrFDLw/arcgis/rest/services/Political_boundaries/FeatureServer/1" target="_blank" rel="noopener">Clatsop County's precinct layer, &quot;Precincts&quot; in Political_boundaries, published by the account Clatsop County Oregon GIS; 53 records joined into 25 precincts. Last edited 2026-08-11. The county's disclaimer says it is not responsible for errors or misuse.</a></li>
+                    <li><a href="https://services3.arcgis.com/JnnlTIrcZLzs7d68/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Tillamook County's voting precinct layer, &quot;Voting Precincts&quot;, published by the account Tillamook County AGOL; 29 precincts. Last edited 2023-08-30. No licence is named.</a></li>
+                    <li><a href="https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Precincts/FeatureServer/0" target="_blank" rel="noopener">Union County's voter precinct layer, &quot;Voter Precincts&quot;, published by the Union County account that also publishes the county's zoning, tax code and clerk layers, and used in the county's own Clerk map; 19 precincts. Last edited 2023-10-18. No licence is named.</a></li>
+                    <li><a href="https://gis.crookcountyor.gov/server/rest/services/OpenData/Boundary_Group/MapServer/0" target="_blank" rel="noopener">Crook County's precinct layer, layer 0 of OpenData/Boundary_Group on the county's own map server; 17 precincts. The county gives it with no warranty, for reference.</a></li>
+                    <li><a href="https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Voting_Precincts_Configured/FeatureServer/0" target="_blank" rel="noopener">Hood River County's voting precinct layer, &quot;Voting Precincts&quot;, published by the account Hood River County GIS; 13 precincts. Last edited 2026-03-16. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Oregon — 16 of the 36 counties (82.8% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1639,6 +1665,103 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Oregon — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers or names it, in the 16 counties whose own precinct map was found (Multnomah, Washington, Clackamas, Lane, Marion, Jackson, Deschutes, Douglas, Yamhill, Polk, Klamath, Clatsop, Tillamook, Union, Crook and Hood River); in the other 20 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/or/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Multnomah County's precinct split layer, \"Elections_PrecinctSplits_2024\", published by the account Multnomah County Maps; 300 splits joined into 110 precincts. Last edited 2026-10-27. No licence is named.",
+          "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washington County's election geography layer, \"ElectionGeography_public\" (layer 1), published by the account Washington County, Oregon; 245 records joined into 145 precincts. Last edited 2025-02-10. No licence is named.",
+          "url": "https://services1.arcgis.com/LX1Oq2Zzv8CmxRHo/arcgis/rest/services/ElectionGeography_public/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Clackamas County's voter precinct layer, \"Voter Precincts\", published by Clackamas County GIS (CCGIS); 119 precincts (its two records numbered 0, Oswego Lake and the Willamette, are not read). Last edited 2026-09-24. The county gives it as is, with no warranty.",
+          "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Lane County's election precinct layer, \"Election_Precinct__Public\", published by the Lane Geographic Data Consortium (LGDC); 66 precincts. Last edited 2026-10-27. No licence is named.",
+          "url": "https://services3.arcgis.com/NbWCmkRTtvyr63CT/arcgis/rest/services/Election_Precinct__Public/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Marion County's election precinct layer, \"Election Precincts\", published by the account Marion County Oregon; 118 precincts. Last edited 2026-08-28. The county calls it open data, not a legal record or survey.",
+          "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/ElectionPrecincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jackson County's voting precinct layer, \"Voting_Precincts\" on the county's own map server; 57 records joined into 50 precincts. It asks for credit to Jackson County Elections and Jackson County GIS in any work derived from its data, which the card gives.",
+          "url": "https://jcportal.jacksoncountyor.gov/server/rest/services/AdministrativeBoundary/Voting_Precincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Deschutes County's voting precinct layer, \"Voting Precinct\", published by the account Deschutes County; 56 records joined into 50 precincts. Last edited 2026-11-27. No licence is named.",
+          "url": "https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Voting_Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Douglas County's precinct layer, \"DCOR_Precinct_2021\" (layer 114), published by the account Douglas County, OR, and described as the precincts from the 2020 redistricting; 29 precincts. Last edited 2022-02-22. No licence is named.",
+          "url": "https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DCOR_Precinct_2021/FeatureServer/114"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Yamhill County's election precinct layer, \"Election Precincts\", published by the account Yamhill County; 23 precincts. Last edited 2026-09-10. No licence is named.",
+          "url": "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Election_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Polk County's precinct layer, \"Precinct\" in the Klop_core folder of the county's own map server; 17 records joined into 16 precincts. Its On-Line Data License Agreement allows read-only access over the internet where Polk's disclaimer is shown, which the card prints word for word.",
+          "url": "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Klamath County's voting precinct layer, \"County Voting Precincts\" in KC_Precincts, from the Klamath County GIS Department; 52 records joined into 45 precincts. Last edited 2022-09-16. Its terms say: For Reference Only.",
+          "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Precincts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Clatsop County's precinct layer, \"Precincts\" in Political_boundaries, published by the account Clatsop County Oregon GIS; 53 records joined into 25 precincts. Last edited 2026-08-11. The county's disclaimer says it is not responsible for errors or misuse.",
+          "url": "https://services8.arcgis.com/l89P2qlKPxgrFDLw/arcgis/rest/services/Political_boundaries/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Tillamook County's voting precinct layer, \"Voting Precincts\", published by the account Tillamook County AGOL; 29 precincts. Last edited 2023-08-30. No licence is named.",
+          "url": "https://services3.arcgis.com/JnnlTIrcZLzs7d68/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Union County's voter precinct layer, \"Voter Precincts\", published by the Union County account that also publishes the county's zoning, tax code and clerk layers, and used in the county's own Clerk map; 19 precincts. Last edited 2023-10-18. No licence is named.",
+          "url": "https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Crook County's precinct layer, layer 0 of OpenData/Boundary_Group on the county's own map server; 17 precincts. The county gives it with no warranty, for reference.",
+          "url": "https://gis.crookcountyor.gov/server/rest/services/OpenData/Boundary_Group/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hood River County's voting precinct layer, \"Voting Precincts\", published by the account Hood River County GIS; 13 precincts. Last edited 2026-03-16. No licence is named.",
+          "url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Voting_Precincts_Configured/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon — 16 of the 36 counties (82.8% of the 2020 population)"
       }
     },
     {

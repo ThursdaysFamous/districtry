@@ -4675,8 +4675,9 @@ function initColoradoExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "co-judicial-district": "coj", "co-senate": "cos",
     "county": "co", "co-house": "coh", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4685,8 @@ function initColoradoExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["co-senate"],
     "state-house": ["co-house"], "trial-court-district": ["co-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4709,7 @@ function initColoradoExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "co-senate-districts.json", "co-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "co-judicial-districts.json", "co-city-wards.json" ];
+    "tribal-areas.json", "co-judicial-districts.json", "co-city-wards.json", "co-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11611,6 +11613,7 @@ function initColoradoExplorer() {
     "school-district-unified", // 178 school districts, drawn from a tile archive mirrored from TIGERweb
     "zip-code",          // 530 ZIP Code Tabulation Areas that reach into Colorado (587 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 209 census county divisions, about 1,284 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 2,222 precincts in 19 of the 64 counties, pre-built from each county's own precinct layer — 33.0 km2 mean area (median 1.44), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its council districts draw on top
     "municipality",      // 273 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the council districts and wards of nineteen cities and towns, ranked just after City, which they divide, so a ward draws on top of its city
     "tribal-government", // Tribal land — Colorado has 2 reservations held by two nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Southern Ute Reservation (2,759.2 km², La Plata and Archuleta counties), held by the Southern Ute Indian Tribe, and the Ute Mountain Reservation (1,854.2 km² in Colorado, 80.5% of it, almost all in Montezuma County, drawn whole into New Mexico and Utah), held by the Ute Mountain Ute Tribe. The Census draws no tribal district on either. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -16640,6 +16643,119 @@ function initColoradoExplorer() {
     });
   }
   /* ==== ENGINE:END city-council-cards ==== */
+  /* ==== ENGINE:BEGIN county-precincts ==== */
+  /* ---------- Voting Precinct, drawn county by county ----------
+   * One copy for every state where no state office publishes one map of its
+   * precincts, so scripts/statewide_precincts.py's CountyLayers reads each
+   * county's own layer into data/app/<tag>-precincts.json (Arizona's first,
+   * 2026-11-29). Each feature carries key, countyFips and county, and
+   * optionally number, name and part as the county writes them, and edited,
+   * a date.
+   *
+   * registerCountyPrecinctLayer(opts) registers the layer:
+   *   opts.id, opts.label  as registerLayer's
+   *   opts.style       the overlay's style, written in the state's module where
+   *                    generate_metro_files.py holds it to the concept's colours
+   *   opts.file        the precinct file
+   *   opts.coverage    the state's coverage test, so the layer hides outside
+   *                    the state
+   *   opts.emptyNote   what the card says at a point in no drawn precinct:
+   *                    which counties the map draws, and which it does not
+   *   opts.sources     county GEOID -> the sentence saying whose map it is
+   *   opts.editedBy    county GEOID -> "precinct" where the county's layer
+   *                    dates each precinct, or "file" where the date is the
+   *                    county's download's; any other county's date is its
+   *                    layer's
+   *   opts.exactness   the sentence saying how exact the line is
+   *   opts.whereToVote {label, url}, the state's where-to-vote page
+   * The state's builder holds each sources sentence and the exactness
+   * sentence to what it built (statewide_precincts.check_card), so they are
+   * written in the state's own module, beside the call.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why.
+   * ---------- */
+  var COUNTY_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Precinct 0572 Washington", "Precinct 235" (a county that names none),
+  // "Precinct Beatty #01" (a county whose name carries the number)
+  function countyPrecinctTitle(props) {
+    function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+    var num = text(props.number);
+    var name = text(props.name);
+    if (!num && !name) return null;
+    return "Precinct " + (num && name ? num + " " + name : num || name);
+  }
+
+  function registerCountyPrecinctLayer(opts) {
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    var editedBy = opts.editedBy || {};
+    function own(map, key) {
+      return key != null && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    }
+    registerLayer({
+      id: opts.id,
+      group: "geography",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: load, style: opts.style },
+      hoverName: function (feature) {
+        return countyPrecinctTitle(feature.properties || {});
+      },
+      query: function (point, seq) {
+        return queryFeatureAt(load, point).then(function (feature) {
+          if (!feature) return null;
+          var props = feature.properties || {};
+          function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+          return {
+            seq: seq,
+            title: countyPrecinctTitle(props),
+            part: text(props.part),
+            countyFips: text(props.countyFips),
+            county: text(props.county),
+            edited: text(props.edited)
+          };
+        });
+      },
+      render: function (result) {
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: result.title || "Unknown precinct",
+          note: result.county
+        }));
+        var rows = [{ label: "Who it elects", value: COUNTY_PRECINCT_ELECTS }];
+        if (result.part) {
+          rows.push({
+            label: "Part of the precinct",
+            value: "Part " + result.part + ", which the county numbers separately within the precinct."
+          });
+        }
+        var source = own(opts.sources || {}, result.countyFips);
+        if (source) rows.push({ label: "The county's copy", value: source });
+        if (result.edited) {
+          var by = own(editedBy, result.countyFips);
+          var day = statewideDate(result.edited);
+          rows.push({
+            label: "Last edited",
+            value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
+              : by === "file" ? "The county last updated the file on " + day + "."
+              : "The county last edited its precinct layer on " + day + "."
+          });
+        }
+        rows.push({ label: "How exact this line is", value: opts.exactness });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function () {
+        return opts.whereToVote ? { label: opts.whereToVote.label, url: opts.whereToVote.url } : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END county-precincts ==== */
   /* ==== ENGINE:BEGIN next-election ==== */
   /* ---------- Next election (Adam, 2026-11-15: "Most of my traffic came in
    * the lead up to the midterms. I want visitors to know I'll have election
@@ -17328,6 +17444,76 @@ function initColoradoExplorer() {
     style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
   });
 
+
+  /* ---------- 5c. Voting Precinct — each county's own precinct map ----------
+   * The precincts of 19 of Colorado's 64 counties, read from the layer each
+   * county publishes, because no state office publishes one map of
+   * Colorado's precincts: El Paso, Denver, Jefferson, Adams, Douglas,
+   * Boulder, Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt,
+   * Teller, Pitkin, Archuleta, Saguache, Gilpin and Ouray. Pre-built by
+   * co/scripts/build_co_precincts.py through scripts/statewide_precincts.py's
+   * CountyLayers (data/app/co-precincts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. Each precinct is
+   * cut to its own county as the Census Bureau draws it, because the
+   * counties' maps reach past their lines into one another.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Each county numbers its
+   * precincts its own way (Jefferson, Boulder, Weld and Broomfield with the
+   * state's ten-digit precinct number), and the card prints the number as the
+   * county writes it, with whose map it is and the date the county last
+   * edited its layer where the layer gives one. A point in any other county
+   * gets the empty card, which says which counties the map draws. The card
+   * is the engine's county-precincts block.
+   * ---------- */
+  registerCountyPrecinctLayer({
+    id: "voting-precinct",
+    label: "Voting Precinct",
+    file: "data/app/co-precincts.json",
+    // the finest tiling on the map: a light stroke, so it reads under the
+    // broader boundaries rather than competing with them
+    style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 },
+    coverage: inColorado,
+    emptyNote: "This point is in no precinct this map draws. It draws the precincts of " +
+      "19 of Colorado's 64 counties: El Paso, Denver, Jefferson, Adams, Douglas, Boulder, " +
+      "Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt, Teller, Pitkin, Archuleta, " +
+      "Saguache, Gilpin and Ouray. A few narrow strips along those counties' edges, where " +
+      "a county's map stops short of the Census Bureau's county line, are in no precinct " +
+      "here either. There, or anywhere else, ask your county clerk and recorder which " +
+      "precinct you are in.",
+    // whose map each county's precincts are drawn from, by county GEOID;
+    // co/scripts/build_co_precincts.py refuses to build unless each is here
+    sources: {
+      "08001": "From Adams County's layer of its voter precincts.",
+      "08007": "From Archuleta County's layer of its voting precincts.",
+      "08013": "From Boulder County's layer of its precincts.",
+      "08014": "From the City and County of Broomfield's layer of its election precincts.",
+      "08031": "From the City and County of Denver's layer of its election precincts.",
+      "08035": "From Douglas County's layer of its voter precincts.",
+      "08041": "From El Paso County's layer of its precincts, which the Clerk and " +
+        "Recorder's Office keeps.",
+      "08045": "From Garfield County's layer of its voter precincts.",
+      "08047": "From Gilpin County's layer of its voting precincts.",
+      "08059": "From Jefferson County's layer of its precincts.",
+      "08077": "From Mesa County's layer of its voting precincts.",
+      "08091": "From Ouray County's layer of its voter precincts.",
+      "08097": "From Pitkin County's layer of its voter precincts.",
+      "08101": "From Pueblo County's layer of its election precincts.",
+      "08107": "From Routt County's layer of its voting precincts.",
+      "08109": "From the San Luis Valley GIS/GPS Authority's layer of Saguache County's " +
+        "voting precincts.",
+      "08117": "From Summit County's layer of its voting precincts.",
+      "08119": "From Teller County's layer of its precincts as realigned in 2025.",
+      "08123": "From Weld County's layer of its precincts in effect since 19 January 2022."
+    },
+    exactness: "The county's lines are drawn here to within 4 metres, and at the county's " +
+      "edge the line is the Census Bureau's county line. For a definitive answer, ask " +
+      "your county clerk and recorder.",
+    whereToVote: {
+      label: "Where and how to vote, from the Secretary of State",
+      url: "https://coloradosos.gov/pubs/elections/mobile/whereHow.html"
+    }
+  });
 
   /* ---------- 6. School District — TIGERweb's unified districts ----------
    * Measured 2026-11-12 against TIGERweb School/MapServer for STATE='08':
@@ -19722,7 +19908,8 @@ function initColoradoExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "co-senate", "co-house", "co-judicial-district",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
+    "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20248,12 +20435,12 @@ function initColoradoExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

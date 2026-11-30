@@ -4675,8 +4675,9 @@ function initIdahoExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "id-judicial-district": "idj", "id-senate": "ids",
     "id-house": "idh", "county": "co", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4685,8 @@ function initIdahoExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["id-senate"],
     "state-house": ["id-house"], "trial-court-district": ["id-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4709,7 @@ function initIdahoExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "id-legislative-districts.json", "zip-index.json", "tribal-areas.json",
-    "id-judicial-districts.json", "id-city-wards.json" ];
+    "id-judicial-districts.json", "id-city-wards.json", "id-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11611,6 +11613,7 @@ function initIdahoExplorer() {
     "school-district-unified", // 116 school districts, drawn from a tile archive mirrored from TIGERweb
     "zip-code",          // 287 ZIP Code Tabulation Areas that reach into Idaho (554 in the app's bounding box), about 746 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 170 census county divisions, about 1,259 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 976 precincts in all 44 counties, pre-built from the state's layer of every county's precincts — 221 km2 mean area (median 15.4), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its wards draw on top
     "municipality",      // 199 incorporated cities, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the council districts of Boise, Meridian and Nampa (six each), ranked just after City, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Idaho has 7 pieces, 5 reservations and 2 pieces of off-reservation trust land, held by five nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Nez Perce Reservation (3,120.9 km², Nez Perce, Lewis, Idaho and Clearwater counties), the Fort Hall Reservation (2,214.0 km², Bingham, Power, Bannock and Caribou counties) and its trust land (2.068 km²), the Coeur d'Alene Reservation (1,389.4 km², Benewah and Kootenai counties), the Duck Valley Reservation (588.7 km² in Idaho, 50.3% of it, Owyhee County, drawn whole into Nevada) and the Kootenai Reservation (4.580 km²) and its trust land (8.038 km²), Boundary County. The Census draws no tribal district on any of it. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -17742,6 +17745,86 @@ function initIdahoExplorer() {
     }
   });
 
+  /* ---------- 7a2. Voting Precinct — the state's layer of every county's precincts ----------
+   * Idaho's 976 precincts in all 44 counties, from "Idaho Voting Precincts
+   * Boundaries", the layer the Secretary of State and the Office of
+   * Information Technology Services put together from the county clerks'
+   * maps, updated in even years before the primary and general elections.
+   * Pre-built by id/scripts/build_id_precincts.py through
+   * scripts/statewide_precincts.py (data/app/id-precincts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. The card prints the
+   * precinct's name as the county gives it, and the date the layer gives for
+   * the precinct becoming active.
+   * ---------- */
+  var loadIdPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/id-precincts.json", {}, 2);
+  });
+
+  var ID_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Riverdale 14" -> "Precinct Riverdale 14"; a name that already says
+  // precinct ("Precinct #1", "Lowman Precinct") is printed as it is
+  function idPrecinctTitle(name) {
+    if (name == null || String(name) === "") return null;
+    var n = String(name);
+    return /\bprecinct\b/i.test(n) ? n : "Precinct " + n;
+  }
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting Precinct",
+    overlay: {
+      load: loadIdPrecincts,
+      // the finest tiling on this map: a light stroke, so it reads under the
+      // broader boundaries rather than competing with them
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      return idPrecinctTitle((feature.properties || {}).name);
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadIdPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return { seq: seq, name: text(props.name), active: text(props.active), county: text(props.county) };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: idPrecinctTitle(result.name) || "Unknown precinct",
+        note: result.county
+      }));
+      var rows = [{ label: "Who it elects", value: ID_PRECINCT_ELECTS }];
+      rows.push({
+        label: "The state's copy",
+        value: "From the state's layer of every county's precincts, which the Secretary of State and " +
+          "the Office of Information Technology Services put together from the county clerks' maps." +
+          (result.active ? " It gives this precinct as active since " + statewideDate(result.active) + "." : "")
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The state's lines are drawn here to within 4 metres. For a definitive " +
+          "answer, ask your county clerk."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "Where to vote, from the Secretary of State",
+        url: "https://voteidaho.gov/casting-your-ballot/"
+      };
+    }
+  });
+
   /* ---------- 7b. Judicial District — Idaho's judicial districts, whole counties ----------
    * 7 judicial districts of whole counties, dissolved from this app's own
    * county
@@ -19757,8 +19840,8 @@ function initIdahoExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "id-senate", "id-house", "id-judicial-district",
     "school-district-unified", "county", "county-subdivision", "municipality",
-    "city-ward", "zip-code", "tribal-government", "police-station", "fire-station",
-    "post-office"];
+    "city-ward", "voting-precinct", "zip-code", "tribal-government", "police-station",
+    "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
     for (var i = 0; i < LAYER_SIDEBAR_RANK.length; i++) pos[LAYER_SIDEBAR_RANK[i]] = i;
@@ -20283,12 +20366,12 @@ function initIdahoExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

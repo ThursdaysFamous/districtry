@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 5 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1339,7 +1339,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1379,6 +1379,26 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Arizona has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Arizona — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers and names it, in the 10 counties that publish a precinct map (Maricopa, Pima, Yavapai, Mohave, Coconino, Cochise, Navajo, Gila, Graham and Greenlee); in Pinal, Yuma, Apache, Santa Cruz and La Paz the card says no map was found.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer/0" target="_blank" rel="noopener">Maricopa County's precinct layer, published by Maricopa County Elections (Maricopa County Enterprise GIS); 956 precincts. No licence is named.</a></li>
+                    <li><a href="https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/8" target="_blank" rel="noopener">Pima County's precinct layer, published by Pima County GIS (GISOpenData Boundaries, Districts - Voter Precincts); 265 precincts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0" target="_blank" rel="noopener">Yavapai County's precinct layer, published by Yavapai County ArcGIS Organization; 57 precincts. No licence is named.</a></li>
+                    <li><a href="https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer/0" target="_blank" rel="noopener">Mohave County's precinct layer, published by Mohave County Arizona GIS; 24 precincts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Coconino County's precinct layer, published by Coconino County GIS; 56 precincts. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer/0" target="_blank" rel="noopener">Cochise County's precinct layer, published by Cochise County GIS; 55 precincts. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10" target="_blank" rel="noopener">Navajo County's precinct layer, published by Navajo County; 19 precincts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer/0" target="_blank" rel="noopener">Gila County's precinct layer, published by Gila County; 39 precincts. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer/3" target="_blank" rel="noopener">Graham County's precinct layer, published by Graham County GIS; 23 precincts. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer/0" target="_blank" rel="noopener">Greenlee County's precinct layer, published by a Greenlee County account (aadams_greenleeco); 14 precincts in parts. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Arizona — 10 of the 15 counties (89% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1617,6 +1637,73 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Arizona — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/az/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers and names it, in the 10 counties that publish a precinct map (Maricopa, Pima, Yavapai, Mohave, Coconino, Cochise, Navajo, Gila, Graham and Greenlee); in Pinal, Yuma, Apache, Santa Cruz and La Paz the card says no map was found. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/az/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/az/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Maricopa County's precinct layer, published by Maricopa County Elections (Maricopa County Enterprise GIS); 956 precincts. No licence is named.",
+          "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pima County's precinct layer, published by Pima County GIS (GISOpenData Boundaries, Districts - Voter Precincts); 265 precincts. No licence is named.",
+          "url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/8"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Yavapai County's precinct layer, published by Yavapai County ArcGIS Organization; 57 precincts. No licence is named.",
+          "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mohave County's precinct layer, published by Mohave County Arizona GIS; 24 precincts. No licence is named.",
+          "url": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Coconino County's precinct layer, published by Coconino County GIS; 56 precincts. No licence is named.",
+          "url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cochise County's precinct layer, published by Cochise County GIS; 55 precincts. No licence is named.",
+          "url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Navajo County's precinct layer, published by Navajo County; 19 precincts. No licence is named.",
+          "url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Gila County's precinct layer, published by Gila County; 39 precincts. No licence is named.",
+          "url": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Graham County's precinct layer, published by Graham County GIS; 23 precincts. No licence is named.",
+          "url": "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Greenlee County's precinct layer, published by a Greenlee County account (aadams_greenleeco); 14 precincts in parts. No licence is named.",
+          "url": "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Arizona — 10 of the 15 counties (89% of the 2020 population)"
       }
     },
     {

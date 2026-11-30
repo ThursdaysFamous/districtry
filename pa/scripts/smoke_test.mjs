@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "40.26450,-76.88330"; // Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County
-const OFFLINE = ["county", "us-house", "pa-senate", "pa-house", "pa-judicial-district"];
-const EXPECT_DISTRICT = { "county": "Dauphin County", "us-house": "10", "pa-senate": "15", "pa-house": "103", "pa-judicial-district": "12th Judicial District" };
+const OFFLINE = ["county", "us-house", "pa-senate", "pa-house", "pa-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Dauphin County", "us-house": "10", "pa-senate": "15", "pa-house": "103", "pa-judicial-district": "12th Judicial District", "voting-precinct": "Precinct HARRISBURG WD 04" };
 const NEGATIVE_POINT = "42.62000,-79.85000"; // Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Pennsylvania";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 12;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "PennsylvaniaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inPennsylvania, so it hides on Lake Erie's
+// Canadian side; the anchors declare no coverage() test and take the honest
+// "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1135,6 +1136,54 @@ try {
         `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
       await context.close();
     }
+  }
+  // 10. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (pa-precincts.json, since 2026-11-29):
+  //       - At Philadelphia City Hall the card names the division the shipped
+  //         file puts there, by number, whose map it is, the date the city
+  //         last edited its layer, and links the Department of State's
+  //         polling-place page.
+  //       - In the city of Lancaster no precinct is drawn (the county's terms
+  //         forbid altering its map), and the card says which counties the
+  //         map draws.
+  {
+    const precincts = shipped("pa-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Philadelphia's
+    // outline 2.4 km from its edge, and Lancaster's 15.7 km
+    const CITY_HALL = "39.95240,-75.16360";
+    const LANCASTER = "40.03790,-76.30550";
+    const hits = propsAt(precincts, CITY_HALL);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CITY_HALL}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card at Philadelphia City Hall names the division the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "42101" && !!unit.number && !!unit.edited &&
+        text.includes("Precinct " + unit.number) &&
+        /City of Philadelphia's layer of its political divisions/.test(text) &&
+        /last edited its precinct layer on/.test(text) && text.includes(unit.edited.slice(0, 4)) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Department of State/.test(link.text) &&
+        link.href.includes("pa.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${LANCASTER}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in the city of Lancaster is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, LANCASTER).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /22 of Pennsylvania's 67 counties/.test(none.text || "") && /board of elections/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

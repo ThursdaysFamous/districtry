@@ -2807,7 +2807,10 @@ ANSWERS = {
         # districts, one member from each. Which districts use a region plan is
         # not measured; no region is drawn or director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 22 of the 67 counties
+        # from each county's own layer (pa/scripts/build_pa_precincts.py, since
+        # 2026-11-29); the other 45 publish none found or none this project may use (gap pa-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Pennsylvania has no tribal land. The Census publishes no federal or state "
@@ -2850,7 +2853,10 @@ ANSWERS = {
         # The Clark County and Washoe County school boards elect trustees from
         # districts; no district is drawn or trustee named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 1,855 precincts from the Secretary
+        # of State's map of the precincts for 2026
+        # (nv/scripts/build_nv_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Drawn 2026-11-12: all 35 pieces the Census keeps in Nevada (27
         # reservations and 8 off-reservation trust lands), each named with its
@@ -2906,7 +2912,11 @@ ANSWERS = {
         # elected at large. Which districts have done so is not measured; no
         # board district is drawn or member named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 15 counties
+        # from each county's own layer (az/scripts/build_az_precincts.py, since
+        # 2026-11-29); Pinal, Yuma, Apache, Santa Cruz and La Paz publish none
+        # found (gap az-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Drawn 2026-11-12: all 28 pieces the Census keeps in Arizona (21
         # reservations and 7 off-reservation trust lands), each named with its
@@ -3085,7 +3095,10 @@ ANSWERS = {
         # School board members are elected from residence districts; no
         # school board district is drawn yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 15 of the 67 counties
+        # from each county's own layer (fl/scripts/build_fl_precincts.py, since
+        # 2026-11-29); the other 52 publish none found (gap fl-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # SHIPPED 2026-11-12: the 7 reservations and 4 trust lands the Census
         # keeps in Florida, each named with its government, and the Seminole
@@ -3276,7 +3289,10 @@ ANSWERS = {
         # put such a plan to its voters. No director district is drawn or
         # director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 19 of the 64 counties
+        # from each county's own layer (co/scripts/build_co_precincts.py, since
+        # 2026-11-29); the other 45 publish none found or none this project may read (gap co-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Colorado: the Census keeps two
         # reservations in Colorado (Southern Ute and Ute Mountain),
@@ -3424,7 +3440,10 @@ ANSWERS = {
         # zones. Which districts have done so is not measured; no zone is drawn
         # or director named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 16 of the 36 counties
+        # from each county's own layer (or/scripts/build_or_precincts.py, since
+        # 2026-11-29); the other 20 publish none found (gap or-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Oregon: the Census keeps 10 reservations and
         # 8 off-reservation trust lands in Oregon,
@@ -3863,7 +3882,10 @@ ANSWERS = {
         # trustee is the person with the most votes cast within the zone. No
         # trustee zone is drawn or trustee named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting Precinct layer draws all 976 precincts from the state's layer
+        # of every county's precincts
+        # (id/scripts/build_id_precincts.py, since 2026-11-29).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Idaho: the
         # Census keeps 5 reservations and 2 off-reservation trust lands in
@@ -4296,7 +4318,10 @@ ANSWERS = {
             "school district (W.S. 21-6-215(b)); a trustee residence area only "
             "says where a trustee must live, so there is no district a voter "
             "elects a member from."),
-        "precincts": OPEN,
+        # The Voting Precinct layer draws the precincts of 10 of the 23 counties
+        # from each county's own layer (wy/scripts/build_wy_precincts.py, since
+        # 2026-11-29); the other 13 publish none found (gap wy-precincts).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Wyoming: the
         # Census keeps 1 reservation and 1 off-reservation trust land in

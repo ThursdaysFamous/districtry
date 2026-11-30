@@ -272,6 +272,66 @@
       "terms": "A reference-use disclaimer that rides with the data: for reference use only, no guarantee of accuracy, not for land transactions, taxation or surveying.",
       "recorded_in": "wi/scripts/build_wi_school_sites.py",
       "quote": "DPI's licence is a reference-use disclaimer"
+    },
+    {
+      "class": "show-only",
+      "files": [
+        "or/data/app/or-precincts.json"
+      ],
+      "publisher": "Polk County, Oregon",
+      "terms": "Polk County's precincts only. Its On-Line Data License Agreement allows read-only access to the data through the Internet where the county's disclaimer is shown, which the card prints; its sections 2.2(b) and 5 limit copies and distribution without the county's written consent. The other Oregon counties in this file state no such terms.",
+      "recorded_in": "or/scripts/build_or_precincts.py",
+      "quote": "read-only access to the Product by other persons through the means of the Internet"
+    },
+    {
+      "class": "free-only",
+      "files": [
+        "pa/data/app/pa-precincts.json"
+      ],
+      "publisher": "Chester County, Pennsylvania",
+      "terms": "Chester County's precincts only: Creative Commons Attribution-NonCommercial-ShareAlike (no version given): credit the county, no commercial use, and share copies under the same licence.",
+      "recorded_in": "pa/scripts/build_pa_precincts.py",
+      "quote": "Attribution-NonCommercial-ShareAlike (CC BY-NC-SA"
+    },
+    {
+      "class": "free-only",
+      "files": [
+        "pa/data/app/pa-precincts.json"
+      ],
+      "publisher": "Bucks County, Pennsylvania",
+      "terms": "Bucks County's precincts only: \"Not for commercial use or resale\".",
+      "recorded_in": "pa/scripts/build_pa_precincts.py",
+      "quote": "Not for commercial use or resale"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "pa/data/app/pa-precincts.json"
+      ],
+      "publisher": "County of Berks, Pennsylvania",
+      "terms": "Berks County's precincts only: a product that incorporates the county's data must say \"Information is based on geospatial data from the County of Berks\" on its face, which the card prints; copying the data in its original format is not allowed.",
+      "recorded_in": "pa/scripts/build_pa_precincts.py",
+      "quote": "Information is based on geospatial data from the County of Berks"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "pa/data/app/pa-precincts.json"
+      ],
+      "publisher": "Washington County, Pennsylvania",
+      "terms": "Washington County's precincts only: for information, and a user who passes the data to a third party indemnifies the county.",
+      "recorded_in": "pa/scripts/build_pa_precincts.py",
+      "quote": "a user who passes the data to a third party indemnifies the county"
+    },
+    {
+      "class": "credit",
+      "files": [
+        "or/data/app/or-precincts.json"
+      ],
+      "publisher": "Jackson County, Oregon",
+      "terms": "Jackson County's precincts only: credit \"Jackson County Elections and Jackson County GIS\" in any work derived from its data, which the card prints.",
+      "recorded_in": "or/scripts/build_or_precincts.py",
+      "quote": "Jackson County Elections and Jackson County GIS in any subsequent works derived from its data"
     }
   ]
 }

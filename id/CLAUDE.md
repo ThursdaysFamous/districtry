@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities, naming the mayor and council of the 13 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts of Boise, Meridian and Nampa), **School District** (116 unified districts) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities, naming the mayor and council of the 13 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts of Boise, Meridian and Nampa), **School District** (116 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 976 precincts from the state's layer of every county's precincts) — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -119,11 +119,28 @@ shipped network-first as `id-district-judges.json`. The district's voters elect 
 four-year terms (Idaho Constitution, Article V, section 11). Magistrate judges are not kept. No job
 refreshes the names; the monthly re-read is a row in `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS ALL 976 ACTIVE PRECINCTS FROM THE STATE'S LAYER OF EVERY COUNTY'S
+PRECINCTS** (`voting-precinct`, since 2026-11-29). Each county clerk keeps the county's precinct lines
+(Idaho Code 34-301) and sends them to the Secretary of State, and the Secretary's office and the Office of
+Information Technology Services put them together in one public layer, "Idaho Voting Precincts" (ArcGIS
+Online item owned by State_of_Idaho, edited 2026-09-02 when read), updated in even years before the primary
+and general elections. A replaced precinct stays in the layer for history, so only records marked active are
+read. The card prints the precinct's name as its county gives it ("Riverdale 14", "Precinct #1", "4823") and
+the date the layer gives for it becoming active. Ten pairs of precincts overlap across county lines and four
+inside counties, so the shared `statewide_precincts.resolve_overlaps` gives each to one precinct and the build
+stops if the counts change. Two counties keep a cover floor of their own: the Census's Bonner County carries
+Lake Pend Oreille and Priest Lake, which no precinct draws, and Bannock County's precincts leave part of the
+Fort Hall Reservation undrawn, where the 2020 census counted nobody. Pre-built by
+`id/scripts/build_id_precincts.py` through `scripts/statewide_precincts.py` at Douglas-Peucker 4 m (6.4 MB,
+1.7 MB gzipped), so a click is answered from the file. The card's footer links the Secretary of State's
+where-to-vote page. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE IDAHO.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
@@ -146,8 +163,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Idaho (`idaho`) — https://districtry.com/id/
 - Geocoders: address Photon (Idaho-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Idaho-bounded, serial >=1s queue)
-- Ground truth: 43.61771,-116.19975 (Idaho State Capitol, 700 West Jefferson Street, Boise, Ada County) → county Ada County; us-house 2; id-senate 19; id-house 19; id-judicial-district 4th Judicial District. Negative point 49.08000,-116.45000 (British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.IdahoExplorer`.
+- Ground truth: 43.61771,-116.19975 (Idaho State Capitol, 700 West Jefferson Street, Boise, Ada County) → county Ada County; us-house 2; id-senate 19; id-house 19; id-judicial-district 4th Judicial District; voting-precinct Precinct 1921. Negative point 49.08000,-116.45000 (British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.IdahoExplorer`.
 - Scheduled workflows: `update-id-congress-roster.yml` (Wed 22:21 UTC); `update-id-legislature-roster.yml` (Thu 22:21 UTC); `id-validate-sources.yml` (2nd of month 22:21 UTC).
 - Source registry: `id/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

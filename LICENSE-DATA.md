@@ -213,7 +213,7 @@ charge, because their publishers' terms forbid commercial use.
 
 Generated from `data/licence-register.json` by `scripts/build_licence_register.py`; edit that file, never this list.
 
-**Show on districtry only: do not pass these on** (7 files). districtry may show these; passing them on needs the publisher's permission. Leave them out of any bulk copy.
+**Show on districtry only: do not pass these on** (8 files). districtry may show these; passing them on needs the publisher's permission. Leave them out of any bulk copy.
 
 | Files | Publisher | Terms | Recorded in |
 | --- | --- | --- | --- |
@@ -222,16 +222,19 @@ Generated from `data/licence-register.json` by `scripts/build_licence_register.p
 | `wi/data/app/wi-county-officers.json`, `wi/data/app/wi-county-clerks.json` | Wisconsin Legislative Reference Bureau (Wisconsin Blue Book) | The Blue Book is all rights reserved; the Bureau said these uses were acceptable, in an informal permission scoped to what districtry asked (LICENSE-DATA.md section 4). | `LICENSE-DATA.md` |
 | `wi/data/app/wi-municipal-facts.json` | Wisconsin Legislative Reference Bureau (Wisconsin Blue Book) | Incorporation year, county and county seat taken from the Blue Book under the same informal permission; no part of the volume is republished (LICENSE-DATA.md section 4). | `wi/scripts/wi_bluebook_municipal_scraper.py` |
 | `wv/data/app/wv-city-wards.json` | City of Charleston, West Virginia | The City Clerk's office sent the ward map and gave districtry permission to show it; its covering e-mail says the city's GIS information may not be copied without permission. | `wv/scripts/build_wv_city_wards.py` |
+| `or/data/app/or-precincts.json` | Polk County, Oregon | Polk County's precincts only. Its On-Line Data License Agreement allows read-only access to the data through the Internet where the county's disclaimer is shown, which the card prints; its sections 2.2(b) and 5 limit copies and distribution without the county's written consent. The other Oregon counties in this file state no such terms. | `or/scripts/build_or_precincts.py` |
 
-**Free of charge only** (4 files). These may be passed on only free of charge, credited, and on the terms given.
+**Free of charge only** (6 files). These may be passed on only free of charge, credited, and on the terms given.
 
 | Files | Publisher | Terms | Recorded in |
 | --- | --- | --- | --- |
 | `mi/data/app/mi-lansing-wards.json` | City of Lansing, Michigan | Creative Commons Attribution-NonCommercial 4.0: credit the city, say what was changed, no commercial use. | `mi/scripts/build_mi_lansing_wards.py` |
 | `nc/data/app/nc-conservation-boards.json` | North Carolina Department of Agriculture (nc.gov terms of use) | The State grants permission to copy and distribute its information for non-commercial use, without alteration and citing the source. | `nc/scripts/build_nc_conservation_boards.py` |
 | `ok/data/app/ok-conservation-districts.json`, `ok/data/app/ok-conservation-offices.json` | Oklahoma Conservation Commission | The Commission's website terms allow only personal, non-commercial use of its content; whether they reach the map it hosts elsewhere is unstated, and a letter asks the Commission to confirm. | `ok/scripts/build_ok_conservation_districts.py` |
+| `pa/data/app/pa-precincts.json` | Chester County, Pennsylvania | Chester County's precincts only: Creative Commons Attribution-NonCommercial-ShareAlike (no version given): credit the county, no commercial use, and share copies under the same licence. | `pa/scripts/build_pa_precincts.py` |
+| `pa/data/app/pa-precincts.json` | Bucks County, Pennsylvania | Bucks County's precincts only: "Not for commercial use or resale". | `pa/scripts/build_pa_precincts.py` |
 
-**Pass on with the credit or notice** (90 files). These may be passed on, carrying the credit or notice their publisher asks for.
+**Pass on with the credit or notice** (93 files). These may be passed on, carrying the credit or notice their publisher asks for.
 
 | Files | Publisher | Terms | Recorded in |
 | --- | --- | --- | --- |
@@ -246,6 +249,9 @@ Generated from `data/licence-register.json` by `scripts/build_licence_register.p
 | `wi/data/app/mke-polling-places.json` | City of Milwaukee | Creative Commons Attribution (CC-BY): credit the city. | `wi/scripts/build_mke_polling_places.py` |
 | `wi/data/app/madison-neighborhood-assocs.json`, `wi/data/app/madison-tid-districts.json` | City of Madison, Wisconsin | The city's data policy is a reference-use disclaimer with no redistribution ban; the layers carry the attribution line 'City of Madison, Wisconsin'. | `wi/scripts/build_madison_city_layers.py` |
 | `wi/data/app/school-sites.json`, `wi/data/app/library-sites.json`, `wi/data/app/wtcs-districts.json` | Wisconsin Department of Public Instruction | A reference-use disclaimer that rides with the data: for reference use only, no guarantee of accuracy, not for land transactions, taxation or surveying. | `wi/scripts/build_wi_school_sites.py` |
+| `pa/data/app/pa-precincts.json` | County of Berks, Pennsylvania | Berks County's precincts only: a product that incorporates the county's data must say "Information is based on geospatial data from the County of Berks" on its face, which the card prints; copying the data in its original format is not allowed. | `pa/scripts/build_pa_precincts.py` |
+| `pa/data/app/pa-precincts.json` | Washington County, Pennsylvania | Washington County's precincts only: for information, and a user who passes the data to a third party indemnifies the county. | `pa/scripts/build_pa_precincts.py` |
+| `or/data/app/or-precincts.json` | Jackson County, Oregon | Jackson County's precincts only: credit "Jackson County Elections and Jackson County GIS" in any work derived from its data, which the card prints. | `or/scripts/build_or_precincts.py` |
 
 <!-- ==== GENERATED:END licence-register ==== -->
 

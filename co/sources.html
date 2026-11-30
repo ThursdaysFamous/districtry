@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">14 layers — 6 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1346,7 +1346,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1386,6 +1386,35 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Colorado has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Colorado — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers it, in the 19 counties whose own precinct map was found (El Paso, Denver, Jefferson, Adams, Douglas, Boulder, Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt, Teller, Pitkin, Archuleta, Saguache, Gilpin and Ouray); in the other 45 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Precincts/FeatureServer/0" target="_blank" rel="noopener">El Paso County's precinct layer, &quot;Precincts&quot; in the county's HubPublic service on its own map server, credited to the Clerk and Recorder's Office; 339 precincts. The layer gives no edit date. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ELEC_ELECTIONPRECINCTS_A/FeatureServer/34" target="_blank" rel="noopener">The City and County of Denver's precinct layer, &quot;Election Precincts&quot; (ODC_ELEC_ELECTIONPRECINCTS_A), published by geospatialDENVER; 301 precincts. Last edited 2024-06-12. No licence is named; the city gives it as is.</a></li>
+                    <li><a href="https://gisportal.jeffco.us/server/rest/services/County_Precinct/FeatureServer/12" target="_blank" rel="noopener">Jefferson County's precinct layer, &quot;County Precinct&quot;, published by Jefferson County, Colorado GIS on its own portal under CC BY 4.0; 298 precincts in 302 records, each numbered with the state's ten-digit precinct number.</a></li>
+                    <li><a href="https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Adams County's precinct layer, &quot;Voter Precincts&quot;, published by Adams County Colorado Government under CC BY 4.0; 283 precincts. Last edited 2026-11-29.</a></li>
+                    <li><a href="https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/PRECINCTS_View/FeatureServer/0" target="_blank" rel="noopener">Douglas County's precinct layer, &quot;Voter Precincts&quot; (PRECINCTS_View), published by Douglas County, CO; 216 precincts. Last edited 2026-05-18. No licence is named.</a></li>
+                    <li><a href="https://maps.bouldercounty.org/arcgis/rest/services/POLITICAL/PRECINCTS/MapServer/0" target="_blank" rel="noopener">Boulder County's precinct layer, &quot;Precincts&quot; on the county's own map server (POLITICAL/PRECINCTS), under CC BY 4.0; 193 precincts, each numbered with the state's ten-digit precinct number.</a></li>
+                    <li><a href="https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Precincts_open_data/FeatureServer/0" target="_blank" rel="noopener">Weld County's precinct layer, &quot;Precincts_open_data&quot;, published by the account WeldCounty, which says the precincts took effect on 19 January 2022; 198 precincts, each numbered with the state's ten-digit precinct number. Last edited 2025-11-12. Its terms say it was developed for Weld County's internal use and give it without warranty; they do not forbid copying it.</a></li>
+                    <li><a href="https://maps.co.pueblo.co.us/outside/rest/services/Landbase/PuebloCounty_ElectionPrecincts/MapServer/0" target="_blank" rel="noopener">Pueblo County's precinct layer, &quot;PuebloCounty_ElectionPrecincts&quot; on the county's own map server; 152 precincts. No licence is named.</a></li>
+                    <li><a href="https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/20" target="_blank" rel="noopener">Mesa County's precinct layer, &quot;Voting Precincts&quot; in Mesa County GIS's Open_Data service on its own map server, under CC BY; 67 precincts.</a></li>
+                    <li><a href="https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Precincts/FeatureServer/0" target="_blank" rel="noopener">The City and County of Broomfield's precinct layer, &quot;Precincts&quot;, published by the account BroomfieldOpenData; 58 precincts, each numbered with the state's ten-digit precinct number (its three records numbered 0000000000, with no one living in them in 2020, are not read). Last edited 2026-11-28. No licence is named; it is given as is.</a></li>
+                    <li><a href="https://maps.garfield-county.com/arcgis/rest/services/webmaps/precincts/MapServer/0" target="_blank" rel="noopener">Garfield County's precinct layer, &quot;Garfield County Voter Precincts&quot; on the county's own map server; 27 precincts. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Voting_Precincts/FeatureServer/12" target="_blank" rel="noopener">Summit County's precinct layer, &quot;Voting Precincts&quot;, published by the County of Summit; 20 precincts. Last edited 2026-07-01. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Routt County's precinct layer, &quot;Routt County Voting Precincts&quot;, published by Routt County GIS; 19 precincts. Last edited 2025-11-13. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/haXoJFLDtvxGvyC1/arcgis/rest/services/Precincts_2025/FeatureServer/0" target="_blank" rel="noopener">Teller County's precinct layer, &quot;Precincts_2025&quot;, published by the account tellergis, &quot;final precinct boundaries for 2025 realignment&quot;; 13 precincts. Last edited 2025-05-02. No licence is named.</a></li>
+                    <li><a href="https://maps.pitkincounty.com/arcgis/rest/services/Hosted/VoterPrecinct/FeatureServer/0" target="_blank" rel="noopener">Pitkin County's precinct layer, &quot;Voter Precincts&quot; on the county's own map server; 12 precincts. Last edited 2026-06-24. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/1" target="_blank" rel="noopener">Archuleta County's precinct layer, &quot;Voting Precincts&quot; in its ElectionGeography_public service; 8 precincts. Last edited 2026-11-02. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/SaguVotingPrecincts/FeatureServer/30" target="_blank" rel="noopener">Saguache County's precinct layer, &quot;SaguVotingPrecincts&quot;, published by the account slvgis and credited to the San Luis Valley GIS/GPS Authority; 7 precincts. Last edited 2024-09-09. No licence is named.</a></li>
+                    <li><a href="https://gis.gilpincounty.org/server/rest/services/Hosted/Voting_Precincts_of_Gilpin_County_Colorado/FeatureServer/1" target="_blank" rel="noopener">Gilpin County's precinct layer, &quot;Voting Precincts of Gilpin County Colorado&quot; on the county's own server; 6 precincts. Last edited 2023-04-05. No licence is named; the county gives it as is.</a></li>
+                    <li><a href="https://services7.arcgis.com/pehZWDHjiyZAAcRP/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Ouray County's precinct layer, &quot;Voter Precincts&quot;, published by Ouray County; 5 precincts. Last edited 2023-04-18. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Colorado — 19 of the 64 counties (71.9% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1602,6 +1631,118 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Colorado — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/co/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers it, in the 19 counties whose own precinct map was found (El Paso, Denver, Jefferson, Adams, Douglas, Boulder, Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt, Teller, Pitkin, Archuleta, Saguache, Gilpin and Ouray); in the other 45 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/co/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/co/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "El Paso County's precinct layer, \"Precincts\" in the county's HubPublic service on its own map server, credited to the Clerk and Recorder's Office; 339 precincts. The layer gives no edit date. No licence is named.",
+          "url": "https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City and County of Denver's precinct layer, \"Election Precincts\" (ODC_ELEC_ELECTIONPRECINCTS_A), published by geospatialDENVER; 301 precincts. Last edited 2024-06-12. No licence is named; the city gives it as is.",
+          "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ELEC_ELECTIONPRECINCTS_A/FeatureServer/34"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jefferson County's precinct layer, \"County Precinct\", published by Jefferson County, Colorado GIS on its own portal under CC BY 4.0; 298 precincts in 302 records, each numbered with the state's ten-digit precinct number.",
+          "url": "https://gisportal.jeffco.us/server/rest/services/County_Precinct/FeatureServer/12"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Adams County's precinct layer, \"Voter Precincts\", published by Adams County Colorado Government under CC BY 4.0; 283 precincts. Last edited 2026-11-29.",
+          "url": "https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Douglas County's precinct layer, \"Voter Precincts\" (PRECINCTS_View), published by Douglas County, CO; 216 precincts. Last edited 2026-05-18. No licence is named.",
+          "url": "https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/PRECINCTS_View/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Boulder County's precinct layer, \"Precincts\" on the county's own map server (POLITICAL/PRECINCTS), under CC BY 4.0; 193 precincts, each numbered with the state's ten-digit precinct number.",
+          "url": "https://maps.bouldercounty.org/arcgis/rest/services/POLITICAL/PRECINCTS/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Weld County's precinct layer, \"Precincts_open_data\", published by the account WeldCounty, which says the precincts took effect on 19 January 2022; 198 precincts, each numbered with the state's ten-digit precinct number. Last edited 2025-11-12. Its terms say it was developed for Weld County's internal use and give it without warranty; they do not forbid copying it.",
+          "url": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Precincts_open_data/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pueblo County's precinct layer, \"PuebloCounty_ElectionPrecincts\" on the county's own map server; 152 precincts. No licence is named.",
+          "url": "https://maps.co.pueblo.co.us/outside/rest/services/Landbase/PuebloCounty_ElectionPrecincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mesa County's precinct layer, \"Voting Precincts\" in Mesa County GIS's Open_Data service on its own map server, under CC BY; 67 precincts.",
+          "url": "https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/20"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City and County of Broomfield's precinct layer, \"Precincts\", published by the account BroomfieldOpenData; 58 precincts, each numbered with the state's ten-digit precinct number (its three records numbered 0000000000, with no one living in them in 2020, are not read). Last edited 2026-11-28. No licence is named; it is given as is.",
+          "url": "https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Garfield County's precinct layer, \"Garfield County Voter Precincts\" on the county's own map server; 27 precincts. No licence is named.",
+          "url": "https://maps.garfield-county.com/arcgis/rest/services/webmaps/precincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Summit County's precinct layer, \"Voting Precincts\", published by the County of Summit; 20 precincts. Last edited 2026-07-01. No licence is named.",
+          "url": "https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Voting_Precincts/FeatureServer/12"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Routt County's precinct layer, \"Routt County Voting Precincts\", published by Routt County GIS; 19 precincts. Last edited 2025-11-13. No licence is named.",
+          "url": "https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Teller County's precinct layer, \"Precincts_2025\", published by the account tellergis, \"final precinct boundaries for 2025 realignment\"; 13 precincts. Last edited 2025-05-02. No licence is named.",
+          "url": "https://services5.arcgis.com/haXoJFLDtvxGvyC1/arcgis/rest/services/Precincts_2025/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pitkin County's precinct layer, \"Voter Precincts\" on the county's own map server; 12 precincts. Last edited 2026-06-24. No licence is named.",
+          "url": "https://maps.pitkincounty.com/arcgis/rest/services/Hosted/VoterPrecinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Archuleta County's precinct layer, \"Voting Precincts\" in its ElectionGeography_public service; 8 precincts. Last edited 2026-11-02. No licence is named.",
+          "url": "https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Saguache County's precinct layer, \"SaguVotingPrecincts\", published by the account slvgis and credited to the San Luis Valley GIS/GPS Authority; 7 precincts. Last edited 2024-09-09. No licence is named.",
+          "url": "https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/SaguVotingPrecincts/FeatureServer/30"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Gilpin County's precinct layer, \"Voting Precincts of Gilpin County Colorado\" on the county's own server; 6 precincts. Last edited 2023-04-05. No licence is named; the county gives it as is.",
+          "url": "https://gis.gilpincounty.org/server/rest/services/Hosted/Voting_Precincts_of_Gilpin_County_Colorado/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ouray County's precinct layer, \"Voter Precincts\", published by Ouray County; 5 precincts. Last edited 2023-04-18. No licence is named.",
+          "url": "https://services7.arcgis.com/pehZWDHjiyZAAcRP/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Colorado — 19 of the 64 counties (71.9% of the 2020 population)"
       }
     },
     {

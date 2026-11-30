@@ -24,9 +24,11 @@ public-domain unitedstates/congress-legislators roster), **Pennsylvania Senate**
 member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Borough or
 Township** (`municipality`, 2,568 county subdivisions), **School District**
 (`school-district-unified`, 500) and **ZIP Code** — and three nearest-N layers from the USGS
-National Map (**Police Station**, **Fire & EMS Station**, **Post Office**).
+National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Voting Precinct**
+(`voting-precinct`, 5,939 precincts in 22 of the 67 counties, from each county's own map).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting
+Precinct, which draws 22 of the 67, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
 `outside` and `edge` only).
 
@@ -126,13 +128,39 @@ dated excerpt in `data/source/courts/pa-courts.txt` and shipped network-first as
 retained by yes or no votes (How Judges Are Elected page). No job refreshes the names; the monthly
 re-read is a row in `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS 22 OF THE 67 COUNTIES, EACH FROM THE COUNTY'S OWN MAP**
+(`voting-precinct`, since 2026-11-29, on Adam's "Every county" of that day). Each county board of
+elections keeps the county's precincts (the state calls them election districts) and no state office
+publishes one map of them, so `pa/scripts/build_pa_precincts.py` reads the layer each county (for
+Philadelphia, the city) publishes through the fleet module `scripts/statewide_precincts.py` and its
+`CountyLayers` fetcher: Philadelphia (1,703 divisions), Allegheny (1,327), Montgomery (431), Delaware
+(383), Bucks (304), Chester (230), Berks (205), Washington (180), York (161), Dauphin (158), Erie
+(149), Cambria (125), Schuylkill (125), Cumberland (119), Centre (87), Franklin (73), McKean (42),
+Bedford (40), Wyoming (28), Union (27), Snyder (25, from Union County's layer) and Pike (17), 5,939 in
+all, where 63.3% of Pennsylvanians lived in 2020. The card prints each name or number as the county
+writes it. Where a county's own numbers repeat (Berks, Delaware) or are missing (Dauphin's
+Susquehanna Township), the name is the key. The counties' maps reach past their lines (Berks's by 5
+km2), so each precinct is cut to its county's Census outline (`clip_to_county`), the 623 overlaps
+inside a county are resolved and the drawn lines are trimmed (`trim_drawn`); Erie has a cover floor
+of its own because its county file carries its share of Lake Erie. Douglas-Peucker at 4 m (7.7 MB,
+1.65 MB gzipped). Census 2020 blocks put 309 people in no precinct: 95 in small gaps between
+Washington County's precincts, 34 on Erie's shore of Presque Isle Bay, and 180 in narrow strips along
+county edges. THREE COUNTIES' TERMS SHAPE THE CARD: Berks's require the sentence "Information is
+based on geospatial data from the County of Berks" on any product using its data, Chester's licence
+is CC BY-NC-SA (the card names it and says this copy is shared under it), and Bucks's say not for
+commercial use or resale. Not drawn: Lancaster's terms forbid reproducing or altering its map without
+the commissioners' written permission, Lehigh's map server answers with a bot check, Crawford's layer
+would not send its shapes through this project's network on 2026-11-29, Clinton's server failed TLS on
+robots.txt, and no map was found from the other 41 counties (gap `pa-precincts`).
+
 **THE ZIP LAYER HIDES OUTSIDE PENNSYLVANIA.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
 **NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
-their point query runs only when an archive cannot be read.
+their point query runs only when an archive cannot be read. Voting Precinct answers from the
+same-origin `pa-precincts.json`.
 
 **There is no build step, no framework, and no server-side code.** The app — styles, engine,
 and layer modules — lives inline in `index.html`. `sw.js` is the service worker;
@@ -148,8 +176,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Pennsylvania (`pennsylvania`) — https://districtry.com/pa/
 - Geocoders: address Photon (Pennsylvania-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Pennsylvania-bounded, serial >=1s queue)
-- Ground truth: 40.26450,-76.88330 (Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County) → county Dauphin County; us-house 10; pa-senate 15; pa-house 103; pa-judicial-district 12th Judicial District. Negative point 42.62000,-79.85000 (Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 11 registered (political 4, safety 2, schools 1, geography 4); `registerLayer(` floor 9. Debug namespace `window.PennsylvaniaExplorer`.
+- Ground truth: 40.26450,-76.88330 (Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County) → county Dauphin County; us-house 10; pa-senate 15; pa-house 103; pa-judicial-district 12th Judicial District; voting-precinct Precinct HARRISBURG WD 04. Negative point 42.62000,-79.85000 (Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
+- Layers: 12 registered (political 4, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.PennsylvaniaExplorer`.
 - Scheduled workflows: `update-pa-municipal-officials.yml` (Thu 20:07 UTC); `update-pa-congress-roster.yml` (Mon 20:07 UTC); `update-pa-legislature-roster.yml` (Tue 20:07 UTC); `pa-validate-sources.yml` (1st of month 21:57 UTC).
 - Source registry: `pa/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "id-judicial-district", "id-senate", "id-house", "county",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "city-ward", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (7, 7),  # Idaho's tribal land (scripts/build_tribal_areas.py) — five reservations and two pieces of off-reservation trust land, the Duck Valley Reservation drawn whole into Nevada, at the Census's own detail (313 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "id-judicial-districts.json": (7, 7),  # The 7 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in id/data/source/courts/id-courts.txt.
     "id-city-wards.json": (18, 18),  # The council districts of Boise, Meridian and Nampa (six each), pre-built by id/scripts/build_id_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "id-precincts.json": (976, 976),  # Every active Idaho precinct, pre-built by id/scripts/build_id_precincts.py through scripts/statewide_precincts.py from the state's layer of every county's precincts (ten overlaps across county lines and four inside counties resolved, and 25 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 976 count; Bonner County's cover floor lowered for Lake Pend Oreille and Priest Lake and Bannock County's for an undrawn part of the Fort Hall Reservation). 6.4 MB, 1.7 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
