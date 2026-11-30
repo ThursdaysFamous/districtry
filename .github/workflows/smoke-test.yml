@@ -1615,7 +1615,10 @@ jobs:
       # --check holds each shipped file to the hash and the precincts per county
       # its builder recorded, checks every precinct names its county as the
       # county file does and every county is covered by its own precincts, and
-      # checks the card still says what the builder says it must.
+      # checks the card still says what the builder says it must. Vermont's
+      # municipal voting districts, every town and the wards of six, are read
+      # by scripts/published_district_layers.py, and its --check holds the file
+      # to its record, the wards per place and each county's coverage.
       - name: The newest states' precincts match their record and cover their counties
         if: ${{ !cancelled() }}
         run: |
@@ -1644,6 +1647,7 @@ jobs:
           python3 va/scripts/build_va_precincts.py --check
           python3 wa/scripts/build_wa_precincts.py --check
           python3 wy/scripts/build_wy_precincts.py --check
+          python3 vt/scripts/build_vt_voting_districts.py --check
       # School board districts. Arkansas, Indiana, South Carolina and Tennessee
       # publish theirs as maps, read by scripts/published_district_layers.py,
       # whose --check holds each file to its record and the card to its stated
@@ -1666,11 +1670,13 @@ jobs:
           python3 ky/scripts/build_ky_school_board_divisions.py --selftest
           python3 ky/scripts/build_ky_school_board_divisions.py --check
       # Special districts. Arkansas's fire districts, Indiana's conservancy
-      # districts and Oklahoma's conservation districts are read from published
-      # maps (scripts/published_district_layers.py) and --check holds each to
-      # its record. Indiana's directors and Oklahoma's district offices come
-      # from each state's directory, and --check holds those files to the
-      # districts the map draws and to their own rules.
+      # districts and Oklahoma's, Montana's and New Mexico's conservation
+      # districts are read from published maps
+      # (scripts/published_district_layers.py) and --check holds each to its
+      # record. Indiana's directors, Oklahoma's district offices and Montana's
+      # supervisors come from each state's directory, New Mexico's supervisors
+      # from the Secretary of State's election results, and --check holds those
+      # files to the districts the map draws and to their own rules.
       - name: The newest states' special districts match their records and their directories
         if: ${{ !cancelled() }}
         run: |
@@ -1682,6 +1688,8 @@ jobs:
           python3 ok/scripts/build_ok_conservation_directors.py --check
           python3 mt/scripts/build_mt_conservation_districts.py --check
           python3 mt/scripts/build_mt_conservation_boards.py --check
+          python3 nm/scripts/build_nm_conservation_districts.py --check
+          python3 nm/scripts/build_nm_conservation_supervisors.py --check
       # City council wards. Arkansas's come from the GIS Office's statewide map
       # of municipal wards (scripts/published_district_layers.py), and every
       # other state's here from each city's own map (scripts/city_ward_maps.py).

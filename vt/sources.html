@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 4 political and legislative, 2 public safety, 3 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">14 layers — 4 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1328,7 +1328,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1357,6 +1357,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">In Burlington, the one city of 25,000 people or more, the mayor and all 12 city councilors, written down from the city's own pages and proved against those pages by vt/scripts/build_vt_city_councils.py, which fails when a name is no longer on the page it cites (vt/data/app/vt-city-councils.json, 13 seats read 2026-11-28). The councilors come from the list the City Council page shows in a frame, a page of its own on the city's second web server, which sends its certificate without its intermediate and is read with the one pinned in scripts/aia_bundle.py. Where that page prints an e-mail address or a telephone number beside one councilor alone, the card shows it, and the build proves it on that page in the same way; the mayor's office line and City Hall's main line are the office's and are not shown, and no street address is. Each seat says whether its ward's or its district's own voters elect it, read from the city charter; the wards and districts are drawn on the Burlington Ward layer. Vermont's other towns and cities name nobody yet, recorded as gap vt-municipal-officeholders.</td>
                 <td data-label="Where it applies">Vermont — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting District</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The municipal voting district covering the point: the town or city where it votes as one district, or its ward where it has wards.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VT_Municipal_Voting_Districts_SP_v1/FeatureServer/0" target="_blank" rel="noopener">Vermont Center for Geographic Information, VT Data - Vermont Municipal Voting Districts (ArcGIS item fae5aad934a74108812dbe8ecd6232d4), layer 0: 268 records for 247 towns and cities, compiled from the towns and the Secretary of State and current as of June 2023, read 2026-11-30, pre-built by vt/scripts/build_vt_voting_districts.py and shipped with the app. Burlington, Saint Albans City, Rutland City, Montpelier, Barre City and Brattleboro have wards; every other town is one district. The nine unincorporated towns, gores and grants are left out; their residents vote in a nearby town.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">No officeholder is named on this card (Burlington's ward councilors are on the Burlington Ward card); it links the Secretary of State's polling places page.</td>
+                <td data-label="Where it applies">Vermont: statewide, all 247 towns and cities that hold elections.</td>
               </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
@@ -1573,6 +1584,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Vermont — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/vt/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting District",
+      "description": "The municipal voting district covering the point: the town or city where it votes as one district, or its ward where it has wards. No officeholder is named on this card (Burlington's ward councilors are on the Burlington Ward card); it links the Secretary of State's polling places page.",
+      "url": "https://districtry.com/vt/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/vt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Vermont Center for Geographic Information, VT Data - Vermont Municipal Voting Districts (ArcGIS item fae5aad934a74108812dbe8ecd6232d4), layer 0: 268 records for 247 towns and cities, compiled from the towns and the Secretary of State and current as of June 2023, read 2026-11-30, pre-built by vt/scripts/build_vt_voting_districts.py and shipped with the app. Burlington, Saint Albans City, Rutland City, Montpelier, Barre City and Brattleboro have wards; every other town is one district. The nine unincorporated towns, gores and grants are left out; their residents vote in a nearby town.",
+          "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VT_Municipal_Voting_Districts_SP_v1/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Vermont: statewide, all 247 towns and cities that hold elections"
       }
     },
     {

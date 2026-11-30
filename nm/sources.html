@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 1 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1335,7 +1335,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1353,6 +1353,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER YET. Each New Mexico county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a probate judge. Los Alamos is a county and a municipality in one government, run by an elected county council. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap nm-county-officials.</td>
                 <td data-label="Where it applies">New Mexico — statewide, all 33 counties.</td>
+              </tr>
+              <tr id="layer-conservation-district">
+                <th scope="row"><span class="layer-name">Conservation District</span><code>conservation-district</code></th>
+                <td data-label="What it answers">The soil and water conservation district covering the point and the supervisors its voters elected.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer/20" target="_blank" rel="noopener">New Mexico Secretary of State, map of special districts kept by the Earth Data Analysis Center at the University of New Mexico: NMSOS_Special, layer 20 (Soil &amp; Water Conservation Districts), 47 districts in 47 records, measured 2026-11-30, pre-built by nm/scripts/build_nm_conservation_districts.py and shipped with the app. The map still calls Central Tri-County by its old name, Edgewood, and the card uses the new one. It leaves much of the state's tribal land, parts of Otero, Sierra and Socorro counties and all or part of 23 of the 105 Census places in no district, and neighbouring districts overlap in slivers.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">nm-conservation-supervisors.json: the supervisors each district's voters elected, read from the Secretary of State's official results of the 2023 and 2025 regular local elections (and their recounts) by nm/scripts/build_nm_conservation_supervisors.py: 185 supervisors in 46 of the 47 districts, the whole elected board in 26, read 2026-11-30. Where the two elections do not account for the five elected seats exactly, only the names the results settle are shown. The two supervisors the Soil and Water Conservation Commission appoints to each board are in no result and are not named.</td>
+                <td data-label="Where it applies">New Mexico: statewide, all 47 districts; the supervisors of 46.</td>
               </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
@@ -1514,6 +1525,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "New Mexico — statewide, all 42 districts"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/nm/sources.html#dataset-conservation-district",
+      "identifier": "conservation-district",
+      "name": "Conservation District",
+      "description": "The soil and water conservation district covering the point and the supervisors its voters elected. nm-conservation-supervisors.json: the supervisors each district's voters elected, read from the Secretary of State's official results of the 2023 and 2025 regular local elections (and their recounts) by nm/scripts/build_nm_conservation_supervisors.py: 185 supervisors in 46 of the 47 districts, the whole elected board in 26, read 2026-11-30. Where the two elections do not account for the five elected seats exactly, only the names the results settle are shown. The two supervisors the Soil and Water Conservation Commission appoints to each board are in no result and are not named.",
+      "url": "https://districtry.com/nm/sources.html#layer-conservation-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/nm/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "New Mexico Secretary of State, map of special districts kept by the Earth Data Analysis Center at the University of New Mexico: NMSOS_Special, layer 20 (Soil & Water Conservation Districts), 47 districts in 47 records, measured 2026-11-30, pre-built by nm/scripts/build_nm_conservation_districts.py and shipped with the app. The map still calls Central Tri-County by its old name, Edgewood, and the card uses the new one. It leaves much of the state's tribal land, parts of Otero, Sierra and Socorro counties and all or part of 23 of the 105 Census places in no district, and neighbouring districts overlap in slivers.",
+          "url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer/20"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "New Mexico: statewide, all 47 districts; the supervisors of 46"
       }
     },
     {

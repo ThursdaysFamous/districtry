@@ -308,6 +308,7 @@ python3 ut/scripts/build_ut_precincts.py --check                     # the same 
 python3 va/scripts/build_va_precincts.py --check                     # the same for Virginia
 python3 wa/scripts/build_wa_precincts.py --check                     # the same for Washington, with its overlap counts and the strips it trims
 python3 wy/scripts/build_wy_precincts.py --check                     # the same for Wyoming, county by county
+python3 vt/scripts/build_vt_voting_districts.py --check              # Vermont's municipal voting districts against their record: every town once, the wards of the six places that have them, each county's coverage, the card's stated wording
 python3 ar/scripts/build_ar_school_board_districts.py --check        # a published school board map: hash and per-board counts against its record, the builder's test points in the districts it names, the card's stated wording
 python3 in/scripts/build_in_school_board_districts.py --check        # the same for Indiana (Indianapolis Public Schools)
 python3 sc/scripts/build_sc_school_board_districts.py --check        # the same for South Carolina
@@ -323,6 +324,8 @@ python3 ok/scripts/build_ok_conservation_offices.py --check          # Oklahoma'
 python3 ok/scripts/build_ok_conservation_directors.py --check        # Oklahoma's district boards from the districts' own sites: five directors each, only the districts SOURCES names, none skipped
 python3 mt/scripts/build_mt_conservation_districts.py --check        # Montana's conservation districts against their record, the coverage of each county, and the card's statement of which city centres the map leaves out
 python3 mt/scripts/build_mt_conservation_boards.py --check           # Montana's district boards against the directory PDF they were read from: 58 boards, every seat, no contact detail
+python3 nm/scripts/build_nm_conservation_districts.py --check        # New Mexico's conservation districts against their record, the coverage of each county, and the card's statement of which towns the map leaves out
+python3 nm/scripts/build_nm_conservation_supervisors.py --check      # New Mexico's elected supervisors against the election results they were read from: names the results settle, no one else
 python3 ar/scripts/build_ar_city_wards.py --check                    # Arkansas's city wards against their record and the card's stated wording
 python3 nc/scripts/build_nc_city_wards.py --check                    # a city ward layer from each city's own map: hash against the record, every map read from where the builder now reads it
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma

@@ -1162,6 +1162,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "city-ward",
+        "conservation-district",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1687,6 +1688,7 @@
         "school-district-secondary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "vt-house",
         "vt-senate",
         "zip-code"

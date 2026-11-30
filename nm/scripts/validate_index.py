@@ -94,10 +94,11 @@ MIN_REGISTER_LAYER = 10
 # count above — this per-id list is the direct module-loss guard. Emitted in
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
-    "us-house", "nm-judicial-district", "county", "nm-senate", "nm-house",
-    "school-district-unified", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "us-house", "nm-judicial-district", "county", "nm-senate",
+    "conservation-district", "nm-house", "school-district-unified",
+    "zip-code", "county-subdivision", "voting-precinct", "municipality",
+    "city-ward", "tribal-government", "police-station", "fire-station",
+    "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -112,6 +113,7 @@ GEOMETRY_FILES = {
     "nm-judicial-districts.json": (13, 13),  # The 13 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in nm/data/source/courts/nm-courts.txt.
     "nm-city-wards.json": (44, 44),  # The council districts of Albuquerque (9), Rio Rancho (6), Santa Fe (4), Hobbs (6), Clovis (4), Carlsbad (4) and Alamogordo (6) and the wards of Roswell (5), pre-built by nm/scripts/build_nm_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
     "nm-precincts.json": (2169, 2169),  # Every New Mexico precinct, pre-built by nm/scripts/build_nm_precincts.py through scripts/statewide_precincts.py from the Secretary of State's Voting Precinct layer (Douglas-Peucker at 8 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped, 4 m measuring 2.55 MB; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,169 count after joining Sandoval's eight further pieces). 6.8 MB, 1.78 MB gzipped, fetched only when a reader switches the layer on.
+    "nm-conservation-districts.json": (47, 47),  # New Mexico's 47 soil and water conservation districts, pre-built by nm/scripts/build_nm_conservation_districts.py through scripts/published_district_layers.py from the Secretary of State's map of special districts (each district rebuilt from its own rings first, two being nested wrongly in the export; Douglas-Peucker at 4 m; an 18,800-point agreement gate, measured 99.99%, and a coverage check against the county file, all measured 2026-11-30). 0.9 MB, 268 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the map's own description counts forty-seven.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -124,6 +126,7 @@ ROSTER_FILES = {
     "statewide-officials.json": 5,  # The officers New Mexico elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from nm/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "nm-district-judges.json": 13,  # The judges of each of the 13 court districts, keyed by district, 104 seats read 2026-11-27 from the state's own court website into nm/data/source/courts/nm-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
     "nm-city-councils.json": 10,  # The mayor and council or commission of each of New Mexico's ten cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by nm/scripts/build_nm_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Las Cruces page by nm/WATCH.md. Network-first: a new member must reach a returning visitor at once.
+    "nm-conservation-supervisors.json": 4,  # The elected supervisors of New Mexico's 47 soil and water conservation districts, under `districts` keyed by the district's key on the map beside `source`, `resultsUrl` and `read`, which is why min_keys is 4: it asserts the file's shape, and the real floor is the builder's (all 47 districts present, at least 44 naming someone, at least 24 whole boards), held by its --check in CI. Read from the Secretary of State's official results of the 2023 and 2025 regular local elections by nm/scripts/build_nm_conservation_supervisors.py, whose --check holds this file to the record of the results it was read from: 185 supervisors in 46 districts, read 2026-11-30. Names and the year each was elected, nothing else. Rebuilt by hand after each regular local election (nm/WATCH.md). Network-first: a new supervisor must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

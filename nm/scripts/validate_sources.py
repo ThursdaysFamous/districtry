@@ -102,6 +102,18 @@ PROVENANCE = [
         "note": "Every New Mexico precinct, from the Voting Precinct layer of the Secretary of State's NMSOS_Political map service, run by the Earth Data Analysis Center at the University of New Mexico; pre-built by nm/scripts/build_nm_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
     },
     {
+        "layer": "conservation-district",
+        "app_file": "nm-conservation-districts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer/20",
+        "note": "New Mexico's 47 soil and water conservation districts from layer 20 of the Secretary of State's map of special districts (NMSOS_Special), pre-built by nm/scripts/build_nm_conservation_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md). The map still calls Central Tri-County by its old name, Edgewood; the builder renames it.",
+    },
+    {
+        "layer": "conservation-district",
+        "app_file": "nm-conservation-supervisors.json",
+        "source_url": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=STATE&map=CTY&eid=2897",
+        "note": "Each district's elected supervisors from the Secretary of State's official results of the 2025 regular local election (this export) and the 2023 one (eid 2858), with their recounts (2899, 2860), read by nm/scripts/build_nm_conservation_supervisors.py, whose --watch fetches the four exports again and names the election whose conservation races changed (row in nm/WATCH.md after each regular local election).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

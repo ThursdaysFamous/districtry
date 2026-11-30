@@ -3794,7 +3794,16 @@ ANSWERS = {
         # Precinct layer of the Secretary of State's map of political
         # subdivisions (nm/scripts/build_nm_precincts.py, since 2026-11-29).
         "precincts": answers("voting-precinct"),
-        "special-districts": OPEN,
+        # The Conservation District layer draws the 47 soil and water
+        # conservation districts from the Secretary of State's map of special
+        # districts and names the supervisors the 2023 and 2025 regular local
+        # election results elected (nm/scripts/build_nm_conservation_districts.py
+        # and build_nm_conservation_supervisors.py, since 2026-11-30). The level
+        # stays open because the same map draws watershed, water and
+        # sanitation, hospital, flood control and conservancy districts whose
+        # boards are also on those ballots, and none is drawn yet. The layer is
+        # named here so the unclaimed-layer print does not list it.
+        "special-districts": Entry("open", ("conservation-district",)),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report "New
         # Mexico": the Census keeps 24 reservations and 13 off-reservation trust
         # lands in New Mexico,
@@ -4283,7 +4292,12 @@ ANSWERS = {
         # that town's members. Which districts are apportioned this way is not
         # measured; no member is named yet.
         "school-boards-by-district": OPEN,
-        "precincts": OPEN,
+        # The Voting District layer draws every town and city as one district
+        # and the 27 wards of the six places that have them, from the Vermont
+        # Center for Geographic Information's statewide layer of municipal
+        # voting districts (vt/scripts/build_vt_voting_districts.py, since
+        # 2026-11-30).
+        "precincts": answers("voting-precinct"),
         "special-districts": OPEN,
         "tribal-government": na(
             "Vermont has no tribal land. The Census publishes no federal or "
