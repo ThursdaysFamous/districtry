@@ -110,6 +110,8 @@ python3 scripts/build_tribal_areas.py --selftest            # the join and popul
 python3 scripts/build_tribal_areas.py --check               # shipped tribal boundaries vs the join table, and each councils file vs data/tribal-councils.json, offline
 python3 scripts/build_statewide_officials.py --check        # each app's statewide officials roster vs its seed: offices, names, dates, two senators; offline
 python3 scripts/tribal_council_scraper.py --selftest        # the council page reader and its name checks, on fixtures
+python3 scripts/build_licence_register.py --selftest       # the register's checks catch a missing file, a moved quote, a bad class
+python3 scripts/build_licence_register.py --check          # LICENSE-DATA.md's register of source terms vs data/licence-register.json and the tree
 python3 scripts/build_brand_tokens.py --check
 python3 scripts/validate_contrast.py                     # text vs ground, both tiers
 python3 scripts/compose_app.py --check                   # engine/ vs every instance's fences
