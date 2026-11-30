@@ -126,6 +126,18 @@ PROVENANCE = [
         "note": "Each board's elected members from the Secretary of State's official results of the 2023 and 2025 regular local elections (eid 2858 and 2897, with their recounts 2860 and 2899), with this proclamation of the 2025 election for which seats were on that ballot, read by nm/scripts/build_nm_special_district_boards.py, whose --watch fetches the four exports again and names the election whose special district races changed (row in nm/WATCH.md after each regular local election).",
     },
     {
+        "layer": "county-commissioner",
+        "app_file": "nm-commission-districts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Political/MapServer/4",
+        "note": "The districts county commissioners are elected from, from layer 4 of the Secretary of State's map of political districts (NMSOS_Political), 101 districts in the 23 counties whose map matches the board that sits, pre-built by nm/scripts/build_nm_commission_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
+    },
+    {
+        "layer": "county",
+        "app_file": "nm-county-commissioners.json",
+        "source_url": "https://electionstats.sos.nm.gov/",
+        "note": "Every county's board of county commissioners (Los Alamos's county council), each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's Election Statistics Data Hub (its CSV download of office 36, County Commissioner), with the official results of the 3 November 2026 general (eid 2917) marking the seats that change on 1 January 2027, read by nm/scripts/build_nm_county_commissioners.py (row in nm/WATCH.md for 1 January 2027 and after each general election).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
