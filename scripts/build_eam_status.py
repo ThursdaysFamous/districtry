@@ -4045,7 +4045,17 @@ ANSWERS = {
         # Precincts layer the Montana State Library keeps from each county's map
         # (mt/scripts/build_mt_precincts.py, since 2026-11-29).
         "precincts": answers("voting-precinct"),
-        "special-districts": OPEN,
+        # The Conservation District layer draws the 58 conservation districts
+        # from the Department of Natural Resources and Conservation's map and
+        # names every board's supervisors from its directory
+        # (mt/scripts/build_mt_conservation_districts.py and
+        # build_mt_conservation_boards.py, since 2026-11-30). The level stays
+        # open because Montana's fire, hospital, library, park, water and
+        # sewer, irrigation, drainage and resort area districts also elect
+        # their boards (Census 2022 Individual State Descriptions), and no card
+        # names them (gap mt-special-district-boards). The layer is named here
+        # so the unclaimed-layer print does not list it.
+        "special-districts": Entry("open", ("conservation-district",)),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Montana: the
         # Census keeps 7 reservations and 7 off-reservation trust lands in
         # Montana,

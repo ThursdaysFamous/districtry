@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **374 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 329 are links.
+makes from a link a reader clicks. Of **375 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 330 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -196,7 +196,7 @@ prose.
 | id | 0 | 15 |
 | hi | 0 | 10 |
 | me | 0 | 14 |
-| mt | 0 | 17 |
+| mt | 0 | 18 |
 | ri | 0 | 13 |
 | de | 0 | 11 |
 | sd | 0 | 14 |
@@ -544,7 +544,7 @@ measured until the next run describes it.
 | id | 21 | 17 | 0 |
 | hi | 15 | 11 | 0 |
 | me | 20 | 14 | 0 |
-| mt | 24 | 17 | 0 |
+| mt | 26 | 19 | 0 |
 | ri | 18 | 12 | 0 |
 | de | 16 | 11 | 0 |
 | sd | 20 | 17 | 0 |
@@ -552,9 +552,9 @@ measured until the next run describes it.
 | ak | 18 | 16 | 0 |
 | vt | 20 | 14 | 0 |
 | wy | 31 | 17 | 0 |
-| **total** | **1596** | **1643** | **12** |
+| **total** | **1598** | **1645** | **12** |
 
-**358 distinct source hosts** across the six manifests. Each instance's
+**360 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

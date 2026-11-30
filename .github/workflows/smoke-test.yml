@@ -1680,6 +1680,8 @@ jobs:
           python3 ok/scripts/build_ok_conservation_districts.py --check
           python3 ok/scripts/build_ok_conservation_offices.py --check
           python3 ok/scripts/build_ok_conservation_directors.py --check
+          python3 mt/scripts/build_mt_conservation_districts.py --check
+          python3 mt/scripts/build_mt_conservation_boards.py --check
       # City council wards. Arkansas's come from the GIS Office's statewide map
       # of municipal wards (scripts/published_district_layers.py), and every
       # other state's here from each city's own map (scripts/city_ward_maps.py).

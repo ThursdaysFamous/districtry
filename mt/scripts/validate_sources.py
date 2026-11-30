@@ -102,6 +102,18 @@ PROVENANCE = [
         "note": "Every Montana precinct, from the Voting Precincts layer the Montana State Library keeps in the Montana Spatial Data Infrastructure from each county's precinct map; pre-built by mt/scripts/build_mt_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in mt/WATCH.md).",
     },
     {
+        "layer": "conservation-district",
+        "app_file": "mt-conservation-districts.json",
+        "source_url": "https://gis.dnrc.mt.gov/arcgis/rest/services/CARDD/CARDD_Administrative/MapServer/2",
+        "note": "Montana's 58 conservation districts from the Department of Natural Resources and Conservation's map (59 records; Yellowstone National Park is left out), pre-built by mt/scripts/build_mt_conservation_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in mt/WATCH.md). Two districts carry their former names on the map; the builder renames them to the directory's names and fails if either name changes.",
+    },
+    {
+        "layer": "conservation-district",
+        "app_file": "mt-conservation-boards.json",
+        "source_url": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf",
+        "note": "Each district's supervisors from the department's Conservation District Directory (a PDF, created 2026-02-27), read by mt/scripts/build_mt_conservation_boards.py, whose --watch reads the live PDF the way the build does and names each board whose seats changed (quarterly row in mt/WATCH.md, and a re-read in January after newly elected supervisors take office).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
