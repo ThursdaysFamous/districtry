@@ -16296,7 +16296,8 @@ function initAlabamaExplorer() {
    * elected, in the city's own words), read (the oldest read of its pages),
    * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
    * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
-   * phonesExtra, email and sourceUrl.
+   * phonesExtra, email and sourceUrl, and byUnknown where the body's own
+   * page does not say who elects the seat.
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
@@ -16305,6 +16306,9 @@ function initAlabamaExplorer() {
    *                   President"); a matching seat shows its label as its badge
    *   opts.memberWord what the city calls one member (default "council
    *                   member"; "assembly member", "city councilor")
+   *   opts.place      what every body in the file governs, for a file that
+   *                   is not cities' ("county" for Nevada's county
+   *                   commissions); default "town" or "city" by the body's name
    * registerCityWardLayer(opts) registers the City Council District layer
    * (see its own comment for its options).
    * ---------- */
@@ -16320,7 +16324,7 @@ function initAlabamaExplorer() {
     // "town" for a council its own name calls a town's ("Town Council"),
     // otherwise "city"
     function place(council) {
-      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+      return opts.place || (/^Town\b/.test(String(council.body)) ? "town" : "city");
     }
     // the mayor, or the chief executive of a consolidated city and county
     function isHead(seat) {
@@ -16350,7 +16354,8 @@ function initAlabamaExplorer() {
     // what a city that is more than a city says instead ("elected by the
     // whole municipality").
     function seatElectedBy(council, seat, whole) {
-      if (/at large/i.test(String(seat.seat))) return null;
+      // byUnknown: the body's own page does not say who elects the seat
+      if (seat.byUnknown || /at large/i.test(String(seat.seat))) return null;
       if (seat.byWard && seat.ward != null) {
         // a mayor or vice mayor the council chose from among its ward
         // members; "the East Ward" for a ward a city names

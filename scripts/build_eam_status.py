@@ -2825,8 +2825,12 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("nv-senate", "nv-assembly"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's board of county commissioners but Carson City's
+        # (named on the City card) is named on the County card from the
+        # county's own page (nv/scripts/build_nv_county_commissioners.py,
+        # since 2026-11-30). Clark and Washoe elect by district and ten
+        # counties' pages do not say how they elect; none is drawn
+        # (_nv_county_maps_owed; gap nv-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
@@ -4986,6 +4990,21 @@ def _mt_county_maps_owed(B, records):
     return {B.slug_of(name) for name in records if name in by_district}
 
 
+def _nv_county_maps_owed(B, records):
+    """Nevada counties with a seat elected by district or a seat whose
+    county's page does not say who elects it (`byWard` or `byUnknown` in
+    nv-county-commissioners.json, nv/scripts/build_nv_county_commissioners.py):
+    nothing shows those seats are elected countywide, and no district is drawn
+    (gap nv-commission-district-maps)."""
+    rel = "nv/data/app/nv-county-commissioners.json"
+    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
+        boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
+                  for rec in json.load(fh).values()}
+    owed = {name for name, rec in boards.items()
+            if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
+    return {B.slug_of(name) for name in records if name in owed}
+
+
 def _me_county_maps_owed(B, records):
     """Every Maine county: each commissioner is elected by the voters of one
     district (me/scripts/build_me_county_commissioners.py, WHICH SEAT IS
@@ -5009,6 +5028,7 @@ COUNTY_MAPS_OWED = {
     "nm": _nm_county_maps_owed,
     "me": _me_county_maps_owed,
     "mt": _mt_county_maps_owed,
+    "nv": _nv_county_maps_owed,
 }
 
 

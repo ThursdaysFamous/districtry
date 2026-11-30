@@ -68,6 +68,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/nv-district-judges.json",
   "./data/app/nv-city-councils.json",
+  "./data/app/nv-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

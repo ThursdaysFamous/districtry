@@ -284,6 +284,7 @@ All 16 counties and Carson City: incorporated cities, school districts, ZIP code
 
 - [Nevada district lookup](https://districtry.com/nv/): 15 layers, all 16 counties and Carson City.
 - [Who is my U.S. representative?](https://districtry.com/nv/congress.html)
+- [Who are my county commissioners?](https://districtry.com/nv/county-commissioner.html): links a page per county, 16 of them, each naming every member with whatever contact details that county publishes.
 - [Sources & data layers](https://districtry.com/nv/sources.html)
 - [Who is my Nevada legislator?](https://districtry.com/nv/state-legislature.html)
 - [Nevada district questions](https://districtry.com/nv/faq.html)
