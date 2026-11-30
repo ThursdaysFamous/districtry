@@ -63,7 +63,7 @@ different thing from one it failed.
 | la | **EAM·** | 64 | 64/64 | 560 | 559 | all | 26 | all | 9 of 14 levels |
 | ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
 | md | **EAM·** | 23 | 23/23 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
-| me | **EAM·** | 16 | 16/16 | 60 | 60 | all | 17 | all | 9 of 14 levels |
+| me | **EAM·** | 16 | 16/16 | 60 | 60 | all | 17 | all | 8 of 14 levels |
 | mi | **EAM·** | 83 | 83/83 | 619 | 617 | all | 73 | all | 13 of 14 levels |
 | mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 29 | all | 13 of 14 levels |
 | mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 21 | all | 9 of 14 levels |
@@ -373,7 +373,8 @@ per county, so each one is named under its state below.
 
 - **Watched, not rewritten:** `me/data/app/me-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `me-city-wards.json`, `me-county-commissioners.json`, `me-house-districts.json`, `me-senate-districts.json`, `me-voting-districts.json`, `metro-outline.json`, `me/data/app/population/`, `state-counties.json`
-- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 0 of 16 counties name a governing body and draw it where it is elected by district; 16 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — open (required only where the state has the level)

@@ -4970,6 +4970,13 @@ def _no_layer(derive):
     return wrapped
 
 
+def _me_county_maps_owed(B, records):
+    """Every Maine county: each commissioner is elected by the voters of one
+    district (me/scripts/build_me_county_commissioners.py, WHICH SEAT IS
+    YOURS), and no district is drawn (gap me-commission-district-maps)."""
+    return {B.slug_of(name) for name in records}
+
+
 # A STATE WHOSE ENTRY DRAWS NO DISTRICT is wrapped in `_no_layer`,
 # and the audit below fails the day its county-government entry gains a layer,
 # because which counties that layer draws then has to be measured. A state
@@ -4984,6 +4991,7 @@ COUNTY_MAPS_OWED = {
     "mo": _mo_county_maps_owed,
     "ga": _ga_county_maps_owed,
     "nm": _nm_county_maps_owed,
+    "me": _me_county_maps_owed,
 }
 
 
