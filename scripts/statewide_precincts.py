@@ -412,7 +412,12 @@ class CountyLayers(object):
     every record is tagged `_county` with the GEOID it came from, so the
     state's read() knows whose fields it holds, and `_edited` with the
     layer's own edit date where it publishes one; `_area` carries the measure
-    where one is named. The meta keeps each layer and its edit date."""
+    where one is named. The meta keeps each layer and its edit date.
+
+    A county whose precincts two election authorities keep (Jackson County,
+    Missouri, and Kansas City's board, 2026-11-29) maps to a list of layers,
+    each with a `tag`: its records carry `_tag`, and the meta keys each layer
+    as GEOID/tag."""
 
     def __init__(self, layers):
         self.layers = dict(layers)
@@ -420,13 +425,14 @@ class CountyLayers(object):
     def __call__(self, spec, geometry=True):
         import types  # noqa: PLC0415
         records, layers = [], {}
-        for geoid in sorted(self.layers):
-            c = self.layers[geoid]
+        for geoid, c in [(g, c) for g in sorted(self.layers) for c in
+                         (self.layers[g] if isinstance(self.layers[g], list) else [self.layers[g]])]:
+            key = "%s/%s" % (geoid, c["tag"]) if isinstance(self.layers[geoid], list) else geoid
             fields = c["out_fields"]
             if c.get("measure") and c["measure"] not in fields.split(","):
                 fields += "," + c["measure"]
             shim = types.SimpleNamespace(
-                label="%s (county %s)" % (spec.label, geoid),
+                label="%s (county %s)" % (spec.label, key),
                 layer=(c.get("zip") or c["layer"]).rstrip("/"), user_agent=spec.user_agent,
                 out_fields=fields, where=c.get("where", "1=1"), page=c.get("page"),
                 pace=spec.pace, instance=spec.instance)
@@ -438,13 +444,15 @@ class CountyLayers(object):
             for rec in got:
                 props = dict(rec.get("properties") or {}, _county=geoid,
                              _edited=meta.get("layer_edited"))
+                if c.get("tag"):
+                    props["_tag"] = c["tag"]
                 if c.get("measure"):
                     if props.get(c["measure"]) is None:
                         fail(spec, "a record in county %s carries no %s" % (geoid, c["measure"]))
                     props["_area"] = float(props[c["measure"]]) * c.get("measure_scale", 1)
                 rec["properties"] = props
             records.extend(got)
-            layers[geoid] = dict(meta, layer=shim.layer, records=len(got))
+            layers[key] = dict(meta, layer=shim.layer, records=len(got))
         return records, {"layer_edited": None, "item": None, "layers": layers}
 
 

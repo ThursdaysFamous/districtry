@@ -14,9 +14,10 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places, naming the mayor and council of the 24 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts and wards of fourteen of those cities), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places, naming the mayor and council of the 24 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts and wards of fourteen of those cities), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 442 precincts in 11 of the 67 counties).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting
+Precinct, which draws 11 of the 67, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
 `outside` and `edge` only). `al/scripts/build_metro_outline.py --check` holds it to 67
 INSIDE anchors, one per county, and 14 OUTSIDE anchors over the state line and offshore.
@@ -135,9 +136,31 @@ names; the monthly re-read is a row in `WATCH.md`.
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
+**THE VOTING PRECINCT LAYER DRAWS 11 OF THE 67 COUNTIES** (`voting-precinct`, since 2026-11-29, on
+Adam's "Every county" of that day). Each county's board of registrars keeps the county's precincts
+and no state office publishes one map of them, so `al/scripts/build_al_precincts.py` reads each
+county's published layer through the fleet module `scripts/statewide_precincts.py` and its
+`CountyLayers` fetcher. Six come from a government office: Mobile (80 voting districts, the County
+Commission's), Madison (79, the City of Madison's layer of the whole county's 2026 precincts),
+Shelby (38), Lee (25, the County Commission's), Elmore (29) and Pike (34, the county's 911
+communications district). Five come from the copies Keet Consulting Services publishes: Baldwin
+(63), Houston (27), Lauderdale (32), Russell (17) and Dale (18). Keet is the private firm that keeps
+those counties' voter address files; no county office publishes their precincts (Baldwin
+County's own layer is its Census 2020 voting districts, 49), and Adam chose on 2026-11-29 to use a
+contractor's copy where no government copy exists. Their cards name the firm and say "This copy was
+last edited on", the engine's `editedBy: "copy"`, because the date is the firm's, not the
+county's. 442 precincts, where 37.1% of Alabamians lived in 2020; Census 2020 blocks put nobody in
+the drawn counties outside a precinct. Each precinct is cut to its county's Census outline
+(`clip_to_county`), the 175 overlaps inside a county are resolved (Madison's 121 the most) and the
+drawn lines are trimmed (`trim_drawn`); Baldwin keeps a cover floor of its own because the county
+file carries its bays (17.3% of it). Douglas-Peucker at 4 m (2.6 MB, 0.68 MB gzipped). Tuscaloosa
+County's layer is left out: its terms say any further distribution needs the county's permission.
+No map was found, or none could be read, for the other 56 counties (gap `al-precincts`).
+
 **NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
 same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
-their point query runs only when an archive cannot be read.
+their point query runs only when an archive cannot be read. Voting Precinct answers from the
+same-origin `al-precincts.json`.
 
 **THE STATEWIDE OFFICIALS LINE** names the ten officers Alabama elects statewide (the governor,
 lieutenant governor, attorney general, secretary of state, state treasurer, state auditor,
@@ -162,7 +185,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Alabama (`alabama`) — https://districtry.com/al/
 - Geocoders: address Photon (Alabama-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alabama-bounded, serial >=1s queue)
 - Ground truth: 32.37771,-86.30091 (Alabama State Capitol, 600 Dexter Avenue, Montgomery, Montgomery County) → county Montgomery County; us-house 2; al-senate 26; al-house 77; al-judicial-circuit 15th Judicial Circuit. Negative point 29.95000,-88.00000 (The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
 - Scheduled workflows: `update-al-congress-roster.yml` (Mon 22:43 UTC); `update-al-legislature-roster.yml` (Tue 22:43 UTC); `al-validate-sources.yml` (1st of month 23:31 UTC).
 - Source registry: `al/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

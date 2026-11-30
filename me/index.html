@@ -4675,16 +4675,17 @@ function initMaineExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "county": "co", "me-senate": "mes", "me-house": "meh",
     "school-district-unified": "su", "school-district-secondary": "sh", "zip-code": "zp",
-    "municipality": "mu", "city-ward": "cw", "school-district-elementary": "se",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "municipality": "mu", "voting-precinct": "vp", "city-ward": "cw",
+    "school-district-elementary": "se", "tribal-government": "tg", "police-station": "ps",
+    "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["me-senate"],
     "state-house": ["me-house"], "county": ["county"], "municipality": ["municipality"],
-    "city-council": ["city-ward"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
@@ -4707,8 +4708,8 @@ function initMaineExplorer() {
   // files host (ENGINE files-origin and fetch-retry); the deploy copies exactly
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
-    "me-senate-districts.json", "me-house-districts.json", "me-city-wards.json",
-    "zip-index.json", "tribal-areas.json" ];
+    "me-senate-districts.json", "me-house-districts.json", "me-voting-districts.json",
+    "me-city-wards.json", "zip-index.json", "tribal-areas.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11613,7 @@ function initMaineExplorer() {
     "school-district-secondary", // 3 secondary districts, about 238 km2 of land on average, running the higher grades over part of the elementary districts' ground, drawn from a mirrored tile archive
     "zip-code",          // 427 ZIP Code Tabulation Areas that reach into Maine (494 in the app's bounding box), about 187 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "municipality",      // 529 towns, cities, plantations, unorganized territories and reservations, about 151 km2 of land on average, drawn from a tile archive mirrored from TIGERweb
+    "voting-precinct",   // Every town and city of the six counties the Census Bureau's 2020 voting districts cover, as one voting district, with the wards or districts of Portland, Lewiston, Auburn, Brunswick and Westbrook drawn from each one's own map, pre-built with the app: 166 districts, 80.7 km2 mean area (median 77.2), measured 2026-11-30 on the drawn file; ranked just after Town or City, which it matches or divides, and before the council wards.
     "city-ward",         // Portland's 5 council districts and Lewiston's 7 wards, the two cities of 25,000 people or more whose districts or wards elect councilors of their own, ranked just after Town or City, which they divide, so a ward draws on top of its city
     "school-district-elementary", // 74 elementary districts, about 86 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "tribal-government", // Tribal land — Maine has 8 pieces, 4 reservations and 4 pieces of off-reservation trust land, held by four nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Penobscot Reservation (57.8 km², Penobscot County) and trust land (391.2 km²), the Indian Township Reservation (115.1 km²) and the Pleasant Point Reservation (2.518 km²), both in Washington County, the Passamaquoddy Trust Land (391.7 km² in 34 parts across five counties), which both of the Passamaquoddy Tribe's governments hold, the Houlton Maliseet Reservation (3.344 km²) and trust land (1.895 km²) and the Aroostook Band of Micmac Trust Land (5.625 km²), all three in Aroostook County. The Census draws no tribal district on any of it. Ranked after the town, school district and ZIP layers and before the point layers, so the pieces are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -17373,6 +17375,121 @@ function initMaineExplorer() {
   });
 
 
+  /* ---------- 5d. Voting District — towns, and the wards of the places that vote by ward ----------
+   * Every town and city of the six counties the Census Bureau's 2020 voting
+   * districts cover (Androscoggin, Cumberland, Kennebec, Sagadahoc, Waldo and
+   * York), which are the only list of the Maine towns that vote by ward, with
+   * the wards or districts of Portland, Lewiston, Auburn, Brunswick and
+   * Westbrook drawn from each one's own map. Pre-built by
+   * me/scripts/build_me_voting_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/me-voting-districts.json, same-origin), so a click is answered
+   * in the browser and no point is sent anywhere. Saco, South Portland,
+   * Augusta, Waterville, Bath, Sanford and Belfast vote by ward and publish
+   * no current map of their wards this site can read, so their cards give the
+   * number of wards and say to ask the city clerk. The part of a drawn town
+   * its own map leaves out (mostly water) is a district of its own, whose
+   * card says the same. Beyond the six counties no source lists
+   * which towns vote by ward, so the layer stops at their lines.
+   * ---------- */
+  var loadMeVotingDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/me-voting-districts.json", {}, 2);
+  });
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting District",
+    emptyNote: "No voting district is drawn here. This map draws them only in Androscoggin, " +
+      "Cumberland, Kennebec, Sagadahoc, Waldo and York counties, the six counties the " +
+      "Census Bureau's 2020 voting districts cover, which are the only published list of " +
+      "the Maine towns that vote by ward. Most Maine towns vote as one district; the town " +
+      "clerk can say whether yours does.",
+    overlay: {
+      load: loadMeVotingDistricts,
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMeVotingDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return { seq: seq, label: text(p.label), town: text(p.town), county: text(p.county),
+          ward: text(p.ward), wards: typeof p.wards === "number" ? p.wards : null,
+          split: text(p.split), drawnFrom: text(p.drawnFrom), precincts: p.precincts === true,
+          ut: p.ut === true, beyond: text(p.beyond) };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.label || "Voting district",
+        note: result.ward ? result.town : (result.county ? result.county + " County" : null)
+      }));
+      var rows = [];
+      if (result.ward) {
+        rows.push({
+          label: "Voting district",
+          value: result.ward + ", one of " + result.town + "'s " + result.wards + " " +
+            (/^District/.test(result.ward) ? "districts" : "wards") +
+            ", drawn from " + (result.drawnFrom || "the town's own map") + "." +
+            (result.precincts ? " Portland also divides its districts into voting " +
+              "precincts, which no map the city publishes draws; the city clerk can say " +
+              "which precinct is yours." : "")
+        });
+      } else if (result.beyond) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This town") + " votes in " + result.beyond + ", and " +
+            (result.drawnFrom || "its own map") + " does not reach this point. The " +
+            "clerk can say which is yours."
+        });
+      } else if (result.ut) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This ground") + " is unorganized territory, with no town " +
+            "government of its own and no town election; this map does not say where its " +
+            "voters vote."
+        });
+      } else if (result.split) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This city") + " votes in " + result.split + " (the Census " +
+            "Bureau's 2020 voting districts), and this map does not draw them: no current " +
+            "map of them could be read. The city clerk can say which is yours."
+        });
+      } else {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This town") + " votes as one district: the Census " +
+            "Bureau's 2020 voting districts do not divide it."
+        });
+      }
+      rows.push({
+        label: "Where this comes from",
+        value: "Which towns vote by ward is read from the Census Bureau's 2020 voting " +
+          "districts, which the state drew for the 2020 census; the towns are the Census " +
+          "Bureau's town lines, and each ward is drawn from its city's or town's own map."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The lines are drawn here to within 4 metres. The town or city clerk can " +
+          "say which district an address is in."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "Find your town clerk",
+        url: "https://www.maine.gov/sos/elections-voting/find-a-municipal-clerk-or-registrar" };
+    }
+  });
+
+
   /* ---------- 6. School districts — all three of TIGER's tilings ----------
    * Measured 2026-11-12 against TIGERweb School/MapServer for STATE='23':
    * layer 0 (unified) 187 records and layer 2 (elementary) 74, which
@@ -19630,7 +19747,7 @@ function initMaineExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "me-senate", "me-house",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "municipality", "city-ward", "zip-code", "tribal-government",
+    "county", "municipality", "voting-precinct", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20156,12 +20273,12 @@ function initMaineExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
-    "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

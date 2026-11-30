@@ -4674,11 +4674,11 @@ function initMontanaExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "mt-judicial-district": "mtj", "mt-senate": "mts",
-    "county": "co", "mt-house": "mth", "school-district-secondary": "sh",
-    "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "county": "co", "conservation-district": "cvd", "mt-house": "mth",
+    "school-district-secondary": "sh", "school-district-unified": "su",
+    "school-district-elementary": "se", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4691,8 +4691,9 @@ function initMontanaExplorer() {
     "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
-    "police-station": ["police-station"], "fire-station": ["fire-station"],
-    "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
+    "conservation-district": ["conservation-district"], "police-station": ["police-station"],
+    "fire-station": ["fire-station"], "post-office": ["post-office"],
+    "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
   // reach of the fork's WIDEST layer, not the metro: a card that can name an
   // address outside METRO_BBOX needs that address to be geocodable, and a
@@ -4712,7 +4713,8 @@ function initMontanaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "mt-senate-districts.json", "mt-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json", "mt-precincts.json" ];
+    "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json",
+    "mt-conservation-districts.json", "mt-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11614,7 @@ function initMontanaExplorer() {
     "mt-judicial-district", // 22 judicial districts of whole counties, 17,311 km2 mean area, measured 2026-11-27 on the drawn file — larger on average than a Senate district, smaller than a congressional district
     "mt-senate",         // 50 Senate districts, each exactly two House districts
     "county",            // 56 counties, pre-built from TIGERweb; the instance's offline anchor layer
+    "conservation-district", // The 58 conservation districts on the Department of Natural Resources and Conservation's map, pre-built with the app: 6,488 km2 mean area (median 5,692, smallest 1,847, largest 14,667), measured 2026-11-30 on the drawn file, smaller on average than a county (6,801) and larger than a House district.
     "mt-house",          // 100 House districts, two in each Senate district
     "school-district-secondary", // 97 secondary districts, about 2,561 km2 of land on average, running the higher grades over the same ground as the elementary districts, drawn from a mirrored tile archive
     "school-district-unified", // 65 unified districts, about 1,978 km2 of land on average, drawn from a mirrored tile archive; with the 233 elementary districts they cover the state's land
@@ -17895,6 +17898,166 @@ function initMontanaExplorer() {
     }
   });
 
+  /* ---------- 7a3. Conservation District — the department's map and directory ----------
+   * Montana's 58 conservation districts, units of local government under the
+   * Conservation Districts Act (MCA Title 76, chapter 15). This is the
+   * "special districts the state's own law creates" level of the fleet's done
+   * standard (docs/DONE_STANDARD.md, entry 12).
+   *
+   * THE MAP is the Department of Natural Resources and Conservation's map of
+   * conservation districts (layer 2 of its CARDD_Administrative service),
+   * pre-built by mt/scripts/build_mt_conservation_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/mt-conservation-districts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. The map leaves
+   * some places in no district (measured 2026-11-30 with points sampled in
+   * each county and each Census place: about a third of Custer County,
+   * Yellowstone National Park, and all or much of 39 of the 126 incorporated
+   * cities and towns: Glasgow, Colstrip and seven others wholly, and the
+   * centres of the largest cities), and the empty card says so.
+   *
+   * THE BOARD is read from the department's Conservation District Directory
+   * (mt/scripts/build_mt_conservation_boards.py;
+   * data/app/mt-conservation-boards.json), keyed by the district's key on the
+   * map: each supervisor's name, the board office where the directory names
+   * one, and whether the directory calls the seat an urban one, which the
+   * cities and towns appoint. The directory's names are carried as printed and
+   * the card gives its date. Associate supervisors advise the board and are
+   * not carried.
+   * ---------- */
+  var loadMtConservationDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-conservation-districts.json", {}, 2);
+  });
+  var loadMtConservationBoards = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-conservation-boards.json", {}, 2);
+  });
+  var MT_CONSERVATION_DIRECTORY = "https://dnrc.mt.gov/_docs/conservation/CDBureau/" +
+    "cd-resource-documents/DNRC_Directory.pdf";
+  var MT_CONSERVATION_ROLE_ORDER = { "Chair": 0, "Co-Chair": 1, "Vice Chair": 2,
+    "Secretary-Treasurer": 3, "Secretary": 4, "Treasurer": 5 };
+
+  // officers first, in the order a board lists them, then the other
+  // supervisors in the order the directory gives them; a vacant seat last
+  function mtConservationSeats(board) {
+    var list = (board && board.members) ? board.members.slice() : [];
+    function rank(m) {
+      if (m.vacant) return 99;
+      var first = m.role ? String(m.role).split(", ")[0] : null;
+      return first && MT_CONSERVATION_ROLE_ORDER[first] != null ? MT_CONSERVATION_ROLE_ORDER[first] : 9;
+    }
+    var at = list.map(function (m, i) { return i; });
+    return at.sort(function (a, b) {
+      var d = rank(list[a]) - rank(list[b]);
+      return d !== 0 ? d : a - b;
+    }).map(function (i) { return list[i]; });
+  }
+
+  function mtMonthYear(iso) {
+    var months = ["January", "February", "March", "April", "May", "June", "July",
+      "August", "September", "October", "November", "December"];
+    var m = /^(\d{4})-(\d{2})/.exec(String(iso || ""));
+    return m ? months[parseInt(m[2], 10) - 1] + " " + m[1] : null;
+  }
+
+  registerLayer({
+    id: "conservation-district",
+    group: "geography",
+    label: "Conservation District",
+    emptyNote: "No conservation district covers this point on the Montana Department of " +
+      "Natural Resources and Conservation's map. The map leaves some places in no " +
+      "district: about a third of Custer County, Yellowstone National Park, and all or " +
+      "part of many cities and towns, among them Glasgow and Colstrip wholly and the " +
+      "centres of Billings, Missoula, Great Falls, Helena, Bozeman and Kalispell. The " +
+      "law allows a city to lie only partly inside a district. The conservation " +
+      "district office for your county can say whether this point is in one.",
+    overlay: {
+      load: loadMtConservationDistricts,
+      style: { color: "#556E14", weight: 1.5, fillColor: "#9DB54A", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return featureSetAt(loadMtConservationDistricts, point).then(function (geo) {
+        var feats = (geo && geo.features) ? geo.features : [];
+        var hits = [];
+        for (var i = 0; i < feats.length; i++) {
+          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+            hits.push(feats[i].properties || {});
+          }
+        }
+        if (!hits.length) return null;
+        // The boards are a separate file: if it cannot be read, the district
+        // still shows and the card says the board did not load.
+        var result = { seq: seq, districts: hits, boards: null };
+        return loadMtConservationBoards().then(function (boards) {
+          result.boards = boards || {};
+          return result;
+        }, function () { return result; });
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      var boards = result.boards;
+      result.districts.forEach(function (p) {
+        var key = p.key != null ? String(p.key) : null;
+        var board = boards && key && Object.prototype.hasOwnProperty.call(boards, key) ? boards[key] : null;
+        var dated = board ? mtMonthYear(board.dated) : null;
+        wrap.appendChild(renderBodyIntro({
+          title: board && board.name ? String(board.name) :
+            (p.label != null ? String(p.label) : "Conservation District")
+        }));
+        var rows = [];
+        if (board && board.members && board.members.length) {
+          wrap.appendChild(renderSectionLabel("Board of supervisors"));
+          wrap.appendChild(renderPersonRows(mtConservationSeats(board).map(function (m) {
+            var badge = m.role ? String(m.role) : null;
+            if (m.urban) badge = badge ? badge + ", urban supervisor" : "Urban supervisor";
+            return { name: m.vacant ? "Vacant" : String(m.name), badge: badge };
+          })));
+          rows.push({
+            label: "Where these names come from",
+            value: "The Montana Department of Natural Resources and Conservation's " +
+              "Conservation District Directory" + (dated ? ", dated " + dated : "") +
+              ", read " + String(board.read) + ". Each district writes its own page " +
+              "of the directory, and the names are shown as it prints them."
+          });
+        } else if (!boards) {
+          rows.push({
+            label: "Board",
+            value: "The list of supervisors did not load, so no one is named here. Try again."
+          });
+        } else {
+          rows.push({
+            label: "Board",
+            value: "Not named here. The department's Conservation District Directory " +
+              "gives no board for this district."
+          });
+        }
+        rows.push({
+          label: "How the board is chosen",
+          value: "Five supervisors elected at the general election for four-year terms. " +
+            "Where a city or town lies wholly inside the district, its governing body " +
+            "and those of any others appoint two more, the urban supervisors. A district " +
+            "may instead have seven elected supervisors. The other supervisors fill a " +
+            "vacancy in an elected seat until the next election (Montana Code Annotated " +
+            "76-15-311 and 76-15-312)."
+        });
+        rows.push({
+          label: "How exact this line is",
+          value: "The district's lines are drawn here to within 4 metres from the " +
+            "Department of Natural Resources and Conservation's map of conservation districts."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+      });
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "Conservation District Directory", url: MT_CONSERVATION_DIRECTORY };
+    }
+  });
+
   /* ---------- 7b. Judicial District — Montana's judicial districts, whole counties ----------
    * 22 judicial districts of whole counties, dissolved from this app's own
    * county
@@ -19912,7 +20075,11 @@ function initMontanaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "mt-senate", "mt-house", "mt-judicial-district",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward",
+    // The conservation district sits after the city, as Oklahoma's and
+    // Indiana's special districts do: a district on top of the governments a
+    // reader lives in.
+    "conservation-district", "voting-precinct", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20441,10 +20608,11 @@ function initMontanaExplorer() {
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
     "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
     "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
-    "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
-    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#556E14": "#9BBE4E", "#5E3A8C": "#B283F4",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
+    "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
+    "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

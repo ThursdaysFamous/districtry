@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "mo-senate", "mo-house", "mo-judicial-cir
 const EXPECT_DISTRICT = { "county": "Cole County", "us-house": "3", "mo-senate": "6", "mo-house": "60", "mo-judicial-circuit": "19th Judicial Circuit" };
 const NEGATIVE_POINT = "40.30000,-95.95000"; // Nemaha County, NEBRASKA, about 25 km from Missouri's outline and west of the Missouri River — outside Missouri and inside permalink_gate (maxLat 40.80, minLng -96.00), so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state and county layers name Nebraska and Nemaha County (STATE 31) here (control: the State Capitol returns Missouri and Cole County). THIS POINT WAS IN FRANKLIN COUNTY, KANSAS (38.6156, -95.2678) UNTIL KANSAS'S GO-LIVE (batch 3 of the state-level launch), which made the old point a routing case. NEBRASKA'S OUTLINE HAS COVERED THIS ONE SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Missouri and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Missouri";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MissouriExplorer";
@@ -87,9 +87,9 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inMissouri, so it hides in Nebraska; the
+// anchors take the honest "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 // Check 10's points: Christian's from its larger district's pole of
 // inaccessibility, Henry's the one check 9 uses.
 const CHRISTIAN_POINT = "36.95028,-93.04376";
@@ -1517,6 +1517,56 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+  // 13. VOTING PRECINCT, DRAWN COUNTY BY COUNTY (mo-precincts.json, since
+  //     2026-11-29):
+  //       - At a point in Greene County the card names the precinct the
+  //         shipped file puts there, by number, whose map it is (the sample
+  //         ballot map on the county's election website), the layer's date in
+  //         the engine's "layer" wording, and links the Secretary of State's
+  //         voter page.
+  //       - At a point in Cole County no precinct is drawn (no precinct map
+  //         was found), and the card says which counties the map draws.
+  {
+    const precincts = shipped("mo-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Greene's outline
+    // 12.8 km from its edge (211 m inside voting district 9B, where the
+    // sample ballot map's own layer also answers 9B), and inside Cole's 10.3 km
+    const GREENE = "37.20900,-93.29230";
+    const COLE = "38.50000,-92.28000";
+    const hits = propsAt(precincts, GREENE);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${GREENE}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Greene County names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "29077" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /sample ballot map on Greene County's election website/.test(text) &&
+        /This layer was last edited on/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("sos.mo.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${COLE}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Cole County is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, COLE).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Missouri's 114 counties and the City of St. Louis/.test(none.text || "") &&
+        /board of election commissioners/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

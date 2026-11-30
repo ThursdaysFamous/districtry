@@ -97,6 +97,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "vt-voting-districts.json",
+        "source_url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VT_Municipal_Voting_Districts_SP_v1/FeatureServer/0",
+        "note": "Vermont's municipal voting districts, every town and city and the wards of the six that have them, from the Vermont Center for Geographic Information's statewide layer (current as of June 2023), pre-built by vt/scripts/build_vt_voting_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in vt/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

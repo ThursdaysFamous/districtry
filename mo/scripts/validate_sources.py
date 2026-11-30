@@ -94,6 +94,78 @@ SOCRATA = []
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0",
+        "note": "The St. Louis County Board of Election Commissioners' layer of its precincts for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0",
+        "note": "Jackson County's layer of its precincts outside Kansas City, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22",
+        "note": "The Kansas City Board of Election Commissioners' layer of Kansas City's precincts in Jackson County, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9",
+        "note": "St. Charles County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0",
+        "note": "The City of St. Louis's layer of its 2024 precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1",
+        "note": "The voter district layer of the Sample Ballot Map that Greene County's election website links to, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0",
+        "note": "The Clay County Board of Election Commissioners' ballot styles for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Jefferson County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Jasper County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0",
+        "note": "Franklin County's layer of its precincts for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3",
+        "note": "Buchanan County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0",
+        "note": "Cape Girardeau County's layer of its voting districts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/4",

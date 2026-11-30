@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell), **School District** (89 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,169 precincts from the Secretary of State's statewide layer), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell), **School District** (89 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,169 precincts from the Secretary of State's statewide layer), **Conservation District** (`conservation-district`, the 47 soil and water conservation districts from the Secretary of State's map of special districts, naming the supervisors the 2023 and 2025 regular local elections chose), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -131,6 +131,41 @@ stops if the counts change. Pre-built by `nm/scripts/build_nm_precincts.py` thro
 gzipped), so a click is answered from the file; the card links the Secretary of State's where-to-vote page.
 The quarterly re-check is in `WATCH.md`.
 
+**THE CONSERVATION DISTRICT LAYER DRAWS ALL 47 DISTRICTS AND NAMES THE SUPERVISORS THE ELECTIONS CHOSE**
+(`conservation-district`, since 2026-11-30). The map is layer 20 of the Secretary of State's map of special
+districts (NMSOS_Special, kept by the Earth Data Analysis Center), pre-built by
+`nm/scripts/build_nm_conservation_districts.py` through `scripts/published_district_layers.py` at
+Douglas-Peucker 4 m (0.9 MB, 268 KB gzipped). Two districts come with their rings nested wrongly (Carrizozo's
+two pieces as holes of an empty shell; Upper Hondo's ring intersecting itself), which the app reads correctly and
+mapshaper does not, so the builder rebuilds every district from its own rings first (`repair=True`) and holds
+the rebuilt shape to the app's reading of the raw one. The map still says Edgewood for Central Tri-County
+(renamed 18 June 2024). It leaves much tribal land, parts of Otero, Sierra and Socorro counties and all or part
+of 23 towns (most of Alamogordo and Santa Fe) in no district, and neighbours overlap in slivers, where the card
+lists both (gap `nm-conservation-district-map-holes`). The supervisors are read by
+`nm/scripts/build_nm_conservation_supervisors.py` from the Secretary of State's official results of the 2023 and
+2025 regular local elections and their recounts: each board has five elected seats (three in one election, two
+in the next) and two the Soil and Water Conservation Commission appoints, who are in no result and never named.
+Where the two ballots did not carry three seats and then two, only the names the results settle are shown and
+the card says how many seats it leaves unnamed: 185 supervisors in 46 districts, all five in 26. The results'
+"UTE" board is not matched to Ute Creek without a source (gap `nm-conservation-district-supervisors`). Names
+are re-cased by `platinum_canvass.name_case`; nothing else about a candidate is read. Never fetch the
+Secretary of State's candidate portal lists: they print candidates' home addresses and personal contacts.
+
+**THE SPECIAL DISTRICT LAYER DRAWS THE MAP'S 31 OTHER ELECTED DISTRICTS AND NAMES WHAT THE RESULTS SETTLE**
+(`special-district`, since 2026-11-30). The map is 31 layers of the same NMSOS_Special service (four arroyo flood
+control districts, two conservancy districts, six special hospital districts, the Lower Rio Grande Public Water
+Works Authority, eleven water and sanitation districts, seven watershed districts), pre-built by
+`nm/scripts/build_nm_special_districts.py` through `scripts/published_district_layers.py` with
+`statewide_precincts.CountyLayers` as its fetcher, keyed by layer. The four boards elected by numbered district
+(Albuquerque Metropolitan Arroyo Flood Control 5, Artesia 5, Nor-Lea 5, the water works authority 7) are drawn by
+district, so the card marks the point's seat. The members are read by
+`nm/scripts/build_nm_special_district_boards.py` from the same results files, through the conservation builder's
+functions, with the Secretary of State's proclamation of the 2025 regular local election (a scanned PDF, read page
+by page as images) saying which seats were on that ballot: every 2025 winner, a 2023 winner only where that seat
+was not on the 2025 ballot, nobody elected earlier; 62 members of 24 boards. Every special district race in the
+results is listed by name in `RACES` or `NOT_DRAWN`, and the build stops on any other, so a new race is read by a
+person first (gap `nm-special-district-boards` holds what stays open).
+
 **THE COURT LAYER DRAWS NEW MEXICO'S 13 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`nm-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
 `state-counties.json` by `scripts/build_state_courts.py` from the Judicial Branch's Courts by
@@ -180,7 +215,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: New Mexico (`newmexico`) — https://districtry.com/nm/
 - Geocoders: address Photon (New Mexico-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, New Mexico-bounded, serial >=1s queue)
 - Ground truth: 35.68226,-105.93964 (New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County) → county Santa Fe County; us-house 3; nm-senate 25; nm-house 47; nm-judicial-district 1st Judicial District; voting-precinct Precinct 36. Negative point 31.25000,-108.60000 (Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
+- Layers: 17 registered (political 6, safety 2, schools 1, geography 8); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
 - Scheduled workflows: `update-nm-congress-roster.yml` (Wed 22:05 UTC); `update-nm-legislature-roster.yml` (Thu 22:05 UTC); `nm-validate-sources.yml` (2nd of month 22:05 UTC).
 - Source registry: `nm/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

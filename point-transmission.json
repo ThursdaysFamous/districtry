@@ -70,6 +70,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -780,6 +781,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -897,6 +899,7 @@
         "school-district-elementary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -955,6 +958,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "city-ward",
+        "conservation-district",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1159,6 +1163,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "city-ward",
+        "conservation-district",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1169,6 +1174,7 @@
         "police-station",
         "post-office",
         "school-district-unified",
+        "special-district",
         "tribal-government",
         "us-house",
         "voting-precinct",
@@ -1684,6 +1690,7 @@
         "school-district-secondary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "vt-house",
         "vt-senate",
         "zip-code"

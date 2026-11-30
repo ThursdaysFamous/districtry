@@ -287,6 +287,7 @@ python3 scripts/build_state_courts.py --check                        # the same 
 python3 nc/scripts/build_nc_court_districts.py --check              # North Carolina's superior and district court districts against the kept text of G.S. 7A-41 and 7A-133: the parse, the judge counts, each district's area from the county file and the 2010 pieces, the interior points, and a county file that has not moved
 python3 ar/scripts/build_ar_precincts.py --check                     # a statewide precinct layer: hash and per-county counts against its record, each county covered by its own precincts, the card's stated wording
 python3 ak/scripts/build_ak_precincts.py --check                     # the same for Alaska, grouped by House district
+python3 al/scripts/build_al_precincts.py --check                     # the same for Alabama, county by county
 python3 az/scripts/build_az_precincts.py --check                     # the same for Arizona, county by county
 python3 co/scripts/build_co_precincts.py --check                     # the same for Colorado, county by county
 python3 fl/scripts/build_fl_precincts.py --check                     # the same for Florida, county by county
@@ -296,6 +297,7 @@ python3 in/scripts/build_in_precincts.py --check                     # the same 
 python3 ky/scripts/build_ky_precincts.py --check                     # the same for Kentucky
 python3 la/scripts/build_la_precincts.py --check                     # the same for Louisiana
 python3 md/scripts/build_md_precincts.py --check                     # the same for Maryland, with its overlap counts and its water floors
+python3 mo/scripts/build_mo_precincts.py --check                     # the same for Missouri, county by county
 python3 mt/scripts/build_mt_precincts.py --check                     # the same for Montana, with its overlap counts and each precinct's own date
 python3 nc/scripts/build_nc_precincts.py --check                     # the same for North Carolina
 python3 nm/scripts/build_nm_precincts.py --check                     # the same for New Mexico, with its overlap counts and Sandoval's joined pieces
@@ -308,6 +310,8 @@ python3 ut/scripts/build_ut_precincts.py --check                     # the same 
 python3 va/scripts/build_va_precincts.py --check                     # the same for Virginia
 python3 wa/scripts/build_wa_precincts.py --check                     # the same for Washington, with its overlap counts and the strips it trims
 python3 wy/scripts/build_wy_precincts.py --check                     # the same for Wyoming, county by county
+python3 vt/scripts/build_vt_voting_districts.py --check              # Vermont's municipal voting districts against their record: every town once, the wards of the six places that have them, each county's coverage, the card's stated wording
+python3 me/scripts/build_me_voting_districts.py --check              # Maine's voting districts in six counties against their record: every populated block in one district, the card's stated wording
 python3 ar/scripts/build_ar_school_board_districts.py --check        # a published school board map: hash and per-board counts against its record, the builder's test points in the districts it names, the card's stated wording
 python3 in/scripts/build_in_school_board_districts.py --check        # the same for Indiana (Indianapolis Public Schools)
 python3 sc/scripts/build_sc_school_board_districts.py --check        # the same for South Carolina
@@ -321,6 +325,12 @@ python3 in/scripts/build_in_conservancy_directors.py --check         # Indiana's
 python3 ok/scripts/build_ok_conservation_districts.py --check        # Oklahoma's conservation districts against their record
 python3 ok/scripts/build_ok_conservation_offices.py --check          # Oklahoma's district offices: every district the map draws, an office, a telephone and a district e-mail address for each
 python3 ok/scripts/build_ok_conservation_directors.py --check        # Oklahoma's district boards from the districts' own sites: five directors each, only the districts SOURCES names, none skipped
+python3 mt/scripts/build_mt_conservation_districts.py --check        # Montana's conservation districts against their record, the coverage of each county, and the card's statement of which city centres the map leaves out
+python3 mt/scripts/build_mt_conservation_boards.py --check           # Montana's district boards against the directory PDF they were read from: 58 boards, every seat, no contact detail
+python3 nm/scripts/build_nm_conservation_districts.py --check        # New Mexico's conservation districts against their record, the coverage of each county, and the card's statement of which towns the map leaves out
+python3 nm/scripts/build_nm_conservation_supervisors.py --check      # New Mexico's elected supervisors against the election results they were read from: names the results settle, no one else
+python3 nm/scripts/build_nm_special_districts.py --check          # New Mexico's other elected special districts against their record: 31 districts, the four boards elected by district with every district once
+python3 nm/scripts/build_nm_special_district_boards.py --check    # their board members against the election results and the 2025 proclamation: only names the two settle, every special district race listed or refused
 python3 ar/scripts/build_ar_city_wards.py --check                    # Arkansas's city wards against their record and the card's stated wording
 python3 nc/scripts/build_nc_city_wards.py --check                    # a city ward layer from each city's own map: hash against the record, every map read from where the builder now reads it
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma

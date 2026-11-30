@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **372 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 327 are links.
+makes from a link a reader clicks. Of **379 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 334 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -170,7 +170,7 @@ prose.
 | ar | 0 | 18 |
 | ms | 0 | 17 |
 | la | 0 | 17 |
-| mo | 0 | 15 |
+| mo | 0 | 16 |
 | va | 0 | 17 |
 | wv | 0 | 13 |
 | ga | 0 | 16 |
@@ -186,23 +186,23 @@ prose.
 | ma | 0 | 13 |
 | co | 0 | 15 |
 | md | 0 | 14 |
-| al | 0 | 14 |
+| al | 0 | 15 |
 | or | 0 | 16 |
 | ct | 0 | 13 |
 | ut | 0 | 15 |
 | ks | 0 | 14 |
-| nm | 0 | 15 |
+| nm | 0 | 17 |
 | ne | 0 | 13 |
 | id | 0 | 15 |
 | hi | 0 | 10 |
-| me | 0 | 14 |
-| mt | 0 | 17 |
+| me | 0 | 15 |
+| mt | 0 | 18 |
 | ri | 0 | 13 |
 | de | 0 | 11 |
 | sd | 0 | 14 |
 | nd | 0 | 15 |
 | ak | 0 | 14 |
-| vt | 0 | 13 |
+| vt | 0 | 14 |
 | wy | 0 | 16 |
 
 ### Where each layer's shapes come from
@@ -518,7 +518,7 @@ measured until the next run describes it.
 | ar | 28 | 21 | 0 |
 | ms | 41 | 25 | 0 |
 | la | 28 | 25 | 0 |
-| mo | 38 | 19 | 0 |
+| mo | 50 | 20 | 0 |
 | va | 23 | 20 | 0 |
 | wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
@@ -534,27 +534,27 @@ measured until the next run describes it.
 | ma | 18 | 12 | 0 |
 | co | 56 | 17 | 0 |
 | md | 25 | 16 | 0 |
-| al | 32 | 17 | 0 |
+| al | 43 | 18 | 0 |
 | or | 36 | 16 | 0 |
 | ct | 18 | 12 | 0 |
 | ut | 36 | 18 | 0 |
 | ks | 25 | 17 | 0 |
-| nm | 27 | 18 | 0 |
+| nm | 31 | 22 | 0 |
 | ne | 21 | 15 | 0 |
 | id | 21 | 17 | 0 |
 | hi | 15 | 11 | 0 |
-| me | 20 | 14 | 0 |
-| mt | 24 | 17 | 0 |
+| me | 24 | 15 | 0 |
+| mt | 26 | 19 | 0 |
 | ri | 18 | 12 | 0 |
 | de | 16 | 11 | 0 |
 | sd | 20 | 17 | 0 |
 | nd | 20 | 16 | 0 |
 | ak | 18 | 16 | 0 |
-| vt | 20 | 14 | 0 |
+| vt | 21 | 15 | 0 |
 | wy | 31 | 17 | 0 |
-| **total** | **1573** | **1641** | **12** |
+| **total** | **1607** | **1651** | **12** |
 
-**358 distinct source hosts** across the six manifests. Each instance's
+**362 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check
