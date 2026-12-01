@@ -112,7 +112,7 @@ class Spec(object):
                  interval="4", pace=0.0, page=None, where="1=1",
                  measure_field=None, skipped_records=0, multipart_records=0,
                  part_latest=(), required=None, extra_check=None, card_claims=(),
-                 inside=(), outside=()):
+                 inside=(), outside=(), engine_block=None, repair=False, fetcher=None):
         self.tag = tag
         self.label = label
         self.layer = layer.rstrip("/")
@@ -143,10 +143,22 @@ class Spec(object):
         # geometry, so a check that needs the shapes must skip itself there.
         self.extra_check = extra_check
         self.card_claims = tuple(card_claims)
+        # the engine block whose composed fence also carries the card's
+        # sentences, for a card drawn by a shared engine block
+        self.engine_block = engine_block
         # (lng, lat, key, why): the point must fall in the district with that key
         self.inside = tuple(inside)
         # (lng, lat, why): the point must fall in no district at all
         self.outside = tuple(outside)
+        # rebuild each district from its own rings the way the app reads them
+        # (even-odd within a polygon, any polygon of several) before
+        # simplifying, for a layer whose export nests rings wrongly; mapshaper
+        # reads nesting literally and would drop or invert the area
+        self.repair = repair
+        # a layer assembled from several maps supplies fetcher(spec, geometry)
+        # -> (records, meta), records shaped as statewide_precincts.fetch
+        # returns them; sp.fetch calls it in place of reading `layer`
+        self.fetcher = fetcher
         if measure_field and measure_field not in out_fields.split(","):
             self.out_fields = out_fields + "," + measure_field
         self.instance = os.path.join(REPO_ROOT, tag)
@@ -199,12 +211,18 @@ def normalise(spec, records, with_geometry=True):
                 if values:
                     prior["properties"][field] = max(values)
             if with_geometry:
+                part = rec["geometry"]
+                if spec.repair:
+                    part = repaired(spec, out["key"], part)
                 prior["geometry"] = {
                     "type": "MultiPolygon",
-                    "coordinates": sp._polygons(prior["geometry"]) + sp._polygons(rec["geometry"])}
+                    "coordinates": sp._polygons(prior["geometry"]) + sp._polygons(part)}
             parts += 1
             continue
-        feat = {"type": "Feature", "properties": out, "geometry": rec.get("geometry")}
+        geom = rec.get("geometry")
+        if with_geometry and spec.repair:
+            geom = repaired(spec, out["key"], geom)
+        feat = {"type": "Feature", "properties": out, "geometry": geom}
         by_key[out["key"]] = feat
         feats.append(feat)
     if skipped != spec.skipped_records:
@@ -215,6 +233,24 @@ def normalise(spec, records, with_geometry=True):
              "declares %d. Read the layer before changing the declaration"
              % (parts, spec.multipart_records))
     return feats
+
+
+REPAIR_SAMPLES = 400
+
+
+def repaired(spec, key, geom):
+    """The district's rings rebuilt as valid polygons, held to answering every
+    sampled point inside its extent exactly as the app answers it on the raw
+    rings."""
+    fixed = sp._union_polygons(sp._polygons(geom))
+    bb = sp.bbox(geom)
+    rng = random.Random(key)
+    for _ in range(REPAIR_SAMPLES):
+        pt = (rng.uniform(bb[0], bb[2]), rng.uniform(bb[1], bb[3]))
+        if sp.point_in_geometry(pt, geom) != sp.point_in_geometry(pt, fixed):
+            fail(spec, "district %s: rebuilding its rings changed whether %r is inside it"
+                 % (key, pt))
+    return fixed
 
 
 def per_group(spec, feats):
@@ -402,7 +438,7 @@ def run_check(spec):
         problems.append("the shipped file's districts per %s differ from the record"
                         % spec.group_nouns[0])
     problems += check_points(spec, feats)
-    problems += sp.check_card(spec, spec.card_noun)
+    problems += sp.check_card(spec, spec.card_noun, spec.engine_block)
     if problems:
         for p in problems:
             print("%s --check: FAIL: %s" % (spec.label, p))
@@ -444,7 +480,7 @@ def run_watch(spec):
 
 
 def run_build(spec, source_path=None, save_source=None):
-    stale = sp.check_card(spec, spec.card_noun)
+    stale = sp.check_card(spec, spec.card_noun, spec.engine_block)
     if stale:
         fail(spec, "; ".join(stale) + " — change the card before building, so the file "
              "and what the card says about it ship together")

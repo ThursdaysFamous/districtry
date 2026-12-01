@@ -1,0 +1,25 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.sierravistaaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer, the paragraphs on the form of government and strategic plans and the members' committee duties left out; notes in square brackets are this project's, not the page's.
+
+https://www.sierravistaaz.gov/government/city-council
+
+The Sierra Vista City Council is comprised of a Mayor and six Council members who are elected at large to staggered four-year terms. Elections are strictly non-partisan.
+
+Mayor Clea McCaa was elected as Mayor in November 2022 to a four-year term.
+
+Vice Mayor Carolyn Flowers was re-elected to Council in November 2022 and was appointed as Vice Mayor in January 2023.
+
+Council Member Faye Jackson was elected in November 2024 to a four-year term.
+
+Council Member Ken Kilmurray was appointed in July 2025 to fill the remainder of David Jones' term on the Sierra Vista City Council, which ends on December 31, 2026.
+
+Council Member Brian Miers was appointed in June 2025 to fill a vacant City Council seat until December 31, 2026.
+
+Council Member Angelica Landry was first elected to Council in November 2020 and was elected for second term in November 2024.
+
+Council Member Mark Rodriguez was elected to the Council in November 2022 to a four-year term.
+
+Email the Council
+
+Send an email to the Mayor and the entire council group, or to individual members by clicking on their name above.
+
+[The page's text prints no e-mail address; the links behind the names were not read.]

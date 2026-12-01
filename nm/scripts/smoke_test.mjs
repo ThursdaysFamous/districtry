@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "35.68226,-105.93964"; // New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County
-const OFFLINE = ["county", "us-house", "nm-senate", "nm-house"];
-const EXPECT_DISTRICT = { "county": "Santa Fe County", "us-house": "3", "nm-senate": "25", "nm-house": "47" };
+const OFFLINE = ["county", "us-house", "nm-senate", "nm-house", "nm-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Santa Fe County", "us-house": "3", "nm-senate": "25", "nm-house": "47", "nm-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 36" };
 const NEGATIVE_POINT = "31.25000,-108.60000"; // Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry New Mexico";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NewMexicoExplorer";
@@ -843,13 +843,15 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3570500", NAME: "Santa Fe city", BASENAME: "Santa Fe", STATE: "35", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Santa Fe city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Santa Fe city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Councilor, District 1/, /How the seats are elected/, /elected by the whole city/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
@@ -876,7 +878,8 @@ try {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3599999", NAME: "Nowhere borough", BASENAME: "Nowhere", STATE: "35", LSADC: "21", FUNCSTAT: "A" },
-        want: [/Nowhere borough/],
+        want: [/Nowhere borough/, /Not named here/,
+          /Albuquerque, Las Cruces, Rio Rancho, Santa Fe,\s+Roswell, Farmington, Hobbs, Clovis, Carlsbad and Alamogordo/],
         reject: [/local government over this point/]
       },
       {
@@ -885,6 +888,27 @@ try {
         props: { GEOID: "3502370", NAME: "Santa Fe Public Schools", STATE: "35", LOGRADE: "PK", HIGRADE: "12" },
         want: [/Santa Fe Public Schools/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3504992820", NAME: "Santa Fe CCD", BASENAME: "Santa Fe", STATE: "35", COUNTY: "049", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Santa Fe/, /Santa Fe County/, /no one is elected from it/, /no township governments/, /outside a city, town or village the county governs/],
+        reject: [/Santa Fe CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3504992820", NAME: "Santa Fe CCD", BASENAME: "Santa Fe", STATE: "35", COUNTY: "049", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Santa Fe/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3504992820", NAME: "Santa Fe CCD", BASENAME: "Santa Fe", STATE: "35", COUNTY: "049", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Santa Fe/, /Santa Fe County/],
+        reject: [/Government/]
       }
     ];
 
@@ -966,6 +990,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Santa Fe CCD, Santa Fe County
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Santa Fe/, /Santa Fe County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1168,6 +1216,116 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("37 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND THE DISTRICTS OR WARDS OF EIGHT OF THEM ARE DRAWN
+  //     (nm-city-councils.json and nm-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each district point is
+  //     800 m or more inside its district on the map it is drawn from
+  //     (city_ward_maps --check holds it there).
+  //       - The City card at the Capitol, in Santa Fe, names the mayor and all
+  //         8 councilors and says the City Council District layer draws the
+  //         city's districts; in Albuquerque it names all 10; in Las Cruces it
+  //         names all 7, says the page was read once by hand and that this app
+  //         does not draw the city's districts yet; in Farmington it names
+  //         all 5 and says the same of its districts.
+  //       - The district card in each of the eight drawn cities names the
+  //         district's own members alone (one, or two where the city elects
+  //         two per district) and says the whole city elects the mayor; in
+  //         Rio Rancho's District 2, which the city's page shows vacant, it
+  //         says the seat is vacant.
+  //       - In South Valley, which no city governs, no district is drawn, and
+  //         the card says which cities it draws.
+  {
+    const wards = shipped("nm-city-wards.json");
+    const councils = shipped("nm-city-councils.json");
+    const ALBUQUERQUE = "35.12620,-106.71228";
+    const RIO_RANCHO = "35.30323,-106.69890";
+    const SANTA_FE = "35.62171,-106.06461";
+    const ROSWELL = "33.36756,-104.53993";
+    const HOBBS = "32.75937,-103.21242";
+    const CLOVIS = "34.51934,-103.16534";
+    const CARLSBAD = "32.43319,-104.26821";
+    const ALAMOGORDO = "32.89764,-105.92616";
+    const LAS_CRUCES = "32.32644,-106.78970";
+    const FARMINGTON = "36.75383,-108.18053";
+    const SOUTH_VALLEY = "35.00862,-106.68222";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "3570500", word: "Santa Fe city", count: 9,
+        want: [/City Council District layer draws Santa Fe's districts/, /Councilor, District 1/,
+          /elected by District 1/, /elected by the whole city/], reject: [/read once by hand/] },
+      { point: ALBUQUERQUE, geoid: "3502000", word: "Albuquerque city", count: 10,
+        want: [/City Council District layer draws Albuquerque's districts/, /Councilor, District 9/],
+        reject: [/read once by hand/] },
+      { point: LAS_CRUCES, geoid: "3539380", word: "Las Cruces city", count: 7,
+        want: [/read once by hand in a web browser/, /does not draw Las Cruces's districts yet/],
+        reject: [/City Council District layer draws/] },
+      { point: FARMINGTON, geoid: "3525800", word: "Farmington city", count: 5,
+        want: [/does not draw Farmington's districts yet/],
+        reject: [/read once by hand/, /City Council District layer draws/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: ALBUQUERQUE, geoid: "3502000", label: "District 1", word: "Albuquerque", members: 1 },
+      { point: RIO_RANCHO, geoid: "3563460", label: "District 2", word: "Rio Rancho", members: 1, vacant: true },
+      { point: SANTA_FE, geoid: "3570500", label: "District 3", word: "Santa Fe", members: 2 },
+      { point: ROSWELL, geoid: "3564930", label: "Ward 4", word: "Roswell", members: 2 },
+      { point: HOBBS, geoid: "3532520", label: "District 5", word: "Hobbs", members: 1 },
+      { point: CLOVIS, geoid: "3516420", label: "District 1", word: "Clovis", members: 2 },
+      { point: CARLSBAD, geoid: "3512150", label: "District 2", word: "Carlsbad", members: 2 },
+      { point: ALAMOGORDO, geoid: "3501780", label: "District 3", word: "Alamogordo", members: 1 }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const vacant = mine.filter((s) => s.vacant).length;
+      const others = rec.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own ${c.members === 1 ? "member" : "members"} alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === c.members && vacant === (c.vacant ? 1 : 0) &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          (!c.vacant || /Vacant[\s\S]*own page shows this seat as vacant/.test(text)) &&
+          /Elected by the whole city\s*The mayor\./.test(text) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} vacant=${vacant} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${SOUTH_VALLEY}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in South Valley is in no drawn district, and the card says which cities it draws",
+      propsAt(wards, SOUTH_VALLEY).length === 0 && propsAt(wards, LAS_CRUCES).length === 0 &&
+        propsAt(wards, FARMINGTON).length === 0 && !none.error &&
+        /not in a council district this map draws/.test(none.text || "") &&
+        /Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and\s+Alamogordo and the wards of Roswell/.test(none.text || "") &&
+        /Las Cruces and Farmington\s+included/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

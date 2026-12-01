@@ -1,0 +1,11 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://www.lascruces.gov/government/city-council/ (the address it settled on: https://lascruces.gov/government/city-council/).
+The city's site answers this project's reader with HTTP 403, robots.txt included (measured 2026-11-28), so the page was read once by hand and this excerpt keeps the names as the page printed them.
+
+City Council
+Eric Enriquez, Mayor
+Cassie McClure, Council District 1
+Bill Mattiace, Council District 2
+Michael Harris, Council District 3
+Johana Bencomo, Council District 4
+Becky Corran, Council District 5
+John Munoz, Council District 6

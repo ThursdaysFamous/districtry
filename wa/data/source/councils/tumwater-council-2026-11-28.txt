@@ -1,0 +1,37 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.ci.tumwater.wa.us answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.ci.tumwater.wa.us/government/mayor-city-council
+
+Leatta Dahlhoff
+Mayor, biography
+Appointed 2018, Elected 2020, 2024, 2025 Elected Mayor 2026 Email: LDahlhoff@ci.tumwater.wa.us
+
+Brandon Weedon
+Appointed 2026 Email: Council Position No. 1, biography BWeedon@ci.tumwater.wa.us
+
+Angela Jefferson
+Council Position No. 2, biography
+Appointed March 2021 Elected 2021, 2024 Email: AJefferson@ci.tumwater.wa.us
+
+Joan Cathey
+Council Position No. 3, biography
+Elected 2008, 2012, 2016, 2020, 2024 Email: JCathey@ci.tumwater.wa.us
+
+Eileen Swarthout
+Council Position No. 4 biography
+Appointed 2014 Elected 2015, 2018, 2022, 2026 Email: ESwarthout@ci.tumwater.wa.us [mail link: eswarthout@ci.tumwater.wa.us]
+
+Meghan Sullivan
+Council Position No. 5 biography
+Elected 2026 Email: MSullivan@ci.tumwater.wa.us
+
+Peter Agabi
+Council Position No. 6 biography
+Elected 2022, 2026 Email: PAgabi@ci.tumwater.wa.us
+
+Kelly Von Holtz
+Council position 7, Mayor Pro Tem, biography
+Elected 2024 Email: email Councilmember Von Holtz [mail link: KVonHoltz@ci.tumwater.wa.us]
+
+Contact the mayor or city councilmembers
+Tumwater City Councilmembers do not have offices at City Hall. You may email the mayor, council, and ... Send an email to Tumwater City Council [mail link: Council@ci.tumwater.wa.us]

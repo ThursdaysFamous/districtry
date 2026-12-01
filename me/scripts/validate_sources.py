@@ -150,6 +150,42 @@ PROVENANCE = [
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 16 counties by me/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
     },
+    {
+        "layer": "city-ward",
+        "app_file": "me-city-wards.json",
+        "source_url": "https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112?f=json",
+        "note": "Portland's 5 council districts from the City of Portland's own map server (asked for JSON, because the server answers 403 to its HTML services page, measured 2026-11-28), pre-built by me/scripts/build_me_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from me/data/source/me-city-council-seats.json; the quarterly --watch row in me/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and me/scripts/build_me_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "me-city-wards.json",
+        "source_url": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0",
+        "note": "Lewiston's 7 wards from the City of Lewiston's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "me-voting-districts.json",
+        "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1",
+        "note": "The towns of the six counties the Census Bureau's 2020 voting districts cover, from TIGERweb's county subdivisions, with the wards of Portland, Lewiston, Auburn, Brunswick and Westbrook from each one's own map, pre-built by me/scripts/build_me_voting_districts.py through scripts/published_district_layers.py, whose --watch reads every map again and compares the fingerprint recorded when the shipped file was built (quarterly row in me/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "me-voting-districts.json",
+        "source_url": "https://services1.arcgis.com/4nU7cbKqLfftauX2/arcgis/rest/services/ElectedOfficials/FeatureServer/6",
+        "note": "Auburn's 5 wards from the City of Auburn's own ArcGIS Online account, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "me-voting-districts.json",
+        "source_url": "https://services8.arcgis.com/WTosIGSFx8SISAaB/arcgis/rest/services/Brunswick_Council_Voting_Districts/FeatureServer/0",
+        "note": "Brunswick's 7 council and voting districts from the Town of Brunswick's own ArcGIS Online account, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "me-voting-districts.json",
+        "source_url": "https://services5.arcgis.com/Cxl8RQ4PEBjdRbtW/arcgis/rest/services/Voting/FeatureServer/177",
+        "note": "Westbrook's 5 wards from the City of Westbrook's own ArcGIS Online account, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Maine's envelope, as index.html writes it for the ZIP layer

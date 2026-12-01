@@ -1,0 +1,5652 @@
+{
+ "1200950": {
+  "body": "City Commission",
+  "how": "The city's page: \"Commissioners are elected at large for two-year terms and the mayor is elected at large for a three-year term.\"",
+  "name": "Altamonte Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "ddouglas@altamonte.org",
+    "name": "Dominique Douglas",
+    "phone": "(407) 571-8970",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.altamonte.org/352/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "jturney@altamonte.org",
+    "name": "Jim Turney",
+    "phone": "(407) 571-8981",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.altamonte.org/352/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "bsrodes@altamonte.org",
+    "name": "Brody Srodes",
+    "phone": "(407) 571-8972",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.altamonte.org/352/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "sreece@altamonte.org",
+    "name": "Sarah Reece",
+    "phone": "(407) 571-8983",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.altamonte.org/352/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "esoto@altamonte.org",
+    "name": "Eric Soto",
+    "phone": "(407) 571-8974",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.altamonte.org/352/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1201700": {
+  "body": "City Commission",
+  "how": "The city's page: \"The City of Apopka has five elected officials that include the Mayor and four Commissioners who are elected at large by the registered electors of the City.\"",
+  "name": "Apopka",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nnesta@apopka.net",
+    "name": "Nick Nesta",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.apopka.gov/193/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "sruth@apopka.net",
+    "name": "Sam Ruth",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.apopka.gov/193/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "dvelazquez@apopka.net",
+    "name": "Diane Velazquez",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.apopka.gov/193/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "nlanderson@apopka.net",
+    "name": "Nadia L. Anderson",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.apopka.gov/193/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "ybaron@apopka.net",
+    "name": "Yesenia “Jesi” Baron",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.apopka.gov/193/City-Commission"
+   }
+  ]
+ },
+ "1202681": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by seat number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Aventura",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Howard S. Weinberg",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "gblachman@cityofaventura.com",
+    "name": "Gustavo Blachman",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "corlinsky@cityofaventura.com",
+    "name": "Cindy Orlinsky",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "cain@cityofaventura.com",
+    "name": "Clifford B. Ain",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "pkruss@cityofaventura.com",
+    "name": "Paul A. Kruss",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "rfriedland@cityofaventura.com",
+    "name": "Rachel S. Friedland",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Amit Bloom",
+    "role": "Commissioner",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.cityofaventura.com/200/City-Commission"
+   }
+  ]
+ },
+ "1207300": {
+  "body": "City Council",
+  "how": "The city's page: \"The City of Boca Raton is governed by a five member City Council elected at-large to designated seats on a non-partisan basis.\"",
+  "name": "Boca Raton",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Andy Thomson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.myboca.us/772/Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Michelle Grau",
+    "role": "Council member",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.myboca.us/769/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Stacy Sipple",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.myboca.us/769/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jon Pearlman",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.myboca.us/769/City-Council"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.myboca.us/769/City-Council",
+    "unnamed": "The city's page names three of its four council members."
+   }
+  ]
+ },
+ "1207525": {
+  "body": "City Council",
+  "how": "The city charter (section 13): \"One council member shall be nominated and elected by the voters in each of the six council districts\", and the mayor is elected at large.",
+  "name": "Bonita Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mike.gibson@cityofbonitasprings.org",
+    "name": "Mike Gibson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/mayor"
+   },
+   {
+    "byWard": true,
+    "email": "jamie.bogacz@cityofbonitasprings.org",
+    "name": "Jamie Bogacz",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jesse.purdon@cityofbonitasprings.org",
+    "name": "Jesse Purdon",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "ruth.condit@cityofbonitasprings.org",
+    "name": "Ruth Condit",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "chris.corrie@cityofbonitasprings.org",
+    "name": "Chris Corrie",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_4",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "james.anderst@cityofbonitasprings.org",
+    "name": "James Anderst",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_5",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "jim.fitzpatrick@cityofbonitasprings.org",
+    "name": "Jim Fitzpatrick",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofbonitasprings.org/government/mayor___council/district_6",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1207875": {
+  "body": "City Commission",
+  "how": "The city charter, section 3: \"Voters shall vote for only one (1) candidate in each election district in which the voter resides, and one (1) candidate for Mayor.\"",
+  "name": "Boynton Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "sheltonr@bbfl.us",
+    "name": "Rebecca Shelton",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.boynton-beach.org/174/City-Commission"
+   },
+   {
+    "byWard": true,
+    "email": "cruza@bbfl.us",
+    "name": "Angela Cruz",
+    "role": "Commissioner",
+    "seat": "District I",
+    "sourceUrl": "https://www.boynton-beach.org/174/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mccraym@bbfl.us",
+    "name": "Mack McCray",
+    "role": "Commissioner",
+    "seat": "District II",
+    "sourceUrl": "https://www.boynton-beach.org/174/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "turkint@bbfl.us",
+    "name": "Thomas Turkin",
+    "role": "Commissioner",
+    "seat": "District III",
+    "sourceUrl": "https://www.boynton-beach.org/174/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kelleya@bbfl.us",
+    "name": "Aimee Kelley",
+    "role": "Commissioner",
+    "seat": "District IV",
+    "sourceUrl": "https://www.boynton-beach.org/174/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1207950": {
+  "body": "City Council",
+  "how": "The city charter: one council member is elected from each of five wards, and \"The Mayor and all Council Members shall be elected by the City at large.\"",
+  "name": "Bradenton",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Gene Brown",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   },
+   {
+    "byWard": false,
+    "name": "Jayne Kocher",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   },
+   {
+    "byWard": false,
+    "name": "Marianne Barnebey",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   },
+   {
+    "byWard": false,
+    "name": "Kemp Schuessler",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   },
+   {
+    "byWard": false,
+    "name": "Lisa Gonzalez Moore",
+    "role": "Council member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   },
+   {
+    "byWard": false,
+    "name": "Pam Coachman",
+    "role": "Council member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://cityofbradenton.com/council"
+   }
+  ]
+ },
+ "1210275": {
+  "body": "City Council",
+  "how": "The city's page: \"Council members qualify in their respective districts but are elected at large.\" The mayor is elected by the whole city.",
+  "name": "Cape Coral",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rerickson@capecoral.gov",
+    "name": "Rick Erickson",
+    "phone": "239-574-0436",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "dnewton@capecoral.gov",
+    "name": "Dave Newton",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "llehmann@capecoral.gov",
+    "name": "Laurie Lehmann",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "ddonnell@capecoral.gov",
+    "name": "Dr. Derrick Donnell",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "jnelson-lastra@capecoral.gov",
+    "name": "Jennifer Nelson-Lastra",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "email": "jkilraine@capecoral.gov",
+    "name": "Joe Kilraine",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "email": "awarren@capecoral.gov",
+    "name": "Annette Warren",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "6"
+   },
+   {
+    "byWard": false,
+    "email": "rkaduk@capecoral.gov",
+    "name": "Rachel Kaduk",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.capecoral.gov/government/city_council/index.php",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1211050": {
+  "body": "City Commission",
+  "how": "The city's page: \"All members of the City Commission, including the Mayor/Commissioner, serve at large, meaning they represent the entire City and not specific districts or neighborhoods.\"",
+  "name": "Casselberry",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anthony Aramendia",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.casselberry.org/114/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Nancy Divita",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.casselberry.org/114/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Mark Busch",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.casselberry.org/114/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Thomas E. Kirk",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.casselberry.org/114/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "David Henson",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.casselberry.org/114/City-Commission"
+   }
+  ]
+ },
+ "1212875": {
+  "body": "City Council",
+  "how": "The city's page of questions about the council: \"Members of the City Council are elected at large and elections are nonpartisan.\"",
+  "name": "Clearwater",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "bruce.rector@myclearwater.com",
+    "name": "Bruce Rector",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ryan.cotton@myclearwater.com",
+    "name": "Ryan Cotton",
+    "role": "Councilmember",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "michael.mannino@myclearwater.com",
+    "name": "Mike Mannino",
+    "role": "Councilmember",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jared.leone@myclearwater.com",
+    "name": "Jared Leone",
+    "role": "Councilmember",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "sam.wilson@myclearwater.com",
+    "name": "Sam Wilson",
+    "role": "Councilmember",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council"
+   }
+  ]
+ },
+ "1212925": {
+  "body": "City Council",
+  "how": "The city's page names its council members by seat number, not by district, so every member is shown for every address in the city.",
+  "name": "Clermont",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "astrange@clermontfl.org",
+    "name": "Alison Strange",
+    "role": "Council member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.clermontfl.gov/160/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bbain@clermontfl.org",
+    "name": "Bryan Bain",
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.clermontfl.gov/160/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "tmurry@clermontfl.org",
+    "name": "Tim Murry",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.clermontfl.gov/160/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "cmyers@clermontfl.org",
+    "name": "Chandra Myers",
+    "role": "Council member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.clermontfl.gov/160/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "wpetersen@clermontfl.org",
+    "name": "William Petersen",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.clermontfl.gov/160/City-Council"
+   }
+  ]
+ },
+ "1213275": {
+  "body": "City Commission",
+  "how": "The city's page: \"Although each Commissioner represents a specific district within the City, they are elected at large.\"",
+  "name": "Coconut Creek",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jwasserman@coconutcreek.gov",
+    "name": "Jeffrey R. Wasserman",
+    "phone": "954-956-1404",
+    "role": "Commissioner",
+    "seat": "District A",
+    "sourceUrl": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+    "ward": "A"
+   },
+   {
+    "byWard": false,
+    "email": "jrailey@coconutcreek.gov",
+    "name": "Jacqueline M. Railey",
+    "phone": "954-956-1402",
+    "role": "Commissioner",
+    "seat": "District B",
+    "sourceUrl": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+    "ward": "B"
+   },
+   {
+    "byWard": false,
+    "email": "swelch@coconutcreek.gov",
+    "name": "Sandra L. Welch",
+    "phone": "954-956-1401",
+    "role": "Commissioner",
+    "seat": "District C",
+    "sourceUrl": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+    "ward": "C"
+   },
+   {
+    "byWard": false,
+    "email": "jbrodie@coconutcreek.gov",
+    "name": "John A. Brodie",
+    "phone": "954-956-1405",
+    "role": "Commissioner",
+    "seat": "District D",
+    "sourceUrl": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+    "ward": "D"
+   },
+   {
+    "byWard": false,
+    "email": "jrydell@coconutcreek.gov",
+    "name": "Joshua Rydell",
+    "phone": "954-956-1403",
+    "role": "Commissioner",
+    "seat": "District E",
+    "sourceUrl": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+    "ward": "E"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1214125": {
+  "body": "City Commission",
+  "how": "The city's page: \"Each member of the City Commission is elected at-large and serves a four-year term\".",
+  "name": "Cooper City",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "James Curran",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.coopercity.gov/page/city-commission-contact-us/"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan C. Shrouder",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coopercity.gov/page/city-commission-contact-us/"
+   },
+   {
+    "byWard": false,
+    "name": "Lisa Mallozzi",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coopercity.gov/page/city-commission-contact-us/"
+   },
+   {
+    "byWard": false,
+    "name": "Jeremy Katzman",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coopercity.gov/page/city-commission-contact-us/"
+   },
+   {
+    "byWard": false,
+    "name": "Jason Smith",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coopercity.gov/page/city-commission-contact-us/"
+   }
+  ]
+ },
+ "1214250": {
+  "body": "City Commission",
+  "how": "The city's page: the commissioners and the mayor are chosen in \"city-wide elections\".",
+  "name": "Coral Gables",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "vlago@coralgables.com",
+    "name": "Vince C. Lago",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.coralgables.com/department/city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "randerson@coralgables.com",
+    "name": "Rhonda Anderson",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.coralgables.com/department/city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "mcastro@coralgables.com",
+    "name": "Melissa Castro",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralgables.com/department/city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "ariel@coralgables.com",
+    "name": "Ariel Fernandez",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralgables.com/department/city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "rlara@coralgables.com",
+    "name": "Richard D. Lara",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralgables.com/department/city-commission"
+   }
+  ]
+ },
+ "1214400": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Coral Springs City Commission consists of five (5) members elected at large by the residents of Coral Springs.\"",
+  "name": "Coral Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Scott J. Brook",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.coralsprings.gov/Government/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Shawn Cerra",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralsprings.gov/Government/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "William \"Bill\" Capplis",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralsprings.gov/Government/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Jennifer Levi",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralsprings.gov/Government/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Joseph McHugh",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.coralsprings.gov/Government/City-Commission"
+   }
+  ]
+ },
+ "1215475": {
+  "body": "City Council",
+  "how": "The city charter: \"All council members shall be elected by votes cast by city electors\", and each precinct council member must live in that precinct. The mayor is elected at large and does not sit on the council.",
+  "name": "Crestview",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jbwhitten@cityofcrestview.org",
+    "name": "JB Whitten",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofcrestview.org/567/Office-of-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Dusty Allison",
+    "role": "Council member",
+    "seat": "Precinct 1",
+    "sourceUrl": "https://www.cityofcrestview.org/557/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Sylvester Echols",
+    "role": "Council member",
+    "seat": "Precinct 2",
+    "sourceUrl": "https://www.cityofcrestview.org/557/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Doug Capps",
+    "role": "Council member",
+    "seat": "Mayor Pro Tem",
+    "sourceUrl": "https://www.cityofcrestview.org/557/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Shannon Hayes",
+    "role": "Council member",
+    "seat": "At large, Group 1",
+    "sourceUrl": "https://www.cityofcrestview.org/557/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Brandon Frost",
+    "role": "Council member",
+    "seat": "At large, Group 2",
+    "sourceUrl": "https://www.cityofcrestview.org/557/City-Council-Members"
+   }
+  ]
+ },
+ "1215968": {
+  "body": "Town Council",
+  "how": "The town charter, section 2.3: \"the mayor, vice-mayor and each council member shall be elected at-large\". Seats 1 to 3 each go to a member who lives in that seat's residential area.",
+  "name": "Cutler Bay",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tmeerbott@cutlerbay-fl.gov",
+    "name": "Tim Meerbott",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cutlerbay-fl.gov/town-council"
+   },
+   {
+    "byWard": false,
+    "email": "mcallahan@cutlerbay-fl.gov",
+    "name": "Michael P. Callahan",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.cutlerbay-fl.gov/town-council"
+   },
+   {
+    "byWard": false,
+    "email": "bjduncan@cutlerbay-fl.gov",
+    "name": "Robert \"B.J.\" Duncan",
+    "role": "Council member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.cutlerbay-fl.gov/town-council"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.cutlerbay-fl.gov/town-council",
+    "unnamed": "The town's page shows Seat 2 with no member's name."
+   },
+   {
+    "byWard": false,
+    "email": "rgomez@cutlerbay-fl.gov",
+    "name": "Rene Gomez",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.cutlerbay-fl.gov/town-council"
+   }
+  ]
+ },
+ "1216335": {
+  "body": "City Commission",
+  "how": "The city charter (Part II, sections 1 and 5): the five commissioners \"shall be elected at large\", and after each regular election the candidate with the most votes becomes mayor and the next becomes vice-mayor.",
+  "name": "Dania Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Colman Ryan",
+    "phone": "954-658-3955",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.daniabeachfl.gov/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Diana Fahmie",
+    "phone": "954-815-8213",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.daniabeachfl.gov/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Luis Rimoli",
+    "phone": "954-686-7340",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.daniabeachfl.gov/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Joyce L. Davis",
+    "phone": "219-670-1066",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.daniabeachfl.gov/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Marco A. Salvino, Sr.",
+    "phone": "954-914-5416",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.daniabeachfl.gov/city-commission"
+   }
+  ]
+ },
+ "1216475": {
+  "body": "Town Council",
+  "how": "The town charter: the four council members \"shall each be elected solely from the registered voters within the respective single member district from which he/she seeks election\", and the mayor \"shall be elected at large from all of the Town's registered voters.\"",
+  "name": "Davie",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Judy Paul",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.davie-fl.gov/151/Mayor-Town-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Michelle Whitman",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.davie-fl.gov/151/Mayor-Town-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Daniel Alfonso",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.davie-fl.gov/151/Mayor-Town-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Susan Starkey",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.davie-fl.gov/151/Mayor-Town-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Marlon Luis",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.davie-fl.gov/151/Mayor-Town-Council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1216525": {
+  "body": "City Commission",
+  "how": "The city charter: \"Each qualified elector of said city shall have the right to vote for one candidate for mayor, and shall further have the right to vote for one candidate for the city commission from the zone in which the elector is qualified to vote.\"",
+  "name": "Daytona Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Derrick L. Henry",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "Monica Paris",
+    "role": "Commissioner",
+    "seat": "Zone 1",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Ken Strickland",
+    "role": "Commissioner",
+    "seat": "Zone 2",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Miller",
+    "role": "Commissioner",
+    "seat": "Zone 3",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Stacy Cantu",
+    "role": "Commissioner",
+    "seat": "Zone 4",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Willie Williams",
+    "role": "Commissioner",
+    "seat": "Zone 5",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Paula R. Reed",
+    "role": "Commissioner",
+    "seat": "Zone 6",
+    "sourceUrl": "https://www.daytonabeach.gov/384/City-Commission",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "Zone"
+ },
+ "1216725": {
+  "body": "City Commission",
+  "how": "The city's page: \"Each of the four commissioners is elected by the district. ... The mayor is elected at large.\"",
+  "name": "Deerfield Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tdrosky@deerfieldbeachfl.gov",
+    "name": "Todd Drosky",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.deerfield-beach.com/92/Mayor"
+   },
+   {
+    "byWard": true,
+    "email": "mhudak@deerfieldbeachfl.gov",
+    "name": "Michael Hudak",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.deerfield-beach.com/331/District-1-Commissioner",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "bpreston@deerfieldbeachfl.gov",
+    "name": "Ben Preston",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.deerfield-beach.com/333/District-2-Commissioner",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "dshanetzky@deerfieldbeachfl.gov",
+    "name": "Daniel Shanetzky",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.deerfield-beach.com/332/District-3-Commissioner",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "tplaut@deerfieldbeachfl.gov",
+    "name": "Tom Plaut",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.deerfield-beach.com/96/District-4-Commissioner",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1216875": {
+  "body": "City Commission",
+  "how": "The city's page: \"five Commissioners, one of who is elected as the Mayor-Commissioner, all are elected from the City at large\".",
+  "name": "DeLand",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chris Cloudman",
+    "phone": "386-626-7105",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.deland.org/333/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Jessica Davis",
+    "phone": "386-626-7122",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.deland.org/333/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Reid",
+    "phone": "386-626-7121",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.deland.org/333/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Daniel Reed",
+    "phone": "386-626-7123",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.deland.org/333/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Richard Paiva",
+    "phone": "386-626-7120",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.deland.org/333/City-Commission"
+   }
+  ]
+ },
+ "1217100": {
+  "body": "City Commission",
+  "how": "The city charter (section 3.02): the commission is five commissioners, one of them elected mayor, and \"All of them shall be elected at large\".",
+  "name": "Delray Beach",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Tom Carney",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.delraybeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Angela Burns",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.delraybeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Tom Markert",
+    "role": "Commissioner",
+    "seat": "Deputy Vice Mayor",
+    "sourceUrl": "https://www.delraybeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Juli Casale",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.delraybeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Judy Mollica",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.delraybeachfl.gov/government/city-commission"
+   }
+  ]
+ },
+ "1217200": {
+  "body": "City Commission",
+  "how": "The city charter: \"a Mayor and six Commissioners each elected from and representing the district in which he or she resides, and with the Mayor elected from and representing the City at large\".",
+  "name": "Deltona",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Maritza Avila-Vazquez",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "Brandy White",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Emma Santiago",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Tara D'Errico",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Dori Howington",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Christopher Bellingham",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Christian O'Brien",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1217935": {
+  "body": "City Council",
+  "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+  "name": "Doral",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "christi.fraga@cityofdoral.com",
+    "name": "Christi Fraga",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofdoral.com/Elected-officials"
+   },
+   {
+    "byWard": false,
+    "email": "rafael.pineyro@cityofdoral.com",
+    "name": "Rafael Pineyro",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.cityofdoral.com/Elected-officials"
+   },
+   {
+    "byWard": false,
+    "email": "maureen.porras@cityofdoral.com",
+    "name": "Maureen Porras",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.cityofdoral.com/Elected-officials"
+   },
+   {
+    "byWard": false,
+    "email": "nicole.reinoso@cityofdoral.com",
+    "name": "Nicole Reinoso",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.cityofdoral.com/Elected-officials"
+   },
+   {
+    "byWard": false,
+    "name": "Peter Espinosa",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.cityofdoral.com/Elected-officials"
+   }
+  ]
+ },
+ "1218575": {
+  "body": "City Commission",
+  "how": "The city's page: the mayor and commissioners are elected by the voters of Dunedin.",
+  "name": "Dunedin",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Maureen \"Moe\" Freaney",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Walker",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Nan Bennett",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Tom Dugard",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Steven Sandbergen",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission"
+   }
+  ]
+ },
+ "1221150": {
+  "body": "Village Council",
+  "how": "The village charter: \"One council member shall be elected by the voters of the village at large in each of seven districts\". The council chooses the mayor and vice mayor from its members.",
+  "name": "Estero",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jribble@estero-fl.gov",
+    "name": "Joanne Ribble",
+    "phone": "239-326-1588",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Hunt",
+    "phone": "239-326-1590",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "email": "mclain@estero-fl.gov",
+    "name": "Jon McLain",
+    "phone": "239-292-1119",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "email": "fayhee@estero-fl.gov",
+    "name": "Lori Fayhee",
+    "phone": "239-413-0316",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "email": "lopez@estero-fl.gov",
+    "name": "Rafael Lopez",
+    "phone": "239-326-3605",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "email": "ward@estero-fl.gov",
+    "name": "Jim Ward",
+    "phone": "239-326-1591",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   },
+   {
+    "byWard": false,
+    "email": "zalucki@estero-fl.gov",
+    "name": "George Zalucki",
+    "phone": "239-413-0317",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://estero-fl.gov/council/"
+   }
+  ]
+ },
+ "1224000": {
+  "body": "City Commission",
+  "how": "The city's page: \"The four commissioners are elected by individual districts and the mayor is elected at-large.\"",
+  "name": "Fort Lauderdale",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dtrantalis@fortlauderdale.gov",
+    "name": "Dean J. Trantalis",
+    "phone": "954-828-5314",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.fortlauderdale.gov/Government/City-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "Heather Moraitis",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.fortlauderdale.gov/Government/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "sglassman@fortlauderdale.gov",
+    "name": "Steven Glassman",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.fortlauderdale.gov/Government/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "pbeasleypittman@fortlauderdale.gov",
+    "name": "Pamela Beasley-Pittman",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.fortlauderdale.gov/Government/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "bsorensen@fortlauderdale.gov",
+    "name": "Ben Sorensen",
+    "phone": "cell 954-270-2302",
+    "phonesExtra": [
+     "office 954-828-5028"
+    ],
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.fortlauderdale.gov/Government/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1224125": {
+  "body": "City Council",
+  "how": "The city's page: \"The mayor represents all residents citywide and is elected by registered voters across all wards. ... Each councilperson is elected by registered voters in his/her respective ward\".",
+  "name": "Fort Myers",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Amber P. Ware",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://fortmyers.gov/1168/City-Mayor-Council"
+   },
+   {
+    "byWard": true,
+    "email": "twatkinsbrown@fortmyers.gov",
+    "name": "Teresa Watkins Brown",
+    "phone": "239-321-7001",
+    "role": "Councilperson",
+    "seat": "Ward 1",
+    "sourceUrl": "https://fortmyers.gov/1305/Ward-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "dgiraldo@fortmyers.gov",
+    "name": "Diana Giraldo",
+    "phone": "239-321-7002",
+    "role": "Councilperson",
+    "seat": "Ward 2",
+    "sourceUrl": "https://fortmyers.gov/1306/Ward-2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "twatson@fortmyers.gov",
+    "name": "Terolyn Watson",
+    "phone": "239-321-7003",
+    "role": "Councilperson",
+    "seat": "Ward 3",
+    "sourceUrl": "https://fortmyers.gov/1307/Ward-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "lbochette@fortmyers.gov",
+    "name": "Liston Bochette III",
+    "phone": "239-321-7004",
+    "role": "Councilperson",
+    "seat": "Ward 4",
+    "sourceUrl": "https://fortmyers.gov/1308/Ward-4",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "fburson@fortmyers.gov",
+    "name": "Fred Burson",
+    "phone": "239-321-7005",
+    "role": "Councilperson",
+    "seat": "Ward 5",
+    "sourceUrl": "https://fortmyers.gov/1309/Ward-5",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "dbonk@fortmyers.gov",
+    "name": "Darla Bonk",
+    "phone": "239-321-7006",
+    "role": "Councilperson",
+    "seat": "Ward 6",
+    "sourceUrl": "https://fortmyers.gov/1310/Ward-6",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "1224300": {
+  "body": "City Commission",
+  "how": "The city charter: \"The city commissioners who occupy seat 3 and seat 5 shall be elected solely by the voters within election District 1\", and seats 2 and 4 the same way by District 2. The mayor is elected by the whole city.",
+  "name": "Fort Pierce",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lhudson@cityoffortpierce.com",
+    "name": "Linda Hudson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityoffortpierce.com/182/Mayor-City-Commission"
+   },
+   {
+    "byWard": true,
+    "email": "cjohnson@cityoffortpierce.com",
+    "name": "Curtis Johnson, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1, Seat 3",
+    "sourceUrl": "https://www.cityoffortpierce.com/182/Mayor-City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "againes@cityoffortpierce.com",
+    "name": "Arnold S. Gaines",
+    "role": "Commissioner",
+    "seat": "District 1, Seat 5",
+    "sourceUrl": "https://www.cityoffortpierce.com/182/Mayor-City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "cdzadovsky@cityoffortpierce.com",
+    "name": "Chris Dzadovsky",
+    "role": "Commissioner",
+    "seat": "District 2, Seat 2",
+    "sourceUrl": "https://www.cityoffortpierce.com/182/Mayor-City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mbroderick@cityoffortpierce.com",
+    "name": "Michael Broderick",
+    "role": "Commissioner",
+    "seat": "District 2, Seat 4",
+    "sourceUrl": "https://www.cityoffortpierce.com/182/Mayor-City-Commission",
+    "ward": "2"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1225175": {
+  "body": "City Commission",
+  "how": "The city's page: \"four commissioners are elected from single member districts, two commissioners are elected at-large, and one member is elected as mayor.\"",
+  "name": "Gainesville",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "wardhl@gainesvillefl.gov",
+    "name": "Harvey Ward",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "inglejw@gainesvillefl.gov",
+    "name": "James Ingle",
+    "role": "Commissioner",
+    "seat": "At large, Seat A",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "chestnutcm@gainesvillefl.gov",
+    "name": "Cynthia Chestnut",
+    "role": "Commissioner",
+    "seat": "At large, Seat B",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission"
+   },
+   {
+    "byWard": true,
+    "email": "walkerdn@gainesvillefl.gov",
+    "name": "Desmon Duncan-Walker",
+    "role": "Commissioner",
+    "seat": "District I",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "bookea@gainesvillefl.gov",
+    "name": "Ed Book",
+    "role": "Commissioner",
+    "seat": "Mayor Pro Tem",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "willitscw@gainesvillefl.gov",
+    "name": "Casey Willits",
+    "role": "Commissioner",
+    "seat": "District III",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "eastmanbm@gainesvillefl.gov",
+    "name": "Bryan Eastman",
+    "role": "Commissioner",
+    "seat": "District IV",
+    "sourceUrl": "https://www.gainesvillefl.gov/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1227322": {
+  "body": "City Council",
+  "how": "The city's page: \"The Mayor is elected at large\" and \"The five (5) Councilmembers are also elected by all City registered voters ... to represent the entire City.\"",
+  "name": "Greenacres",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chuck Shaw",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.greenacresfl.gov/235/Chuck-Shaw-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "John Tharp",
+    "role": "Council member",
+    "seat": "District I",
+    "sourceUrl": "https://www.greenacresfl.gov/232/John-Tharp-Deputy-Mayor",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Peter A. Noble",
+    "role": "Council member",
+    "seat": "District II",
+    "sourceUrl": "https://www.greenacresfl.gov/230/Peter-A-Noble-Councilmember",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Judith Dugo",
+    "role": "Council member",
+    "seat": "District III",
+    "sourceUrl": "https://www.greenacresfl.gov/231/Judith-Dugo-Councilmember",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Susy Díaz",
+    "role": "Council member",
+    "seat": "District IV",
+    "sourceUrl": "https://www.greenacresfl.gov/229/Susy-Daz-Councilmember",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Elisa Leheny",
+    "role": "Council member",
+    "seat": "District V",
+    "sourceUrl": "https://www.greenacresfl.gov/233/Elisa-Leheny-Councilmember",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1228400": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by seat number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Haines City",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "vernel.smith@hainescity.com",
+    "name": "Vernel Smith",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://hainescity.com/225/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "lekia.johnson@hainescity.com",
+    "name": "Lekia Johnson",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://hainescity.com/225/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "morris.west@hainescity.com",
+    "name": "Morris L. West",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://hainescity.com/225/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "kim.downing@hainescity.com",
+    "name": "Kim Downing",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://hainescity.com/225/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "anne.huffman@hainescity.com",
+    "name": "Anne Huffman",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://hainescity.com/225/City-Commission"
+   }
+  ]
+ },
+ "1228452": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Commissioners and Mayor are elected at-large at municipal elections that are held the first Tuesday of November in even numbered years.\"",
+  "name": "Hallandale Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Joy Cooper",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://hallandalebeachfl.gov/292/Commission-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Butler",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://hallandalebeachfl.gov/292/Commission-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Joy D. Adams",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://hallandalebeachfl.gov/292/Commission-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Anabelle Lima - Taub",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://hallandalebeachfl.gov/292/Commission-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Michele Lazarow",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://hallandalebeachfl.gov/292/Commission-Members"
+   }
+  ]
+ },
+ "1230000": {
+  "body": "City Council",
+  "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+  "name": "Hialeah",
+  "note": "two member pages each say Council Vice President (de la Vega, Gelien Perez); neither is recorded as such",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bryan Calvo",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.hialeahfl.gov/195/City-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Carl Zogby",
+    "role": "Council member",
+    "seat": "Council President",
+    "sourceUrl": "https://www.hialeahfl.gov/443/Carl-Zogby"
+   },
+   {
+    "byWard": false,
+    "name": "Melinda de la Vega",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/1133/Melinda-De-La-Vega"
+   },
+   {
+    "byWard": false,
+    "name": "Monica Perez",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/804/Monica-Perez"
+   },
+   {
+    "byWard": false,
+    "name": "Gelien Perez",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/1183/Gelien-Perez"
+   },
+   {
+    "byWard": false,
+    "email": "wfmarrero@hialeahfl.gov",
+    "name": "William Marrero",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/1184/William-Marrero"
+   },
+   {
+    "byWard": false,
+    "name": "Luis Gonzalez",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/1190/Luis-Gonzalez"
+   },
+   {
+    "byWard": false,
+    "email": "lmrodriguez@hialeahfl.gov",
+    "name": "Luis Rodriguez",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.hialeahfl.gov/964/Luis-Rodriguez"
+   }
+  ]
+ },
+ "1232000": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Mayor is elected at large, and each of the six Commissioners is elected from a single geographic district.\"",
+  "name": "Hollywood",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jlevy@hollywoodfl.org",
+    "name": "Josh Levy",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission"
+   },
+   {
+    "byWard": true,
+    "email": "cshuham@hollywoodfl.org",
+    "name": "Caryl S. Shuham",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "phernandez@hollywoodfl.org",
+    "name": "Peter D. Hernandez",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "tcallari@hollywoodfl.org",
+    "name": "Traci L. Callari",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "agruber@hollywoodfl.org",
+    "name": "Adam Gruber",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "kbiederman@hollywoodfl.org",
+    "name": "Kevin D. Biederman",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "iquintana@hollywoodfl.org",
+    "name": "Idelma Quintana",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.hollywoodfl.org/89/City-Commission",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1232275": {
+  "body": "City Council",
+  "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+  "name": "Homestead",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steven D. Losner",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Jenifer N. Bailey",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Kimberly Konsky",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Sean L. Fletcher",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Larry Roth",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Erica G. Ávila",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "name": "Clemente Canabal",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.homesteadfl.gov/89/Elected-Officials"
+   }
+  ]
+ },
+ "1235000": {
+  "body": "City Council",
+  "how": "The council's page: \"the city is divided into 14 districts of nearly equal population and each of these districts elects a single council member. The other five council members represent the entire community 'at large.'\" The mayor is elected by the whole city.",
+  "name": "Jacksonville",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Donna Deegan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.jacksonville.gov/mayor"
+   },
+   {
+    "byWard": true,
+    "email": "kamaro@coj.net",
+    "name": "Ken Amaro",
+    "phone": "(904) 255-5201",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mgay@coj.net",
+    "name": "Mike Gay",
+    "phone": "(904) 255-5202",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "wlahnen@coj.net",
+    "name": "Will Lahnen",
+    "phone": "(904) 255-5203",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kcarrico@coj.net",
+    "name": "Kevin Carrico",
+    "phone": "(904) 255-5204",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "joecarlucci@coj.net",
+    "name": "Joe Carlucci",
+    "phone": "(904) 255-5205",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "mboylan@coj.net",
+    "name": "Michael Boylan",
+    "phone": "(904) 255-5206",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "jpeluso@coj.net",
+    "name": "Jimmy Peluso",
+    "phone": "(904) 255-5207",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "rgaffneyjr@coj.net",
+    "name": "Reggie Gaffney, Jr.",
+    "phone": "(904) 255-5208",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "tclarkmurray@coj.net",
+    "name": "Tyrona Clark-Murray",
+    "phone": "(904) 255-5209",
+    "role": "Council member",
+    "seat": "District 9",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "9"
+   },
+   {
+    "byWard": true,
+    "email": "jpittman@coj.net",
+    "name": "Ju'Coby Pittman",
+    "phone": "(904) 255-5210",
+    "role": "Council member",
+    "seat": "District 10",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "10"
+   },
+   {
+    "byWard": true,
+    "email": "ariasr@coj.net",
+    "name": "Raul Arias",
+    "phone": "(904) 255-5211",
+    "role": "Council member",
+    "seat": "District 11",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "11"
+   },
+   {
+    "byWard": true,
+    "email": "randywhite@coj.net",
+    "name": "Randy White",
+    "phone": "(904) 255-5212",
+    "role": "Council member",
+    "seat": "District 12",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "12"
+   },
+   {
+    "byWard": true,
+    "email": "rdiamond@coj.net",
+    "name": "Rory Diamond",
+    "phone": "(904) 255-5213",
+    "role": "Council member",
+    "seat": "District 13",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "13"
+   },
+   {
+    "byWard": true,
+    "email": "rahman@coj.net",
+    "name": "Rahman Johnson",
+    "phone": "(904) 255-5214",
+    "role": "Council member",
+    "seat": "District 14",
+    "sourceUrl": "https://www.jacksonville.gov/city-council",
+    "ward": "14"
+   },
+   {
+    "byWard": false,
+    "email": "mholder@coj.net",
+    "name": "Moné Holder",
+    "phone": "(904) 255-5215",
+    "role": "Council member",
+    "seat": "At large, Group 1",
+    "sourceUrl": "https://www.jacksonville.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "rsalem@coj.net",
+    "name": "Ronald B. Salem",
+    "phone": "(904) 255-5216",
+    "role": "Council member",
+    "seat": "At large, Group 2",
+    "sourceUrl": "https://www.jacksonville.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "nhowland@coj.net",
+    "name": "Nick Howland",
+    "phone": "(904) 255-5217",
+    "role": "Council member",
+    "seat": "At large, Group 3",
+    "sourceUrl": "https://www.jacksonville.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "mcarlucci@coj.net",
+    "name": "Matt Carlucci",
+    "phone": "(904) 255-5218",
+    "role": "Council member",
+    "seat": "At large, Group 4",
+    "sourceUrl": "https://www.jacksonville.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "chrismiller@coj.net",
+    "name": "Chris Miller",
+    "phone": "(904) 255-5219",
+    "role": "Council member",
+    "seat": "At large, Group 5",
+    "sourceUrl": "https://www.jacksonville.gov/city-council"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1235875": {
+  "body": "Town Council",
+  "how": "The town's election page: \"All candidates, regardless of District, are elected by the voters of the Town at large on a nonpartisan basis.\"",
+  "name": "Jupiter",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jim Kuretski",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.jupiter.fl.us/243/Town-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Phyllis Choy",
+    "role": "Councilor",
+    "seat": "Vice-Mayor",
+    "sourceUrl": "https://www.jupiter.fl.us/243/Town-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ron Delaney",
+    "role": "Councilor",
+    "seat": "Councilor",
+    "sourceUrl": "https://www.jupiter.fl.us/243/Town-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Dan Guisinger",
+    "role": "Councilor",
+    "seat": "Councilor",
+    "sourceUrl": "https://www.jupiter.fl.us/243/Town-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Malise Sundstrom",
+    "role": "Councilor",
+    "seat": "Councilor",
+    "sourceUrl": "https://www.jupiter.fl.us/243/Town-Council"
+   }
+  ]
+ },
+ "1236550": {
+  "body": "City Commission",
+  "how": "The city charter: six of the seven commissioners \"shall be elected from single member districts numbered I, II, III, IV, V and VI. The mayor shall be elected by the people at large\".",
+  "name": "Key West",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Sam Kaufman",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/1286/Meet-the-Mayor-of-Key-West-Sam-Kaufman"
+   },
+   {
+    "byWard": true,
+    "name": "Monica Haskell",
+    "role": "Commissioner",
+    "seat": "District I",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mark Rossi",
+    "role": "Commissioner",
+    "seat": "District II",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Donald \"Donie\" Lee",
+    "role": "Commissioner",
+    "seat": "District III",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Sarah Compton",
+    "role": "Commissioner",
+    "seat": "District IV",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Massicotte",
+    "role": "Commissioner",
+    "seat": "District V",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Aaron Castillo",
+    "role": "Commissioner",
+    "seat": "District VI",
+    "sourceUrl": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1236950": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners without districts, so every commissioner is shown for every address in the city.",
+  "name": "Kissimmee",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "angela.eady@kissimmee.gov",
+    "name": "Angela Eady",
+    "phone": "407-518-2327",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "carlos.alvarez@kissimmee.gov",
+    "name": "Carlos Alvarez III",
+    "phone": "407-518-2326",
+    "role": "Commissioner",
+    "seat": "Mayor Pro Tem",
+    "sourceUrl": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "noel.ortiz@kissimmee.gov",
+    "name": "Noel Ortiz",
+    "phone": "407-518-2318",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "janette.martinez@kissimmee.gov",
+    "name": "Janette Martinez",
+    "phone": "407-518-2325",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners"
+   },
+   {
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners",
+    "unnamed": "The city's page lists four of the commission's five members."
+   }
+  ]
+ },
+ "1238250": {
+  "body": "City Commission",
+  "how": "The city charter, section 9: \"The city commission shall consist of seven (7) electors of the city, including the mayor, elected at large\". Four commissioners must live in the part of the city their seat is named for.",
+  "name": "Lakeland",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "sara.mccarley@lakelandgov.net",
+    "name": "Sara Roberts McCarley",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "stephanie.madden@lakelandgov.net",
+    "name": "Stephanie Madden",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "chad.mcleod@lakelandgov.net",
+    "name": "Chad McLeod",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "ashley.troutman@lakelandgov.net",
+    "name": "Ashley C. Troutman",
+    "role": "Commissioner",
+    "seat": "Southwest",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "michael.musick@lakelandgov.net",
+    "name": "Mike Musick",
+    "role": "Commissioner",
+    "seat": "Southeast",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "terry.coney@lakelandgov.net",
+    "name": "Terry G. Coney",
+    "role": "Commissioner",
+    "seat": "Northeast",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   },
+   {
+    "byWard": false,
+    "email": "guy.lalondejr@lakelandgov.net",
+    "name": "Guy LaLonde Jr.",
+    "role": "Commissioner",
+    "seat": "Northwest",
+    "sourceUrl": "https://www.lakelandgov.net/government/mayor-city-commission/"
+   }
+  ]
+ },
+ "1239081": {
+  "body": "City Commission",
+  "how": "The city charter: \"Each commissioner shall be elected by the electors of the single-member district in which the commissioner resides, and will continue to represent the entire city. The mayor shall be elected by the electors of the city-at-large.\"",
+  "name": "Lake Worth Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Betty Resch",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://lakeworthbeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": true,
+    "name": "Elizabeth Smith",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://lakeworthbeachfl.gov/government/city-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Christopher McVoy",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://lakeworthbeachfl.gov/government/city-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mimi May",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://lakeworthbeachfl.gov/government/city-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Anthony Segrich",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://lakeworthbeachfl.gov/government/city-commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1239425": {
+  "body": "City Commission",
+  "how": "The city's page on commission seats: \"All positions are elected as nonpartisan and at-large (not by district)\".",
+  "name": "Largo",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Woody Brown",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Michael Smith",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Curtis Holmes",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Mike DiBrizzi",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "John Lauser",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Donna Holck",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Johnson",
+    "role": "Commissioner",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.largo.com/connect/mayor_and_commission/index.php"
+   }
+  ]
+ },
+ "1239525": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Lauderdale Lakes City Commission is comprised of the Mayor and four Commissioners who are elected by the registered voters of the City.\"",
+  "name": "Lauderdale Lakes",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Veronica Edwards Phillips",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lauderdalelakes.org/123/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Sharon Thomas",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.lauderdalelakes.org/123/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Tycie Causwell",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderdalelakes.org/123/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Easton K. Harrison",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderdalelakes.org/123/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Karlene Maxwell-Williams",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderdalelakes.org/123/City-Commission"
+   }
+  ]
+ },
+ "1239550": {
+  "body": "City Commission",
+  "how": "The city charter: each candidate runs for a numbered seat or for mayor, and \"Electors shall vote for only one (1) candidate for each seat and the position of mayor.\" No seat is tied to a part of the city.",
+  "name": "Lauderhill",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Denise D. Grant",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lauderhill-fl.gov/commission"
+   },
+   {
+    "byWard": false,
+    "name": "Richard Campbell",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.lauderhill-fl.gov/commission"
+   },
+   {
+    "byWard": false,
+    "name": "Sarai \"Ray\" Martin",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderhill-fl.gov/commission"
+   },
+   {
+    "byWard": false,
+    "name": "Melissa P. Dunn",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderhill-fl.gov/commission"
+   },
+   {
+    "byWard": false,
+    "name": "John T. Hodgson",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.lauderhill-fl.gov/commission"
+   }
+  ]
+ },
+ "1239875": {
+  "body": "City Commission",
+  "how": "The city charter: there are five commission districts, and commissioners sit \"as representatives of single member districts\". The commission chooses the mayor from its members.",
+  "name": "Leesburg",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Allyson Berry",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Alan Reisman",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jay Connell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Pederson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jimmy Burry",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1243125": {
+  "body": "City Commission",
+  "how": "The city's page: the commission is \"five members who are elected 'at large' by the voters of Margate\".",
+  "name": "Margate",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anthony N. Caggiano",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.margatefl.com/287/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Tommy Ruzzano",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.margatefl.com/287/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Antonio V. Arserio",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.margatefl.com/287/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Nina Culver",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.margatefl.com/287/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Arlene R. Schwartz",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.margatefl.com/287/City-Commission"
+   }
+  ]
+ },
+ "1243975": {
+  "body": "City Council",
+  "how": "The city's page: \"The Mayor and Council Members are elected by a city-wide vote. Each Council Member represents a district of the city.\"",
+  "name": "Melbourne",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "paul.alfrey@mlbfl.org",
+    "name": "Paul Alfrey",
+    "phone": "321-508-4339",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "marcus.smith@mlbfl.org",
+    "name": "Marcus Smith",
+    "phone": "321-468-8399",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "leigh.hinton@mlbfl.org",
+    "name": "Leigh Hinton",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "david.neuman@mlbfl.org",
+    "name": "David Neuman",
+    "phone": "321-468-2076",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "rachael.bassett@mlbfl.org",
+    "name": "Rachael Bassett",
+    "phone": "321-451-1450",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "email": "mimi.hanley@mlbfl.org",
+    "name": "Mimi Hanley",
+    "phone": "321-290-2712",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "email": "hunter.benninger@mlbfl.org",
+    "name": "Hunter Benninger",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.melbourneflorida.org/Government/City-Council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1245000": {
+  "body": "City Commission",
+  "how": "The city charter: \"The city commission shall consist of five members who shall be elected from districts within the city, numbered 1 through 5\", and each candidate must live in the district and be an elector in it. The mayor is elected by the whole city and does not sit on the commission.",
+  "name": "Miami",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eileen Higgins",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials"
+   },
+   {
+    "byWard": true,
+    "name": "Miguel Angel Gabela",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Damian Pardo",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Rolando Escalona",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ralph \"Rafael\" Rosado",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Christine King",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.miami.gov/My-Government/City-Officials",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1245025": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by group number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Miami Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steven Meiner",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Monica Matteo-Salinas",
+    "role": "Commissioner",
+    "seat": "Group 1",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Laura Dominguez",
+    "role": "Commissioner",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Alex J. Fernandez",
+    "role": "Commissioner",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Tanya K. Bhatt",
+    "role": "Commissioner",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "David Suarez",
+    "role": "Commissioner",
+    "seat": "Group 5",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Joseph Magazine",
+    "role": "Commissioner",
+    "seat": "Group 6",
+    "sourceUrl": "https://www.miamibeachfl.gov/city-hall/elected-officials/"
+   }
+  ]
+ },
+ "1245060": {
+  "body": "City Council",
+  "how": "The city's charter, Section 2.3 (scanned copy on the city's site): \"The Mayor and two Council members shall be elected at-large and four Council members shall be elected by Residential Area.\" Seats 1 to 4 are the residential areas and Seats 5 and 6 are at large.",
+  "name": "Miami Gardens",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rharris@miamigardens-fl.gov",
+    "name": "Rodney Harris",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miamigardens-fl.gov/270/Rodney-Harris"
+   },
+   {
+    "byWard": true,
+    "email": "kbaskin@miamigardens-fl.gov",
+    "name": "Katrina L. Baskin",
+    "role": "Council member",
+    "seat": "Residential Area Seat 1",
+    "sourceUrl": "https://www.miamigardens-fl.gov/275/Katrina-L-Baskin",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "pwilson@miamigardens-fl.gov",
+    "name": "Paul V. Wilson, Jr.",
+    "role": "Council member",
+    "seat": "Residential Area Seat 2",
+    "sourceUrl": "https://www.miamigardens-fl.gov/807/Paul-V-Wilson",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mpowell@miamigardens-fl.gov",
+    "name": "Michelle C. Powell",
+    "role": "Council member",
+    "seat": "Residential Area Seat 3",
+    "sourceUrl": "https://www.miamigardens-fl.gov/274/Michelle-C-Powell",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "role": "Council member",
+    "seat": "Residential Area Seat 4",
+    "sourceUrl": "https://www.miamigardens-fl.gov/808/Mykita-Cherry-Prime",
+    "unnamed": "The council page still lists Mykita Cherry-Prime, and her own page says Dr. Latoya Porter was appointed on 8 September 2026 to hold the seat until the winner of the 3 November 2026 run-off is sworn in.",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "email": "ljulien@miamigardens-fl.gov",
+    "name": "Linda Julien",
+    "role": "Council member",
+    "seat": "At large, Seat 5",
+    "sourceUrl": "https://www.miamigardens-fl.gov/277/Linda-Julien"
+   },
+   {
+    "byWard": false,
+    "email": "rstephens@miamigardens-fl.gov",
+    "name": "Robert L. Stephens III",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.miamigardens-fl.gov/888/Robert-L-Stephens-III"
+   }
+  ],
+  "wardWord": "Residential Area"
+ },
+ "1245100": {
+  "body": "Town Council",
+  "how": "The town's election page: \"The Town Council shall consist of the Mayor and Six At-Large Councilmembers\".",
+  "name": "Miami Lakes",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dieguezj@miamilakes-fl.gov",
+    "name": "Joshua Dieguez",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/mayor-town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "garciaa@miamilakes-fl.gov",
+    "name": "Angelo Cuadra Garcia",
+    "role": "Council member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "garciar@miamilakes-fl.gov",
+    "name": "Ray Garcia",
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "fernandezjc@miamilakes-fl.gov",
+    "name": "Juan Carlos Fernandez",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "sanchezal@miamilakes-fl.gov",
+    "name": "Alex Sanchez",
+    "phone": "(786) 815 9925",
+    "role": "Council member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "herzbergs@miamilakes-fl.gov",
+    "name": "Steven Herzberg",
+    "phone": "(305) 423 9885",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   },
+   {
+    "byWard": false,
+    "email": "morerab@miamilakes-fl.gov",
+    "name": "Bryan Morera",
+    "phone": "(305) 450 1975",
+    "role": "Council member",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.miamilakes-fl.gov/departments/town-council/"
+   }
+  ]
+ },
+ "1245975": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners without districts, so every commissioner is shown for every address in the city.",
+  "name": "Miramar",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "wmessam@miramarfl.gov",
+    "name": "Wayne M. Messam",
+    "phone": "954-602-3151",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "cedwards@miramarfl.gov",
+    "name": "Carson \"Eddy\" Edwards",
+    "phone": "954-602-3830",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "ycolbourne@miramarfl.gov",
+    "name": "Yvette Colbourne",
+    "phone": "954-602-3131",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "mbchambers@miramarfl.gov",
+    "name": "Maxwell B. Chambers",
+    "phone": "954-602-3154",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "acherasard@miramarfl.gov",
+    "name": "Avril Cherasard",
+    "phone": "954-602-3889",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission"
+   }
+  ]
+ },
+ "1248625": {
+  "body": "City Commission",
+  "how": "The city charter: there is one commissioner from each zone, and \"The mayor and each commissioner shall be elected by a majority of those qualified electors voting in a citywide election.\"",
+  "name": "New Smyrna Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Fred Cleveland",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofnsb.com/1306/Mayor-Fred-Cleveland"
+   },
+   {
+    "byWard": false,
+    "email": "chodges@cityofnsb.com",
+    "name": "Curtis Hodges",
+    "role": "Commissioner",
+    "seat": "Zone 1",
+    "sourceUrl": "https://www.cityofnsb.com/1541/Zone-1-Commissioner-Curtis-Hodges"
+   },
+   {
+    "byWard": false,
+    "email": "jdevine@cityofnsb.com",
+    "name": "Jennifer Devine",
+    "role": "Commissioner",
+    "seat": "Zone 2",
+    "sourceUrl": "https://www.cityofnsb.com/1540/Zone-2-Commissioner-Jennifer-Devine"
+   },
+   {
+    "byWard": false,
+    "email": "jmcguirk@cityofnsb.com",
+    "name": "Jason McGuirk",
+    "role": "Commissioner",
+    "seat": "Zone 3",
+    "sourceUrl": "https://www.cityofnsb.com/1309/Zone-3-Commissioner-Jason-McGuirk"
+   },
+   {
+    "byWard": false,
+    "email": "bashley@cityofnsb.com",
+    "name": "Brian Ashley",
+    "role": "Commissioner",
+    "seat": "Zone 4",
+    "sourceUrl": "https://www.cityofnsb.com/1310/Zone-4-Commissioner-Brian-Ashley"
+   }
+  ]
+ },
+ "1249425": {
+  "body": "City Commission",
+  "how": "The city charter (section 3.2): each of the four commissioners is elected from one of four election districts and must live in it, and the mayor is elected at large. In the county elections office's 2024 results, District C was counted in 3 precincts and District D in 2, against 7 for a citywide question.",
+  "name": "North Lauderdale",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Samson Borgelin",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.nlauderdale.org/quick_links/city_commission/index.php"
+   },
+   {
+    "byWard": true,
+    "name": "Luke Lewis",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.nlauderdale.org/quick_links/city_commission/index.php",
+    "ward": "A"
+   },
+   {
+    "byWard": true,
+    "name": "Mario Bustamante",
+    "role": "Commissioner",
+    "seat": "District B",
+    "sourceUrl": "https://www.nlauderdale.org/quick_links/city_commission/index.php",
+    "ward": "B"
+   },
+   {
+    "byWard": true,
+    "name": "Regina Martin",
+    "role": "Commissioner",
+    "seat": "District C",
+    "sourceUrl": "https://www.nlauderdale.org/quick_links/city_commission/index.php",
+    "ward": "C"
+   },
+   {
+    "byWard": true,
+    "name": "Darrell (Dee) Lewis-Ricketts",
+    "role": "Commissioner",
+    "seat": "District D",
+    "sourceUrl": "https://www.nlauderdale.org/quick_links/city_commission/index.php",
+    "ward": "D"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1249450": {
+  "body": "City Council",
+  "how": "The city charter: \"Four (4) single member districts shall be created for the election of four (4) councilmembers\". The mayor is elected at large.",
+  "name": "North Miami",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "George Morgan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office"
+   },
+   {
+    "byWard": true,
+    "name": "Kevin A. Burns",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kassandra Timothe",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mary Estimé-Irvin",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Pierre Frantz Charles",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1249475": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by group number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "North Miami Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "michael.joseph@citynmb.com",
+    "name": "Michael Joseph",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "jay.chernoff@citynmb.com",
+    "name": "Jay Chernoff",
+    "role": "Commissioner",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "daniela.jean@citynmb.com",
+    "name": "Daniela Jean",
+    "role": "Commissioner",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "fortuna.smukler@citynmb.com",
+    "name": "Fortuna Smukler",
+    "role": "Commissioner",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "mckenzie.fleurimond@citynmb.com",
+    "name": "McKenzie Fleurimond",
+    "role": "Commissioner",
+    "seat": "Group 5",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "phyllis.smith@citynmb.com",
+    "name": "Phyllis Smith",
+    "role": "Commissioner",
+    "seat": "Group 6",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "lynn.su@citynmb.com",
+    "name": "Lynn Su",
+    "role": "Commissioner",
+    "seat": "Group 7",
+    "sourceUrl": "https://www.citynmb.com/385/Mayor-City-Commission"
+   }
+  ]
+ },
+ "1249675": {
+  "body": "City Commission",
+  "how": "The city's election page: \"Commissioners shall be elected, at large, to one of the five (5) Commission District Seats in which they reside\".",
+  "name": "North Port",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Demetrius Petrow",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Barbara Langdon",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "David Duval",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Elaine Allen-Emrich",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Oleg Lisitsyn",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1250575": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners without districts, so every commissioner is shown for every address in the city.",
+  "name": "Oakland Park",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "aisha.gordon@oaklandparkfl.gov",
+    "name": "Aisha Gordon",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://oaklandparkfl.gov/642/Mayor-Aisha-Gordon"
+   },
+   {
+    "byWard": false,
+    "email": "letitia.newbold@oaklandparkfl.gov",
+    "name": "Letitia Newbold",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://oaklandparkfl.gov/747/Commissioner-Letitia-Newbold"
+   },
+   {
+    "byWard": false,
+    "email": "timl@oaklandparkfl.gov",
+    "name": "Tim Lonergan",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://oaklandparkfl.gov/744/Commissioner-Tim-Lonergan"
+   },
+   {
+    "byWard": false,
+    "email": "fitz.budhoo@oaklandparkfl.gov",
+    "name": "Fitz Budhoo",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://oaklandparkfl.gov/792/Commissioner-Fitz-Budhoo"
+   },
+   {
+    "byWard": false,
+    "email": "chris.fischer@oaklandparkfl.gov",
+    "name": "Chris Fischer",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://oaklandparkfl.gov/895/Commissioner-Chris-Fischer"
+   }
+  ]
+ },
+ "1250750": {
+  "body": "City Council",
+  "how": "The city charter (section 2.01): the five council members are \"elected by the qualified voters of the city elected at large\"; District One is the whole city and Districts Two to Five are parts of it. The mayor is elected separately.",
+  "name": "Ocala",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ben Marciano",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Barry Mansfield",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Ire Bethea, Sr.",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jay Musleh",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Kristen Dreyer",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "James Hilty, Sr.",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.ocalafl.gov/government/meet-the-city-council"
+   }
+  ]
+ },
+ "1251075": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Mayor is elected citywide, and the Commissioners are elected by the members of their respective district.\"",
+  "name": "Ocoee",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rusty Johnson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ocoee.org/125/City-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "Scott R Kennedy",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.ocoee.org/125/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rosemary Wilsen",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.ocoee.org/125/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Richard Firstner",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.ocoee.org/125/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "George Oliver III",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.ocoee.org/125/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1253000": {
+  "body": "City Council",
+  "how": "The city's page: \"Members of the Orlando City Council are the Mayor, elected at-large, and six City Commissioners who are elected from respective districts.\"",
+  "name": "Orlando",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "buddy.dyer@orlando.gov",
+    "name": "Buddy Dyer",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Tom Keen",
+    "phone": "407.246.2001",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tony Ortiz",
+    "phone": "407.246.2002",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Roger Chapin",
+    "phone": "407.246.2003",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "patty.sheehan@orlando.gov",
+    "name": "Patty Sheehan",
+    "phone": "407.246.2004",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Shan Rose",
+    "phone": "407.246.2005",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Bakari F. Burns",
+    "phone": "407.246.2006",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1253150": {
+  "body": "City Commission",
+  "how": "The city's page: \"The Mayor is elected at large and must reside within the city limits. ... Each Commissioner is elected by zone and must reside within their zone.\"",
+  "name": "Ormond Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lori.tolland@ormondbeach.org",
+    "name": "Lori Tolland",
+    "phone": "386-392-9186",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ormondbeach.org/116/City-Commission"
+   },
+   {
+    "byWard": true,
+    "email": "melissa.devriese@ormondbeach.org",
+    "name": "Melissa DeVriese",
+    "phone": "386-392-7469",
+    "role": "Commissioner",
+    "seat": "Zone 1",
+    "sourceUrl": "https://www.ormondbeach.org/116/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jennifer.bright@ormondbeach.org",
+    "name": "Jennifer Bright",
+    "phone": "386-392-7743",
+    "role": "Commissioner",
+    "seat": "Zone 2",
+    "sourceUrl": "https://www.ormondbeach.org/116/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "kristin.deaton@ormondbeach.org",
+    "name": "Kristin Deaton",
+    "phone": "386-392-8959",
+    "role": "Commissioner",
+    "seat": "Zone 3",
+    "sourceUrl": "https://www.ormondbeach.org/116/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "amber.bobak@ormondbeach.org",
+    "name": "Amber Bobak",
+    "phone": "386-392-9812",
+    "role": "Commissioner",
+    "seat": "Zone 4",
+    "sourceUrl": "https://www.ormondbeach.org/116/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "Zone"
+ },
+ "1253575": {
+  "body": "City Council",
+  "how": "The city's page: \"All City Councilmembers and the Mayor ... are elected 'at large'\".",
+  "name": "Oviedo",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Megan Sladek",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofoviedo.net/340/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Natalie Teuchert",
+    "role": "Council member",
+    "seat": "Group 1",
+    "sourceUrl": "https://www.cityofoviedo.net/340/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Keith Britton",
+    "role": "Council member",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.cityofoviedo.net/340/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Alan Ott",
+    "role": "Council member",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.cityofoviedo.net/340/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Boddiford",
+    "role": "Council member",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.cityofoviedo.net/340/Mayor-Council"
+   }
+  ]
+ },
+ "1254000": {
+  "body": "City Council",
+  "how": "The city charter (sections 3.02 and 5.041) elects the mayor and four members, each member \"to a specific seat on the council\", and ties no seat to a part of the city. In the county elections office's August 2024 results, Seats 2 and 3 were counted in the same 14 precincts as the mayor's race. Every member is shown for every address in the city.",
+  "name": "Palm Bay",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayorrobmedina@palmbayfl.gov",
+    "name": "Rob Medina",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.palmbayfl.gov/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Richard Mike Hammer",
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://enr.electionsfl.org/BRE/3704/Summary/"
+   },
+   {
+    "byWard": false,
+    "name": "Chandler Langevin",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://enr.electionsfl.org/BRE/3704/Summary/"
+   },
+   {
+    "byWard": false,
+    "email": "seat4@palmbayfl.gov",
+    "name": "Kenny Johnson",
+    "role": "Council member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.palmbayfl.gov/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Jaffe",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://enr.electionsfl.org/BRE/3995/Summary/"
+   }
+  ]
+ },
+ "1254075": {
+  "body": "City Council",
+  "how": "The city's page: \"Residents are served by 5 at-large, elected officials\", and the council appoints the mayor and vice mayor from among its members.",
+  "name": "Palm Beach Gardens",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dana P. Middleton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pbgfl.gov/244/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "John D. Kemp",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pbgfl.gov/244/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Marcie Tinsley",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pbgfl.gov/244/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Robert G. Premuroso",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pbgfl.gov/244/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Rachelle A. Litt",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pbgfl.gov/244/City-Council"
+   }
+  ]
+ },
+ "1254200": {
+  "body": "City Council",
+  "how": "The city's page: \"The Mayor and City Council members are elected at large, for a term of four years.\" Each council member is tied to a district and the whole city elects them.",
+  "name": "Palm Coast",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mike Norris",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.palmcoast.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Ty Miller",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.palmcoast.gov/council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Tony Amaral Jr.",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.palmcoast.gov/council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Ray Stevens",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.palmcoast.gov/council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Darlene Shelley",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.palmcoast.gov/council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1254450": {
+  "body": "Village Council",
+  "how": "The village's page: \"The Village Council consists of five (5) elected officials - the Mayor and a Council Member from each of the four (4) designated districts\" and \"Members of the Council are elected non-partisan to serve a four-year term by residents registered to vote in the Village.\"",
+  "name": "Palm Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bev Smith",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.vpsfl.org/349/Village-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Kim Schmitz",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.vpsfl.org/349/Village-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Patti Waller",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.vpsfl.org/349/Village-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Gary Ready",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.vpsfl.org/349/Village-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Johnnie Tieche",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.vpsfl.org/349/Village-Council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1254700": {
+  "body": "City Commission",
+  "how": "The city's page: \"One commissioner is elected from each of the City's four wards, and one commissioner is elected at-large, serving as the Mayor-Commissioner At-Large.\"",
+  "name": "Panama City",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Allan Branch",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.panamacity.gov/395/city-commission"
+   },
+   {
+    "byWard": true,
+    "name": "Robbie Hughes",
+    "role": "Commissioner",
+    "seat": "Ward I",
+    "sourceUrl": "https://www.panamacity.gov/395/city-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Janice Lucas",
+    "role": "Commissioner",
+    "seat": "Ward II",
+    "sourceUrl": "https://www.panamacity.gov/395/city-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Brian Grainger",
+    "role": "Commissioner",
+    "seat": "Ward III",
+    "sourceUrl": "https://www.panamacity.gov/395/city-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Josh Street",
+    "role": "Commissioner",
+    "seat": "Ward IV",
+    "sourceUrl": "https://www.panamacity.gov/395/city-commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1255125": {
+  "body": "City Commission",
+  "how": "The city's page: \"Commissioners must live within the district they represent, however they are elected at large.\"",
+  "name": "Parkland",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rich Walker",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofparkland.org/127/City-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Simeon Brier",
+    "role": "Commissioner",
+    "seat": "District One",
+    "sourceUrl": "https://www.cityofparkland.org/127/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Jordan Isrow",
+    "role": "Commissioner",
+    "seat": "District Two",
+    "sourceUrl": "https://www.cityofparkland.org/127/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Cindy Murphy-Salomone",
+    "role": "Commissioner",
+    "seat": "District Three",
+    "sourceUrl": "https://www.cityofparkland.org/127/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Neil Kanterman",
+    "role": "Commissioner",
+    "seat": "District Four",
+    "sourceUrl": "https://www.cityofparkland.org/127/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1255775": {
+  "body": "City Commission",
+  "how": "The city's page: \"Each of the four Commissioners is elected from a single geographic district\" and \"The Mayor is elected at large\".",
+  "name": "Pembroke Pines",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "acastillo@ppines.com",
+    "name": "Angelo Castillo",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ppines.com/160/Mayor-Angelo-Castillo"
+   },
+   {
+    "byWard": true,
+    "email": "tgood@ppines.com",
+    "name": "Thomas Good, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.ppines.com/157/Commissioner-Thomas-Good-Jr",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jschwartz@ppines.com",
+    "name": "Jay D. Schwartz",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.ppines.com/159/Commissioner-Jay-D-Schwartz",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mrodriguez@ppines.com",
+    "name": "Maria Rodriguez",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.ppines.com/158/Commissioner-Maria-Rodriguez",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Michael Hernandez",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.ppines.com/161/Vice-Mayor-Michael-Hernandez",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1255925": {
+  "body": "City Council",
+  "how": "The council's page: \"The Council consists of seven members elected by their respective district\". The mayor is elected by the whole city.",
+  "name": "Pensacola",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "D.C. Reeves",
+    "phone": "850-435-1625",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofpensacola.com/134/Office-of-the-Mayor"
+   },
+   {
+    "byWard": true,
+    "name": "Jennifer Brahier",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofpensacola.com/3209/Jennifer-Brahier",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Charles Bare",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofpensacola.com/3407/Charles-Bare",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Casey Jones",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofpensacola.com/3206/Casey-Jones",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jared Moore",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofpensacola.com/512/Jared-Moore",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "tbroughton@cityofpensacola.com",
+    "name": "Teniadé Broughton",
+    "phone": "850-903-2051",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofpensacola.com/3211/Teniad-Broughton",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Allison Patton",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofpensacola.com/3408/Allison-Patton",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Delarian Wiggins",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.cityofpensacola.com/3212/Delarian-Wiggins",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1256975": {
+  "body": "City Council",
+  "how": "The city charter (section CC-301): \"All members of the City Council, including the Mayor, shall be elected at large by the qualified voters of the City of Pinellas Park.\" The four council members hold seats numbered one to four; the city's page does not say who holds which.",
+  "name": "Pinellas Park",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "sbradbury@pinellaspark.gov",
+    "name": "Sandra Bradbury",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.pinellaspark.gov/440/Sandra-Bradbury"
+   },
+   {
+    "byWard": false,
+    "email": "rcbutler@pinellaspark.gov",
+    "name": "Ricky Butler",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.pinellaspark.gov/438/Ricky-Butler"
+   },
+   {
+    "byWard": false,
+    "email": "preed@pinellaspark.gov",
+    "name": "Patricia \"Patti\" Reed",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pinellaspark.gov/435/Patti-Reed"
+   },
+   {
+    "byWard": false,
+    "email": "tcaddell@pinellaspark.gov",
+    "name": "Tim Caddell",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pinellaspark.gov/416/Tim-Caddell"
+   },
+   {
+    "byWard": false,
+    "email": "ksabiel@pinellaspark.gov",
+    "name": "Keith V. Sabiel",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pinellaspark.gov/441/Keith-V-Sabiel"
+   }
+  ]
+ },
+ "1257425": {
+  "body": "City Council",
+  "how": "The city's council page: \"City Council consists of five (5) Council Members who are elected at large (citywide) to serve four-year terms.\" The mayor is elected separately.",
+  "name": "Plantation",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nsortal@plantation.org",
+    "name": "Nick Sortal",
+    "phone": "office (954) 797-2221",
+    "phonesExtra": [
+     "cell (954) 498-5337"
+    ],
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "eanderson@plantation.org",
+    "name": "Erik Anderson",
+    "phone": "(954) 498-3794",
+    "role": "Council member",
+    "seat": "Group 1",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "dhorland@plantation.org",
+    "name": "Denise Horland",
+    "phone": "(954) 498-6616",
+    "role": "Council member",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "jandreu@plantation.org",
+    "name": "Jennifer Andreu",
+    "phone": "(954) 654-1694",
+    "role": "Council member",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Aston Bright",
+    "role": "Council member",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "lreinstein@plantation.org",
+    "name": "Louis Reinstein",
+    "phone": "(954) 498-4080",
+    "role": "Council member",
+    "seat": "Group 5",
+    "sourceUrl": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council"
+   }
+  ]
+ },
+ "1257550": {
+  "body": "City Commission",
+  "how": "The city's page: the commission is \"five electors ... elected at large\", and the commission chooses the mayor.",
+  "name": "Plant City",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nkilton@plantcitygov.com",
+    "name": "Nathan A. Kilton",
+    "role": "Commissioner",
+    "seat": "Group 1",
+    "sourceUrl": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "jjones@plantcitygov.com",
+    "name": "Jason M. Jones",
+    "role": "Commissioner",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "kkerr@plantcitygov.com",
+    "name": "Karen Kerr",
+    "role": "Commissioner",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "jhaney@plantcitygov.com",
+    "name": "John L. Haney",
+    "role": "Commissioner",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "mtmathis@plantcitygov.com",
+    "name": "Mary Y. Thomas-Mathis",
+    "role": "Commissioner",
+    "seat": "Group 5",
+    "sourceUrl": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php"
+   }
+  ]
+ },
+ "1258050": {
+  "body": "City Commission",
+  "how": "The city's election page: \"The Mayor is elected at-large for a four year term and each commissioner is elected by district for a two year term\".",
+  "name": "Pompano Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rex Hardin",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission"
+   },
+   {
+    "byWard": true,
+    "name": "Audrey Fesik",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rhonda Sigerson-Eaton",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Alison Fournier",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Patricia Williams",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Darlene Smith",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pompanobeachfl.gov/government/city-commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1258575": {
+  "body": "City Council",
+  "how": "The city charter, section 5.05: council members \"shall reside in and qualify from each district, but shall be elected from the city at large.\" The mayor is elected by the whole city.",
+  "name": "Port Orange",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Scott Stiltner",
+    "phone": "386-214-4795",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.port-orange.org/173/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jonathan Foley",
+    "phone": "386-214-6514",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.port-orange.org/173/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Tracy Grubbs",
+    "phone": "386-295-7429",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.port-orange.org/173/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Shawn Goepfert",
+    "phone": "386-451-5865",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.port-orange.org/173/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Lance Green",
+    "phone": "386-451-5492",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.port-orange.org/173/City-Council"
+   }
+  ]
+ },
+ "1258715": {
+  "body": "City Council",
+  "how": "The city charter, section 3.01: the council consists of \"one member residing in each of the council districts, and a mayor, all to be elected at large on a nonpartisan basis by the electors of the city.\"",
+  "name": "Port St. Lucie",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steven Giordano",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Rick Meltzer",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "David Pickett",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jim Norton",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jolien Caraballo",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council"
+   }
+  ]
+ },
+ "1260975": {
+  "body": "City Council",
+  "how": "The city charter: \"The City of Riviera Beach shall be divided into four voting districts, however, the election shall be city-wide. The mayor and the candidates in group 5 shall be elected at large and without regard to districts.\"",
+  "name": "Riviera Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dlawson@rivierabeach.org",
+    "name": "Douglas Lawson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/mayor"
+   },
+   {
+    "byWard": false,
+    "email": "bguyton@rivierabeach.org",
+    "name": "Bruce Guyton",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/council-members/district-1"
+   },
+   {
+    "byWard": false,
+    "email": "kmiller@rivierabeach.org",
+    "name": "KaShamba Miller-Anderson",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/council-members/district-2"
+   },
+   {
+    "byWard": false,
+    "email": "slanier@rivierabeach.org",
+    "name": "Shirley D. Lanier",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/council-members/district-3"
+   },
+   {
+    "byWard": false,
+    "email": "gspiritis@rivierabeach.org",
+    "name": "Glen Spiritis",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/council-members/district-4"
+   },
+   {
+    "byWard": false,
+    "email": "fpanier@rivierabeach.org",
+    "name": "Fercella Davis Panier",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.rivierabch.com/elected-officials/council-members/district-5"
+   }
+  ]
+ },
+ "1261500": {
+  "body": "City Council",
+  "how": "The city's page: \"The City Council consists of six members elected at-large for three-year terms, along with the Mayor\".",
+  "name": "Rockledge",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "sferguson@cityofrockledge.org",
+    "name": "R. Shaun Ferguson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mcadore@cityofrockledge.org",
+    "name": "Michael A. Cadore Sr.",
+    "role": "Council member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council",
+    "vacant": true
+   },
+   {
+    "byWard": false,
+    "email": "jdiaz@cityofrockledge.org",
+    "name": "Judy Diaz",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "rjolley@cityofrockledge.org",
+    "name": "Rachele Jolley",
+    "role": "Council member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ddaski@cityofrockledge.org",
+    "name": "Duane A. Daski",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "tconnor@cityofrockledge.org",
+    "name": "Tara L. Connor",
+    "role": "Council member",
+    "seat": "Seat 6",
+    "sourceUrl": "https://www.cityofrockledge.org/129/City-Council"
+   }
+  ]
+ },
+ "1262100": {
+  "body": "Village Council",
+  "how": "The village's page: \"The four Council members and Mayor are elected at large.\"",
+  "name": "Royal Palm Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jeff Hmara",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.royalpalmbeachfl.gov/408/Jeff-Hmara"
+   },
+   {
+    "byWard": false,
+    "name": "Selena Samios",
+    "role": "Council member",
+    "seat": "Group 1",
+    "sourceUrl": "https://www.royalpalmbeachfl.gov/414/Selena-Samios"
+   },
+   {
+    "byWard": false,
+    "name": "Richard Valuntas",
+    "role": "Council member",
+    "seat": "Group 2",
+    "sourceUrl": "https://www.royalpalmbeachfl.gov/405/Richard-Valuntas"
+   },
+   {
+    "byWard": false,
+    "name": "Sylvia Sharps",
+    "role": "Council member",
+    "seat": "Group 3",
+    "sourceUrl": "https://www.royalpalmbeachfl.gov/404/Sylvia-Sharps"
+   },
+   {
+    "byWard": false,
+    "name": "Jan Rodusky",
+    "role": "Council member",
+    "seat": "Group 4",
+    "sourceUrl": "https://www.royalpalmbeachfl.gov/409/Jan-Rodusky"
+   }
+  ]
+ },
+ "1262625": {
+  "body": "City Council",
+  "how": "The city's page names its council members by seat number, not by district, so every member is shown for every address in the city.",
+  "name": "St. Cloud",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chris Robertson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.stcloudfl.gov/2/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jennifer A. Paul",
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.stcloudfl.gov/2/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Kolby Urban",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.stcloudfl.gov/2/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ken Gilbert",
+    "role": "Council member",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.stcloudfl.gov/2/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Alex Rodriguez",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.stcloudfl.gov/2/City-Council"
+   }
+  ]
+ },
+ "1263000": {
+  "body": "City Council",
+  "how": "The city charter: voters in each district choose the two candidates for its seat in the primary, and \"In the general municipal election the electors of the City at large shall ... vote for one candidate from each district\". The mayor is elected at large.",
+  "name": "St. Petersburg",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kenneth T. Welch",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/mayor_s_office/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Copley Gerdes",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Brandi Gabbard",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Harting",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Lisset Hanewicz",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Deborah Figgs-Sanders",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Gina Driscoll",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Corey Givens Jr.",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Richie Floyd",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.stpete.org/government/mayor___city_council/city_council/index.php"
+   }
+  ]
+ },
+ "1263650": {
+  "body": "City Commission",
+  "how": "The city's page: \"a citywide elected Mayor and four Commissioners elected by district\"",
+  "name": "Sanford",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Art Woodruff",
+    "phone": "(407) 688-5001",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://sanfordfl.gov/government/city-commission/"
+   },
+   {
+    "byWard": true,
+    "name": "Sheena Britton",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://sanfordfl.gov/government/city-commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kerry S. Wiggins, Sr.",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://sanfordfl.gov/government/city-commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick Austin",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://sanfordfl.gov/government/city-commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Claudia Thomas",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://sanfordfl.gov/government/city-commission/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1264175": {
+  "body": "City Commission",
+  "how": "The city's page: of the five commissioners \"two are elected at-large and three are elected from single-member districts\".",
+  "name": "Sarasota",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "kyle.battie@sarasotafl.gov",
+    "name": "Kyle Battie",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sarasotafl.gov/Department-Pages/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "liz.alpert@sarasotafl.gov",
+    "name": "Liz Alpert",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sarasotafl.gov/Department-Pages/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "kathy.kelleyohlrich@sarasotafl.gov",
+    "name": "Kathy Kelley Ohlrich",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sarasotafl.gov/Department-Pages/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "jen.ahearn-koch@sarasotafl.gov",
+    "name": "Jen Ahearn-Koch",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.sarasotafl.gov/Department-Pages/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "flo.entler@sarasotafl.gov",
+    "name": "Flo Entler",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.sarasotafl.gov/Department-Pages/City-Commission"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1264825": {
+  "body": "City Council",
+  "how": "The city's page: \"Elections are non-partisan and at-large.\" The council chooses the mayor and vice mayor from among its members.",
+  "name": "Sebastian",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Fred Jones",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofsebastian.org/266/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Bob McPartlan",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofsebastian.org/266/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Christopher Nunn",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofsebastian.org/266/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ed Dodd",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofsebastian.org/266/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Sherrie Matthews",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofsebastian.org/266/City-Council"
+   }
+  ]
+ },
+ "1269700": {
+  "body": "City Commission",
+  "how": "The city charter: the commission is \"five (5) commissioners one of whom shall be separately elected as Mayor who shall be electors of the city and elected at large by the qualified voters of the city.\"",
+  "name": "Sunrise",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Michael J. Ryan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Latoya S. Clarke",
+    "role": "Commissioner",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Joseph A. Scuotto",
+    "role": "Commissioner",
+    "seat": "Assistant Deputy Mayor",
+    "sourceUrl": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Jacqueline A. Guzman",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Neil C. Kerch",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission"
+   }
+  ]
+ },
+ "1270600": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by seat number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Tallahassee",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jacqueline \"Jack\" Porter",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.talgov.com/cityleadership/porter"
+   },
+   {
+    "byWard": false,
+    "name": "Curtis Richardson",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.talgov.com/cityleadership/richardson"
+   },
+   {
+    "byWard": false,
+    "name": "PJ Perez",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.talgov.com/cityleadership/perez"
+   },
+   {
+    "byWard": false,
+    "name": "Jeremy Matlow",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.talgov.com/cityleadership/matlow"
+   },
+   {
+    "byWard": false,
+    "name": "Dianne Williams-Cox",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.talgov.com/cityleadership/williams-cox"
+   }
+  ]
+ },
+ "1270675": {
+  "body": "City Commission",
+  "how": "The city charter: \"Qualified electors residing within each district shall vote for not more than one (1) candidate for the offices of city commissioner from that district and shall not be entitled to vote for candidates for city commission from any other district. Candidates for the office of mayor shall run citywide.\"",
+  "name": "Tamarac",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "michelle.gomez@tamarac.gov",
+    "name": "Michelle J. Gomez",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tamarac.gov/152/Mayor---Michelle-J-Gomez"
+   },
+   {
+    "byWard": true,
+    "name": "Marlon D. Bolton",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.tamarac.gov/944/Vice-Mayor---Marlon-D-Bolton-Dist-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Gelin",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.tamarac.gov/1081/Commissioner---Mike-Gelin-Dist-2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "district3@tamarac.gov",
+    "name": "Krystal Patterson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.tamarac.gov/1444/Commissioner---Krystal-Patterson-Dist-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kicia.daniel@tamarac.gov",
+    "name": "Kicia Daniel",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.tamarac.gov/1280/Commissioner---Kicia-Daniel-District-4",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1271000": {
+  "body": "City Council",
+  "how": "The council's page about itself: \"Council members for Districts #1, #2, and #3 are elected at-large (meaning city-wide) and those from Districts #4 through #7 are elected in individual districts\".",
+  "name": "Tampa",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jane Castor",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tampa.gov/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Alan Clendenin",
+    "role": "Council member",
+    "seat": "District 1 (at large)",
+    "sourceUrl": "https://www.tampa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Guido Maniscalco",
+    "role": "Council member",
+    "seat": "District 2 (at large)",
+    "sourceUrl": "https://www.tampa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Lynn Hurtak",
+    "role": "Council member",
+    "seat": "District 3 (at large)",
+    "sourceUrl": "https://www.tampa.gov/city-council"
+   },
+   {
+    "byWard": true,
+    "name": "Bill Carlson",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.tampa.gov/city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Naya Young",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.tampa.gov/city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Charlie Miranda",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.tampa.gov/city-council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Robin Lockett",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.tampa.gov/city-council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1271150": {
+  "body": "Board of Commissioners",
+  "how": "The city's page names its commissioners by seat, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Tarpon Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jkoulianos@ctsfl.us",
+    "name": "John Koulianos",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ctsfl.us/272/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Panagiotis (Peter) Koulias",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.ctsfl.us/272/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "dbanther@ctsfl.us",
+    "name": "David Banther",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.ctsfl.us/272/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "lweaver@ctsfl.us",
+    "name": "Lori Weaver",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.ctsfl.us/272/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "meisner@ctsfl.us",
+    "name": "Michael Eisner",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.ctsfl.us/272/Board-of-Commissioners"
+   }
+  ]
+ },
+ "1271400": {
+  "body": "City Council",
+  "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+  "name": "Temple Terrace",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Andy Ross",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.templeterrace.gov/108/City-Council-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "James Chambers",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.templeterrace.gov/108/City-Council-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Alison Fernandez",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.templeterrace.gov/108/City-Council-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Gil Schisler",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.templeterrace.gov/108/City-Council-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Erik Kravets",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.templeterrace.gov/108/City-Council-Mayor"
+   }
+  ]
+ },
+ "1271900": {
+  "body": "City Council",
+  "how": "The city's council page: \"Titusville has 'at-large' elections; that is, all City voters have the opportunity to vote for the candidate of their choice to fill each vacancy and to represent the City as a whole.\" The mayor is a council member elected the same way.",
+  "name": "Titusville",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "andrew.connors@titusville.com",
+    "name": "Andrew Connors",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.titusville.com/515/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "megan.moscoso@titusville.com",
+    "name": "Megan Moscoso",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.titusville.com/515/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "elizabeth.baker@titusville.com",
+    "name": "Elizabeth Baker",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.titusville.com/515/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "sarah.stoeckel@titusville.com",
+    "name": "Sarah Stoeckel",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.titusville.com/515/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "kayla.manning@titusville.com",
+    "name": "Kayla Manning",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.titusville.com/515/City-Council"
+   }
+  ]
+ },
+ "1273900": {
+  "body": "City Council",
+  "how": "The city charter (section 3.01): the council is six members and a mayor, \"all to be elected at large\". The city's page numbers the mayor's seat 7.",
+  "name": "Venice",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jboldt@venicefl.gov",
+    "name": "Jim Boldt",
+    "phone": "941-303-3485",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "lweed@venicefl.gov",
+    "name": "Lloyd Weed",
+    "phone": "941-468-4188",
+    "role": "Council member",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "christopher.derbak@venicefl.gov",
+    "name": "Chris Derbak",
+    "phone": "941-724-7453",
+    "role": "Council member",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "kengelke@venicefl.gov",
+    "name": "Kevin Engelke",
+    "phone": "941-800-8889",
+    "role": "Council member",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council",
+    "vacant": true
+   },
+   {
+    "byWard": false,
+    "email": "rhoward@venicefl.gov",
+    "name": "Rick Howard",
+    "phone": "941-724-7829",
+    "role": "Council member",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "rfrank@venicefl.gov",
+    "name": "Rachel Frank",
+    "phone": "941-468-3191",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.venicegov.com/government/mayor-city-council"
+   }
+  ]
+ },
+ "1275812": {
+  "body": "Village Council",
+  "how": "The village's page names its council members without districts, so every member is shown for every address in the village.",
+  "name": "Wellington",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Michael J. Napoleone",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.wellingtonfl.gov/320/Village-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Maria S. Antuña",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.wellingtonfl.gov/320/Village-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Amanda Silvestri",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.wellingtonfl.gov/320/Village-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Stephen A. Levin",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.wellingtonfl.gov/320/Village-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Johnny Meier",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.wellingtonfl.gov/320/Village-Council"
+   }
+  ]
+ },
+ "1276500": {
+  "body": "City Council",
+  "how": "The city's page: \"The Mayor and City Council are elected at large from the voters of the City.\"",
+  "name": "West Melbourne",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Andrea Young",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "John Dittmore",
+    "role": "Council member",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Alexis McGuire",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Pat Bentley",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Diana Adams",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Helen Voltz",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Austin Gaylord",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westmelbourne.gov/122/City-Council"
+   }
+  ]
+ },
+ "1276582": {
+  "body": "City Commission",
+  "how": "The city's election page: \"The Mayor and Commissioners are elected at-large by a plurality vote\" and \"Although the Commission seats are separated into districts, all registered voters in Weston can vote for each seat.\"",
+  "name": "Weston",
+  "read": "2026-11-29",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Margaret Brown",
+    "phone": "954-405-2487",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.westonfl.org/government/city-commission/the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Fabio A. Andrade",
+    "phone": "954-405-3406",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.westonfl.org/government/city-commission/the-city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Henry Mead",
+    "phone": "954-405-2861",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.westonfl.org/government/city-commission/the-city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "pbernardini@westonfl.org",
+    "name": "Patricia C. Bernardini",
+    "phone": "954-892-8378",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.westonfl.org/government/city-commission/the-city-commission"
+   },
+   {
+    "byWard": false,
+    "email": "aortega@westonfl.org",
+    "name": "Alfredo Ortega",
+    "phone": "954-892-8383",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.westonfl.org/government/city-commission/the-city-commission"
+   }
+  ]
+ },
+ "1276600": {
+  "body": "City Commission",
+  "how": "The city's page: \"The City of West Palm Beach is divided into 5 districts. Each has its own commissioner. Commissioners are elected into office during city-wide elections.\" The mayor is elected by the whole city.",
+  "name": "West Palm Beach",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Keith A. James",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "cward@wpb.org",
+    "name": "Cathleen Ward",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "swarren@wpb.org",
+    "name": "Shalonda Warren",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "cfox@wpb.org",
+    "name": "Christy Fox",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "jpeduzzi@wpb.org",
+    "name": "Joseph Peduzzi",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "email": "ssylvester@wpb.org",
+    "name": "Stephen Sylvester",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.wpb.org/Our-City/City-Commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "1278250": {
+  "body": "City Commission",
+  "how": "The city's page: \"City Commissioners serve three-year terms and are elected by district with the Mayor elected by a city-wide vote.\"",
+  "name": "Winter Garden",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "John Rees",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cwgdn.com/329/City-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "Lisa L. Bennett",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cwgdn.com/329/City-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Iliana R. Jones",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cwgdn.com/329/City-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Chloe Johnson-Brunson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cwgdn.com/329/City-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Colin Sharman",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cwgdn.com/329/City-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "1278275": {
+  "body": "City Commission",
+  "how": "The city's page: \"Commissioners are elected at large, via a non-partisan election, and serve a 4-year term.\" The commission appoints the mayor and mayor pro tem.",
+  "name": "Winter Haven",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tmercer@mywinterhaven.com",
+    "name": "L. Tracy Mercer",
+    "phone": "863-289-2944",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://www.mywinterhaven.com/220/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "nbirdsong@mywinterhaven.com",
+    "name": "Nathaniel J. Birdsong, Jr.",
+    "phone": "863-289-9813",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://www.mywinterhaven.com/220/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "byates@mywinterhaven.com",
+    "name": "Brian Yates",
+    "phone": "863-662-9131",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://www.mywinterhaven.com/220/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "cadavis@mywinterhaven.com",
+    "name": "Chad Davis",
+    "phone": "863-364-8998",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://www.mywinterhaven.com/220/City-Commission"
+   },
+   {
+    "byWard": false,
+    "email": "cdollison@mywinterhaven.com",
+    "name": "Clifton E. Dollison",
+    "phone": "863-289-4036",
+    "role": "Commissioner",
+    "seat": "Seat 5",
+    "sourceUrl": "https://www.mywinterhaven.com/220/City-Commission"
+   }
+  ]
+ },
+ "1278300": {
+  "body": "City Commission",
+  "how": "The city's page names its commissioners by seat number, not by district, so every commissioner is shown for every address in the city.",
+  "name": "Winter Park",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Sheila DeCiccio",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cityofwinterpark.org/government/city-commission/bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Elizabeth Ingram",
+    "role": "Commissioner",
+    "seat": "Seat 1",
+    "sourceUrl": "https://cityofwinterpark.org/government/city-commission/bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Craig Russell",
+    "role": "Commissioner",
+    "seat": "Seat 2",
+    "sourceUrl": "https://cityofwinterpark.org/government/city-commission/bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Kris Cruzada",
+    "role": "Commissioner",
+    "seat": "Seat 3",
+    "sourceUrl": "https://cityofwinterpark.org/government/city-commission/bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Warren Lindsey",
+    "role": "Commissioner",
+    "seat": "Seat 4",
+    "sourceUrl": "https://cityofwinterpark.org/government/city-commission/bios/"
+   }
+  ]
+ },
+ "1278325": {
+  "body": "City Commission",
+  "how": "The city's page: \"while each of the five City Commissioners hails from a different district, they and the Mayor are elected at-large to serve the entire City rather than specific neighborhoods.\"",
+  "name": "Winter Springs",
+  "read": "2026-11-29",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kmccann@winterspringsfl.org",
+    "name": "Kevin McCann",
+    "phone": "407-327-5956",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Paul Diaz",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Victoria Bruce",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Sarah Baker",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Cade Resnick",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Mark Caruso",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.winterspringsfl.org/217/Mayor-Commission"
+   }
+  ]
+ }
+}

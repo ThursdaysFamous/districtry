@@ -1,0 +1,8 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/st._petersburg/codes/code_of_ordinances?nodeId=PTICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29. Version: Nov 25, 2026 (current), Supplement 55.)
+PART I - CHARTER
+Sec. 3.01. - Mayor; City Council; powers, composition.
+There shall be a City Council which shall be the governing body of the City with all legislative powers of the City vested therein consisting of eight (8) Council Members, one (1) to be elected from each of the eight (8) election districts of the City. There shall also be a Mayor who is elected at large and who shall not be a member of City Council.
+Sec. 5.05 (a) Primary elections. ... The two candidates from each district receiving the highest number of votes cast by the electors of said district shall be declared the primary nominees ...
+General elections. ... In the general municipal election the electors of the City at large shall, from among the candidates on the ballot, vote for one candidate from each district and, if applicable, for one candidate for Mayor; the candidate from each district receiving the highest number of votes shall be declared elected as Council Member from said district ...

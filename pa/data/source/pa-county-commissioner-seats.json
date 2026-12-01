@@ -1,0 +1,689 @@
+{
+ "read": "2026-11-28",
+ "counties": {
+  "Adams": {
+   "page": "https://www.adamscountypa.gov/departments/commissioners/meetcommissionersstaff",
+   "names": [
+    "Randy Phiel",
+    "Jim Martin",
+    "Mark Clowney"
+   ]
+  },
+  "Allegheny": {
+   "charter": {
+    "body": "Allegheny County Council",
+    "executive": "Sara Innamorato",
+    "executiveTitle": "County Executive",
+    "executivePage": "https://www.alleghenycounty.us/Government/County-Executive",
+    "councilPage": "https://www.alleghenycounty.us/Government/Row-Offices/County-Council/Council-Members",
+    "seats": 15,
+    "districtSeats": 13,
+    "members": [
+     "Bethany Hallam",
+     "Alex Rose",
+     "Kathleen Madonna-Emmerling",
+     "Suzanne Filiaggi",
+     "Lissa Geiger Shulman",
+     "Patrick Catena",
+     "Dan Grzybek",
+     "John F. Palmiere",
+     "Nicholas Futules",
+     "Michelle Naccarati-Chapkis",
+     "Aaron Adams",
+     "DeWitt Walton",
+     "Paul Klein",
+     "Robert Palmosina",
+     "Jordan Botta"
+    ],
+    "seatOf": {
+     "Bethany Hallam": "At-Large",
+     "Alex Rose": "At-Large",
+     "Kathleen Madonna-Emmerling": "District 1",
+     "Suzanne Filiaggi": "District 2",
+     "Lissa Geiger Shulman": "District 3",
+     "Patrick Catena": "District 4",
+     "Dan Grzybek": "District 5",
+     "John F. Palmiere": "District 6",
+     "Nicholas Futules": "District 7",
+     "Michelle Naccarati-Chapkis": "District 8",
+     "Aaron Adams": "District 9",
+     "DeWitt Walton": "District 10",
+     "Paul Klein": "District 11",
+     "Robert Palmosina": "District 12",
+     "Jordan Botta": "District 13"
+    },
+    "compositionPage": "https://www.alleghenycounty.us/Government/Row-Offices/County-Council"
+   }
+  },
+  "Armstrong": {
+   "page": "https://www.co.armstrong.pa.us/index.php/county-government-m/commissioners-m",
+   "names": [
+    "John Strate",
+    "Anthony Shea",
+    "Pat Fabian"
+   ]
+  },
+  "Beaver": {
+   "page": "https://www.beavercountypa.gov/departments/board-of-commissioners",
+   "names": [
+    "Daniel C. Camp III",
+    "Jack Manning",
+    "Tony Amadio"
+   ]
+  },
+  "Bedford": {
+   "page": "https://www.bedfordcountypa.org/government/commissioners/index.php",
+   "names": [
+    "Mike Stiles",
+    "J.R. Winck",
+    "Deb Baughman"
+   ]
+  },
+  "Berks": {
+   "page": "https://www.berkspa.gov/departments/commissioners",
+   "names": [
+    "Christian Y. Leinbach",
+    "Michael S. Rivera",
+    "Dante Santoni, Jr."
+   ]
+  },
+  "Blair": {
+   "page": "https://www.blaircountypa.gov/departments/commissioners",
+   "names": [
+    "David Kessling",
+    "Amy E. Webster",
+    "Laura O. Burke"
+   ]
+  },
+  "Bradford": {
+   "page": "https://www.bradfordcountypa.gov/directory.aspx",
+   "names": [
+    "Daryl Miller",
+    "Doug McLinko",
+    "Zachary Gates"
+   ]
+  },
+  "Bucks": {
+   "page": "https://www.buckscounty.gov/190/Commissioners",
+   "names": [
+    "Diane M. Ellis-Marseglia",
+    "Robert J. Harvie Jr.",
+    "Gene DiGirolamo"
+   ]
+  },
+  "Butler": {
+   "page": "https://www.butlercountypa.gov/470/Board-of-Commissioners",
+   "names": [
+    "Leslie A. Osche",
+    "Kimberly D. Geyer",
+    "Kevin E. Boozel"
+   ]
+  },
+  "Cambria": {
+   "page": "https://www.cambriacountypa.gov/commissioners-office/",
+   "names": [
+    "Scott W. Hunt",
+    "Keith Rager",
+    "Thomas C. Chernisky"
+   ]
+  },
+  "Cameron": {
+   "page": "https://www.cameroncountypa.com/government/commissioners/index.php",
+   "names": [
+    "Jessica D. Herzing",
+    "James D. Moate",
+    "Joshua D. Zucal"
+   ]
+  },
+  "Carbon": {
+   "page": "https://www.carboncountypa.gov/government/boards_authorities___commissions_/board_of_commissioners.php",
+   "names": [
+    "Wayne E. Nothstein",
+    "Rocky Ahner",
+    "Mike Sofranko"
+   ]
+  },
+  "Centre": {
+   "page": "https://www.centrecountypa.gov/163/Board-of-Commissioners",
+   "names": [
+    "Mark Higgins",
+    "Amber Concepcion",
+    "Steven G. Dershem"
+   ]
+  },
+  "Chester": {
+   "page": "https://www.chesco.org/203/Commissioners",
+   "names": [
+    "Josh Maxwell",
+    "Marian D. Moskowitz",
+    "Eric M. Roe"
+   ]
+  },
+  "Clarion": {
+   "page": "https://www.co.clarion.pa.us/government/elected_officials/commissioners/index.php",
+   "names": [
+    "Wayne Brosius",
+    "Ted Tharan",
+    "Braxton White"
+   ]
+  },
+  "Clearfield": {
+   "page": "https://clearfieldcountypa.gov/162/Commissioners",
+   "names": [
+    "Tim Winters",
+    "John Sobel",
+    "Dave Glass"
+   ]
+  },
+  "Clinton": {
+   "page": "https://www.clintoncountypa.gov/government/commissioners",
+   "names": [
+    "James Russo",
+    "Jeff Snyder",
+    "Angela Harding"
+   ],
+   "excerpt": "commissioners/clinton-2026-11-28.txt",
+   "readBy": "hand",
+   "why": "the county's website answers this project's reader with HTTP 403 (measured 2026-11-28)"
+  },
+  "Columbia": {
+   "page": "https://columbiapa.org/commissioners/index.php",
+   "unnamed": "The county's website names its commissioners only by their surnames, and this app does not complete a name it was not given."
+  },
+  "Crawford": {
+   "page": "https://crawfordcountypa.net/government/elected-officials/",
+   "names": [
+    "Scott T. Schell",
+    "Eric Henry",
+    "Christopher R. Seeley"
+   ]
+  },
+  "Cumberland": {
+   "page": "https://www.cumberlandcountypa.gov/1938/Meet-the-Commissioners",
+   "names": [
+    "Kelly Neiderer",
+    "Jean Foschi",
+    "Gary Eichelberger"
+   ]
+  },
+  "Dauphin": {
+   "page": "https://www.dauphincounty.gov/government/publicly-elected-officials/commissioners",
+   "names": [
+    "Justin Douglas",
+    "Mike Pries",
+    "George P. Hartwick, III"
+   ]
+  },
+  "Delaware": {
+   "charter": {
+    "body": "Delaware County Council",
+    "councilPage": "https://www.delcopa.gov/council",
+    "seats": 5,
+    "districtSeats": 0,
+    "members": [
+     "Richard R. Womack",
+     "Christine A. Reuther",
+     "Monica Taylor",
+     "Elaine Paul Schaefer",
+     "Joanne Phillips"
+    ],
+    "compositionPage": "https://ecode360.com/13342013"
+   }
+  },
+  "Elk": {
+   "page": "https://countyofelkpa.gov/elk-county-offices/board-of-commissioners/",
+   "names": [
+    "Fritz Lecker",
+    "Matthew Quesenberry",
+    "Gregory Gebauer"
+   ]
+  },
+  "Erie": {
+   "charter": {
+    "body": "Erie County Council",
+    "executive": "Christina Vogel",
+    "executiveTitle": "County Executive",
+    "executivePage": "https://eriecountypa.gov/",
+    "councilPage": "https://www.eriecountycouncilpa.gov/county-council",
+    "seats": 7,
+    "districtSeats": 7,
+    "members": [
+     "Terry M. Scutella",
+     "Jim Wertz",
+     "Rock Copeland",
+     "Jim Winarski",
+     "Chris Drexel",
+     "Charlie Bayle",
+     "Ellen Schauerman"
+    ],
+    "seatOf": {
+     "Terry M. Scutella": "District 1",
+     "Jim Wertz": "District 2",
+     "Rock Copeland": "District 3",
+     "Jim Winarski": "District 4",
+     "Chris Drexel": "District 5",
+     "Charlie Bayle": "District 6",
+     "Ellen Schauerman": "District 7"
+    }
+   }
+  },
+  "Fayette": {
+   "page": "https://www.fayettecountypa.org/562/County-Commissioners",
+   "names": [
+    "Scott Dunn",
+    "Vince Vicites",
+    "Harry Dutch Kaufman"
+   ]
+  },
+  "Forest": {
+   "page": "https://www.co.forest.pa.us/government/county_commissioners.php",
+   "names": [
+    "Mark S. Kingston",
+    "Robert J. Snyder, Jr.",
+    "Patrick F. Kline"
+   ]
+  },
+  "Franklin": {
+   "page": "https://www.franklincountypa.gov/franklin-county-commissioners-release-proposed-2027-budget-without-tax-increase/",
+   "names": [
+    "Dean Horst",
+    "John Flannery",
+    "Bob Ziobrowski"
+   ],
+   "why": "the county's commissioners page names nobody; its release of the proposed 2027 budget names all three"
+  },
+  "Fulton": {
+   "page": "https://www.co.fulton.pa.us/commissioners.php",
+   "names": [
+    "Randy H. Bunch",
+    "Steven L. Wible",
+    "Hervey P. Hann"
+   ]
+  },
+  "Greene": {
+   "page": "https://greenecountypa.gov/commissioners",
+   "names": [
+    "Jared Edgreen",
+    "Betsy McClure",
+    "Blair Zimmerman"
+   ]
+  },
+  "Huntingdon": {
+   "page": "https://www.huntingdoncountypa.gov/departments/commissioners",
+   "names": [
+    "Scott Walls",
+    "Jeff Thomas",
+    "Patrick Reeder"
+   ],
+   "intermediate": "godaddy-tls-dv-r1v1"
+  },
+  "Indiana": {
+   "page": "https://www.indianacountypa.gov/departments/commissioners/",
+   "names": [
+    "R. Michael Keith",
+    "Bonni S. Dunlap",
+    "Sherene Hess"
+   ]
+  },
+  "Jefferson": {
+   "page": "https://www.jeffersoncountypa.gov/departments/commissioners/",
+   "unnamed": "The county's website names its commissioners only by their surnames, and this app does not complete a name it was not given."
+  },
+  "Juniata": {
+   "page": "https://www.juniatacountypa.gov/246/Commissioners",
+   "names": [
+    "Alice J. Gray",
+    "Todd A. Graybill",
+    "Mark R. Partner"
+   ]
+  },
+  "Lackawanna": {
+   "page": "https://www.lackawannacounty.org/government/elected_officials/board_of_commissioners/index.php",
+   "names": [
+    "Bill Gaughan",
+    "Thom Welby",
+    "Chris Chermak"
+   ]
+  },
+  "Lancaster": {
+   "page": "https://co.lancaster.pa.us/131",
+   "names": [
+    "Ray D'Agostino",
+    "Joshua G. Parsons",
+    "Alice Yoder"
+   ]
+  },
+  "Lawrence": {
+   "page": "https://lawrencecountypa.gov/departments/commissioners",
+   "names": [
+    "Dan Vogler",
+    "Chris Sainato",
+    "Dan Kennedy"
+   ]
+  },
+  "Lebanon": {
+   "page": "https://www.lebanoncountypa.gov/departments/commissioners",
+   "names": [
+    "Robert J. Phillips",
+    "Michael J. Kuhn",
+    "Jo Ellen Litz"
+   ]
+  },
+  "Lehigh": {
+   "charter": {
+    "body": "Lehigh County Board of Commissioners",
+    "executive": "Josh Siegel",
+    "executiveTitle": "County Executive",
+    "executivePage": "https://www.lehighcounty.org/Departments/County-Executive",
+    "councilPage": "https://www.lehighcounty.org/Departments/Commissioners/Commissioner-Profiles",
+    "seats": 9,
+    "districtSeats": 5,
+    "members": [
+     "Sheila Alvarado",
+     "Phillips Armstrong",
+     "Ron W. Beitler",
+     "Geoff Brace",
+     "Zach Cole-Borghi",
+     "Sarah Fevig",
+     "Dan Hartzell",
+     "Antonio A. Pineda",
+     "April Riddick"
+    ],
+    "intermediate": "godaddy-g2",
+    "compositionPage": "https://www.lehighcounty.org/LinkClick.aspx?fileticket=rFXU4CpRA_c%3d&tabid=299&portalid=0"
+   }
+  },
+  "Luzerne": {
+   "charter": {
+    "body": "Luzerne County Council",
+    "councilPage": "https://www.luzernecounty.org/437/County-Council",
+    "seats": 11,
+    "members": [
+     "Jimmy Sabatino",
+     "Brittany Stephenson",
+     "John Lombardo",
+     "Patty Krushnowski",
+     "Joanna Bryn Smith",
+     "Harry Haas",
+     "Lee Ann McDermott",
+     "Dawn Simmons",
+     "Chris Belles",
+     "Denise Williams",
+     "Steve Coslett"
+    ]
+   }
+  },
+  "Lycoming": {
+   "page": "https://lycomingcountypa.gov/government/commissioners/index.php",
+   "names": [
+    "Scott L. Metzger",
+    "Marc C. Sortman",
+    "Mark Mussina"
+   ]
+  },
+  "McKean": {
+   "page": "https://www.mckeancountypa.gov/government/commissioners/index.php",
+   "names": [
+    "Thomas Kreiner",
+    "Carol Duffy",
+    "Mary Wilder"
+   ]
+  },
+  "Mercer": {
+   "page": "https://www.mercercountypa.gov/Commissioners/default.htm",
+   "names": [
+    "Ann Coleman",
+    "Bill Finley",
+    "Timothy McGonigle"
+   ]
+  },
+  "Mifflin": {
+   "page": "https://www.mifflincountypa.gov/commissioners",
+   "names": [
+    "Kevin P. Kodish",
+    "Noah Wise",
+    "Robert Postal"
+   ],
+   "intermediate": "godaddy-tls-dv-r1v1"
+  },
+  "Monroe": {
+   "page": "https://www.monroecountypa.gov/departments/commissioners",
+   "names": [
+    "John D. Christy",
+    "David C. Parker",
+    "Sharon S. Laverdure"
+   ]
+  },
+  "Montgomery": {
+   "page": "https://www.montgomerycountypa.gov/",
+   "names": [
+    "Jamila H. Winder",
+    "Neil K. Makhija",
+    "Thomas DiBello"
+   ]
+  },
+  "Montour": {
+   "page": "https://montourcounty.gov/departments/commissioners",
+   "names": [
+    "Rebecca A. Dressler",
+    "Scott E. Lynn",
+    "Trevor S. Finn"
+   ]
+  },
+  "Northampton": {
+   "charter": {
+    "body": "Northampton County Council",
+    "executive": "Tara Zrinski",
+    "executiveTitle": "County Executive",
+    "executivePage": "https://norcopa.gov/county-executive",
+    "councilPage": "https://norcopa.gov/county-council",
+    "seats": 9,
+    "mixed": true,
+    "withheld": "The council's page lists nine members and also asks for applicants to fill a vacancy in District 3, so its list is changing and its members are not named here until the seat is filled."
+   }
+  },
+  "Northumberland": {
+   "page": "https://northumberlandcountypa.gov/commissioners/",
+   "names": [
+    "Samuel J. Schiccatano",
+    "Joseph M. Klebon",
+    "Meghan K. Beck"
+   ]
+  },
+  "Perry": {
+   "page": "https://perryco.org/departments/commisioners/",
+   "names": [
+    "Frank Campbell",
+    "Brenda L. Watson",
+    "Bill Lyons"
+   ]
+  },
+  "Philadelphia": {
+   "charter": {
+    "body": "Philadelphia City Council",
+    "executive": "Cherelle L. Parker",
+    "executiveTitle": "Mayor",
+    "executivePage": "https://www.phila.gov/",
+    "councilPage": "https://phlcouncil.com/council-members/",
+    "seats": 17,
+    "districtSeats": 10,
+    "members": [
+     "Mark Squilla",
+     "Kenyatta Johnson",
+     "Jamie Gauthier",
+     "Curtis Jones, Jr.",
+     "Jeffery Young, Jr.",
+     "Michael Driscoll",
+     "Quetcy Lozada",
+     "Cindy Bass",
+     "Anthony Phillips",
+     "Brian J. O’Neill",
+     "Katherine Gilmore Richardson",
+     "Isaiah Thomas",
+     "Jim Harrity",
+     "Nina Ahmad",
+     "Rue Landau",
+     "Kendra Brooks",
+     "Nicolas O’Rourke"
+    ],
+    "seatOf": {
+     "Mark Squilla": "District 1",
+     "Kenyatta Johnson": "District 2",
+     "Jamie Gauthier": "District 3",
+     "Curtis Jones, Jr.": "District 4",
+     "Jeffery Young, Jr.": "District 5",
+     "Michael Driscoll": "District 6",
+     "Quetcy Lozada": "District 7",
+     "Cindy Bass": "District 8",
+     "Anthony Phillips": "District 9",
+     "Brian J. O’Neill": "District 10",
+     "Katherine Gilmore Richardson": "At-Large",
+     "Isaiah Thomas": "At-Large",
+     "Jim Harrity": "At-Large",
+     "Nina Ahmad": "At-Large",
+     "Rue Landau": "At-Large",
+     "Kendra Brooks": "At-Large",
+     "Nicolas O’Rourke": "At-Large"
+    },
+    "note": "Philadelphia County and the City of Philadelphia are one government, so the city's mayor and City Council govern the county too."
+   }
+  },
+  "Pike": {
+   "page": "https://www.pikepa.org/government/commissioners_office/index.php",
+   "names": [
+    "Matthew M. Osterberg",
+    "Ronald R. Schmalzle",
+    "Christa L. Caceres"
+   ]
+  },
+  "Potter": {
+   "page": "https://pottercountypa.gov/government/commissioners.php",
+   "names": [
+    "Nancy Grupp",
+    "Paul Heimel",
+    "Robert Rossman"
+   ]
+  },
+  "Schuylkill": {
+   "page": "https://schuylkillcountypa.gov/government/commissioners/index.php",
+   "names": [
+    "Larry J. Padora Jr.",
+    "Barron L Hetherington",
+    "Gary J. Hess"
+   ],
+   "excerpt": "commissioners/schuylkill-2026-11-28.txt",
+   "readBy": "hand",
+   "why": "the county's robots.txt disallows every automated reader (measured 2026-11-28)"
+  },
+  "Snyder": {
+   "page": "http://www.snydercounty.org/departments/commissioners/",
+   "names": [
+    "Joe Kantz",
+    "Chuck Steininger",
+    "Adam Ewig"
+   ]
+  },
+  "Somerset": {
+   "page": "https://www.co.somerset.pa.us/department.asp?deptnum=46",
+   "names": [
+    "Brian K. Fochtman",
+    "Irvin H. Kimmel Jr",
+    "Pamela A. Tokar-Ickes"
+   ],
+   "excerpt": "commissioners/somerset-2026-11-28.txt",
+   "readBy": "hand",
+   "why": "the county's robots.txt disallows every automated reader (measured 2026-11-28)"
+  },
+  "Sullivan": {
+   "page": "https://www.sullivancountypa.gov/commissioners",
+   "names": [
+    "Brian Hoffman",
+    "Darlene Fenton",
+    "Scott Myers, Jr."
+   ]
+  },
+  "Susquehanna": {
+   "page": "https://www.susqco.com/departments/county-commissioners",
+   "names": [
+    "Alan M. Hall",
+    "David Darrow",
+    "Robert G. McNamara"
+   ]
+  },
+  "Tioga": {
+   "page": "https://www.tiogacountypa.us/departments/commissioners",
+   "names": [
+    "Sam VanLoon",
+    "Marc Rice",
+    "Shane Nickerson"
+   ]
+  },
+  "Union": {
+   "page": "https://unioncountypa.org/commissioners/",
+   "names": [
+    "Preston Boop",
+    "Jeff Reber",
+    "Stacy Richards"
+   ]
+  },
+  "Venango": {
+   "page": "https://www.venangocountypa.gov/elected_officials/county_commissioners.php",
+   "names": [
+    "Sam Breene",
+    "Ken Bryan",
+    "Tim Heffernan"
+   ]
+  },
+  "Warren": {
+   "page": "https://warrencountypa.gov/1188/Commissioners",
+   "names": [
+    "Kenneth Klakamp",
+    "Tricia Durbin",
+    "Daniel Glotz"
+   ]
+  },
+  "Washington": {
+   "page": "https://www.washingtoncopa.gov/board-of-commissioners",
+   "names": [
+    "Nick Sherman",
+    "Electra S. Janis",
+    "Larry Maggi"
+   ]
+  },
+  "Wayne": {
+   "page": "https://waynecountypa.gov/539/County-Commissioners",
+   "names": [
+    "Brian Smith",
+    "Jocelyn Cramer",
+    "James Shook"
+   ]
+  },
+  "Westmoreland": {
+   "page": "https://www.westmorelandcountypa.gov/",
+   "names": [
+    "Sean Kertes",
+    "Douglas W. Chew",
+    "Ted Kopas"
+   ],
+   "excerpt": "commissioners/westmoreland-2026-11-28.txt",
+   "readBy": "hand",
+   "why": "the county's website answers this project's reader with HTTP 403 (measured 2026-11-28)"
+  },
+  "Wyoming": {
+   "page": "https://wyomingcountypa.gov/commissioners/staff/",
+   "names": [
+    "Richard Wilbur",
+    "Thomas S. Henry",
+    "Ernest A. King, Jr."
+   ]
+  },
+  "York": {
+   "page": "https://www.yorkcountypa.gov/323/Meet-the-Commissioners",
+   "names": [
+    "Julie Wheeler",
+    "Scott Burford",
+    "Doug Hoke"
+   ]
+  }
+ }
+}

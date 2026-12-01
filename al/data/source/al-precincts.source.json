@@ -1,0 +1,94 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 442,
+  "sha256": "e4752bfecfb2107b4ad5f20050fc05090ed8e9aa086602a38c95ded9f349b0fe"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "01003": {
+   "item": "7d4cff5848314f159779f53a21ba96d0",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0",
+   "layer_edited": "2026-02-18T15:27:12Z",
+   "records": 63
+  },
+  "01045": {
+   "item": "524dbf230c4b48c1b6b4b5918cfe8c02",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7",
+   "layer_edited": "2022-12-20T17:24:42Z",
+   "records": 18
+  },
+  "01051": {
+   "item": "6b1ee30d2a3a43c2aa77e9cc36fa0f17",
+   "layer": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1",
+   "layer_edited": "2025-04-03T20:39:47Z",
+   "records": 29
+  },
+  "01069": {
+   "item": "7bb7aa6f85274223afd3a7591da8d430",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9",
+   "layer_edited": "2023-04-12T15:20:25Z",
+   "records": 27
+  },
+  "01077": {
+   "item": "9967f86b645d425f825964c49bdf700a",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0",
+   "layer_edited": "2026-07-31T16:59:31Z",
+   "records": 96
+  },
+  "01081": {
+   "item": "252552f1a4f6420f94612df28a6aa981",
+   "layer": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1",
+   "layer_edited": "2026-10-29T17:28:16Z",
+   "records": 25
+  },
+  "01089": {
+   "item": "bfae627417d046aebca88191532bec58",
+   "layer": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0",
+   "layer_edited": "2026-04-20T20:31:54Z",
+   "records": 79
+  },
+  "01097": {
+   "item": "e1a00a8acc534a05a2f4554ae31fd08a",
+   "layer": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3",
+   "layer_edited": "2025-01-30T20:01:50Z",
+   "records": 80
+  },
+  "01109": {
+   "item": "bb0b5dec07ef43a3a52122b0f9e132a3",
+   "layer": "https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121",
+   "layer_edited": "2023-10-24T13:36:23Z",
+   "records": 34
+  },
+  "01113": {
+   "item": "6b8c7140e1a143f5ba28148f80a84809",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7",
+   "layer_edited": "2022-12-27T17:26:55Z",
+   "records": 17
+  },
+  "01117": {
+   "item": "89a22f7afe4b49eabe9e224e3824f43d",
+   "layer": "https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0",
+   "layer_edited": "2026-11-02T17:29:58Z",
+   "records": 38
+  }
+ },
+ "part_records_joined": 64,
+ "precincts_per_county": {
+  "01003": 63,
+  "01045": 18,
+  "01051": 29,
+  "01069": 27,
+  "01077": 32,
+  "01081": 25,
+  "01089": 79,
+  "01097": 80,
+  "01109": 34,
+  "01113": 17,
+  "01117": 38
+ },
+ "shipped_sha256": "c2d993bfebe5cf4bf45a23639b43bf78922c12a58b459bc0548e04607ce724fc"
+}
