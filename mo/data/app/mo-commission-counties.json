@@ -340,6 +340,17 @@
   "spreadPct": 3.9,
   "unplaced2020": 0
  },
+ "29159": {
+  "county": "Pettis County",
+  "people2020": {
+   "Eastern District": 21861,
+   "Western District": 21119
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 3.5,
+  "unplaced2020": 0
+ },
  "29161": {
   "county": "Phelps County",
   "people2020": {
@@ -423,7 +434,7 @@
    "Northern District": 10207,
    "Southern District": 13126
   },
-  "read": "2026-10-26",
+  "read": "2026-12-01",
   "source": "listed",
   "spreadPct": 25.0,
   "unplaced2020": 0
