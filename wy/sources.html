@@ -1356,7 +1356,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 23 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Each Wyoming county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a county attorney. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap wy-county-officials.</td>
+                <td data-label="Who it names">The board of county commissioners of each of the 23 counties, written down from each county's own commissioners page and proved against it by wy/scripts/build_wy_county_commissioners.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-county-commissioners.json, 93 seats read 2026-11-30 and 2026-12-01; Crook's and Natrona's pages read once by hand and kept as excerpts). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. No county's page says whether the whole county or a district's voters elect its commissioners, so the card says the page does not say (gap wy-commission-district-maps). The counties' other elected officers, such as the clerk and the sheriff, are not named (gap wy-county-officials).</td>
                 <td data-label="Where it applies">Wyoming — statewide, all 23 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1491,7 +1491,7 @@ table.matrix code {
       "@id": "https://districtry.com/wy/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. NO OFFICEHOLDER YET. Each Wyoming county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a county attorney. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap wy-county-officials.",
+      "description": "Which county contains the point. The board of county commissioners of each of the 23 counties, written down from each county's own commissioners page and proved against it by wy/scripts/build_wy_county_commissioners.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-county-commissioners.json, 93 seats read 2026-11-30 and 2026-12-01; Crook's and Natrona's pages read once by hand and kept as excerpts). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. No county's page says whether the whole county or a district's voters elect its commissioners, so the card says the page does not say (gap wy-commission-district-maps). The counties' other elected officers, such as the clerk and the sheriff, are not named (gap wy-county-officials).",
       "url": "https://districtry.com/wy/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/wy/sources.html#catalog"

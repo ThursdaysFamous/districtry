@@ -67,6 +67,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/wy-district-judges.json",
   "./data/app/wy-city-councils.json",
+  "./data/app/wy-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

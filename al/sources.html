@@ -1357,7 +1357,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 67 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No list of Alabama's county officers was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap al-county-officials.</td>
+                <td data-label="Who it names">The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; no commission district is drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).</td>
                 <td data-label="Where it applies">Alabama — statewide, all 67 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1515,7 +1515,7 @@ table.matrix code {
       "@id": "https://districtry.com/al/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. NO OFFICEHOLDER YET. No list of Alabama's county officers was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap al-county-officials.",
+      "description": "Which county contains the point. The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; no commission district is drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).",
       "url": "https://districtry.com/al/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/al/sources.html#catalog"

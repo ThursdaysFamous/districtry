@@ -54,10 +54,20 @@ town and that the county is the local government there.
 and city districts) and nothing on its elementary or secondary layers (measured 2026-11-12), so
 those two layers are not drawn. No school board member is named yet (gap `ut-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume
-the office is empty. Each county is governed by an elected county commission, or by an elected
-council where the county has adopted another form of government, and elects officers such as a
-clerk, an assessor, a sheriff, an attorney and a treasurer. Recorded as gap `ut-county-officials`.
+**THE COUNTY CARD NAMES EVERY COUNTY'S COMMISSION OR COUNCIL SINCE 2026-12-01** (29 counties, 111
+seats: a three-member commission in 22, Grand's commission of seven, and councils in Cache, Morgan, Salt
+Lake, Summit, Tooele and Wasatch). `data/source/ut-county-commission-seats.json` writes them down by hand
+from each county's own page, and `ut/scripts/build_ut_county_commissioners.py`, through the fleet module
+(`scripts/city_councils.py`, with its `units` and `unknown_by` options, as Nevada's), re-reads every page on
+each build and refuses to write unless every name is on its page. Cache's and Juab's sites moved
+(cachecounty.gov, juabcounty.gov; the builder's docstring). **WHO ELECTS EACH SEAT**: Grand's and Salt
+Lake's district members by one district's voters, not drawn (gap `ut-commission-district-maps`); the
+at-large members and every member in Daggett, Summit, Uintah and Weber by the whole county, as their pages
+say; elsewhere the page does not say, the seat carries `by: "unknown"`, and the card says so rather than
+"the whole county". No Utah statute was read for this. The winners of 3 November 2026 take office in
+January 2027 (a `WATCH.md` row), and the card says names change then. Salt Lake County's mayor, Cache
+County's executive and the counties' other elected officers are not named (gap `ut-county-officials`).
+Per-county pages: `county-government/`, with `county-government.html`.
 
 **THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 38 CITIES AND METRO TOWNSHIPS OF 25,000 PEOPLE OR
 MORE, AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF SEVENTEEN** (since 2026-11-28). No

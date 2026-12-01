@@ -1,0 +1,947 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://bibbal.com/the-county-commission/": {
+   "bytes": 36189,
+   "client": "token",
+   "final": "https://bibbal.com/the-county-commission/",
+   "names": [
+    "Gary Uber",
+    "Jeremy Lightsey",
+    "Matt Downs",
+    "Rodney Stabler",
+    "Ty Corbell"
+   ],
+   "read": "2026-12-01",
+   "sha256": "610bcbe727a492a44a704a8f57e5b4ea1e91c72dcb726025ac989cd98fa1be47"
+  },
+  "https://blountcountyal.gov/government/county-commissioners/": {
+   "bytes": 67233,
+   "client": "token",
+   "final": "https://blountcountyal.gov/government/county-commissioners/",
+   "names": [
+    "Allen Armstrong",
+    "Bradley Harvey",
+    "Chad Trammell",
+    "Chase Moore",
+    "Nick Washburn"
+   ],
+   "phones": [
+    "2054295155",
+    "2054931742",
+    "2055902851",
+    "2059730744"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b9379ff75f33b1b2a4b0b491d07da8219d5102cd65323f523c445fd7c44b6f6f"
+  },
+  "https://cherokeecounty-al.gov/commissioners/": {
+   "bytes": 127938,
+   "client": "token",
+   "emails": [
+    "cteague1971@gmail.com",
+    "eyes3@tds.net",
+    "rnichols1@tds.net",
+    "ronniecshaw@gmail.com",
+    "tburgess@cherokeecounty-al.gov"
+   ],
+   "final": "https://cherokeecounty-al.gov/commissioners/",
+   "names": [
+    "Carlton \"Bubba\" Teague",
+    "Randy Jones",
+    "Roger Nichols",
+    "Ronnie Shaw",
+    "Tim Burgess"
+   ],
+   "read": "2026-12-01",
+   "sha256": "627b3905c45b52e6f0f1d1d436ca49476eebf4eac59dd6746ff90c8ec48908e9"
+  },
+  "https://chiltoncounty.org/commission/": {
+   "bytes": 165781,
+   "client": "token",
+   "emails": [
+    "achildress@chiltoncounty.org",
+    "bbillingsley@chiltoncounty.org",
+    "dbone@chiltoncounty.org",
+    "headley25@aol.com",
+    "rperkins@chiltoncounty.org",
+    "shall@chiltoncounty.org",
+    "topshelflogistics@yahoo.com"
+   ],
+   "final": "https://chiltoncounty.org/commission/",
+   "names": [
+    "Alan Childress",
+    "Allen Williams",
+    "Darrell Bone",
+    "Joe Headley",
+    "Roger Perkins",
+    "Sheila Hall",
+    "William \"Butch\" Billingsley"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b099e01728bc0593aaa19d47d3c7ae54aa0c8f68466d175a066a77e35815cd59"
+  },
+  "https://clarkecountyal.com/office-of-county-commission/": {
+   "bytes": 109234,
+   "client": "token",
+   "emails": [
+    "ahaag@clarkecountyal.com",
+    "rrhone@clarkecountyal.com",
+    "tmoye@clarkecountyal.com"
+   ],
+   "final": "https://clarkecountyal.com/office-of-county-commission/",
+   "names": [
+    "Abbey Walker Haag",
+    "Barry Chancey",
+    "Jackie Ray Rush",
+    "Rhondel Rhone",
+    "Tyrone Moye"
+   ],
+   "read": "2026-12-01",
+   "sha256": "ae69492e46c7d434af520437a7fd3bab64b08933b064f2474f76c7f94fac96da"
+  },
+  "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/": {
+   "bytes": 565119,
+   "client": "token",
+   "final": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/",
+   "names": [
+    "Adam Enfinger",
+    "Chris Carroll",
+    "Donald O. Grantham",
+    "Frankie Wilson",
+    "Steve McKinnon"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f04ce02450964277da529a5cac8c521448031d458ac44932172d12e253de7aa2"
+  },
+  "https://dekalbcountyal.us/members/": {
+   "bytes": 88329,
+   "client": "token",
+   "emails": [
+    "brhodes@dekalbcountyal.us",
+    "dbowen@dekalbcountyal.us",
+    "lblack@dekalbcountyal.us",
+    "rsaferite@dekalbcountyal.us",
+    "swootten@farmerstel.com"
+   ],
+   "final": "https://dekalbcountyal.us/members/",
+   "names": [
+    "Brent Rhodes",
+    "David Bowen",
+    "Lester Black",
+    "Ron Saferite",
+    "Shane Wootten"
+   ],
+   "read": "2026-12-01",
+   "sha256": "d3bf2c7c7b2593ff32458dfc2a529434167682908490e5e47ec24c83939ace9e"
+  },
+  "https://etowahcounty.org/department/county-commissioners/": {
+   "bytes": 193040,
+   "client": "token",
+   "final": "https://etowahcounty.org/department/county-commissioners/",
+   "names": [
+    "Craig Inzer, Jr.",
+    "Jamie W. Grant",
+    "Jeffery Washington",
+    "Johnny Grant",
+    "Mike Powell",
+    "Tim Ramsey"
+   ],
+   "read": "2026-12-01",
+   "sha256": "275005bdc6d7a7df85c34534a0a06557ac54f05873ed87eda78681832c713d61"
+  },
+  "https://franklincountyal.org/county-commission/": {
+   "bytes": 165707,
+   "client": "token",
+   "final": "https://franklincountyal.org/county-commission/",
+   "names": [
+    "Barry Moore",
+    "Curtis Baker",
+    "Greg Hovater",
+    "Joseph Baldwin",
+    "Tracie Clark"
+   ],
+   "phones": [
+    "2563242420",
+    "2563664995",
+    "2564128086",
+    "2564366809",
+    "2566685999"
+   ],
+   "read": "2026-12-01",
+   "sha256": "bf5898fcff7de92bf1af9fe63f26697aec759dea455bdf5fb10f90cd8db2921a"
+  },
+  "https://genevacountyal.gov/commission/": {
+   "bytes": 111937,
+   "client": "token",
+   "final": "https://genevacountyal.gov/commission/",
+   "names": [
+    "Bart Wilks",
+    "Jeff Hatcher",
+    "Toby Seay",
+    "Todd Brannon"
+   ],
+   "read": "2026-12-01",
+   "sha256": "d45c92455a545f71b49b969d98cea1bb91351e92a00f9232a2112337005dfb2a"
+  },
+  "https://halecountyal.gov/county-commissioners/": {
+   "bytes": 101830,
+   "client": "token",
+   "emails": [
+    "david.parker@halecountyal.gov",
+    "dw@donwallacecpa.com",
+    "edussett43@gmail.com",
+    "jhhalecounty@att.net"
+   ],
+   "final": "https://halecountyal.gov/county-commissioners/",
+   "names": [
+    "Charles Patrick",
+    "David L. Parker",
+    "Don Wallace",
+    "Earlean Dussett",
+    "Joe Lee Hamilton, Jr."
+   ],
+   "read": "2026-12-01",
+   "sha256": "e07608c023c4b796ce8733f46809f073479048f9e98439d449abf77f208240ef"
+  },
+  "https://houstoncountyal.gov/commission/": {
+   "bytes": 31660,
+   "client": "token",
+   "final": "https://houstoncountyal.gov/commission/",
+   "names": [
+    "Brandon Shoupe",
+    "James Ivey",
+    "Tracy Adams"
+   ],
+   "read": "2026-12-01",
+   "sha256": "3a008dab2859c8f9535d28c648c5eea505342f0067ae4bff2a80d4e302433cc6"
+  },
+  "https://morgancounty-al.gov/government/morgan-county-commission/": {
+   "bytes": 75122,
+   "client": "token",
+   "final": "https://morgancounty-al.gov/government/morgan-county-commission/",
+   "names": [
+    "Greg Abercrombie",
+    "Matthew Frost",
+    "Randy Vest",
+    "Ray Long"
+   ],
+   "read": "2026-12-01",
+   "sha256": "780a3b5ae45dd8dced5ac67f6ef746931f8bf94f41aabd743baf97b0cb766528"
+  },
+  "https://randolphcountyal.gov/commission/": {
+   "bytes": 95744,
+   "client": "token",
+   "final": "https://randolphcountyal.gov/commission/",
+   "names": [
+    "Chris Lunsford",
+    "Derek Farr",
+    "Larry Roberts",
+    "Lorenzo Foster",
+    "Pam Johnson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "c68f2a6b984eeaa5ff38706bb59473774beeeaba88ce51b19b57995102dd014f"
+  },
+  "https://tallaco.com/commission/": {
+   "bytes": 79063,
+   "client": "token",
+   "emails": [
+    "kthweatt@tallaco.com",
+    "tcoley@tallaco.com"
+   ],
+   "final": "https://tallaco.com/commission/",
+   "names": [
+    "George Carleton",
+    "John McKelvey",
+    "Kevin Thweatt",
+    "Steve Robinson",
+    "T.C. Coley, Jr."
+   ],
+   "read": "2026-12-01",
+   "sha256": "fc21746941936712cba1051e9f9336f9f6adcde81433ca503fcad1f014292b00"
+  },
+  "https://www.autaugaco.org/home/county-government/commissioners/": {
+   "bytes": 37347,
+   "client": "token",
+   "emails": [
+    "bill.tatum@autauga.com",
+    "jaythompson3@gmail.com",
+    "john@thrailkillbuilders.com",
+    "rusty.jacksland@autauga.com",
+    "terry.tanner@autauga.com"
+   ],
+   "final": "https://www.autaugaco.org/home/county-government/commissioners/",
+   "names": [
+    "Bill Tatum",
+    "Jay Thompson",
+    "John L. Thrailkill",
+    "Rusty Jacksland",
+    "Terry Tanner"
+   ],
+   "phones": [
+    "3346573641",
+    "3346574152"
+   ],
+   "read": "2026-12-01",
+   "sha256": "076b02296d45fd3c84a8fc92dce11eccae43e984a45dcdea499cb73534a497e8"
+  },
+  "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners": {
+   "bytes": 54814,
+   "client": "token",
+   "final": "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners",
+   "names": [
+    "Angelo Fermo",
+    "Billie Jo Underwood",
+    "John \"Tater\" Harris",
+    "Richard L. Cox"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f5ef49ac3c8561a3ad0f19bea47e3b063a030f18d1da74f857774be18d545a52"
+  },
+  "https://www.butlercogov.com/commissioner-bios": {
+   "bytes": 82852,
+   "client": "token",
+   "emails": [
+    "darrellsanders63@yahoo.com",
+    "dexterdavidson24@gmail.com",
+    "jdpeavy52@gmail.com"
+   ],
+   "final": "https://www.butlercogov.com/commissioner-bios",
+   "names": [
+    "Allin Whittle",
+    "Darrell Sanders",
+    "Dexter Davidson",
+    "Joey Peavy",
+    "Rebecca M. Butts"
+   ],
+   "read": "2026-12-01",
+   "sha256": "ef94fd3b9be93adcf63a146a83a1c8dbcfc13d393814d2979bb90d1dd3e140e2"
+  },
+  "https://www.calhouncounty.org/govt/index.html": {
+   "bytes": 31468,
+   "client": "token",
+   "final": "https://www.calhouncounty.org/govt/",
+   "names": [
+    "Danny Shears",
+    "Fred Wilson",
+    "Lee Patterson",
+    "Michael Webb",
+    "Tobi Burt"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1a6b181b7b19602587b1e0412448b3aaa89b96a5830f2e99ee146cc25871aeeb"
+  },
+  "https://www.chamberscountyal.gov/government/commissioners": {
+   "bytes": 40301,
+   "client": "token",
+   "final": "https://www.chamberscountyal.gov/government/commissioners",
+   "names": [
+    "Charlie Williams",
+    "Debra Riley",
+    "Douglas Jones, Sr.",
+    "John Benefield",
+    "Samuel Bradford",
+    "Sara Crutchfield"
+   ],
+   "phones": [
+    "3344971661",
+    "3345763729",
+    "3347555301",
+    "3348640427",
+    "7067730083",
+    "7067733186",
+    "7067735890",
+    "7067736179"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7bdf6a73d3adeaf5fa2e41a4a77ecfc4e76481ed073a5fe417da824ca2e48087"
+  },
+  "https://www.co.cullman.al.us/commission.html": {
+   "bytes": 25889,
+   "client": "token",
+   "emails": [
+    "cfreeman@co.cullman.al.us",
+    "jclemons@co.cullman.al.us",
+    "kduke@co.cullman.al.us",
+    "kwalker@co.cullman.al.us",
+    "rbarnett@co.cullman.al.us"
+   ],
+   "final": "https://www.co.cullman.al.us/commission.html",
+   "names": [
+    "Corey Freeman",
+    "Jeff Clemons",
+    "Kelly Duke",
+    "Kenneth Walker",
+    "Richard Barnett"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7b36ab70b3bf031aad828729ada815961d761d4c6e5b5fcdf064dc9823deccfa"
+  },
+  "https://www.coffeecounty.us/151/County-Commission": {
+   "bytes": 114601,
+   "client": "token",
+   "final": "https://www.coffeecounty.us/151/County-Commission",
+   "names": [
+    "Al Miller",
+    "Clint Grantham",
+    "Jim Thompson",
+    "Jimmy E. Jones",
+    "Joey Powell",
+    "Kim Ellis",
+    "Sonny Moore"
+   ],
+   "read": "2026-12-01",
+   "sha256": "99865c986cb576564d4b7358f36da888c4008207fe95dfb5be4e50008708ef63"
+  },
+  "https://www.colbertcounty.org/commissioners.html": {
+   "bytes": 8989,
+   "client": "token",
+   "emails": [
+    "dcicrane@aol.com",
+    "debbendall@gmail.com",
+    "drgsrd64@gmail.com",
+    "tommybarnes1958@gmail.com",
+    "toricbailey@gmail.com",
+    "wtyrusmansell@yahoo.com"
+   ],
+   "final": "https://www.colbertcounty.org/commissioners.html",
+   "names": [
+    "Darol Bendall",
+    "David C. Isom",
+    "Jimmy Gardiner",
+    "Tommy Barnes",
+    "Tori Bailey",
+    "W. Tyrus Mansell"
+   ],
+   "phones": [
+    "2562845852",
+    "2563663510",
+    "2563948674",
+    "2566278804",
+    "2567105843",
+    "2568100953"
+   ],
+   "read": "2026-12-01",
+   "sha256": "06a42a8f478fdd765f8fbcf2ab57af20d3d460db2ad390038c0e6c7f2701d226"
+  },
+  "https://www.covingtoncountyal.gov/161/County-Commission": {
+   "bytes": 112531,
+   "client": "token",
+   "final": "https://www.covingtoncountyal.gov/161/County-Commission",
+   "names": [
+    "Ben Courson",
+    "Lynne Holmes",
+    "Michael Smith",
+    "Robbie Weaver",
+    "Tommy McGaha"
+   ],
+   "read": "2026-12-01",
+   "sha256": "dd801f339bcc5f4a67779afae568a9dbb74dcd5e7d62a290cf26b97173eda207"
+  },
+  "https://www.elmoreco.org/elmore-county-commission": {
+   "bytes": 153794,
+   "client": "token",
+   "final": "https://www.elmoreco.org/elmore-county-commission",
+   "names": [
+    "Bart Mercer",
+    "Brad Davis",
+    "Dennis Hill",
+    "Desirae Lewis Jackson",
+    "Henry Hines"
+   ],
+   "read": "2026-12-01",
+   "sha256": "dd389af734309111ddcb101bcd5a866661b249693207413d02acf9a628b6fc0c"
+  },
+  "https://www.henrycountyal.com/county-commission": {
+   "bytes": 1018035,
+   "client": "token",
+   "emails": [
+    "aclem929@yahoo.com",
+    "falkner01@msn.com",
+    "hlgrimsley51@gmail.com",
+    "jayjones@henrycountyal.net",
+    "randle.ketchum@dobbsequipment.com",
+    "raymarler@henrycountyal.net"
+   ],
+   "final": "https://www.henrycountyal.com/county-commission",
+   "names": [
+    "Ashley Clements",
+    "Henry Grimsley",
+    "Jay Jones",
+    "Joe Falkner",
+    "Randy Ketchum",
+    "Ray Marler"
+   ],
+   "phones": [
+    "3345853257",
+    "3346180802",
+    "3347266967",
+    "3347965341"
+   ],
+   "read": "2026-12-01",
+   "sha256": "924694a906f157a4f85971507122ba9ad2b070ea6d0f62aae2eba5057f1c4577"
+  },
+  "https://www.jacksoncountyal.gov/239/Commission": {
+   "bytes": 79568,
+   "client": "token",
+   "emails": [
+    "ajbuckner@jcch.net",
+    "billnance@jcch.net",
+    "chrisgulley@jcch.net",
+    "kevinmcbride@jcch.net",
+    "paulkennamer@jcch.net"
+   ],
+   "final": "https://www.jacksoncountyal.gov/239/Commission",
+   "names": [
+    "AJ Buckner",
+    "Bill Nance",
+    "Chris Gulley",
+    "Kevin McBride",
+    "Paul Kennamer"
+   ],
+   "read": "2026-12-01",
+   "sha256": "9e36a7e83fa9eed3df7ed11022d7eb542bde54852f93e22773752ba86e43852c"
+  },
+  "https://www.jccal.org/27/Government": {
+   "bytes": 632,
+   "client": "hand",
+   "excerpt": "al/data/source/councils/jefferson-county-2026-12-01.txt",
+   "final": "https://www.jccal.org/27/Government",
+   "names": [
+    "James A. \"Jimmie\" Stephens",
+    "Lashunda Scales",
+    "Mike Bolin",
+    "Sheila Tyson",
+    "T. Joe Knight"
+   ],
+   "read": "2026-12-01",
+   "sha256": "4a25919457d2b7d96e1670ab41ef7891b53f1bdaa3cf46585015c097d89952c6"
+  },
+  "https://www.leecountyal.gov/government/lee_county_commission/index.php": {
+   "bytes": 58847,
+   "client": "token",
+   "final": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+   "names": [
+    "Doug Cannon",
+    "Jeff Drury",
+    "Richard LaGrand, Sr.",
+    "Ross Morris",
+    "Tony Langley"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2d2d85c1d47fbe4468076b16e2bb3a12a7990f5ad2d1ad30b959bb8a57262b53"
+  },
+  "https://www.limestonecounty-al.gov/Government/County-Commission": {
+   "bytes": 60730,
+   "client": "token",
+   "emails": [
+    "chris.townsend@limestonecounty-al.gov",
+    "collin.daly@limestonecounty-al.gov",
+    "ladon.townsend@limestonecounty-al.gov"
+   ],
+   "final": "https://www.limestonecounty-al.gov/Government/County-Commission",
+   "names": [
+    "Christopher Townsend",
+    "Collin Daly",
+    "David Ruf",
+    "Johnny Turner",
+    "LaDon Townsend"
+   ],
+   "phones": [
+    "2568004138",
+    "2568004544",
+    "2568004634",
+    "9382566986",
+    "9384631408"
+   ],
+   "read": "2026-12-01",
+   "sha256": "159fcb908f0dedf5334008043d0ffa42135192edd73ecb30c8c92e00ecb67eb4"
+  },
+  "https://www.maconalabama.com/government/county_commission/commissioner_district_1.php": {
+   "bytes": 47464,
+   "client": "token",
+   "final": "https://www.maconalabama.com/government/county_commission/commissioner_district_1.php",
+   "names": [
+    "Miles D. Robinson, Sr."
+   ],
+   "phones": [
+    "3342026885"
+   ],
+   "read": "2026-12-01",
+   "sha256": "bfe5913e29d933b878dc739c3461ca007f78f277276fadd129cd9b1bb1750306"
+  },
+  "https://www.maconalabama.com/government/county_commission/commissioner_district_3.php": {
+   "bytes": 47188,
+   "client": "token",
+   "emails": [
+    "tolbertedistrict3@gmail.com"
+   ],
+   "final": "https://www.maconalabama.com/government/county_commission/commissioner_district_3.php",
+   "names": [
+    "Elise Tolbert"
+   ],
+   "phones": [
+    "3347311813"
+   ],
+   "read": "2026-12-01",
+   "sha256": "5ebe962a1be7d65a7bc202833fe8459bb7b919c35871e1b661aeabf8c295fd20"
+  },
+  "https://www.maconalabama.com/government/county_commission/commissioner_district_4.php": {
+   "bytes": 47193,
+   "client": "token",
+   "final": "https://www.maconalabama.com/government/county_commission/commissioner_district_4.php",
+   "names": [
+    "Jan Fountain"
+   ],
+   "phones": [
+    "3344529518"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2f6375fe66c6e0505c7587756c3ae1f1346edfcd89ce456de303c32e48661e27"
+  },
+  "https://www.madisoncountyal.gov/government/about-madison-county": {
+   "bytes": 1068,
+   "client": "hand",
+   "excerpt": "al/data/source/councils/madison-county-2026-12-01.txt",
+   "final": "https://www.madisoncountyal.gov/government/about-madison-county",
+   "names": [
+    "Craig Hill",
+    "Phil Riddick",
+    "Phil Vandiver",
+    "Rex Vaughn",
+    "Steve Haraway",
+    "Tom Brandon",
+    "Violet Edwards"
+   ],
+   "read": "2026-12-01",
+   "sha256": "52dc7bedb61493e960cb6dd1b92fd9930326bdf54df5052fa03c7cae359dd5e7"
+  },
+  "https://www.marengocountyal.com/home/commission/": {
+   "bytes": 21081,
+   "client": "token",
+   "final": "https://www.marengocountyal.com/home/commission/",
+   "names": [
+    "Calvin Martin",
+    "Freddie Armstead, Jr.",
+    "Jason Windham",
+    "Patrick Champion"
+   ],
+   "read": "2026-12-01",
+   "sha256": "213d5df982ac98a0340bd2b21eb7317fe91194703b73554d45a62ca0bf883548"
+  },
+  "https://www.marshallal.gov/departments/commission/commission.html": {
+   "bytes": 20894,
+   "client": "token",
+   "final": "https://www.marshallal.gov/departments/commission/commission.html",
+   "names": [
+    "Charles Whisenant",
+    "Joey Baker",
+    "John Young",
+    "Lee Sims",
+    "Rick Watson"
+   ],
+   "phones": [
+    "2567284117",
+    "2567532557",
+    "2568780421",
+    "2568911771"
+   ],
+   "read": "2026-12-01",
+   "sha256": "00a24f9094045fc1ffc9afe9a685630358ffa34ba47e553eedf5309fd1696a03"
+  },
+  "https://www.mobilecountyal.gov/government/meet-the-commissioners/": {
+   "bytes": 38564,
+   "client": "token",
+   "final": "https://www.mobilecountyal.gov/government/meet-the-commissioners/",
+   "names": [
+    "Connie Hudson",
+    "Merceria L. Ludgood",
+    "Randall Dueitt"
+   ],
+   "read": "2026-12-01",
+   "sha256": "06a4ec6d0fe4f021f22b1b5c9c19f4bf664804fb8963a4f4ca135433d2c0397b"
+  },
+  "https://www.montgomerycountyal.gov/government/county-commission": {
+   "bytes": 1100,
+   "client": "hand",
+   "emails": [
+    "carmenmoore-zeigler@montgomerycountyal.gov",
+    "danharris@montgomerycountyal.gov",
+    "dougsingleton@montgomerycountyal.gov",
+    "isaiahsankey@montgomerycountyal.gov",
+    "justincastanza@montgomerycountyal.gov"
+   ],
+   "excerpt": "al/data/source/councils/montgomery-county-2026-12-01.txt",
+   "final": "https://www.montgomerycountyal.gov/government/county-commission",
+   "names": [
+    "Carmen Moore-Zeigler",
+    "Daniel Harris, Jr.",
+    "Doug Singleton",
+    "Isaiah Sankey",
+    "Justin M. Castanza"
+   ],
+   "read": "2026-12-01",
+   "sha256": "26ceee547b6ba5c1b79cb6ef21b5fdd646f6176ba2e0aa3d6fbae26a49292b73"
+  },
+  "https://www.perrycountyal.gov/county-commission/county-commission": {
+   "bytes": 972,
+   "client": "hand",
+   "excerpt": "al/data/source/councils/perry-county-2026-12-01.txt",
+   "final": "https://www.perrycountyal.gov/county-commission/county-commission",
+   "names": [
+    "Anthony Long",
+    "Barbara Howze",
+    "Brett Harrison",
+    "Carlton Lewis"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8c15d12fc6f66e31d8b5b752dc07b02711f8d0c142ed4d2ff5c5749f4af99862"
+  },
+  "https://www.pikecommission.com/commissioners": {
+   "bytes": 520961,
+   "client": "token",
+   "final": "https://www.pikecommission.com/commissioners",
+   "names": [
+    "Chad Copeland",
+    "Cynthia S. Pearson",
+    "Jimmy Barron",
+    "Lawanda Green Bell",
+    "Robin Sullivan",
+    "Russell Johnson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f4b722b20b011f85db01270cfc8d3df0b081f796f9581a18c5cd81e8c84274c7"
+  },
+  "https://www.shelbyal.com/93/County-Commission": {
+   "bytes": 77987,
+   "client": "token",
+   "final": "https://www.shelbyal.com/93/County-Commission",
+   "names": [
+    "Elwyn Bearden",
+    "Jon Parker",
+    "Josh Sisk",
+    "Kevin Morris",
+    "Lindsey Allison",
+    "Rick Shepherd",
+    "Robbie Hayes",
+    "Tommy Edwards",
+    "Ward Williams"
+   ],
+   "read": "2026-12-01",
+   "sha256": "6870bdaa09b1ac7e082046da985b438cbcb11d13c4d48222569d8cc01de6d37e"
+  },
+  "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip": {
+   "bytes": 24776,
+   "client": "extracted",
+   "excerpt": "al/data/source/councils/al-results-2022-general.txt",
+   "final": "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip",
+   "names": [
+    "Don Larkins",
+    "John McGowan"
+   ],
+   "read": "2026-12-01",
+   "sha256": "eaa973dbd202f6c81789563890e82f87f0e5003a434d5898c77989df9408b210"
+  },
+  "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip": {
+   "bytes": 44302,
+   "client": "extracted",
+   "excerpt": "al/data/source/councils/al-results-2024-general.txt",
+   "final": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+   "names": [
+    "Alonza B. Ellis, Jr.",
+    "Billy \"Jo Jo\" Rodgers",
+    "Billy Robertson",
+    "Brandon Smith",
+    "Cedric Darrell Darty",
+    "Chance Corbett",
+    "Charlie King, Jr.",
+    "Connel \"Big Dadd\" Towns, Sr.",
+    "Corey Morrow",
+    "Curtis Williams",
+    "Daniel \"Danny\" Smith",
+    "Danny Pettus",
+    "David Boyett",
+    "David Cummings",
+    "Dickson Farrior",
+    "Eric Pomeroy",
+    "Fletcher Hayes",
+    "Frances Crews Shipman",
+    "Gary Doggett",
+    "Gentry Lee",
+    "James \"Jim\" Borden",
+    "Jamey Crawford",
+    "Jason B. Sturdivant",
+    "Jason Bennett",
+    "Jeff Burrough",
+    "Jeff Long",
+    "Jere Colley, Jr.",
+    "Jerry A. McGilvray",
+    "Jimmy Nunn",
+    "John Dunagan",
+    "Johnny Dees",
+    "Joseph Abston",
+    "Karen Y. Collins",
+    "Lane Kilgore",
+    "Larry D. Screws",
+    "Larry Wesley Weaver",
+    "Laura Morrow Cobb",
+    "Lee Talbot",
+    "Leonard \"Punch\" Millender",
+    "Louis Maxwell",
+    "Mark Truett",
+    "Michael Riley",
+    "Mike Freeman",
+    "Mitchell Puckett",
+    "Quarre Calhoun",
+    "Rachel T. Smith",
+    "Ray Dewberry",
+    "Raymond Wiggins",
+    "Robert \"Dank\" Person",
+    "Robert L. \"Chub\" Stallworth, Jr.",
+    "Rod Costello",
+    "Ronnie Reed",
+    "Roy Johnson",
+    "Scott Chambers",
+    "Shane Davidson",
+    "Shane Hughes",
+    "Sonya Stinson",
+    "Stan Adams",
+    "Steve Miller",
+    "Steven Aderholt",
+    "Todd Nix",
+    "Tony \"Rocky\" Odom",
+    "Tony L. Cherry",
+    "Valerie Branyon",
+    "Vivian Rogers",
+    "Wesley Jacobs",
+    "William \"Roger\" Garner",
+    "William Lumpkin",
+    "William Wood \"Bill\" Albritton"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b9390c2cb19b4593b525accc0e350938db8207c7da738b2611ef515a1515061c"
+  },
+  "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip": {
+   "bytes": 25001,
+   "client": "extracted",
+   "excerpt": "al/data/source/councils/al-results-2026-general.txt",
+   "final": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+   "names": [
+    "Al Wilkins",
+    "Allen Bailey",
+    "Allen Turner, Jr.",
+    "Amard Martin",
+    "Ashley E. Enfinger",
+    "Ben Logston",
+    "Bertha Kelly McElrath",
+    "Billy Blair",
+    "Billy Ghee",
+    "Blake White",
+    "Bo Mount",
+    "Brad Black",
+    "Brad Cox",
+    "Brandon Davis",
+    "Brandon Kerby",
+    "Bryan Hatton",
+    "Carolyn Daniels",
+    "Charilyn Rosetta McConnico \"Silky\"",
+    "Charles Lawson",
+    "Charlie Sankey Jr.",
+    "Clifford \"Cee\" Jackson",
+    "Curtis E. Pritchett",
+    "David Evans",
+    "David Gunnels",
+    "David Hubbert",
+    "Dillon Adams",
+    "Donald Bennett",
+    "Emmett Owen",
+    "Garria Spencer",
+    "Greg Gunnin",
+    "Gunnar Walling",
+    "Heath Tidwell",
+    "Jacqueline Stewart",
+    "James Larry Akers",
+    "Jason Boothe",
+    "Jazmin \"Jaz\" Mitchell",
+    "Jill Noland",
+    "Jody McGee",
+    "Joe Hackworth",
+    "John R. Forbus Jr.",
+    "Johnathan Mayfield",
+    "Johnny Allen",
+    "Joseph \"Joey\" Barganier, Jr.",
+    "Justin Dean Sawyer",
+    "Karean L. Reynolds",
+    "Katrina Hennings",
+    "Keith Nichols",
+    "Kenneth Cochran",
+    "Letetia Daniels Jackson",
+    "Lisa Johnson",
+    "Lucas Roger Swedenburg",
+    "Marcus Campbell",
+    "Matthew Reams",
+    "Merrill Sport",
+    "Mike Pollard",
+    "Nathan Kitchens",
+    "Pat Ezell",
+    "Raymon \"Ray\" Hall",
+    "Ricky McElwain",
+    "Ricky Walker",
+    "Rodney K. Homan",
+    "Ron Hutchins",
+    "Rutger Hyche",
+    "Solomon Marlow, Jr.",
+    "Stallion Sasser",
+    "Steven Dickey",
+    "Tennyson Smith",
+    "Terry Hinton Sr.",
+    "Tim Estes",
+    "Victor B. Jackson, Sr.",
+    "Wesley Hodges"
+   ],
+   "read": "2026-12-01",
+   "sha256": "204fd177169efd78e6e1eb0db45cef17c998041c65997ef375e66eaf95f0c079"
+  },
+  "https://www.stclairco.com/277/County-Commission": {
+   "bytes": 133298,
+   "client": "token",
+   "final": "https://www.stclairco.com/257/County-Commission",
+   "names": [
+    "Bob Mize",
+    "Joey Stevens",
+    "Ricky Parker"
+   ],
+   "read": "2026-12-01",
+   "sha256": "5faccc1979bee826a9f9137114795ebc7944dd5da846cce3623ceae1294ab3a0"
+  },
+  "https://www.talladegacountyal.org/government/county_commission/index.php": {
+   "bytes": 50839,
+   "client": "token",
+   "final": "https://www.talladegacountyal.org/government/county_commission/index.php",
+   "names": [
+    "Darrell Ingram",
+    "Kelvin Cunningham",
+    "Malley Limbaugh",
+    "Phillip Morris",
+    "Tony Haynes"
+   ],
+   "read": "2026-12-01",
+   "sha256": "40a85f306b4f862ed948f404a65a7dae1f418fd0c9b4554dfe4c5827f37d1d3b"
+  },
+  "https://www.tuscco.com/county-officials/county-commission/": {
+   "bytes": 211963,
+   "client": "token",
+   "final": "https://www.tuscco.com/county-officials/county-commission/",
+   "names": [
+    "Jerry Tingle",
+    "Mark Nelson",
+    "Reginald Murray",
+    "Stan Acker",
+    "Ward D. \"Rob\" Robertson, III"
+   ],
+   "read": "2026-12-01",
+   "sha256": "a3a8e232f3cfcac01f5d2bf6d345999b289dade7ab1ad8380762bc8b1b181eae"
+  }
+ }
+}

@@ -16296,7 +16296,8 @@ function initUtahExplorer() {
    * elected, in the city's own words), read (the oldest read of its pages),
    * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
    * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
-   * phonesExtra, email and sourceUrl.
+   * phonesExtra, email and sourceUrl, and byUnknown where the body's own
+   * page does not say who elects the seat.
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
@@ -16305,6 +16306,9 @@ function initUtahExplorer() {
    *                   President"); a matching seat shows its label as its badge
    *   opts.memberWord what the city calls one member (default "council
    *                   member"; "assembly member", "city councilor")
+   *   opts.place      what every body in the file governs, for a file that
+   *                   is not cities' ("county" for Nevada's county
+   *                   commissions); default "town" or "city" by the body's name
    * registerCityWardLayer(opts) registers the City Council District layer
    * (see its own comment for its options).
    * ---------- */
@@ -16320,7 +16324,7 @@ function initUtahExplorer() {
     // "town" for a council its own name calls a town's ("Town Council"),
     // otherwise "city"
     function place(council) {
-      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+      return opts.place || (/^Town\b/.test(String(council.body)) ? "town" : "city");
     }
     // the mayor, or the chief executive of a consolidated city and county
     function isHead(seat) {
@@ -16350,7 +16354,8 @@ function initUtahExplorer() {
     // what a city that is more than a city says instead ("elected by the
     // whole municipality").
     function seatElectedBy(council, seat, whole) {
-      if (/at large/i.test(String(seat.seat))) return null;
+      // byUnknown: the body's own page does not say who elects the seat
+      if (seat.byUnknown || /at large/i.test(String(seat.seat))) return null;
       if (seat.byWard && seat.ward != null) {
         // a mayor or vice mayor the council chose from among its ward
         // members; "the East Ward" for a ward a city names
@@ -16396,8 +16401,9 @@ function initUtahExplorer() {
         label: "Where these names come from",
         value: (council.note ? String(council.note)
           : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
-          " If a seat has changed hands since, " + String(council.name) +
-          "'s own website or clerk says who holds it now."
+          " " + (council.current ? String(council.current)
+            : "If a seat has changed hands since, " + String(council.name) +
+              "'s own website or clerk says who holds it now.")
       };
     }
     function after(council, seats) {
@@ -16984,19 +16990,25 @@ function initUtahExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 29 counties.
    *
-   * NO OFFICEHOLDER YET. Each Utah county is governed by an elected county
-   * commission, or by an elected council where the county has adopted another
-   * form of government, and elects officers such as a clerk, an assessor, a
-   * sheriff, an attorney and a treasurer. No list of any of them was read in
-   * this pass, so the card names the county and says nobody is named here.
-   * Recorded as gap ut-county-officials.
+   * THE COUNTY'S COMMISSION OR COUNCIL, from data/app/ut-county-commissioners.json
+   * (ut/scripts/build_ut_county_commissioners.py: each county's own page,
+   * every name proved against it on every build), through the shared council
+   * card (cityCouncils), which says beside each seat who elects it: one
+   * district's voters, the whole county, or nothing where the county's page
+   * does not say. The county's other elected officers, such as the sheriff,
+   * Salt Lake County's mayor and Cache County's executive, are not named
+   * (gap ut-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  // A county whose government differs from the state's usual form, by GEOID,
-  // with the sentence its card prints instead of the general one.
-  var UT_COUNTY_NOTES = {};
+  var utCommissions = cityCouncils({
+    file: "data/app/ut-county-commissioners.json",
+    memberWord: "member",
+    place: "county",
+    // a seat its county's page names no district for shows the word alone
+    titleSeat: /^(Commissioner|Council member)$/
+  });
 
   registerLayer({
     id: "county",
@@ -17016,11 +17028,13 @@ function initUtahExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        return utCommissions.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -17029,18 +17043,30 @@ function initUtahExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
-      if (UT_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: UT_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Utah county is governed by an elected county commission, or by an elected council where the county has adopted another form of government, and also elects officers such as a clerk, an assessor, a sheriff, an attorney and a treasurer. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-        });
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County commission or council",
+          value: result.rosterFailed
+            ? "The list of members did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
       }
-      wrap.appendChild(renderFieldStack(fields));
+      utCommissions.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "January 2027",
+        value: "Members elected on November 3, 2026, take office in January 2027, " +
+          "so some of these names change then."
+      }, {
+        label: "Other county officials",
+        value: "The county also elects officers such as a clerk, an assessor, a sheriff, " +
+          "an attorney and a treasurer, who are not named here."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? utCommissions.link(result.council) : null;
     }
   });
 

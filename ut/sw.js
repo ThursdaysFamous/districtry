@@ -68,6 +68,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/ut-district-judges.json",
   "./data/app/ut-city-councils.json",
+  "./data/app/ut-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

@@ -68,6 +68,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/al-district-judges.json",
   "./data/app/al-city-councils.json",
+  "./data/app/al-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

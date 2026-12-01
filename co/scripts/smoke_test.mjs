@@ -1068,24 +1068,69 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap co-county-officials), so the card must name the
-  //    county, say that Denver is a city and a county in one government whose
-  //    mayor and council are not named, rather than leave a reader to assume
-  //    the list is empty. Which county holds the Capitol is read from the
-  //    shipped county file, so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S BOARD OF COMMISSIONERS AND SAYS
+  //    WHO ELECTS EACH SEAT ONLY WHERE THE COUNTY'S PAGE SAYS. Every name is
+  //    read from the shipped roster (co-county-commissioners.json) for the
+  //    county the shipped county file puts the point in, so the fixture moves
+  //    with a rebuild; each point was measured inside its county in that file
+  //    on 2026-12-01 (shapely, 11 km or more from its edge). Denver's card
+  //    names no board: Denver is a city and a county in one government whose
+  //    council the City card names. Larimer's page says the whole county
+  //    elects every commissioner and was read once by hand; El Paso's does
+  //    not say; Weld's says two of five; Cheyenne's names come from the
+  //    Secretary of State's directory, and its card sends a reader to the
+  //    clerk and recorder, not to a website it does not have.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("co-county-commissioners.json");
+    const unsaid = /does not say whether the whole county or each district's own voters elect/;
+    const whole = /elected by the whole county/;
+    const cases = [
+      { name: "the County card at the Capitol says Denver is a city and a county and names no board",
+        point: POINT, want: [/Denver/, /a city and a county in one government/, /mayor and city council/],
+        unwanted: [/Commissioner/], board: false },
+      { name: "the County card in Colorado Springs names El Paso's five commissioners by district and claims no way of electing them",
+        point: "38.83390,-104.82140", want: [/Commissioner, District 1/, /Commissioner, District 5/, unsaid, /January 2027/],
+        unwanted: [whole] },
+      { name: "the County card in Fort Collins names Larimer's commissioners, elected by the whole county, from the page read by hand",
+        point: "40.58530,-105.08440", want: [/Commissioner, District 3/, whole, /read once by hand/, /\(970\) 498-7001/],
+        unwanted: [unsaid] },
+      { name: "the County card in Greeley names Weld's two at-large commissioners and says the page is silent on the other three",
+        point: "40.42330,-104.70910", want: [/Commissioner, At Large/, /Two commissioners are elected by the whole county/, /other three/],
+        unwanted: [] },
+      { name: "the County card in Cheyenne Wells names Cheyenne's commissioners from the state's directory and sends a reader to the clerk",
+        point: "38.82110,-102.35320", want: [/2024 Biennial Abstract/, /clerk and recorder says who holds it now/],
+        unwanted: [/Cheyenne County's own website or clerk/] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)];
+      const names = c.board === false ? [] : ((board || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const flat = plain(text);
+      const missing = c.want.filter((re) => !re.test(flat)).concat(names.filter((n) => !text.includes(n)));
+      const present = c.unwanted.filter((re) => re.test(flat));
+      const shape = c.board === false ? board === undefined : names.length > 0;
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && shape && missing.length === 0 && present.length === 0,
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const SPRINGS_POINT = "38.83390,-104.82140";
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${SPRINGS_POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/co-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/Denver/, /a city and a county in one government/, /mayor and city council/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    const springs = roster[String((propsAt(counties, SPRINGS_POINT)[0] || {}).GEOID)] || { seats: [] };
+    const leaked = springs.seats.filter((s) => s.name && text.includes(s.name));
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /El Paso County/.test(text) && /did not load, so no name is shown/.test(text) && springs.seats.length > 0 && leaked.length === 0,
+      `leaked=${leaked.map((s) => s.name)} text=${text.slice(0, 160)}`);
     await context.close();
   }
 

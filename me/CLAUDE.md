@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **Voting District** (`voting-precinct`, the towns of the six counties the Census Bureau's 2020 voting districts cover and the wards of five places from their own maps), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **Voting District** (`voting-precinct`, the towns of the six counties the Census Bureau's 2020 voting districts cover and the wards of five places from their own maps), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -109,9 +109,18 @@ between them cover the state's land, and three secondary districts (Five Town, M
 Desert), which run the higher grades over part of the elementary districts' ground, so a reader there is
 in two districts at once. No school board member is named yet (gap `me-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the office
-is empty. Each county is governed by an elected board of county commissioners and elects officers such
-as a sheriff, a register of deeds and a judge of probate. Recorded as gap `me-county-officials`.
+**THE COUNTY CARD NAMES EACH BOARD OF COUNTY COMMISSIONERS** (`me-county-commissioners.json`, since
+2026-11-30, Adam's "names now"). Each county's board has three, five or seven commissioners, each
+elected by the voters of one district (Title 30-A sections 61 and 62). Each member is the winner of
+the seat's most recent general election, 2022 or 2024, in the Secretary of State's county commissioner
+tabulations, except four seats whose winner left and whose appointee the Governor's notice or the
+county's own page names (Piscataquis 3, Somerset 2, Waldo 1, Washington 3), read by
+`me/scripts/build_me_county_commissioners.py`. The 28 seats on the 3 November 2026 ballot change on
+1 January 2027 and are marked; the card names their winners after that (`WATCH.md`). No commissioner
+district is drawn: each seat lists the towns tabulated in its district's latest race, and Lewiston,
+Auburn, Portland and Farmington are split. www.maine.gov refuses this project's token, so the builder
+sends the pinned Chrome headers there (measured 2026-11-30, `user-agent-measurements.json`). The
+county's other officers are gap `me-county-officials`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF FOUR NATIONS AND NAMES NO COUNCIL YET** (`tribal-areas.json`,
 since 2026-11-13). The Census keeps four reservations and four trust lands in Maine, measured

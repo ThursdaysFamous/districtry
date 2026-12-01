@@ -247,7 +247,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No list of Alabama's county officers was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap al-county-officials.",
+        "people": "The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; no commission district is drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).",
         "applies": "Alabama — statewide, all 67 counties."
       }
     },
@@ -682,6 +682,11 @@
         "file": "al-city-councils.json",
         "min_keys": 24,
         "note": "The mayor and council of each of Alabama's twenty-four cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by al/scripts/build_al_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Montgomery pages by al/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
+        "file": "al-county-commissioners.json",
+        "min_keys": 67,
+        "note": "The county commission of each of Alabama's 67 counties, keyed by Census county id, written down from each county's own page where one could be read and from the Secretary of State's precinct results elsewhere, and proved against them by al/scripts/build_al_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read pages and the results excerpts by al/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },

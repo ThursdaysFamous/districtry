@@ -16295,7 +16295,8 @@ function initMaineExplorer() {
    * elected, in the city's own words), read (the oldest read of its pages),
    * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
    * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
-   * phonesExtra, email and sourceUrl.
+   * phonesExtra, email and sourceUrl, and byUnknown where the body's own
+   * page does not say who elects the seat.
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
@@ -16304,6 +16305,9 @@ function initMaineExplorer() {
    *                   President"); a matching seat shows its label as its badge
    *   opts.memberWord what the city calls one member (default "council
    *                   member"; "assembly member", "city councilor")
+   *   opts.place      what every body in the file governs, for a file that
+   *                   is not cities' ("county" for Nevada's county
+   *                   commissions); default "town" or "city" by the body's name
    * registerCityWardLayer(opts) registers the City Council District layer
    * (see its own comment for its options).
    * ---------- */
@@ -16319,7 +16323,7 @@ function initMaineExplorer() {
     // "town" for a council its own name calls a town's ("Town Council"),
     // otherwise "city"
     function place(council) {
-      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+      return opts.place || (/^Town\b/.test(String(council.body)) ? "town" : "city");
     }
     // the mayor, or the chief executive of a consolidated city and county
     function isHead(seat) {
@@ -16349,7 +16353,8 @@ function initMaineExplorer() {
     // what a city that is more than a city says instead ("elected by the
     // whole municipality").
     function seatElectedBy(council, seat, whole) {
-      if (/at large/i.test(String(seat.seat))) return null;
+      // byUnknown: the body's own page does not say who elects the seat
+      if (seat.byUnknown || /at large/i.test(String(seat.seat))) return null;
       if (seat.byWard && seat.ward != null) {
         // a mayor or vice mayor the council chose from among its ward
         // members; "the East Ward" for a ward a city names
@@ -16395,8 +16400,9 @@ function initMaineExplorer() {
         label: "Where these names come from",
         value: (council.note ? String(council.note)
           : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
-          " If a seat has changed hands since, " + String(council.name) +
-          "'s own website or clerk says who holds it now."
+          " " + (council.current ? String(council.current)
+            : "If a seat has changed hands since, " + String(council.name) +
+              "'s own website or clerk says who holds it now.")
       };
     }
     function after(council, seats) {
@@ -16983,18 +16989,64 @@ function initMaineExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 16 counties.
    *
-   * NO OFFICEHOLDER YET. Each Maine county is governed by an elected board
-   * of county commissioners and elects officers such as a sheriff, a
-   * register of deeds and a judge of probate. No list of any of them was
-   * read in this pass, so the card names the county and says nobody is named
-   * here. Recorded as gap me-county-officials.
+   * THE CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each Maine county is
+   * governed by an elected board of three, five or seven commissioners, each
+   * elected by the voters of one district. Each member is the winner of the
+   * seat's most recent general election, 2022 or 2024, from the Secretary of
+   * State's tabulations, except four seats whose winner has left and whose
+   * appointee the Governor's notice or the county's own page names
+   * (me/scripts/build_me_county_commissioners.py;
+   * data/app/me-county-commissioners.json, keyed by county GEOID). A winner
+   * is dated to the election that seated them and is not a claim about who
+   * sits today, so the card says that in words. The seats on the
+   * 3 November 2026 ballot change on 1 January 2027; the card marks them and
+   * does not yet name the 2026 winners. Each seat lists the towns tabulated
+   * in its district's latest race, which is how a reader finds their seat
+   * without a district map. The other county officers are not named: gap
+   * me-county-officials.
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
+  var loadMeCountyCommissioners = makeCached(function () {
+    return fetchJSONWithRetry("data/app/me-county-commissioners.json", {}, 2);
+  });
   // A county whose government differs from the state's usual form, by GEOID,
   // with the sentence its card prints instead of the general one.
   var ME_COUNTY_NOTES = {};
+  // One seat per row: the district is the badge; the party, how the member
+  // came to the seat and, where it ends this year, the term are the note.
+  function meSeatRow(seat) {
+    var bits = [];
+    if (seat.party) bits.push(String(seat.party));
+    if (seat.source) {
+      bits.push(seat.appointed ? "appointed " + statewideDate(seat.appointed) : "appointed");
+    } else if (seat.election) {
+      bits.push((seat.writeIn ? "elected as a declared write-in " : "elected ") +
+        statewideDate(seat.election));
+    }
+    if (seat.changes) bits.push("term ends December 31, 2026");
+    return {
+      name: String(seat.name),
+      badge: String(seat.seat),
+      note: bits.length ? bits.join(" · ") : null
+    };
+  }
+  // "Durham, Greene and part of Lewiston"
+  function meTownList(seat) {
+    var all = (seat.towns || []).map(String).concat((seat.partOf || []).map(function (t) {
+      return "part of " + String(t);
+    }));
+    if (!all.length) return "No town tabulated";
+    return all.length === 1 ? all[0] : all.slice(0, -1).join(", ") + " and " + all[all.length - 1];
+  }
+  var ME_COMMISSIONERS_CREDIT = "The winner of each seat's most recent general election, " +
+    "in November 2022 or November 2024, from the Secretary of State's election results. " +
+    "A seat marked appointed is held by the person the Governor appointed in their place " +
+    "after the elected member left, named by the Governor's notice of appointment or the " +
+    "county's own website. The results are not a list the county keeps up to date: a " +
+    "commissioner who has left since, and anyone appointed in their place, may not be " +
+    "shown here. The county's own website says who holds each seat today.";
 
   registerLayer({
     id: "county",
@@ -17014,11 +17066,21 @@ function initMaineExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          board: null
         };
+        // A list that fails to load leaves the county answer standing and
+        // says so, rather than taking the boundary answer down with it.
+        return loadMeCountyCommissioners().then(function (r) {
+          result.board = (r && result.geoid != null) ? r[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -17028,16 +17090,53 @@ function initMaineExplorer() {
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
       var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
+      var board = result.board;
+      var rows = [];
       if (ME_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: ME_COUNTY_NOTES[geoid] });
+        rows.push({ label: "County government", value: ME_COUNTY_NOTES[geoid] });
+      }
+      if (board && board.seats && board.seats.length) {
+        wrap.appendChild(renderSectionLabel(String(board.body)));
+        wrap.appendChild(renderPersonRows(board.seats.map(meSeatRow)));
+        rows.push({ label: "Where these names come from", value: ME_COMMISSIONERS_CREDIT });
+        var changing = (board.ballot2026 || []).map(String);
+        if (changing.length) {
+          var one = changing.length === 1;
+          rows.push({
+            label: "From January 2027",
+            value: "The commissioner" + (one ? "" : "s") + " elected on November 3, 2026, for " +
+              (one ? changing[0] : changing.slice(0, -1).join(", ") + " and " +
+                changing[changing.length - 1]) +
+              ", take" + (one ? "s" : "") + " office on January 1, 2027, in place of each " +
+              "seat above whose term ends December 31, 2026. " +
+              (one ? "The winner is" : "They are") + " not named here until then."
+          });
+        }
+        rows.push({
+          label: "Which seat is yours",
+          value: "Each commissioner is elected by the voters of one district. Below are the " +
+            "towns the Secretary of State counted in each district's latest election; where a " +
+            "town is split between districts, the county can say which one an address is in."
+        });
+        board.seats.forEach(function (seat) {
+          rows.push({ label: String(seat.seat), value: meTownList(seat) });
+        });
       } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Maine county is governed by an elected board of county commissioners, and also elects officers such as a sheriff, a register of deeds and a judge of probate. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
+        rows.push({
+          label: "County commissioners",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no one is named here. Try again."
+            : "No commissioner for this county is in the election results this app reads, " +
+              "so no one is named here. The county's own website is the current source."
         });
       }
-      wrap.appendChild(renderFieldStack(fields));
+      rows.push({
+        label: "Other county officials",
+        value: "Each county also has officers such as a sheriff, a judge of probate, a " +
+          "register of probate, a register of deeds and a treasurer, most of them elected. " +
+          "None of them is named here yet, and this app does not guess in the meantime."
+      });
+      wrap.appendChild(renderFieldStack(rows));
       return wrap;
     }
   });

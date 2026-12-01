@@ -16295,7 +16295,8 @@ function initColoradoExplorer() {
    * elected, in the city's own words), read (the oldest read of its pages),
    * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
    * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
-   * phonesExtra, email and sourceUrl.
+   * phonesExtra, email and sourceUrl, and byUnknown where the body's own
+   * page does not say who elects the seat.
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
@@ -16304,6 +16305,9 @@ function initColoradoExplorer() {
    *                   President"); a matching seat shows its label as its badge
    *   opts.memberWord what the city calls one member (default "council
    *                   member"; "assembly member", "city councilor")
+   *   opts.place      what every body in the file governs, for a file that
+   *                   is not cities' ("county" for Nevada's county
+   *                   commissions); default "town" or "city" by the body's name
    * registerCityWardLayer(opts) registers the City Council District layer
    * (see its own comment for its options).
    * ---------- */
@@ -16319,7 +16323,7 @@ function initColoradoExplorer() {
     // "town" for a council its own name calls a town's ("Town Council"),
     // otherwise "city"
     function place(council) {
-      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+      return opts.place || (/^Town\b/.test(String(council.body)) ? "town" : "city");
     }
     // the mayor, or the chief executive of a consolidated city and county
     function isHead(seat) {
@@ -16349,7 +16353,8 @@ function initColoradoExplorer() {
     // what a city that is more than a city says instead ("elected by the
     // whole municipality").
     function seatElectedBy(council, seat, whole) {
-      if (/at large/i.test(String(seat.seat))) return null;
+      // byUnknown: the body's own page does not say who elects the seat
+      if (seat.byUnknown || /at large/i.test(String(seat.seat))) return null;
       if (seat.byWard && seat.ward != null) {
         // a mayor or vice mayor the council chose from among its ward
         // members; "the East Ward" for a ward a city names
@@ -16395,8 +16400,9 @@ function initColoradoExplorer() {
         label: "Where these names come from",
         value: (council.note ? String(council.note)
           : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
-          " If a seat has changed hands since, " + String(council.name) +
-          "'s own website or clerk says who holds it now."
+          " " + (council.current ? String(council.current)
+            : "If a seat has changed hands since, " + String(council.name) +
+              "'s own website or clerk says who holds it now.")
       };
     }
     function after(council, seats) {
@@ -17102,13 +17108,16 @@ function initColoradoExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 64 counties.
    *
-   * NO OFFICEHOLDER YET. Each Colorado county is governed by an elected board
-   * of county commissioners and elects officers such as a clerk and recorder,
-   * a treasurer, an assessor, a sheriff and a coroner. Denver (08031) and
-   * Broomfield (08014) are each a city and a county in one government, run by
-   * an elected mayor and city council, whom the City card names. No list of
-   * the counties' officers was read in this pass, so the card names the
-   * county and says nobody is named here. Recorded as gap co-county-officials.
+   * THE COUNTY'S BOARD OF COMMISSIONERS, from data/app/co-county-commissioners.json
+   * (co/scripts/build_co_county_commissioners.py: each county's own page,
+   * every name proved against it on every build), through the shared council
+   * card (cityCouncils). Where a county's page says its commissioners are
+   * elected at large, the card says the whole county elects them; elsewhere
+   * it says the page does not say. Denver (08031) and Broomfield (08014) are
+   * each a city and a county in one government, run by an elected mayor and
+   * city council, whom the City card names, so their cards say that instead.
+   * The counties' other elected officers, such as the clerk and recorder and
+   * the sheriff, are not named (gap co-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
@@ -17119,6 +17128,13 @@ function initColoradoExplorer() {
     "08014": "Broomfield is a city and a county in one government, run by an elected mayor and city council. The City card names the mayor and council, from Broomfield's own website.",
     "08031": "Denver is a city and a county in one government, run by an elected mayor and city council. The City card names the mayor and council, from Denver's own website."
   };
+  var coCommissions = cityCouncils({
+    file: "data/app/co-county-commissioners.json",
+    memberWord: "commissioner",
+    place: "county",
+    // a seat its county's page names no district for shows the word alone
+    titleSeat: /^Commissioner$/
+  });
 
   registerLayer({
     id: "county",
@@ -17138,11 +17154,14 @@ function initColoradoExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        if (CO_COUNTY_NOTES.hasOwnProperty(String(result.geoid))) return result;
+        return coCommissions.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -17152,17 +17171,34 @@ function initColoradoExplorer() {
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
       var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
       if (CO_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: CO_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Colorado county is governed by an elected board of county commissioners, and also elects officers such as a clerk and recorder, a treasurer, an assessor, a sheriff and a coroner. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-        });
+        wrap.appendChild(renderFieldStack([{ label: "County government", value: CO_COUNTY_NOTES[geoid] }]));
+        return wrap;
       }
-      wrap.appendChild(renderFieldStack(fields));
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County commissioners",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
+      }
+      coCommissions.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "January 2027",
+        value: "Commissioners elected on November 3, 2026, take office in January 2027, " +
+          "so some of these names change then."
+      }, {
+        label: "Other county officials",
+        value: "The county also elects officers such as a clerk and recorder, a treasurer, " +
+          "an assessor, a sheriff and a coroner, who are not named here."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? coCommissions.link(result.council) : null;
     }
   });
 

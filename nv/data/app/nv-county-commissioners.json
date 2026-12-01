@@ -1,0 +1,751 @@
+{
+ "32001": {
+  "body": "County Commission",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Churchill County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "matt.hyde@churchillcountynv.gov",
+    "name": "Matt Hyde",
+    "phone": "(775) 666-5878",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.churchillcountynv.gov/128/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "myles.getto@churchillcountynv.gov",
+    "name": "Myles Getto",
+    "phone": "(775) 866-1289",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.churchillcountynv.gov/128/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "eric.blakey@churchillcountynv.gov",
+    "name": "Eric Blakey",
+    "phone": "(775) 666-5757",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.churchillcountynv.gov/128/County-Commissioners"
+   }
+  ]
+ },
+ "32003": {
+  "body": "County Commission",
+  "how": "Each of the seven commissioners is elected by the voters of one district, lettered A to G, as Nevada law requires of a county of 700,000 people or more (NRS 244.016).",
+  "name": "Clark County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Michael Naft",
+    "role": "Commissioner",
+    "seat": "District A",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "A"
+   },
+   {
+    "byWard": true,
+    "name": "Marilyn Kirkpatrick",
+    "role": "Commissioner",
+    "seat": "District B",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "B"
+   },
+   {
+    "byWard": true,
+    "name": "April Becker",
+    "role": "Commissioner",
+    "seat": "District C",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "C"
+   },
+   {
+    "byWard": true,
+    "name": "William McCurdy II",
+    "role": "Commissioner",
+    "seat": "District D",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "D"
+   },
+   {
+    "byWard": true,
+    "name": "Tick Segerblom",
+    "role": "Commissioner",
+    "seat": "District E",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "E"
+   },
+   {
+    "byWard": true,
+    "name": "Justin Jones",
+    "role": "Commissioner",
+    "seat": "District F",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "F"
+   },
+   {
+    "byWard": true,
+    "name": "James B. Gibson",
+    "role": "Commissioner",
+    "seat": "District G",
+    "sourceUrl": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+    "ward": "G"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "32005": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says; each must live in the district the seat is for.",
+  "name": "Douglas County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Danny Tarkanian",
+    "phone": "(775) 781-1503",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.douglascountynv.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Sharla Hales",
+    "phone": "(775) 781-0818",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.douglascountynv.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Mark Gardner",
+    "phone": "(775) 781-1378",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.douglascountynv.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Wesley Rice",
+    "phone": "(775) 546-3170",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.douglascountynv.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Nathan Tolbert",
+    "phone": "(775)782-9821",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.douglascountynv.gov/government/board-of-county-commissioners"
+   }
+  ]
+ },
+ "32007": {
+  "body": "County Commission",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Elko County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Brian Gale",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "delmo.andreozzi@elkocountynv.gov",
+    "name": "Delmo Andreozzi",
+    "phone": "cell 775-934-8117",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jon Karr",
+    "phone": "work 775-738-3926",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "travis.gerber@elkocountynv.gov",
+    "name": "Travis Gerber",
+    "phone": "775-738-9258",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rex.steninger@elkocountynv.gov",
+    "name": "Rex Steninger",
+    "phone": "home 775-753-6466",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php"
+   }
+  ]
+ },
+ "32009": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Esmeralda County",
+  "read": "2026-11-30",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rholt@esmeraldacountynv.gov",
+    "name": "Rachel Holt",
+    "phone": "775-277-0717",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.accessesmeralda.com/county_offices/commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "fperez@esmeraldacountynv.gov",
+    "name": "Fred Perez",
+    "phone": "775-566-9212",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.accessesmeralda.com/county_offices/commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mjzakas@esmeraldacountynv.gov",
+    "name": "Mary Jane Zakas",
+    "phone": "775-556-9221",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.accessesmeralda.com/county_offices/commissioners/index.php"
+   }
+  ]
+ },
+ "32011": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Eureka County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rich McKay",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.eurekacountynv.gov/departments/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Marty Plaskett",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.eurekacountynv.gov/departments/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Schoenwald",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.eurekacountynv.gov/departments/commissioners"
+   }
+  ]
+ },
+ "32013": {
+  "body": "Board of Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Humboldt County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jesse Hill",
+    "role": "Commissioner",
+    "seat": "Seat A",
+    "sourceUrl": "https://humboldtcountynv.gov/350/Profiles"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paige Brooks",
+    "role": "Commissioner",
+    "seat": "Seat B",
+    "sourceUrl": "https://humboldtcountynv.gov/350/Profiles"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ron Cerri",
+    "role": "Commissioner",
+    "seat": "Seat C",
+    "sourceUrl": "https://humboldtcountynv.gov/350/Profiles"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ken Tipton",
+    "role": "Commissioner",
+    "seat": "Seat D",
+    "sourceUrl": "https://humboldtcountynv.gov/350/Profiles"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mark Evatz",
+    "role": "Commissioner",
+    "seat": "Seat E",
+    "sourceUrl": "https://humboldtcountynv.gov/350/Profiles"
+   }
+  ]
+ },
+ "32015": {
+  "body": "Board of Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Lander County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "bsparks@landercountynv.org",
+    "name": "Bryan Sparks",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.landercountynv.org/government/commissioners/district_1.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mchopp@landercountynv.org",
+    "name": "Michael Chopp",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.landercountynv.org/government/commissioners/district_2.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "dhelming@landercountynv.org",
+    "name": "Deann Helming",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.landercountynv.org/government/commissioners/district_3.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "ledgar@landercountynv.org",
+    "name": "Lamont Edgar",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.landercountynv.org/government/commissioners/district_4.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "aprice@landercountynv.org",
+    "name": "Alicia Price",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.landercountynv.org/government/commissioners/district_5.php"
+   }
+  ]
+ },
+ "32017": {
+  "body": "Board of Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Lincoln County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District A",
+    "sourceUrl": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/",
+    "unnamed": "Lincoln County's own page names no one for District A."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Janine Woodworth",
+    "phone": "cell 775-962-2105",
+    "role": "Commissioner",
+    "seat": "District B",
+    "sourceUrl": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lisa Poulsen",
+    "phone": "775-962-8002",
+    "role": "Commissioner",
+    "seat": "District C",
+    "sourceUrl": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mike Reese",
+    "phone": "702-400-6501",
+    "role": "Commissioner",
+    "seat": "District D",
+    "sourceUrl": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Keith Pearson",
+    "phone": "cell 775-962-1407",
+    "role": "Commissioner",
+    "seat": "District E",
+    "sourceUrl": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/"
+   }
+  ]
+ },
+ "32019": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says; each must live in the district the seat is for.",
+  "name": "Lyon County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jcassinelli@lyon-county.org",
+    "name": "John Cassinelli",
+    "phone": "(775) 461-6296",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.lyon-county.org/205/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "skeller@lyon-county.org",
+    "name": "Scott Keller",
+    "phone": "(775) 461-6283",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.lyon-county.org/205/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "thendrix@lyon-county.org",
+    "name": "Tammy Hendrix",
+    "phone": "(775) 461-6223",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.lyon-county.org/205/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "rjacobson@lyon-county.org",
+    "name": "Robert Jacobson",
+    "phone": "(775) 240-7267",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.lyon-county.org/205/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "dhockaday@lyon-county.org",
+    "name": "Dave Hockaday",
+    "phone": "(775) 461-6302",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.lyon-county.org/205/Board-of-Commissioners"
+   }
+  ]
+ },
+ "32021": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Mineral County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "truse@mineralcountynv.org",
+    "name": "Tony Ruse",
+    "phone": "(775) 316-2424",
+    "role": "Commissioner",
+    "seat": "Seat A",
+    "sourceUrl": "https://mineralcountynv.us/government/board_of_county_commissioners/meet_the_board.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "atownsend@mineralcountynv.org",
+    "name": "Andrew Townsend",
+    "phone": "(775) 316-2483",
+    "role": "Commissioner",
+    "seat": "Seat B",
+    "sourceUrl": "https://mineralcountynv.us/government/board_of_county_commissioners/meet_the_board.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "lgrant@mineralcountynv.org",
+    "name": "Larry Grant",
+    "phone": "(775) 316-2502",
+    "role": "Commissioner",
+    "seat": "Seat C",
+    "sourceUrl": "https://mineralcountynv.us/government/board_of_county_commissioners/meet_the_board.php"
+   }
+  ]
+ },
+ "32023": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Nye County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "bjjabbour@nyecountynv.gov",
+    "name": "Bruce Jabbour",
+    "phone": "cell 775-277-0333",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jkoenig@nyecountynv.gov",
+    "name": "John Koenig",
+    "phone": "cell 775-537-7528",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "commissionerbayne@gmail.com",
+    "name": "Ian Bayne",
+    "phone": "cell 775-537-8461",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "reboskovich@nyecountynv.gov",
+    "name": "Ron Boskovich",
+    "phone": "cell 775-277-0066",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "dlstrickland@nyecountynv.gov",
+    "name": "Debra Strickland",
+    "phone": "cell 775-513-8491",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "32027": {
+  "body": "Board of Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "Pershing County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jcrim@pershingcountynv.gov",
+    "name": "Joe Crim Jr.",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.pershingcounty.net/government/board_of_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "cgottschalk@pershingcountynv.gov",
+    "name": "Connie Gottschalk",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.pershingcounty.net/government/board_of_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "csayles@pershingcountynv.gov",
+    "name": "Chuck Sayles",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.pershingcounty.net/government/board_of_commissioners/index.php"
+   }
+  ]
+ },
+ "32029": {
+  "body": "Board of Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says; each must live in one of the county's three districts.",
+  "name": "Storey County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jay Carmona",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://storeycounty.org/214/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Clay Mitchell",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://storeycounty.org/214/Board-of-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Donald Gilman",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://storeycounty.org/214/Board-of-Commissioners"
+   }
+  ]
+ },
+ "32031": {
+  "body": "Board of County Commissioners",
+  "how": "Each of the five commissioners is elected by the voters of one district, as the county's own page says and Nevada law requires of a county of 100,000 to 700,000 people (NRS 244.014).",
+  "name": "Washoe County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "ahill@washoecounty.gov",
+    "name": "Alexis Hill",
+    "phone": "775-447-3017",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.washoecounty.gov/bcc/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "meclark@washoecounty.gov",
+    "name": "Michael Clark",
+    "phone": "775-686-0342",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.washoecounty.gov/bcc/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mcgarcia@washoecounty.gov",
+    "name": "Mariluz Garcia",
+    "phone": "775-444-0628",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.washoecounty.gov/bcc/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "candriola@washoecounty.gov",
+    "name": "Clara Andriola",
+    "phone": "775-444-5185",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.washoecounty.gov/bcc/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "jherman@washoecounty.gov",
+    "name": "Jeanne Herman",
+    "phone": "775-358-0555",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.washoecounty.gov/bcc/index.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "32033": {
+  "body": "Board of Commissioners",
+  "how": "The county's own page does not say whether the whole county or only a district's voters elect each seat. Nevada lets a county of fewer than 100,000 people choose either (NRS 244.050).",
+  "name": "White Pine County",
+  "read": "2026-11-30",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paula Carson",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.whitepinecounty.net/89/Board-of-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tim Pauley",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.whitepinecounty.net/89/Board-of-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Patricia Robison",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.whitepinecounty.net/89/Board-of-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Hank Vogler",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.whitepinecounty.net/89/Board-of-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jose Noriega",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.whitepinecounty.net/89/Board-of-Commissioners"
+   }
+  ]
+ }
+}

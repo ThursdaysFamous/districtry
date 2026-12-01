@@ -258,14 +258,14 @@
       "area_rank": 5,
       "rank_note": "44 counties, pre-built from TIGERweb; the instance's offline anchor layer",
       "source": {
-        "answers": "Which county contains the point.",
+        "answers": "Which county contains the point, and who won each seat on its board of county commissioners.",
         "boundary": [
           {
             "label": "U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 44 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.",
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Idaho county is governed by an elected board of three county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff, a coroner and a prosecuting attorney. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap id-county-officials.",
+        "people": "id-county-commissioners.json: every county's board of three county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, read from the Secretary of State's Elections Database (Ada County's 2024 races from the county's own official results) by id/scripts/build_id_county_commissioners.py: 132 members in 44 counties, read 2026-11-30, with the 88 seats whose new members take office in January 2027 marked. Every commissioner is elected by the whole county. The county's other elected officers (clerk, treasurer, assessor, sheriff, coroner, prosecuting attorney) are not named: gap id-county-officials.",
         "applies": "Idaho — statewide, all 44 counties."
       }
     },
@@ -596,11 +596,16 @@
         "file": "id-city-councils.json",
         "min_keys": 13,
         "note": "The mayor and council of each of Idaho's thirteen cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Meridian and Nampa pages by id/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
+        "file": "id-county-commissioners.json",
+        "min_keys": 45,
+        "note": "Every Idaho county's board of three county commissioners, keyed by county GEOID beside `_source`, which is why min_keys is 45: it asserts all 44 counties are present, and the builder's own floor (132 members, every board's three seats named) is held by its --check in CI. Each member is the winner of the seat's most recent general election, 2022 or 2024, read from the Secretary of State's Elections Database, with Ada County's 2024 races from the county's own official results, by id/scripts/build_id_county_commissioners.py, whose --check holds this file to the record of the results it was read from: 132 members, read 2026-11-30. The 88 seats on the 3 November 2026 ballot are marked as changing in January 2027; rebuilt by hand after the new members take office to name them (id/WATCH.md). Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-id-shell-v4",
+    "cache_name": "districtry-id-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

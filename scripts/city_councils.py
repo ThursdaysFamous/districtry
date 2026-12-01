@@ -16,8 +16,10 @@ ar/scripts/build_ar_city_councils.py, nc/scripts/build_nc_city_councils.py,
 ok/scripts/build_ok_city_councils.py, sc/scripts/build_sc_city_councils.py and
 tn/scripts/build_tn_city_councils.py (all 2026-10-16), and by
 ks/, ne/, nd/ and sd/scripts/build_<tag>_city_councils.py (2026-11-27),
-whose --watch the weekly job .github/workflows/watch-city-council-pages.yml
-runs (Adam's choice of 2026-10-16 over a quarterly re-read by hand).
+and by nv/scripts/build_nv_county_commissioners.py (2026-11-30), whose places
+are Nevada's counties (the builder's `units`), whose --watch the weekly job
+.github/workflows/watch-city-council-pages.yml runs (Adam's choice of
+2026-10-16 over a quarterly re-read by hand).
 
 WHY A PERSON READS THE PAGES. No state office in Arkansas, North Carolina,
 Oklahoma, South Carolina or Tennessee publishes who sits on each city council,
@@ -108,8 +110,12 @@ the excerpt's own date and hash with the client "hand", and marks the city
 excerpt changes without a build. A page that fills itself in, rendered once
 by this project's own reader in a browser engine with its token, is kept the
 same way with the client "rendered" (first line "Rendered once by this
-project's own reader ..."). --watch cannot re-read either, says how many it
-passed over, and the instance's WATCH.md carries their re-read.
+project's own reader ..."). A file too large to keep whole, such as a
+state's precinct results, is kept as the lines that matter, extracted once by
+this project's own reader with its token, with the client "extracted" (first
+line "Extracted once by this project's own reader on ..."; Alabama's county
+commissions, 2026-12-01). --watch cannot re-read any of the three, says how
+many it passed over, and the instance's WATCH.md carries their re-read.
 
 A PAGE THAT CANNOT BE READ KEEPS WHAT IT LAST SAID, the operator's ruling of
 2026-09-19 (a refusal stops the fetch and never unpublishes what was fetched
@@ -128,7 +134,8 @@ THE FILES:
     `sources` (key -> page) and `seats`, each `{seat, by, name, from}` plus
     `ward` and `as` where they apply; `by` is "ward" for a seat the ward's own
     voters elect and "city" for one the whole city elects, whether or not it
-    is tied to a ward. A ward is a number, a letter or a name, and is labelled
+    is tied to a ward, and, only where the builder sets `unknown_by`,
+    "unknown" for one whose body's own page does not say which. A ward is a number, a letter or a name, and is labelled
     "District 3", "District A" or "East Ward". A seat the city says is empty
     carries `vacant: true` instead of a name, with the page's own words saying
     so in `as`, which is what is proved; one whose holder the city's own pages
@@ -141,6 +148,9 @@ THE FILES:
     council members names them in `member` ("Director" on a board of
     directors), and `note` carries a sentence the card shows about where the
     names came from when that is not simply the city's own council page.
+    `current` replaces the card's closing sentence, which sends a reader to
+    the body's own website or clerk for who sits now, where the body has no
+    website (Cheyenne County, Colorado).
     `page` is the council's own page for the card to link where the pages
     its seats cite are not ones a reader would open (a block of data the
     council page fills itself in from, or a zip of election results); it is
@@ -158,10 +168,11 @@ THE FILES:
     downloaded.
   * the app's file (<tag>/data/app/<out_file>), which every app reads through
     the one shared card, engine/index.html/city-council-cards.txt: each city by its Census id,
-    `{name, body, how, read, seats}` (`note`, `page` and `wardWord` where set, and
+    `{name, body, how, read, seats}` (`note`, `current`, `page` and `wardWord` where set, and
     `wardsDrawn: false` for a city whose wards elect seats and are not drawn),
     every seat `{seat, name, role, byWard, sourceUrl}` plus `ward` where it has
-    one, `email`, `phone` and `phonesExtra` where the seats file gives them,
+    one, `byUnknown: true` for a seat whose `by` is "unknown", `email`,
+    `phone` and `phonesExtra` where the seats file gives them,
     and `vacant` or `unnamed` in place of `name` for a seat that names
     nobody. `role` is "Mayor" or "Vice Mayor" for a seat labelled so, whether
     the voters elect its holder to it or the council chooses one of its
@@ -227,8 +238,8 @@ SERVER_ERROR_WAIT = 20
 LATER_WAIT = 60
 MAX_HOPS = 8
 
-CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
-             "wardWords", "member", "officeLines", "officeMailboxes"}
+CITY_KEYS = {"name", "census", "body", "how", "note", "current", "page", "sources", "seats",
+             "wardWord", "wardWords", "member", "officeLines", "officeMailboxes"}
 OFFICES = ("Mayor", "Vice Mayor", "Chief Executive")
 SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
              "email", "phone", "phonesExtra"}
@@ -303,8 +314,16 @@ class Spec(object):
 
     def __init__(self, tag, label, user_agent, seats_file, out_file, seats,
                  browser=None, wards_file=None, undrawn=None, readers=None,
-                 min_emails=0, min_phones=0, excerpts=None, intermediates=None):
+                 min_emails=0, min_phones=0, excerpts=None, intermediates=None,
+                 units=None, unknown_by=False):
         self.tag = tag
+        # {Census id: Census name} for a builder whose places are not the done
+        # standard's cities, such as Nevada's county commissions; None keeps
+        # the done standard's list
+        self.units = dict(units) if units is not None else None
+        # True lets a seat say `by: "unknown"`, for a body whose own pages do
+        # not say whether a district's voters or the whole body's elect it
+        self.unknown_by = unknown_by
         self.label = label
         self.intermediates = dict(intermediates or {})
         for host, key in self.intermediates.items():
@@ -340,6 +359,8 @@ def load_seats(spec):
 
 
 def expected_units(spec):
+    if spec.units is not None:
+        return {g: {"geoid": g, "name": n} for g, n in spec.units.items()}
     with open(EXPECTED, encoding="utf-8") as fh:
         doc = json.load(fh)
     return {u["geoid"]: u for u in doc.get("units", {}).get(spec.tag, [])}
@@ -370,7 +391,7 @@ def check_seats(spec, cities):
         for key in ("name", "body", "how"):
             if not isinstance(c.get(key), str) or not c[key].strip():
                 problems.append("%s has no %s" % (where, key))
-        for key in ("member", "wardWord", "note", "census"):
+        for key in ("member", "wardWord", "note", "current", "census"):
             if key in c and (not isinstance(c[key], str) or not c[key].strip()):
                 problems.append("%s: %s is set and empty" % (where, key))
         unit = units.get(geoid)
@@ -412,7 +433,7 @@ def check_seats(spec, cities):
             for key in ("seat", "from") + (("name",) if "name" in s else ()):
                 if not isinstance(s.get(key), str) or not s[key].strip():
                     problems.append("%s: a seat has no %s: %r" % (where, key, s))
-            if s.get("by") not in ("ward", "city"):
+            if s.get("by") not in ("ward", "city") + (("unknown",) if spec.unknown_by else ()):
                 problems.append("%s: seat %r says it is elected by %r, which is neither "
                                 "'ward' nor 'city'" % (where, s.get("seat"), s.get("by")))
             if s.get("by") == "ward" and not s.get("ward"):
@@ -680,8 +701,9 @@ def page_text(body):
 
 
 QUOTES = {"‘": "'", "’": "'", "ʼ": "'", "`": "'"}
-# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29).
-PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|]")
+# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29),
+# and so does a bullet: Grand County, Utah's page prints "•Mike McCurdy" (2026-12-01).
+PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|•]")
 DASH_RE = re.compile(r"[‐-―−]")
 # A dash with a space beside it separates words, where a hyphen inside a name
 # has letters on both sides: Longview's page prints "District 1 -Derrick Conley".
@@ -1009,7 +1031,8 @@ def read_page(spec, url):
 # The first line of an excerpt says who read the page and on which day, and
 # the client the record names follows from it.
 EXCERPT_HEADS = (("Read once by hand in Adam's Chrome on ", "hand"),
-                 ("Rendered once by this project's own reader", "rendered"))
+                 ("Rendered once by this project's own reader", "rendered"),
+                 ("Extracted once by this project's own reader", "extracted"))
 EXCERPT_DATE_RE = re.compile(r"\bon (\d{4}-\d{2}-\d{2})\b")
 
 
@@ -1149,7 +1172,7 @@ def app_doc(cities, pages, undrawn=()):
                  "read": min(reads), "seats": []}
         if any(pages[c["sources"][s["from"]]].get("client") == "hand" for s in c["seats"]):
             entry["readByHand"] = True
-        for key in ("note", "page", "wardWord", "wardWords"):
+        for key in ("note", "current", "page", "wardWord", "wardWords"):
             if c.get(key):
                 entry[key] = c[key]
         if geoid in undrawn:
@@ -1162,6 +1185,8 @@ def app_doc(cities, pages, undrawn=()):
             for key in ("name", "vacant", "unnamed", "email", "phone", "phonesExtra"):
                 if key in s:
                     seat[key] = s[key]
+            if s["by"] == "unknown":
+                seat["byUnknown"] = True
             if s.get("ward"):
                 seat["ward"] = str(s["ward"])
             entry["seats"].append(seat)

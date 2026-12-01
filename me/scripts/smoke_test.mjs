@@ -1039,25 +1039,47 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap me-county-officials), so the card must name the
-  //    county and say how a Maine county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election, or an appointee
+  //    a government source names (me-county-commissioners.json, keyed by
+  //    county GEOID). Two points: the Capitol, in Kennebec County, and
+  //    Skowhegan (44.7651,-69.7193, measured 2026-11-30 inside Somerset County
+  //    on the shipped county file), whose District 2 is held by an appointee.
+  //    Which county holds each point, and who its commissioners are, are read
+  //    from the shipped files, so the fixture moves with a rebuild; what is
+  //    asserted is that the card names every one of them, marks each seat
+  //    whose term ends on December 31, 2026 and each appointed seat, lists
+  //    every district's towns, says where the names come from and that each
+  //    commissioner is elected by one district, and still says the other
+  //    county officers are not named.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /judge of probate/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const boards = shipped("me-county-commissioners.json");
+    for (const [where, point, appointees] of [["the Capitol", POINT, 0], ["Skowhegan", "44.7651,-69.7193", 1]]) {
+      const at = propsAt(counties, point)[0] || {};
+      const board = boards[at.GEOID] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+      const changing = board.seats.filter((s) => s.changes).length;
+      // the seat notes only: the "From January 2027" row says the phrase too
+      const marks = (text.match(/· term ends December 31, 2026/g) || []).length;
+      const appointed = board.seats.filter((s) => s.source).length;
+      const shown = (text.match(/\bappointed( [A-Z][a-z]+ \d+, \d{4})?(?= ·|\n|$)/gm) || []).length;
+      const townless = board.seats.filter((s) => !(s.towns || []).concat(s.partOf || []).every((t) => text.includes(t))).map((s) => s.seat);
+      const want = [/Board of County Commissioners/i, /Secretary of State's election results/,
+        /appointed in their place/, /From January 2027/, /elected by the voters of one district/,
+        /Other county officials/, /None of them is named here yet/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County card at ${where} names every commissioner, marks the seats changing on January 1, 2027 and the appointed ones, and lists each district's towns`,
+        !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length >= 3 &&
+          unnamed.length === 0 && marks === changing && changing > 0 &&
+          appointed === appointees && shown === appointees && townless.length === 0 && missing.length === 0,
+        `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} appointed=${shown}/${appointed}/${appointees} townless=${townless} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

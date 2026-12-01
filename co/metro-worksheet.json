@@ -247,7 +247,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No list of Colorado's county officers was read in this pass, so the card says how the county is governed and names nobody. Denver and Broomfield are each a city and a county in one government. Recorded as gap co-county-officials.",
+        "people": "The board of county commissioners of each of the 62 counties outside Denver and Broomfield, written down from each county's own commissioners page and proved against it by co/scripts/build_co_county_commissioners.py, which fails when a name is no longer on the page it cites (co/data/app/co-county-commissioners.json, 196 seats read 2026-11-30 and 2026-12-01; 26 pages read once by hand and kept as excerpts; Cheyenne County's names from the Secretary of State's 2024 Biennial Abstract, because no county website was found). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Where the page says the whole county elects its commissioners the seat says so, and elsewhere the card says the page does not say (gap co-commission-district-maps). Denver and Broomfield are each a city and a county in one government, whose councils the City card names. The counties' other elected officers, such as the clerk and recorder and the sheriff, are not named (gap co-county-officials).",
         "applies": "Colorado — statewide, all 64 counties."
       }
     },
@@ -733,6 +733,11 @@
         "file": "co-city-councils.json",
         "min_keys": 28,
         "note": "The mayor and council of each of Colorado's twenty-eight cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by co/scripts/build_co_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Loveland, Englewood and Fountain pages by co/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
+        "file": "co-county-commissioners.json",
+        "min_keys": 62,
+        "note": "The board of county commissioners of each of Colorado's 62 counties outside Denver and Broomfield, keyed by Census county id, written down from each county's own page (Cheyenne's from the Secretary of State's directory) and proved against it by co/scripts/build_co_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the 26 hand-read pages by co/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },

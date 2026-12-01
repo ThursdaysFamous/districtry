@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities, naming the mayor and council of the 13 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts of Boise, Meridian and Nampa), **School District** (116 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 976 precincts from the state's layer of every county's precincts) — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own membership pages: **County** (`county`, all 44, Census TIGERweb, the state outline the coverage wash covers, naming each county's three county commissioners from the 2022 and 2024 general election results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Idaho Senate** and **Idaho House** (`id-senate` and `id-house`, the same 35 legislative districts, one senator and two representatives each, joined to the Legislature's own membership pages), the TIGERweb fabric drawn from mirrored tile archives — **City** (`municipality`, 199 incorporated cities, naming the mayor and council of the 13 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts of Boise, Meridian and Nampa), **School District** (116 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 976 precincts from the state's layer of every county's precincts) — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -82,10 +82,19 @@ Nampa's 4.4%. The quarterly re-read is a row in `WATCH.md`.
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school board
 member is named yet (gap `id-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the office
-is empty. Each county is governed by an elected board of three county commissioners and elects officers
-such as a clerk, a treasurer, an assessor, a sheriff, a coroner and a prosecuting attorney. Recorded as
-gap `id-county-officials`.
+**THE COUNTY CARD NAMES EVERY BOARD OF COUNTY COMMISSIONERS, AS ELECTION WINNERS** (since 2026-11-30,
+Adam's "County boards, names now"). The names are read by `id/scripts/build_id_county_commissioners.py` from
+the Secretary of State's Elections Database (its CSV export of office 607, the 2022 and 2024 generals). Ada
+County's 2024 races are missing from that database and come from the county's own official results PDF. The
+database files Adams County's two 2022 general races as one contest; the builder checks every candidate
+against the district whose primary they ran in and splits that one contest (`SPLIT_BY_PRIMARY`). Idaho Code
+31-703 fills one seat for four years and one for two at each general, rotating the four-year term, so on a day
+in 2026 the board is District 2's 2022 winner and the 2024 winners of Districts 1 and 3. Each county's official
+2026 results on the state's results site are a witness only: they mark Districts 1 and 2 as changing in January
+2027 (WATCH.md has the row), and prove every commissioner is elected by the whole county (each race drew votes
+from more than half the county's ballots), so no district map is drawn or owed. The county's other elected
+officers (clerk, treasurer, assessor, sheriff, coroner, prosecuting attorney) are not named: gap
+`id-county-officials`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF FIVE NATIONS AND NAMES ONE NATION'S COUNCIL** (`tribal-areas.json`,
 since 2026-11-13). The Census keeps five reservations and two trust lands in Idaho, measured

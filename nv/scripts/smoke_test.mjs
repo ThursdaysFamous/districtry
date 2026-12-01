@@ -1028,35 +1028,69 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO, AND CARSON CITY SAYS WHY
-  //    ITS GOVERNMENT IS ONE. No list of county officials has been read (gap
-  //    nv-county-officials), so the card must say nobody is named rather than
-  //    leave a reader to assume the list is empty, and Carson City's card must
-  //    not claim a board of county commissioners for a county that has none.
-  //    The Capitol is in Carson City, so Reno City Hall carries the ordinary
-  //    county case. Which county holds each point is read from the shipped
-  //    county file, so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COMMISSIONERS AND SAYS WHO ELECTS
+  //    THEM, AND CARSON CITY SAYS WHY ITS GOVERNMENT IS ONE. Every name is
+  //    read from the shipped roster (nv-county-commissioners.json) for the
+  //    county the shipped county file puts the point in, so the fixture moves
+  //    with a rebuild. Washoe elects by district, which is not drawn; Douglas
+  //    elects every seat countywide; Elko's page does not say, and the card
+  //    must then claim neither; Esmeralda's page was read by hand; Lincoln's
+  //    page names no one for one seat. Carson City's card must not claim a
+  //    board of county commissioners for a county that has none.
   {
     const counties = shipped("state-counties.json");
+    const roster = shipped("nv-county-commissioners.json");
     const RENO = "39.52630,-119.81244"; // Reno City Hall, 1 East First Street
     const cases = [
       { name: "Carson City's County card at the Capitol says the city and county are one government", point: POINT,
-        want: [/County government/, /a city and a county in one government/, /The City card names them/], reject: [/county commissioners/] },
-      { name: "the County card at Reno City Hall says no county official is named", point: RENO,
-        want: [/County officials/, /board of county commissioners/, /None of them is named here yet/], reject: [/one government/] },
+        want: [/County government/, /a city and a county in one government/, /The City card names them/],
+        reject: [/County commissioners/, /Commissioner,/] },
+      { name: "the County card at Reno City Hall names Washoe's five commissioners, each elected by one district, and says the districts are not drawn",
+        point: RENO,
+        want: [/Commissioner, District 1/, /elected by District 1/, /does not draw Washoe County's districts/, /January 4, 2027/],
+        reject: [/elected by the whole county/, /one government/] },
+      { name: "the County card in Minden names Douglas's commissioners, each elected by the whole county",
+        point: "38.95410,-119.76600",
+        want: [/elected by the whole county/, /Commissioner, District 5/],
+        reject: [/elected by District/, /does not say whether/] },
+      { name: "the County card in Elko says the county's page does not say who elects each seat, and claims neither",
+        point: "40.83240,-115.76310",
+        want: [/does not say whether the whole county or only a district's voters elect each seat/, /cell 775/],
+        reject: [/elected by the whole county/, /elected by District/] },
+      { name: "the County card in Goldfield says Esmeralda's page was read once by hand",
+        point: "37.70860,-117.23560",
+        want: [/county's website is closed to this app's automated reader/, /read once by hand/],
+        reject: [/city's website/] },
+      { name: "the County card in Pioche says Lincoln's page names no one for one seat",
+        point: "37.92970,-114.45220",
+        want: [/names no one for District A/, /1 of the 5 seats/],
+        reject: [] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
       check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
       await context.close();
     }
+    // a roster that fails to load leaves the card standing and says so
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${RENO}&layers=county`, async (p) => {
+      await p.route("**/data/app/nv-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
+    const info = await cardText(page, "county");
+    const text = info.text || "";
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Washoe County/.test(text) && /did not load, so no name is shown/.test(text) && !/Commissioner, District/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

@@ -1,0 +1,2196 @@
+{
+ "08001": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Adams County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jduranmullica@adamscountyco.gov",
+    "name": "Julie Duran Mullica",
+    "phone": "720.523.6865",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "khenson@adamscountyco.gov",
+    "name": "Kathy Henson",
+    "phone": "720.523.6866",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "epinter@adamscountyco.gov",
+    "name": "Emma Pinter",
+    "phone": "720.523.6867",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "sodorisio@adamscountyco.gov",
+    "name": "Steve O'Dorisio",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "lbaca@adamscountyco.gov",
+    "name": "Lynn Baca",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
+   }
+  ]
+ },
+ "08003": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Alamosa County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "llaske@alamosacounty.org",
+    "name": "Lori Laske",
+    "phone": "office 719-587-5174",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://alamosacounty.org/195/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "avanry@alamosacounty.org",
+    "name": "Arlan Van Ry",
+    "phone": "office 719-587-5172",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://alamosacounty.org/195/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "vheersink@alamosacounty.org",
+    "name": "Vern Heersink",
+    "phone": "office 719-587-5173",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://alamosacounty.org/195/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08005": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Arapahoe County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Carrie Warren-Gully",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jessica Campbell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jeff Baker",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leslie Summey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Rhonda Fields",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
+   }
+  ]
+ },
+ "08007": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Archuleta County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Warren Brown",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.archuletacounty.gov/county-government/elected-offices/board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "John Ranson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.archuletacounty.gov/county-government/elected-offices/board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "Veronica Medina",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.archuletacounty.gov/county-government/elected-offices/board-of-county-commissioners/"
+   }
+  ]
+ },
+ "08009": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Baca County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rchenoweth@bacacountyco.gov",
+    "name": "Race Chenoweth",
+    "phone": "719-342-3003",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.bacacountyco.gov/government/county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "sfreed@bacacountyco.gov",
+    "name": "Shiloh Freed",
+    "phone": "719-563-1129",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.bacacountyco.gov/government/county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "tbishop@bacacountyco.gov",
+    "name": "Troy Bishop",
+    "phone": "719-353-1789",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.bacacountyco.gov/government/county-commissioners/"
+   }
+  ]
+ },
+ "08011": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Bent County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jennifer Scofield",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://bentcounty.colorado.gov/government/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Alan Stump",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://bentcounty.colorado.gov/government/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Phil Hemphill",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://bentcounty.colorado.gov/government/commissioners"
+   }
+  ]
+ },
+ "08013": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Boulder County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Claire Levy",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://bouldercounty.gov/government/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Marta Loachamin",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://bouldercounty.gov/government/elected-officials/"
+   },
+   {
+    "byWard": false,
+    "name": "Ashley Stolzmann",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://bouldercounty.gov/government/elected-officials/"
+   }
+  ]
+ },
+ "08015": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Chaffee County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Gina Lucrezi",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://chaffeecounty.org/government/county_commissioners.php"
+   },
+   {
+    "byWard": false,
+    "name": "David Armstrong",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://chaffeecounty.org/government/county_commissioners.php"
+   },
+   {
+    "byWard": false,
+    "name": "P. T. Wood",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://chaffeecounty.org/government/county_commissioners.php"
+   }
+  ]
+ },
+ "08017": {
+  "body": "Board of County Commissioners",
+  "current": "If a seat has changed hands since, Cheyenne County's clerk and recorder says who holds it now.",
+  "how": "The state's directory does not say whether the whole county or each district's own voters elect the county's commissioners.",
+  "name": "Cheyenne County",
+  "note": "As listed in the Colorado Secretary of State's 2024 Biennial Abstract, published in June 2025, because no website of Cheyenne County's own was found.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "R.J. Jolly",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Rick Pelton",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ronald R. Smith",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
+   }
+  ]
+ },
+ "08019": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Clear Creek County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "gmarlin@clearcreekcounty.us",
+    "name": "George Marlin",
+    "phone": "(303) 949-0980",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.clearcreekcounty.us/321/Meet-the-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rlloyd@clearcreekcounty.us",
+    "name": "Rebecca Lloyd",
+    "phone": "970-968-8429",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.clearcreekcounty.us/321/Meet-the-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jhartmanball@clearcreekcounty.us",
+    "name": "Jodie Hartman-Ball",
+    "phone": "970-968-8428",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.clearcreekcounty.us/321/Meet-the-Commissioners"
+   }
+  ]
+ },
+ "08021": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Conejos County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mitchell@co.conejos.co.us",
+    "name": "Mitchell Jarvies",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://conejoscounty.colorado.gov/contacts"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "dgarcia@co.conejos.co.us",
+    "name": "Delfino Garcia",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://conejoscounty.colorado.gov/contacts"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jbaroz@co.conejos.co.us",
+    "name": "Joseph Baroz",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://conejoscounty.colorado.gov/contacts"
+   }
+  ]
+ },
+ "08023": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Costilla County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Robert Espinoza",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.costillacounty.gov/board-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lorraine \"Lorrie\" Quintana",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.costillacounty.gov/board-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Steven Romero",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.costillacounty.gov/board-commissioners"
+   }
+  ]
+ },
+ "08025": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Crowley County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Roy Elliott",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://crowleycounty.colorado.gov/government-offices/administration"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Vicki Powell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://crowleycounty.colorado.gov/government-offices/administration"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Terry McMillian",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://crowleycounty.colorado.gov/government-offices/administration"
+   }
+  ]
+ },
+ "08027": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Custer County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "bill@custercounty-co.gov",
+    "name": "Bill Canda",
+    "phone": "719-967-0099",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://custercounty-co.gov/government/board-of-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "paul@custercounty-co.gov",
+    "name": "Paul Vogelsong",
+    "phone": "719-371-1699",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://custercounty-co.gov/government/board-of-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "lucas@custercounty-co.gov",
+    "name": "Lucas Epp",
+    "phone": "719-371-9267",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://custercounty-co.gov/government/board-of-commissioners/"
+   }
+  ]
+ },
+ "08029": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Delta County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mlane@deltacountyco.gov",
+    "name": "Mike Lane",
+    "phone": "970-874-2111",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.deltacountyco.gov/36/Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "cfuller@deltacountyco.gov",
+    "name": "Craig Fuller",
+    "phone": "970-874-2112",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.deltacountyco.gov/36/Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "wkoontz@deltacountyco.gov",
+    "name": "Wendell Koontz",
+    "phone": "970-874-2113",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.deltacountyco.gov/36/Commissioners"
+   }
+  ]
+ },
+ "08033": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Dolores County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "eric.stiasny@dolorescountyco.gov",
+    "name": "Eric Stiasny",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dolocnty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Linda Yellowman",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dolocnty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "phyllis.davis@dolorescountyco.gov",
+    "name": "Phyllis Davis",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dolocnty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08035": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Douglas County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Abe Laydon",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "gteal@douglasco.gov",
+    "name": "George Teal",
+    "phone": "cell 303-819-5936",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kevin Van Winkle",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/"
+   }
+  ]
+ },
+ "08037": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Eagle County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "matt.scherr@eaglecounty.us",
+    "name": "Matt Scherr",
+    "phone": "(970) 328-8625",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.eaglecounty.us/government/county_commissioners/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "tom.boyd@eaglecounty.us",
+    "name": "Tom Boyd",
+    "phone": "(970) 328-8615",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.eaglecounty.us/government/county_commissioners/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "jeanne.mcqueeney@eaglecounty.us",
+    "name": "Jeanne McQueeney",
+    "phone": "(970) 471-0635",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.eaglecounty.us/government/county_commissioners/index.php"
+   }
+  ]
+ },
+ "08039": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Elbert County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mike.buck@elbertcounty-co.gov",
+    "name": "Mike Buck",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://elbertcounty-co.gov/256/Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "dallas.schroeder@elbertcounty-co.gov",
+    "name": "Dallas Schroeder",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://elbertcounty-co.gov/256/Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "byron.mcdaniel@elbertcounty-co.gov",
+    "name": "Byron McDaniel",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://elbertcounty-co.gov/256/Commissioners"
+   }
+  ]
+ },
+ "08041": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "El Paso County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Holly Williams",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.elpasoco.com/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Carrie Geitner",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.elpasoco.com/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Bill Wysong",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.elpasoco.com/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Cory Applegate",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.elpasoco.com/elected-officials/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lauren Nelson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.elpasoco.com/elected-officials/"
+   }
+  ]
+ },
+ "08043": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Fremont County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kevin Grantham",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://fremontcountyco.gov/commissioners/board-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Debbie Bell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://fremontcountyco.gov/commissioners/board-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Dwayne McFall",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://fremontcountyco.gov/commissioners/board-county-commissioners"
+   }
+  ]
+ },
+ "08045": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Garfield County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mike Samson",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.garfieldcountyco.gov/board-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tom Jankovsky",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.garfieldcountyco.gov/board-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Perry Will",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.garfieldcountyco.gov/board-commissioners"
+   }
+  ]
+ },
+ "08047": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Gilpin County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jaiken@gilpincounty.org",
+    "name": "Jeff Aiken",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://gilpincounty.colorado.gov/elected-officials/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "sberumen@gilpincounty.org",
+    "name": "Susan Berumen",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://gilpincounty.colorado.gov/elected-officials/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "shollingsworth@gilpincounty.org",
+    "name": "Sandy Hollingsworth",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://gilpincounty.colorado.gov/elected-officials/board-of-county-commissioners"
+   }
+  ]
+ },
+ "08049": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Grand County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Edward Raegner",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.co.grand.co.us/203/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Merrit Linke",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.co.grand.co.us/203/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Randy George",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.co.grand.co.us/203/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08051": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Gunnison County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "eksmith@gunnisoncounty.org",
+    "name": "Liz Smith",
+    "phone": "303-250-3954",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://gunnisoncounty.org/127/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jhouck@gunnisoncounty.org",
+    "name": "Jonathan Houck",
+    "phone": "970-275-9625",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://gunnisoncounty.org/127/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "ldaniels@gunnisoncounty.org",
+    "name": "Laura Puckett Daniels",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://gunnisoncounty.org/127/County-Commissioners"
+   }
+  ]
+ },
+ "08053": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Hinsdale County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "district1@hinsdalecountycolorado.us",
+    "name": "Greg Levine",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://hinsdalecounty.colorado.gov/county-commissioners-3"
+   },
+   {
+    "byWard": false,
+    "email": "district2@hinsdalecountycolorado.us",
+    "name": "Kristine Borchers",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://hinsdalecounty.colorado.gov/county-commissioners-3"
+   },
+   {
+    "byWard": false,
+    "email": "district3@hinsdalecountycolorado.us",
+    "name": "Robert Hurd",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://hinsdalecounty.colorado.gov/county-commissioners-3"
+   }
+  ]
+ },
+ "08055": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Huerfano County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mitch@huerfano.us",
+    "name": "Mitchell Wardell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://huerfano.us/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jim@huerfano.us",
+    "name": "Jim Chamberlain",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://huerfano.us/board-of-county-commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "karl@huerfano.us",
+    "name": "Karl Sporleder",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://huerfano.us/board-of-county-commissioners/"
+   }
+  ]
+ },
+ "08057": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Jackson County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "ccorkle@jacksoncountyco.gov",
+    "name": "Coby Corkle",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://jacksoncounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "twattenberg@jacksoncountyco.gov",
+    "name": "David \"Ty\" Wattenberg",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://jacksoncounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rdrinkwine@jacksoncountyco.gov",
+    "name": "Ronald F. Drinkwine",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://jacksoncounty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08059": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Jefferson County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rachel Zenzinger",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.jeffco.us/2075/Meet-the-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Andy Kerr",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.jeffco.us/2075/Meet-the-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Lesley Dahlkemper",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.jeffco.us/2075/Meet-the-Commissioners"
+   }
+  ]
+ },
+ "08061": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Kiowa County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Lening",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Howard \"Butch\" Robertson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Donald Oswald",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners"
+   }
+  ]
+ },
+ "08063": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Kit Carson County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "stan.hitchcock@kitcarsoncounty.org",
+    "name": "Stan Hitchcock",
+    "phone": "(719) 343-3550",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://kitcarsoncounty.colorado.gov/kcc-commissioners/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "rodeosmart@aol.com",
+    "name": "Cory Wall",
+    "phone": "(719) 349-0033",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://kitcarsoncounty.colorado.gov/kcc-commissioners/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "dave.hornung@kitcarsoncounty.org",
+    "name": "Dave Hornung",
+    "phone": "(719) 349-5655",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://kitcarsoncounty.colorado.gov/kcc-commissioners/county-commissioners"
+   }
+  ]
+ },
+ "08065": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Lake County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Andy Lee",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://lakecountyco.gov/297/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Matt Bullock",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://lakecountyco.gov/297/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Elsa Tharp",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://lakecountyco.gov/297/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08067": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "La Plata County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Elizabeth Philbrick",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.lpcgov.org/departments/board_of_county_commissioners/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Marsha Porter-Norton",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.lpcgov.org/departments/board_of_county_commissioners/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Matt Salka",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.lpcgov.org/departments/board_of_county_commissioners/index.php"
+   }
+  ]
+ },
+ "08069": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Larimer County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jkefalas@larimer.org",
+    "name": "John Kefalas",
+    "phone": "(970) 498-7001",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.larimer.gov/bocc"
+   },
+   {
+    "byWard": false,
+    "email": "kstephens@larimer.org",
+    "name": "Kristin Stephens",
+    "phone": "(970) 498-7002",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.larimer.gov/bocc"
+   },
+   {
+    "byWard": false,
+    "email": "jshadduckmcnally@larimer.org",
+    "name": "Jody Shadduck-McNally",
+    "phone": "(970) 498-7003",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.larimer.gov/bocc"
+   }
+  ]
+ },
+ "08071": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Las Animas County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "felix.lopez@lasanimascounty.org",
+    "name": "Felix M. Lopez",
+    "phone": "719-845-2593",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://lasanimascounty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "robert.lucero@lasanimascounty.org",
+    "name": "Robert A. Lucero",
+    "phone": "719-845-2595",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://lasanimascounty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "tony.hass@lasanimascounty.org",
+    "name": "Tony C. Hass",
+    "phone": "719-845-2592",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://lasanimascounty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08073": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Lincoln County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "wayne.ewing@lincolncountyco.us",
+    "name": "Wayne Ewing",
+    "phone": "719-740-2032",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://lincolncounty.colorado.gov/county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "terry.jaques@lincolncountyco.us",
+    "name": "Terry Jaques",
+    "phone": "719-301-8319",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://lincolncounty.colorado.gov/county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "robert.safranek@lincolncountyco.us",
+    "name": "Robert Safranek",
+    "phone": "719-740-0615",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://lincolncounty.colorado.gov/county-commissioners"
+   }
+  ]
+ },
+ "08075": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Logan County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mike Brownell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.logancountyco.gov/180/Logan-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Yahn",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.logancountyco.gov/180/Logan-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Santomaso",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.logancountyco.gov/180/Logan-County-Commissioners"
+   }
+  ]
+ },
+ "08077": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Mesa County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Cody Davis",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.mesacounty.us/departments-and-services/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Bobbie Daniel",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.mesacounty.us/departments-and-services/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "JJ Fletcher",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.mesacounty.us/departments-and-services/commissioners"
+   }
+  ]
+ },
+ "08079": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Mineral County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "comm.dist1@mincocolo.com",
+    "name": "R. Scott Lamb",
+    "phone": "719-849-3542",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mineralcountycolorado.com/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "comm.dist2@mincocolo.com",
+    "name": "Zeke Ward",
+    "phone": "719-849-5590",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mineralcountycolorado.com/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ramona Weber",
+    "phone": "719-588-9541",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mineralcountycolorado.com/commissioners"
+   }
+  ]
+ },
+ "08081": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Moffat County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tbohrer@moffatcounty.net",
+    "name": "Tony Bohrer",
+    "phone": "970-824-9115",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://moffatcounty.colorado.gov/government/elected-officials/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "mvillard@moffatcounty.net",
+    "name": "Melody Villard",
+    "phone": "970-824-9155",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://moffatcounty.colorado.gov/government/elected-officials/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "dbroom@moffatcounty.net",
+    "name": "Donald Broom",
+    "phone": "970-824-9112",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://moffatcounty.colorado.gov/government/elected-officials/county-commissioners"
+   }
+  ]
+ },
+ "08083": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Montezuma County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jim Candelaria",
+    "phone": "(970) 914-2563",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://montezumacounty.gov/board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "Kent Lindsay",
+    "phone": "(970) 560-1471",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://montezumacounty.gov/board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "Gerald Koppenhafer",
+    "phone": "(970) 749-0262",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://montezumacounty.gov/board-of-county-commissioners/"
+   }
+  ]
+ },
+ "08085": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Montrose County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kcopeland@montrosecounty.net",
+    "name": "Kirstin Copeland",
+    "phone": "970-252-4530",
+    "phonesExtra": [
+     "cell 970-975-1829"
+    ],
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://montrosecounty.net/172/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "cgibson@montrosecounty.net",
+    "name": "Caryn Gibson",
+    "phone": "970-252-4532",
+    "phonesExtra": [
+     "cell 970-901-7353"
+    ],
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://montrosecounty.net/172/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "spond@montrosecounty.net",
+    "name": "Sean Pond",
+    "phone": "970-252-4531",
+    "phonesExtra": [
+     "cell 970-650-0981"
+    ],
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://montrosecounty.net/172/County-Commissioners"
+   }
+  ]
+ },
+ "08087": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Morgan County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kelvin Bernhardt",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://morgancounty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Jon Becker",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://morgancounty.colorado.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Tim Malone",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://morgancounty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08089": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Otero County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "roquist@oterogov.org",
+    "name": "Rob Oquist",
+    "phone": "cell (719) 468-8044",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://oterocounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "tknabenshue@oterogov.org",
+    "name": "Tim Knabenshue",
+    "phone": "cell (719) 241-4331",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://oterocounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jbaldwin@oterogov.org",
+    "name": "Jim Baldwin",
+    "phone": "cell (719) 468-1629",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://oterocounty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08091": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Ouray County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lynn Padgett",
+    "phone": "cell 970-318-9582",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://ouraycountyco.gov/122/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michelle Nauer",
+    "phone": "cell 970-318-9208",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://ouraycountyco.gov/122/Board-of-County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jake Niece",
+    "phone": "cell 970-318-8204",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://ouraycountyco.gov/122/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08093": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Park County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Amy Mitchell",
+    "phone": "719-836-4210",
+    "phonesExtra": [
+     "cell 719-838-0340"
+    ],
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://parkco.us/174/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Jason Gemmer",
+    "phone": "719-836-4209",
+    "phonesExtra": [
+     "cell 719-839-9527"
+    ],
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://parkco.us/174/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Dave Wissel",
+    "phone": "719-836-4211",
+    "phonesExtra": [
+     "cell 719-839-5787"
+    ],
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://parkco.us/174/County-Commissioners"
+   }
+  ]
+ },
+ "08095": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Phillips County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Terry L Hofmeister",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://phillipscounty.colorado.gov/biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Garold Roberts",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://phillipscounty.colorado.gov/biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Tom Timm",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://phillipscounty.colorado.gov/biographies"
+   }
+  ]
+ },
+ "08097": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Pitkin County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "patti.clapper@pitkincounty.com",
+    "name": "Patti Clapper",
+    "phone": "970-379-3702",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://pitkincounty.com/342/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Ted Mahon",
+    "phone": "970-618-9274",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://pitkincounty.com/342/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "greg.poschman@pitkincounty.com",
+    "name": "Greg Poschman",
+    "phone": "970-309-7997",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://pitkincounty.com/342/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "jeffrey.woodruff@pitkincounty.com",
+    "name": "Jeffrey Woodruff",
+    "phone": "970-710-0649",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://pitkincounty.com/342/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "francie.jacober@pitkincounty.com",
+    "name": "Francie Jacober",
+    "phone": "970-379-9511",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://pitkincounty.com/342/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08099": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Prowers County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "tharmon@prowerscounty.net",
+    "name": "Ty Harmon",
+    "phone": "(719) 688-1446",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.prowersco.gov/departments/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rcook@prowerscounty.net",
+    "name": "Ron Cook",
+    "phone": "(719) 688-2681",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.prowersco.gov/departments/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rstagner@prowerscounty.net",
+    "name": "Roger Stagner",
+    "phone": "(719) 691-1704",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.prowersco.gov/departments/commissioners"
+   }
+  ]
+ },
+ "08101": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Pueblo County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Miles Lucero",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://county.pueblo.org/board-county-commissioners-office/miles-lucero"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paula McPheeters",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://county.pueblo.org/board-county-commissioners-office/paula-mcpheeters"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Zach Swearingen",
+    "phone": "719-583-6536",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://county.pueblo.org/board-county-commissioners-office/zach-swearingen"
+   }
+  ]
+ },
+ "08103": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Rio Blanco County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "doug.overton@rbc.us",
+    "name": "Doug Overton",
+    "phone": "(970) 878-9678",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.rbc.us/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jennifer O'Hearon",
+    "phone": "(970)878-9437",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.rbc.us/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "callie.scritchfield@rbc.us",
+    "name": "Callie Scritchfield",
+    "phone": "(970) 878-9433",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.rbc.us/government/county_commissioners/index.php"
+   }
+  ]
+ },
+ "08105": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Rio Grande County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Scott Deacon",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://riograndecounty.colorado.gov/elected-officials/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tyler Ratzlaff",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://riograndecounty.colorado.gov/elected-officials/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Gene Glover",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://riograndecounty.colorado.gov/elected-officials/commissioners"
+   }
+  ]
+ },
+ "08107": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Routt County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "asalinas@co.routt.co.us",
+    "name": "Angelica Salinas",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://co.routt.co.us/103/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "tredmond@co.routt.co.us",
+    "name": "Tim Redmond",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://co.routt.co.us/103/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "smacys@co.routt.co.us",
+    "name": "Sonja Macys",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://co.routt.co.us/103/County-Commissioners"
+   }
+  ]
+ },
+ "08109": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Saguache County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "tmccracken@saguachecounty-co.gov",
+    "name": "Tom McCracken",
+    "phone": "(719)-221-1822",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://saguachecounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "lthompson@saguachecounty-co.gov",
+    "name": "Lynne Thompson",
+    "phone": "(719)-221-1881",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://saguachecounty.colorado.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "lmarron@saguachecounty-co.gov",
+    "name": "Liza Marron",
+    "phone": "(719)-937-8423",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://saguachecounty.colorado.gov/commissioners"
+   }
+  ]
+ },
+ "08111": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "San Juan County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Austin Lashley",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://sanjuancounty.colorado.gov/county-government"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Scott Fetchenhier",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://sanjuancounty.colorado.gov/county-government"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Pete Maisel",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://sanjuancounty.colorado.gov/county-government"
+   }
+  ]
+ },
+ "08113": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "San Miguel County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anne Brown",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://sanmiguelcountyco.gov/279/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Lance Waring",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://sanmiguelcountyco.gov/279/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Galena Gleason",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://sanmiguelcountyco.gov/279/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "08115": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Sedgwick County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "rberges@sedgwickcountygov.net",
+    "name": "Ronald Berges",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://sedgwickcounty.colorado.gov/elected-officials/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jfryar@sedgwickcountygov.net",
+    "name": "John Fryar",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://sedgwickcounty.colorado.gov/elected-officials/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "dtobin@sedgwickcountygov.net",
+    "name": "Darrin Tobin",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://sedgwickcounty.colorado.gov/elected-officials/commissioners"
+   }
+  ]
+ },
+ "08117": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Summit County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eric Mamula",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://summitcountyco.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tamara Pogue",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://summitcountyco.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Nina Waters",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://summitcountyco.gov/government/county_commissioners/index.php"
+   }
+  ]
+ },
+ "08119": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+  "name": "Teller County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dan Williams",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://tellercounty.gov/Board-of-County-Commissioners-BOCC"
+   },
+   {
+    "byWard": false,
+    "name": "Bob Campbell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://tellercounty.gov/Board-of-County-Commissioners-BOCC"
+   },
+   {
+    "byWard": false,
+    "name": "Erik Stone",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://tellercounty.gov/Board-of-County-Commissioners-BOCC"
+   }
+  ]
+ },
+ "08121": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Washington County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "gjefferson@co.washington.co.us",
+    "name": "Gisele Jefferson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://washingtoncounty.colorado.gov/washington-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "brandyward@co.washington.co.us",
+    "name": "Brandy Ward",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://washingtoncounty.colorado.gov/washington-county-commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "sramey@co.washington.co.us",
+    "name": "Scott Ramey",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://washingtoncounty.colorado.gov/washington-county-commissioners"
+   }
+  ]
+ },
+ "08123": {
+  "body": "Board of County Commissioners",
+  "how": "Two commissioners are elected by the whole county, as the county's own page says; it does not say whether the whole county or each district's own voters elect the other three.",
+  "name": "Weld County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jason Maxey",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Scott James",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lynette Peppler",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Ross",
+    "role": "Commissioner",
+    "seat": "At Large",
+    "sourceUrl": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Perry Buck",
+    "role": "Commissioner",
+    "seat": "At Large",
+    "sourceUrl": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
+   }
+  ]
+ },
+ "08125": {
+  "body": "Board of County Commissioners",
+  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "name": "Yuma County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Adam Gates",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://yumacounty.net/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Scott Weaver",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://yumacounty.net/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mike Leerar",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://yumacounty.net/commissioners/"
+   }
+  ]
+ }
+}

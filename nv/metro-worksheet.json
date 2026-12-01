@@ -229,7 +229,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Nevada county elects a board of county commissioners and officers such as a sheriff and a district attorney, and Carson City elects a mayor and a board of supervisors; no list of them was read in this pass, so the card names the county only. Recorded as gap nv-county-officials.",
+        "people": "The board of county commissioners of each of the 16 counties, written down from each county's own page and proved against it by nv/scripts/build_nv_county_commissioners.py, which fails when a name is no longer on the page it cites (nv/data/app/nv-county-commissioners.json, 70 seats read 2026-11-30; Esmeralda County's page refuses automated readers and was read once by hand, and the card says so). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each seat says who elects it: Clark's and Washoe's commissioners by one district's voters (their districts are not drawn, gap nv-commission-district-maps), Douglas's, Eureka's, Lyon's and Storey's by the whole county, and in the other ten counties the card says the county's page does not say. Carson City's mayor and Board of Supervisors are on the City card. The counties' other elected officers, such as the sheriff, are not named (gap nv-county-officials).",
         "applies": "Nevada — statewide, all 16 counties and Carson City."
       }
     },
@@ -609,7 +609,11 @@
       {
         "file": "nv-city-councils.json",
         "min_keys": 6,
-        "note": "The mayor and City Council of each of Nevada's six cities of 25,000 people or more, Carson City's mayor and Board of Supervisors among them, keyed by Census place id, written down from each city's own pages and proved against them by nv/scripts/build_nv_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the three hand-read pages by nv/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+        "note": "The mayor and City Council of each of Nevada's six cities of 25,000 people or more, Carson City's mayor and Board of Supervisors among them, keyed by Census place id, written down from each city's own pages and proved against them by nv/scripts/build_nv_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the three hand-read pages by nv/WATCH.md. Network-first: a new member must reach a returning visitor at once."      },
+      {
+        "file": "nv-county-commissioners.json",
+        "min_keys": 16,
+        "note": "The board of county commissioners of each of Nevada's 16 counties other than Carson City, keyed by Census county id, written down from each county's own page and proved against it by nv/scripts/build_nv_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, Esmeralda's hand-read page by nv/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
