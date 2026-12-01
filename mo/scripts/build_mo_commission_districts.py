@@ -69,7 +69,10 @@ same way through Warrensburg township, drawn from its 2020 precincts. And
 Stoddard's clerk's office listed, the same day, the whole townships in each
 district. And Newton's clerk listed, the same day, the voting precincts in
 each district, drawn from the Census Bureau's 2020 voting districts alone.
-Those 47 are SOURCES below. The other 67 counties and the City of St. Louis are not
+And Dallas's county office listed, the same day, the precincts in each
+district, writing that its own line is slightly different, so it is drawn
+the same way and marked approximate.
+Those 48 are SOURCES below. The other 66 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -422,6 +425,27 @@ SOURCES = {
     # Stella and Fairview are typed under District #2. So Crowder is drawn
     # whole in the Second District, as typed, until the clerk says what the
     # note means.
+    # Dallas's county office answered the follow-up letter on 2026-12-01 that
+    # the county has no map of the line, and listed the precincts of each
+    # commissioner: North is Lincoln, Sherman, Grant, Miller, Jasper and North
+    # Benton, South is Sheridan, Washington, Wilson, Jackson and South Benton.
+    # It wrote: "The line will not be exact as their line is slightly
+    # different but it will give you a good idea." So the line is drawn from
+    # the precincts and marked approximate, and the card says so. The 11 are
+    # the Census Bureau's 11 voting districts of 2020 for the county (the
+    # Census prints Benton North and Benton South). It also sent a screenshot
+    # of the county's precinct map (kept out of this repository; SHA-256
+    # e4925e6e898074382dd8cf1cb89ddce69cb7583374e9743310e29a8e40357836): lined
+    # up with TIGER's county outline, each of its 11 labels falls inside the
+    # 2020 voting district of that name, and 97.9% of its coloured pixels have
+    # the colour of a precinct in the same district as the 2020 voting district
+    # under them. The roster prints Northern and Southern District.
+    "059": {"precincts": {
+                "Northern District": ["Benton North", "Grant", "Jasper", "Lincoln", "Miller",
+                                      "Sherman"],
+                "Southern District": ["Benton South", "Jackson", "Sheridan", "Washington",
+                                      "Wilson"]},
+            "listed": "2026-12-01", "approximate": True},
     "145": {"precincts": {
                 "First District": ["Diamond", "Granby", "Hornet", "Newtonia", "Reding",
                                    "Ritchey", "Staples East", "Staples West", "Staples #21",
@@ -1122,6 +1146,8 @@ def build_county(c3, spec, county_feature, roster, today):
             feats[-1]["properties"]["byPrecinct"] = True
             if "townships" not in spec:
                 feats[-1]["properties"]["precinctsOnly"] = True
+        if spec.get("approximate"):
+            feats[-1]["properties"]["approximate"] = True
         if spec.get("listed"):
             feats[-1]["properties"]["listedOn"] = spec["listed"]
             if spec.get("blocks"):
@@ -1312,6 +1338,8 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: byPrecinct %r" % (where, p.get("byPrecinct")))
         if bool(p.get("precinctsOnly")) != ("precincts" in spec and "townships" not in spec):
             problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
+        if bool(p.get("approximate")) != bool(spec.get("approximate")):
+            problems.append("%s: approximate %r" % (where, p.get("approximate")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:
             t = read_traced(spec)
             listed = [g for gs in t["blocks"].values() for g in gs]
