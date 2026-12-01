@@ -759,6 +759,28 @@ INSTANCES = [
          adapters=("co_commissioners",),
          index_provenance="each name from the county's own website, with the "
                           "day it was read (Cheyenne's from the state's directory)"),
+    # ALABAMA NAMES EVERY COUNTY'S COMMISSION (Adam's "County sites, checked
+    # by results" of 2026-12-01): each county's own page where one could be
+    # read, and the Secretary of State's precinct results in the 24 counties
+    # with no readable page and for every seat a 3 November 2026 race
+    # replaced. Alabama's commissioners took office on 11 November 2026, so no
+    # page says January. No commission district is drawn, so every page opens
+    # the County layer.
+    dict(tag="al", state="Alabama", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Commission",
+         page_title="%(county)s County Commission",
+         page_title_short="%(county)s commission",
+         phrase="county commission", index_label="County commissions",
+         all_label="All Alabama county commissions",
+         app_name="districtry Alabama", app_url="https://districtry.com/al/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("al_commissioners",),
+         index_provenance="each name from the county's own website, or from the "
+                          "Secretary of State's election results where no county "
+                          "page could be read or a 2026 race replaced the name, "
+                          "with the day it was read"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5514,6 +5536,97 @@ def co_commissioners(inst):
     return out, problems, nameless, paths, note
 
 
+AL_RESULTS = {
+    # a results excerpt's address (al/scripts/build_al_county_commissioners.py
+    # RESULTS) -> the general election it is
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip": "November 8, 2022",
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip": "November 5, 2024",
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip": "November 3, 2026",
+}
+AL_SITE = "the county's own website"
+AL_STATE = "the Alabama Secretary of State's election results"
+
+
+def al_commissioners(inst):
+    """Alabama: the county commission of each of the 67 counties, in the shape
+    nv_commissioners reads, from al/scripts/build_al_county_commissioners.py.
+    A seat cites the county's own page or the Secretary of State's precinct
+    results of the general election that seat was last on (AL_RESULTS), so
+    each page says which, seat by seat. Commissioners elected on 3 November
+    2026 took office on 11 November, so no page says January."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "al-county-commissioners.json",
+        "These are the members of the %%(heading)s that the county's own website lists, "
+        "read %(how)son %(date)s.", NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Alabama's 67 counties, each name from the county's own website or the "
+        "Secretary of State's election results")
+    doc = _read(os.path.join(app_data(inst["tag"]), "al-county-commissioners.json"))
+    for rec_in in doc.values():
+        full = rec_in.get("name") or ""
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        rec = out.get(name)
+        if rec is None:
+            continue
+        groups = []
+        for seat in rec_in.get("seats") or []:
+            url = seat.get("sourceUrl")
+            hit = [g for g in groups if g[0] == url]
+            if hit:
+                hit[0][1].append(seat.get("seat") or "")
+            else:
+                groups.append((url, [seat.get("seat") or ""]))
+        pages = [u for u, _ in groups if u not in AL_RESULTS]
+        bad = [u for u, _ in groups if not u or not u.startswith("https://")]
+        if bad:
+            problems.append("al: %s County cites a seat source that is not an https address"
+                            % name)
+            continue
+        date = _mn_date(rec_in.get("read"))
+        by_hand = (" once by hand in a browser, because the site is closed to this "
+                   "project's automated reader," if rec_in.get("readByHand") else "")
+
+        def link(url):
+            if url in AL_RESULTS:
+                text = "the Secretary of State's results of the %s, general election" % (
+                    AL_RESULTS[url])
+            elif len(pages) == 1:
+                text = "the county's own commissioners page"
+            else:
+                text = "the county's own page"
+            return '<a href="%s" rel="noopener" target="_blank">%s</a>' % (esc(url), esc(text))
+
+        if len(groups) == 1:
+            rec["source_html"] = "Source: %s, read%s on %s." % (link(groups[0][0]), by_hand,
+                                                                esc(date))
+        else:
+            rec["source_html"] = "Sources: %s. Read%s on %s." % (
+                "; ".join("%s for %s" % (link(u), esc(_al_list(labels))) for u, labels in groups),
+                by_hand, esc(date))
+        where = (AL_SITE if not any(u in AL_RESULTS for u, _ in groups)
+                 else AL_STATE if not pages else AL_SITE + " and " + AL_STATE)
+        rec["lede"] = esc("These are the members of the %%(heading)s, as %s list%s them, "
+                          "read on %s. Commissioners elected on November 3, 2026, took "
+                          "office on November 11, 2026."
+                          % (where, "s" if where == AL_SITE else "", date))
+        rec["standfirst"] = "Who sits on the %%(heading)s, from %s." % where
+        rec["desc"] = "Who sits on the %%(heading)s, from %s, with each seat and who elects it." % where
+        located = {AL_SITE: "on " + AL_SITE, AL_STATE: "in " + AL_STATE}.get(
+            where, "on %s or in %s" % (AL_SITE, AL_STATE))
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is %s,"
+                             "\nand this page says when %s read." % (
+                                 located, "each was" if " or " in located else "it was"))
+        if not pages:
+            # where the names come from, and that an appointee would not show
+            rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
+    return out, problems, nameless, paths, note
+
+
+def _al_list(labels):
+    labels = list(labels)
+    return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+
+
 def _seats_label(label):
     """The heading over two or more seats that share one label: "Commissioners",
     but "At Large" stays as it is (Utah's Grand and Colorado's Weld each have two)."""
@@ -5522,7 +5635,7 @@ def _seats_label(label):
 
 def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
                          titles=False):
-    """Nevada, Utah, Wyoming and Colorado: ONE file keyed by county GEOID, each record one county's board
+    """Nevada, Utah, Wyoming, Colorado and Alabama: ONE file keyed by county GEOID, each record one county's board
     of county commissioners as its own page names it, in the shared council
     shape (`name`, `body`, `how`, `read`, `readByHand`?, `wardsDrawn`?, and
     `seats` of {seat, name | unnamed, byWard, byUnknown?, email?, phone?,
@@ -5638,6 +5751,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "ut_commissioners": ut_commissioners,
             "wy_commissioners": wy_commissioners,
             "co_commissioners": co_commissioners,
+            "al_commissioners": al_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

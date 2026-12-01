@@ -405,6 +405,7 @@ python3 nv/scripts/build_nv_county_commissioners.py --check     # Nevada's 16 co
 python3 ut/scripts/build_ut_county_commissioners.py --check     # Utah's 29 county commissions and councils on the County card against each county's own page
 python3 wy/scripts/build_wy_county_commissioners.py --check     # Wyoming's 23 county boards on the County card against each county's own page, Crook's and Natrona's in their kept excerpts
 python3 co/scripts/build_co_county_commissioners.py --check     # Colorado's 62 county boards on the County card against each county's own page, 26 in their kept excerpts and Cheyenne's in the state's directory
+python3 al/scripts/build_al_county_commissioners.py --check     # Alabama's 67 county commissions on the County card against each county's own page (4 in their kept excerpts) and the Secretary of State's results kept as text
 python3 pa/scripts/build_pa_municipal_officials.py --check      # Pennsylvania's municipal officials on the City, Borough or Township card: the file's shape, floors and name rules
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed

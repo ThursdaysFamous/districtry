@@ -17110,17 +17110,28 @@ function initAlabamaExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 67 counties.
    *
-   * NO OFFICEHOLDER YET. Each Alabama county is governed by an elected county
-   * commission and elects officers such as a probate judge and a sheriff. No
-   * list of any of them was read in this pass, so the card names the county
-   * and says nobody is named here. Recorded as gap al-county-officials.
+   * THE COUNTY COMMISSION, from data/app/al-county-commissioners.json
+   * (al/scripts/build_al_county_commissioners.py: each county's own page
+   * where one could be read, the Secretary of State's precinct results
+   * everywhere else and for every seat a 3 November 2026 race replaced, every
+   * name proved against its source on every build), through the shared
+   * council card (cityCouncils). Who elects each seat was measured from the
+   * results, and in 13 counties the probate judge chairs the commission.
+   * Commissioners elected on 3 November 2026 took office on 11 November, so
+   * unlike Colorado's this card says nothing about January. The counties'
+   * other elected officers, such as the sheriff, are not named (gap
+   * al-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  // A county whose government differs from the state's usual form, by GEOID,
-  // with the sentence its card prints instead of the general one.
-  var AL_COUNTY_NOTES = {};
+  var alCommissions = cityCouncils({
+    file: "data/app/al-county-commissioners.json",
+    memberWord: "commissioner",
+    place: "county",
+    // the chairman (DeKalb's president), and Chilton's seven, who hold no district
+    titleSeat: /^(Commissioner|Chairman|President)$/
+  });
 
   registerLayer({
     id: "county",
@@ -17140,11 +17151,12 @@ function initAlabamaExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        return alCommissions.join({
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
-        };
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
+        }, findPropCI(props, ["geoid"]));
       });
     },
     render: function (result) {
@@ -17153,18 +17165,26 @@ function initAlabamaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
-      if (AL_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: AL_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Alabama county is governed by an elected county commission, and also elects officers such as a probate judge and a sheriff. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-        });
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County commissioners",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
       }
-      wrap.appendChild(renderFieldStack(fields));
+      alCommissions.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "Other county officials",
+        value: "The county also elects officers such as a probate judge, a sheriff and a " +
+          "coroner, who are not named here unless the probate judge chairs the commission."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? alCommissions.link(result.council) : null;
     }
   });
 

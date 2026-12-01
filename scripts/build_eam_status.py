@@ -3371,8 +3371,13 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("al-senate", "al-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's commission is named on the County card, from the
+        # county's own page where one could be read and from the Secretary of
+        # State's precinct results elsewhere (al/scripts/build_al_county_commissioners.py,
+        # since 2026-12-01). Who elects each seat was measured from the
+        # results; ten counties elect every district seat countywide and
+        # Chilton all seven, and no district is drawn (_council_maps_owed;
+        # gap al-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The twenty-four cities of 25,000 or more name their mayor and
@@ -5002,12 +5007,12 @@ def _mt_county_maps_owed(B, records):
 
 
 def _council_maps_owed(tag):
-    """Nevada's, Utah's, Wyoming's and Colorado's counties with a seat elected by district
+    """Nevada's, Utah's, Wyoming's, Colorado's and Alabama's counties with a seat elected by district
     or a seat whose county's page does not say who elects it (`byWard` or
     `byUnknown` in <tag>-county-commissioners.json, written through
     scripts/city_councils.py by <tag>/scripts/build_<tag>_county_commissioners.py):
     nothing shows those seats are elected countywide, and no district is drawn
-    (gaps nv-, ut-, wy- and co-commission-district-maps)."""
+    (gaps nv-, ut-, wy-, co- and al-commission-district-maps)."""
     def owed_maps(B, records):
         rel = "%s/data/app/%s-county-commissioners.json" % (tag, tag)
         with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
@@ -5046,6 +5051,7 @@ COUNTY_MAPS_OWED = {
     "ut": _council_maps_owed("ut"),
     "wy": _council_maps_owed("wy"),
     "co": _council_maps_owed("co"),
+    "al": _council_maps_owed("al"),
 }
 
 

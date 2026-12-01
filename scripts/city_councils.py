@@ -110,8 +110,12 @@ the excerpt's own date and hash with the client "hand", and marks the city
 excerpt changes without a build. A page that fills itself in, rendered once
 by this project's own reader in a browser engine with its token, is kept the
 same way with the client "rendered" (first line "Rendered once by this
-project's own reader ..."). --watch cannot re-read either, says how many it
-passed over, and the instance's WATCH.md carries their re-read.
+project's own reader ..."). A file too large to keep whole, such as a
+state's precinct results, is kept as the lines that matter, extracted once by
+this project's own reader with its token, with the client "extracted" (first
+line "Extracted once by this project's own reader on ..."; Alabama's county
+commissions, 2026-12-01). --watch cannot re-read any of the three, says how
+many it passed over, and the instance's WATCH.md carries their re-read.
 
 A PAGE THAT CANNOT BE READ KEEPS WHAT IT LAST SAID, the operator's ruling of
 2026-09-19 (a refusal stops the fetch and never unpublishes what was fetched
@@ -1027,7 +1031,8 @@ def read_page(spec, url):
 # The first line of an excerpt says who read the page and on which day, and
 # the client the record names follows from it.
 EXCERPT_HEADS = (("Read once by hand in Adam's Chrome on ", "hand"),
-                 ("Rendered once by this project's own reader", "rendered"))
+                 ("Rendered once by this project's own reader", "rendered"),
+                 ("Extracted once by this project's own reader", "extracted"))
 EXCERPT_DATE_RE = re.compile(r"\bon (\d{4}-\d{2}-\d{2})\b")
 
 

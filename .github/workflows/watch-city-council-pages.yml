@@ -26,8 +26,8 @@ name: Watch city council pages
 # 2026-11-28 (Adam's "Fix all items" on the review of that day) it re-reads
 # the county board pages of Pennsylvania, Florida and Arizona and the borough
 # pages of Alaska (and since 2026-11-30 Nevada's county commissions, since
-# 2026-12-01 Utah's county commissions and councils and Wyoming's and
-# Colorado's county commissions), each
+# 2026-12-01 Utah's county commissions and councils and Wyoming's,
+# Colorado's and Alabama's county commissions), each
 # builder's --watch, which proves every name on its
 # page as the build does and writes nothing; a page read once by hand is
 # proved against its excerpt only.
@@ -68,6 +68,7 @@ name: Watch city council pages
 #   ut/data/app/ut-county-commissioners.json
 #   wy/data/app/wy-county-commissioners.json
 #   co/data/app/co-county-commissioners.json
+#   al/data/app/al-county-commissioners.json
 #
 # It never edits a seats file or the app's files. A name that has gone from
 # its page usually means the seat changed hands, and which seat a new member
@@ -244,6 +245,9 @@ jobs:
             echo
             echo "### Colorado county commissions"
             python3 co/scripts/build_co_county_commissioners.py --watch 2>&1 || code=1
+            echo
+            echo "### Alabama county commissions"
+            python3 al/scripts/build_al_county_commissioners.py --watch 2>&1 || code=1
           } > watch-report.txt
           cat watch-report.txt
           echo "code=$code" >> "$GITHUB_OUTPUT"
@@ -292,7 +296,7 @@ jobs:
             echo "- **NOT READ**: the page could not be read this week. The card keeps what the page said when it was last read. For a page read with a browser's client, re-measure with \`scripts/probe_user_agents.py\` before changing anything, and never ask a refusing host again with a different client."
             echo "- **FAIL**, **FATAL** or a traceback: the seats file or the builder itself has a problem; the full report below says which."
             echo
-            echo "**To clear this issue:** read the city's page, change that state's seats file by hand (\`<tag>/data/source/<tag>-city-council-seats.json\`: a new member, a changed seat, or the page's own spelling as \`as\`), rebuild with \`python3 <tag>/scripts/build_<tag>_city_councils.py\`, which refuses to write unless every name is on the page it cites, and open a pull request. For a Tennessee special school district the file is \`tn/data/source/tn-special-school-board-seats.json\` and the builder \`tn/scripts/build_tn_special_school_boards.py\`. For a county board or borough (a FAIL line naming the county or borough and the name gone) the file is the seats file the builder's docstring names (\`pa/data/source/pa-county-commissioner-seats.json\`, \`fl/data/source/fl-county-commissioner-seats.json\`, \`az/data/source/az-county-supervisor-seats.json\`, \`ak/data/source/ak-borough-officials.json\`, \`nv/data/source/nv-county-commission-seats.json\`, \`ut/data/source/ut-county-commission-seats.json\`, \`wy/data/source/wy-county-commission-seats.json\` or \`co/data/source/co-county-commission-seats.json\`), rebuilt with the builder the report names. The next weekly run that reads every page and finds every name closes this issue."
+            echo "**To clear this issue:** read the city's page, change that state's seats file by hand (\`<tag>/data/source/<tag>-city-council-seats.json\`: a new member, a changed seat, or the page's own spelling as \`as\`), rebuild with \`python3 <tag>/scripts/build_<tag>_city_councils.py\`, which refuses to write unless every name is on the page it cites, and open a pull request. For a Tennessee special school district the file is \`tn/data/source/tn-special-school-board-seats.json\` and the builder \`tn/scripts/build_tn_special_school_boards.py\`. For a county board or borough (a FAIL line naming the county or borough and the name gone) the file is the seats file the builder's docstring names (\`pa/data/source/pa-county-commissioner-seats.json\`, \`fl/data/source/fl-county-commissioner-seats.json\`, \`az/data/source/az-county-supervisor-seats.json\`, \`ak/data/source/ak-borough-officials.json\`, \`nv/data/source/nv-county-commission-seats.json\`, \`ut/data/source/ut-county-commission-seats.json\`, \`wy/data/source/wy-county-commission-seats.json\`, \`co/data/source/co-county-commission-seats.json\` or \`al/data/source/al-county-commission-seats.json\`), rebuilt with the builder the report names. The next weekly run that reads every page and finds every name closes this issue."
             echo
             echo "<details><summary>Full report</summary>"
             echo
