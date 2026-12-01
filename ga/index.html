@@ -17578,8 +17578,10 @@ function initGeorgiaExplorer() {
     } else {
       out.fields.push({
         label: "District attorney",
-        value: "No general election on the Secretary of State's results site has chosen a " +
-          "district attorney for this circuit" +
+        // with an elect, a general election has chosen one who has not yet taken office
+        value: (e ? "No district attorney elected on the Secretary of State's results site has " +
+          "taken office in this circuit" : "No general election on the Secretary of State's " +
+          "results site has chosen a district attorney for this circuit") +
           (circuit && circuit.formedFrom ? ": its counties voted in the " +
             String(circuit.formedFrom.circuit) + " circuit's contests on " +
             (gaDate(circuit.formedFrom.through) || "its last election") : "") + ", so no one " +
