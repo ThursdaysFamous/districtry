@@ -1,0 +1,38 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.kentwa.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). Two pages, each under its own address, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.kentwa.gov/government/kent-city-council
+
+The seven-member Kent City Council is the legislative body for the City of Kent, Washington. Besides establishing policies and regulations, the Council approves financial expenditures and the City's biennial budget.
+
+Elected by Kent voters during odd-numbered years, Kent City Councilmembers serve four-year terms. They are non-partisan, meaning they do not represent political parties. They are elected at-large, meaning they do not represent a specific geographical area within the City of Kent. All Councilmembers receive a monthly salary, plus reimbursement for any expenses.
+
+Reach the Kent City Council
+253-856-5712
+CityCouncil@KentWA.gov
+
+Meet the Council
+SATWINDER KAUR
+Council President
+BILL BOYCE
+Councilmember
+JOHN BOYD
+Councilmember
+MARLI LARIMER
+Councilmember
+ZANDRIA MICHAUD
+Councilmember
+SHARN SHOKER
+Councilmember
+TONI TROUTNER
+Councilmember
+
+Alternatively, you may email the Mayor and Council at Mayor@KentWA.gov and CityCouncil@KentWA.gov.
+
+
+https://www.kentwa.gov/government/kent-mayor
+
+Meet Mayor Dana Ralph
+
+Re-elected by Kent voters for her third term in 2025, Mayor Dana Ralph serves as the Chief Executive Officer of the City of Kent in Washington State.
+
+She along with a seven-member City Council and over 730 City employees work to deliver results for the 140,000 people and over 5,000 businesses that call Kent Home.

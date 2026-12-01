@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-ut-shell-v4";
+const CACHE_NAME = "districtry-ut-shell-v5";
 
 const SHELL_URLS = [
   "./",
@@ -51,6 +51,9 @@ const GEOMETRY_URLS = [
   "./data/app/ut-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/ut-judicial-districts.json",
+  "./data/app/ut-city-wards.json",
+  "./data/app/ut-precincts.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -63,6 +66,8 @@ const ROSTER_URLS = [
   "./data/app/coverage-gaps.json",
   "./data/app/tribal-councils.json",
   "./data/app/statewide-officials.json",
+  "./data/app/ut-district-judges.json",
+  "./data/app/ut-city-councils.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

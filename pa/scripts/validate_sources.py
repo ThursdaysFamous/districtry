@@ -96,6 +96,138 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Political_Divisions/FeatureServer/0",
+        "note": "The City of Philadelphia's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Allegheny_County_Election_Districts/FeatureServer/0",
+        "note": "Allegheny County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://gis.montcopa.org/arcgis/rest/services/Voters/Montgomery_County_Voting_Districts/FeatureServer/1",
+        "note": "Montgomery County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Voting_Precincts/FeatureServer/0",
+        "note": "Bucks County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services3.arcgis.com/n2RXARD7dbpeC4OO/arcgis/rest/services/Delaware_County_Voting_Areas/FeatureServer/1",
+        "note": "Delaware County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/ElectionPollingPlaces/FeatureServer/1",
+        "note": "Chester County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/DIST_Precinct/FeatureServer/0",
+        "note": "York County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Election_Precincts_Public/FeatureServer/0",
+        "note": "Berks County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_VotingDistricts/FeatureServer/0",
+        "note": "Dauphin County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/Polling_App_Layer/FeatureServer/1",
+        "note": "Erie County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Cumberland County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Elections_Precincts/FeatureServer/0",
+        "note": "Washington County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/22",
+        "note": "Centre County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://fcgis.franklincountypa.gov/fcgishosting/rest/services/FranklinGIS/ReferenceLayers/MapServer/6",
+        "note": "Franklin County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Elect_Precincts/FeatureServer/0",
+        "note": "Schuylkill County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/GIS_Layers/FeatureServer/10",
+        "note": "Cambria County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Pike_County_Voting_Districts/FeatureServer/0",
+        "note": "Pike County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services2.arcgis.com/tXFMtuwRfEDEFdnG/arcgis/rest/services/Voting_Precinct/FeatureServer/0",
+        "note": "Bedford County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9",
+        "note": "Union County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://gis.mckeancountypa.gov/server/rest/services/Voter_Polling_Place_and_Precinct_Map/FeatureServer/5",
+        "note": "McKean County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9",
+        "note": "Union County's own precinct layer (read for Snyder County's precincts), one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "pa-precincts.json",
+        "source_url": "https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/VOTING_gdb/FeatureServer/1",
+        "note": "Wyoming County's own precinct layer, one of the 22 county layers pa/scripts/build_pa_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in pa/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -177,6 +309,24 @@ PROVENANCE = [
             "offline and holds the shipped file to one INSIDE anchor per "
             "county plus OUTSIDE anchors over the state line and on Lake Erie."
         ),
+    },
+    {
+        "layer": "pa-judicial-district",
+        "app_file": "pa-judicial-districts.json",
+        "source_url": "https://www.pacourts.us/courts/courts-of-common-pleas/judicial-districts",
+        "note": "Pennsylvania's 60 judicial districts, dissolved from the 67 counties by scripts/build_state_courts.py from the Unified Judicial System's Judicial Districts page (excerpt in pa/data/source/courts/pa-courts.txt, read 2026-11-27).",
+    },
+    {
+        "layer": "pa-judicial-district",
+        "app_file": "pa-district-judges.json",
+        "source_url": "https://www.pacourts.us/courts/courts-of-common-pleas/common-pleas-judges",
+        "note": "The Common Pleas judges of each district, read from the feed the Unified Judicial System's Common Pleas Judges page fills from by scripts/build_state_courts.py --fetch pa, which stops if a district lists more judges than 42 Pa.C.S. section 911 sets. The monthly re-read is a row in pa/WATCH.md.",
+    },
+    {
+        "layer": "municipality",
+        "app_file": "pa-municipal-officials.json",
+        "source_url": "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel",
+        "note": "Every municipality's mayor and governing body from the Department of Community and Economic Development's list of local officials (its whole-state CSV export), names and titles only; rebuilt weekly by pa/scripts/build_pa_municipal_officials.py (update-pa-municipal-officials.yml).",
     },
 ]
 

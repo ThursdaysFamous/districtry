@@ -1293,7 +1293,7 @@ try {
       reject: [/Brian Zacharias/, /Keri Lovato/, /Joe Pitts/, /elected by District/] },
     { name: "Franklin", point: "35.92510,-86.86890",
       want: [/Ward 4\b/, /Franklin Board of Mayor and Aldermen/, /Patrick Baggett/, /Alderman, Ward 4/,
-        /elected by Ward 4/, /The mayor and four more members/, /the City of Franklin's own map/],
+        /elected by Ward 4/, /The mayor and four aldermen/, /the City of Franklin's own map/],
       reject: [/Beverly Burger/, /Greg Caesar/, /Ken Moore/] },
     { name: "Jackson", point: "35.61450,-88.81390",
       want: [/District 2\b/, /Jackson City Council/, /Johnny Lee Dodd/, /elected by District 2/,

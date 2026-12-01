@@ -1,0 +1,1823 @@
+{
+ "beaverhead-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Byron Martinell",
+    "role": "Chair"
+   },
+   {
+    "name": "Carl Malesich",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Jerry Meine",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Rich Nordquist"
+   },
+   {
+    "name": "Tom Miller"
+   },
+   {
+    "name": "Harris Wheat"
+   },
+   {
+    "name": "Billiette Brooks"
+   }
+  ],
+  "name": "Beaverhead Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "big-horn-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Steve Schanaman",
+    "role": "Chair"
+   },
+   {
+    "name": "Phillip Miller",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Dan Lowe",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Kent Murdock"
+   },
+   {
+    "name": "Roy Neal"
+   },
+   {
+    "name": "Austin Pitsch",
+    "urban": true
+   },
+   {
+    "name": "Jerry Lunde",
+    "urban": true
+   }
+  ],
+  "name": "Big Horn Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "big-sandy-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Cory Danreuther",
+    "role": "Chair"
+   },
+   {
+    "name": "Russ Allderice",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Georgia Wortman",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Dana Darlington"
+   },
+   {
+    "name": "Bob Boettcher",
+    "urban": true
+   },
+   {
+    "name": "Bob Nelson",
+    "urban": true
+   },
+   {
+    "name": "Corey Berlinger"
+   }
+  ],
+  "name": "Big Sandy Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "bitterroot-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Jeffery Mark",
+    "role": "Chair"
+   },
+   {
+    "name": "Kent Myers",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Paul Rosenberg",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Chad Sutherlin"
+   },
+   {
+    "name": "Tommy Dobberstein"
+   },
+   {
+    "name": "Dan Kerslake",
+    "urban": true
+   },
+   {
+    "name": "Todd Reagan"
+   }
+  ],
+  "name": "Bitterroot Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "blaine-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Bruce Anderson",
+    "role": "Chair"
+   },
+   {
+    "name": "Butch Ortner",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Kurt Hansen"
+   },
+   {
+    "name": "Greg Jergeson",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Gary Unruh"
+   },
+   {
+    "name": "Tyrel Obrecht",
+    "urban": true
+   },
+   {
+    "name": "Aaron Niederegger"
+   }
+  ],
+  "name": "Blaine County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "broadwater-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Dallas Diehl",
+    "role": "Chair"
+   },
+   {
+    "name": "Kelly Ingalls",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Darrell Baum",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Greg Field"
+   },
+   {
+    "name": "Rick VanDyken"
+   }
+  ],
+  "name": "Broadwater Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "carbon-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Greg Schlemmer",
+    "role": "Chair"
+   },
+   {
+    "name": "Jason Stene",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Jim Hoskin"
+   },
+   {
+    "name": "Clinton Giesick",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Tyge Devries"
+   },
+   {
+    "name": "Bob Hull",
+    "urban": true
+   }
+  ],
+  "name": "Carbon Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "carter-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Adam Courtney",
+    "role": "Chair"
+   },
+   {
+    "name": "Duane Talcott",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Travis Loehding"
+   },
+   {
+    "name": "Wayne Yost",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Doug Bonsell"
+   },
+   {
+    "name": "Lucas Waterlandl",
+    "urban": true
+   },
+   {
+    "name": "Greg Bence"
+   }
+  ],
+  "name": "Carter County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "chouteau-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Chris Diekhans",
+    "role": "Chair"
+   },
+   {
+    "name": "Henry Nagamori"
+   },
+   {
+    "name": "Rick Anderson",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Kirk Reichelt",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Sara Broesder",
+    "urban": true
+   },
+   {
+    "name": "Harold Goldahan",
+    "urban": true
+   }
+  ],
+  "name": "Chouteau County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "custer-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Mike Toennis",
+    "role": "Chair"
+   },
+   {
+    "name": "Erik Peterson",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Kevin Bird",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Ed Beyl"
+   },
+   {
+    "name": "Charley Bumgardner"
+   },
+   {
+    "name": "Ty Jones",
+    "urban": true
+   },
+   {
+    "name": "Lucas Forman"
+   }
+  ],
+  "name": "Custer County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "daniels-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Alycia Nathe",
+    "role": "Chair"
+   },
+   {
+    "name": "Rob Fladager",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Ryan Linder",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Kenny Ferestad"
+   },
+   {
+    "name": "Cale Handran",
+    "role": "Secretary"
+   },
+   {
+    "name": "William Bernard"
+   },
+   {
+    "name": "Neill Crandell"
+   }
+  ],
+  "name": "Daniels County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "dawson-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Todd Tibbetts",
+    "role": "Chair"
+   },
+   {
+    "name": "Clay Walker",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Jim Ekland",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Jim Gentry"
+   },
+   {
+    "name": "Ty Zimdars"
+   }
+  ],
+  "name": "Dawson County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "deer-lodge-valley-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Troy McQueary",
+    "role": "Chair"
+   },
+   {
+    "name": "John Hollenback"
+   },
+   {
+    "name": "Reece Price",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Don Despain"
+   },
+   {
+    "name": "Joleen Meshnik"
+   },
+   {
+    "name": "Jeff McQueary",
+    "urban": true
+   },
+   {
+    "name": "John Thompson",
+    "urban": true
+   }
+  ],
+  "name": "Deer Lodge Valley Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "eastern-sanders-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Marvin Rehbein",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Don Feist",
+    "role": "Chair"
+   },
+   {
+    "name": "Doug King"
+   },
+   {
+    "name": "John Marrinan"
+   },
+   {
+    "name": "Ron Warren"
+   }
+  ],
+  "name": "Eastern Sanders Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "fergus-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Anna Morris",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Nita Bronec",
+    "role": "Co-Chair"
+   },
+   {
+    "name": "Kevan Comes",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Thad Jenni"
+   },
+   {
+    "name": "Steve Hertel",
+    "urban": true
+   },
+   {
+    "name": "Terry Econom"
+   },
+   {
+    "name": "LJ Olson"
+   }
+  ],
+  "name": "Fergus Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "flathead-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Pete Woll",
+    "role": "Chair"
+   },
+   {
+    "name": "Roger Marsonette",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Donna Pridmore",
+    "role": "Secretary-Treasurer"
+   },
+   {
+    "name": "Mary Ellen McCarty",
+    "urban": true
+   },
+   {
+    "name": "Scott Rumsey"
+   },
+   {
+    "name": "Bill Yankee"
+   },
+   {
+    "name": "Mike Kopitzke",
+    "urban": true
+   }
+  ],
+  "name": "Flathead Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "gallatin-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tammy Swinney",
+    "role": "Chair"
+   },
+   {
+    "name": "Briana Schultz",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Sherwin Leep"
+   },
+   {
+    "name": "Jason Camp"
+   },
+   {
+    "name": "Mike Hansen",
+    "urban": true
+   },
+   {
+    "name": "Loren Blanksma"
+   }
+  ],
+  "name": "Gallatin Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "garfield-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Alan Pluhar",
+    "role": "Chair"
+   },
+   {
+    "name": "Robert Bliss",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Monte Billing",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Joe Gibson"
+   },
+   {
+    "name": "Travis Brown",
+    "urban": true
+   },
+   {
+    "name": "Calvin Thomas",
+    "urban": true
+   },
+   {
+    "name": "Amy Sinks"
+   },
+   {
+    "name": "Dean Rogge"
+   }
+  ],
+  "name": "Garfield County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "glacier-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Todd Eney",
+    "role": "Chair"
+   },
+   {
+    "name": "Barb Broberg",
+    "role": "Vice Chair, Treasurer"
+   },
+   {
+    "name": "Mark Johnson",
+    "urban": true
+   }
+  ],
+  "name": "Glacier County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "granite-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "James Dinsmore",
+    "role": "Chair"
+   },
+   {
+    "name": "Jay Krieg",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Vincent Burgmeier"
+   },
+   {
+    "name": "Jeff Conn"
+   },
+   {
+    "name": "Kevin Kanduch"
+   },
+   {
+    "name": "Dick Hoehne",
+    "urban": true
+   },
+   {
+    "name": "Leo Pfendler",
+    "urban": true
+   }
+  ],
+  "name": "Granite Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "green-mountain-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Nancy Mehaffie",
+    "role": "Chair"
+   },
+   {
+    "name": "Kristen Wing",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Mary Reed",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Bill Naegeli"
+   },
+   {
+    "name": "Mark Bronner"
+   }
+  ],
+  "name": "Green Mountain Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "high-plains-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Elliot Merja",
+    "role": "Chair"
+   },
+   {
+    "name": "Scott Brown",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Gayla Wortman",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Brian Hopkins"
+   },
+   {
+    "name": "Stevie Neuman"
+   },
+   {
+    "name": "Kathie Lahti"
+   },
+   {
+    "name": "John Chase",
+    "urban": true
+   }
+  ],
+  "name": "High Plains Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "hill-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Ted Brown",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "John Chinadle"
+   },
+   {
+    "name": "Kim Peterson",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Chancin Solomon"
+   },
+   {
+    "name": "Lou Hagener"
+   },
+   {
+    "name": "Cody Jurenka"
+   },
+   {
+    "name": "Jeremy Hofman",
+    "urban": true
+   }
+  ],
+  "name": "Hill County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "jefferson-valley-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tom Carey Jr",
+    "role": "Chair"
+   },
+   {
+    "name": "Mark Gornick",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "John Heide"
+   },
+   {
+    "name": "Diane Fitzgerald"
+   },
+   {
+    "name": "Jack Dawson"
+   }
+  ],
+  "name": "Jefferson Valley Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "judith-basin-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Josh Thompson",
+    "role": "Chair"
+   },
+   {
+    "name": "Stan Olson",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Pamela Myllymaki",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Greg Grove"
+   },
+   {
+    "name": "Stanley Dostal",
+    "urban": true
+   },
+   {
+    "name": "Jane Holzer"
+   },
+   {
+    "urban": true,
+    "vacant": true
+   }
+  ],
+  "name": "Judith Basin Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "lake-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Craig McClure",
+    "urban": true
+   },
+   {
+    "name": "Jan Niemeyer",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Sigurd Jensen",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Curt Rosman",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Susan Gardner"
+   },
+   {
+    "name": "Allen Branine"
+   }
+  ],
+  "name": "Lake Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "lewis-and-clark-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Jeff Ryan",
+    "role": "Chair"
+   },
+   {
+    "name": "Karl Christians",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Jeanette Nordahl",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Stan Frasier"
+   },
+   {
+    "name": "Sarah Howe-Cobb"
+   },
+   {
+    "name": "John Baucus"
+   },
+   {
+    "name": "Elena Frederick"
+   }
+  ],
+  "name": "Lewis & Clark Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "liberty-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Lanny Jones",
+    "role": "Chair"
+   },
+   {
+    "name": "Rod Oraw",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Kurt Matkin",
+    "urban": true
+   },
+   {
+    "name": "Tyler Jones"
+   },
+   {
+    "name": "Megan Hedges",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Mike Nelson"
+   },
+   {
+    "name": "Tyler Streit",
+    "urban": true
+   }
+  ],
+  "name": "Liberty County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "lincoln-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Kathleen Johnson",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Gary Pershall",
+    "role": "Vice Chair",
+    "urban": true
+   },
+   {
+    "name": "Don Crawford"
+   },
+   {
+    "name": "John DeLeo",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Ed Braaten"
+   },
+   {
+    "name": "Randy Evins"
+   }
+  ],
+  "name": "Lincoln Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "little-beaver-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Roddy Rost",
+    "role": "Chair"
+   },
+   {
+    "name": "Fred Houzvicka",
+    "role": "Vice Chair, Treasurer"
+   },
+   {
+    "name": "Christel Beckers"
+   },
+   {
+    "name": "Dirk O’Connor"
+   },
+   {
+    "name": "Quentin Burdick"
+   },
+   {
+    "name": "Keith Rustad"
+   },
+   {
+    "name": "Kodie Olsen",
+    "urban": true
+   }
+  ],
+  "name": "Little Beaver Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "lower-musselshell-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tim Bruner",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Shirley Parrott",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Steve Tyrrel"
+   },
+   {
+    "name": "Joe Stahl"
+   },
+   {
+    "name": "Ryan Brewer"
+   },
+   {
+    "name": "Bill Bergin Jr."
+   },
+   {
+    "name": "Pam Liggett",
+    "urban": true
+   }
+  ],
+  "name": "Lower Musselshell Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "madison-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Kate Roberts",
+    "role": "Chair"
+   },
+   {
+    "name": "Scott Farquhar",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "George Boyd"
+   },
+   {
+    "name": "Brett Owens"
+   },
+   {
+    "name": "Jacob Stewart",
+    "urban": true
+   },
+   {
+    "name": "Rachel Endecott"
+   },
+   {
+    "name": "John Knapton",
+    "urban": true
+   }
+  ],
+  "name": "Madison Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "mccone-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Jana Haynie",
+    "role": "Chair, Secretary"
+   },
+   {
+    "name": "Steve Wanderaas",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Greg Nagel"
+   },
+   {
+    "name": "Ken Ehli",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Rob Gunsch",
+    "urban": true
+   },
+   {
+    "name": "Tandi Kassner"
+   },
+   {
+    "name": "Collin Huseby"
+   }
+  ],
+  "name": "McCone Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "meagher-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tyson Hill",
+    "role": "Chair"
+   },
+   {
+    "name": "Otto Ohlson",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Jack Galt"
+   },
+   {
+    "name": "Hank Brewer"
+   },
+   {
+    "name": "Sam Berg"
+   },
+   {
+    "name": "Vance Voldseth"
+   }
+  ],
+  "name": "Meagher County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "mile-high-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Jack Kambich",
+    "role": "Chair"
+   },
+   {
+    "name": "Doug Butori",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "John Moodry",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Pete Dallaserra"
+   },
+   {
+    "name": "Don Ueland"
+   },
+   {
+    "name": "Cam Balentine",
+    "urban": true
+   },
+   {
+    "name": "Jack Joyce"
+   }
+  ],
+  "name": "Mile High Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "mineral-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Layne Hansen",
+    "role": "Chair"
+   },
+   {
+    "name": "James Lommen",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Cathy Tsukimura",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Tom Castles"
+   },
+   {
+    "name": "Ron Whites"
+   },
+   {
+    "name": "Kevin Donallys"
+   }
+  ],
+  "name": "Mineral County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "missoula-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tim Hall",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Libby Maclay",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Travis Greenwalt",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Bart Morris"
+   },
+   {
+    "name": "Robert Schroeder"
+   },
+   {
+    "name": "Art Pencek"
+   }
+  ],
+  "name": "Missoula Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "north-powell-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Tracy Manley",
+    "role": "Chair"
+   },
+   {
+    "name": "Kevin Ertl",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Jim Stone",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Kyle Graveley"
+   },
+   {
+    "name": "Melany Mannix"
+   }
+  ],
+  "name": "North Powell Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "park-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Dustin Homan",
+    "role": "Chair"
+   },
+   {
+    "name": "Judy O’Hair",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Ned Zimmerman"
+   },
+   {
+    "name": "David Haug",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Martin Davis"
+   },
+   {
+    "name": "Jamie Lannen",
+    "urban": true
+   },
+   {
+    "name": "Jodi Arthun",
+    "urban": true
+   }
+  ],
+  "name": "Park Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "petroleum-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Laura Kiehl",
+    "role": "Chair"
+   },
+   {
+    "name": "Rodney Rowton",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Brenda Brady",
+    "role": "Secretary-Treasurer"
+   },
+   {
+    "name": "Ralph Corbett",
+    "urban": true
+   },
+   {
+    "name": "Jay King"
+   },
+   {
+    "name": "Tye Lund"
+   },
+   {
+    "name": "Butch Arthur",
+    "urban": true
+   }
+  ],
+  "name": "Petroleum County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "phillips-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Cliff Merriman",
+    "role": "Chair"
+   },
+   {
+    "name": "McCall Lammerding",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Matt Simonson"
+   },
+   {
+    "name": "Gary Knudsen",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Paul Mortenson"
+   },
+   {
+    "name": "Shane Lammerding"
+   },
+   {
+    "name": "Corey Jones",
+    "urban": true
+   }
+  ],
+  "name": "Phillips Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "pondera-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Paul Jones",
+    "role": "Chair"
+   },
+   {
+    "name": "Roger Paulsen",
+    "urban": true
+   },
+   {
+    "name": "Eric Gunderson"
+   },
+   {
+    "name": "Kesler Martin"
+   },
+   {
+    "name": "Ramsey Offerdal Jr."
+   },
+   {
+    "name": "Sarah Zielke",
+    "urban": true
+   }
+  ],
+  "name": "Pondera County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "powder-river-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Ben VerWolf",
+    "role": "Chair"
+   },
+   {
+    "name": "Floyd Huckins",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Eugene Smith"
+   },
+   {
+    "name": "Jim Bowers"
+   },
+   {
+    "name": "Bill Stevens"
+   },
+   {
+    "name": "Gloria Rosencranz",
+    "urban": true
+   },
+   {
+    "name": "Garrett Harrington"
+   }
+  ],
+  "name": "Powder River Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "prairie-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "DeLynn Meidinger",
+    "role": "Chair"
+   },
+   {
+    "name": "Sandra Brown",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Tracey Feickert"
+   },
+   {
+    "name": "Lucinda Plaisted"
+   },
+   {
+    "name": "David Schwarz"
+   }
+  ],
+  "name": "Prairie County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "richland-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Shawn Conradsen",
+    "role": "Chair"
+   },
+   {
+    "name": "Ervin Goss",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Tom Ruffatto"
+   },
+   {
+    "name": "Wade Whiteman",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Tony Barone"
+   },
+   {
+    "name": "Don Iversen",
+    "urban": true
+   },
+   {
+    "name": "Cody Vitt"
+   }
+  ],
+  "name": "Richland County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "roosevelt-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "David Anderson",
+    "role": "Chair"
+   },
+   {
+    "name": "Austin Romo",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Derik Pierce"
+   },
+   {
+    "name": "Gy Salvevold"
+   },
+   {
+    "name": "Dana Berwick"
+   },
+   {
+    "name": "Tom Beck"
+   },
+   {
+    "name": "Darrell Werner"
+   }
+  ],
+  "name": "Roosevelt County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "rosebud-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Doug McRae",
+    "role": "Chair"
+   },
+   {
+    "name": "Wes Davenport",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Alan Mereness"
+   },
+   {
+    "name": "Don Youngbauer"
+   },
+   {
+    "name": "Rocky Schwagler",
+    "urban": true
+   },
+   {
+    "name": "Tamara Robertson",
+    "urban": true
+   }
+  ],
+  "name": "Rosebud Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "ruby-valley-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Neil Barnosky",
+    "role": "Chair"
+   },
+   {
+    "name": "Jeremy Miller",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Rick Sandru",
+    "role": "Secretary-Treasurer"
+   },
+   {
+    "name": "John Anderson"
+   },
+   {
+    "name": "George Trischman"
+   },
+   {
+    "name": "Jim Powell",
+    "urban": true
+   }
+  ],
+  "name": "Ruby Valley Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "sheridan-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Blake Rasmussen",
+    "role": "Chair"
+   },
+   {
+    "name": "Zane Spoklie",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Keturah Moberg",
+    "role": "Secretary-Treasurer"
+   },
+   {
+    "name": "Nathan Shackelford"
+   },
+   {
+    "name": "Daryn Andersen"
+   },
+   {
+    "name": "Jeff Wivholm",
+    "urban": true
+   },
+   {
+    "name": "Lon Michels",
+    "urban": true
+   }
+  ],
+  "name": "Sheridan County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "stillwater-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Robert Van Oosten",
+    "role": "Chair"
+   },
+   {
+    "name": "Noel Koegh",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Butch Behrent",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Steve Story",
+    "role": "Secretary"
+   },
+   {
+    "name": "Dorothy Gallagher",
+    "urban": true
+   },
+   {
+    "name": "Lynda Grande",
+    "urban": true
+   }
+  ],
+  "name": "Stillwater Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "sweet-grass-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Mark Thompson",
+    "role": "Chair"
+   },
+   {
+    "name": "Stuart Stenberg",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Marvin Laubach",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Rocky Cosgriff"
+   },
+   {
+    "name": "Brett Todd"
+   }
+  ],
+  "name": "Sweet Grass County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "teton-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Ross Salmond",
+    "role": "Chair",
+    "urban": true
+   },
+   {
+    "name": "Clay Crawford",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Dean Pearson"
+   },
+   {
+    "name": "Vicki Baker"
+   },
+   {
+    "name": "Spencer Richins"
+   },
+   {
+    "name": "Mark Larson"
+   },
+   {
+    "name": "Tony Clark",
+    "urban": true
+   }
+  ],
+  "name": "Teton Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "toole-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Roger Smedsrud",
+    "role": "Chair"
+   },
+   {
+    "name": "Steve Ahrens",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Dick Steinbacher",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Robert Aklestad"
+   },
+   {
+    "name": "Elisha Dempsey",
+    "urban": true
+   },
+   {
+    "name": "Willie Wilson",
+    "urban": true
+   },
+   {
+    "name": "Matthew Tomcheck"
+   }
+  ],
+  "name": "Toole County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "treasure-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Bart Icopini",
+    "role": "Chair"
+   },
+   {
+    "name": "Stark Ickes",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Stacy Ogren"
+   },
+   {
+    "name": "Dan Story"
+   },
+   {
+    "name": "Phil Fox"
+   },
+   {
+    "name": "Judi Knapp",
+    "urban": true
+   },
+   {
+    "name": "Don Charlson",
+    "urban": true
+   }
+  ],
+  "name": "Treasure County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "upper-musselshell-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Bill Clements",
+    "role": "Chair"
+   },
+   {
+    "name": "Sam Griffith",
+    "role": "Vice Chair",
+    "urban": true
+   },
+   {
+    "name": "Julie Power",
+    "role": "Treasurer"
+   },
+   {
+    "name": "Michael Miller",
+    "urban": true
+   },
+   {
+    "name": "Kevin Knudson"
+   },
+   {
+    "name": "John Stagner"
+   },
+   {
+    "name": "Dee Stevens"
+   }
+  ],
+  "name": "Upper Musselshell Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "valley-county-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Jody Mason",
+    "role": "Secretary"
+   },
+   {
+    "name": "Jeff Pattison",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Ron Stoneberg"
+   },
+   {
+    "name": "Tyler Thievin"
+   },
+   {
+    "name": "Gene Granada",
+    "role": "Chair"
+   },
+   {
+    "name": "John Bach",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Jeff Sather",
+    "urban": true
+   }
+  ],
+  "name": "Valley County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "wibaux-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Ted Woods",
+    "role": "Chair"
+   },
+   {
+    "name": "Chad Peplinski",
+    "role": "Vice Chair"
+   },
+   {
+    "name": "Tim Barthel",
+    "role": "Treasurer",
+    "urban": true
+   },
+   {
+    "name": "Ray Banister"
+   },
+   {
+    "name": "Scott Ree"
+   },
+   {
+    "name": "Don Piesik",
+    "urban": true
+   },
+   {
+    "name": "Cobe Begger"
+   }
+  ],
+  "name": "Wibaux County Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ },
+ "yellowstone-conservation-district": {
+  "dated": "2026-02-27",
+  "members": [
+   {
+    "name": "Chad Sedgwick",
+    "role": "Chair"
+   },
+   {
+    "name": "Brad Kraft",
+    "role": "Vice Chair",
+    "urban": true
+   },
+   {
+    "name": "Leroy Gabel"
+   },
+   {
+    "name": "Jackie Haaland"
+   },
+   {
+    "name": "Bryan Mothershead"
+   },
+   {
+    "name": "Stacey Robinson",
+    "urban": true
+   }
+  ],
+  "name": "Yellowstone Conservation District",
+  "read": "2026-11-30",
+  "sourceUrl": "https://dnrc.mt.gov/_docs/conservation/CDBureau/cd-resource-documents/DNRC_Directory.pdf"
+ }
+}

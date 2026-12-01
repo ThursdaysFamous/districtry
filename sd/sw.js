@@ -51,6 +51,8 @@ const GEOMETRY_URLS = [
   "./data/app/sd-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/sd-judicial-districts.json",
+  "./data/app/sd-city-wards.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -63,6 +65,8 @@ const ROSTER_URLS = [
   "./data/app/coverage-gaps.json",
   "./data/app/tribal-councils.json",
   "./data/app/statewide-officials.json",
+  "./data/app/sd-district-judges.json",
+  "./data/app/sd-city-councils.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

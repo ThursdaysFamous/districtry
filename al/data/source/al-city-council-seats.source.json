@@ -1,0 +1,794 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://bessemeral.org/government/government-city-council": {
+   "bytes": 94847,
+   "client": "token",
+   "final": "https://bessemeral.org/government/government-city-council",
+   "names": [
+    "Chester W Porter",
+    "Cleo King",
+    "Cynthia S. Donald",
+    "Donna Thigpen",
+    "Jarvis Collier",
+    "Kelvin D. Eades",
+    "Valerie Williams"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b63b150dd25116081de23f2e6b9ee591dcef2d1d9068bb4025ecc9ed1e5046cf"
+  },
+  "https://bessemeral.org/government/mayors-office": {
+   "bytes": 70628,
+   "client": "token",
+   "final": "https://bessemeral.org/government/mayors-office",
+   "names": [
+    "Louise Alexander"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cc408c4db5c8cb7289376dc021ab656eea05c666e11bbfefc564496a99b5dcd8"
+  },
+  "https://cityofalabaster.com/161/City-Council": {
+   "bytes": 109918,
+   "client": "token",
+   "final": "https://cityofalabaster.com/161/City-Council",
+   "names": [
+    "Greg Farrell",
+    "Jamia James",
+    "Jamie Cole",
+    "Kerri Pate",
+    "Mike Myers",
+    "Rick Ellis",
+    "Stacy Rakestraw"
+   ],
+   "read": "2026-11-28",
+   "sha256": "356370fa9c8898ced8662dfa183e40206bc360b46f6ac6ceeb6c8555100bb2d6"
+  },
+  "https://cityofalabaster.com/directory.aspx?EID=11": {
+   "bytes": 99892,
+   "client": "token",
+   "final": "https://cityofalabaster.com/m/directory/employee?eid=11",
+   "names": [
+    "Scott Brakefield"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e5dab671e3c0c83a17b9b13eb0a206e6b47cd82613ed017a6ae11b9d5aca0ee8"
+  },
+  "https://florenceal.org/administration/": {
+   "bytes": 339297,
+   "client": "token",
+   "emails": [
+    "adickson@florenceal.org",
+    "cking@florenceal.org",
+    "jbowling@florenceal.org",
+    "jhendrix@florenceal.org",
+    "ksimmons@florenceal.org",
+    "rtyler@florenceal.org",
+    "tspence@florenceal.org"
+   ],
+   "final": "https://florenceal.org/administration/",
+   "names": [
+    "Alisa Dickson",
+    "Chapel King",
+    "Jackie Hendrix",
+    "Josh Bowling",
+    "Kaytrina P. Simmons",
+    "Ron Tyler",
+    "Thomas Spence"
+   ],
+   "phones": [
+    "2567606401",
+    "2567606402",
+    "2567606403",
+    "2567606404",
+    "2567606405",
+    "2567606406"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08fd75d8c48f021d9c000bbe6c3e388c2d6dffb7fb530ac0e6cddad0cefb3bcf"
+  },
+  "https://phenixcityal.gov/government/city-council/": {
+   "bytes": 2085163,
+   "client": "token",
+   "final": "https://phenixcityal.gov/government/city-council/",
+   "names": [
+    "Arthur L. Day, Jr.",
+    "Eddie N. Lowe",
+    "Jasponica G. Florence",
+    "Steve Bailey",
+    "Vickey C. Green"
+   ],
+   "read": "2026-11-28",
+   "sha256": "03ec8f0af3276d89498db8be861ae152c3c32826ee5b672147e139a5bfeb8f10"
+  },
+  "https://prattvilleal.gov/city-council/": {
+   "bytes": 284212,
+   "client": "token",
+   "emails": [
+    "john.chambers@prattvilleal.gov",
+    "marcus.jackson@prattvilleal.gov",
+    "michael.whaley@prattvilleal.gov",
+    "robert.strichik@prattvilleal.gov",
+    "thea.langley@prattvilleal.gov",
+    "tommy.merrick@prattvilleal.gov",
+    "wade.newman@prattvilleal.gov"
+   ],
+   "final": "https://prattvilleal.gov/city-council/",
+   "names": [
+    "John Chambers",
+    "Marcus Jackson",
+    "Michael Whaley",
+    "Robert Strichik",
+    "Thea Langley",
+    "Tommy Merrick",
+    "Wade Newman"
+   ],
+   "phones": [
+    "3342244605",
+    "3342248605",
+    "3342391748",
+    "3342963008",
+    "3343209804",
+    "3346574408",
+    "3347214292"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9aea6e6bd548eecbe6d15d50adb1c90c8a9614968d72c0fb9559b2991f70911f"
+  },
+  "https://prattvilleal.gov/mayor/": {
+   "bytes": 185478,
+   "client": "token",
+   "final": "https://prattvilleal.gov/mayor/",
+   "names": [
+    "Bill Gillespie, Jr."
+   ],
+   "read": "2026-11-28",
+   "sha256": "90630331131430561666db7b0ec1413e5e1bd844568e52a04f83113a1c9ffe95"
+  },
+  "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json": {
+   "bytes": 1384,
+   "client": "token",
+   "final": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+   "names": [
+    "Aristotle Kirkland",
+    "Bradley Bedwell",
+    "David Crutchfield",
+    "Gantt Pierce",
+    "John Ferguson",
+    "Kevin Dorsey"
+   ],
+   "read": "2026-11-28",
+   "sha256": "280870de791c163e34215e17aecf9dd521d317f4b91510ec88e180526d6855a1"
+  },
+  "https://trussville.org/government/city-council/": {
+   "bytes": 68252,
+   "client": "token",
+   "emails": [
+    "ben.horton@trussville.gov",
+    "brian.jackson@trussville.gov",
+    "janderson@trussville.org",
+    "jim.miller@trussville.gov",
+    "kimberly.farr@trussville.gov"
+   ],
+   "final": "https://trussville.org/government/city-council/",
+   "names": [
+    "Ben Horton",
+    "Brian Jackson",
+    "Jaime Anderson",
+    "Jim Miller",
+    "Kimberly Farr"
+   ],
+   "phones": [
+    "2055875543",
+    "2057067717",
+    "2058524179",
+    "3182945976",
+    "7324035628"
+   ],
+   "read": "2026-11-28",
+   "sha256": "538c8a16334754836e73ffc4053bff2d1e4e8832dbef408e98aecf1bde309614"
+  },
+  "https://trussville.org/government/mayors-office/": {
+   "bytes": 65814,
+   "client": "token",
+   "emails": [
+    "bshort@trussville.org"
+   ],
+   "final": "https://trussville.org/government/mayors-office/",
+   "names": [
+    "Ben Short"
+   ],
+   "read": "2026-11-28",
+   "sha256": "33e391acd61dc8ffa8581f1f51fcb458adf94fcd39981f3505264acd463ba12e"
+  },
+  "https://vhal.org/government/city-leadership-2/": {
+   "bytes": 426541,
+   "client": "token",
+   "emails": [
+    "acurry@vhal.org",
+    "apilcher@vhal.org",
+    "kcook@vhal.org",
+    "mvercher@vhal.org",
+    "rweaver@vhal.org"
+   ],
+   "final": "https://vhal.org/government/city-leadership-2/",
+   "names": [
+    "Ali Pilcher",
+    "Ashley C. Curry",
+    "Kimberly Cook",
+    "Michael Vercher",
+    "Rusty Weaver"
+   ],
+   "phones": [
+    "2058070503",
+    "2058421133",
+    "2058422397",
+    "2059577427",
+    "2059780130"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4f1bdd4927fab35726685b79486e335fdd0a5ad88ea54c0313dbe4d8d6e1ee86"
+  },
+  "https://www.athensalabama.us/226/City-Council": {
+   "bytes": 103553,
+   "client": "token",
+   "final": "https://www.athensalabama.us/226/City-Council",
+   "names": [
+    "Allen Creasy",
+    "Amy Golden",
+    "Chris Seibert",
+    "Dana Henry",
+    "James Lucas"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6ab12b21fe3d2d7f8aeb3a510740ee91a8c0965645ff7b55108aebb54bcdd772"
+  },
+  "https://www.athensalabama.us/279/Mayor": {
+   "bytes": 104025,
+   "client": "token",
+   "final": "https://www.athensalabama.us/m/directory/employee?eid=26",
+   "names": [
+    "William R. \"Ronnie\" Marks"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5a0cb7e8ebda26fffc2002bd756717bbc970a13540e1dec00c630aa447fe2c19"
+  },
+  "https://www.auburnal.gov/city-council/council-members/": {
+   "bytes": 22040,
+   "client": "token",
+   "emails": [
+    "bparsons@auburnal.gov",
+    "bwitten@auburnal.gov",
+    "ctaylor@auburnal.gov",
+    "kmilenkovitch@auburnal.gov",
+    "mcoblentz@auburnal.gov",
+    "randers@auburnal.gov",
+    "smoreman@auburnal.gov",
+    "tadams@auburnal.gov",
+    "tdawson@auburnal.gov"
+   ],
+   "final": "https://www.auburnal.gov/city-council/council-members/",
+   "names": [
+    "Beth Witten",
+    "Bob Parsons",
+    "Connie Fitch Taylor",
+    "Kirsten Milenkovitch",
+    "Max Coblentz",
+    "Ron Anders, Jr.",
+    "Sonny Moreman",
+    "Tommy Dawson",
+    "Tyler Adams"
+   ],
+   "phones": [
+    "3345593021",
+    "3347043657",
+    "3347043970",
+    "3347408575",
+    "3347482920",
+    "3347483075",
+    "3347483198",
+    "3347483979"
+   ],
+   "read": "2026-11-28",
+   "sha256": "54504ab40a828517aa16ec5c633a4ddc367d217ed3b598d3e292acac530764dd"
+  },
+  "https://www.birminghamal.gov/government/city-council/council/council-districts-members": {
+   "bytes": 91318,
+   "client": "token",
+   "emails": [
+    "brian.gunn@birminghamal.gov",
+    "clinton.woods@birminghamal.gov",
+    "crystal.smitherman@birminghamal.gov",
+    "darrell.oquinn@birminghamal.gov",
+    "hunter.williams@birminghamal.gov",
+    "joshua.vasa@birminghamal.gov",
+    "latonya.tate@birminghamal.gov",
+    "sonja.smith@birminghamal.gov",
+    "wardine.alexander@birminghamal.gov"
+   ],
+   "final": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+   "names": [
+    "Brian Gunn",
+    "Clinton P. Woods",
+    "Crystal N. Smitherman",
+    "Darrell O'Quinn",
+    "Hunter Williams",
+    "Josh Vasa",
+    "LaTonya A. Tate",
+    "Sonja Q. Smith",
+    "Wardine T. Alexander"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b6adb10bd423c71ef1eaea1c5a917af19876c8359c24c107e4bfe096a598d95c"
+  },
+  "https://www.birminghamal.gov/government/mayors-office": {
+   "bytes": 88590,
+   "client": "token",
+   "final": "https://www.birminghamal.gov/government/mayors-office",
+   "names": [
+    "Randall L. Woodfin"
+   ],
+   "read": "2026-11-28",
+   "sha256": "63f1af7e9c2014010c2e8ecc6283895549a76fc16da57976684a724c27fbb26b"
+  },
+  "https://www.cityofgadsden.com/101/City-Council": {
+   "bytes": 102521,
+   "client": "token",
+   "final": "https://www.cityofgadsden.com/101/City-Council",
+   "names": [
+    "Chris Robinson",
+    "Kent Back",
+    "LaMont Kyle",
+    "Larry Avery",
+    "Linda Riggins Aaron",
+    "Renay Stokes-Reeves",
+    "Steve Smith"
+   ],
+   "read": "2026-11-28",
+   "sha256": "714aa80ebbf7f438acdd7fc841d963fef952b5777008939d533c117982f658aa"
+  },
+  "https://www.cityofgadsden.com/127/Mayors-Office": {
+   "bytes": 98577,
+   "client": "token",
+   "final": "https://www.cityofgadsden.com/127/Mayors-Office",
+   "names": [
+    "Craig Ford"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ee02ae652a7df0a1316cb2c86c5e82f24d9bcfad987416815cc751b2defeea0f"
+  },
+  "https://www.cityofhomewood.com/mayor---council": {
+   "bytes": 230215,
+   "client": "token",
+   "emails": [
+    "chris.lane@homewoodal.org",
+    "jennifer.andress@homewoodal.org",
+    "nick.sims@homewoodal.org",
+    "paul.simmons@homewoodal.org",
+    "winslow.armstead@homewoodal.org"
+   ],
+   "final": "https://www.cityofhomewood.com/mayor---council",
+   "names": [
+    "Chris Lane",
+    "Jennifer Andress",
+    "Nick Sims",
+    "Paul S. Simmons II",
+    "Winslow Armstead"
+   ],
+   "read": "2026-11-28",
+   "sha256": "28185b0079c8d3ff55ca43d51103ad44aa8294a1e8505d8775fed01431ca9597"
+  },
+  "https://www.cityofmobile.gov/government/city-council/": {
+   "bytes": 88404,
+   "client": "token",
+   "final": "https://www.cityofmobile.gov/government/city-council/",
+   "names": [
+    "Beau Fleming",
+    "Ben Reynolds",
+    "C.J. Small",
+    "Cory Penn",
+    "Gina Gregory",
+    "Josh Woods",
+    "Samantha Ingram"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8feddd50daffb16d566842b4f3558543b8bc6a62ee8c48aa3a8eb6e989fbf9ef"
+  },
+  "https://www.cityofmobile.gov/government/mayor/": {
+   "bytes": 83540,
+   "client": "token",
+   "final": "https://www.cityofmobile.gov/government/mayor/",
+   "names": [
+    "Spiro Cheriogotis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9d258d49ffd03005fc073e9a46454f2b88d52cd8ff59af565480671c136762d8"
+  },
+  "https://www.daphneal.com/208/Office-of-the-Mayor": {
+   "bytes": 100387,
+   "client": "token",
+   "final": "https://www.daphneal.com/208/Office-of-the-Mayor",
+   "names": [
+    "Robin LeJeune"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b0ed02e7e2b16d4d050ef865a636cef707ddd2cab46eba67229114740a9839a4"
+  },
+  "https://www.daphneal.com/400/Meet-Your-City-Council": {
+   "bytes": 127373,
+   "client": "token",
+   "emails": [
+    "councildistrict1@daphneal.com",
+    "councildistrict2@daphneal.com",
+    "councildistrict3@daphneal.com",
+    "councildistrict4@daphneal.com",
+    "councildistrict5@daphneal.com",
+    "councildistrict6@daphneal.com",
+    "councildistrict7@daphneal.com"
+   ],
+   "final": "https://www.daphneal.com/400/Meet-Your-City-Council",
+   "names": [
+    "Benjamin Hughes",
+    "Jennifer Green",
+    "Joel Coleman",
+    "Oliver Roberts",
+    "Stephanie Messinger",
+    "Steve Olen",
+    "Tommie Conaway"
+   ],
+   "phones": [
+    "2512631042",
+    "2512631066",
+    "2513271002",
+    "2513797057",
+    "2516201113",
+    "2516899249",
+    "2517763855"
+   ],
+   "read": "2026-11-28",
+   "sha256": "703810cc2e0de02238eaec75f24578e57015c825e75d8617602a6209025b9422"
+  },
+  "https://www.decatur-al.gov/_includes_/published/catalogue.json": {
+   "bytes": 44719,
+   "client": "token",
+   "emails": [
+    "bbullard@decatur-al.gov",
+    "cmcmasters@decatur-al.gov",
+    "kpike@decatur-al.gov",
+    "pwerstler@decatur-al.gov",
+    "tadkins@decatur-al.gov"
+   ],
+   "final": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+   "names": [
+    "Barry Bullard",
+    "Carlton McMasters",
+    "Kyle Dukes Pike",
+    "Pam Werstler",
+    "Terrance Adkins"
+   ],
+   "phones": [
+    "2563414781",
+    "2563414782",
+    "2563414783",
+    "2563414784",
+    "2563414785"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1fd6d9e592300492bb96c4eb48602860cab7430e03366909f8ca98ee6597c985"
+  },
+  "https://www.decatur-al.gov/government/mayor_city_council/mayors_office.php": {
+   "bytes": 175322,
+   "client": "token",
+   "final": "https://www.decatur-al.gov/government/mayor_city_council/mayors_office.php",
+   "names": [
+    "Kent Lawrence"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d11c9ecd2fdc6df7f523551ec03868052ec491001411852a061abd48afd8559b"
+  },
+  "https://www.enterpriseal.gov/government/city_council.php": {
+   "bytes": 942132,
+   "client": "token",
+   "final": "https://www.enterpriseal.gov/government/city_council.php",
+   "names": [
+    "Casey Mack",
+    "Greg Padgett",
+    "Scotty Johnson",
+    "Sonya Wheeler Rich",
+    "Todd Walz"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d58c65b13ac3b5a9ddade89b6227cee15fbd4c883bf5d68ba3f33c4b24a63285"
+  },
+  "https://www.enterpriseal.gov/government/mayor.php": {
+   "bytes": 59348,
+   "client": "token",
+   "final": "https://www.enterpriseal.gov/government/mayor.php",
+   "names": [
+    "William E. Cooper"
+   ],
+   "read": "2026-11-28",
+   "sha256": "12a3e123ab17966c0527c5d13a12a1bba65fe75fe16f6f967430e464872a0871"
+  },
+  "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa": {
+   "bytes": 146658,
+   "client": "token",
+   "final": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa",
+   "names": [
+    "Ashley Lovell",
+    "Casey Middlebrooks",
+    "Derrick Murphy",
+    "Gene Smith",
+    "Khristi Driver",
+    "Robin Schultz",
+    "Steve McClinton"
+   ],
+   "read": "2026-11-28",
+   "sha256": "089f310290415f293c0a13d374d7fdca29338b16db9557816435a4fe3644c4c1"
+  },
+  "https://www.hooveralabama.gov/172/Mayor-Nicholas-C-Derzis": {
+   "bytes": 97588,
+   "client": "token",
+   "final": "https://www.hooveralabama.gov/172/Mayor-Nicholas-C-Derzis",
+   "names": [
+    "Nicholas C. Derzis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5bdf2e692450fcf466abadc6838fd815f81bf13a4f66dece8cfa23510870ed13"
+  },
+  "https://www.huntsvilleal.gov/government/city-council/city-council-us/": {
+   "bytes": 91334,
+   "client": "token",
+   "emails": [
+    "bill.kling@huntsvilleal.gov",
+    "david.little@huntsvilleal.gov",
+    "jennie.robinson@huntsvilleal.gov",
+    "john.meredith@huntsvilleal.gov",
+    "michelle.watkins@huntsvilleal.gov"
+   ],
+   "final": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+   "names": [
+    "Bill Kling",
+    "David Little",
+    "Jennie Robinson",
+    "John Meredith",
+    "Michelle Watkins"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08b3b2267bd29ef38d07f28fe8ec42b4ad8b1374abb9688e6a380ca58446596c"
+  },
+  "https://www.huntsvilleal.gov/government/mayors-office/": {
+   "bytes": 87779,
+   "client": "token",
+   "final": "https://www.huntsvilleal.gov/government/mayors-office/",
+   "names": [
+    "Tommy Battle"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d094879d9cf9862f5b0e6041124ae425c135764cbabc8642d76278b4f998ca6e"
+  },
+  "https://www.madisonal.gov/172/Mayors-Office": {
+   "bytes": 125715,
+   "client": "token",
+   "final": "https://www.madisonal.gov/172/Mayors-Office",
+   "names": [
+    "Ranae Bartlett"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5e20b5bd0c0966ee0dd7b832b5b1304aa26dcc8f7f41d6f50a102e5fe509292d"
+  },
+  "https://www.madisonal.gov/217/City-Council": {
+   "bytes": 124220,
+   "client": "token",
+   "final": "https://www.madisonal.gov/217/City-Council",
+   "names": [
+    "Alice Lessmann",
+    "Billie Goodson",
+    "David Bier",
+    "Erica White",
+    "Kenneth Jackson",
+    "Maura Wroblewski",
+    "Michael McKay"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3c8ea91a4f23933b208329896fedc799b52b24d5ed040c90c7a55f6fa947da52"
+  },
+  "https://www.montgomeryal.gov/government/city-government/city-council": {
+   "bytes": 1121,
+   "client": "hand",
+   "emails": [
+    "aszymanski@montgomeryal.gov",
+    "cccalhoun@montgomeryal.gov",
+    "cjinright@montgomeryal.gov",
+    "egrimes@montgomeryal.gov",
+    "friley@montgomeryal.gov",
+    "gpruitt@montgomeryal.gov",
+    "jbeard@montgomeryal.gov",
+    "omitchell@montgomeryal.gov"
+   ],
+   "excerpt": "al/data/source/councils/montgomery-council-2026-11-28.txt",
+   "final": "https://www.montgomeryal.gov/government/city-government/city-council",
+   "names": [
+    "Andrew Szymanski",
+    "Charles W. Jinright",
+    "Cornelius \"CC\" Calhoun",
+    "Ed Grimes",
+    "Franetta Delayne Riley",
+    "Glen O. Pruitt, Jr.",
+    "Johnnie Chambers Sankey",
+    "Julie Turner Beard",
+    "Oronde K. Mitchell"
+   ],
+   "phones": [
+    "3342094757",
+    "3342215975",
+    "3343003611",
+    "3343993360",
+    "3344145305",
+    "3345440248",
+    "3346252097",
+    "3348687196"
+   ],
+   "read": "2026-11-28",
+   "sha256": "399f3129dd6cb759482c65b18c6dd32a2e6e509ea56bae00eea919e34a8b5a85"
+  },
+  "https://www.montgomeryal.gov/government/city-government/mayor-s-office/mayor-steven-reed": {
+   "bytes": 290,
+   "client": "hand",
+   "excerpt": "al/data/source/councils/montgomery-mayor-2026-11-28.txt",
+   "final": "https://www.montgomeryal.gov/government/city-government/mayor-s-office/mayor-steven-reed",
+   "names": [
+    "Steven L. Reed"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e46319d3645c2f961bf1027d990c0624b90a21595e6b2eab64431248a18dd934"
+  },
+  "https://www.northportal.gov/220/Mayor-City-Council": {
+   "bytes": 101520,
+   "client": "token",
+   "emails": [
+    "dhigdon@northportal.gov",
+    "dphillips@northportal.gov",
+    "jconger@northportal.gov",
+    "jdykes@northportal.gov",
+    "tsmith@northportal.gov",
+    "wwashington@northportal.gov"
+   ],
+   "final": "https://www.northportal.gov/220/Mayor-City-Council",
+   "names": [
+    "Dale Phillips",
+    "Danny Higdon",
+    "Jaime Conger",
+    "Jamie Dykes",
+    "Turnley Smith",
+    "Woodrow Washington III"
+   ],
+   "phones": [
+    "2053941476"
+   ],
+   "read": "2026-11-28",
+   "sha256": "feb8c98f32ed138114b4214a792d2c538ad80ea08a4852d885de7d3ff1cc5ac2"
+  },
+  "https://www.opelika-al.gov/202/Mayors-Office": {
+   "bytes": 109433,
+   "client": "token",
+   "final": "https://www.opelika-al.gov/202/Mayors-Office",
+   "names": [
+    "Eddie Smith"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8191dbba3ffb7d820c1f90d6eb961f3bdca188f7284d743636c099f8535119cf"
+  },
+  "https://www.opelika-al.gov/406/City-Council": {
+   "bytes": 113163,
+   "client": "token",
+   "final": "https://www.opelika-al.gov/406/City-Council",
+   "names": [
+    "Chuck Beams",
+    "George Allen",
+    "Janataka Hughley-Holmes",
+    "Leigh Whatley",
+    "Todd Rauch"
+   ],
+   "read": "2026-11-28",
+   "sha256": "236dadfaf3e11df0e0693c56a01006fcc083dd354ae7e2e6711a32f023bddc0c"
+  },
+  "https://www.tuscaloosa.com/citycouncil": {
+   "bytes": 27484,
+   "client": "token",
+   "final": "https://www.tuscaloosa.com/citycouncil",
+   "names": [
+    "Vacant"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3966960112410897ef9a8858dc44018cf6bdd1e0594f8e4aea3261377aed98f3"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-1": {
+   "bytes": 24280,
+   "client": "token",
+   "emails": [
+    "joseph.eatmon@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-1",
+   "names": [
+    "Joseph Eatmon"
+   ],
+   "read": "2026-11-28",
+   "sha256": "02afb0c9673a08dd6bc0649bb370942cb7985488e666906c825ea9ded113e974"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-2": {
+   "bytes": 24268,
+   "client": "token",
+   "emails": [
+    "rhoward@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-2",
+   "names": [
+    "Raevan Howard"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a59c8e3a6580780e29bf87d9327ced93b82ef2cce60350ddb4a6aad96619f734"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-3": {
+   "bytes": 25171,
+   "client": "token",
+   "emails": [
+    "rhenry@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-3",
+   "names": [
+    "Richard Henry"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a7dba8c0451767a4beb70f46c395968a79de080f040ef082fb3d23d306b49ea2"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-4": {
+   "bytes": 24006,
+   "client": "token",
+   "emails": [
+    "lbusby@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-4",
+   "names": [
+    "Lee Busby"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a01069da9fe7459a81b5263835ca110235d971678d8a8a8c66aad1553244e5f7"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-6": {
+   "bytes": 23936,
+   "client": "token",
+   "emails": [
+    "jfaile@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-6",
+   "names": [
+    "John Faile"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ec455c830041e72d0a9c1c961e18ccddb8764b743f27ecfa8bb7778c9247bca1"
+  },
+  "https://www.tuscaloosa.com/citycouncil/district-7": {
+   "bytes": 24110,
+   "client": "token",
+   "emails": [
+    "clanier@tuscaloosa.com"
+   ],
+   "final": "https://www.tuscaloosa.com/citycouncil/district-7",
+   "names": [
+    "Cassius Lanier"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e5a86ec93cab59da1a3247044391e4f1bd30f57681958ace4de4143a95802864"
+  },
+  "https://www.tuscaloosa.com/government/mayor": {
+   "bytes": 29777,
+   "client": "token",
+   "final": "https://www.tuscaloosa.com/government/mayor",
+   "names": [
+    "Walt Maddox"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e2015ae74c035b9c42b168f23c04a4a0497a739991031fcc3a06e5a118d4b4e0"
+  }
+ }
+}

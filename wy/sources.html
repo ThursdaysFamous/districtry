@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">12 layers — 4 political and legislative, 2 public safety, 2 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 2 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1205,6 +1205,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">congress-roster.json, rebuilt weekly by CI from the public-domain unitedstates/congress-legislators dataset — including each member's district office and Washington office.</td>
                 <td data-label="Where it applies">Wyoming — statewide, one district.</td>
+              </tr>
+              <tr id="layer-wy-judicial-district">
+                <th scope="row"><span class="layer-name">Judicial District</span><code>wy-judicial-district</code></th>
+                <td data-label="What it answers">The judicial district covering the point, its counties, and the district judges the Wyoming Judicial Branch lists for its counties' courts.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://www.wyocourts.gov/find-a-court/" target="_blank" rel="noopener">Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following the Wyoming Judicial Branch's Find a Court list, which names each county's district court and its judicial district, read 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">Each district's judges are named from the district court page of each of its counties on wyocourts.gov, read 2026-11-27 with this project's own client and kept as text in wy/data/source/courts/wy-courts.txt; the fetch stops unless they total the 27 district judges the Judicial Branch says the state has. No weekly job re-reads the pages, so the card gives the date. How judges are chosen is from the Judicial Branch's district courts page.</td>
+                <td data-label="Where it applies">Wyoming — statewide, all 23 counties.</td>
               </tr>
               <tr id="layer-wy-senate">
                 <th scope="row"><span class="layer-name">Wyoming Senate District</span><code>wy-senate</code></th>
@@ -1227,6 +1238,18 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">wy-house-members.json, rebuilt weekly by CI from the Legislature's own member feed (wyoleg.gov, the data its member pages read, for the calendar year of the run): each representative's name, party, e-mail address at wyoleg.gov, the one telephone the feed prints, unlabelled, and page. The feed's address, birth and family fields are never read.</td>
                 <td data-label="Where it applies">Wyoming — statewide, all 62 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Cheyenne or Casper council ward containing the point, and the members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1" target="_blank" rel="noopener">Cheyenne/Laramie County GIS Cooperative — City Council, layer 1 of administrative_restricted_CLK on the cooperative's map server: 3 wards, the layer the voter information map on Cheyenne's Municipal Elections page draws, read 2026-11-28, the ward field alone requested.</a></li>
+                    <li><a href="https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0" target="_blank" rel="noopener">City of Casper — Casper Ward Boundaries, layer 0 of Administrative/Casper_Ward_Boundaries on the city's own map server: 3 wards, citing Ordinance No. 3-22, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The members each ward elects, from the same roster the City or Town card reads (wy/data/app/wy-city-councils.json), written down from each city's own pages and proved against them by wy/scripts/build_wy_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Cheyenne and Casper. Gillette's and Laramie's wards elect their own members too and are not drawn yet: Gillette's map server reset every connection this project made on 2026-11-28, and Laramie publishes its ward map only as a picture. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1317,7 +1340,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1347,6 +1370,37 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Wyoming. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code.</td>
               </tr>
+              <tr id="layer-county-subdivision">
+                <th scope="row"><span class="layer-name">Census County Division</span><code>county-subdivision</code></th>
+                <td data-label="What it answers">The census county division containing the point, and its county.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 71 features for Wyoming, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Wyoming has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
+                <td data-label="Where it applies">Wyoming — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers or names it, in the 10 counties whose own precinct map was found (Laramie, Natrona, Campbell, Fremont, Sheridan, Teton, Uinta, Carbon, Washakie and Hot Springs); in the other 13 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0" target="_blank" rel="noopener">The Cheyenne and Laramie County GIS Cooperative's layer of Laramie County's precincts, layer 0 (&quot;Precincts&quot;) of administrative_restricted_CLK on the Cooperative's own map server; 43 records joined into 42 precincts, each record dated, the latest 2022-09-15. No licence is named.</a></li>
+                    <li><a href="https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0" target="_blank" rel="noopener">The Natrona County Clerk's precinct layer, layer 0 of County_Elections/Precincts_2018 on the Natrona Regional Geospatial Cooperative's map server, described as the precinct boundaries for the 2026 elections; 61 records joined into 46 precincts, the latest record edited 2026-07-01. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7" target="_blank" rel="noopener">Campbell County's precinct layer, &quot;County Precincts&quot; (layer 7 of CampbellCountyWY_BeaconUpdated), published in Campbell County GIS's organisation; 57 records joined into 37 precincts, each record dated by the county. No licence is named.</a></li>
+                    <li><a href="https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270" target="_blank" rel="noopener">Fremont County's voter precinct layer, &quot;VOTER PRECINCTS&quot;, published by the account that publishes the county's hub, parcels and roads; 32 precincts, each named with its number. Last edited 2026-05-14. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0" target="_blank" rel="noopener">Sheridan County's precinct layer, &quot;District Precinct Boundaries with Labels for Sheridan Wyoming view&quot;, published by the account that publishes the county's GIS hub, and shown in the county's own Election Ballot Viewer; 32 precincts, each numbered. Last edited 2026-08-08. No licence is named.</a></li>
+                    <li><a href="https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1" target="_blank" rel="noopener">Teton County's voter precinct layer, &quot;WY_Teton_Voter_Precincts_view&quot; (layer 1), published by Teton County (WY) Emergency Management; 18 records, 17 precincts and one split. Last edited 2023-02-10. Given as is.</a></li>
+                    <li><a href="https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0" target="_blank" rel="noopener">Uinta County's voting precinct layer, &quot;Precints&quot;, published by the account that publishes the county's zoning, parcels and roads and its 2026 voting precinct map; 21 records joined into 14 precincts. Last edited 2026-11-03. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0" target="_blank" rel="noopener">Carbon County's election precinct layer, &quot;Election Precincts&quot;, published by the account CarbonCountyWYGIS; 29 precincts, each named with its number. Last edited 2026-05-05. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2" target="_blank" rel="noopener">Washakie County's voter precinct layer, &quot;Voter Precincts&quot; (layer 2 of WashakieCountyWY_BeaconUpdated), republished every night; 9 records joined into 5 precincts. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22" target="_blank" rel="noopener">Hot Springs County's precinct layer, &quot;Precincts &amp; Polling Place&quot; (layer 22 of HotSpringsCountyWY_BeaconUpdated), republished every night; 5 precincts (its polling places and electioneering buffers are not read). No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Wyoming — 10 of the 23 counties (63.8% of the 2020 population).</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city or town containing the point, or that the point is outside every one.</td>
@@ -1355,7 +1409,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 99 records: 80 towns and 19 cities, every one an active government, measured 2026-11-12. MOST OF WYOMING IS IN NO INCORPORATED CITY OR TOWN (under 1% of its land, 921.9 of 251,458.2 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Wyoming's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap wy-municipal-officeholders.</td>
+                <td data-label="Who it names">In Wyoming's four cities of 25,000 people or more (Cheyenne, Casper, Gillette and Laramie), the mayor and every council member, written down from each city's own pages and proved against those pages by wy/scripts/build_wy_city_councils.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-city-councils.json, 35 seats read 2026-11-28). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Every seat in all four is elected by its ward's own voters, and Cheyenne's and Gillette's mayors by the whole city; Casper's and Laramie's councils choose their mayor from among their members. Cheyenne's and Casper's wards are drawn on the City Council District layer; Gillette's and Laramie's are not, and the card says so. Every other city and town names no one yet, recorded as gap wy-municipal-officeholders.</td>
                 <td data-label="Where it applies">Wyoming — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1408,6 +1462,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Wyoming — statewide, one district"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-wy-judicial-district",
+      "identifier": "wy-judicial-district",
+      "name": "Judicial District",
+      "description": "The judicial district covering the point, its counties, and the district judges the Wyoming Judicial Branch lists for its counties' courts. Each district's judges are named from the district court page of each of its counties on wyocourts.gov, read 2026-11-27 with this project's own client and kept as text in wy/data/source/courts/wy-courts.txt; the fetch stops unless they total the 27 district judges the Judicial Branch says the state has. No weekly job re-reads the pages, so the card gives the date. How judges are chosen is from the Judicial Branch's district courts page.",
+      "url": "https://districtry.com/wy/sources.html#layer-wy-judicial-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following the Wyoming Judicial Branch's Find a Court list, which names each county's district court and its judicial district, read 2026-11-27.",
+          "url": "https://www.wyocourts.gov/find-a-court/"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Wyoming — statewide, all 23 counties"
       }
     },
     {
@@ -1544,10 +1620,99 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-county-subdivision",
+      "identifier": "county-subdivision",
+      "name": "Census County Division",
+      "description": "The census county division containing the point, and its county. NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Wyoming has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.",
+      "url": "https://districtry.com/wy/sources.html#layer-county-subdivision",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 71 features for Wyoming, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Wyoming — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers or names it, in the 10 counties whose own precinct map was found (Laramie, Natrona, Campbell, Fremont, Sheridan, Teton, Uinta, Carbon, Washakie and Hot Springs); in the other 13 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/wy/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The Cheyenne and Laramie County GIS Cooperative's layer of Laramie County's precincts, layer 0 (\"Precincts\") of administrative_restricted_CLK on the Cooperative's own map server; 43 records joined into 42 precincts, each record dated, the latest 2022-09-15. No licence is named.",
+          "url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Natrona County Clerk's precinct layer, layer 0 of County_Elections/Precincts_2018 on the Natrona Regional Geospatial Cooperative's map server, described as the precinct boundaries for the 2026 elections; 61 records joined into 46 precincts, the latest record edited 2026-07-01. No licence is named.",
+          "url": "https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Campbell County's precinct layer, \"County Precincts\" (layer 7 of CampbellCountyWY_BeaconUpdated), published in Campbell County GIS's organisation; 57 records joined into 37 precincts, each record dated by the county. No licence is named.",
+          "url": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Fremont County's voter precinct layer, \"VOTER PRECINCTS\", published by the account that publishes the county's hub, parcels and roads; 32 precincts, each named with its number. Last edited 2026-05-14. No licence is named.",
+          "url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Sheridan County's precinct layer, \"District Precinct Boundaries with Labels for Sheridan Wyoming view\", published by the account that publishes the county's GIS hub, and shown in the county's own Election Ballot Viewer; 32 precincts, each numbered. Last edited 2026-08-08. No licence is named.",
+          "url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Teton County's voter precinct layer, \"WY_Teton_Voter_Precincts_view\" (layer 1), published by Teton County (WY) Emergency Management; 18 records, 17 precincts and one split. Last edited 2023-02-10. Given as is.",
+          "url": "https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Uinta County's voting precinct layer, \"Precints\", published by the account that publishes the county's zoning, parcels and roads and its 2026 voting precinct map; 21 records joined into 14 precincts. Last edited 2026-11-03. No licence is named.",
+          "url": "https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Carbon County's election precinct layer, \"Election Precincts\", published by the account CarbonCountyWYGIS; 29 precincts, each named with its number. Last edited 2026-05-05. No licence is named.",
+          "url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washakie County's voter precinct layer, \"Voter Precincts\" (layer 2 of WashakieCountyWY_BeaconUpdated), republished every night; 9 records joined into 5 precincts. No licence is named.",
+          "url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hot Springs County's precinct layer, \"Precincts & Polling Place\" (layer 22 of HotSpringsCountyWY_BeaconUpdated), republished every night; 5 precincts (its polling places and electioneering buffers are not read). No licence is named.",
+          "url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Wyoming — 10 of the 23 counties (63.8% of the 2020 population)"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/wy/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Wyoming's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap wy-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Wyoming's four cities of 25,000 people or more (Cheyenne, Casper, Gillette and Laramie), the mayor and every council member, written down from each city's own pages and proved against those pages by wy/scripts/build_wy_city_councils.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-city-councils.json, 35 seats read 2026-11-28). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Every seat in all four is elected by its ward's own voters, and Cheyenne's and Gillette's mayors by the whole city; Casper's and Laramie's councils choose their mayor from among their members. Cheyenne's and Casper's wards are drawn on the City Council District layer; Gillette's and Laramie's are not, and the card says so. Every other city and town names no one yet, recorded as gap wy-municipal-officeholders.",
       "url": "https://districtry.com/wy/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/wy/sources.html#catalog"
@@ -1562,6 +1727,33 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Wyoming — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/wy/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Cheyenne or Casper council ward containing the point, and the members its voters elect. The members each ward elects, from the same roster the City or Town card reads (wy/data/app/wy-city-councils.json), written down from each city's own pages and proved against them by wy/scripts/build_wy_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/wy/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/wy/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Cheyenne/Laramie County GIS Cooperative — City Council, layer 1 of administrative_restricted_CLK on the cooperative's map server: 3 wards, the layer the voter information map on Cheyenne's Municipal Elections page draws, read 2026-11-28, the ward field alone requested.",
+          "url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Casper — Casper Ward Boundaries, layer 0 of Administrative/Casper_Ward_Boundaries on the city's own map server: 3 wards, citing Ordinance No. 3-22, read 2026-11-28.",
+          "url": "https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Cheyenne and Casper. Gillette's and Laramie's wards elect their own members too and are not drawn yet: Gillette's map server reset every connection this project made on 2026-11-28, and Laramie publishes its ward map only as a picture. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

@@ -840,7 +840,7 @@ try {
         layer: "municipality",
         service: "Places_CouSub_ConCity_SubMCD/MapServer/4",
         props: { GEOID: "4004450", NAME: "Bartlesville city", BASENAME: "Bartlesville", STATE: "40", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Bartlesville city/, /Jim Curd, Jr\./, /elected by Ward 3/, /Tim Sherrick/,
+        want: [/Bartlesville city/, /Jim Curd, Jr\./, /elected to the council by Ward 3/, /Tim Sherrick/,
           /The council chooses the mayor and vice mayor from among its members/, /Which ward this point is in/],
         reject: [/elected by the whole city/, /Not named here/]
       },
@@ -849,7 +849,7 @@ try {
         layer: "municipality",
         service: "Places_CouSub_ConCity_SubMCD/MapServer/4",
         props: { GEOID: "4009050", NAME: "Broken Arrow city", BASENAME: "Broken Arrow", STATE: "40", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Broken Arrow city/, /Debra Wimpee/, /Ward 1, elected by the whole city/, /Council, Ward 2/,
+        want: [/Broken Arrow city/, /Debra Wimpee/, /Mayor, Ward 1/, /Council, Ward 2/,
           /Council, At large/, /elected by the voters of the whole city/],
         reject: [/elected by Ward/, /this point is in/, /Not named here/]
       },
@@ -878,8 +878,8 @@ try {
         props: { GEOID: "4050050", NAME: "Muskogee city", BASENAME: "Muskogee", STATE: "40", LSADC: "25", FUNCSTAT: "A" },
         want: [/Muskogee city/, /Ryan Michael Lowe/, /Dale Boots/, /elected by Ward 2/,
           /Muskogee's website does not let this app read it/, /official results for February 10, 2026/,
-          /not drawn on this map yet/],
-        reject: [/As listed on Muskogee's own website/, /this point is in/, /Not named here/]
+          /not drawn on this map yet/, /This app does not draw Muskogee's wards yet/],
+        reject: [/As listed on Muskogee's own website/, /layer draws Muskogee's wards/, /Not named here/]
       },
       {
         name: "a town names itself a town, not a city",
@@ -1241,7 +1241,7 @@ try {
         /elected by Ward 5/, /the City of Enid's own map/],
       reject: [/David Mason/, /Cheryl Patterson/] },
     { name: "Bartlesville's Ward 3", point: "36.72616,-95.96557",
-      want: [/Ward 3\b/, /Bartlesville City Council/, /Jim Curd, Jr\./, /Mayor/, /elected by Ward 3/,
+      want: [/Ward 3\b/, /Bartlesville City Council/, /Jim Curd, Jr\./, /Mayor/, /elected to the council by Ward 3/,
         /The council chooses the mayor and vice mayor from among its members/],
       reject: [/Elected by the whole city/, /Tim Sherrick/, /Trevor Dorsey/] },
     { name: "Edmond", point: "35.65280,-97.47810",

@@ -236,11 +236,22 @@ ALWAYS_AVAILABLE = {"setuptools", "pip", "pkg_resources"}
 # engine block reads exactly that layout in every app, so what the files hold
 # must not be answered differently per state, which is this list's test.
 # Stdlib-only at module scope — json, os and re.
+#
+# `civicplus_staff_feed` (2026-11-29) is the seventeenth, moved up from
+# me/scripts/portland_council_feed.py when Florida's council builder became the
+# second state builder to read a CivicPlus page that fills its staff records in
+# from CivicPlus's content service (Dania Beach's, after Portland, Maine's).
+# How such a page is read the way the browser reads it, with the key it gives
+# every visitor used and never written down, must not be answered differently
+# per state, which is this list's test. (ut/scripts/sandy_council_feed.py reads
+# a CivicPlus page of another shape.) Stdlib-only at module scope apart from
+# `scraper_common`, which is on this list.
 FLEET_SHARED = {"undeliverable", "robots_policy", "arcgis_error", "scraper_common",
                 "workflow_run_evidence", "validate_officeholder_names", "aia_bundle",
                 "city_councils", "statewide_precincts", "published_district_layers",
                 "whole_county_courts", "city_ward_maps", "conservation_boards",
-                "boundary_fidelity", "build_landing_page", "election_results_common"}
+                "boundary_fidelity", "build_landing_page", "election_results_common",
+                "civicplus_staff_feed"}
 ROOT_SCRIPTS = os.path.join(REPO_ROOT, "scripts")
 
 PIP_RE = re.compile(r"pip3?\s+install\s+([^\n]*)")

@@ -1,0 +1,8 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/miami/codes/code_of_ordinances?nodeId=PTICHRELA_SPATHCH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+Subpart A - THE CHARTER
+General description. The form of government of the City of Miami, Florida, provided for under this Charter shall be known as the "mayor-city commissioner plan," and the city commission shall consist of five citizens, who are qualified voters of the city and who shall be elected from districts in the manner hereinafter provided.
+Election of mayor and city commission; terms of office; recall. There shall be elected by the qualified electors of the city at large a mayor ... The mayor shall not serve as a member of the city commission.
+The city commission shall consist of five members who shall be elected from districts within the city, numbered 1 through 5. All persons desiring to run for the office of city commissioner shall file in the district, numbered 1 through 5, for which they are qualified ...
+... candidates for the city commission shall have continuously resided within the district boundaries in effect at the time of qualifying for a minimum of one (1) year immediately preceding the date of qualifying and be electors in that district ...

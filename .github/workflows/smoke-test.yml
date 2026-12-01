@@ -167,6 +167,15 @@ jobs:
           python3 scripts/build_tribal_areas.py --check
           python3 scripts/tribal_council_scraper.py --selftest
 
+      # The register of source terms in LICENSE-DATA.md: every file an entry
+      # names must exist, every entry's quote must still be in the file it
+      # cites, and the page's table must match data/licence-register.json.
+      - name: Licence register matches the tree
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/build_licence_register.py --selftest
+          python3 scripts/build_licence_register.py --check
+
       # The Statewide officials card in every live app: each shipped roster
       # must carry the offices its seed lists, the names the seed gives (or
       # none, for an office whose page could not be read), a date each name
@@ -1522,8 +1531,8 @@ jobs:
       - name: The shipped Iowa city councils still refuse an address and keep their seat counts
         if: ${{ !cancelled() }}
         run: python3 ia/scripts/build_ia_city_councils.py --check
-      # THE 122 CITY COUNCILS OF THE FIVE NEWEST STATES ARE WRITTEN DOWN BY HAND
-      # from each city's own pages (scripts/city_councils.py), so a seats file
+      # THE 627 CITY COUNCILS OF TWENTY-SIX STATES ARE WRITTEN DOWN BY HAND from each
+      # city's own pages (scripts/city_councils.py), so a seats file
       # edited to record a new member is the one input a person types. --check
       # is offline and stdlib: it holds each seats file to the cities the done
       # standard counts and the seat count its builder states, holds the record
@@ -1539,6 +1548,27 @@ jobs:
           python3 ok/scripts/build_ok_city_councils.py --check
           python3 sc/scripts/build_sc_city_councils.py --check
           python3 tn/scripts/build_tn_city_councils.py --check
+          python3 ks/scripts/build_ks_city_councils.py --check
+          python3 ne/scripts/build_ne_city_councils.py --check
+          python3 nd/scripts/build_nd_city_councils.py --check
+          python3 sd/scripts/build_sd_city_councils.py --check
+          python3 ak/scripts/build_ak_city_councils.py --check
+          python3 vt/scripts/build_vt_city_councils.py --check
+          python3 me/scripts/build_me_city_councils.py --check
+          python3 wy/scripts/build_wy_city_councils.py --check
+          python3 mt/scripts/build_mt_city_councils.py --check
+          python3 nv/scripts/build_nv_city_councils.py --check
+          python3 nm/scripts/build_nm_city_councils.py --check
+          python3 md/scripts/build_md_city_councils.py --check
+          python3 id/scripts/build_id_city_councils.py --check
+          python3 al/scripts/build_al_city_councils.py --check
+          python3 mo/scripts/build_mo_city_councils.py --check
+          python3 co/scripts/build_co_city_councils.py --check
+          python3 ut/scripts/build_ut_city_councils.py --check
+          python3 wa/scripts/build_wa_city_councils.py --check
+          python3 az/scripts/build_az_city_councils.py --check
+          python3 fl/scripts/build_fl_city_councils.py --check
+          python3 tx/scripts/build_tx_city_councils.py --check
       # Kentucky's magisterial and council districts are composed from precincts
       # and recap sheets the build fetches; --check holds the shipped file to the
       # hash its builder recorded and each drawn county to its Census outline,
@@ -1561,8 +1591,11 @@ jobs:
       - name: The shipped Arkansas townships match their record and cover their counties
         if: ${{ !cancelled() }}
         run: python3 ar/scripts/build_ar_townships.py --check
-      # The court districts of Arkansas, Indiana, Oklahoma, South Carolina and
-      # Tennessee are whole counties (scripts/whole_county_courts.py). --check
+      # The court districts of Arkansas, Indiana, Oklahoma, South Carolina,
+      # Tennessee, Kansas, Nebraska, North Dakota, Ohio and South Dakota are
+      # whole counties (scripts/whole_county_courts.py; the last five through
+      # scripts/build_state_courts.py, which also holds each judge list to its
+      # kept excerpt and to the districts the map draws). --check
       # holds each shipped file to the county lists its builder reads: every
       # county in exactly one district, and every district's area equal to its
       # own counties' area.
@@ -1574,6 +1607,8 @@ jobs:
           python3 ok/scripts/build_ok_judicial_districts.py --check
           python3 sc/scripts/build_sc_judicial_circuits.py --check
           python3 tn/scripts/build_tn_judicial_districts.py --check
+          python3 scripts/build_state_courts.py --selftest
+          python3 scripts/build_state_courts.py --check
       # North Carolina's superior and district court districts are read from
       # the text of G.S. 7A-41 and G.S. 7A-133, kept in nc/data/source/statutes/,
       # and where the law divides a county, from the 2010 census pieces it
@@ -1585,23 +1620,48 @@ jobs:
       - name: NC court districts still match the law they are drawn from
         if: ${{ !cancelled() }}
         run: python3 nc/scripts/build_nc_court_districts.py --check
-      # Eight states' precinct layers are built by scripts/statewide_precincts.py.
+      # Twenty-five states' precinct layers are built by scripts/statewide_precincts.py.
       # --check holds each shipped file to the hash and the precincts per county
       # its builder recorded, checks every precinct names its county as the
       # county file does and every county is covered by its own precincts, and
-      # checks the card still says what the builder says it must.
+      # checks the card still says what the builder says it must. Vermont's
+      # municipal voting districts, every town and the wards of six, are read
+      # by scripts/published_district_layers.py, and its --check holds the file
+      # to its record, the wards per place and each county's coverage. Maine's
+      # voting districts, the towns of six counties and the wards of five
+      # places from their own maps, are assembled by the same module, and its
+      # --check holds the file to its record and every populated block to one
+      # district.
       - name: The newest states' precincts match their record and cover their counties
         if: ${{ !cancelled() }}
         run: |
           python3 ar/scripts/build_ar_precincts.py --check
+          python3 ak/scripts/build_ak_precincts.py --check
+          python3 al/scripts/build_al_precincts.py --check
+          python3 az/scripts/build_az_precincts.py --check
+          python3 co/scripts/build_co_precincts.py --check
+          python3 fl/scripts/build_fl_precincts.py --check
           python3 ga/scripts/build_ga_precincts.py --check
+          python3 id/scripts/build_id_precincts.py --check
           python3 in/scripts/build_in_precincts.py --check
           python3 ky/scripts/build_ky_precincts.py --check
           python3 la/scripts/build_la_precincts.py --check
+          python3 md/scripts/build_md_precincts.py --check
+          python3 mo/scripts/build_mo_precincts.py --check
+          python3 mt/scripts/build_mt_precincts.py --check
           python3 nc/scripts/build_nc_precincts.py --check
+          python3 nm/scripts/build_nm_precincts.py --check
+          python3 nv/scripts/build_nv_precincts.py --check
+          python3 or/scripts/build_or_precincts.py --check
+          python3 pa/scripts/build_pa_precincts.py --check
           python3 sc/scripts/build_sc_precincts.py --check
           python3 tn/scripts/build_tn_precincts.py --check
+          python3 ut/scripts/build_ut_precincts.py --check
           python3 va/scripts/build_va_precincts.py --check
+          python3 wa/scripts/build_wa_precincts.py --check
+          python3 wy/scripts/build_wy_precincts.py --check
+          python3 vt/scripts/build_vt_voting_districts.py --check
+          python3 me/scripts/build_me_voting_districts.py --check
       # School board districts. Arkansas, Indiana, South Carolina and Tennessee
       # publish theirs as maps, read by scripts/published_district_layers.py,
       # whose --check holds each file to its record and the card to its stated
@@ -1624,11 +1684,14 @@ jobs:
           python3 ky/scripts/build_ky_school_board_divisions.py --selftest
           python3 ky/scripts/build_ky_school_board_divisions.py --check
       # Special districts. Arkansas's fire districts, Indiana's conservancy
-      # districts and Oklahoma's conservation districts are read from published
-      # maps (scripts/published_district_layers.py) and --check holds each to
-      # its record. Indiana's directors and Oklahoma's district offices come
-      # from each state's directory, and --check holds those files to the
-      # districts the map draws and to their own rules.
+      # districts and Oklahoma's, Montana's and New Mexico's conservation
+      # districts are read from published maps
+      # (scripts/published_district_layers.py) and --check holds each to its
+      # record. Indiana's directors, Oklahoma's district offices and Montana's
+      # supervisors come from each state's directory, New Mexico's supervisors
+      # and its other special district boards from the Secretary of State's
+      # election results, and --check holds those files to the districts the
+      # map draws and to their own rules.
       - name: The newest states' special districts match their records and their directories
         if: ${{ !cancelled() }}
         run: |
@@ -1638,9 +1701,15 @@ jobs:
           python3 ok/scripts/build_ok_conservation_districts.py --check
           python3 ok/scripts/build_ok_conservation_offices.py --check
           python3 ok/scripts/build_ok_conservation_directors.py --check
+          python3 mt/scripts/build_mt_conservation_districts.py --check
+          python3 mt/scripts/build_mt_conservation_boards.py --check
+          python3 nm/scripts/build_nm_conservation_districts.py --check
+          python3 nm/scripts/build_nm_conservation_supervisors.py --check
+          python3 nm/scripts/build_nm_special_districts.py --check
+          python3 nm/scripts/build_nm_special_district_boards.py --check
       # City council wards. Arkansas's come from the GIS Office's statewide map
-      # of municipal wards (scripts/published_district_layers.py), and the other
-      # four states' from each city's own map (scripts/city_ward_maps.py).
+      # of municipal wards (scripts/published_district_layers.py), and every
+      # other state's here from each city's own map (scripts/city_ward_maps.py).
       # --check holds each shipped file to the hash and the maps its builder
       # recorded and the card to its stated wording; which wards are drawn at
       # all is the city councils step's question, above.
@@ -1652,6 +1721,27 @@ jobs:
           python3 ok/scripts/build_ok_city_wards.py --check
           python3 sc/scripts/build_sc_city_wards.py --check
           python3 tn/scripts/build_tn_city_wards.py --check
+          python3 ks/scripts/build_ks_city_wards.py --check
+          python3 ne/scripts/build_ne_city_wards.py --check
+          python3 nd/scripts/build_nd_city_wards.py --check
+          python3 sd/scripts/build_sd_city_wards.py --check
+          python3 ak/scripts/build_ak_city_wards.py --check
+          python3 vt/scripts/build_vt_city_wards.py --check
+          python3 me/scripts/build_me_city_wards.py --check
+          python3 wy/scripts/build_wy_city_wards.py --check
+          python3 mt/scripts/build_mt_city_wards.py --check
+          python3 nv/scripts/build_nv_city_wards.py --check
+          python3 nm/scripts/build_nm_city_wards.py --check
+          python3 md/scripts/build_md_city_wards.py --check
+          python3 id/scripts/build_id_city_wards.py --check
+          python3 al/scripts/build_al_city_wards.py --check
+          python3 mo/scripts/build_mo_city_wards.py --check
+          python3 co/scripts/build_co_city_wards.py --check
+          python3 ut/scripts/build_ut_city_wards.py --check
+          python3 wa/scripts/build_wa_city_wards.py --check
+          python3 az/scripts/build_az_city_wards.py --check
+          python3 fl/scripts/build_fl_city_wards.py --check
+          python3 tx/scripts/build_tx_city_wards.py --check
       # The conservation district boards on the County card
       # (scripts/conservation_boards.py). --check holds each file to its record
       # of the pages read, requires a board for every county and no field the
@@ -2002,6 +2092,27 @@ jobs:
       - name: TX county commissioners keep their shape, four per county read
         if: ${{ !cancelled() }}
         run: python3 tx/scripts/build_tx_county_commissioners.py --check
+
+      # The County card's board in Pennsylvania, Florida and Arizona, and the
+      # Borough card's mayor and assembly in Alaska, written down from each
+      # county's or borough's own pages. Offline: every county or borough the
+      # layer draws, and every name a page read by hand holds in its kept
+      # excerpt.
+      - name: PA, FL and AZ county boards and Alaska's borough officials match their pages
+        if: ${{ !cancelled() }}
+        run: |
+          python3 pa/scripts/build_pa_county_commissioners.py --check
+          python3 fl/scripts/build_fl_county_commissioners.py --check
+          python3 az/scripts/build_az_county_supervisors.py --check
+          python3 ak/scripts/build_ak_borough_officials.py --check
+
+      # Every Pennsylvania municipality's mayor and governing body, from the
+      # state's list of local officials (refreshed weekly by
+      # update-pa-municipal-officials.yml). Offline: the shipped file's shape,
+      # its floors, and that every name is one the builder would ship.
+      - name: Pennsylvania's municipal officials keep their shape
+        if: ${{ !cancelled() }}
+        run: python3 pa/scripts/build_pa_municipal_officials.py --check
 
       # Mississippi draws county supervisor districts only in the counties whose
       # Census lines are confirmed current: changed after the 2020 census, and

@@ -180,10 +180,28 @@
   ],
   "layers": [
     {
+      "id": "tx-court-of-appeals",
+      "label": "Court of Appeals District",
+      "group": "political",
+      "area_rank": 1,
+      "rank_note": "15 pieces of whole counties, each the counties the same courts of appeals share (the 1st and 14th share one piece; Hunt, and Gregg, Rusk, Upshur and Wood, are pieces two districts share), 46,378 km2 mean area, measured 2026-11-28 on the drawn file — larger on average than a Senate district",
+      "source": {
+        "answers": "The court of appeals district (or the two districts) covering the point, its counties, and the justices each court's own page names, with the justices of the 15th Court of Appeals, whose district is the whole state.",
+        "boundary": [
+          {
+            "label": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following Texas Government Code section 22.201, which names each district's counties, read 2026-11-28 from the Legislature's statutes site. Counties two districts share are their own pieces.",
+            "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.22.htm"
+          }
+        ],
+        "people": "Each court's chief justice and justices are named from the court's own justices page on txcourts.gov, read 2026-11-28 with this project's own client and kept as text in tx/data/source/courts/tx-courts.txt; the fetch stops if a court's page names more justices than Texas Government Code 22.216 sets, or fewer than 85% of them, or not exactly one chief justice. No weekly job re-reads the pages, so the card gives the date. How justices are chosen is from the Texas Constitution, Article 5, sections 6 and 28.",
+        "applies": "Texas — statewide, all 254 counties."
+      }
+    },
+    {
       "id": "tx-senate",
       "label": "Texas Senate District",
       "group": "political",
-      "area_rank": 1,
+      "area_rank": 2,
       "rank_note": "31 Senate districts — the largest districts Texas carries below the state itself, larger on average than its 38 congressional districts",
       "source": {
         "answers": "The Texas Senate district covering the point, and the senator holding it.",
@@ -201,7 +219,7 @@
       "id": "us-house",
       "label": "U.S. House",
       "group": "political",
-      "area_rank": 2,
+      "area_rank": 3,
       "rank_note": "38 congressional districts — smaller on average than a Senate district",
       "source": {
         "answers": "The U.S. House district covering the point, and the representative holding it.",
@@ -219,7 +237,7 @@
       "id": "tx-house",
       "label": "Texas House District",
       "group": "political",
-      "area_rank": 3,
+      "area_rank": 4,
       "rank_note": "150 House districts — about five in each Senate district, though no rule nests them",
       "source": {
         "answers": "The Texas House district covering the point, and the member holding it.",
@@ -237,7 +255,7 @@
       "id": "county",
       "label": "County",
       "group": "geography",
-      "area_rank": 4,
+      "area_rank": 5,
       "rank_note": "254 counties, pre-built from TIGERweb; the instance's offline anchor layer",
       "source": {
         "answers": "Which county contains the point, who its county judge is and, in the largest counties, who its four commissioners are.",
@@ -255,7 +273,7 @@
       "id": "school-district-unified",
       "label": "School District",
       "group": "schools",
-      "area_rank": 5,
+      "area_rank": 6,
       "rank_note": "1,016 independent school districts, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The public school district covering the point.",
@@ -273,7 +291,7 @@
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 6,
+      "area_rank": 7,
       "rank_note": "1,992 ZIP Code Tabulation Areas inside Texas (3,091 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -288,10 +306,28 @@
       }
     },
     {
+      "id": "county-subdivision",
+      "label": "Census County Division",
+      "group": "geography",
+      "area_rank": 10,
+      "rank_note": "862 census county divisions, about 785 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
+      "source": {
+        "answers": "The census county division containing the point, and its county.",
+        "boundary": [
+          {
+            "label": "U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 862 features for Texas, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.",
+            "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
+          }
+        ],
+        "people": "NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Texas has no township governments, so outside a city, town or village the county governs. The card names the division and its county and says it governs nobody.",
+        "applies": "Texas — statewide."
+      }
+    },
+    {
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "one elementary school district, Vysehrad's, over 81.5 km2 of Lavaca County",
       "source": {
         "answers": "The elementary school district covering the point, where the Census records one.",
@@ -309,7 +345,7 @@
       "id": "school-district-secondary",
       "label": "School District (Secondary)",
       "group": "schools",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "one secondary school district, Hallettsville's grades 9 to 12, over the same 81.5 km2",
       "source": {
         "answers": "The secondary school district covering the point, where the Census records one.",
@@ -327,7 +363,7 @@
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 11,
       "rank_note": "1,230 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city, town or village containing the point, or that the point is outside every one.",
@@ -337,15 +373,33 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Texas's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap tx-municipal-officeholders.",
+        "people": "In Texas's 119 cities and towns of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by tx/scripts/build_tx_city_councils.py, which fails when a name is no longer on the page it cites (tx/data/app/tx-city-councils.json, 864 seats read 2026-11-29; the pages of 24 cities refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 45 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap tx-municipal-officeholders.",
         "applies": "Texas — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 12,
+      "rank_note": "the council districts of 45 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city",
+      "source": {
+        "answers": "The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "Each city's own map of its council districts, from its ArcGIS Online organisation or its own map server (Dallas County's for Duncanville, Farmers Branch, Irving and Lancaster, Bell County's for Temple), read 2026-11-29: 267 districts in Arlington, Austin, Balch Springs, Baytown, Beaumont, Bryan, Cibolo, Corpus Christi, Dallas, Duncanville, El Paso, Farmers Branch, Fort Worth, Galveston, Garland, Georgetown, Grand Prairie, Greenville, Harlingen, Houston, Irving, Kyle, La Porte, Lancaster, Laredo, Lubbock, McKinney, Midland, Nacogdoches, New Braunfels, Odessa, Port Arthur, Rosenberg, San Angelo, San Antonio, Seguin, Socorro, Sugar Land, Temple, Texarkana, Texas City, The Colony, Tyler, Victoria and Weslaco; tx/scripts/build_tx_city_wards.py names each layer. The link is Houston's.",
+            "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0"
+          }
+        ],
+        "people": "The member each district elects, from the same roster the City card reads (tx/data/app/tx-city-councils.json), written down from each city's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+        "applies": "The 45 cities above. Alvin, Big Spring, Brownsville, Cleburne, Corsicana, Del Rio, Denton, Huntsville, Killeen, Little Elm, Longview, Lufkin, McAllen, Mesquite, Missouri City, Pasadena, Waco and Wichita Falls elect by district and publish no map this app can read; cities that tie a seat to a place or district and elect it citywide are not drawn, and the rest elect every member at large."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 13,
       "rank_note": "Tribal land — Texas has 6 pieces held by three nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines: the Alabama-Coushatta Reservation (18.521 km²) and the Alabama-Coushatta Off-Reservation Trust Land (18.307 km² in 8 parts), both in Polk County; the Kickapoo (TX) Reservation (1.557 km² in 2 parts) and Off-Reservation Trust Land (0.133 km²), both in Maverick County; and the Ysleta del Sur Pueblo (0.299 km² in 3 parts) and the Ysleta del Sur Off-Reservation Trust Land (12.760 km² in 17 parts), both in El Paso County. Ranked after municipalities and before the point layers, as Louisiana's and Mississippi's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Texas has 6 such areas, held by the Alabama-Coushatta Tribe of Texas, the Kickapoo Traditional Tribe of Texas and the Ysleta del Sur Pueblo.",
@@ -363,7 +417,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 14,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -381,7 +435,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 15,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -399,7 +453,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 16,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -414,7 +468,7 @@
       }
     }
   ],
-  "min_register_layer": 8,
+  "min_register_layer": 10,
   "anchor_point": {
     "lat": 30.27467,
     "lng": -97.74035,
@@ -436,6 +490,10 @@
     {
       "layer": "tx-house",
       "expected": "49"
+    },
+    {
+      "layer": "tx-court-of-appeals",
+      "expected": "3rd Court of Appeals District"
     }
   ],
   "negative_point": {
@@ -490,6 +548,18 @@
         "min_features": 6,
         "max_features": 6,
         "note": "Texas's tribal land (scripts/build_tribal_areas.py) — three reservations and three pieces of off-reservation trust land, held by three nations. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound."
+      },
+      {
+        "file": "tx-judicial-districts.json",
+        "min_features": 15,
+        "max_features": 15,
+        "note": "The 15 pieces of the courts of appeals districts, each the counties the same courts share, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in tx/data/source/courts/tx-courts.txt."
+      },
+      {
+        "file": "tx-city-wards.json",
+        "min_features": 267,
+        "max_features": 267,
+        "note": "The council districts of 45 cities (267 in all, Victoria's two super districts among them), pre-built by tx/scripts/build_tx_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -519,6 +589,11 @@
         "note": "The four commissioners of each county read so far, keyed by county GEOID, from each county's own website, largest county first (tx/scripts/build_tx_county_commissioners.py, read weekly by update-tx-county-commissioners.yml). Each record names its source page and the date its four names were first read in that form; a county whose page cannot be read keeps its last record. Counties not read are not in the file."
       },
       {
+        "file": "tx-city-councils.json",
+        "min_keys": 119,
+        "note": "The mayor and council or commission of each of Texas's 119 cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the 24 hand-read cities by tx/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
         "file": "tribal-councils.json",
         "min_keys": 3,
         "note": "The councils of Texas's three nations, each from its own page (the Alabama-Coushatta, the Kickapoo Traditional Tribe of Texas and the Ysleta del Sur Pueblo), keyed by the Census AIANNH code of their land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first."
@@ -532,11 +607,16 @@
         "file": "statewide-officials.json",
         "min_keys": 5,
         "note": "The officers Texas elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from tx/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change."
+      },
+      {
+        "file": "tx-district-judges.json",
+        "min_keys": 15,
+        "note": "The chief justice and justices of each of the 15 courts of appeals, keyed by court (the 15th's district is the whole state), 82 read 2026-11-28 from each court's own justices page into tx/data/source/courts/tx-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-tx-shell-v4",
+    "cache_name": "districtry-tx-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

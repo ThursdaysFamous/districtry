@@ -51,6 +51,8 @@ const GEOMETRY_URLS = [
   "./data/app/ks-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/ks-judicial-districts.json",
+  "./data/app/ks-city-wards.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -63,6 +65,8 @@ const ROSTER_URLS = [
   "./data/app/coverage-gaps.json",
   "./data/app/tribal-councils.json",
   "./data/app/statewide-officials.json",
+  "./data/app/ks-district-judges.json",
+  "./data/app/ks-city-councils.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

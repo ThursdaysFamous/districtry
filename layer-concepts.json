@@ -79,19 +79,20 @@
     },
     "supreme-court-district": {
       "il": "il-supreme-court", "ky": "ky-supreme-court", "ms": "ms-supreme-court",
-      "la": "la-supreme-court"
+      "la": "la-supreme-court", "md": "md-appellate-circuit"
     },
     "appellate-court-district": {
       "wi": "wi-court-of-appeals", "mi": "mi-court-of-appeals", "ky": "ky-court-of-appeals",
       "in": "in-court-of-appeals", "ar": "ar-court-of-appeals", "ms": "ms-court-of-appeals",
-      "la": "la-court-of-appeal"
+      "la": "la-court-of-appeal", "oh": "oh-court-of-appeals", "tx": "tx-court-of-appeals"
     },
     "trial-court-district": {
       "ny": "judicial-district", "wi": "wi-circuit-court", "ia": "ia-judicial-district",
       "mi": "mi-circuit-court", "mn": "mn-judicial-district", "ky": "ky-circuit-court",
       "ok": "ok-judicial-district", "sc": "sc-circuit-court", "tn": "tn-judicial-district",
       "ar": "ar-circuit-court", "ms": "ms-circuit-court", "nc": "nc-superior-court",
-      "la": "la-district-court", "ga": "ga-superior-court"
+      "la": "la-district-court", "ga": "ga-superior-court", "ks": "ks-judicial-district",
+      "ne": "ne-judicial-district", "nd": "nd-judicial-district", "sd": "sd-judicial-circuit", "co": "co-judicial-district", "id": "id-judicial-district", "ut": "ut-judicial-district", "wy": "wy-judicial-district", "or": "or-judicial-district", "nm": "nm-judicial-district", "mt": "mt-judicial-district", "wa": "wa-superior-court", "pa": "pa-judicial-district", "wv": "wv-judicial-circuit", "al": "al-judicial-circuit", "nv": "nv-judicial-district", "fl": "fl-judicial-circuit", "mo": "mo-judicial-circuit"
     },
     "limited-trial-court-district": { "ky": "ky-district-court", "nc": "nc-district-court" },
     "county": {
@@ -108,7 +109,13 @@
       "il": "township", "ny": "municipality", "wi": "county-subdivision", "ia": "county-subdivision",
       "mi": "county-subdivision", "mn": "county-subdivision", "in": "county-subdivision", "nc": "county-subdivision",
       "ky": "county-subdivision", "ok": "county-subdivision", "sc": "county-subdivision", "tn": "county-subdivision",
-      "ar": "county-subdivision", "mo": "county-subdivision", "va": "county-subdivision", "wv": "county-subdivision", "ga": "county-subdivision"
+      "ar": "county-subdivision", "mo": "county-subdivision", "va": "county-subdivision", "wv": "county-subdivision", "ga": "county-subdivision",
+      "oh": "county-subdivision", "ks": "county-subdivision", "ne": "county-subdivision", "sd": "county-subdivision",
+      "nd": "county-subdivision",
+      "ak": "county-subdivision", "al": "county-subdivision", "az": "county-subdivision", "co": "county-subdivision", "de": "county-subdivision",
+      "fl": "county-subdivision", "hi": "county-subdivision", "id": "county-subdivision", "md": "county-subdivision", "mt": "county-subdivision",
+      "nm": "county-subdivision", "nv": "county-subdivision", "or": "county-subdivision", "tx": "county-subdivision", "ut": "county-subdivision",
+      "wa": "county-subdivision", "wy": "county-subdivision"
     },
     "municipality": {
       "il": "municipality", "ny": ["municipality", "village"], "wi": "municipality", "ia": "municipality",
@@ -119,13 +126,18 @@
       "il": "ward", "ny": "council", "ca": "supervisor-district", "wi": "aldermanic-district",
       "ia": "city-ward", "mi": "city-ward", "mn": "city-ward", "ky": "fiscal-court", "nc": "city-ward",
       "ok": "city-ward", "sc": "city-ward", "tn": "city-ward", "ar": "city-ward", "ms": "city-ward",
-      "la": "city-ward", "in": "city-ward", "va": "supervisor-district", "wv": "city-ward"
+      "la": "city-ward", "in": "city-ward", "va": "supervisor-district", "wv": "city-ward",
+      "ks": "city-ward", "ne": "city-ward", "nd": "city-ward", "sd": "city-ward",
+      "ak": "city-ward", "vt": "city-ward", "me": "city-ward", "wy": "city-ward",
+      "mt": "city-ward", "nv": "city-ward", "nm": "city-ward", "md": "city-ward", "id": "city-ward", "al": "city-ward",
+      "mo": "city-ward", "co": "city-ward", "ut": "city-ward", "wa": "city-ward", "az": "city-ward", "fl": "city-ward", "tx": "city-ward"
     },
     "voting-precinct": {
       "il": ["ward-precinct", "county-precinct"], "ny": "election-district", "ca": "election-precinct",
       "wi": "ward", "ia": "precinct", "mi": "precinct", "mn": "voting-precinct", "ky": "voting-precinct",
       "in": "voting-precinct", "nc": "voting-precinct", "sc": "voting-precinct", "tn": "voting-precinct",
-      "ar": "voting-precinct", "la": "voting-precinct", "va": "voting-precinct", "ga": "voting-precinct"
+      "ar": "voting-precinct", "la": "voting-precinct", "va": "voting-precinct", "ga": "voting-precinct",
+      "ut": "voting-precinct", "md": "voting-precinct", "mo": "voting-precinct", "al": "voting-precinct", "wy": "voting-precinct", "or": "voting-precinct", "pa": "voting-precinct", "co": "voting-precinct", "fl": "voting-precinct", "id": "voting-precinct", "nv": "voting-precinct", "az": "voting-precinct", "ak": "voting-precinct", "wa": "voting-precinct", "nm": "voting-precinct", "mt": "voting-precinct", "vt": "voting-precinct", "me": "voting-precinct"
     },
     "election-results": { "il": "election-results", "ca": "election-results", "mn": "election-results", "nc": "election-results", "ny": "election-results", "va": "election-results" },
     "early-voting": { "il": "early-voting", "ny": "early-voting", "ca": "early-voting" },
@@ -168,7 +180,7 @@
     "police-beat": { "il": "police-beat", "ny": "police-sector", "wi": "mpd-squad-area" },
     "fire-district": { "il": "fire-district", "ny": "fire-district", "wi": "fire-service", "ar": "fire-district" },
     "library-district": { "il": "library-district", "ny": "library-district" },
-    "conservation-district": { "ok": "conservation-district", "mn": "conservation-district" },
+    "conservation-district": { "ok": "conservation-district", "mn": "conservation-district", "mt": "conservation-district", "nm": "conservation-district" },
     "police-station": {
       "il": "police-station", "ny": "police-station", "ca": "police-station", "wi": "police-station",
       "ia": "police-station", "mi": "police-station", "mn": "police-station", "in": "police-station",

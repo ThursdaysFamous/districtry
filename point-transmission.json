@@ -11,6 +11,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -25,7 +26,9 @@
       "layer_ids": [
         "ak-house",
         "ak-senate",
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -33,6 +36,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -40,6 +44,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -53,8 +58,11 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "al-house",
+        "al-judicial-circuit",
         "al-senate",
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -62,6 +70,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -105,6 +114,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-secondary",
@@ -121,7 +131,9 @@
       "layer_ids": [
         "az-house",
         "az-senate",
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -131,6 +143,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -185,6 +198,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -197,9 +211,12 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "co-house",
+        "co-judicial-district",
         "co-senate",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -207,6 +224,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -247,6 +265,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -260,6 +279,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-subdivision",
         "de-house",
         "de-senate",
         "fire-station",
@@ -275,6 +295,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -287,9 +308,12 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "fl-house",
+        "fl-judicial-circuit",
         "fl-senate",
         "municipality",
         "police-station",
@@ -297,6 +321,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -339,6 +364,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "school-district-unified",
         "zip-code"
       ],
@@ -351,6 +377,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-subdivision",
         "fire-station",
         "hi-house",
         "hi-senate",
@@ -404,6 +431,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -416,9 +444,12 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "id-house",
+        "id-judicial-district",
         "id-senate",
         "municipality",
         "police-station",
@@ -426,6 +457,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -553,6 +585,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -565,9 +598,12 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "ks-house",
+        "ks-judicial-district",
         "ks-senate",
         "municipality",
         "police-station",
@@ -685,6 +721,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -697,8 +734,11 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
+        "md-appellate-circuit",
         "md-house",
         "md-senate",
         "municipality",
@@ -706,6 +746,7 @@
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -727,6 +768,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "me-house",
@@ -739,6 +781,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -842,11 +885,13 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-commissioner",
         "county-subdivision",
         "fire-station",
         "mo-house",
+        "mo-judicial-circuit",
         "mo-senate",
         "municipality",
         "police-station",
@@ -854,6 +899,7 @@
         "school-district-elementary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -896,6 +942,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-secondary",
@@ -910,9 +957,13 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
+        "conservation-district",
         "county",
+        "county-subdivision",
         "fire-station",
         "mt-house",
+        "mt-judicial-district",
         "mt-senate",
         "municipality",
         "police-station",
@@ -922,6 +973,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -966,6 +1018,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-unified",
@@ -979,10 +1032,13 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "nd-house",
+        "nd-judicial-district",
         "nd-senate",
         "police-station",
         "post-office",
@@ -997,6 +1053,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1009,9 +1066,12 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
+        "ne-judicial-district",
         "ne-legislature",
         "police-station",
         "post-office",
@@ -1089,6 +1149,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1101,16 +1162,22 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
+        "conservation-district",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "nm-house",
+        "nm-judicial-district",
         "nm-senate",
         "police-station",
         "post-office",
         "school-district-unified",
+        "special-district",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1118,6 +1185,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1130,16 +1198,20 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "nv-assembly",
+        "nv-judicial-district",
         "nv-senate",
         "police-station",
         "post-office",
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1210,6 +1282,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1223,8 +1296,10 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
+        "oh-court-of-appeals",
         "oh-house",
         "oh-senate",
         "police-station",
@@ -1275,6 +1350,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-secondary",
@@ -1290,9 +1366,11 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "or-house",
+        "or-judicial-district",
         "or-senate",
         "police-station",
         "post-office",
@@ -1301,6 +1379,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1324,11 +1403,13 @@
         "fire-station",
         "municipality",
         "pa-house",
+        "pa-judicial-district",
         "pa-senate",
         "police-station",
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1405,6 +1486,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1417,13 +1499,16 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
         "post-office",
         "school-district-unified",
         "sd-house",
+        "sd-judicial-circuit",
         "sd-senate",
         "tribal-government",
         "us-house",
@@ -1474,6 +1559,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-secondary",
@@ -1488,7 +1574,9 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -1497,6 +1585,7 @@
         "school-district-secondary",
         "school-district-unified",
         "tribal-government",
+        "tx-court-of-appeals",
         "tx-house",
         "tx-senate",
         "us-house",
@@ -1507,6 +1596,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1519,7 +1609,9 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -1528,7 +1620,9 @@
         "tribal-government",
         "us-house",
         "ut-house",
+        "ut-judicial-district",
         "ut-senate",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1586,6 +1680,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "municipality",
@@ -1595,6 +1690,7 @@
         "school-district-secondary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "vt-house",
         "vt-senate",
         "zip-code"
@@ -1604,6 +1700,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-unified",
         "zip-code"
@@ -1616,7 +1713,9 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -1624,8 +1723,10 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "wa-house",
         "wa-senate",
+        "wa-superior-court",
         "zip-code"
       ]
     },
@@ -1710,6 +1811,7 @@
         "school-district-unified",
         "us-house",
         "wv-house",
+        "wv-judicial-circuit",
         "wv-senate",
         "zip-code"
       ]
@@ -1718,6 +1820,7 @@
       "layers_sending_point": 0,
       "layers": [],
       "layers_holding_hook_but_silent": [
+        "county-subdivision",
         "municipality",
         "school-district-elementary",
         "school-district-unified",
@@ -1731,7 +1834,9 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
+        "county-subdivision",
         "fire-station",
         "municipality",
         "police-station",
@@ -1740,7 +1845,9 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "wy-house",
+        "wy-judicial-district",
         "wy-senate",
         "zip-code"
       ]

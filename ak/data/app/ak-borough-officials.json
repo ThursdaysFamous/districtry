@@ -1,0 +1,311 @@
+{
+ "02013": {
+  "borough": "Aleutians East Borough",
+  "mayorNote": "The borough's page still shows the mayor elected in October 2023 to a term ending in 2026, and does not show who was elected in October 2026.",
+  "members": [
+   "Paul Gronholdt",
+   "Glen Gardner Jr",
+   "Jim R Smith Sr",
+   "Josephine Shangin",
+   "Harlen Newman",
+   "Chris Babcock",
+   "Brenda Wilson"
+  ],
+  "read": "2026-11-28",
+  "seats": 7,
+  "sourceUrl": "https://www.aleutianseast.org/borough-mayor-and-assembly-members/"
+ },
+ "02020": {
+  "borough": "Anchorage Municipality",
+  "mayor": "Suzanne LaFrance",
+  "members": [
+   "Sydney Scout",
+   "Daniel Volland",
+   "Jared Goecker",
+   "Donald Handeland",
+   "Anna Brawley",
+   "Kameron Perez-Verdia",
+   "Erin Baldwin Day",
+   "Janice Park",
+   "George Martinez",
+   "Yarrow Silvers",
+   "Zac Johnson",
+   "Keith McCormick"
+  ],
+  "read": "2026-11-28",
+  "seats": 12,
+  "sourceUrl": "https://www.muni.org/departments/assembly/members_leadership/assembly_members.php"
+ },
+ "02060": {
+  "borough": "Bristol Bay Borough",
+  "fromResults": "The mayor and one member are named from the borough's official results of the October 2026 election, since its assembly page still shows the terms that ended then.",
+  "mayor": "Russell Phelps",
+  "members": [
+   "Mason King",
+   "Jenny Shryock",
+   "Lisa Anderson",
+   "Michael Peters",
+   "Robert Babiak Jr."
+  ],
+  "read": "2026-11-28",
+  "seats": 5,
+  "sourceUrl": "https://www.bristolbayboroughak.us/government/borough_assembly.php"
+ },
+ "02068": {
+  "borough": "Denali Borough",
+  "mayor": "Chris Noel",
+  "members": [
+   "David Alexander",
+   "Jeremy Stanfield",
+   "Walter Warner",
+   "Jared Zimmerman",
+   "Mark Johnson"
+  ],
+  "read": "2026-11-28",
+  "seats": 7,
+  "sourceUrl": "https://www.denaliborough.org/assembly_officials",
+  "unnamedNote": "The borough's page still shows two members whose terms ended in November 2026, when those seats were on the ballot."
+ },
+ "02090": {
+  "borough": "Fairbanks North Star Borough",
+  "mayor": "Grier Hopkins",
+  "members": [
+   "David Guttenberg",
+   "Brett Rotermund",
+   "Garrett Armstrong",
+   "Alexis Howell",
+   "Nick LaJiness",
+   "Tammie Wilson",
+   "Kristan Kelly",
+   "Scott Crass",
+   "Patrick Roach"
+  ],
+  "read": "2026-11-28",
+  "seats": 9,
+  "sourceUrl": "https://www.fnsb.gov/171/Borough-Assembly"
+ },
+ "02100": {
+  "borough": "Haines Borough",
+  "mayor": "Douglas Olerud",
+  "members": [
+   "Anne Marie Palmieri",
+   "Gabe Thomas",
+   "Beau Bradley",
+   "Cheryl Stickler",
+   "Eben Sargent",
+   "Mark Smith"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": 6,
+  "sourceUrl": "https://www.hainesalaska.gov/boroughassembly/page/borough-assembly-contact-info"
+ },
+ "02110": {
+  "borough": "Juneau City and Borough",
+  "mayor": "Beth Weldon",
+  "members": [
+   "Ella Adkison",
+   "Paul Roy Kelly",
+   "Mila Cosgrove",
+   "Greg Smith",
+   "Neil Steininger",
+   "Nano Brooks",
+   "Maureen Hall",
+   "Joyce Niven"
+  ],
+  "read": "2026-11-28",
+  "seats": 8,
+  "sourceUrl": "https://juneau.org/assembly/assembly-members"
+ },
+ "02122": {
+  "borough": "Kenai Peninsula Borough",
+  "mayorNote": "The borough's mayor page still describes the mayor whose term ended at the October 2026 election, and the borough's results are in a part of its site that asks automated readers to stay out.",
+  "members": [
+   "Lisa McDonald",
+   "Ryan Tunseth",
+   "Lenora (Len) Niesen",
+   "Sargeant (Sarge) Truesdell",
+   "Dale Eicher",
+   "Cindy Ecklund",
+   "Nate Berga",
+   "Theo Noomah",
+   "Willy Dunne"
+  ],
+  "read": "2026-11-28",
+  "seats": 9,
+  "sourceUrl": "https://www.kpb.us/local-governance-and-permitting/leadership-governance/assembly/assembly-overview"
+ },
+ "02130": {
+  "borough": "Ketchikan Gateway Borough",
+  "mayor": "Austin Otos",
+  "members": [
+   "Dan Ortiz",
+   "Bridget Mattson",
+   "Rodney Dial",
+   "Sharli Arntzen",
+   "Jaimie Palmer",
+   "Kathy Bolling",
+   "Glen Thompson"
+  ],
+  "read": "2026-11-28",
+  "seats": 7,
+  "sourceUrl": "https://www.kgbak.us/173/Mayor-and-Assembly"
+ },
+ "02150": {
+  "borough": "Kodiak Island Borough",
+  "mayor": "Jared Griffin",
+  "members": [
+   "Jeremiah Gardner",
+   "Mark Anthony G. Vizcocho",
+   "Scott Arndt",
+   "Alexander Sweeney",
+   "Jeffery Woods",
+   "Scott Smiley"
+  ],
+  "read": "2026-11-28",
+  "seats": 7,
+  "sourceUrl": "https://www.kodiakak.us/92/Borough-Assembly",
+  "vacant": 1
+ },
+ "02164": {
+  "borough": "Lake and Peninsula Borough",
+  "mayor": "Glen Alsworth Sr.",
+  "members": [
+   "Dannica Anderson",
+   "Scott Anderson",
+   "Michelle Ravenmoon",
+   "Christina Salmon"
+  ],
+  "read": "2026-11-28",
+  "seats": 6,
+  "sourceUrl": "https://lakeandpen.com/assembly",
+  "unnamedNote": "The borough's page still shows two members whose terms end on 30 November 2026, and the results for those seats are in a part of its site that asks automated readers to stay out."
+ },
+ "02170": {
+  "borough": "Matanuska-Susitna Borough",
+  "mayor": "Edna DeVries",
+  "members": [
+   "Tom Bergey",
+   "Philip Licht",
+   "Dee McKee",
+   "Maxwell Sumner",
+   "Bill Gamble",
+   "Dmitri Fonov",
+   "Ron Bernier"
+  ],
+  "read": "2026-11-28",
+  "seats": 7,
+  "sourceUrl": "https://matsu.gov/assembly"
+ },
+ "02185": {
+  "borough": "North Slope Borough",
+  "mayorNote": "The borough's page still shows the mayor's 2023 to 2026 term, and does not show who was elected in October 2026.",
+  "members": [
+   "Crawford A. Patkotak",
+   "Trina Paul",
+   "Avaiyak Burnell",
+   "Frederick F. Brower",
+   "Thomas Napageak, Jr.",
+   "Robin J. Kaleak"
+  ],
+  "read": "2026-11-28",
+  "seats": 11,
+  "sourceUrl": "https://www.north-slope.org/departments/assembly-clerk/assembly-members/",
+  "unnamedNote": "The borough's page still shows five members whose terms ended at the October 2026 election."
+ },
+ "02188": {
+  "borough": "Northwest Arctic Borough",
+  "mayor": "Dickie Moto",
+  "members": [
+   "Austin Swan, Sr.",
+   "Billy Lee",
+   "Carl Weisner",
+   "Craig McConnell",
+   "Cyrus Harris",
+   "Elmer Armstrong Jr.",
+   "Nathan Hadley, Jr.",
+   "Raven Sheldon",
+   "Reid Magdanz",
+   "Teressa Cyrus",
+   "Walter Sampson"
+  ],
+  "read": "2026-11-28",
+  "seats": 11,
+  "sourceUrl": "https://www.nwabor.org/government/members/"
+ },
+ "02195": {
+  "borough": "Petersburg Borough",
+  "mayor": "Bob Lynn",
+  "members": [
+   "Bob Martin",
+   "Donna Marsh",
+   "James Valentine",
+   "Jeff Meucci",
+   "Jeigh Stanton Gregor",
+   "Scott Newman"
+  ],
+  "read": "2026-11-28",
+  "seats": 6,
+  "sourceUrl": "https://www.petersburgak.gov/bc-borough"
+ },
+ "02220": {
+  "borough": "Sitka City and Borough",
+  "mayor": "Kevin Mosher",
+  "members": [
+   "JJ Carlson",
+   "Katie Riley",
+   "Thor Christianson",
+   "Sherri Blankenship",
+   "Scott Saline",
+   "Darrell Windsor"
+  ],
+  "read": "2026-11-28",
+  "seats": 6,
+  "sourceUrl": "https://www.cityofsitka.com/Government/Assembly/Assembly-Members"
+ },
+ "02230": {
+  "borough": "Skagway Municipality",
+  "mayor": "Orion Hanson",
+  "members": [
+   "Deb Potter",
+   "Dan Henry",
+   "KayLynn Howard",
+   "Jonathon Hillis",
+   "Jay Burnham",
+   "Charity Pomeroy"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": 6,
+  "sourceUrl": "https://www.skagway.org/bc-ba"
+ },
+ "02275": {
+  "borough": "Wrangell City and Borough",
+  "mayor": "Patricia Gilbert",
+  "members": [
+   "David Powell",
+   "Bob Dalrymple",
+   "Jim DeBord",
+   "John Yeager",
+   "S. R. Privett III",
+   "Daniel Powers"
+  ],
+  "read": "2026-11-28",
+  "seats": 6,
+  "sourceUrl": "https://www.wrangell.com/assembly"
+ },
+ "02282": {
+  "borough": "Yakutat City and Borough",
+  "mayorNote": "The borough's website has not posted the results of the October 2026 election, when the mayor's two-year term was on the ballot.",
+  "members": [
+   "Brittany King",
+   "Steven Kaufman",
+   "Stephen Burris"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": 6,
+  "sourceUrl": "https://www.yakutatak.us/borough-assembly",
+  "unnamedNote": "The borough's website has not posted the results of the October 2026 election, so only the three members it shows elected in October 2025 to two-year terms are named."
+ }
+}
