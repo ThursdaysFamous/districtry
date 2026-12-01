@@ -461,6 +461,17 @@
   "spreadPct": 0.1,
   "unplaced2020": 0
  },
+ "29207": {
+  "county": "Stoddard County",
+  "people2020": {
+   "First District": 13412,
+   "Second District": 15260
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 12.9,
+  "unplaced2020": 0
+ },
  "29217": {
   "county": "Vernon County",
   "people2020": {

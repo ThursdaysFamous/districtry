@@ -65,8 +65,10 @@ election site posts, read 2026-12-01, township maps coloured by district
 whose line runs along township lines but through Sedalia township, which it
 splits by the city's ward precincts, drawn the same way. And Johnson's
 Elections Office e-mailed, the same day, a scanned map whose line runs the
-same way through Warrensburg township, drawn from its 2020 precincts.
-Those 45 are SOURCES below. The other 69 counties and the City of St. Louis are not
+same way through Warrensburg township, drawn from its 2020 precincts. And
+Stoddard's clerk's office listed, the same day, the whole townships in each
+district.
+Those 46 are SOURCES below. The other 68 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -383,6 +385,23 @@ SOURCES = {
                 "Western District": ["Warrensburg Northwest",
                                      "Warrensburg Southwest"]}},
             "sent": "2026-12-01"},
+    # Stoddard's clerk's office (Courtney Aslin, Election Supervisor) answered
+    # the follow-up letter on 2026-12-01 that the county keeps no district map
+    # because "the associate commissioner boundaries are determined by the
+    # township boundaries", and listed them: District I is Castor, Duck Creek,
+    # New Lisbon, Pike and Richland townships, District II Liberty and Elk,
+    # each with the special road districts inside it. The roster prints First
+    # and Second District. She sent the county 911 office's 2026 township and
+    # special road district map (kept out of this repository; SHA-256
+    # 4537925265a2a52d533b6652b34fc8680aa68e881a9822ccc61e56f5ec6eccd2). Lined
+    # up with TIGER's county outline (median 50 m off), each township's colour
+    # falls at least 99.8% inside TIGER's township of that name, and each road
+    # district inside one township: Bluff in Castor, Crowder Zeta in Pike,
+    # Dudley in Duck Creek, Essex and Gray Ridge in Richland, Lavalle in Elk.
+    "207": {"townships": {
+                "First District": ["Castor", "Duck Creek", "New Lisbon", "Pike", "Richland"],
+                "Second District": ["Elk", "Liberty"]},
+            "listed": "2026-12-01"},
     # Wayne's clerk's office answered on 2026-10-26 with a map of the county's
     # ten townships (a 2014 Mapping Solutions plat page, kept out of this
     # repository because it is that firm's work; SHA-256 5e415b83d49c7409ba
