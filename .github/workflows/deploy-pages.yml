@@ -339,6 +339,18 @@ jobs:
       # third change. Rosters and election results stay with the pages,
       # because a page and the roster it prints are published together here
       # and could not be on two hosts.
+      # THE FREE DOWNLOADS (Adam, 2026-12-01: "2 downloads", "6 leave out",
+      # "7 map only"). One zip per live state of the boundary files its app
+      # reads, less the files data/licence-register.json says may not be
+      # passed on, written to _site/downloads/ from the assembled tree so a
+      # dark instance is never in one. The step below copies the zips to the
+      # files host with everything else; the step after it leaves them out of
+      # GitHub Pages and keeps downloads/index.json, which data.html reads.
+      # Every zip entry carries a fixed date, so an unchanged state gives the
+      # same bytes and the copy uploads nothing for it.
+      - name: Build the free per-state downloads
+        run: python3 scripts/build_downloads.py --tree _site
+
       - name: Copy tile archives, population files and boundary files to Cloudflare R2
         if: github.ref == 'refs/heads/main'
         timeout-minutes: 15
