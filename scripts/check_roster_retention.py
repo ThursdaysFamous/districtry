@@ -172,6 +172,16 @@ ACCEPTED_DROPS = {
         "Linn withheld 2026-10-01 -- its own district numbering has not been "
         "measured against this layer's (3 district(s) at the base); its "
         "supervisors still appear on the County card",
+    # Roscommon's board page (roscommoncounty.net/202/Board-of-Commissioners),
+    # read 2026-12-01 through the scraper's own robots gate, lists its five
+    # commissioners as plain text with NO mailto and no address anywhere in
+    # its HTML; on 2026-10-17 it carried four. The county stopped printing
+    # them; nothing failed to fetch.
+    "mi/data/app/mi-commissioner-members.json:143:email":
+        "2026-12-01 -- Roscommon's own board page now names its five "
+        "commissioners with no e-mail address (0 of 5, was 4 of 5 on "
+        "2026-10-17); names and the two officer roles still ship",
+
     # MOVED, NOT DROPPED, 2026-09-24. These four Michigan counties left
     # mi-commissioner-returns.json because they arrived in
     # mi-commissioner-members.json, which is a BETTER source for the same

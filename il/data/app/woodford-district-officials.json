@@ -4,17 +4,18 @@
       "board": [
         {
           "email": "donr19@aol.com",
-          "name": "Donald Rients",
+          "name": "Donald Reints",
           "phone": "(309) 394-2610",
           "role": "President"
         }
       ],
       "comptrollerCode": "102/010/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
-          "email": "murphy_paul_r@cat.com",
+          "email": "pmurphy60a@yahoo.com",
           "name": "Paul Murphy",
+          "phone": "(309) 264-0001",
           "role": "Treas./Admin."
         }
       ],
@@ -196,7 +197,7 @@
     },
     "El Paso District Library": {
       "comptrollerCode": "102/015/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
           "name": "Carla Skare",
@@ -252,7 +253,7 @@
         }
       ],
       "comptrollerCode": "102/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "library",
       "office": {
         "address": "202 S Main",
@@ -339,7 +340,7 @@
         }
       ],
       "comptrollerCode": "064/100/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "McLean",
       "kind": "fire",
       "office": {}
@@ -584,7 +585,7 @@
       "office": {}
     }
   },
-  "generated": "2026-11-24T05:42:27Z",
+  "generated": "2026-12-01T10:18:41Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
