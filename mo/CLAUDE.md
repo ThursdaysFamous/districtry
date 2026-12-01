@@ -139,8 +139,8 @@ by its 2020 precincts (the map leaves the city uncoloured, so inside Warrensburg
 follows north and south of the city), and Stoddard, from its clerk's list of the whole townships in each district
 (each with the special road districts inside it), drawn from TIGER's townships, and Newton, from its clerk's list
 of the voting precincts in each district, drawn from the Census Bureau's 2020 voting districts alone, which match
-the list's 23 precincts name for name (a handwritten note on the list about Crowder precinct is not drawn until the
-clerk says what it means; Crowder is drawn whole in the Second District, as typed), and Dallas, from the county's
+the list's 23 precincts name for name (a handwritten note on the list is about the Crowder College trustee
+districts, the clerk wrote, not the commission districts; Crowder precinct is drawn whole in the Second District), and Dallas, from the county's
 list of the precincts in each district, drawn the same way, which the county wrote is slightly different from its own
 line, so its card says the line is approximate, and Caldwell, from the two-colour township map its clerk e-mailed on
 2026-11-19 (its western half is the Western District), drawn from TIGER's townships, and Lafayette, from the Commissioner

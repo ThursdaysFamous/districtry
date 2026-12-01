@@ -425,12 +425,11 @@ SOURCES = {
     # are drawn from the precincts alone. Each district is one piece. The
     # roster prints First and Second District.
     # A handwritten note on the page reads "Crowder District / #2 - everything
-    # except / #1 - Stella, Fairview". It is NOT drawn, and what it means is
-    # not settled: Crowder precinct touches District #1 nowhere (its only
-    # border with a District #1 precinct, Granby, is a single corner), and
-    # Stella and Fairview are typed under District #2. So Crowder is drawn
-    # whole in the Second District, as typed, until the clerk says what the
-    # note means.
+    # except / #1 - Stella, Fairview". The clerk wrote on 2026-12-01 that it
+    # "pertains to precincts that are in Crowder College Board of Trustees"
+    # and has nothing to do with the commission districts, so it is not
+    # drawn, and Crowder precinct is drawn whole in the Second District, as
+    # typed.
     # Dallas's county office answered the follow-up letter on 2026-12-01 that
     # the county has no map of the line, and listed the precincts of each
     # commissioner: North is Lincoln, Sherman, Grant, Miller, Jasper and North
