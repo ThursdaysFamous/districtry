@@ -63,8 +63,10 @@ Saline's from TIGER's townships and, inside Trenton township, the 2020
 voting districts of the city's four wards. And Pettis's clerk's own
 election site posts, read 2026-12-01, township maps coloured by district
 whose line runs along township lines but through Sedalia township, which it
-splits by the city's ward precincts, drawn the same way.
-Those 44 are SOURCES below. The other 70 counties and the City of St. Louis are not
+splits by the city's ward precincts, drawn the same way. And Johnson's
+Elections Office e-mailed, the same day, a scanned map whose line runs the
+same way through Warrensburg township, drawn from its 2020 precincts.
+Those 45 are SOURCES below. The other 69 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -355,6 +357,32 @@ SOURCES = {
                                      "4th Ward 2nd Precinct", "4th Ward 3rd Precinct",
                                      "Sedalia West"]}},
             "map": "https://pettisclerk.gov/county-city-map"},
+    # Johnson's Elections Office (Jennifer Pyle) e-mailed, on 2026-12-01 after
+    # the follow-up letter, a scanned county map shading the Western District
+    # purple and labelling the rest East (kept out of this repository; SHA-256
+    # caafc4276794db5fc53e10cb809075d658ac6e53f525a2c9ed46a66dbf9ade05). The
+    # map's frame cuts off the county's edges, so it was lined up with TIGER
+    # by fitting its purple edge to the line below (scan vs that line: 98.6% of
+    # purple and 98.3% of the rest on their side, the misses in strips along
+    # the edge where the scan is stretched). The line runs along township
+    # lines but through Warrensburg township, where it follows the Census's
+    # 2020 precinct line between Warrensburg Northwest and Southwest (West) and
+    # Northeast and Southeast No. 1 and 2 (East) north and south of the city.
+    # The map leaves the city itself uncoloured, so inside Warrensburg the line
+    # is that precinct line, not read off the map. Warrensburg may have
+    # redrawn its precincts since 2020, which this does not see.
+    "101": {"townships": {
+                "Eastern District": ["Grover", "Hazel Hill", "Jefferson", "Montserrat",
+                                     "Post Oak", "Simpson", "Washington"],
+                "Western District": ["Centerview", "Chilhowee", "Columbus", "Jackson",
+                                     "Kingsville", "Madison", "Rose Hill"]},
+            "precincts": {"Warrensburg": {
+                "Eastern District": ["Warrensburg Northeast",
+                                     "Warrensburg Southeast No. 1",
+                                     "Warrensburg Southeast No. 2"],
+                "Western District": ["Warrensburg Northwest",
+                                     "Warrensburg Southwest"]}},
+            "sent": "2026-12-01"},
     # Wayne's clerk's office answered on 2026-10-26 with a map of the county's
     # ten townships (a 2014 Mapping Solutions plat page, kept out of this
     # repository because it is that firm's work; SHA-256 5e415b83d49c7409ba

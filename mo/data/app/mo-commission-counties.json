@@ -219,6 +219,17 @@
   "spreadPct": 27.5,
   "unplaced2020": 0
  },
+ "29101": {
+  "county": "Johnson County",
+  "people2020": {
+   "Eastern District": 30572,
+   "Western District": 23441
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 26.4,
+  "unplaced2020": 0
+ },
  "29109": {
   "county": "Lawrence County",
   "people2020": {

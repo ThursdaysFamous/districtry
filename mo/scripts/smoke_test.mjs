@@ -153,6 +153,12 @@ const GRUNDY_POINT = "40.06156,-93.52863";
 // the 2020 3rd Ward 3rd Precinct there (control: the State Capitol answers
 // Jefferson township, Cole).
 const PETTIS_POINT = "38.69634,-93.20143";
+// The pole of inaccessibility of Johnson's Western District inside Warrensburg
+// township, as the shipped file draws it (shapely polylabel, 2026-12-01), west
+// of the city limits where the Elections Office's map shades it Western;
+// TIGERweb names Warrensburg township and the 2020 Warrensburg Southwest
+// precinct there (control: the State Capitol answers Jefferson township, Cole).
+const JOHNSON_POINT = "38.72367,-93.76878";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -1305,7 +1311,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);
@@ -1318,7 +1324,8 @@ try {
           ? text.includes("made of whole townships") &&
             text.includes(`map the county clerk's office sent to this app draws them, each made of whole townships, drawn here from the Census Bureau's township lines on ${longDate(p.sentOn)}`)
         : p.source === "townships" && p.byPrecinct
-          ? text.includes(`clerk's own posted township map draws them, read on ${longDate(p.read)}`) &&
+          ? (p.sentOn ? text.includes(`a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`)
+            : text.includes(`clerk's own posted township map draws them, read on ${longDate(p.read)}`)) &&
             text.includes("inside a township the map splits, its 2020 voting precinct lines") &&
             !text.includes("made of whole townships") && !text.includes("clerk pointed this app")
         : p.source === "townships"
