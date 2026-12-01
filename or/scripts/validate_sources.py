@@ -96,6 +96,102 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0",
+        "note": "Multnomah County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services1.arcgis.com/LX1Oq2Zzv8CmxRHo/arcgis/rest/services/ElectionGeography_public/FeatureServer/1",
+        "note": "Washington County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Voter_Precincts/FeatureServer/0",
+        "note": "Clackamas County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services3.arcgis.com/NbWCmkRTtvyr63CT/arcgis/rest/services/Election_Precinct__Public/FeatureServer/0",
+        "note": "The Lane Geographic Data Consortium's (Lane County's) own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/ElectionPrecincts/FeatureServer/0",
+        "note": "Marion County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://jcportal.jacksoncountyor.gov/server/rest/services/AdministrativeBoundary/Voting_Precincts/MapServer/0",
+        "note": "Jackson County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Voting_Precinct/FeatureServer/0",
+        "note": "Deschutes County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DCOR_Precinct_2021/FeatureServer/114",
+        "note": "Douglas County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Election_Precincts/FeatureServer/0",
+        "note": "Yamhill County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Precinct/FeatureServer/0",
+        "note": "Polk County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Precincts/FeatureServer/1",
+        "note": "Klamath County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services8.arcgis.com/l89P2qlKPxgrFDLw/arcgis/rest/services/Political_boundaries/FeatureServer/1",
+        "note": "Clatsop County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services3.arcgis.com/JnnlTIrcZLzs7d68/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Tillamook County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Precincts/FeatureServer/0",
+        "note": "Union County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://gis.crookcountyor.gov/server/rest/services/OpenData/Boundary_Group/MapServer/0",
+        "note": "Crook County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "or-precincts.json",
+        "source_url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Voting_Precincts_Configured/FeatureServer/0",
+        "note": "Hood River County's own precinct layer, one of the 16 county layers or/scripts/build_or_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -149,6 +245,18 @@ PROVENANCE = [
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 36 counties by or/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
+    },
+    {
+        "layer": "or-judicial-district",
+        "app_file": "or-judicial-districts.json",
+        "source_url": "https://www.oregonlegislature.gov/bills_laws/ors/ors003.html",
+        "note": "Oregon's 27 judicial districts, dissolved from the 36 counties by scripts/build_state_courts.py from ORS 3.012 (excerpt in or/data/source/courts/or-courts.txt, read 2026-11-27).",
+    },
+    {
+        "layer": "or-judicial-district",
+        "app_file": "or-district-judges.json",
+        "source_url": "https://www.courts.oregon.gov/courts/Pages/judges.aspx",
+        "note": "The circuit judges of each district, read from the Oregon Judicial Department's judges list by scripts/build_state_courts.py --fetch or, which stops unless each district's seats match ORS 3.012; a vacant seat is listed as vacant. The monthly re-read is a row in or/WATCH.md.",
     },
 ]
 

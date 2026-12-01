@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "32.37771,-86.30091"; // Alabama State Capitol, 600 Dexter Avenue, Montgomery, Montgomery County
-const OFFLINE = ["county", "us-house", "al-senate", "al-house"];
-const EXPECT_DISTRICT = { "county": "Montgomery County", "us-house": "2", "al-senate": "26", "al-house": "77" };
+const OFFLINE = ["county", "us-house", "al-senate", "al-house", "al-judicial-circuit"];
+const EXPECT_DISTRICT = { "county": "Montgomery County", "us-house": "2", "al-senate": "26", "al-house": "77", "al-judicial-circuit": "15th Judicial Circuit" };
 const NEGATIVE_POINT = "29.95000,-88.00000"; // The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alabama";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlabamaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inAlabama, so it hides in the Gulf; the
+// anchors declare no coverage() test and take the honest "no district here"
+// branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -839,19 +840,22 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0151000", NAME: "Montgomery city", BASENAME: "Montgomery", STATE: "01", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Montgomery\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Montgomery\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council Member, District 1/, /How the seats are elected/, /elected by District 1/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0143744", NAME: "Loachapoka town", BASENAME: "Loachapoka", STATE: "01", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Loachapoka\ town/, /Incorporated town — a general-purpose local government/, /Not named here/],
+        want: [/Loachapoka\ town/, /Incorporated town — a general-purpose local government/, /Not named here/,
+          /Alabama's 24\s+cities of 25,000 people or more/],
         reject: [/Incorporated city/]
       },
       {
@@ -865,7 +869,7 @@ try {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0199999", NAME: "Nowhere borough", BASENAME: "Nowhere", STATE: "01", LSADC: "21", FUNCSTAT: "A" },
-        want: [/Nowhere borough/],
+        want: [/Nowhere borough/, /Not named here/],
         reject: [/local government over this point/]
       },
       {
@@ -874,6 +878,27 @@ try {
         props: { GEOID: "0102430", NAME: "Montgomery County School District", STATE: "01" },
         want: [/Montgomery County School District/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0110192214", NAME: "Montgomery CCD", BASENAME: "Montgomery", STATE: "01", COUNTY: "101", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Montgomery/, /Montgomery County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Montgomery CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0110192214", NAME: "Montgomery CCD", BASENAME: "Montgomery", STATE: "01", COUNTY: "101", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Montgomery/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0110192214", NAME: "Montgomery CCD", BASENAME: "Montgomery", STATE: "01", COUNTY: "101", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Montgomery/, /Montgomery County/],
+        reject: [/Government/]
       }
     ];
 
@@ -947,6 +972,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Montgomery CCD, Montgomery
+  //     County (TIGERweb's layer 1, read 2026-11-27, which the archive is
+  //     mirrored from). An archive that stopped being read would send the
+  //     click to the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Montgomery/, /Montgomery County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1051,8 +1100,11 @@ try {
   //         United States does not: the card says so, gives the band's town
   //         from the state's own list, and links that list.
   //       - The Poarch Creek Reservation is the ordinary case: the Bureau's
-  //         town and site, and the reason the card names nobody, the tribe's
-  //         own site answering with a challenge page.
+  //         town and site, and the band's council of nine from the councils
+  //         file, read once by hand in a web browser on 2026-11-25 because
+  //         the band's own site answers this project's reader with a
+  //         challenge page; the card says so. When that file fails, the card
+  //         still names the band and names nobody on its council.
   //       - The Capitol is on no tribal land, and the card says so in the
   //         layer's own words.
   //     Each point is the pole of inaccessibility of the largest part of the
@@ -1060,6 +1112,7 @@ try {
   //     them (shapely polylabel, 2026-11-13): 454 m and 240 m from its edge.
   {
     const areas = shipped("tribal-areas.json");
+    const councils = shipped("tribal-councils.json");
     const MOWA = "31.14870,-88.05317";
     const POARCH = "31.10485,-87.56589";
     const fieldsOf = (page) => page.$$eval("#card-tribal-government .card-field",
@@ -1104,16 +1157,32 @@ try {
     {
       const land = propsAt(areas, POARCH);
       const p = land[0] || {};
+      const council = (councils[p.aiannh] || {}).roster || [];
       const c = await at(POARCH);
-      check("the Poarch Creek Reservation names the Poarch Band with the Bureau's town and site, and says why it names nobody",
-        land.length === 1 && !c.error &&
+      check("the Poarch Creek Reservation names the Poarch Band with the Bureau's town and site, its whole council, and that the names were read by hand",
+        land.length === 1 && council.length === 9 && !c.error &&
           c.by("Tribal government") === p.nation && p.nation === "Poarch Band of Creek Indians" &&
           c.by("Land") === "Poarch Creek Reservation" &&
           c.by("Seat of government") === "Atmore, AL" &&
           c.labels.indexOf("Recognized by") === -1 &&
           !!p.url && c.link.text === p.nation + " (official)" && c.link.href === p.url &&
-          c.by("Why no names") === p.rosterWhy && p.rosterWhy.indexOf("challenge") !== -1,
-        `land here=${land.length} link=${JSON.stringify(c.link)} labels=${JSON.stringify(c.labels)} ${JSON.stringify(c.text.slice(0, 160))}`);
+          council.every((m) => c.text.includes(m.name)) &&
+          c.text.includes("read by hand in a web browser") &&
+          c.text.includes("Where these names come from") && !c.by("Why no names"),
+        `land here=${land.length} council=${council.length} link=${JSON.stringify(c.link)} labels=${JSON.stringify(c.labels)} ${JSON.stringify(c.text.slice(0, 200))}`);
+    }
+
+    {
+      const p = propsAt(areas, POARCH)[0] || {};
+      const council = (councils[p.aiannh] || {}).roster || [];
+      const c = await at(POARCH, async (pg) => {
+        await pg.route("**/data/app/tribal-councils.json", (r) => r.fulfill({ status: 503, body: "down" }));
+      });
+      const named = council.filter((m) => c.text.includes(m.name)).map((m) => m.name);
+      check("the Tribal Government card still names the Poarch Band, and names nobody on its council, when the councils file fails",
+        !c.error && c.by("Tribal government") === "Poarch Band of Creek Indians" &&
+          council.length > 0 && named.length === 0,
+        `named=${named.slice(0, 2)} ${JSON.stringify(c.text.slice(0, 160))}`);
     }
 
     {
@@ -1123,6 +1192,158 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("3 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE 24 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND FOURTEEN CITIES' DISTRICTS ARE DRAWN (al-city-councils.json and
+  //     al-city-wards.json, since 2026-11-28). The district at each point and
+  //     every name are read from the shipped files, so the fixture moves with
+  //     a rebuild. Each district point is 300 m or more inside its district
+  //     on the map it is drawn from (city_ward_maps --check holds it there);
+  //     the other City card points are the Census's internal point of the
+  //     place (TIGERweb, read 2026-11-28).
+  //       - The City card at the Capitol, in Montgomery, names the mayor and
+  //         all 9 members, says the page was read once by hand and says the
+  //         City Council District layer draws the city's districts; in Hoover,
+  //         whose whole city elects every seat, it names all 8 and says
+  //         nothing about districts; in Huntsville it names all 6 and says
+  //         the city's districts are not drawn; in Dothan it names the six
+  //         commissioners and says why the mayor is not named; in Tuscaloosa
+  //         it prints District 5 as vacant.
+  //       - The district card in Montgomery, Birmingham, Dothan and Homewood
+  //         names the district's own member alone; where the mayor is named
+  //         it says the whole city elects the mayor.
+  //       - In Hoover and at Grayson Valley no district is drawn, and the card
+  //         says which cities it draws.
+  {
+    const wards = shipped("al-city-wards.json");
+    const councils = shipped("al-city-councils.json");
+    const HOOVER = "33.37513,-86.80942";
+    const HUNTSVILLE = "34.68874,-86.67508";
+    const DOTHAN = "31.25683,-85.44787";
+    const TUSCALOOSA = "33.17325,-87.53587";
+    const GRAYSON_VALLEY = "33.64657,-86.64194";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "0151000", word: "Montgomery city", count: 10,
+        want: [/read once by hand in a web browser/, /City Council District layer draws Montgomery's districts/,
+          /Council Member, District 1/, /elected by District 1/],
+        reject: [/does not draw/, /Not named here/] },
+      { point: HOOVER, geoid: "0135896", word: "Hoover city", count: 8,
+        want: [/Council Member, Place 1/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: HUNTSVILLE, geoid: "0137000", word: "Huntsville city", count: 6,
+        want: [/This app does not draw Huntsville's districts yet/, /Council Member, District 5/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: DOTHAN, geoid: "0121184", word: "Dothan city", count: 6,
+        want: [/Seats not named/, /Not named here: the city's website did not answer/,
+          /Commissioner, District 6/, /City Council District layer draws Dothan's districts/],
+        reject: [/read once by hand/, /does not draw/] },
+      { point: TUSCALOOSA, geoid: "0177256", word: "Tuscaloosa city", count: 7,
+        want: [/Vacant/, /Tuscaloosa's own page shows this seat as vacant/, /Councilor, District 5/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: "32.36038,-86.17835", geoid: "0151000", label: "District 9", word: "Montgomery", mayor: true },
+      { point: "33.54458,-86.85493", geoid: "0107000", label: "District 9", word: "Birmingham", mayor: true },
+      { point: DOTHAN, geoid: "0121184", label: "District 6", word: "Dothan", mayor: false },
+      { point: "33.47017,-86.78006", geoid: "0135800", label: "Ward 4", word: "Homewood", mayor: true }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      const whole = /Elected by the whole city\s*The mayor\. The City card names the mayor\./.test(text);
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === 1 && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          whole === c.mayor && (c.mayor || !/Elected by the whole city/.test(text)) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Hoover", HOOVER], ["Grayson Valley", GRAYSON_VALLEY]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /districts and wards of 14 Alabama cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+  // 12. VOTING PRECINCT, DRAWN COUNTY BY COUNTY (al-precincts.json, since
+  //     2026-11-29):
+  //       - At a point in Madison County the card names the precinct the
+  //         shipped file puts there, by number, whose map it is (the City of
+  //         Madison's layer of the county's precincts), and links the
+  //         Secretary of State's voter information page.
+  //       - At a point in Jefferson County no precinct is drawn (no county
+  //         office publishes its precincts as a map that was found), and the
+  //         card says which counties the map draws.
+  {
+    const precincts = shipped("al-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Madison's outline
+    // 16.5 km from its edge (895 m inside precinct 4, where the City of
+    // Madison's own layer also answers 4), and inside Jefferson's 12.5 km
+    const MADISON = "34.73040,-86.58610";
+    const JEFFERSON = "33.51860,-86.81040";
+    const hits = propsAt(precincts, MADISON);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${MADISON}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Madison County names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "01089" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /City of Madison's layer of Madison County's 2026 precincts/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("alabamavotes.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${JEFFERSON}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Jefferson County is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, JEFFERSON).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /11 of Alabama's 67 counties/.test(none.text || "") && /board of registrars/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

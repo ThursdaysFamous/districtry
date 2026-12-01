@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **336 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 291 are links.
+makes from a link a reader clicks. Of **379 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 334 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -170,40 +170,40 @@ prose.
 | ar | 0 | 18 |
 | ms | 0 | 17 |
 | la | 0 | 17 |
-| mo | 0 | 13 |
+| mo | 0 | 16 |
 | va | 0 | 17 |
-| wv | 0 | 12 |
+| wv | 0 | 13 |
 | ga | 0 | 16 |
-| pa | 0 | 10 |
-| nv | 0 | 11 |
-| az | 0 | 13 |
+| pa | 0 | 12 |
+| nv | 0 | 15 |
+| az | 0 | 16 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
-| tx | 0 | 13 |
-| fl | 0 | 11 |
-| oh | 0 | 10 |
-| wa | 0 | 11 |
+| tx | 0 | 16 |
+| fl | 0 | 15 |
+| oh | 0 | 12 |
+| wa | 0 | 15 |
 | ma | 0 | 13 |
-| co | 0 | 11 |
-| md | 0 | 10 |
-| al | 0 | 11 |
-| or | 0 | 13 |
+| co | 0 | 15 |
+| md | 0 | 14 |
+| al | 0 | 15 |
+| or | 0 | 16 |
 | ct | 0 | 13 |
-| ut | 0 | 11 |
-| ks | 0 | 11 |
-| nm | 0 | 11 |
-| ne | 0 | 10 |
-| id | 0 | 11 |
-| hi | 0 | 9 |
-| me | 0 | 13 |
-| mt | 0 | 13 |
+| ut | 0 | 15 |
+| ks | 0 | 14 |
+| nm | 0 | 17 |
+| ne | 0 | 13 |
+| id | 0 | 15 |
+| hi | 0 | 10 |
+| me | 0 | 15 |
+| mt | 0 | 18 |
 | ri | 0 | 13 |
-| de | 0 | 10 |
-| sd | 0 | 11 |
-| nd | 0 | 12 |
-| ak | 0 | 11 |
-| vt | 0 | 12 |
-| wy | 0 | 12 |
+| de | 0 | 11 |
+| sd | 0 | 14 |
+| nd | 0 | 15 |
+| ak | 0 | 14 |
+| vt | 0 | 14 |
+| wy | 0 | 16 |
 
 ### Where each layer's shapes come from
 
@@ -507,54 +507,54 @@ measured until the next run describes it.
 | ca | 21 | 22 | 0 |
 | wi | 92 | 268 | 5 |
 | ia | 72 | 57 | 0 |
-| mi | 40 | 71 | 1 |
-| mn | 33 | 27 | 0 |
+| mi | 40 | 72 | 1 |
+| mn | 33 | 28 | 0 |
 | ky | 33 | 21 | 0 |
 | in | 24 | 24 | 0 |
 | nc | 40 | 22 | 0 |
-| ok | 32 | 20 | 0 |
+| ok | 32 | 21 | 0 |
 | sc | 36 | 21 | 0 |
-| tn | 34 | 22 | 0 |
+| tn | 34 | 23 | 0 |
 | ar | 28 | 21 | 0 |
 | ms | 41 | 25 | 0 |
 | la | 28 | 25 | 0 |
-| mo | 23 | 15 | 0 |
+| mo | 50 | 20 | 0 |
 | va | 23 | 20 | 0 |
-| wv | 21 | 14 | 0 |
+| wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
-| pa | 16 | 11 | 0 |
-| nv | 16 | 13 | 0 |
-| az | 17 | 12 | 0 |
+| pa | 41 | 16 | 0 |
+| nv | 24 | 18 | 0 |
+| az | 28 | 16 | 0 |
 | nj | 17 | 10 | 0 |
 | nh | 19 | 11 | 0 |
-| tx | 18 | 15 | 0 |
-| fl | 16 | 13 | 0 |
-| oh | 16 | 11 | 0 |
-| wa | 15 | 12 | 0 |
+| tx | 21 | 19 | 0 |
+| fl | 34 | 19 | 0 |
+| oh | 18 | 14 | 0 |
+| wa | 26 | 17 | 0 |
 | ma | 18 | 12 | 0 |
-| co | 16 | 12 | 0 |
-| md | 16 | 11 | 0 |
-| al | 16 | 12 | 0 |
-| or | 18 | 13 | 0 |
+| co | 56 | 17 | 0 |
+| md | 25 | 16 | 0 |
+| al | 43 | 18 | 0 |
+| or | 36 | 16 | 0 |
 | ct | 18 | 12 | 0 |
-| ut | 16 | 13 | 0 |
-| ks | 16 | 13 | 0 |
-| nm | 16 | 13 | 0 |
-| ne | 13 | 11 | 0 |
-| id | 15 | 12 | 0 |
+| ut | 36 | 18 | 0 |
+| ks | 25 | 17 | 0 |
+| nm | 31 | 22 | 0 |
+| ne | 21 | 15 | 0 |
+| id | 21 | 17 | 0 |
 | hi | 15 | 11 | 0 |
-| me | 18 | 12 | 0 |
-| mt | 18 | 12 | 0 |
+| me | 24 | 15 | 0 |
+| mt | 26 | 19 | 0 |
 | ri | 18 | 12 | 0 |
 | de | 16 | 11 | 0 |
-| sd | 16 | 13 | 0 |
-| nd | 17 | 12 | 0 |
-| ak | 16 | 12 | 0 |
-| vt | 18 | 11 | 0 |
-| wy | 17 | 12 | 0 |
-| **total** | **1308** | **1531** | **12** |
+| sd | 20 | 17 | 0 |
+| nd | 20 | 16 | 0 |
+| ak | 18 | 16 | 0 |
+| vt | 21 | 15 | 0 |
+| wy | 31 | 17 | 0 |
+| **total** | **1607** | **1651** | **12** |
 
-**265 distinct source hosts** across the six manifests. Each instance's
+**362 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

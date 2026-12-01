@@ -50,10 +50,10 @@
       "dataset": "aupu-jt2g",
       "query": "https://data.cityofchicago.org/resource/aupu-jt2g.geojson?$limit=50000",
       "route": 0,
-      "fetched": "2026-09-29",
+      "fetched": "2026-11-29",
       "features": 4,
       "data_sha256": "02a0355dd300b35ee138826314835dc707281ef2935da79098609df4961f5e80",
-      "archive_sha256": "25272ae1a19cf73b6263aeafe228675b8ab80045d665cf57174e0075dd43fa72"
+      "archive_sha256": "d30d480f870d1785fd2960976fd359381c9b5ede5f64a74389b535cf2de3cd8f"
     },
     "il:cps-middle": {
       "dataset": "fyff-53xy",

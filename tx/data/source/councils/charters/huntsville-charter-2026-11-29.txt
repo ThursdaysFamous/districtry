@@ -1,0 +1,8 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/huntsville/codes/code_of_ordinances?nodeId=PTICH_ARTIVTHCO
+(library.municode.com answers this project's reader with HTTP 403, measured 2026-11-29.)
+ARTICLE IV. - THE COUNCIL
+The eight Councilmembers shall be designated as: Councilmember — Ward 1 Councilmember — Ward 2 Councilmember — Ward 3 Councilmember — Ward 4 Councilmember-at-Large — Position 1 Councilmember-at-Large — Position 2 Councilmember-at-Large — Position 3 Councilmember-at-Large — Position 4
+To be eligible as a candidate for Councilmember from a specific Ward, a person must be a resident of such Ward. Candidates for all positions of Councilmember-at-Large may reside anywhere within the City.
+In all elections for Councilmember from the qualified voter's ward, each qualified voter shall vote for not more than one candidate for Councilmember from the qualified voter's ward.
+In all elections for each of the four council-at-large positions, each qualified voter shall vote for not more than one candidate for each of the four council-at-large positions.

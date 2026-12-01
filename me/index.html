@@ -4675,14 +4675,16 @@ function initMaineExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "county": "co", "me-senate": "mes", "me-house": "meh",
     "school-district-unified": "su", "school-district-secondary": "sh", "zip-code": "zp",
-    "municipality": "mu", "school-district-elementary": "se", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "municipality": "mu", "voting-precinct": "vp", "city-ward": "cw",
+    "school-district-elementary": "se", "tribal-government": "tg", "police-station": "ps",
+    "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["me-senate"],
     "state-house": ["me-house"], "county": ["county"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
     "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
@@ -4706,7 +4708,8 @@ function initMaineExplorer() {
   // files host (ENGINE files-origin and fetch-retry); the deploy copies exactly
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
-    "me-senate-districts.json", "me-house-districts.json", "zip-index.json", "tribal-areas.json" ];
+    "me-senate-districts.json", "me-house-districts.json", "me-voting-districts.json",
+    "me-city-wards.json", "zip-index.json", "tribal-areas.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11610,6 +11613,8 @@ function initMaineExplorer() {
     "school-district-secondary", // 3 secondary districts, about 238 km2 of land on average, running the higher grades over part of the elementary districts' ground, drawn from a mirrored tile archive
     "zip-code",          // 427 ZIP Code Tabulation Areas that reach into Maine (494 in the app's bounding box), about 187 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "municipality",      // 529 towns, cities, plantations, unorganized territories and reservations, about 151 km2 of land on average, drawn from a tile archive mirrored from TIGERweb
+    "voting-precinct",   // Every town and city of the six counties the Census Bureau's 2020 voting districts cover, as one voting district, with the wards or districts of Portland, Lewiston, Auburn, Brunswick and Westbrook drawn from each one's own map, pre-built with the app: 166 districts, 80.7 km2 mean area (median 77.2), measured 2026-11-30 on the drawn file; ranked just after Town or City, which it matches or divides, and before the council wards.
+    "city-ward",         // Portland's 5 council districts and Lewiston's 7 wards, the two cities of 25,000 people or more whose districts or wards elect councilors of their own, ranked just after Town or City, which they divide, so a ward draws on top of its city
     "school-district-elementary", // 74 elementary districts, about 86 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "tribal-government", // Tribal land — Maine has 8 pieces, 4 reservations and 4 pieces of off-reservation trust land, held by four nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Penobscot Reservation (57.8 km², Penobscot County) and trust land (391.2 km²), the Indian Township Reservation (115.1 km²) and the Pleasant Point Reservation (2.518 km²), both in Washington County, the Passamaquoddy Trust Land (391.7 km² in 34 parts across five counties), which both of the Passamaquoddy Tribe's governments hold, the Houlton Maliseet Reservation (3.344 km²) and trust land (1.895 km²) and the Aroostook Band of Micmac Trust Land (5.625 km²), all three in Aroostook County. The Census draws no tribal district on any of it. Ranked after the town, school district and ZIP layers and before the point layers, so the pieces are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16282,6 +16287,362 @@ function initMaineExplorer() {
     });
   }
   /* ==== ENGINE:END statewide-officials ==== */
+  /* ==== ENGINE:BEGIN city-council-cards ==== */
+  /* ---------- City councils: the City card's council rows and the City Council District layer ----------
+   * One copy for every state whose data/app/<tag>-city-councils.json is
+   * written by scripts/city_councils.py: one record per city, keyed by its
+   * Census place GEOID, with the city's name, body, how (how the seats are
+   * elected, in the city's own words), read (the oldest read of its pages),
+   * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
+   * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
+   * phonesExtra, email and sourceUrl.
+   *
+   * cityCouncils(opts) returns what a state's City card calls:
+   *   opts.file       the roster file
+   *   opts.titleSeat  a RegExp for seat labels that are titles the council
+   *                   gives one of its members ("Mayor Pro Tem", "Council
+   *                   President"); a matching seat shows its label as its badge
+   *   opts.memberWord what the city calls one member (default "council
+   *                   member"; "assembly member", "city councilor")
+   * registerCityWardLayer(opts) registers the City Council District layer
+   * (see its own comment for its options).
+   * ---------- */
+  var CITY_COUNCIL_NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
+    "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  function cityCouncils(opts) {
+    var memberWord = opts.memberWord || "council member";
+    // "member", "councilor"
+    var noun = memberWord.split(" ").pop();
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "town" for a council its own name calls a town's ("Town Council"),
+    // otherwise "city"
+    function place(council) {
+      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+    }
+    // the mayor, or the chief executive of a consolidated city and county
+    function isHead(seat) {
+      return seat.role === "Mayor" || seat.role === "Chief Executive";
+    }
+    // "Ward 3", or, for a ward a city names, "Northeast Ward"; a council may
+    // give some wards a word of their own (council.wardWords: Burlington's
+    // four districts beside its eight wards)
+    function wardName(council, ward) {
+      var w = String(ward);
+      var word = String((council.wardWords && council.wardWords[w]) || council.wardWord || "Ward");
+      return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+    }
+    // The seat as its body names its members: "Mayor", "Vice Mayor",
+    // "Council, District 1", "Council, At large", and "Mayor, District 5" for
+    // a member the council chose as mayor whose district's seat the whole
+    // city elects
+    function seatBadge(council, seat) {
+      var role = String(seat.role);
+      if (isHead(seat) || role === "Vice Mayor") {
+        return seat.ward != null && !seat.byWard ? role + ", " + wardName(council, seat.ward) : role;
+      }
+      if (opts.titleSeat && opts.titleSeat.test(String(seat.seat))) return String(seat.seat);
+      return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+    }
+    // Who elects the seat, unless its own label already says so. `whole` is
+    // what a city that is more than a city says instead ("elected by the
+    // whole municipality").
+    function seatElectedBy(council, seat, whole) {
+      if (/at large/i.test(String(seat.seat))) return null;
+      if (seat.byWard && seat.ward != null) {
+        // a mayor or vice mayor the council chose from among its ward
+        // members; "the East Ward" for a ward a city names
+        return (isHead(seat) || seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+          (/^[A-Z][a-z]+$/.test(String(seat.ward)) ? "the " : "") + wardName(council, seat.ward);
+      }
+      return whole || "elected by the whole " + place(council);
+    }
+    // A named seat and a seat the city shows as vacant each get a row; a
+    // seat no page names is said once, below the rows.
+    function people(council, seats, whole) {
+      var out = [];
+      seats.forEach(function (seat) {
+        if (seat.unnamed) return;
+        var by = seatElectedBy(council, seat, whole);
+        out.push(seat.vacant ? {
+          name: "Vacant",
+          badge: seatBadge(council, seat),
+          note: [String(council.name) + "'s own page shows this seat as vacant", by].filter(Boolean).join(" · ")
+        } : {
+          name: String(seat.name),
+          badge: seatBadge(council, seat),
+          note: by,
+          phone: seat.phone,
+          phonesExtra: seat.phonesExtra,
+          email: seat.email
+        });
+      });
+      return out;
+    }
+    // Below the names: any seat no page names, how the seats are elected,
+    // where the names come from and when they were read, and, for a city
+    // that elects by ward, which layer draws its wards or that they are not
+    // drawn.
+    function readNote(council) {
+      var read = council.read ? statewideDate(council.read) : null;
+      return (read ? " Read on " + read + "." : "") + (council.readByHand
+        ? " The " + place(council) + "'s website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+        : "");
+    }
+    function sourceRow(council) {
+      return {
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
+          " If a seat has changed hands since, " + String(council.name) +
+          "'s own website or clerk says who holds it now."
+      };
+    }
+    function after(council, seats) {
+      var rows = [];
+      var unnamed = seats.filter(function (s) { return s.unnamed; });
+      var none = unnamed.length === seats.length;
+      if (unnamed.length) {
+        rows.push({
+          label: none ? "Who holds the seats" : "Seats not named",
+          value: String(unnamed[0].unnamed) + (none
+            ? readNote(council)
+            : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+        });
+      }
+      rows.push({ label: "How the seats are elected", value: String(council.how) });
+      if (!none) rows.push(sourceRow(council));
+      var word = String(council.wardWord || "Ward").toLowerCase();
+      var byWard = seats.filter(function (s) { return s.byWard; });
+      if (council.wardsDrawn === false) {
+        rows.push({
+          label: "Which " + word + " this point is in",
+          value: "This app does not draw " + String(council.name) + "'s " + word +
+            "s yet, so it cannot say which " + word + " this point is in. The " + place(council) + "'s own " +
+            word + " map shows it."
+        });
+      } else if (byWard.length) {
+        // "ward", or "ward and district" for a city with two kinds
+        var kinds = [];
+        byWard.forEach(function (s) {
+          var k = String((council.wardWords && council.wardWords[String(s.ward)]) ||
+            council.wardWord || "Ward").toLowerCase();
+          if (kinds.indexOf(k) < 0) kinds.push(k);
+        });
+        // a point in two kinds of ward, or in a ward that elects two members
+        var two = kinds.length > 1 || byWard.some(function (s, i) {
+          return byWard.some(function (t, j) { return j !== i && String(t.ward) === String(s.ward); });
+        });
+        rows.push({
+          label: "Which " + kinds.join(" and ") + " this point is in",
+          value: "The " + (api.wardLayer || "City Council District") + " layer draws " +
+            String(council.name) + "'s " + kinds.join("s and ") + "s and names the " + noun +
+            (two ? "s" : "") + " for this point's " + kinds.join(" and ") + "."
+        });
+      }
+      return rows;
+    }
+    function link(council) {
+      // the council's own page where the names come from several pages
+      if (council && council.page) {
+        return { label: String(council.name) + "'s " + String(council.body), url: String(council.page) };
+      }
+      var seats = (council && council.seats) || [];
+      for (var i = 0; i < seats.length; i++) {
+        if (!isHead(seats[i]) && seats[i].sourceUrl) {
+          return {
+            label: council.note ? "The page these names come from"
+              : String(council.name) + "'s " + String(council.body),
+            url: String(seats[i].sourceUrl)
+          };
+        }
+      }
+      return null;
+    }
+    // A roster that fails to load leaves the card standing and says so,
+    // rather than taking the boundary answer down with it.
+    function join(result, key) {
+      return load().then(function (roster) {
+        result.council = (roster && key != null) ? roster[String(key)] || null : null;
+        return result;
+      }, function () {
+        result.rosterFailed = true;
+        return result;
+      });
+    }
+    // Card convention: identity -> officeholders. Each seat names who elects
+    // it, its ward's own voters or the whole city.
+    function addTo(wrap, council, whole) {
+      var seats = council.seats || [];
+      var rows = people(council, seats, whole);
+      if (rows.length) wrap.appendChild(renderPersonRows(rows));
+      wrap.appendChild(renderFieldStack(after(council, seats)));
+    }
+    // wardLayer: the label of the layer that draws the wards, which
+    // registerCityWardLayer sets
+    var api = {
+      load: load, place: place, isHead: isHead, people: people, sourceRow: sourceRow, link: link, join: join, addTo: addTo,
+      memberWord: memberWord, wardLayer: null
+    };
+    return api;
+  }
+
+  /* The City Council District layer: the wards or council districts of a
+   * state's cities, from data/app/<tag>-city-wards.json (scripts/
+   * city_ward_maps.py, each map held to the Census outline of its city, so a
+   * click is answered in the browser and no point is sent anywhere), joined
+   * to the roster the City card reads. Options:
+   *   id, label, coverage, emptyNote, style   as registerLayer's
+   *   councils    the state's cityCouncils(...)
+   *   file        the ward file
+   *   drawnFrom   whose map a ward is drawn from when the ward does not say
+   *               (default "the map its city publishes")
+   *   cardName    the card that names the whole city's seats (default "City card")
+   *   place       function (council) giving what the council governs, "city"
+   *               or "town", for "Elected by the whole town" (default: "town"
+   *               where the council's own name says so, "Town Council")
+   *   clerk       who gives a definitive answer (default "the city clerk", or
+   *               the town's)
+   *   notes       {GEOID: {wholeLabel, whole, reach}} for a city that is more
+   *               than a city: the label over the seats its whole electorate
+   *               elects, what follows their count, and a row on who else
+   *               votes in its wards
+   */
+  function registerCityWardLayer(opts) {
+    var councils = opts.councils;
+    councils.wardLayer = opts.label;
+    var cardName = opts.cardName || "City card";
+    var memberWord = councils.memberWord;
+    var loadWards = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "The mayor and two council members. The City card names them.": the
+    // seats the whole city elects, which the City card names, without saying
+    // whether the mayor sits on the council, which differs by city
+    function wholeCity(seats, note) {
+      var named = seats.filter(function (s) { return !s.byWard && !s.unnamed; });
+      var head = null;
+      named.forEach(function (s) { if (!head && councils.isHead(s)) head = s; });
+      var vice = named.some(function (s) { return s.role === "Vice Mayor"; });
+      var president = named.some(function (s) { return String(s.seat) === "Council President"; });
+      var others = named.filter(function (s) {
+        return !councils.isHead(s) && s.role !== "Vice Mayor" && String(s.seat) !== "Council President";
+      });
+      var n = others.length;
+      // "director" on a board of directors, "commissioner", and otherwise
+      // the state's word for a member
+      var word = n && others[0].role !== "Council member" && others.every(function (s) {
+        return s.role === others[0].role;
+      }) ? String(others[0].role).toLowerCase() : memberWord;
+      var headWord = head ? "the " + String(head.role).toLowerCase() : null;
+      var parts = [];
+      if (headWord) parts.push(headWord);
+      if (vice) parts.push("the vice mayor");
+      if (president) parts.push("the Council President");
+      // "aldermen", "commissioners"
+      if (n) parts.push((CITY_COUNCIL_NUMBERS[n] || String(n)) + " " +
+        (n === 1 ? word : /man$/.test(word) ? word.slice(0, -3) + "men" : word + "s"));
+      if (!parts.length) return null;
+      var text = parts.length === 1 ? parts[0]
+        : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+      return text.charAt(0).toUpperCase() + text.slice(1) + (note ? ", " + note : "") +
+        ". The " + cardName + " names " +
+        (parts.length > 1 ? "them" : head ? headWord : n === 1 ? "that " + word
+          : vice ? "the vice mayor" : president ? "the Council President" : "them") + ".";
+    }
+    registerLayer({
+      id: opts.id,
+      group: "political",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: loadWards, style: opts.style },
+      hoverName: function (feature) {
+        var p = feature.properties || {};
+        return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+      },
+      query: function (point, seq) {
+        // every ward holding the point: one, or one of each kind in a city
+        // with two (Burlington's wards and districts, Memphis's districts and
+        // super districts)
+        return featureSetAt(loadWards, point).then(function (geo) {
+          var wards = ((geo && geo.features) || []).filter(function (f) {
+            return f.geometry && pointInGeometry(point, f.geometry);
+          }).map(function (f) { return f.properties || {}; });
+          if (!wards.length) return null;
+          // the roster failing is not this layer failing: the ward still
+          // answers, and the card says the names did not load
+          var result = { seq: seq, props: wards[0], wards: wards, council: null };
+          return councils.join(result, result.props.geoid);
+        });
+      },
+      render: function (result) {
+        var p = result.props;
+        var council = result.council;
+        var notes = (opts.notes && opts.notes[String(p.geoid)]) || {};
+        var place = !council ? "city" : opts.place ? opts.place(council) : councils.place(council);
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: String(p.label),
+          note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+        }));
+        // Card convention: identity -> officeholder. The members for this
+        // ward, its own voters' or, where a city ties a seat to a ward and
+        // the whole city elects it (Gastonia's Wards 3, 4 and 6 until 2027),
+        // the whole city's; then a second ward of the same city holding the
+        // point under its own label. The other seats the whole city elects
+        // are named on the City card.
+        var seats = (council && council.seats) || [];
+        function electedBy(ward) {
+          return seats.filter(function (s) {
+            return s.ward != null && String(s.ward) === String(ward.ward);
+          });
+        }
+        var mine = electedBy(p);
+        var people = council ? councils.people(council, mine, "elected by the whole " + place) : [];
+        if (people.length) wrap.appendChild(renderPersonRows(people));
+        (result.wards || []).slice(1).forEach(function (w) {
+          if (String(w.geoid) !== String(p.geoid)) return;
+          var theirs = electedBy(w);
+          mine = mine.concat(theirs);
+          wrap.appendChild(renderSectionLabel(String(w.label)));
+          var more = council ? councils.people(council, theirs, "elected by the whole " + place) : [];
+          if (more.length) wrap.appendChild(renderPersonRows(more, { tinted: true }));
+        });
+        var rows = [];
+        if (result.rosterFailed) {
+          rows.push({
+            label: memberWord.charAt(0).toUpperCase() + memberWord.slice(1),
+            value: "The list of " + memberWord + "s did not load, so no name is shown."
+          });
+        }
+        if (council) {
+          var unnamed = mine.filter(function (s) { return s.unnamed; });
+          if (unnamed.length) {
+            rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+          }
+          var whole = wholeCity(seats.filter(function (s) { return mine.indexOf(s) < 0; }), notes.whole);
+          if (whole) rows.push({ label: notes.wholeLabel || "Elected by the whole " + place, value: whole });
+          rows.push({ label: "How the seats are elected", value: String(council.how) });
+          rows.push(councils.sourceRow(council));
+        }
+        if (notes.reach) rows.push({ label: "Beyond the city", value: notes.reach });
+        rows.push({
+          label: "How this line is drawn",
+          value: "Drawn from " + String(p.drawnFrom || opts.drawnFrom || "the map its city publishes") +
+            ". The lines are drawn here to within 4 metres; for a definitive " +
+            "answer, ask " + (opts.clerk || "the " + place + " clerk") + "."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function (result) {
+        return result && result.council ? councils.link(result.council) : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END city-council-cards ==== */
   /* ==== ENGINE:BEGIN next-election ==== */
   /* ---------- Next election (Adam, 2026-11-15: "Most of my traffic came in
    * the lead up to the midterms. I want visitors to know I'll have election
@@ -16813,11 +17174,16 @@ function initMaineExplorer() {
    * and a reservation is governed by its tribe, so their cards say that
    * instead of naming a town government.
    *
-   * NO OFFICEHOLDER YET. Maine's towns are governed by select boards and
-   * town meetings, its plantations by assessors and its cities by councils,
-   * and no statewide list of them has been read for this app, so the card
-   * names the place and no one in it. Recorded as gap me-municipal-
-   * officeholders.
+   * THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL
+   * SINCE 2026-11-28. Maine's towns are governed by select boards and town
+   * meetings, its plantations by assessors and its cities by councils, and no
+   * statewide list of them has been read for this app. Portland, Lewiston,
+   * Bangor and South Portland are written down from each city's own pages and
+   * proved against them on every build (me/scripts/build_me_city_councils.py,
+   * data/app/me-city-councils.json); each councilor says whether a ward's or
+   * district's voters or the whole city elect them, and the City Council
+   * District layer draws Portland's districts and Lewiston's wards. Every
+   * other place names no one. Recorded as gap me-municipal-officeholders.
    * ---------- */
   var loadMunicipalities = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 1,
@@ -16847,6 +17213,22 @@ function initMaineExplorer() {
   function mePlaceIsWater(props) {
     var geoid = findPropCI(props, ["geoid"]);
     return geoid != null && /^\d{5}00000$/.test(String(geoid));
+  }
+
+  // The mayor and City Council of each of Maine's four cities of 25,000
+  // people or more, keyed by the city's Census place id; every seat says who
+  // elects it and which page names it.
+  var meCouncils = cityCouncils({
+    file: "data/app/me-city-councils.json",
+    memberWord: "city councilor"
+  });
+  // A Maine city is both a county subdivision and an incorporated place, and
+  // the Census gives the two records the same five-digit code (Portland is
+  // subdivision 2300560545 and place 2360545, measured 2026-11-28), so a
+  // city's council is found by its state code and that code.
+  function meCouncilKey(geoid) {
+    var g = String(geoid || "");
+    return /^\d{10}$/.test(g) ? g.slice(0, 2) + g.slice(5) : null;
   }
 
   registerLayer({
@@ -16900,14 +17282,19 @@ function initMaineExplorer() {
             }
           }
         }
-        return {
+        var result = {
           seq: seq,
           name: name,
           kind: subdivisionKind(name, base),
           county: countyName,
           funcstat: String(findPropCI(props, ["funcstat"]) || ""),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        if (result.kind !== "city") return result;
+        // A roster that fails to load leaves the city card standing and says
+        // so, rather than taking the boundary answer down with it.
+        return meCouncils.join(result, meCouncilKey(result.geoid));
       });
     },
     render: function (result) {
@@ -16927,14 +17314,181 @@ function initMaineExplorer() {
       var status = ME_FUNCSTAT_NOTES.hasOwnProperty(result.funcstat)
         ? ME_FUNCSTAT_NOTES[result.funcstat] : null;
       if (status) rows.push({ label: "Government", value: status.row });
-      var officials = "Not named here. No statewide list of Maine's select boards, assessors, councils and mayors has been read for this app, and it does not guess in the meantime, so this place's own website is the current source.";
-      if (status) officials = status.officials;
+      var council = result.council;
+      if (council) {
+        // Card convention: identity -> officeholders. Each seat names who
+        // elects it, its ward's or district's own voters or the whole city.
+        wrap.appendChild(renderFieldStack(rows));
+        meCouncils.addTo(wrap, council);
+        return wrap;
+      }
+      var officials = "Not named here. This app names the mayor and council of Maine's four cities of 25,000 people or more, Portland, Lewiston, Bangor and South Portland, from each city's own website. No statewide list of Maine's select boards, assessors, councils and mayors has been read for this app, and it does not guess in the meantime, so this place's own website is the current source.";
+      if (result.rosterFailed) officials = "The list of this city's mayor and councilors did not load, so no name is shown. This city's own website names its officials.";
+      else if (status) officials = status.officials;
       else if (kind && ME_KIND_OFFICIALS.hasOwnProperty(kind)) officials = ME_KIND_OFFICIALS[kind];
       rows.push({ label: "Your local officials", value: officials });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? meCouncils.link(result.council) : null;
     }
   });
+
+  /* ---------- 5c. City Council District ----------
+   * Portland's five council districts and Lewiston's seven wards, the two
+   * Maine cities of 25,000 people or more whose districts or wards elect
+   * councilors of their own, each read from the map its city publishes,
+   * because no state office publishes one. Bangor elects every councilor at
+   * large, and South Portland's charter has the whole city elect each
+   * district's councilor, so neither is drawn. Pre-built by
+   * me/scripts/build_me_city_wards.py through scripts/city_ward_maps.py,
+   * which holds each map to the Census outline of its city, so a click is
+   * answered in the browser and no point is sent anywhere. Each card says
+   * whose map it is drawn from, and that it is drawn here to within 4
+   * metres. Portland's District 1 takes in the city's islands and Casco Bay
+   * out to the city line.
+   *
+   * A GENERIC LABEL: Portland calls its units districts and Lewiston wards,
+   * so the toggle says "City Council District" and each card names the unit
+   * as its city does, off the feature's own `label`.
+   *
+   * The councilors are the roster the Town or City card reads
+   * (data/app/me-city-councils.json), each proved on the city's own page
+   * when the roster was built; me/scripts/build_me_city_councils.py --check
+   * holds every drawn ward and district to a seat its voters elect.
+   * ---------- */
+  registerCityWardLayer({
+    id: "city-ward",
+    label: "City Council District",
+    councils: meCouncils,
+    file: "data/app/me-city-wards.json",
+    coverage: inMaine,
+    emptyNote: "This point is not in a council district or ward this map draws. It " +
+      "draws Portland's five council districts and Lewiston's seven wards, whose " +
+      "voters each elect a city councilor. Bangor elects every councilor at large, " +
+      "and South Portland's whole city elects each district's councilor. The Town " +
+      "or City card names the mayor and council of all four.",
+    cardName: "Town or City card",
+    // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+    style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+  });
+
+
+  /* ---------- 5d. Voting District — towns, and the wards of the places that vote by ward ----------
+   * Every town and city of the six counties the Census Bureau's 2020 voting
+   * districts cover (Androscoggin, Cumberland, Kennebec, Sagadahoc, Waldo and
+   * York), which are the only list of the Maine towns that vote by ward, with
+   * the wards or districts of Portland, Lewiston, Auburn, Brunswick and
+   * Westbrook drawn from each one's own map. Pre-built by
+   * me/scripts/build_me_voting_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/me-voting-districts.json, same-origin), so a click is answered
+   * in the browser and no point is sent anywhere. Saco, South Portland,
+   * Augusta, Waterville, Bath, Sanford and Belfast vote by ward and publish
+   * no current map of their wards this site can read, so their cards give the
+   * number of wards and say to ask the city clerk. The part of a drawn town
+   * its own map leaves out (mostly water) is a district of its own, whose
+   * card says the same. Beyond the six counties no source lists
+   * which towns vote by ward, so the layer stops at their lines.
+   * ---------- */
+  var loadMeVotingDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/me-voting-districts.json", {}, 2);
+  });
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting District",
+    emptyNote: "No voting district is drawn here. This map draws them only in Androscoggin, " +
+      "Cumberland, Kennebec, Sagadahoc, Waldo and York counties, the six counties the " +
+      "Census Bureau's 2020 voting districts cover, which are the only published list of " +
+      "the Maine towns that vote by ward. Most Maine towns vote as one district; the town " +
+      "clerk can say whether yours does.",
+    overlay: {
+      load: loadMeVotingDistricts,
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMeVotingDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return { seq: seq, label: text(p.label), town: text(p.town), county: text(p.county),
+          ward: text(p.ward), wards: typeof p.wards === "number" ? p.wards : null,
+          split: text(p.split), drawnFrom: text(p.drawnFrom), precincts: p.precincts === true,
+          ut: p.ut === true, beyond: text(p.beyond) };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.label || "Voting district",
+        note: result.ward ? result.town : (result.county ? result.county + " County" : null)
+      }));
+      var rows = [];
+      if (result.ward) {
+        rows.push({
+          label: "Voting district",
+          value: result.ward + ", one of " + result.town + "'s " + result.wards + " " +
+            (/^District/.test(result.ward) ? "districts" : "wards") +
+            ", drawn from " + (result.drawnFrom || "the town's own map") + "." +
+            (result.precincts ? " Portland also divides its districts into voting " +
+              "precincts, which no map the city publishes draws; the city clerk can say " +
+              "which precinct is yours." : "")
+        });
+      } else if (result.beyond) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This town") + " votes in " + result.beyond + ", and " +
+            (result.drawnFrom || "its own map") + " does not reach this point. The " +
+            "clerk can say which is yours."
+        });
+      } else if (result.ut) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This ground") + " is unorganized territory, with no town " +
+            "government of its own and no town election; this map does not say where its " +
+            "voters vote."
+        });
+      } else if (result.split) {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This city") + " votes in " + result.split + " (the Census " +
+            "Bureau's 2020 voting districts), and this map does not draw them: no current " +
+            "map of them could be read. The city clerk can say which is yours."
+        });
+      } else {
+        rows.push({
+          label: "Voting district",
+          value: (result.town || "This town") + " votes as one district: the Census " +
+            "Bureau's 2020 voting districts do not divide it."
+        });
+      }
+      rows.push({
+        label: "Where this comes from",
+        value: "Which towns vote by ward is read from the Census Bureau's 2020 voting " +
+          "districts, which the state drew for the 2020 census; the towns are the Census " +
+          "Bureau's town lines, and each ward is drawn from its city's or town's own map."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The lines are drawn here to within 4 metres. The town or city clerk can " +
+          "say which district an address is in."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "Find your town clerk",
+        url: "https://www.maine.gov/sos/elections-voting/find-a-municipal-clerk-or-registrar" };
+    }
+  });
+
 
   /* ---------- 6. School districts — all three of TIGER's tilings ----------
    * Measured 2026-11-12 against TIGERweb School/MapServer for STATE='23':
@@ -19193,7 +19747,7 @@ function initMaineExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "me-senate", "me-house",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "municipality", "zip-code", "tribal-government",
+    "county", "municipality", "voting-precinct", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19719,12 +20273,12 @@ function initMaineExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA",
-    "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8",
-    "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4",
-    "#6B7280": "#B1BACE", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
-    "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

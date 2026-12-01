@@ -1,0 +1,46 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.taylorsvilleut.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). Three pages, each under its own address, text as the page showed it, the site's navigation and footer left out.
+
+https://www.taylorsvilleut.gov/government/elected-officials/council
+
+City Council District # 1
+Ernest Burgess
+Phone: 801-654-4482
+Email: eburgess@taylorsvilleut.gov
+
+City Council District # 2
+Curt Cochran
+Phone: 801-815-4130
+Email: ccochran@taylorsvilleut.gov
+
+City Council District #3
+Anna Barbieri
+Phone: 801-599-8923
+Email: abarbieri@taylorsvilleut.gov
+
+City Council District #4
+Meredith Harker
+Phone: 801-573-6502
+Email: mharker@taylorsvilleut.gov
+
+City Council District #5
+Bob Knudsen
+Phone: 801-505-8471
+Email: rknudsen@taylorsvilleut.gov
+
+2026 CONFLICT OF INTEREST DISCLOSURES
+Barbieri, Anna
+Burgess, Ernest
+Cochran, Curt
+Harker, Meredith
+Knudsen, Bob
+Overson, Kristie S.
+
+https://www.taylorsvilleut.gov/government/elected-officials/mayor
+
+Mayor Kristie S. Overson
+
+https://www.taylorsvilleut.gov/government/elections
+
+City Council Adopts Redistricting Maps
+The City Council has adopted new council district maps that, as required, were redrawn following the 2020 Census. Utah State law requires that cities redistrict every 10 years to incorporate the new census results.
+Because voting districts may grow in population during that time while others may see decreases in the number of voters living in a district, redistricting every decade is necessary. Cities must re-adjust the boundaries of each City Council district so that those districts are "substantially equal" in population. The goal of redistricting is to provide fair and effective representation by drawing boundaries that give each district roughly the same number of constituents.

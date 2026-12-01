@@ -96,6 +96,36 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "nm-precincts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Political/MapServer/0",
+        "note": "Every New Mexico precinct, from the Voting Precinct layer of the Secretary of State's NMSOS_Political map service, run by the Earth Data Analysis Center at the University of New Mexico; pre-built by nm/scripts/build_nm_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
+    },
+    {
+        "layer": "conservation-district",
+        "app_file": "nm-conservation-districts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer/20",
+        "note": "New Mexico's 47 soil and water conservation districts from layer 20 of the Secretary of State's map of special districts (NMSOS_Special), pre-built by nm/scripts/build_nm_conservation_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md). The map still calls Central Tri-County by its old name, Edgewood; the builder renames it.",
+    },
+    {
+        "layer": "conservation-district",
+        "app_file": "nm-conservation-supervisors.json",
+        "source_url": "https://electionresults.sos.nm.gov/resultsCSV.aspx?text=All&type=STATE&map=CTY&eid=2897",
+        "note": "Each district's elected supervisors from the Secretary of State's official results of the 2025 regular local election (this export) and the 2023 one (eid 2858), with their recounts (2899, 2860), read by nm/scripts/build_nm_conservation_supervisors.py, whose --watch fetches the four exports again and names the election whose conservation races changed (row in nm/WATCH.md after each regular local election).",
+    },
+    {
+        "layer": "special-district",
+        "app_file": "nm-special-districts.json",
+        "source_url": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Special/MapServer",
+        "note": "New Mexico's 31 elected special districts other than the conservation districts, from 31 layers of the Secretary of State's map of special districts (NMSOS_Special: layers 1 to 4, 6, 7, 9 to 14, 17, 22 to 31, 33 to 37, 40, 42 and 43), pre-built by nm/scripts/build_nm_special_districts.py through scripts/published_district_layers.py, whose --watch compares the live layers with the fingerprint recorded when the shipped file was built (quarterly row in nm/WATCH.md).",
+    },
+    {
+        "layer": "special-district",
+        "app_file": "nm-special-district-boards.json",
+        "source_url": "https://www.sos.nm.gov/wp-content/uploads/2025/08/FinalProclamation_2025_English.pdf",
+        "note": "Each board's elected members from the Secretary of State's official results of the 2023 and 2025 regular local elections (eid 2858 and 2897, with their recounts 2860 and 2899), with this proclamation of the 2025 election for which seats were on that ballot, read by nm/scripts/build_nm_special_district_boards.py, whose --watch fetches the four exports again and names the election whose special district races changed (row in nm/WATCH.md after each regular local election).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -149,6 +179,66 @@ PROVENANCE = [
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 33 counties by nm/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
+    },
+    {
+        "layer": "nm-judicial-district",
+        "app_file": "nm-judicial-districts.json",
+        "source_url": "https://nmcourts.gov/courts-by-district/",
+        "note": "New Mexico's 13 judicial districts, dissolved from the 33 counties by scripts/build_state_courts.py from the Judicial Branch's Courts by District page (excerpt in nm/data/source/courts/nm-courts.txt, read 2026-11-27).",
+    },
+    {
+        "layer": "nm-judicial-district",
+        "app_file": "nm-district-judges.json",
+        "source_url": "https://nmcourts.gov/resources/judicial-terms-and-retention-schedule/",
+        "note": "The district judges of each district, read from the District Court Staggered Terms list (a PDF linked from the Judicial Terms and Retention Schedule page) by scripts/build_state_courts.py --fetch nm, which stops unless each district's divisions run from 1 with none skipped; a vacant division is listed as vacant. The monthly re-read is a row in nm/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://plagisweb.cabq.gov/agismaps/rest/services/agis/City_Council_Districts/FeatureServer/0",
+        "note": "Albuquerque's 9 council districts from the city's own map server, pre-built by nm/scripts/build_nm_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from nm/data/source/nm-city-council-seats.json; the quarterly --watch row in nm/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and nm/scripts/build_nm_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services2.arcgis.com/KQGAxSQd2SGmmuxN/arcgis/rest/services/E1_Districts_for_Lookup/FeatureServer/1",
+        "note": "Rio Rancho's 6 council districts from the city GIS office's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://gis.santafenm.gov/server/rest/services/Who_is_My_Councilor_MIL1/MapServer/7",
+        "note": "Santa Fe's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services6.arcgis.com/I7MpuerrA39ZTFsX/arcgis/rest/services/City_of_Roswell_Political_Boundaries/FeatureServer/3",
+        "note": "Roswell's 5 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services2.arcgis.com/cs2FQW0DKPgoFXGy/arcgis/rest/services/City_Commission_Districts_gdb/FeatureServer/0",
+        "note": "Hobbs' 6 commission districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services1.arcgis.com/CZidbxjza1rSdynU/arcgis/rest/services/City_Commission_Zones/FeatureServer/0",
+        "note": "Clovis' 4 commission districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services1.arcgis.com/4ii5mmz1d3LIlzwY/arcgis/rest/services/Council_Wards/FeatureServer/0",
+        "note": "Carlsbad's 4 council districts from the layer of the district map the city's Elected Officials page links to, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nm-city-wards.json",
+        "source_url": "https://services1.arcgis.com/tZhkGVr1gXGPSz0S/arcgis/rest/services/Administrative_base/FeatureServer/5",
+        "note": "Alamogordo's 6 commission districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
 ]
 

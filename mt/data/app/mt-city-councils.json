@@ -1,0 +1,539 @@
+{
+ "3006550": {
+  "body": "City Council",
+  "how": "The voters of each of the city's five wards elect two of the ten council members, and the whole city elects the mayor, who presides over the council (the city's charter, sections 3.03 and 3.04).",
+  "name": "Billings",
+  "note": "As listed on the City of Billings' own website, from its City Council directory page.",
+  "page": "https://billingsmt.gov/107/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nelsonm@billingsmt.gov",
+    "name": "Mike Nelson",
+    "phone": "406.657.8296",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3"
+   },
+   {
+    "byWard": true,
+    "email": "shawk@billingsmt.gov",
+    "name": "Kendra Shaw",
+    "phone": "406.670.7772",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "nicholsonm@billingsmt.gov",
+    "name": "Mark Nicholson",
+    "phone": "406.698.7346",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "neeser@billingsmt.gov",
+    "name": "Roy Neese",
+    "phone": "406.794.3318",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "pitmand@billingsmt.gov",
+    "name": "Denis Pitman",
+    "phone": "406.670.7430",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "aguirrea@billingsmt.gov",
+    "name": "Amy Aguirre",
+    "phone": "406.690.0332",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kennedyb@billingsmt.gov",
+    "name": "Bill Kennedy",
+    "phone": "406.698.5229",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "lindleya@billingsmt.gov",
+    "name": "Andrew Lindley",
+    "phone": "406.534.0105",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "aspenlieders@billingsmt.gov",
+    "name": "Scott Aspenlieder",
+    "phone": "406.461.8392",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "boyettm@billingsmt.gov",
+    "name": "Mike Boyett",
+    "phone": "406.694.2436",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "tonyodonnell@billingsmt.gov",
+    "name": "Tony O'Donnell",
+    "phone": "406.598.3527",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://billingsmt.gov/Directory.aspx?DID=3",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "3008950": {
+  "body": "City Commission",
+  "how": "The mayor and four commissioners are all elected by the whole city. A mayor is elected for four years and serves the first two as deputy mayor and the last two as mayor (the city's City Commission page).",
+  "name": "Bozeman",
+  "page": "https://www.bozemanmt.gov/departments/city-commission",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Joey Morrison",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.bozemanmt.gov/departments/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Douglas Fischer",
+    "role": "Commissioner",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.bozemanmt.gov/departments/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Jennifer Madgic",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.bozemanmt.gov/departments/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Emma Bode",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.bozemanmt.gov/departments/city-commission"
+   },
+   {
+    "byWard": false,
+    "name": "Alison Sweeney",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.bozemanmt.gov/departments/city-commission"
+   }
+  ]
+ },
+ "3011397": {
+  "body": "Council of Commissioners",
+  "how": "The voters of each of the twelve commissioner districts elect one commissioner, and voters across Butte-Silver Bow elect the chief executive (the county's official precinct results of the June 2022 primary, which list the chief executive's race in every precinct and each district's race only in that district's precincts).",
+  "name": "Butte-Silver Bow",
+  "note": "As listed on Butte-Silver Bow's own website, from its directory pages for the Council of Commissioners and the Chief Executive's Office.",
+  "page": "https://www.bsbmt.gov/239/Council-of-Commissioners",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jgallagher@bsb.mt.gov",
+    "name": "J.P. Gallagher",
+    "role": "Chief Executive",
+    "seat": "Chief Executive",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=5"
+   },
+   {
+    "byWard": true,
+    "email": "jomorgan@bsb.mt.gov",
+    "name": "John Morgan",
+    "phone": "406-490-6595",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mshea@bsb.mt.gov",
+    "name": "Michele Shea",
+    "phone": "406-490-5365",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "hthatcher@bsb.mt.gov",
+    "name": "Hattie Thatcher",
+    "phone": "406-533-5808",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "bboyle@bsb.mt.gov",
+    "name": "Bill Boyle",
+    "phone": "406-490-8609",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "roleary@bsb.mt.gov",
+    "name": "Russell O'Leary",
+    "phone": "406-491-6504",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "jfisher@bsb.mt.gov",
+    "name": "Jim Fisher",
+    "phone": "406-491-8427",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "joneil@bsb.mt.gov",
+    "name": "Josh O'Neill",
+    "phone": "406-498-8495",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "thealy@bsb.mt.gov",
+    "name": "Trudy Healy",
+    "phone": "406-691-8155",
+    "role": "Commissioner",
+    "seat": "District 8",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "emankins@bsb.mt.gov",
+    "name": "Eric Mankins",
+    "phone": "406-490-9245",
+    "role": "Commissioner",
+    "seat": "District 9",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "9"
+   },
+   {
+    "byWard": true,
+    "email": "hgerbrandt@bsb.mt.gov",
+    "name": "Butch Gerbrandt",
+    "phone": "406-565-0664",
+    "role": "Commissioner",
+    "seat": "District 10",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "10"
+   },
+   {
+    "byWard": true,
+    "email": "twalker@bsb.mt.gov",
+    "name": "Thomas Walker",
+    "phone": "406-491-4446",
+    "role": "Commissioner",
+    "seat": "District 11",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "11"
+   },
+   {
+    "byWard": true,
+    "email": "dcallahan@bsb.mt.gov",
+    "name": "Dan Callahan",
+    "phone": "406-490-6165",
+    "role": "Commissioner",
+    "seat": "District 12",
+    "sourceUrl": "https://www.bsbmt.gov/Directory.aspx?DID=73",
+    "ward": "12"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "3032800": {
+  "body": "City Commission",
+  "how": "The mayor and four commissioners are all elected by the whole city, the mayor for two years and each commissioner for four (the city's City Commission page).",
+  "name": "Great Falls",
+  "note": "As listed in the journal of the City Commission's meeting of 4 November 2026, on the city's own website, because the city's City Commission page names no one.",
+  "page": "https://greatfallsmt.gov/185/City-Commission",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Cory Reeves",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593"
+   },
+   {
+    "byWard": false,
+    "name": "Joe McKenney",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593"
+   },
+   {
+    "byWard": false,
+    "name": "Rick Tryon",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593"
+   },
+   {
+    "byWard": false,
+    "name": "Casey Schreiner",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593"
+   },
+   {
+    "byWard": false,
+    "name": "Shannon Wilson",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593"
+   }
+  ]
+ },
+ "3035600": {
+  "body": "City Commission",
+  "how": "The mayor and four commissioners are all elected by the whole city (the city's charter, section 2.01).",
+  "name": "Helena",
+  "note": "As listed on the City of Helena's own website, from its Mayor and Commissioners page.",
+  "page": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "edean@helenamt.gov",
+    "name": "Emily Dean",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "jugustafson@helenamt.gov",
+    "name": "Julia Gustafson",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "slogan@helenamt.gov",
+    "name": "Sean Logan",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "mreed@helenamt.gov",
+    "name": "Melinda Reed",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "brigby@helenamt.gov",
+    "name": "Ben Rigby",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners"
+   }
+  ]
+ },
+ "3050200": {
+  "body": "City Council",
+  "how": "The voters of each of the city's six wards elect two of the twelve council members (the city's City Council page), and the whole city elects the mayor (the mayor's own page).",
+  "name": "Missoula",
+  "note": "As listed on the City of Missoula's own website, from its City Council directory page and the mayor's own page.",
+  "page": "https://missoula.gov/314/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Andrea Davis",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?EID=1240"
+   },
+   {
+    "byWard": true,
+    "email": "melsone@ci.missoula.mt.us",
+    "name": "Eric Melson",
+    "phone": "(406) 552-6604",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "craskeb@ci.missoula.mt.us",
+    "name": "Betsy Craske",
+    "phone": "(406) 552-6090",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "becerram@ci.missoula.mt.us",
+    "name": "Mirtha Becerra",
+    "phone": "(406) 546-7900",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "pontonj@ci.missoula.mt.us",
+    "name": "Justin Ponton",
+    "phone": "(406) 552-6653",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "jonesg@ci.missoula.mt.us",
+    "name": "Gwen Jones",
+    "phone": "(406) 549-3295",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "savagej@ci.missoula.mt.us",
+    "name": "Jennifer Savage",
+    "phone": "406-552-6654",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "sherrilla@ci.missoula.mt.us",
+    "name": "Amber Sherrill",
+    "phone": "(406) 531-7052",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "nugentm@ci.missoula.mt.us",
+    "name": "Mike Nugent",
+    "phone": "406-552-6658",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "andersons@ci.missoula.mt.us",
+    "name": "Stacie M. Anderson",
+    "phone": "(406) 552-6659",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "campbellb@ci.missoula.mt.us",
+    "name": "Bob Campbell",
+    "phone": "(406) 552-6602",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "jordank@ci.missoula.mt.us",
+    "name": "Kristen Jordan",
+    "phone": "406-552-6655",
+    "role": "Council Member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "mccoys@ci.missoula.mt.us",
+    "name": "Sean McCoy",
+    "phone": "406-552-6344",
+    "role": "Council Member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://missoula.gov/Directory.aspx?DID=13",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "Ward"
+ }
+}

@@ -1190,7 +1190,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 4 political and legislative, 2 public safety, 2 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 2 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1199,7 +1199,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1229,6 +1229,17 @@ table.matrix code {
                 <td data-label="Who it names">mo-senate-members.json, rebuilt weekly by CI from the Missouri Senate's own pages for each senator: the name, the party, and the Capitol office's room and telephone, with each senator's e-mail address from the Secretary of State's roster of the General Assembly. A vacant seat carries a record saying so.</td>
                 <td data-label="Where it applies">Missouri — statewide, all 34 districts.</td>
               </tr>
+              <tr id="layer-mo-judicial-circuit">
+                <th scope="row"><span class="layer-name">Judicial Circuit</span><code>mo-judicial-circuit</code></th>
+                <td data-label="What it answers">The judicial circuit covering the point, its counties, and the circuit judges the Missouri courts' directory names.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://www.courts.mo.gov/file.jsp?id=281" target="_blank" rel="noopener">Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following the Missouri courts' table of the 46 judicial circuits and their counties, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">Each circuit's judges are named from the Missouri courts' Find a Court/Person directory, asked once on 2026-11-28 for every person whose position is Circuit Judge, with this project's own client, and kept as text in mo/data/source/courts/mo-courts.txt. A judge's circuit is the one the judge's courthouses lie in, and the fetch stops unless every circuit has at least one judge and exactly one presiding judge. No weekly job re-reads the directory, so the card gives the date. How judges are chosen is from the Missouri Constitution, Article V, sections 19 and 25, and the courts' Nonpartisan Court Plan page.</td>
+                <td data-label="Where it applies">Missouri — statewide, all 115 counties.</td>
+              </tr>
               <tr id="layer-mo-house">
                 <th scope="row"><span class="layer-name">Missouri House District</span><code>mo-house</code></th>
                 <td data-label="What it answers">The Missouri House district covering the point, and the representative holding it.</td>
@@ -1242,7 +1253,7 @@ table.matrix code {
               </tr>
               <tr id="layer-county-commissioner">
                 <th scope="row"><span class="layer-name">County Commission District</span><code>county-commissioner</code></th>
-                <td data-label="What it answers">The county commission district covering the point, and the district commissioner elected from it, in the 42 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.</td>
+                <td data-label="What it answers">The county commission district covering the point, and the district commissioner elected from it, in the 43 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.</td>
                 <td data-label="Boundary source">
                   <ul class="src-list">
                     <li><a href="https://www.integritygis.com/" target="_blank" rel="noopener">Integrity GIS county map viewers — the commission district layer each county's own public map viewer carries, for Barton, Bates, Buchanan, Camden, Chariton, Christian, Cooper, Dade, DeKalb, Lincoln, Maries, Marion, McDonald, Miller, Phelps, Polk, Pulaski, Ralls, Ray, Vernon and Warren counties, read 2026-10-23. Each answers exactly two districts, whose names match the seats the Secretary of State's Missouri Roster lists for that county. Clipped to the Census Bureau's county line, with the few slivers the viewer leaves between its two districts given to the district beside them. Whether each viewer's line is the one the county's elections use today is NOT established: no viewer gives a date for its lines, and Missouri law sets no date by which a county must redraw them.</a></li>
@@ -1266,7 +1277,30 @@ table.matrix code {
                   </ul>
                 </td>
                 <td data-label="Who it names">mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.</td>
-                <td data-label="Where it applies">42 of Missouri's 114 counties; hidden in the other 72 and in the City of St. Louis, which the Data gaps panel lists and explains.</td>
+                <td data-label="Where it applies">43 of Missouri's 114 counties; hidden in the other 71 and in the City of St. Louis, which the Data gaps panel lists and explains.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district, ward or zone containing the point in Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, St. Joseph, St. Charles, Florissant, Chesterfield, Wentzville, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Maryland Heights or Hazelwood, and the members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Kansas City — Data_Layers/Council_Districts, layer 0 on the city's own map server, which also names each district's two members: 6 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0" target="_blank" rel="noopener">City of St. Louis — Census_2020___2021_Wards_v2, layer 0 in the city's own ArcGIS Online organisation: 14 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3" target="_blank" rel="noopener">City of Springfield — City_Council_Zones, layer 3 in the city's own ArcGIS Online organisation: 4 council zones, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0" target="_blank" rel="noopener">City of Columbia — View_Services/Wards, layer 0 on the city's own map server, carrying ordinance 24957 of 21 March 2022: 6 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Independence — Cadastral/City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2" target="_blank" rel="noopener">City of Lee's Summit — City_Officials, layer 2 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1" target="_blank" rel="noopener">Buchanan County GIS — City_Council_Map_WFL1, layer 1, St. Joseph's council districts, last edited 2 December 2025: 4 districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0" target="_blank" rel="noopener">City of St. Charles — Wards_2022 (&quot;Wards Authoritative&quot;), layer 0 in the city's own ArcGIS Online organisation, last edited 19 November 2026: 10 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31" target="_blank" rel="noopener">City of Wentzville — City_Wards_March_2026, layer 31 in the city's own ArcGIS Online organisation: 3 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40" target="_blank" rel="noopener">City of Cape Girardeau — Boundaries_Dataset, layer 40 (Ward Council Members) in the city's own ArcGIS Online organisation: 6 wards; its member names and address field are not read, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0" target="_blank" rel="noopener">City of Liberty — CityWards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0" target="_blank" rel="noopener">City of Raytown — Zoning_Wards_WFL1, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0" target="_blank" rel="noopener">St. Louis County Election Board — Municipality_Wards_Jan2026, layer 0, the wards of every city in the county: read for Ballwin (4), Chesterfield (4), Florissant (9), Hazelwood (8), Maryland Heights (4), University City (3) and Wildwood (8), read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The members each ward elects, from the same roster the City card reads (mo/data/app/mo-city-councils.json), written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The nineteen cities above. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview also elect by ward and publish no map of their wards this app can read; Joplin, Kirkwood and Gladstone elect every member citywide. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
             </tbody>
           </table>
@@ -1346,7 +1380,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1387,6 +1421,28 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER YET. The 282 township governments elect their own officers, and no statewide roster of them was read in this pass — recorded as gap mo-township-officers. Every other township is a named area with no government of its own, so the card says the county governs it outside any city, town or village.</td>
                 <td data-label="Where it applies">Missouri — statewide, all 1,394 records. Whether a township has a government is read from the Census's own record of it (its functional status), so it cannot go stale against the name printed above it.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its election authority numbers or names it, in the 10 counties and the City of St. Louis whose precinct map was found (St. Louis County, Jackson with Kansas City, St. Charles, the City of St. Louis, Greene, Clay, Jefferson, Jasper, Franklin, Buchanan and Cape Girardeau); in the other 104 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0" target="_blank" rel="noopener">The St. Louis County Board of Election Commissioners' layer of its precincts for the 3 November 2026 election, &quot;November 3, 2026 General Election - Precincts&quot;; 1,213 precincts, 239 of them nonresidential. Last edited 2026-09-22. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0" target="_blank" rel="noopener">Jackson County's layer of its precincts outside Kansas City, &quot;Jackson County Precincts&quot; (layer Jackson_County_7-2023), published in the Jackson County, Missouri GIS organisation; 647 records joined into 221 precincts. Last edited 2024-02-27. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22" target="_blank" rel="noopener">The Kansas City Board of Election Commissioners' layer of Kansas City's precincts in Jackson County, &quot;Precincts 2023 view&quot;; 436 precincts. Last edited 2025-03-14. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9" target="_blank" rel="noopener">St. Charles County's layer of its voting precincts, &quot;ElectionGeography_public&quot; (layer 9, VotingPrecincts), published in St. Charles County Government's organisation; 115 precincts. Last edited 2026-09-03. Its licence field holds Esri's Apache licence for the solution template the layer was made from.</a></li>
+                    <li><a href="https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0" target="_blank" rel="noopener">The City of St. Louis's layer of its 2024 precincts, &quot;Precincts 2024 Standard&quot;; 207 precincts. Last edited 2025-09-08. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1" target="_blank" rel="noopener">The voter district layer of the Sample Ballot Map that Greene County's election website links to, &quot;FebSampleBallot&quot; (layer 1, Voter District Outlines); 464 records joined into 118 voting districts. Last edited 2026-10-27. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0" target="_blank" rel="noopener">The Clay County Board of Election Commissioners' ballot styles for the 3 November 2026 election, &quot;BallotLookup112026PL_WFL1&quot;, credited &quot;Election Board, Clay County, MO&quot;; 104 records with a precinct name joined into 82 precincts. Last edited 2026-09-21. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Jefferson County's layer of its voting precincts, &quot;Voting Precincts&quot;, kept by the county clerk and the county assessor; 88 records drawn as 84 precincts. Last edited 2025-09-10. A disclaimer of warranty and no licence.</a></li>
+                    <li><a href="https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Jasper County's layer of its voting precincts, &quot;Voting Precincts&quot;, published in Jasper County, MO GIS's organisation; 74 records joined into 69 precincts. Last edited 2019-09-17. No licence is named.</a></li>
+                    <li><a href="https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0" target="_blank" rel="noopener">Franklin County's layer of its precincts for the 3 November 2026 election, &quot;PRECINCT11_3_2026&quot;, in the Franklin County Map the county's website links to; 35 precincts. Last edited 2026-10-19. No licence is named.</a></li>
+                    <li><a href="https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3" target="_blank" rel="noopener">Buchanan County's layer of its voting precincts, &quot;Voting Information Map_New_WFL1&quot; (layer 3, Voting Precinct), published in Buchanan County GIS's organisation; 22 precincts. Last edited 2026-10-19. No licence is named.</a></li>
+                    <li><a href="https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0" target="_blank" rel="noopener">Cape Girardeau County's layer of its voting districts, &quot;Elections PublicView&quot; (layer 0, Voting Districts); 221 records joined into 32 precincts. Last edited 2025-02-28. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Missouri — 10 of the 114 counties and the City of St. Louis (58.5% of the 2020 population).</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City, Town or Village</span><code>municipality</code></th>
                 <td data-label="What it answers">The city, town or village containing the point, if any.</td>
@@ -1395,7 +1451,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), copied into a tile archive served from this site, re-fetched from the Census weekly; 947 features for Missouri (645 cities, 196 villages and 106 towns), measured 2026-10-21. The Census records 11 of them as inactive, and the card says so.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Missouri's cities, towns and villages elect their own officials, and no statewide roster of them was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mo-municipal-officeholders.</td>
+                <td data-label="Who it names">In Missouri's twenty-seven cities of 25,000 people or more (Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, O'Fallon, St. Joseph, St. Charles, Blue Springs, St. Peters, Florissant, Joplin, Chesterfield, Wentzville, Jefferson City, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Kirkwood, Maryland Heights, Gladstone, Grandview and Hazelwood), the mayor and every member of the council or Board of Aldermen, written down from each city's own pages and proved against those pages by mo/scripts/build_mo_city_councils.py, which fails when a name is no longer on the page it cites (mo/data/app/mo-city-councils.json, 251 seats read 2026-11-28; three pages that refuse automated readers, Kansas City's, Kirkwood's and Grandview's, were read once by hand and are kept as dated excerpts). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's own voters or the whole city elect it, and the wards of nineteen cities are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap mo-municipal-officeholders.</td>
                 <td data-label="Where it applies">Missouri — statewide. A point outside every city, town and village is unincorporated, which the card states.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1474,6 +1530,28 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/mo/sources.html#dataset-mo-judicial-circuit",
+      "identifier": "mo-judicial-circuit",
+      "name": "Judicial Circuit",
+      "description": "The judicial circuit covering the point, its counties, and the circuit judges the Missouri courts' directory names. Each circuit's judges are named from the Missouri courts' Find a Court/Person directory, asked once on 2026-11-28 for every person whose position is Circuit Judge, with this project's own client, and kept as text in mo/data/source/courts/mo-courts.txt. A judge's circuit is the one the judge's courthouses lie in, and the fetch stops unless every circuit has at least one judge and exactly one presiding judge. No weekly job re-reads the directory, so the card gives the date. How judges are chosen is from the Missouri Constitution, Article V, sections 19 and 25, and the courts' Nonpartisan Court Plan page.",
+      "url": "https://districtry.com/mo/sources.html#layer-mo-judicial-circuit",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mo/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following the Missouri courts' table of the 46 judicial circuits and their counties, read 2026-11-28.",
+          "url": "https://www.courts.mo.gov/file.jsp?id=281"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Missouri — statewide, all 115 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/mo/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
@@ -1521,7 +1599,7 @@ table.matrix code {
       "@id": "https://districtry.com/mo/sources.html#dataset-county-commissioner",
       "identifier": "county-commissioner",
       "name": "County Commission District",
-      "description": "The county commission district covering the point, and the district commissioner elected from it, in the 42 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner. mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.",
+      "description": "The county commission district covering the point, and the district commissioner elected from it, in the 43 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner. mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.",
       "url": "https://districtry.com/mo/sources.html#layer-county-commissioner",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/mo/sources.html#catalog"
@@ -1620,7 +1698,7 @@ table.matrix code {
       ],
       "spatialCoverage": {
         "@type": "Place",
-        "name": "42 of Missouri's 114 counties; hidden in the other 72 and in the City of St. Louis, which the Data gaps panel lists and explains"
+        "name": "43 of Missouri's 114 counties; hidden in the other 71 and in the City of St. Louis, which the Data gaps panel lists and explains"
       }
     },
     {
@@ -1713,10 +1791,87 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/mo/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its election authority numbers or names it, in the 10 counties and the City of St. Louis whose precinct map was found (St. Louis County, Jackson with Kansas City, St. Charles, the City of St. Louis, Greene, Clay, Jefferson, Jasper, Franklin, Buchanan and Cape Girardeau); in the other 104 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/mo/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mo/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The St. Louis County Board of Election Commissioners' layer of its precincts for the 3 November 2026 election, \"November 3, 2026 General Election - Precincts\"; 1,213 precincts, 239 of them nonresidential. Last edited 2026-09-22. No licence is named.",
+          "url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jackson County's layer of its precincts outside Kansas City, \"Jackson County Precincts\" (layer Jackson_County_7-2023), published in the Jackson County, Missouri GIS organisation; 647 records joined into 221 precincts. Last edited 2024-02-27. No licence is named.",
+          "url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Kansas City Board of Election Commissioners' layer of Kansas City's precincts in Jackson County, \"Precincts 2023 view\"; 436 precincts. Last edited 2025-03-14. No licence is named.",
+          "url": "https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "St. Charles County's layer of its voting precincts, \"ElectionGeography_public\" (layer 9, VotingPrecincts), published in St. Charles County Government's organisation; 115 precincts. Last edited 2026-09-03. Its licence field holds Esri's Apache licence for the solution template the layer was made from.",
+          "url": "https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City of St. Louis's layer of its 2024 precincts, \"Precincts 2024 Standard\"; 207 precincts. Last edited 2025-09-08. No licence is named.",
+          "url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The voter district layer of the Sample Ballot Map that Greene County's election website links to, \"FebSampleBallot\" (layer 1, Voter District Outlines); 464 records joined into 118 voting districts. Last edited 2026-10-27. No licence is named.",
+          "url": "https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Clay County Board of Election Commissioners' ballot styles for the 3 November 2026 election, \"BallotLookup112026PL_WFL1\", credited \"Election Board, Clay County, MO\"; 104 records with a precinct name joined into 82 precincts. Last edited 2026-09-21. No licence is named.",
+          "url": "https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jefferson County's layer of its voting precincts, \"Voting Precincts\", kept by the county clerk and the county assessor; 88 records drawn as 84 precincts. Last edited 2025-09-10. A disclaimer of warranty and no licence.",
+          "url": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jasper County's layer of its voting precincts, \"Voting Precincts\", published in Jasper County, MO GIS's organisation; 74 records joined into 69 precincts. Last edited 2019-09-17. No licence is named.",
+          "url": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Franklin County's layer of its precincts for the 3 November 2026 election, \"PRECINCT11_3_2026\", in the Franklin County Map the county's website links to; 35 precincts. Last edited 2026-10-19. No licence is named.",
+          "url": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Buchanan County's layer of its voting precincts, \"Voting Information Map_New_WFL1\" (layer 3, Voting Precinct), published in Buchanan County GIS's organisation; 22 precincts. Last edited 2026-10-19. No licence is named.",
+          "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Cape Girardeau County's layer of its voting districts, \"Elections PublicView\" (layer 0, Voting Districts); 221 records joined into 32 precincts. Last edited 2025-02-28. No licence is named.",
+          "url": "https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Missouri — 10 of the 114 counties and the City of St. Louis (58.5% of the 2020 population)"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/mo/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City, Town or Village",
-      "description": "The city, town or village containing the point, if any. NO OFFICEHOLDER YET. Missouri's cities, towns and villages elect their own officials, and no statewide roster of them was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mo-municipal-officeholders.",
+      "description": "The city, town or village containing the point, if any. In Missouri's twenty-seven cities of 25,000 people or more (Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, O'Fallon, St. Joseph, St. Charles, Blue Springs, St. Peters, Florissant, Joplin, Chesterfield, Wentzville, Jefferson City, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Kirkwood, Maryland Heights, Gladstone, Grandview and Hazelwood), the mayor and every member of the council or Board of Aldermen, written down from each city's own pages and proved against those pages by mo/scripts/build_mo_city_councils.py, which fails when a name is no longer on the page it cites (mo/data/app/mo-city-councils.json, 251 seats read 2026-11-28; three pages that refuse automated readers, Kansas City's, Kirkwood's and Grandview's, were read once by hand and are kept as dated excerpts). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's own voters or the whole city elect it, and the wards of nineteen cities are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap mo-municipal-officeholders.",
       "url": "https://districtry.com/mo/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/mo/sources.html#catalog"
@@ -1731,6 +1886,88 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Missouri — statewide. A point outside every city, town and village is unincorporated, which the card states"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mo/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district, ward or zone containing the point in Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, St. Joseph, St. Charles, Florissant, Chesterfield, Wentzville, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Maryland Heights or Hazelwood, and the members its voters elect. The members each ward elects, from the same roster the City card reads (mo/data/app/mo-city-councils.json), written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/mo/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mo/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Kansas City — Data_Layers/Council_Districts, layer 0 on the city's own map server, which also names each district's two members: 6 council districts, read 2026-11-28.",
+          "url": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of St. Louis — Census_2020___2021_Wards_v2, layer 0 in the city's own ArcGIS Online organisation: 14 wards, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Springfield — City_Council_Zones, layer 3 in the city's own ArcGIS Online organisation: 4 council zones, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Columbia — View_Services/Wards, layer 0 on the city's own map server, carrying ordinance 24957 of 21 March 2022: 6 wards, read 2026-11-28.",
+          "url": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Independence — Cadastral/City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Lee's Summit — City_Officials, layer 2 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Buchanan County GIS — City_Council_Map_WFL1, layer 1, St. Joseph's council districts, last edited 2 December 2025: 4 districts, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of St. Charles — Wards_2022 (\"Wards Authoritative\"), layer 0 in the city's own ArcGIS Online organisation, last edited 19 November 2026: 10 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Wentzville — City_Wards_March_2026, layer 31 in the city's own ArcGIS Online organisation: 3 wards, read 2026-11-28.",
+          "url": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Cape Girardeau — Boundaries_Dataset, layer 40 (Ward Council Members) in the city's own ArcGIS Online organisation: 6 wards; its member names and address field are not read, read 2026-11-28.",
+          "url": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Liberty — CityWards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Raytown — Zoning_Wards_WFL1, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "St. Louis County Election Board — Municipality_Wards_Jan2026, layer 0, the wards of every city in the county: read for Ballwin (4), Chesterfield (4), Florissant (9), Hazelwood (8), Maryland Heights (4), University City (3) and Wildwood (8), read 2026-11-28.",
+          "url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The nineteen cities above. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview also elect by ward and publish no map of their wards this app can read; Joplin, Kirkwood and Gladstone elect every member citywide. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

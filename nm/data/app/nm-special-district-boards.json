@@ -1,0 +1,464 @@
+{
+ "districts": {
+  "albuquerque-metro-flood": {
+   "basis": "by-district",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Tim Eichenberg",
+     "seat": 3
+    },
+    {
+     "elected": "2025",
+     "name": "Ronald R Bohannan",
+     "seat": 4
+    },
+    {
+     "elected": "2023",
+     "name": "Bruce M Thomson",
+     "seat": 5
+    }
+   ],
+   "openOnBallot": [],
+   "proclamationPages": "page 3 (Bernalillo County)",
+   "seats": 5
+  },
+  "alpine-village-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Lay Powell"
+    }
+   ],
+   "proclamationPages": "page 21 (Lincoln County)"
+  },
+  "alto-lakes-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Gale Olen Maxwell"
+    },
+    {
+     "elected": "2025",
+     "name": "Kenneth L Meunier"
+    },
+    {
+     "elected": "2025",
+     "name": "Ronald Don Duncan"
+    }
+   ],
+   "proclamationPages": "pages 20 to 21 (Lincoln County)"
+  },
+  "anthony-ws": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Ron E Gillett"
+    }
+   ],
+   "proclamationPages": "pages 11 to 13 (Doña Ana County)"
+  },
+  "artesia-hospital": {
+   "basis": "by-district",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Lacey Breighanne Archuleta",
+     "seat": 1
+    },
+    {
+     "elected": "2023",
+     "name": "Jarrod L Moreau",
+     "seat": 2
+    },
+    {
+     "elected": "2023",
+     "name": "Perry W Conner",
+     "seat": 3
+    },
+    {
+     "elected": "2025",
+     "name": "Daniel K Parker",
+     "seat": 4
+    },
+    {
+     "elected": "2025",
+     "name": "Karen R Waldrip",
+     "seat": 5
+    }
+   ],
+   "openOnBallot": [],
+   "proclamationPages": "page 14 (Eddy County)",
+   "seats": 5
+  },
+  "bluewater-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Micheal Troy Sands"
+    },
+    {
+     "elected": "2025",
+     "name": "Steven N McCoy"
+    }
+   ],
+   "proclamationPages": "page 9 (Cibola County)"
+  },
+  "cibola-general-hospital": {
+   "basis": "none",
+   "members": []
+  },
+  "cottonwood-walnut-watershed": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "James H Johnson"
+    }
+   ],
+   "proclamationPages": "pages 5 to 7 (Chaves County) and 13 to 14 (Eddy County)"
+  },
+  "eastern-sandoval-flood": {
+   "basis": "no-result",
+   "members": [],
+   "proclamationPages": "page 34 (Sandoval County)"
+  },
+  "el-prado-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Telesfor R Gonzales"
+    },
+    {
+     "elected": "2025",
+     "name": "Trudy Sufrin Abrams"
+    }
+   ],
+   "proclamationPages": "page 42 (Taos County)"
+  },
+  "el-valle-ws": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Andrew D Chavez"
+    },
+    {
+     "elected": "2023",
+     "name": "James P Maestas"
+    },
+    {
+     "elected": "2023",
+     "name": "Norman P Vigil"
+    }
+   ],
+   "proclamationPages": "pages 40 to 42 (Taos County)"
+  },
+  "eldorado-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Elizabeth B Roghair"
+    },
+    {
+     "elected": "2025",
+     "name": "Gary Dean Sanford"
+    }
+   ],
+   "proclamationPages": "page 37 (Santa Fe County)"
+  },
+  "espanola-rio-chama-watershed": {
+   "basis": "none",
+   "members": []
+  },
+  "eunice-hospital": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Cari Nicole Coy"
+    },
+    {
+     "elected": "2025",
+     "name": "Kysha Rockell McBee"
+    }
+   ],
+   "proclamationPages": "page 19 (Lea County)"
+  },
+  "hackberry-watershed": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Heath Eugene Willingham"
+    },
+    {
+     "elected": "2023",
+     "name": "Michael Anthony Click"
+    },
+    {
+     "elected": "2023",
+     "name": "Richard G West"
+    },
+    {
+     "elected": "2023",
+     "name": "Thomas L Garner"
+    },
+    {
+     "elected": "2023",
+     "name": "Woods E Houghton"
+    }
+   ],
+   "proclamationPages": "pages 13 to 14 (Eddy County)"
+  },
+  "jal-hospital": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Bridgot Denise Fulfer"
+    },
+    {
+     "elected": "2025",
+     "name": "Johnny M Owen II"
+    }
+   ],
+   "proclamationPages": "page 19 (Lea County)"
+  },
+  "la-union-watershed": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Veronica Villalobos"
+    }
+   ],
+   "proclamationPages": "pages 11 to 13 (Doña Ana County)"
+  },
+  "lower-rio-grande-water-works": {
+   "basis": "by-district",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Enrique Anchondo Franco",
+     "seat": 2,
+     "writeIn": true
+    },
+    {
+     "elected": "2025",
+     "name": "James Cadena",
+     "seat": 3
+    },
+    {
+     "elected": "2025",
+     "name": "Juan L Perez Sr",
+     "seat": 5
+    },
+    {
+     "elected": "2023",
+     "name": "Glory Juarez",
+     "seat": 6
+    },
+    {
+     "elected": "2025",
+     "name": "Muriel E Bowles",
+     "seat": 7
+    }
+   ],
+   "openOnBallot": [
+    4
+   ],
+   "proclamationPages": "page 13 (Doña Ana County)",
+   "seats": 7
+  },
+  "mcclead-watershed": {
+   "basis": "none",
+   "members": []
+  },
+  "middle-rio-grande-conservancy": {
+   "basis": "none",
+   "members": []
+  },
+  "nor-lea-hospital": {
+   "basis": "by-district",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Agustin Dorado",
+     "seat": 1
+    },
+    {
+     "elected": "2023",
+     "name": "Rosina A Insilan",
+     "seat": 2
+    },
+    {
+     "elected": "2025",
+     "name": "Robert Delacruz",
+     "seat": 3
+    },
+    {
+     "elected": "2025",
+     "name": "Manuel Quiroz Jr",
+     "seat": 4
+    },
+    {
+     "elected": "2025",
+     "name": "Julia Ann Myers",
+     "seat": 5
+    }
+   ],
+   "openOnBallot": [],
+   "proclamationPages": "page 19 (Lea County)",
+   "seats": 5
+  },
+  "pecos-valley-artesian-conservancy": {
+   "basis": "none",
+   "members": []
+  },
+  "pena-blanca-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Amanda Mares"
+    }
+   ],
+   "proclamationPages": "page 35 (Sandoval County)"
+  },
+  "rio-san-jose-flood": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Rex L Robinson"
+    },
+    {
+     "elected": "2023",
+     "name": "Roy R Jones"
+    }
+   ],
+   "proclamationPages": "pages 7 to 9 (Cibola County) and 22 to 23 (McKinley County)"
+  },
+  "south-central-colfax-hospital": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Kaycee M Sandoval",
+     "seatName": "District 1"
+    },
+    {
+     "elected": "2025",
+     "name": "Debra Chris Campbell",
+     "seatName": "District 2"
+    },
+    {
+     "elected": "2025",
+     "name": "Boe Charles Lopez",
+     "seatName": "District 3"
+    }
+   ],
+   "proclamationPages": "page 10 (Colfax County) and page 44 (Union County)"
+  },
+  "southern-sandoval-flood": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Edward L Paulsgrove"
+    },
+    {
+     "elected": "2025",
+     "name": "Ronald A Abramshe"
+    }
+   ],
+   "proclamationPages": "page 34 (Sandoval County)"
+  },
+  "sun-valley-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Brenda Dawson Lukefahr"
+    },
+    {
+     "elected": "2025",
+     "name": "Sarah J Mazur"
+    }
+   ],
+   "proclamationPages": "page 21 (Lincoln County)"
+  },
+  "timberon-ws": {
+   "basis": "2025-only",
+   "members": [
+    {
+     "elected": "2025",
+     "name": "Caleb Boone Flora"
+    },
+    {
+     "elected": "2025",
+     "name": "Derenda Windham Robb"
+    },
+    {
+     "elected": "2025",
+     "name": "Jesse James Duckett"
+    },
+    {
+     "elected": "2025",
+     "name": "Joshua Dale McCurdy"
+    },
+    {
+     "elected": "2025",
+     "name": "Otis Loyd Price"
+    }
+   ],
+   "proclamationPages": "page 25 (Otero County)"
+  },
+  "upper-gila-valley-watershed": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Destre D Shelley"
+    },
+    {
+     "elected": "2023",
+     "name": "Garret A Allsup"
+    },
+    {
+     "elected": "2023",
+     "name": "Neil Michael Kaspar"
+    }
+   ],
+   "proclamationPages": "pages 14 to 15 (Grant County)"
+  },
+  "upper-rio-grande-watershed": {
+   "basis": "no-2025-seat",
+   "members": [
+    {
+     "elected": "2023",
+     "name": "Joe A Romero"
+    }
+   ],
+   "proclamationPages": "pages 27 to 28 (Rio Arriba County)"
+  },
+  "valley-ws": {
+   "basis": "none",
+   "members": []
+  }
+ },
+ "proclamationUrl": "https://www.sos.nm.gov/wp-content/uploads/2025/08/FinalProclamation_2025_English.pdf",
+ "read": "2026-11-30",
+ "resultsUrl": {
+  "2023": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2858",
+  "2025": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2897"
+ },
+ "source": "New Mexico Secretary of State, official results of the 2023 and 2025 regular local elections, and the proclamation of the 2025 regular local election"
+}

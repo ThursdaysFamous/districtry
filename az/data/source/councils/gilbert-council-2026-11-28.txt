@@ -1,0 +1,33 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.gilbertaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation, footer, biographies and the list of past mayors left out; notes in square brackets are this project's, not the page's.
+
+https://www.gilbertaz.gov/departments/town-hall/mayor-town-council
+
+The Gilbert Town Council consists of a Mayor and six Councilmembers. The Mayor and Council serve at-large, representing all citizens and serve four-year terms; there are no term limits and members can be elected to consecutive terms of office. Gilbert municipal elections are non-partisan.
+
+To contact the entire Town Council, please email councilmembers@gilbertaz.gov
+
+Mayor Scott Anderson
+(480) 503-6764 (Office) | Scott.Anderson@gilbertaz.gov
+
+Vice Mayor Chuck Bongiovanni
+(480) 503-6764 (Office) | Chuck.Bongiovanni@gilbertaz.gov
+
+Councilmember Bobbi Buchli
+(480) 503-6764 (Office) | Bobbi.Buchli@gilbertaz.gov
+[Biography: elected to Gilbert Town Council November 2022 and sworn into office on Jan 10, 2023.]
+
+Councilmember Kenny Buckland
+(480) 503-6764 (Office) | Kenny.Buckland@gilbertaz.gov
+
+Councilmember Yung Koprowski
+(480) 503-6764 (Office) | Yung.Koprowski@gilbertaz.gov
+
+Councilmember Monte Lyons
+(480) 503-6764 (Office) | Monte.Lyons@gilbertaz.gov
+[Biography: elected to the Gilbert Town Council in July 2024.]
+
+Councilmember Jim Torgeson
+(480) 503-6764 (Office) | Jim.Torgeson@gilbertaz.gov
+[Biography: elected to the Gilbert Town Council in November 2022.]
+
+[Previous Gilbert Mayors, last line:] Scott Anderson, 2025 - Present
