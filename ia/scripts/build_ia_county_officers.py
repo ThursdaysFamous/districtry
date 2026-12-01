@@ -205,6 +205,91 @@ SUPERVISOR_ELECT = {
 }
 
 
+# A BOARD ISAC LISTS AT AN ILLEGAL SIZE KEEPS THE BOARD LAST SHIPPED (Adam,
+# 2026-12-01: "Keep"). On 2026-11-27 ISAC listed 6 supervisor rows for Carroll,
+# one of them the county's sheriff, and 4 for Crawford. That is the directory
+# being wrong about a board, not the board changing, so the last board that
+# passed every gate is carried with `supervisorsLastRead`, the day it was last
+# read, the way build_ia_county_chair.py carries a chair. Carried only for
+# MAX_CARRY_DAYS and never across 1 January: Iowa supervisors' terms start in
+# January, so a board read before then is not a claim about the board after.
+# Only the illegal-size failure carries; a size that disagrees with the
+# district geometry stays withheld, because there the map may be what moved.
+MAX_CARRY_DAYS = 60
+BOARD_FIELDS = ("supervisors", "boardPhone", "supervisorPlan", "supervisorSeats",
+                "supervisorSource")
+
+
+def last_read_date(geoid, sups):
+    """The day the weekly refresh last shipped exactly this board, or None.
+
+    Used only for a board carried for the first time, whose record carries no
+    stamp of its own: newest first, the first refresh commit whose copy of the
+    file names these same supervisors for this county. Every board in such a
+    refresh had just been read from ISAC and passed the gates. The date is the
+    commit's, which can be a few days after the read, never before it.
+    """
+    import subprocess  # noqa: PLC0415
+    rel = os.path.relpath(OUT, REPO_ROOT)
+    want = sorted(m.get("name") for m in sups or [])
+
+    def git(*args):
+        return subprocess.run(["git"] + list(args), capture_output=True,
+                              text=True, check=True, cwd=REPO_ROOT).stdout
+
+    try:
+        log = git("log", "-20", "--format=%H %cs",
+                  "--grep=^Update IA county officer roster", "--", rel)
+        for line in log.splitlines():
+            sha, day = line.split()
+            then = (json.loads(git("show", "%s:./%s" % (sha, rel))).get(geoid) or {})
+            if sorted(m.get("name") for m in then.get("supervisors") or []) == want:
+                return day
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+    return None
+
+
+def carry_board(was, today, fallback_read):
+    """(fields to ship, None) for a carried board, or (None, why it is not)."""
+    was = was or {}
+    sups = was.get("supervisors") or []
+    if len(sups) not in LEGAL_BOARD_SIZES:
+        return None, "no legal board was shipped before"
+    stamp = was.get("supervisorsLastRead") or fallback_read
+    try:
+        read = datetime.date.fromisoformat(stamp)
+        now = datetime.date.fromisoformat(today)
+    except (TypeError, ValueError):
+        return None, "no date says when the board was last read"
+    if read.year < now.year:
+        return None, "1 January has passed since it was read on %s" % stamp
+    age = (now - read).days
+    if age > MAX_CARRY_DAYS:
+        return None, "last read %d days ago, past the %d-day limit" % (age, MAX_CARRY_DAYS)
+    out = {k: was[k] for k in BOARD_FIELDS if k in was}
+    out["supervisorsLastRead"] = stamp
+    return out, None
+
+
+CARRY_BOARD_CASES = [
+    ("Carroll: carried, stamped from the last refresh", "2026-12-01", "2026-11-15",
+     {"supervisors": [{"name": n} for n in "ABCDE"], "boardPhone": "1"}, True),
+    ("already carried: keeps its own stamp", "2026-12-08", None,
+     {"supervisors": [{"name": n} for n in "ABC"], "supervisorsLastRead": "2026-11-15"},
+     True),
+    ("61 days old: dropped", "2027-01-15", None,
+     {"supervisors": [{"name": n} for n in "ABC"], "supervisorsLastRead": "2026-11-15"},
+     False),
+    ("across 1 January: dropped", "2027-01-02", "2026-12-30",
+     {"supervisors": [{"name": n} for n in "ABC"]}, False),
+    ("nothing legal shipped before: dropped", "2026-12-01", "2026-11-15",
+     {"supervisorsWithheld": "x"}, False),
+    ("no date at all: dropped", "2026-12-01", None,
+     {"supervisors": [{"name": n} for n in "ABC"]}, False),
+]
+
+
 def seat_serving_members(county, sups, today):
     """Swap a supervisor-elect ISAC already lists for the member still serving.
     Returns (rows, keys used). Raises once an entry's date has passed."""
@@ -803,8 +888,14 @@ def selftest():
         if g != w:
             bad.append("%s -> %r, wanted %r" % (label, g, w))
         print("  %-4s %s" % ("OK" if g == w else "FAIL", label))
+    for label, today, fallback, was, want in CARRY_BOARD_CASES:
+        got = carry_board(was, today, fallback)[0] is not None
+        if got != want:
+            bad.append("%s -> %r, wanted %r" % (label, got, want))
+        print("  %-4s %s" % ("OK" if got == want else "FAIL", label))
     total = (len(DISPLAY_CASES) + len(PARTY_JOIN_CASES)
-             + len(SUPERVISOR_ADDRESS_CASES) + len(own) + 2)
+             + len(SUPERVISOR_ADDRESS_CASES) + len(own) + 2
+             + len(CARRY_BOARD_CASES))
     if bad:
         sys.exit("build-ia-county-officers --selftest: FAIL — %d case(s): %s"
                  % (len(bad), "; ".join(bad)))
@@ -886,6 +977,7 @@ def main():
     elects_used = set()
     today = datetime.date.today().isoformat()
     withheld_detail = []
+    carried_boards = 0
     # Every name this build strips a leading honorific from, printed so the
     # edit is reviewable rather than silent -- it changes a NAME, and a name
     # here is also the key ia-county-board-chairs.json joins on.
@@ -1153,6 +1245,20 @@ def main():
                       file=sys.stderr)
                 reason = None
 
+        if reason and len(sups) not in LEGAL_BOARD_SIZES:
+            was = prior.get(geoid) or {}
+            kept, why = carry_board(
+                was, today, None if was.get("supervisorsLastRead")
+                else last_read_date(geoid, was.get("supervisors")))
+            if kept:
+                entry.update(kept)
+                carried_boards += 1
+                print("  CARRIED   %-13s %d supervisor(s) last read %s (%s)"
+                      % (county, len(kept["supervisors"]),
+                         kept["supervisorsLastRead"], reason), file=sys.stderr)
+                reason = None
+            else:
+                print("  NOT CARRIED %-11s %s" % (county, why), file=sys.stderr)
         if reason:
             entry["supervisorsWithheld"] = reason
             withheld += 1
@@ -1304,6 +1410,9 @@ def main():
               file=sys.stderr)
     for line in withheld_detail:
         print("  supervisors withheld: %s" % line, file=sys.stderr)
+    if carried_boards:
+        print("  %d board(s) carried from the last shipped file (CARRIED lines "
+              "above)" % carried_boards, file=sys.stderr)
 
     # An address on a domain that cannot receive mail is a contact a reader
     # gets no bounce from; the withhold list drops it and keeps the name,
