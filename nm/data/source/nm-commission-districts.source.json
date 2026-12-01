@@ -1,0 +1,38 @@
+{
+ "districts_per_county": {
+  "Bernalillo County": 5,
+  "Chaves County": 5,
+  "Cibola County": 5,
+  "Curry County": 5,
+  "Do\u00f1a Ana County": 5,
+  "Eddy County": 5,
+  "Grant County": 5,
+  "Guadalupe County": 3,
+  "Lea County": 5,
+  "Lincoln County": 5,
+  "Luna County": 3,
+  "McKinley County": 3,
+  "Otero County": 3,
+  "Quay County": 3,
+  "Rio Arriba County": 3,
+  "Roosevelt County": 5,
+  "San Juan County": 5,
+  "Sandoval County": 5,
+  "Santa Fe County": 5,
+  "Socorro County": 5,
+  "Taos County": 5,
+  "Torrance County": 3,
+  "Valencia County": 5
+ },
+ "fetched": "2026-11-30",
+ "fingerprint": {
+  "districts": 101,
+  "sha256": "b740e82950aa2a81071ed1b8d39c1f31d6c9249fcea1fa4f31d2eea9b01c7612"
+ },
+ "item": null,
+ "layer": "https://edacarcweb.unm.edu/arcgis/rest/services/SOS/NMSOS_Political/MapServer/4",
+ "layer_edited": null,
+ "part_records_joined": 3,
+ "shipped_sha256": "186860d374a99b62d0fafa0edb653a6212b4fbd901c25b2590b22a5803dcb13b",
+ "skipped_records": 6
+}
