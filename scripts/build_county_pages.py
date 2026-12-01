@@ -3444,8 +3444,8 @@ def mo_county_bodies(inst):
                         "which this app has not checked against the precinct "
                         "records the county's elections use, so near the line, "
                         "check with the county clerk.")
-            if any(p.get("byStreet") for p in props):
-                # drawn from the clerk's own precinct report, so the sentence
+            if any(p.get("byStreet") or p.get("precinctsOnly") for p in props):
+                # drawn from the clerk's own precinct list, so the sentence
                 # above would be false; the Census's 2020 precinct lines are
                 # what this app cannot vouch for
                 cta_note = ("Opens the map with the county and commission district "
