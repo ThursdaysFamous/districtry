@@ -74,8 +74,9 @@ district, writing that its own line is slightly different, so it is drawn
 the same way and marked approximate. And Caldwell's clerk e-mailed, on
 2026-11-19, a map of its townships in two colours, west and east, drawn from
 TIGER's townships; and Lafayette's clerk pointed, on 2026-11-30, to the
-Commissioner District layer of its own map viewer.
-Those 50 are SOURCES below. The other 64 counties and the City of St. Louis are not
+Commissioner District layer of its own map viewer. And Pemiscot's clerk
+listed, on 2026-12-01, the precincts in each district, drawn like Newton's.
+Those 51 are SOURCES below. The other 63 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -457,6 +458,26 @@ SOURCES = {
                                      "Lincoln", "New York"],
                 "Western District": ["Hamilton", "Kidder", "Kingston", "Mirabile", "Rockford"]},
             "sent": "2026-11-19"},
+    # Pemiscot's county clerk (Pam Treece) answered the follow-up letter on
+    # 2026-12-01: "We have an Associate Commissioner for District 1, and
+    # Associate Commissioner for District 2", with a spreadsheet listing each
+    # district's precincts (created 2012, last saved 2014; kept out of this
+    # repository, SHA-256 3de5f22ccdcb38c29f275b58843b65d577423f423d7e0268b8
+    # 07616016d5a98b). Its 20 names are the Census Bureau's 20 voting districts
+    # of 2020 for the county (the list prints "Hayti 1 & 2", "Hayti Heights",
+    # "Steele" and "Caruthersville 1, 2, 3 & 4", which the Census draws as
+    # Hayti 1 and Hayti 2, Hayti Heights 1,2,3, Steele 1,2,Rural and one
+    # Caruthersville). The precincts put every one of TIGER's 12 townships
+    # whole in one district (Braggadocio, Butler, Concord, Godair, Hayti,
+    # Little River and Pascola in District 1), as RSMo 49.010 asks. The roster
+    # prints First and Second District.
+    "155": {"precincts": {
+                "First District": ["Bragg City", "Braggadocio", "Butler", "Concord", "Deering",
+                                   "Godair", "Hayti 1", "Hayti 2", "Hayti Heights 1,2,3",
+                                   "Homestown", "Pascola", "Wardell"],
+                "Second District": ["Caruthersville", "Cooter", "Cottonwood", "Holland",
+                                    "McCarty", "Steele 1,2,Rural", "Tyler", "Virginia"]},
+            "listed": "2026-12-01"},
     "059": {"precincts": {
                 "Northern District": ["Benton North", "Grant", "Jasper", "Lincoln", "Miller",
                                       "Sherman"],

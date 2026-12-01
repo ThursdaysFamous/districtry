@@ -384,6 +384,17 @@
   "spreadPct": 6.9,
   "unplaced2020": 0
  },
+ "29155": {
+  "county": "Pemiscot County",
+  "people2020": {
+   "First District": 5377,
+   "Second District": 10284
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 62.7,
+  "unplaced2020": 0
+ },
  "29157": {
   "county": "Perry County",
   "people2020": {
