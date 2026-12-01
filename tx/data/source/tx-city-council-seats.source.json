@@ -1,0 +1,3012 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://costx.us/city-manager-city-council/": {
+   "bytes": 278586,
+   "client": "token",
+   "emails": [
+    "atlarge@costx.us",
+    "district1@costx.us",
+    "mayor@costx.us"
+   ],
+   "final": "https://costx.us/city-manager-city-council/",
+   "names": [
+    "Alejandro Garcia",
+    "Cesar Nevarez",
+    "Irene Rojas",
+    "Maria “Gina” Cordero",
+    "Ruben Reyes",
+    "Rudy Cruz Jr"
+   ],
+   "phones": [
+    "9152083955",
+    "9152384907",
+    "9152388197",
+    "9152487464",
+    "9152488892",
+    "9154971732"
+   ],
+   "read": "2026-11-29",
+   "sha256": "910a4d569a91afc4ac1278dc5505a193a00b8b85c664c4e0842855f200dd1ea5"
+  },
+  "https://dallascityhall.com/government/Pages/city-council.aspx": {
+   "bytes": 57695,
+   "client": "token",
+   "final": "https://dallascityhall.com/government/Pages/city-council.aspx",
+   "names": [
+    "Adam Bazaldua",
+    "Cara Mendelsohn",
+    "Chad West",
+    "Gay Donnell Willis",
+    "Jaime Resendez",
+    "Jesse Moreno",
+    "Kathy Stewart",
+    "Laura Cadena",
+    "Lorie Blair",
+    "Maxie Johnson",
+    "Paul E. Ridley",
+    "Paula Blackmon",
+    "William Roth",
+    "Zarin D. Gracey"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d736bae8eb6352f784737b4b25e776146d3d1dbd8d6c0ffe3b3c3603719f7113"
+  },
+  "https://dallascityhall.com/government/citymayor/Pages/default.aspx": {
+   "bytes": 47759,
+   "client": "token",
+   "final": "https://dallascityhall.com/government/citymayor/Pages/default.aspx",
+   "names": [
+    "Eric L. Johnson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c84539b8da33953ecb0d2853072e6d0b7711c31614f8f317f696fcf235640f48"
+  },
+  "https://pharr-tx.gov/government/mayor-and-city-commissioners/": {
+   "bytes": 579012,
+   "client": "token",
+   "emails": [
+    "commissioner1@pharr-tx.gov",
+    "commissioner2@pharr-tx.gov",
+    "commissioner3@pharr-tx.gov",
+    "commissioner4@pharr-tx.gov",
+    "commissioner5@pharr-tx.gov",
+    "commissioner6@pharr-tx.gov",
+    "mayor@pharr-tx.gov"
+   ],
+   "final": "https://pharr-tx.gov/government/mayor-and-city-commissioners/",
+   "names": [
+    "Ambrosio “Amos” Hernandez, MD",
+    "Daniel Chavez",
+    "Itza Flores",
+    "Michael Pacheco",
+    "Ramiro Caballero, MD",
+    "Ricardo Medina",
+    "Roberto “Bobby” Carrillo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "78bd9ef169d1ec6d9dc4ecdb606bb3d74062eef209044ff9098d985b2cdc5d5e"
+  },
+  "https://prospertx.gov/223/Town-Council": {
+   "bytes": 99138,
+   "client": "token",
+   "final": "https://prospertx.gov/223/Town-Council",
+   "names": [
+    "Amy Bartley",
+    "Cameron Reeves",
+    "Chris Kern",
+    "Craig Andres",
+    "David F. Bristol",
+    "Doug Charles",
+    "Marcus E. Ray"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8aa0c95240a41b00d00e048176dd7de5cb6fd2f4ea515e06c8fc948585c15c51"
+  },
+  "https://sanmarcostx.gov/149/City-Council": {
+   "bytes": 133199,
+   "client": "token",
+   "final": "https://sanmarcostx.gov/149/City-Council",
+   "names": [
+    "Alyssa Garza",
+    "Amanda Rodriguez",
+    "Heather Hunter",
+    "Josh Paselk",
+    "Lisa Prewitt",
+    "Lorenzo Gonzalez",
+    "Matthew Mendoza"
+   ],
+   "read": "2026-11-29",
+   "sha256": "92f36484b82213618237b26cc54bbc225872a2cec40ab254d3586a0ea0707d8b"
+  },
+  "https://www.abilenetx.gov/526/City-Council": {
+   "bytes": 124279,
+   "client": "token",
+   "emails": [
+    "benjamin.bailey@abilenetx.gov",
+    "jay.patterson@abilenetx.gov",
+    "lynn.beard@abilenetx.gov",
+    "miguel.espinoza@abilenetx.gov",
+    "shane.price@abilenetx.gov",
+    "travis.craver@abilenetx.gov",
+    "weldon.hurt@abilenetx.gov"
+   ],
+   "final": "https://www.abilenetx.gov/526/City-Council",
+   "names": [
+    "Benjamin Bailey",
+    "Jay Patterson",
+    "Lynn Beard",
+    "Miguel Espinoza",
+    "Shane Price",
+    "Travis Craver",
+    "Weldon W. Hurt"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fb34154bd01f40b7df4e8c438fb9f82d56603a6b3ba1a54ffc12763c865cf1bb"
+  },
+  "https://www.allentx.gov/government/city_council/index.php": {
+   "bytes": 107414,
+   "client": "token",
+   "emails": [
+    "amy.gnadt@allentx.gov",
+    "ben.trahan@allentx.gov",
+    "carl.clemencich@allentx.gov",
+    "cschulmeister@allentx.gov",
+    "ken.cook@allentx.gov",
+    "michael.schaeffer@allentx.gov",
+    "tommy.baril@allentx.gov"
+   ],
+   "final": "https://www.allentx.gov/government/city_council/index.php",
+   "names": [
+    "Amy Gnadt",
+    "Ben Trahan",
+    "Carl Clemencich",
+    "Chris Schulmeister",
+    "Ken Cook",
+    "Michael Schaeffer",
+    "Tommy Baril"
+   ],
+   "phones": [
+    "2145094120",
+    "2145094121",
+    "2145094122",
+    "2145094123",
+    "2145094124",
+    "2145094125",
+    "2145094126"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3d7fd00f920598f899882666c49d2bf934cf3cba2b71a32146bdd29bd1278389"
+  },
+  "https://www.alvin.gov/176/City-Council": {
+   "bytes": 105349,
+   "client": "token",
+   "emails": [
+    "ashley.davis@alvin.gov",
+    "cvaughn@cityofalvin.com",
+    "gadame@cityofalvin.com",
+    "kmoore@cityofalvin.com",
+    "mdekeyzer@cityofalvin.com",
+    "mvela@cityofalvin.com",
+    "rgarivey@cityofalvin.com",
+    "scott.salter@alvin.gov"
+   ],
+   "final": "https://www.alvin.gov/176/City-Council",
+   "names": [
+    "Ashley Davis",
+    "Chris Vaughn",
+    "Gabe Adame",
+    "Keko Moore",
+    "Martin Vela",
+    "Meagan DeKeyzer",
+    "Richard Garivey",
+    "Scott Salter"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4442a718bdb1766e1dfd61655609f993bab0cdd84fae795c93e00a65027b6af0"
+  },
+  "https://www.amarillo.gov/mayor-council-members/": {
+   "bytes": 245902,
+   "client": "token",
+   "emails": [
+    "cole.stanley@amarillo.gov",
+    "david.prescott@amarillo.gov",
+    "don.tipps@amarillo.gov",
+    "les.simpson@amarillo.gov",
+    "tim.reid@amarillo.gov"
+   ],
+   "final": "https://www.amarillo.gov/mayor-council-members/",
+   "names": [
+    "Cole Stanley",
+    "David Prescott",
+    "Don Tipps",
+    "Les Simpson",
+    "Tim Reid"
+   ],
+   "phones": [
+    "8063760780",
+    "8065846175",
+    "8066737770",
+    "8066746062",
+    "8066819452"
+   ],
+   "read": "2026-11-29",
+   "sha256": "16e834bc161a5bbb9db316b2edff3f5c5987963666e6f5f23c73e3a5ee094a8f"
+  },
+  "https://www.arlingtontx.gov/Government/City-Government/City-Council/City-Council-Members": {
+   "bytes": 117231,
+   "client": "token",
+   "final": "https://www.arlingtontx.gov/Government/City-Government/City-Council/City-Council-Members",
+   "names": [
+    "Bowie Hogg",
+    "Brittney Garcia-Dumas",
+    "Jason Shelton",
+    "Jim Ross",
+    "Long Pham",
+    "Mauricio Galante",
+    "Nikkie Hunter",
+    "Raul H. Gonzalez",
+    "Tom Ware"
+   ],
+   "phones": [
+    "8174596122"
+   ],
+   "read": "2026-11-29",
+   "sha256": "471f09a41e23273b5496ff2aa18cfacac791953303813543dfb901601ca04c02"
+  },
+  "https://www.austintexas.gov/council": {
+   "bytes": 113665,
+   "client": "token",
+   "final": "https://www.austintexas.gov/council",
+   "names": [
+    "José Velásquez",
+    "José “Chito” Vela",
+    "Kirk Watson",
+    "Krista Laine",
+    "Marc Duchen",
+    "Mike Siegel",
+    "Natasha Harper-Madison",
+    "Paige Ellis",
+    "Ryan Alter",
+    "Vanessa Fuentes",
+    "Zohaib \"Zo\" Qadri"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ec9fd920634b9c2450107a6b2f2c49add3466b86798ffd6dd5c28dfb66b4c45c"
+  },
+  "https://www.balchspringstx.gov/180/Mayor-City-Council": {
+   "bytes": 123728,
+   "client": "token",
+   "emails": [
+    "jpatino@balchspringstx.gov",
+    "pgarcia@balchspringstx.gov",
+    "rtaylor@balchspringstx.gov",
+    "vgabriel@balchspringstx.gov",
+    "ysalau@balchspringstx.gov"
+   ],
+   "final": "https://www.balchspringstx.gov/180/Mayor-City-Council",
+   "names": [
+    "Jessie Patino",
+    "Paula Garcia",
+    "Rodney Taylor",
+    "Tartisha Hill",
+    "Vacant",
+    "Vincent Gabriel",
+    "Yemi Salau"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8021f90361decbb1e4c9da1aded8e9a44123e39ea3530773425b9d94551eb125"
+  },
+  "https://www.baytown.org/593/Mayor-City-Council": {
+   "bytes": 116431,
+   "client": "token",
+   "emails": [
+    "district1@baytown.org",
+    "district2@baytown.org",
+    "district3@baytown.org",
+    "district4@baytown.org",
+    "district5@baytown.org",
+    "district6@baytown.org",
+    "mayor@baytown.org"
+   ],
+   "final": "https://www.baytown.org/593/Mayor-City-Council",
+   "names": [
+    "Charles Johnson",
+    "Jacob Powell",
+    "James Franco",
+    "Ken Griffith",
+    "Laura Alvarado",
+    "Mike Lester",
+    "Sarah Graham"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bf4c6c6b75458ea064d8c4dd063ab63df43282e1aa06bb546e1e0402dda69661"
+  },
+  "https://www.beaumonttexas.gov/676/City-Council": {
+   "bytes": 961,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/beaumont-council-2026-11-29.txt",
+   "final": "https://www.beaumonttexas.gov/676/City-Council",
+   "names": [
+    "Albert “A.J.” Turner",
+    "Chris Durio",
+    "Cory Crenshaw",
+    "Joey Hilliard",
+    "LaDonna Sherwood",
+    "Mike Williams",
+    "Roy West"
+   ],
+   "read": "2026-11-29",
+   "sha256": "56354bf30dd627708268dca47792625cf01848ae7112b0d41b80a61b79dd9be8"
+  },
+  "https://www.bedfordtx.gov/249/City-Council": {
+   "bytes": 113012,
+   "client": "token",
+   "emails": [
+    "amy.sabol@bedfordtx.gov",
+    "dan.cogan@bedfordtx.gov",
+    "joy.brandon@bedfordtx.gov",
+    "nichelle.dawkins@bedfordtx.gov",
+    "rob.gagliardi@bedfordtx.gov",
+    "shelly.lemman@bedfordtx.gov",
+    "steve.farco@bedfordtx.gov"
+   ],
+   "final": "https://www.bedfordtx.gov/249/City-Council",
+   "names": [
+    "Amy Sabol",
+    "Dan Cogan",
+    "Joy Donovan Brandon",
+    "Nichelle D. Dawkins",
+    "Rob Gagliardi",
+    "Shelly Lemman",
+    "Steve Farco"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f78a60f9cb172235c63258f007718fd8d6f5dbc572df126e2b209d6b4416341d"
+  },
+  "https://www.bigspringtx.gov/399/Mayor-or-City-Council": {
+   "bytes": 121247,
+   "client": "token",
+   "final": "https://www.bigspringtx.gov/246/City-Council",
+   "names": [
+    "Daniel Moreno",
+    "Diane Yanez",
+    "Gary Gillihan",
+    "Gloria Blackburn",
+    "Homer Wilkerson",
+    "Josephine Ochoa",
+    "Robert Moore"
+   ],
+   "read": "2026-11-29",
+   "sha256": "445a4aed32fb803a42a7c86f2a2b1802923eff582c1c1c5912c8605b874706da"
+  },
+  "https://www.brownsvilletx.gov/807/City-Commission": {
+   "bytes": 1205,
+   "client": "hand",
+   "emails": [
+    "bryan.martinez@brownsvilletx.gov",
+    "gustavo.deleon@brownsvilletx.gov",
+    "john.cowen@brownsvilletx.gov",
+    "linda.macias@brownsvilletx.gov",
+    "nurith.galonsky@brownsvilletx.gov",
+    "pedro.cardenas@brownsvilletx.gov",
+    "tino@brownsvilletx.gov"
+   ],
+   "excerpt": "tx/data/source/councils/brownsville-commission-2026-11-29.txt",
+   "final": "https://www.brownsvilletx.gov/807/City-Commission",
+   "names": [
+    "Bryan L. Martinez",
+    "Gustavo De León",
+    "John Cowen, Jr.",
+    "Linda C. Macias",
+    "Nurith Galonsky",
+    "Pedro Cardenas",
+    "Tino Villarreal, Jr."
+   ],
+   "read": "2026-11-29",
+   "sha256": "217c4e7fbb63c8f0430ea5724ec10a1e0cb74e4eccb81f673e51144277b3f192"
+  },
+  "https://www.bryantx.gov/mayor-city-council/": {
+   "bytes": 100825,
+   "client": "token",
+   "final": "https://www.bryantx.gov/mayor-city-council/",
+   "names": [
+    "Bobby Gutierrez",
+    "James Edge",
+    "Jared Salvato",
+    "Kevin Boriskie",
+    "Marca Ewers-Shurtleff",
+    "Paul Torres",
+    "Ray Arrington"
+   ],
+   "read": "2026-11-29",
+   "sha256": "42239418b73944d7254e2590065cb210105665f065b0058b83a8f8592540502d"
+  },
+  "https://www.burlesontx.com/2312/Council-Place-3": {
+   "bytes": 205730,
+   "client": "token",
+   "final": "https://www.burlesontx.com/2312/Council-Place-3",
+   "names": [
+    "Alexa Boedeker"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a0fc7a329ec04d05b0e11039bd6d3658564bd45fb3e2c46a763031180dca8d34"
+  },
+  "https://www.burlesontx.com/69/City-Council": {
+   "bytes": 213645,
+   "client": "token",
+   "final": "https://www.burlesontx.com/69/City-Council",
+   "names": [
+    "Adam Russell",
+    "Chris Fletcher",
+    "Dan McClendon",
+    "Larry Scott",
+    "Phil Anderson",
+    "Victoria Johnson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fed19c7441dae8342a30163ef65b020ca52601c3d33a4b2fe1f3be7b5e1c58a3"
+  },
+  "https://www.cedarhilltx.com/68/City-Council": {
+   "bytes": 108163,
+   "client": "token",
+   "final": "https://www.cedarhilltx.com/68/City-Council",
+   "names": [
+    "Alan E. Sims",
+    "Chad A. McCurdy",
+    "Gerald L. Malone",
+    "Gregory Glover",
+    "Maranda K. Auzenne",
+    "Patricia Bushart",
+    "Stephen Mason"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b8745e5c2e4c6d6733d8e37b9d7869c357151f74259e495dabdd3c287dcc85a2"
+  },
+  "https://www.cedarparktexas.gov/338/Mayor-City-Council": {
+   "bytes": 1264,
+   "client": "hand",
+   "emails": [
+    "council.duffy@cedarparktexas.gov",
+    "council.endres@cedarparktexas.gov",
+    "council.frezza@cedarparktexas.gov",
+    "council.harris@cedarparktexas.gov",
+    "council.jurajda@cedarparktexas.gov",
+    "council.padmanabha@cedarparktexas.gov",
+    "mayor.jim@cedarparktexas.gov"
+   ],
+   "excerpt": "tx/data/source/councils/cedar-park-council-2026-11-29.txt",
+   "final": "https://www.cedarparktexas.gov/338/Mayor-City-Council",
+   "names": [
+    "Alexis Frezza",
+    "Anne Duffy",
+    "Darron Jurajda",
+    "Jim Penniman-Morin",
+    "Kevin Harris",
+    "Michael Endres",
+    "Shweta Padmanabha"
+   ],
+   "phones": [
+    "5122903121",
+    "5123732158",
+    "5126458805",
+    "5127209283",
+    "5128203893",
+    "5129234472",
+    "7377420084"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8eeb1294ff40eb1f33a423cc4f1bd188a7ad2f62ddbf054ddb4d23e2a1160331"
+  },
+  "https://www.ci.friendswood.tx.us/256/Mayor-City-Council": {
+   "bytes": 105565,
+   "client": "token",
+   "final": "https://www.ci.friendswood.tx.us/256/Mayor-City-Council",
+   "names": [
+    "Randy Hale"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3c19a57aed06e1f75cded794f18c71fb1e4cac2637e46cf15761850763b6c212"
+  },
+  "https://www.ci.friendswood.tx.us/m/directory/department?did=35": {
+   "bytes": 110132,
+   "client": "token",
+   "emails": [
+    "jellisor@friendswood.com",
+    "mayor@friendswood.com",
+    "mross@friendswood.com",
+    "rgriffon@friendswood.com",
+    "sbranson@friendswood.com",
+    "thanks@friendswood.com"
+   ],
+   "final": "https://www.ci.friendswood.tx.us/m/directory/department?did=35",
+   "names": [
+    "John Ellisor",
+    "Michael P. Ross",
+    "Mike Foreman",
+    "Robert J. Griffon",
+    "Sally Branson",
+    "Trish Hanks"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8287600d03be5776d5be1e916492d3d055578cfc63c0580fe87d308099f9b056"
+  },
+  "https://www.ci.greenville.tx.us/379/Mayor-and-City-Council": {
+   "bytes": 131639,
+   "client": "token",
+   "emails": [
+    "bcollins@ci.greenville.tx.us",
+    "jransom@ci.greenville.tx.us",
+    "kfreeman@ci.greenville.tx.us",
+    "ldavis@greenvilletx.gov",
+    "prspencer@ci.greenville.tx.us",
+    "rrodriguez@ci.greenville.tx.us",
+    "tjgoss@ci.greenville.tx.us"
+   ],
+   "final": "https://www.greenvilletx.gov/379/Mayor-and-City-Council",
+   "names": [
+    "Ben Collins",
+    "Jerry Ransom",
+    "Kenneth Freeman",
+    "Larry Davis",
+    "Philip Spencer",
+    "Ramon Rodriguez",
+    "T.J. Goss"
+   ],
+   "read": "2026-11-29",
+   "sha256": "eaf4f09191208dc299f9fb106afda0653a341d8b3354eba09187ee65ce192114"
+  },
+  "https://www.ci.sherman.tx.us/103/City-Council": {
+   "bytes": 104840,
+   "client": "token",
+   "final": "https://www.ci.sherman.tx.us/103/City-Council",
+   "names": [
+    "Clay Barnett",
+    "Henry Marroquin",
+    "Josh Stevenson",
+    "Juston Dobbs",
+    "Pamela L. Howeth",
+    "Ryan Stoll",
+    "Shawn Teamann"
+   ],
+   "read": "2026-11-29",
+   "sha256": "260a27719801353f521853ed9ed99d6b09ed73dca6b2b91dc9c2d61be56d9785"
+  },
+  "https://www.cibolotx.gov/government/city_council.php": {
+   "bytes": 72234,
+   "client": "token",
+   "final": "https://www.cibolotx.gov/government/city_council.php",
+   "names": [
+    "Donetta Roberts",
+    "Jeff McGlothin",
+    "Kara Latimer",
+    "Katie Cunningham",
+    "Marissa-Ellen Patterson",
+    "Norma Sanchez-Stephens",
+    "Randy Roberts",
+    "Summer Marie Brown"
+   ],
+   "read": "2026-11-29",
+   "sha256": "540d2f02268fdf62eaa9c34872359a35805504be9ae044b1d16078030b55181d"
+  },
+  "https://www.cityofcarrollton.com/government/city-council": {
+   "bytes": 1658,
+   "client": "hand",
+   "emails": [
+    "christopher.axberg@cityofcarrollton.com",
+    "daisy.palomo@cityofcarrollton.com",
+    "jason.carpenter@cityofcarrollton.com",
+    "lisa.sutter@cityofcarrollton.com",
+    "nancy.cline@cityofcarrollton.com",
+    "richard.fleming@cityofcarrollton.com",
+    "rowena.watters@cityofcarrollton.com",
+    "steve.babick@cityofcarrollton.com"
+   ],
+   "excerpt": "tx/data/source/councils/carrollton-council-2026-11-29.txt",
+   "final": "https://www.cityofcarrollton.com/government/city-council",
+   "names": [
+    "Christopher Axberg",
+    "Daisy Palomo",
+    "Jason Carpenter",
+    "Lisa Sutter",
+    "Nancy S. Cline",
+    "Richard Fleming",
+    "Rowena Watters",
+    "Steve Babick"
+   ],
+   "phones": [
+    "9724663082",
+    "9724663088",
+    "9724663167",
+    "9724663203",
+    "9724663205",
+    "9724664231",
+    "9724664232",
+    "9724664235"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a700f6a4a6aafcf54d906b0f2506262c5b0343b25b9799fd1da831b05652f22c"
+  },
+  "https://www.cityofconroe.org/government/city_council/index.php": {
+   "bytes": 94197,
+   "client": "token",
+   "emails": [
+    "david.hairel@cityofconroe.org",
+    "jsellars@cityofconroe.org",
+    "kblevins@cityofconroe.org",
+    "khoisington@cityofconroe.org",
+    "shana.arthur@cityofconroe.org"
+   ],
+   "final": "https://www.cityofconroe.org/government/city_council/index.php",
+   "names": [
+    "David Hairel",
+    "John Sellars",
+    "Ken Blevins",
+    "Kristin Hoisington",
+    "Shana R. Arthur"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bfcd0a90a198fac79aec2b0993d4eaff40e9d5c4739260e00a93887889a5034b"
+  },
+  "https://www.cityofconroe.org/government/mayor.php": {
+   "bytes": 73212,
+   "client": "token",
+   "emails": [
+    "duke.coon@cityofconroe.org"
+   ],
+   "final": "https://www.cityofconroe.org/government/mayor.php",
+   "names": [
+    "Duke W. Coon"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d4cb2acc83e0759aa9fc9242af4ac26d92125f0903cdb61b40022f9048d6cbce"
+  },
+  "https://www.cityofcorsicana.com/258/City-Council": {
+   "bytes": 96969,
+   "client": "token",
+   "emails": [
+    "cwoolsey@corsicanatx.gov",
+    "jhill@corsicanatx.gov",
+    "jpannell@corsicanatx.gov",
+    "jsmith@corsicanatx.gov",
+    "sjohnson@corsicanatx.gov"
+   ],
+   "final": "https://www.cityofcorsicana.com/258/City-Council",
+   "names": [
+    "Chris Woolsey",
+    "Jeff Smith",
+    "Jim Pannell",
+    "Joe Hill",
+    "Shayla Johnson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "84808dd427264c1d53d71348bffc29ed991b26304b041b9d2368afcd4847a3d4"
+  },
+  "https://www.cityofdelrio.com/government/city-council": {
+   "bytes": 1433,
+   "client": "hand",
+   "emails": [
+    "carmen.gutierrez@cityofdelrio.com",
+    "drmayor@cityofdelrio.com",
+    "elsa.reyes.council@cityofdelrio.com",
+    "jpsanchez@cityofdelrio.com",
+    "leno.hernandez.council@cityofdelrio.com",
+    "leroy.briones.council@cityofdelrio.com",
+    "randy.quinones@cityofdelrio.com"
+   ],
+   "excerpt": "tx/data/source/councils/del-rio-council-2026-11-29.txt",
+   "final": "https://www.cityofdelrio.com/government/city-council",
+   "names": [
+    "Alvaro “Al” Arreola",
+    "Carmen Gutierrez",
+    "Elsa Reyes",
+    "JP Sanchez",
+    "LeRoy Briones",
+    "Leno Hernandez",
+    "Randy A. Quiñones"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e98729abb7aab32bfade44f5a0ef19b7c1defffa45ac77a3090063cf048e9865"
+  },
+  "https://www.cityofdenton.com/413/City-Council": {
+   "bytes": 466,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/denton-council-2026-11-29.txt",
+   "final": "https://www.cityofdenton.com/413/City-Council",
+   "names": [
+    "Chris Watts",
+    "George Ferrie",
+    "Jill Jester",
+    "Joe Holland",
+    "Nick Stevens",
+    "Resigned",
+    "Suzi Rumohr"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f2f12051e71e37e880c9ef0e699026293dee0e7434c350ffcbc9146688b24dda"
+  },
+  "https://www.cityofedinburg.com/government/city_council.php": {
+   "bytes": 98665,
+   "client": "token",
+   "emails": [
+    "dandiaz@cityofedinburg.com",
+    "davidsalazar@cityofedinburg.com",
+    "glozano@cityofedinburg.com",
+    "jasondeleon@cityofedinburg.com"
+   ],
+   "final": "https://www.cityofedinburg.com/government/city_council.php",
+   "names": [
+    "Daniel 'Dan' Diaz",
+    "David Salazar Jr.",
+    "Gerardo \"Gerry\" Lozano",
+    "Jason De Leon",
+    "Omar Ochoa"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2835dc23bfc5978e5db40c63faabf9784aa344db7e53c3b25bfe0c8191811ea9"
+  },
+  "https://www.cityofkeller.com/services/city-council": {
+   "bytes": 1371,
+   "client": "hand",
+   "emails": [
+    "crandklev@cityofkeller.com",
+    "cwhatley@cityofkeller.com",
+    "gwill@cityofkeller.com",
+    "jarmstrong@cityofkeller.com",
+    "kbrennan@cityofkeller.com",
+    "rmcmullin@cityofkeller.com",
+    "sdubberly@cityofkeller.com"
+   ],
+   "excerpt": "tx/data/source/councils/keller-council-2026-11-29.txt",
+   "final": "https://www.cityofkeller.com/services/city-council",
+   "names": [
+    "Charles Randklev",
+    "Chris Whatley",
+    "Greg Will",
+    "Jarrett Armstrong",
+    "Karen Brennan",
+    "Ross McMullin",
+    "Shannon Dubberly"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0cdc17229a380bfa9e364eb295b610a13d0b68f349215dc0a5b6e287628bc386"
+  },
+  "https://www.cityofkingsville.com/government/city-commission/commissioner-profiles/": {
+   "bytes": 242160,
+   "client": "token",
+   "emails": [
+    "comalarcon@cityofkingsville.com",
+    "comalvarez@cityofkingsville.com",
+    "comhinojosa@cityofkingsville.com",
+    "comlopez@cityofkingsville.com",
+    "mayor@cityofkingsville.com"
+   ],
+   "final": "https://www.cityofkingsville.com/government/city-commission/commissioner-profiles/",
+   "names": [
+    "Edna Lopez",
+    "Hector Hinojosa",
+    "Leo Alarcon",
+    "Norma Nelda Alvarez",
+    "Sam Fugate"
+   ],
+   "phones": [
+    "3615958001"
+   ],
+   "read": "2026-11-29",
+   "sha256": "358a27139da7ab90ee7248cd9280927b34028e0bcbfc629c9f96ba670eb2f5e1"
+  },
+  "https://www.cityofkyle.gov/city-hall/mayor-and-council/": {
+   "bytes": 130835,
+   "client": "token",
+   "emails": [
+    "cgoza@cityofkyle.com",
+    "czapata@cityofkyle.com",
+    "lharris@cityofkyle.com",
+    "mmckinney@cityofkyle.com",
+    "mmedina@cityofkyle.com",
+    "mtobias@cityofkyle.com",
+    "ycale@cityofkyle.com"
+   ],
+   "final": "https://www.cityofkyle.gov/city-hall/mayor-and-council/",
+   "names": [
+    "Claudia Zapata",
+    "Courtney Goza",
+    "Dr. Lauralee Harris",
+    "Marc McKinney",
+    "Melisa Medina",
+    "Michael Tobias",
+    "Yvonne Flores-Cale"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fa3de42fdff57647ff475eafe70b5ef02f22a78a68f1cf86b553038f1e29fd79"
+  },
+  "https://www.cityoflaredo.com/government/mayor-city-council": {
+   "bytes": 640,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/laredo-council-2026-11-29.txt",
+   "final": "https://www.cityoflaredo.com/government/mayor-city-council",
+   "names": [
+    "Alyssa Cigarroa",
+    "Dr. Tyler King",
+    "Dr. Victor D. Treviño",
+    "Gilbert Gonzalez",
+    "Melissa R. Cigarroa",
+    "Ricardo \"Rick\" Garza",
+    "Ricardo Richie Rangel, Jr.",
+    "Ruben Gutierrez, Jr.",
+    "Vanessa Perez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5787ac80bd9d2115e0a41558e9b2ccb4895e1e0dafed9f73f7e6808c2e2c4ec3"
+  },
+  "https://www.cityoflewisville.com/city-hall/city-council-and-mayor": {
+   "bytes": 720,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/lewisville-council-2026-11-29.txt",
+   "final": "https://www.cityoflewisville.com/city-hall/city-council-and-mayor",
+   "names": [
+    "Brent Kuykendall",
+    "Kristin Green",
+    "Lonnie Tipton",
+    "Patrick Kelly",
+    "Ronni Cade",
+    "TJ Gilmore",
+    "William J. Meridith"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7677e3bc9a443464c6c6575a1bff857bc519d88daf3cd28258877b1f2c758829"
+  },
+  "https://www.cityoflufkin.com/government/lufkin_city_council.php": {
+   "bytes": 77549,
+   "client": "token",
+   "emails": [
+    "ahobbs-spencer@cityoflufkin.com",
+    "jford@cityoflufkin.com",
+    "kabeldt@cityoflufkin.com",
+    "kogden@cityoflufkin.com",
+    "mhicks@cityoflufkin.com",
+    "rshankle@cityoflufkin.com",
+    "wprice@cityoflufkin.com"
+   ],
+   "final": "https://www.cityoflufkin.com/government/lufkin_city_council.php",
+   "names": [
+    "Angela Hobbs-Spencer",
+    "Jimmy Ford",
+    "Kim Ogden",
+    "Kimberly Abeldt",
+    "Mark Hicks",
+    "Robert Shankle",
+    "William Price"
+   ],
+   "phones": [
+    "9366321251",
+    "9366330299"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4fdefb73a550a691ccf9462cf7eafd8946fab13057cf1b920649aacef906e0bc"
+  },
+  "https://www.cityofmesquite.com/131/City-Council": {
+   "bytes": 142709,
+   "client": "token",
+   "final": "https://www.cityofmesquite.com/131/City-Council",
+   "names": [
+    "Andrew Hubacek",
+    "B.W. Smith",
+    "Brandon Murden",
+    "Daniel Alemán, Jr.",
+    "Elizabeth Rodriguez-Ross",
+    "Jeff Casper",
+    "Kenny Green"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b58759fa7a25a0ca3959330867c41e3eb12144a14aaf059039c111e12c97d300"
+  },
+  "https://www.cityofsachse.com/253/City-Council": {
+   "bytes": 104038,
+   "client": "token",
+   "emails": [
+    "bfranks@cityofsachse.com",
+    "fmillsap@cityofsachse.com",
+    "jbickerstaff@cityofsachse.com",
+    "lbuhler@cityofsachse.com",
+    "mhowarth@cityofsachse.com",
+    "mprestenberg@cityofsachse.com",
+    "tlegh-page@cityofsachse.com"
+   ],
+   "final": "https://www.cityofsachse.com/253/City-Council",
+   "names": [
+    "Brett Franks",
+    "Frank Millsap",
+    "Jeff Bickerstaff",
+    "Lindsay Buhler",
+    "Matt Prestenberg",
+    "Michelle Howarth",
+    "Tim Legh-Page"
+   ],
+   "read": "2026-11-29",
+   "sha256": "625eace611dc0988709abe7d6a0598698f5427afd65e02d7df6929d7a2c84d37"
+  },
+  "https://www.cityofsouthlake.com/246/Mayor-and-City-Council": {
+   "bytes": 142421,
+   "client": "token",
+   "emails": [
+    "councilmemberfawks@cityofsouthlake.com",
+    "councilmemberreynolds@cityofsouthlake.com",
+    "councilmemberrobbins@cityofsouthlake.com",
+    "councilmemberscharli@cityofsouthlake.com",
+    "councilmembertaggart@cityofsouthlake.com",
+    "councilmemberwang@cityofsouthlake.com",
+    "mayor@cityofsouthlake.com"
+   ],
+   "final": "https://www.cityofsouthlake.com/246/Mayor-and-City-Council",
+   "names": [
+    "Austin Reynolds",
+    "Chuck Taggart",
+    "Eric Wang",
+    "Frances Scharli",
+    "Gary Fawks",
+    "Randy Robbins",
+    "Shawn McCaskill"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8fba144bb02926261d15714ce44801130192dbfe589b20be33dac39216b81645"
+  },
+  "https://www.cityoftyler.org/City-Government/Mayor-and-Council/City-Council-Members": {
+   "bytes": 100735,
+   "client": "token",
+   "final": "https://www.cityoftyler.org/City-Government/Mayor-and-Council/City-Council-Members",
+   "names": [
+    "Carleen Dark-Bays",
+    "Clint Childs",
+    "David Long",
+    "Lloyd Nichols",
+    "Petra Hawkins",
+    "Shonda Marsh",
+    "Stuart Hene"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fb12237743df4d5ee4d63bdfb0b4e2bda832531681162a8d00d3eb16d70de9db"
+  },
+  "https://www.cleburne.net/238/City-Council": {
+   "bytes": 682,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/cleburne-council-2026-11-29.txt",
+   "final": "https://www.cleburne.net/238/City-Council",
+   "names": [
+    "Blake Jones",
+    "Derek Weathers",
+    "Diana Weaver",
+    "Mark Wickey",
+    "Oliver Cozby"
+   ],
+   "read": "2026-11-29",
+   "sha256": "dc5e7d76d1d386a48222d887154d6da8d55e82f62b52249bf45bf9e84e0143dc"
+  },
+  "https://www.colleyville.com/389/Mayor-City-Council": {
+   "bytes": 98773,
+   "client": "token",
+   "emails": [
+    "belder@colleyville.com",
+    "bgraves@colleyville.com",
+    "blindamood@colleyville.com",
+    "kgunderson@colleyville.com",
+    "malphonso@colleyville.com",
+    "srichardson@colleyville.com",
+    "traine@colleyville.com"
+   ],
+   "final": "https://www.colleyville.com/389/Mayor-City-Council",
+   "names": [
+    "Ben Graves",
+    "Bobby Lindamood",
+    "Brandi Elder",
+    "Kimberly Holt Gunderson",
+    "Mark Alphonso",
+    "Scotty Richardson",
+    "Tim Raine"
+   ],
+   "phones": [
+    "2142328147",
+    "2149296446",
+    "8173606119",
+    "8176762120",
+    "8177066090"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4ea75f5ead6291492c5735b0e7532b7dae11e1e219b3aaa44310e4844db3c599"
+  },
+  "https://www.conversetx.gov/government/city_council.php": {
+   "bytes": 116844,
+   "client": "token",
+   "emails": [
+    "council1@conversetx.gov",
+    "council2@conversetx.net",
+    "council3@conversetx.gov",
+    "council4@conversetx.gov",
+    "council5@conversetx.gov",
+    "council6@conversetx.gov",
+    "mayor@conversetx.gov"
+   ],
+   "final": "https://www.conversetx.gov/government/city_council.php",
+   "names": [
+    "Al Suarez",
+    "Jessica Hannah",
+    "Kassandra Leon",
+    "Nancy Droneburg",
+    "Renee Paschall",
+    "Stacey L. Adams, Sr.",
+    "Stephanie Gonzalez"
+   ],
+   "phones": [
+    "2105443062",
+    "2107168011",
+    "7262603399"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e7cef0c0657a89877121486c68fc9b68d82eb540f63a79396d220177baeb2989"
+  },
+  "https://www.coppelltx.gov/702/Mayor-City-Council": {
+   "bytes": 400892,
+   "client": "token",
+   "final": "https://www.coppelltx.gov/569/City-Council",
+   "names": [
+    "Biju Mathew",
+    "Brianna Hinojosa-Smith",
+    "Don Carroll",
+    "Jim Walker",
+    "Kevin Nevels",
+    "Mark Hill",
+    "Ramesh Premkumar",
+    "Wes Mays"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6bc6386b1f224e56cfd09315190f775fa76e6c8ee7fe4544352262afae60a76b"
+  },
+  "https://www.copperascovetx.gov/164/City-Council": {
+   "bytes": 128552,
+   "client": "token",
+   "emails": [
+    "cstrohfus@copperascovetx.gov",
+    "dtreadway@copperascovetx.gov",
+    "dyancey@copperascovetx.gov",
+    "hhawk@copperascovetx.gov",
+    "jacksmith@copperascovetx.gov",
+    "jhale@copperascovetx.gov",
+    "rhogan@copperascovetx.gov",
+    "vhart@copperascovetx.gov"
+   ],
+   "final": "https://www.copperascovetx.gov/164/City-Council",
+   "names": [
+    "Christina Strohfus",
+    "Dale Treadway",
+    "Dan Yancey",
+    "Howard Hawk",
+    "Jack Smith",
+    "John Hale",
+    "Rita Hogan",
+    "Vonya Hart"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5548b72b66d97208ea7f242766704c0358bd5214bcf79c8d34ef8898d5ef999f"
+  },
+  "https://www.cor.net/government/city-council/who-are-our-city-council-members": {
+   "bytes": 1425,
+   "client": "hand",
+   "emails": [
+    "amir.omar@cor.gov",
+    "arefin.shamsul@cor.gov",
+    "curtis.dorian@cor.gov",
+    "daniel.burdette@cor.gov",
+    "jennifer.justice@cor.gov",
+    "joe.corcoran@cor.gov",
+    "ken.hutchenrider@cor.gov"
+   ],
+   "excerpt": "tx/data/source/councils/richardson-council-2026-11-29.txt",
+   "final": "https://www.cor.net/government/city-council/who-are-our-city-council-members",
+   "names": [
+    "Amir Omar",
+    "Arefin Shamsul",
+    "Curtis Dorian",
+    "Daniel Burdette",
+    "Jennifer Justice",
+    "Joe Corcoran",
+    "Ken Hutchenrider"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ab8caacc8352724c45a7527dde67835183476cd9015ace1cb5d47e573ecc80ce"
+  },
+  "https://www.corpuschristitx.gov/our-government/mayor-and-council/council-members/": {
+   "bytes": 96099,
+   "client": "token",
+   "final": "https://www.corpuschristitx.gov/our-government/mayor-and-council/council-members/",
+   "names": [
+    "Carolyn Vaughn",
+    "Eric Cantu",
+    "Everett Roy",
+    "Gil Hernandez",
+    "Kaylynn Paxson",
+    "Mark Scott",
+    "Roland Barrera",
+    "Sylvia Campos"
+   ],
+   "read": "2026-11-29",
+   "sha256": "20269bd84008ab8beef27884bad1193f204e70628b64f08dbec51d0653c6b7af"
+  },
+  "https://www.corpuschristitx.gov/our-government/mayor-and-council/mayor-s-office/": {
+   "bytes": 94123,
+   "client": "token",
+   "final": "https://www.corpuschristitx.gov/our-government/mayor-and-council/mayor-s-office/",
+   "names": [
+    "Paulette M. Guajardo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "69c25d686d2468aae114cb7fe93d9d4ba380e6b90e6af892fa7aa02adbb88b7d"
+  },
+  "https://www.cstx.gov/your-government/city-council/": {
+   "bytes": 71279,
+   "client": "token",
+   "emails": [
+    "byancy@cstx.gov",
+    "carden@cstx.gov",
+    "dwhite@cstx.gov",
+    "mcilhaney@cstx.gov",
+    "msmith@cstx.gov",
+    "sshafer@cstx.gov"
+   ],
+   "final": "https://www.cstx.gov/your-government/city-council/",
+   "names": [
+    "Bob Yancy",
+    "Chandler Arden",
+    "David White",
+    "Mark Smith",
+    "Melissa McIlhaney",
+    "Scott Shafer"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0f2e2e84802c58e6a7f743b8b0dac04dab0eac27a20391d00f82ff39b0891c56"
+  },
+  "https://www.deerparktx.gov/256/Mayor-City-Council": {
+   "bytes": 96534,
+   "client": "token",
+   "final": "https://www.deerparktx.gov/256/Mayor-City-Council",
+   "names": [
+    "Eric Ripley",
+    "Georgette Ford",
+    "Jerry Mouton Jr.",
+    "Justin League",
+    "Sherry Garrison",
+    "TJ Haight",
+    "Tommy Ginn"
+   ],
+   "read": "2026-11-29",
+   "sha256": "81f11509d6a9b6a7401321c1fa68ded9ad8a5aca24e8883dd83fa2fd245aa2d7"
+  },
+  "https://www.desototexas.gov/173": {
+   "bytes": 135054,
+   "client": "token",
+   "final": "https://www.desototexas.gov/173/City-Council",
+   "names": [
+    "Brian Wesley",
+    "Crystal Chism",
+    "Debrah North",
+    "Ken Waters",
+    "Letitia Hughes",
+    "Pierette Parker",
+    "Rachel L. Proctor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e38d65b235c8923a815ea0acc8d9edb1ff7ffc9be7fc9e2cb7f0c6aa5fb1430d"
+  },
+  "https://www.duncanvilletx.gov/416/Duncanville-City-Council": {
+   "bytes": 133113,
+   "client": "token",
+   "emails": [
+    "demonica.gooden@duncanvilletx.gov",
+    "don.mcburnett@duncanvilletx.gov",
+    "greg.contreras@duncanville.com",
+    "jarred.davis@duncanvilletx.gov",
+    "jeremy.koontz@duncanvilletx.gov",
+    "joe.veracruz@duncanvilletx.gov",
+    "kyle.pennebaker@duncanvilletx.gov"
+   ],
+   "final": "https://www.duncanvilletx.gov/416/Duncanville-City-Council",
+   "names": [
+    "DeMonica Gooden",
+    "Don McBurnett",
+    "Greg Contreras",
+    "Jarred D. Davis",
+    "Jeremy Koontz",
+    "Joe Veracruz",
+    "Kyle Pennebaker"
+   ],
+   "phones": [
+    "2102401547",
+    "2142288259",
+    "2149294969",
+    "4696168368",
+    "9722964179",
+    "9729657809"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1c48fc925b656f99d2e764521409e5d4ef60a47126734c319c1de58c1598f22d"
+  },
+  "https://www.eaglepasstx.gov/199/Mayor-City-Council": {
+   "bytes": 101900,
+   "client": "token",
+   "final": "https://www.eaglepasstx.gov/199/Mayor-City-Council",
+   "names": [
+    "Aaron Valdez",
+    "Elias Diaz",
+    "Jessica Rey Ramon",
+    "Mario E. Garcia",
+    "William Davis"
+   ],
+   "read": "2026-11-29",
+   "sha256": "872f330554e2decd6a19307d32a5dc6d2ed57a2adb3175e26f8549c15b75707e"
+  },
+  "https://www.elpasotexas.gov/government/district-1": {
+   "bytes": 36027,
+   "client": "token",
+   "emails": [
+    "district1@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-1",
+   "names": [
+    "Alejandra Chávez"
+   ],
+   "phones": [
+    "9152120001"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0dfde8c3cefad81789de60d1c60eef651d0fc02afc6b003e2ec98269d96815c1"
+  },
+  "https://www.elpasotexas.gov/government/district-2": {
+   "bytes": 34006,
+   "client": "token",
+   "emails": [
+    "district2@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-2",
+   "names": [
+    "Dr. Josh Acevedo"
+   ],
+   "phones": [
+    "9152120002"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1287f9fcf6760cffcf883e3e5306d5f54626b790bd24431c70fb44fa04ec5a67"
+  },
+  "https://www.elpasotexas.gov/government/district-3": {
+   "bytes": 33656,
+   "client": "token",
+   "emails": [
+    "district3@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-3",
+   "names": [
+    "Deanna Maldonado-Rocha"
+   ],
+   "phones": [
+    "9152120003"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3be5664fbaf21cb2625669942920519d834b7a5f199b615beb18ab3f0d00f5e0"
+  },
+  "https://www.elpasotexas.gov/government/district-4": {
+   "bytes": 34021,
+   "client": "token",
+   "emails": [
+    "district4@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-4",
+   "names": [
+    "Cynthia Boyar Trejo"
+   ],
+   "phones": [
+    "9152120004"
+   ],
+   "read": "2026-11-29",
+   "sha256": "aff16539bbb7dd5fff2b15705cef858d026fcaed5086c0a2d4ab338681fd4744"
+  },
+  "https://www.elpasotexas.gov/government/district-5": {
+   "bytes": 33641,
+   "client": "token",
+   "emails": [
+    "district5@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-5",
+   "names": [
+    "Ivan Niño"
+   ],
+   "phones": [
+    "9152120005"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c2ef83ff0b08252af457dc5766374497e8fcb3fad58cfdd4bc84c9a299ee74e6"
+  },
+  "https://www.elpasotexas.gov/government/district-6": {
+   "bytes": 34998,
+   "client": "token",
+   "emails": [
+    "district6@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-6",
+   "names": [
+    "Art Fierro"
+   ],
+   "phones": [
+    "9152120006"
+   ],
+   "read": "2026-11-29",
+   "sha256": "21f13983a9d826018d9a0cd5b5889c3caeca568f4d438490efe6adb52520d186"
+  },
+  "https://www.elpasotexas.gov/government/district-7": {
+   "bytes": 33933,
+   "client": "token",
+   "emails": [
+    "district7@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-7",
+   "names": [
+    "Lily Limón"
+   ],
+   "phones": [
+    "9152120007"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b228bb515456b2c79dd2a882c5ce670e58299ce83037a31d99a9c83ca5ec7b64"
+  },
+  "https://www.elpasotexas.gov/government/district-8": {
+   "bytes": 31696,
+   "client": "token",
+   "emails": [
+    "district8@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/district-8",
+   "names": [
+    "Chris Canales"
+   ],
+   "phones": [
+    "9152120008"
+   ],
+   "read": "2026-11-29",
+   "sha256": "011843d399ba424953bdf9147455568bc28b09b04dd43ba2ce18b0fe6250b511"
+  },
+  "https://www.elpasotexas.gov/government/mayor": {
+   "bytes": 33903,
+   "client": "token",
+   "emails": [
+    "mayor@elpasotexas.gov"
+   ],
+   "final": "https://www.elpasotexas.gov/government/mayor",
+   "names": [
+    "Renard U. Johnson"
+   ],
+   "phones": [
+    "9152120021"
+   ],
+   "read": "2026-11-29",
+   "sha256": "17e3d1843d7c6ccbae9daf8956fd2cda52bb927b65ed3500ff215770070b32f0"
+  },
+  "https://www.eulesstx.gov/city-hall/euless-city-council": {
+   "bytes": 587,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/euless-council-2026-11-29.txt",
+   "final": "https://www.eulesstx.gov/city-hall/euless-city-council",
+   "names": [
+    "Annabel Eads",
+    "Eddie Price",
+    "Jeremy Tompkins",
+    "Perry Bynum",
+    "Tika Paudel",
+    "Tim Stinneford",
+    "Zariyan Stark"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fb89332a4662f59722fc208073346ce884bd631b8185e48d1134556f42cb358f"
+  },
+  "https://www.farmersbranchtx.gov/mayor-city-council": {
+   "bytes": 1136593,
+   "client": "token",
+   "emails": [
+    "district1@farmersbranchtx.gov",
+    "district2@farmersbranchtx.gov",
+    "district3@farmersbranchtx.gov",
+    "district4@farmersbranchtx.gov",
+    "district5@farmersbranchtx.gov",
+    "mayor@farmersbranchtx.gov"
+   ],
+   "final": "https://www.farmersbranchtx.gov/mayor-city-council",
+   "names": [
+    "David Reid",
+    "Dr. Tina Bennett-Burton",
+    "Elizabeth Villafranca",
+    "Lupe Gonzalez",
+    "Roger Neal",
+    "Terry Lynne"
+   ],
+   "phones": [
+    "2147903850",
+    "2147904014",
+    "2147906969",
+    "2147909231",
+    "2147909601",
+    "2149075861"
+   ],
+   "read": "2026-11-29",
+   "sha256": "914491f8d76c6eab8226a2e7ea2420adfbb1a874584cb7d05be8f7480fedf5d0"
+  },
+  "https://www.flowermound.gov/161/Town-Council": {
+   "bytes": 124861,
+   "client": "token",
+   "emails": [
+    "adam.schiestel@flowermound.gov",
+    "brian.taylor@flowermound.gov",
+    "cheryl.moore@flowermound.gov",
+    "chris.drew@flowermound.gov",
+    "clare.harris@flowermound.gov",
+    "janvier.werner@flowermound.gov"
+   ],
+   "final": "https://www.flowermound.gov/161/Town-Council",
+   "names": [
+    "Adam Schiestel",
+    "Brian Taylor",
+    "Cheryl Moore",
+    "Chris Drew",
+    "Clare Harris",
+    "Janvier Werner"
+   ],
+   "phones": [
+    "9728746520",
+    "9728746521",
+    "9728746522",
+    "9728746523",
+    "9728746524",
+    "9728746525"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0ca1da4273312d1bf3b6fc465e87691d57ca9b10ec494046fd199f42334eefcd"
+  },
+  "https://www.fortworthtexas.gov/government/elected-officials": {
+   "bytes": 189427,
+   "client": "token",
+   "final": "https://www.fortworthtexas.gov/government/elected-officials",
+   "names": [
+    "Carlos Flores",
+    "Charles Lauersdorf",
+    "Chris Jamieson",
+    "Chris Nettles",
+    "Deborah Peoples",
+    "Dr. Mia Hall",
+    "Elizabeth M. Beck",
+    "Jeanette Martinez",
+    "Macy Hill",
+    "Mattie Parker",
+    "Michael D. Crain"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0158769aa2884b79260fd5f8b58d4d7312b73ef702dc3182c4e80b30a280ab50"
+  },
+  "https://www.friscotexas.gov/585/City-Council": {
+   "bytes": 103211,
+   "client": "token",
+   "emails": [
+    "aanderson@friscotexas.gov",
+    "apelham@friscotexas.gov",
+    "bcolberg@friscotexas.gov",
+    "bthakur@friscotexas.gov",
+    "jelad@friscotexas.gov",
+    "lrummel@friscotexas.gov",
+    "mhill@friscotexas.gov"
+   ],
+   "final": "https://www.friscotexas.gov/585/City-Council",
+   "names": [
+    "Angelia Pelham",
+    "Ann Anderson",
+    "Brittany Colberg",
+    "Burt Thakur",
+    "Jared Elad",
+    "Laura Rummel",
+    "Mark Hill"
+   ],
+   "phones": [
+    "9722925050",
+    "9722925051",
+    "9722925052",
+    "9722925053",
+    "9722925054",
+    "9722925055",
+    "9722925056"
+   ],
+   "read": "2026-11-29",
+   "sha256": "10a6e07cd39ccd0f7002c68b77f8f6475a307471ecf8968c74aeb127c97fd74d"
+  },
+  "https://www.galvestontx.gov/151/City-Council": {
+   "bytes": 101792,
+   "client": "token",
+   "emails": [
+    "alexporretto@galvestontx.gov",
+    "bobbrown@galvestontx.gov",
+    "jasonhardcastle@galvestontx.gov",
+    "jeffreytaylor@galvestontx.gov",
+    "johnlistowski@galvestontx.gov",
+    "michaelniebuhr@galvestontx.gov",
+    "sharonlewis@galvestontx.gov"
+   ],
+   "final": "https://www.galvestontx.gov/151/City-Council",
+   "names": [
+    "Alex Porretto",
+    "Bob Brown",
+    "Jason Hardcastle",
+    "Jeff Taylor",
+    "John Paul Listowski",
+    "Michael Niebuhr",
+    "Sharon B. Lewis"
+   ],
+   "read": "2026-11-29",
+   "sha256": "71b074b6096026020e958e42da7ae3584fc3c45074888e969467c97595d04b54"
+  },
+  "https://www.garlandtx.gov/758/City-Council": {
+   "bytes": 144443,
+   "client": "token",
+   "final": "https://www.garlandtx.gov/758/City-Council",
+   "names": [
+    "Carissa Dutton",
+    "Chris Ott",
+    "Christina Segoviano",
+    "Dylan Hedrick",
+    "Ed Moore",
+    "Jimmy Tran",
+    "Joe Thomas Jr.",
+    "Justin Caraway",
+    "Margaret Lucht"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fc66c441011b0eaec01ea748c91401e35725b8a0b813fb7b284dbb899b31f2fa"
+  },
+  "https://www.georgetowntexas.gov/government/city_council/index.php": {
+   "bytes": 256722,
+   "client": "token",
+   "final": "https://www.georgetowntexas.gov/government/city_council/index.php",
+   "names": [
+    "Amanda Parr",
+    "Ben Butler",
+    "Ben Stewart",
+    "Doug Noble",
+    "Jake French",
+    "Josh Schroeder",
+    "Kevin Pitts",
+    "Ron Garland"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ab49f50e46b30f66bd94b3b758e43790c955e60ad6564d76a03c84892d7368a4"
+  },
+  "https://www.gptx.org/Government/Mayor-and-City-Council": {
+   "bytes": 134858,
+   "client": "token",
+   "final": "https://www.gptx.org/Government/Mayor-and-City-Council",
+   "names": [
+    "Bessye Adams",
+    "David Chappelle",
+    "Jacquin Headen",
+    "John Lopez",
+    "Jorja Clemson",
+    "Kurt G. Johnson",
+    "Rodney Anderson",
+    "Ron Jensen",
+    "Tony Shotwell"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ffdc0bd154d0294de2c3939b3b6397f5ad858babd99bcedec778678545a45342"
+  },
+  "https://www.grapevinetexas.gov/847/City-Council": {
+   "bytes": 97237,
+   "client": "token",
+   "final": "https://www.grapevinetexas.gov/847/City-Council",
+   "names": [
+    "Chris Coy",
+    "Duff O'Dell",
+    "Leon Leal",
+    "Paul Slechta",
+    "Sean Shope",
+    "Sharron Rogers",
+    "William D. Tate"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a5ab64d317e56439c6d58463c7167146a859aa465c1c7d673cfd997ec7b58d36"
+  },
+  "https://www.haltomcitytx.com/449/City-Council": {
+   "bytes": 116570,
+   "client": "token",
+   "final": "https://www.haltomcitytx.com/449/City-Council",
+   "names": [
+    "An Truong",
+    "Dana Coffman",
+    "Don Cooper",
+    "Kyle Hantz",
+    "Lin Thompson",
+    "Ollie Anderson",
+    "Scott Lindgren",
+    "Troy Dunn"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d23bf5ce456fd96c2a1feac28cfc654c655c2f3ed65be5d19a8d07ef3641688b"
+  },
+  "https://www.harkerheights.gov/165/Mayor-City-Council": {
+   "bytes": 111823,
+   "client": "token",
+   "emails": [
+    "bburt@harkerheights.gov",
+    "jmyles@harkerheights.gov",
+    "mblomquist@harkerheights.gov",
+    "rflores@harkerheights.gov",
+    "shalabi@harkerheights.gov",
+    "shodyniak@harkerheights.gov"
+   ],
+   "final": "https://www.harkerheights.gov/165/Mayor-City-Council",
+   "names": [
+    "Brian Burt",
+    "Jesse Lee Myles III",
+    "Michael Blomquist",
+    "Roxanne Flores",
+    "Sam Halabi",
+    "Shane Hodyniak"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f4d7b3c65bd8aad13dcc8c6b4cc073de5be2060c38c739ee6fe9ff8b46f36262"
+  },
+  "https://www.harlingentx.gov/government/mayor___city_commission/index.php": {
+   "bytes": 116084,
+   "client": "token",
+   "emails": [
+    "danielnlopez@harlingentx.gov",
+    "deliacg@harlingentx.gov",
+    "fmorales@harlingentx.gov",
+    "mmezmar@harlingentx.gov",
+    "nsepulveda@harlingentx.gov",
+    "reneperez@harlingentx.gov"
+   ],
+   "final": "https://www.harlingentx.gov/government/mayor___city_commission/index.php",
+   "names": [
+    "Daniel Nemecio Lopez",
+    "Delia Cavazos-Gamez",
+    "Frank Morales",
+    "Michael Mezmar",
+    "Norma Sepulveda",
+    "Rene Perez"
+   ],
+   "phones": [
+    "9562443917",
+    "9562643631",
+    "9563359380",
+    "9565565352",
+    "9565566216",
+    "9566581831"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5b15562069ba70b4be41868684dd1f27b9bc333144260a29b13c27eb053ac7ff"
+  },
+  "https://www.houstontx.gov/council/": {
+   "bytes": 116498,
+   "client": "token",
+   "emails": [
+    "atlarge1@houstontx.gov",
+    "atlarge2@houstontx.gov",
+    "atlarge3@houstontx.gov",
+    "atlarge4@houstontx.gov",
+    "atlarge5@houstontx.gov",
+    "districta@houstontx.gov",
+    "districtb@houstontx.gov",
+    "districtc@houstontx.gov",
+    "districtd@houstontx.gov",
+    "districte@houstontx.gov",
+    "districtf@houstontx.gov",
+    "districtg@houstontx.gov",
+    "districth@houstontx.gov",
+    "districti@houstontx.gov",
+    "districtj@houstontx.gov",
+    "districtk@houstontx.gov"
+   ],
+   "final": "https://www.houstontx.gov/council",
+   "names": [
+    "Alejandra Salinas",
+    "Amy Peck",
+    "Carolyn Evans-Shabazz",
+    "Edward Pollard",
+    "Fred Flickinger",
+    "Joaquin Martinez",
+    "Joe Panzarella",
+    "Julian Ramirez",
+    "Mario Castillo",
+    "Martha Castex-Tatum",
+    "Mary Nan Huffman",
+    "Sallie Alcorn",
+    "Tarsha Jackson",
+    "Tiffany D. Thomas",
+    "Twila Carter",
+    "Willie Davis"
+   ],
+   "phones": [
+    "8323933001",
+    "8323933002",
+    "8323933003",
+    "8323933004",
+    "8323933005",
+    "8323933007",
+    "8323933008",
+    "8323933009",
+    "8323933010",
+    "8323933011",
+    "8323933012",
+    "8323933013",
+    "8323933014",
+    "8323933015",
+    "8323933016",
+    "8323933017"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8b0b96f28e806ed995c6dcbccf0d84c3517c411fffffdbe88d80ac815d3f39b9"
+  },
+  "https://www.houstontx.gov/mayor/": {
+   "bytes": 87453,
+   "client": "token",
+   "final": "https://www.houstontx.gov/mayor",
+   "names": [
+    "John Whitmire"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8e528f4c3fd2390e3f36c4f9148a156e2af093618735ca1e805e669ddcc0ddda"
+  },
+  "https://www.huntsvilletx.gov/343/Mayor-City-Council": {
+   "bytes": 144403,
+   "client": "token",
+   "final": "https://www.huntsvilletx.gov/343/Mayor-City-Council",
+   "names": [
+    "Anissa Antwine",
+    "Bert Lyle",
+    "Casey Cox",
+    "Jon Strong",
+    "Karen Denman",
+    "Pat Graham",
+    "Russell Humphrey",
+    "Tore Fossum",
+    "Vicki McKenzie"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ddd25e8a4a27770f51c5c151f6bf69225c901298bb9daaa66f221b0e2664127d"
+  },
+  "https://www.hursttx.gov/about-us/city-council": {
+   "bytes": 856,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/hurst-council-2026-11-29.txt",
+   "final": "https://www.hursttx.gov/about-us/city-council",
+   "names": [
+    "Alan Heaton",
+    "Cathy Butler Brotherton",
+    "Gary N. Waldron",
+    "Henry Wilson",
+    "Jimmy Meeks",
+    "John Miller",
+    "Jon McKenzie"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c6931ff49dbd4bb03758c398b5d81a6f36708deef77f02c14c1b88a328acf0b5"
+  },
+  "https://www.huttotx.gov/433/City-Council": {
+   "bytes": 752,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/hutto-council-2026-11-29.txt",
+   "final": "https://www.huttotx.gov/433/City-Council",
+   "names": [
+    "Corina I. Zepeda",
+    "Jerrel W. Reynolds"
+   ],
+   "read": "2026-11-29",
+   "sha256": "da0ad04d8030f6f3ab20a13e5d367a70370f4191ab0ca0393d2c493bb1a78810"
+  },
+  "https://www.huttotx.gov/m/directory/department?did=30": {
+   "bytes": 679,
+   "client": "hand",
+   "emails": [
+    "aaron.king@huttotx.gov",
+    "dan.thornton@huttotx.gov",
+    "evan.porterfield@huttotx.gov",
+    "jim.morris@huttotx.gov",
+    "mike.snyder@huttotx.gov"
+   ],
+   "excerpt": "tx/data/source/councils/hutto-directory-2026-11-29.txt",
+   "final": "https://www.huttotx.gov/m/directory/department?did=30",
+   "names": [
+    "Aaron King",
+    "Dan Thornton",
+    "Evan Porterfield",
+    "Jim Morris",
+    "Mike Snyder"
+   ],
+   "read": "2026-11-29",
+   "sha256": "344d0be851ef67c70902083163de97361c39ca74deed2503db3815b40b1d4050"
+  },
+  "https://www.irvingtx.gov/mayor-council": {
+   "bytes": 807404,
+   "client": "token",
+   "emails": [
+    "akhabeer@irvingtx.gov",
+    "amuller@irvingtx.gov",
+    "davidpfaff@irvingtx.gov",
+    "denniswebb@irvingtx.gov",
+    "fahmed@irvingtx.gov",
+    "jbloch@irvingtx.gov",
+    "mcronenwett@irvingtx.gov"
+   ],
+   "final": "https://www.irvingtx.gov/mayor-council",
+   "names": [
+    "Abdul Khabeer",
+    "Adam Muller",
+    "Al Zapanta",
+    "David Pfaff",
+    "Dennis Webb",
+    "Fahad Ahmed",
+    "John Bloch",
+    "Luis Canosa",
+    "Mark Cronenwett"
+   ],
+   "phones": [
+    "4695947703",
+    "4696703682",
+    "4698499752",
+    "4699184107",
+    "4699348054",
+    "6823801223",
+    "6829782341",
+    "6829782342",
+    "9727212410"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c0fc7457b2b550c398947b604b972de0a843641ddfab1360be53a104cf1ca18c"
+  },
+  "https://www.killeentexas.gov/153/City-Council": {
+   "bytes": 141003,
+   "client": "token",
+   "emails": [
+    "akendrick@killeentexas.gov",
+    "bwilliams@killeentexas.gov",
+    "ckimble@killeentexas.gov",
+    "dbass@killeentexas.gov",
+    "dnash-king@killeentexas.gov",
+    "jgonzalez@killeentexas.gov",
+    "jsolomon@killeentexas.gov",
+    "mbrown@killeentexas.gov"
+   ],
+   "final": "https://www.killeentexas.gov/153/City-Council",
+   "names": [
+    "Anthony Kendrick",
+    "Beverly Ann Williams",
+    "Charles F. Kimble",
+    "David Bass",
+    "Debbie Nash-King",
+    "Jessica Gonzalez",
+    "Joseph Solomon",
+    "Mellisa Brown"
+   ],
+   "phones": [
+    "2542907627",
+    "2543922719",
+    "2543941964",
+    "2544230737",
+    "2546041422",
+    "2546042912",
+    "2549731616",
+    "2549732261"
+   ],
+   "read": "2026-11-29",
+   "sha256": "477f3b0427416a2de66461214be0e3a8fd05a17c85eb2b192fae8f72265222c9"
+  },
+  "https://www.lakejackson-tx.gov/119/City-Council": {
+   "bytes": 101946,
+   "client": "token",
+   "emails": [
+    "j.baker@lakejacksontx.gov",
+    "k.herrington@lakejacksontx.gov",
+    "l.schooler@lakejacksontx.gov",
+    "m.bjune@lakejacksontx.gov",
+    "r.buell@lakejacksontx.gov",
+    "r.seth@lakejacksontx.gov"
+   ],
+   "final": "https://www.lakejackson-tx.gov/119/City-Council",
+   "names": [
+    "Jon \"J.B.\" Baker",
+    "Kevin Herrington",
+    "Leonard Schooler",
+    "Matthew Bjune",
+    "Ralph L. Buell, III",
+    "Rhonda Seth"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b9e04067b4951d9a907f84b46bd3368b20c5f77fe24bbd0f188faf498972f3e9"
+  },
+  "https://www.lancaster-tx.com/141/Members": {
+   "bytes": 102750,
+   "client": "token",
+   "emails": [
+    "chairston@lancaster-tx.com",
+    "cstrainburk@lancaster-tx.com",
+    "drobinson@lancaster-tx.com",
+    "mcheatham@lancaster-tx.com",
+    "mmejia@lancaster-tx.com",
+    "sjaglowski@lancaster-tx.com"
+   ],
+   "final": "https://www.lancaster-tx.com/141/Members",
+   "names": [
+    "Betty Gooden-Davis",
+    "Carol Strain-Burk",
+    "Clyde C. Hairston",
+    "Derrick Robinson",
+    "Marco Mejia",
+    "Mitchell Cheatham",
+    "Stanley Jaglowski"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a70457f0382fd8fe93edbe9e2dd08a82480d1e9cb99ef1bcebfdc8b78c1006f5"
+  },
+  "https://www.laportetx.gov/153": {
+   "bytes": 127052,
+   "client": "token",
+   "final": "https://www.laportetx.gov/153/Mayor-Council",
+   "names": [
+    "Bill Bentley",
+    "Brandon Lunsford",
+    "Brent McCaulley",
+    "Chuck Engelken",
+    "Jay Martin",
+    "Mandi Williams",
+    "Rick Helton",
+    "Robbie McLarrin",
+    "Robert Guerra"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3543c8dcf71356d8adebcd0273759816f23946efa8e51da84432128402c5cd89"
+  },
+  "https://www.leaguecitytx.gov/412/City-Council": {
+   "bytes": 505,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/league-city-council-2026-11-29.txt",
+   "final": "https://www.leaguecitytx.gov/412/City-Council",
+   "names": [
+    "Andy Mann",
+    "Courtney Chadwell",
+    "Nick Long",
+    "Scott Higginbotham",
+    "Sean Doyle",
+    "Sean Saunders",
+    "Tom Crews",
+    "Tommy Cones"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f5b51ad363b036dd723ecb372f2094f0a15c6a3485eeed5a4d9167e3a2edfffe"
+  },
+  "https://www.leandertx.gov/527/City-Council": {
+   "bytes": 684,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/leander-council-2026-11-29.txt",
+   "final": "https://www.leandertx.gov/527/City-Council",
+   "names": [
+    "Andrew Naudin",
+    "Annette Sponseller",
+    "Becki Ross",
+    "Michael Herrera",
+    "Na'Cole Thompson",
+    "Natomi Blair",
+    "Stephen Chang"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bb8911b60a767c4af7c8d6e719de76410cd1f9d9c5508e6aa4f03c6ebedc8aca"
+  },
+  "https://www.littleelm.gov/525/Mayors-Welcome-and-Town-Council": {
+   "bytes": 129045,
+   "client": "token",
+   "emails": [
+    "curtis.cornelious@littleelm.gov"
+   ],
+   "final": "https://www.littleelm.gov/525/Mayors-Welcome-and-Town-Council",
+   "names": [
+    "Andrew Evans",
+    "Curtis J. Cornelious",
+    "Idalia Maria Amaya",
+    "Jamell T. Johnson",
+    "Ken Eaken",
+    "Michel Hambrick",
+    "Tony Singh"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a35e3928d0f557ffa07991801e7861909359157cd214ea7880d9d3237ba6c720"
+  },
+  "https://www.longviewtexas.gov/2144/Government": {
+   "bytes": 120095,
+   "client": "token",
+   "final": "https://www.longviewtexas.gov/2144/Government",
+   "names": [
+    "Brandon Smith",
+    "Derrick Conley",
+    "Jody Berryhill",
+    "John Nustad",
+    "Kristen Ishihara",
+    "Shannon Moore",
+    "Sidney Allen"
+   ],
+   "read": "2026-11-29",
+   "sha256": "438ec37bb9a345111bd869dc920e7a5c20c067abf6b0f7ea7754a531a00dd904"
+  },
+  "https://www.mansfieldtexas.gov/382/City-Council": {
+   "bytes": 118095,
+   "client": "token",
+   "emails": [
+    "brent.newsom@mansfieldtexas.gov",
+    "jim.vaszauskas@mansfieldtexas.gov",
+    "michael.evans@mansfieldtexas.gov",
+    "tamera.bounds@mansfieldtexas.gov",
+    "todd.simmons@mansfieldtexas.gov",
+    "todd.tonore@mansfieldtexas.gov"
+   ],
+   "final": "https://www.mansfieldtexas.gov/382/City-Council",
+   "names": [
+    "Brent Newsom",
+    "Jim Vaszauskas",
+    "Juan Fresquez",
+    "Michael Evans",
+    "Tamera Bounds",
+    "Todd Simmons",
+    "Todd Tonore"
+   ],
+   "read": "2026-11-29",
+   "sha256": "84475591079adc375425caa838e2262dfd5124e06cd6c51c8a25730fc44d1f3f"
+  },
+  "https://www.mcallen.net/departments/commission": {
+   "bytes": 99488,
+   "client": "token",
+   "emails": [
+    "javier.villalobos@mcallen.net",
+    "pepecdv@mcallen.net",
+    "tony.aguirre@mcallen.net"
+   ],
+   "final": "https://www.mcallen.net/departments/commission",
+   "names": [
+    "Javier Villalobos",
+    "Joaquin \"J.J.\" Zamora",
+    "Michael Fallek",
+    "Pepe Cabeza de Vaca",
+    "Rodolfo \"Rudy\" Castillo",
+    "Rolando \"Rolly\" Rios",
+    "Tony Aguirre"
+   ],
+   "read": "2026-11-29",
+   "sha256": "61dd9cd8063f9c9ae284c33032bbf275c85b04ec267c61241f5b451ede2958cb"
+  },
+  "https://www.mckinneytexas.org/1167/Council-Members": {
+   "bytes": 1081,
+   "client": "hand",
+   "emails": [
+    "atlarge1@mckinneytexas.org",
+    "atlarge2@mckinneytexas.org",
+    "district1@mckinneytexas.org",
+    "district2@mckinneytexas.org",
+    "district3@mckinneytexas.org",
+    "district4@mckinneytexas.org",
+    "mayor@mckinneytexas.org"
+   ],
+   "excerpt": "tx/data/source/councils/mckinney-council-2026-11-29.txt",
+   "final": "https://www.mckinneytexas.org/1167/Council-Members",
+   "names": [
+    "Bill Cox",
+    "Ernest Lynch",
+    "Geré Feltus",
+    "Justin Beller",
+    "Michael Jones",
+    "Patrick Cloutier",
+    "Rick Franklin"
+   ],
+   "phones": [
+    "9725477507"
+   ],
+   "read": "2026-11-29",
+   "sha256": "971c214e60e6552ba1c77b212a47a16b01918a7b595fe3a09971e36e7eee21f4"
+  },
+  "https://www.midlandtexas.gov/238/Mayor-City-Council": {
+   "bytes": 124189,
+   "client": "token",
+   "emails": [
+    "aburkes@midlandtexas.gov",
+    "bstubbs@midlandtexas.gov",
+    "jburkholder@midlandtexas.gov",
+    "jladd@midlandtexas.gov",
+    "jnorman@midlandtexas.gov",
+    "lblong@midlandtexas.gov",
+    "rpoole@midlandtexas.gov"
+   ],
+   "final": "https://www.midlandtexas.gov/238/Mayor-City-Council",
+   "names": [
+    "Amy Stretcher Burkes",
+    "Brian Stubbs",
+    "Jack Ladd",
+    "John Burkholder",
+    "John Norman",
+    "Lori Blong",
+    "Robin Poole"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ad6f08dd0f9ca23d641017f4fa9516ffdde0c5c6466606716e6c414791894908"
+  },
+  "https://www.midlothian.tx.us/m/directory/department?did=3": {
+   "bytes": 127437,
+   "client": "token",
+   "emails": [
+    "anna.hammonds@midlothian.tx.us",
+    "clark.wickliffe@midlothian.tx.us",
+    "john.weaver@midlothian.tx.us",
+    "justin.coffman@midlothian.tx.us",
+    "kasey.cheshier@midlothian.tx.us",
+    "richard.reno@midlothian.tx.us",
+    "wayne.shuffield@midlothian.tx.us"
+   ],
+   "final": "https://www.midlothian.tx.us/m/directory/department?did=3",
+   "names": [
+    "Anna Hammonds",
+    "Clark Wickliffe",
+    "Justin Coffman",
+    "Kasey Cheshier",
+    "Richard Reno",
+    "Ross Weaver",
+    "Wayne Shuffield"
+   ],
+   "phones": [
+    "2145054095",
+    "2148018911",
+    "9728246408"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9e35047ba0195e227199bac9cb3da01b761e6c4ef7b77244a4e440111e0c2d65"
+  },
+  "https://www.missiontexas.us/159/City-Mayor": {
+   "bytes": 150023,
+   "client": "token",
+   "emails": [
+    "mayorgarza@missiontexas.us"
+   ],
+   "final": "https://www.missiontexas.us/159/City-Mayor",
+   "names": [
+    "Norie Gonzalez Garza"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9f9d246e0578cdaa49863af5df2ead28456cd5d8823c3c504fd43381a2f4ef56"
+  },
+  "https://www.missiontexas.us/160/City-Council": {
+   "bytes": 172018,
+   "client": "token",
+   "final": "https://www.missiontexas.us/160/City-Council",
+   "names": [
+    "Jessica Ortega",
+    "Jose Alberto Vela",
+    "Marissa Ortega Gerlach",
+    "Ruben Plata"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ab971f0818bbec47d1abb3f01d3022c716113ff6fcfe83fe7b801a45bb97ba83"
+  },
+  "https://www.missouricitytx.gov/183/City-Council": {
+   "bytes": 117758,
+   "client": "token",
+   "emails": [
+    "femery@missouricitytx.gov",
+    "joanna.ouderkirk@missouricitytx.gov",
+    "lynn.clouser@missouricitytx.gov",
+    "monica.riley@missouricitytx.gov",
+    "robin.elackatt@missouricitytx.gov",
+    "sharita.thompson@missouricitytx.gov",
+    "sonya.brown-marshall@missouricitytx.gov"
+   ],
+   "final": "https://www.missouricitytx.gov/183/City-Council",
+   "names": [
+    "Floyd Emery",
+    "Joanna Ouderkirk",
+    "Lynn Clouser",
+    "Monica Riley",
+    "Robin J. Elackatt",
+    "Sharita L. Thompson",
+    "Sonya Brown-Marshall"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fc97793b53dcc8186e00f6214fca913be5b4ba346592997d446e36b934f0d7e7"
+  },
+  "https://www.mylubbock.us/832/Mayor": {
+   "bytes": 263,
+   "client": "hand",
+   "emails": [
+    "mmcbrayer@mylubbock.us"
+   ],
+   "excerpt": "tx/data/source/councils/lubbock-mayor-2026-11-29.txt",
+   "final": "https://www.mylubbock.us/832/Mayor",
+   "names": [
+    "Mark W. McBrayer"
+   ],
+   "phones": [
+    "8067752010"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d5918a4d8c41994200afe46bda7f9b5dd3ee896419337ad7fa970cdf2615d867"
+  },
+  "https://www.mylubbock.us/835/City-Council": {
+   "bytes": 946,
+   "client": "hand",
+   "emails": [
+    "christymartinez@mylubbock.us",
+    "dbruegel@mylubbock.us",
+    "gharris@mylubbock.us",
+    "jenniferwilson@mylubbock.us",
+    "tcollins@mylubbock.us",
+    "tgreen@mylubbock.us"
+   ],
+   "excerpt": "tx/data/source/councils/lubbock-council-2026-11-29.txt",
+   "final": "https://www.mylubbock.us/835/City-Council",
+   "names": [
+    "Christy Martinez-Garcia",
+    "David Bruegel",
+    "Dr. Jennifer Wilson",
+    "Gordon Harris",
+    "Tim Collins",
+    "Tim Green"
+   ],
+   "phones": [
+    "8067752007",
+    "8067752008",
+    "8067752011",
+    "8067752023",
+    "8067752027",
+    "8067752031"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0d3e735f1a4bab849e6e3254068ad0086f5dbd1da90a370deecc8aac40ac62f5"
+  },
+  "https://www.nactx.us/838/City-Council": {
+   "bytes": 101713,
+   "client": "token",
+   "emails": [
+    "belangerk@nactx.us",
+    "huckabyc@nactx.us",
+    "johnsonre@nactx.us",
+    "mauleb@nactx.us",
+    "williamsbl@nactx.us"
+   ],
+   "final": "https://www.nactx.us/838/City-Council",
+   "names": [
+    "Blane Williams",
+    "Brad Maule",
+    "Chad Huckaby",
+    "Kathleen Belanger",
+    "Randy Johnson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a7e493b812a218ab841264d40e719ce0a4905f011a170e084769b8f600dad4c8"
+  },
+  "https://www.newbraunfels.gov/298/City-Council": {
+   "bytes": 1730,
+   "client": "hand",
+   "emails": [
+    "dledwards@newbraunfels.gov",
+    "lspradley@newbraunfels.gov",
+    "mcapizzi@newbraunfels.gov",
+    "mfrench@newbraunfels.gov",
+    "mlabowski@newbraunfels.gov",
+    "nshaw@newbraunfels.gov",
+    "tcarter@newbraunfels.gov"
+   ],
+   "excerpt": "tx/data/source/councils/new-braunfels-council-2026-11-29.txt",
+   "final": "https://www.newbraunfels.gov/298/City-Council",
+   "names": [
+    "D. Lee Edwards",
+    "Lawrence Spradley",
+    "Mary Ann (Castilleja) Labowski",
+    "Michael Capizzi",
+    "Michael French",
+    "Nikki Shaw",
+    "Toni Carter"
+   ],
+   "phones": [
+    "6185311935",
+    "8303026065",
+    "8303590019",
+    "8305156454",
+    "8308228704"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6d8267fc5cc91ae5956c4513546ce742eabb48f5a5ef62cf55343f022d2b30c4"
+  },
+  "https://www.nrhtx.com/359/City-Council": {
+   "bytes": 695,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/north-richland-hills-council-2026-11-29.txt",
+   "final": "https://www.nrhtx.com/359/City-Council",
+   "names": [
+    "Billy Parks",
+    "Brianne Goetz",
+    "Cecille Delaney",
+    "Danny Roberts",
+    "Jack McCarty",
+    "Kelvin Deupree",
+    "Matt Blake",
+    "Russ Mitchell"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5835a524ca30dccd9daf842a5ade156c13ba32a945c50d788dd191b60e8f1f15"
+  },
+  "https://www.odessa-tx.gov/670/City-Council": {
+   "bytes": 123292,
+   "client": "token",
+   "final": "https://www.odessa-tx.gov/670/City-Council",
+   "names": [
+    "Cal Hendrick",
+    "Chris Hanie",
+    "Craig Stoker",
+    "Dallas Kennedy",
+    "Eddie Mitchell",
+    "Richard Pierce",
+    "Steven P. Thompson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7eff49e53f578ccfc2f61b59653b74fbfc0aacc1cc7bc1d05353b967d3bec70c"
+  },
+  "https://www.pasadenatx.gov/2027/City-Council-Members": {
+   "bytes": 104925,
+   "client": "token",
+   "final": "https://www.pasadenatx.gov/2027/City-Council-Members",
+   "names": [
+    "Aaron E. Styron",
+    "Bianca Valerio",
+    "Carlos Heredia Sr.",
+    "Dolan Dow",
+    "Emmanuel Guerrero",
+    "Johnny Fusilier Jr.",
+    "Jonathan Estrada",
+    "Pat Van Houte"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0d1936aff147221267c72fd35e092e263fd1c083054c3f6eb5a49ead993b25b5"
+  },
+  "https://www.pasadenatx.gov/578/Mayor-Thomas-Schoenbein": {
+   "bytes": 95135,
+   "client": "token",
+   "emails": [
+    "mayor@pasadenatx.gov"
+   ],
+   "final": "https://www.pasadenatx.gov/578/Mayor-Thomas-Schoenbein",
+   "names": [
+    "Thomas Schoenbein"
+   ],
+   "read": "2026-11-29",
+   "sha256": "84e50b6df9d240d2819a23294ac0527022a6f3df80998b88d3bf08559c16a862"
+  },
+  "https://www.pearlandtx.gov/government/city-council": {
+   "bytes": 1017,
+   "client": "hand",
+   "excerpt": "tx/data/source/councils/pearland-council-2026-11-29.txt",
+   "final": "https://www.pearlandtx.gov/government/city-council",
+   "names": [
+    "Clint Byrom",
+    "Joseph Koza",
+    "Layni Cade",
+    "Mona Chavarria",
+    "Quentin Wiltz",
+    "Rick Fernandez",
+    "Rushi Patel",
+    "Tommy Echols"
+   ],
+   "read": "2026-11-29",
+   "sha256": "324a795e407216f16eec009f75d3b96b7039cfd695854a2b89083965d07121da"
+  },
+  "https://www.pflugervilletx.gov/city-council-mayor": {
+   "bytes": 299844,
+   "client": "token",
+   "final": "https://www.pflugervilletx.gov/city-council-mayor",
+   "names": [
+    "Ceasar Ruiz",
+    "Doug Weiss",
+    "Jonathan Coffman",
+    "Kimberly Holiday",
+    "Melody Ryan",
+    "Oscar R. Mitchell",
+    "Rudy Metayer"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a5bb8b59128eec9bc26ed44dc01f75ecfcfb40accbe214521bb39821452f91c3"
+  },
+  "https://www.plano.gov/contact-mayor-and-city-council": {
+   "bytes": 415349,
+   "client": "token",
+   "emails": [
+    "bobkehr@plano.gov",
+    "chrisdowns@plano.gov",
+    "mariatu@plano.gov",
+    "mayor@plano.gov",
+    "rickhorne@plano.gov",
+    "shunthomas@plano.gov",
+    "stevelavine@plano.gov",
+    "vidalquintanilla@plano.gov"
+   ],
+   "final": "https://www.plano.gov/contact-mayor-and-city-council",
+   "names": [
+    "Bob Kehr",
+    "Chris Krupa Downs",
+    "John B. Muns",
+    "Maria Tu",
+    "Rick Horne",
+    "Shun Thomas",
+    "Steve Lavine",
+    "Vidal Quintanilla Jr."
+   ],
+   "read": "2026-11-29",
+   "sha256": "bd7d766652c2f913c3a6df18f9f268fb7074edc66244b4c0048c9fe19227df2a"
+  },
+  "https://www.portarthurtx.gov/250/City-Council": {
+   "bytes": 107468,
+   "client": "token",
+   "final": "https://www.portarthurtx.gov/250/City-Council",
+   "names": [
+    "Cal J. Jones",
+    "Charlotte M. Moses",
+    "Donald Frank, Sr.",
+    "Kaala Jacobs",
+    "Taylor Getwood",
+    "Thomas Kinlaw, III",
+    "Warren Pena"
+   ],
+   "read": "2026-11-29",
+   "sha256": "533cd2b8b39f65d3eb5948b6f7465447891c1dc1b353830190a70c6c8948cbbd"
+  },
+  "https://www.rockwall.com/council.asp": {
+   "bytes": 676,
+   "client": "hand",
+   "emails": [
+    "annacampbell@rockwall.com",
+    "dennislewis@rockwall.com",
+    "johnhagaman@rockwall.com",
+    "markmoeller@rockwall.com",
+    "melbajeffus@rockwall.com",
+    "richardhenson@rockwall.com",
+    "timmccallum@rockwall.com"
+   ],
+   "excerpt": "tx/data/source/councils/rockwall-council-2026-11-29.txt",
+   "final": "https://www.rockwall.com/council.asp",
+   "names": [
+    "Anna Campbell",
+    "Dennis Lewis",
+    "John Hagaman",
+    "Mark Moeller",
+    "Melba Jeffus",
+    "Richard Henson",
+    "Tim McCallum"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f8179e9cd0761ae65baa68508921d293f21e03f5d78919b9d31f0d35c296c064"
+  },
+  "https://www.rosenbergtx.gov/346/City-Council": {
+   "bytes": 100794,
+   "client": "token",
+   "final": "https://www.rosenbergtx.gov/346/City-Council",
+   "names": [
+    "Amanda J. Barta",
+    "Felix Vargas, Jr.",
+    "George A. Zepeda",
+    "Richard Olson",
+    "Scott Peterson",
+    "Steven DeGregorio",
+    "William Benton"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b483f1f6bc13b43e5080fd374b882543f4b49e474f91ab6e25e76a87f62c8d28"
+  },
+  "https://www.roundrocktexas.gov/city-about-round-rock/city-council/city-council-members/": {
+   "bytes": 272845,
+   "client": "token",
+   "final": "https://www.roundrocktexas.gov/city-about-round-rock/city-council/city-council-members/",
+   "names": [
+    "Craig Morgan",
+    "Frank Ortega",
+    "Hilda Montgomery",
+    "Kristin Stevens",
+    "Melissa Fleming",
+    "Michelle Ly",
+    "Rene Flores"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c27f9248fe661498fb05fd5de0725c1b5877dd04eecf0861770ddfe9a4d81041"
+  },
+  "https://www.rowletttx.gov/530": {
+   "bytes": 117225,
+   "client": "token",
+   "emails": [
+    "bfassett@rowlett.com",
+    "cholston@rowlett.com",
+    "ckizziar@rowlett.com",
+    "jbowers@rowlett.com",
+    "jwinget@rowlett.com",
+    "magibbs@rowlett.com",
+    "mbritton@rowlett.com"
+   ],
+   "final": "https://www.rowletttx.gov/530/Contact-Us",
+   "names": [
+    "Byron Fassett",
+    "Carter Holston",
+    "Chris Kizziar",
+    "Jeff Winget",
+    "John P. Bowers III",
+    "Marvin Gibbs",
+    "Mike Britton"
+   ],
+   "phones": [
+    "2145575573",
+    "2149391442",
+    "2149525931",
+    "4699826973",
+    "9453873923",
+    "9453874018",
+    "9453874179"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a73d37a08d9c18845e9af579ad1e2612d3b373d3756bb9828cfe663130dc7676"
+  },
+  "https://www.sa.gov/Directory/Departments/Mayor-Council/City-Council": {
+   "bytes": 151835,
+   "client": "token",
+   "final": "https://www.sa.gov/Directory/Departments/Mayor-Council/City-Council",
+   "names": [
+    "Edward Mungia",
+    "Ivalis Meza Gonzalez",
+    "Jalen McKee-Rodriguez",
+    "Marc Whyte",
+    "Marina Alderete Gavito",
+    "Misty Spears",
+    "Phyllis Viagran",
+    "Ric Galvan",
+    "Sukh Kaur",
+    "Teri Castillo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "184604b115227db4faea8c14961efd371a8d1b7b0c49b52f8b70e32bbdb4e8ea"
+  },
+  "https://www.sa.gov/Directory/Departments/Mayor-Council/Mayor/Biography": {
+   "bytes": 134207,
+   "client": "token",
+   "final": "https://www.sa.gov/Directory/Departments/Mayor-Council/Mayor/Biography",
+   "names": [
+    "Gina Ortiz Jones"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6e3156547416252ec60628201b08ba13cd17244d6afcc968bab05a5f8702a7cb"
+  },
+  "https://www.sanangelo.gov/485/City-Council": {
+   "bytes": 120382,
+   "client": "token",
+   "emails": [
+    "joe.self@sanangelo.gov",
+    "karen.hesse_smith@sanangelo.gov",
+    "mary.coffey@sanangelo.gov",
+    "patrick.keely@sanangelo.gov",
+    "tom.thompson@sanangelo.gov",
+    "tommy.hiebert@sanangelo.gov"
+   ],
+   "final": "https://www.sanangelo.gov/485/City-Council",
+   "names": [
+    "Harry Thomas",
+    "Joe Self",
+    "Karen Hesse Smith",
+    "Mary Coffey",
+    "Patrick Keely",
+    "Tom Thompson",
+    "Tommy Hiebert"
+   ],
+   "phones": [
+    "3252535599",
+    "3253151380",
+    "3253402667",
+    "3254506658",
+    "3254508638",
+    "3256574241",
+    "3258121592"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ef85eabcd4c2af99a506524118e5c69e8ca8813149fe1d058b974f353b5699bd"
+  },
+  "https://www.schertz.com/government/city_leadership/city_council/index.php": {
+   "bytes": 235965,
+   "client": "token",
+   "emails": [
+    "benguerrero@schertz.com",
+    "markdavis@schertz.com",
+    "mwatson@schertz.com",
+    "paulmacaluso@schertz.com",
+    "ralphrodriguez@schertz.com",
+    "robertsheridan@schertz.com",
+    "robertwestbrook@schertz.com",
+    "sarahdietz@schertz.com"
+   ],
+   "final": "https://www.schertz.com/government/city_leadership/city_council/index.php",
+   "names": [
+    "Benjamin Guerrero",
+    "Dr. Robert Sheridan III",
+    "Mark Davis",
+    "Michelle Watson",
+    "Paul Macaluso",
+    "Ralph Rodriguez",
+    "Robert Westbrook",
+    "Sarah Dietz"
+   ],
+   "phones": [
+    "2103769141",
+    "2104194972",
+    "2104198472",
+    "2105179961",
+    "2105405252",
+    "2106082381",
+    "2106191040",
+    "2108468768",
+    "2109174681"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b914635737c706c98a97776477f56716e034eeab7de738d6f43465772ca82a72"
+  },
+  "https://www.seguintexas.gov/990/Meet-the-City-Council": {
+   "bytes": 102810,
+   "client": "token",
+   "final": "https://www.seguintexas.gov/990/Meet-the-City-Council",
+   "names": [
+    "Bill Keller",
+    "Chris Aviles",
+    "David Eveld",
+    "Donna Dodgen",
+    "Jason Biesenbach",
+    "Jim Lievens",
+    "Joe Rea",
+    "John Carlsson",
+    "Monica Napier"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3ef240b0a14c08c8bac64a96816ec4bfb7f50e421806f3300165f2bf68c4feb9"
+  },
+  "https://www.sjtx.us/departments/city-commission": {
+   "bytes": 112370,
+   "client": "token",
+   "final": "https://www.sjtx.us/departments/city-commission",
+   "names": [
+    "Gilbert Garza",
+    "Jesus Jesse Ramirez",
+    "Marco Villegas",
+    "Mario Cantu",
+    "Mario Garza"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c96498a29e322d5874c50f03e5a77b984f5cf8a8dcf2b7bdda6e35a59726aae5"
+  },
+  "https://www.sugarlandtx.gov/160/Mayor-City-Council": {
+   "bytes": 75846,
+   "client": "token",
+   "final": "https://www.sugarlandtx.gov/160/Mayor-City-Council",
+   "names": [
+    "Carol McCutcheon",
+    "Jim Vonderhaar",
+    "Rick Miller",
+    "Robert Boettcher",
+    "Sanjay Singhal",
+    "Stewart Jacobson",
+    "Suzanne Whatley"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bfb02b9b5cd5f75866fbe3edecd9d6720bc531b3acbcbfafadd7357e13fda962"
+  },
+  "https://www.templetx.gov/departments/city_council/meet_the_council.php": {
+   "bytes": 102502,
+   "client": "token",
+   "emails": [
+    "jwalker@templetx.gov",
+    "memmons@templetx.gov",
+    "mpilkington@templetx.gov",
+    "tdavis@templetx.gov",
+    "zgrant@templetx.gov"
+   ],
+   "final": "https://www.templetx.gov/departments/city_council/meet_the_council.php",
+   "names": [
+    "Dr. Zoe Grant",
+    "Jessica Walker",
+    "Mike Emmons",
+    "Mike Pilkington",
+    "Tim Davis"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a059000149d897eb3d95a22bf95c03e3b47e5acfc77bc83502bc9340d5c21fef"
+  },
+  "https://www.texarkanatexas.gov/171/City-Council": {
+   "bytes": 109846,
+   "client": "token",
+   "final": "https://www.texarkanatexas.gov/171/City-Council",
+   "names": [
+    "Bob Bruggeman",
+    "Christie Page",
+    "Cole Meador",
+    "Jay Davis",
+    "Jean H. Matlock",
+    "Mary Hart",
+    "Steve Thompson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "85a380272b8995495edeae25a2f8c3c1514b5b1367d8944a5550fb342ab2054f"
+  },
+  "https://www.texascitytx.gov/178/City-Commission-Mayor": {
+   "bytes": 111957,
+   "client": "token",
+   "emails": [
+    "agarza@texascitytx.gov",
+    "bgoetschius@texascitytx.gov",
+    "btucker@texascitytx.gov",
+    "csharp@texascitytx.gov",
+    "dknoxson@texascitytx.gov",
+    "jdelgado@texascitytx.gov",
+    "wjohnson@texascitytx.gov"
+   ],
+   "final": "https://www.texascitytx.gov/178/City-Commission-Mayor",
+   "names": [
+    "Abel Garza, Jr.",
+    "Barbie Tucker",
+    "Brian Goetschius",
+    "Chris Sharp",
+    "DeAndre' Knoxson",
+    "Jason Delgado",
+    "Wade Johnson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "074d842e89625a75ed884044b15b7029128daadba6b3758f07ca9375aa0b4656"
+  },
+  "https://www.thecolonytx.gov/552/City-Council": {
+   "bytes": 107930,
+   "client": "token",
+   "emails": [
+    "drainey@thecolonytx.gov",
+    "jensweiler@thecolonytx.gov",
+    "mayor@thecolonytx.gov",
+    "rholtz@thecolonytx.gov",
+    "tcplace3@thecolonytx.gov",
+    "tcplace5@thecolonytx.gov",
+    "tcplace6@thecolonytx.gov"
+   ],
+   "final": "https://www.thecolonytx.gov/552/City-Council",
+   "names": [
+    "Brian Wade",
+    "Dan Rainey",
+    "Joel Marks",
+    "Judy Ensweiler",
+    "Perry Schrag",
+    "Richard Boyer",
+    "Robyn Holtz"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b6bed2fb8971e6bb7fdffc1e27d163bddec27fba984efe8954b1fdae51977f33"
+  },
+  "https://www.uptexas.org/326/City-Council": {
+   "bytes": 100377,
+   "client": "token",
+   "final": "https://www.uptexas.org/326/City-Council",
+   "names": [
+    "Alex Bell",
+    "Darrell B. Lane",
+    "Melissa Rieman",
+    "Phillip B. Philbin",
+    "Randy Biddle"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4e90e2b5bd1191c10102f96f5923712b596fa37a491a329f90154a3f2601a65c"
+  },
+  "https://www.victoriatx.gov/501/City-Council": {
+   "bytes": 119826,
+   "client": "token",
+   "final": "https://www.victoriatx.gov/501/City-Council",
+   "names": [
+    "April L. Butler",
+    "Dr. Andrew Young",
+    "Duane Crocker",
+    "Jan Scott",
+    "Mark Loffgren",
+    "Rafael DeLaGarza, III",
+    "Steven Kidder"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2aa3b46cc54d2e2e36c22eaab982a1fa75ac02783004f68b046d5dfb00fe5663"
+  },
+  "https://www.waco-texas.com/Government/City-Council/District-Five": {
+   "bytes": 63616,
+   "client": "token",
+   "emails": [
+    "ccouncil5@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/District-Five",
+   "names": [
+    "George Chase"
+   ],
+   "read": "2026-11-29",
+   "sha256": "08161f8dbecbeb7411c51eb95a43295d96fb7511d78674821b75f19a2e013c99"
+  },
+  "https://www.waco-texas.com/Government/City-Council/District-Four": {
+   "bytes": 64721,
+   "client": "token",
+   "emails": [
+    "ccouncil4@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/District-Four",
+   "names": [
+    "Darius Ewing"
+   ],
+   "read": "2026-11-29",
+   "sha256": "76697d22ea945ca7feddd79d7e759ee28cc5eec5bd65fe11514fd575bfb35e07"
+  },
+  "https://www.waco-texas.com/Government/City-Council/District-One": {
+   "bytes": 64813,
+   "client": "token",
+   "emails": [
+    "ccouncil1@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/District-One",
+   "names": [
+    "Andrea J. Barefield"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b8aea3cc576c328df2c0e1646fbce8cdb45446a71a19ec4367880017cee24cdc"
+  },
+  "https://www.waco-texas.com/Government/City-Council/District-Three": {
+   "bytes": 64844,
+   "client": "token",
+   "emails": [
+    "ccouncil3@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/District-Three",
+   "names": [
+    "Jed Cole"
+   ],
+   "read": "2026-11-29",
+   "sha256": "89169db7d62f404ad894c62a6f210187fa5a1d9ba22386d175c2da1611b85035"
+  },
+  "https://www.waco-texas.com/Government/City-Council/District-Two": {
+   "bytes": 64011,
+   "client": "token",
+   "emails": [
+    "ccouncil2@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/District-Two",
+   "names": [
+    "Isabel Lozano"
+   ],
+   "read": "2026-11-29",
+   "sha256": "567209e8301be098c7af6f0a452dee9aba6225ad1c55cbf89463392b37a35e6a"
+  },
+  "https://www.waco-texas.com/Government/City-Council/Mayor": {
+   "bytes": 66374,
+   "client": "token",
+   "emails": [
+    "wacomayor@wacotx.gov"
+   ],
+   "final": "https://www.waco-texas.com/Government/City-Council/Mayor",
+   "names": [
+    "Jim Holmes"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3e2956c5b2f8b10f39ae6c736319cf1249fb929181681eea061c4ba849305f66"
+  },
+  "https://www.waxahachietx.gov/239": {
+   "bytes": 126991,
+   "client": "token",
+   "final": "https://www.waxahachietx.gov/239/City-Council",
+   "names": [
+    "Billie Wallace",
+    "Chris Wright",
+    "Patrick Souter",
+    "Travis Smith",
+    "Tres Atkins"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5c460eceadb8248b04883d2622d7b8f0ff0db1322403a33e7cc058a8dc7aa2ad"
+  },
+  "https://www.weatherfordtx.gov/680/City-Council": {
+   "bytes": 89960,
+   "client": "token",
+   "final": "https://www.weatherfordtx.gov/680/City-Council",
+   "names": [
+    "Luke Williams",
+    "Matt Ticzkus",
+    "Paul Paschall",
+    "Rod White",
+    "Zack Smith"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0dd472c7219ad05996eef23e6749383f620e6967a5e458024d593443f057d1f5"
+  },
+  "https://www.weslacotx.gov/government/city_commission/index.php": {
+   "bytes": 71979,
+   "client": "token",
+   "emails": [
+    "afarias@weslacotx.gov",
+    "igonzalez@weslacotx.gov",
+    "jprodriguez@weslacotx.gov",
+    "letty.lopez@weslacotx.gov"
+   ],
+   "final": "https://www.weslacotx.gov/government/city_commission/index.php",
+   "names": [
+    "Adrian Farias",
+    "Israel Gonzalez Jr.",
+    "Jose \"JP\" Rodriguez",
+    "Josh Pedraza",
+    "Letty Lopez",
+    "Pete Garcia Jr."
+   ],
+   "read": "2026-11-29",
+   "sha256": "8d8a2a748b25a0bbe795cfec088abd00b98803cab255774c24acbdb3d3bd88e1"
+  },
+  "https://www.weslacotx.gov/government/office_of_the_mayor/index.php": {
+   "bytes": 69158,
+   "client": "token",
+   "emails": [
+    "agonzalez@weslacotx.gov"
+   ],
+   "final": "https://www.weslacotx.gov/government/office_of_the_mayor/index.php",
+   "names": [
+    "Adrian Gonzalez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "11c456d5190be3ee48802c9c991ed1f3f669f4961ba92e23b462c8c03cba4357"
+  },
+  "https://www.wichitafallstx.gov/29/Wichita-Falls-City-Council": {
+   "bytes": 932,
+   "client": "hand",
+   "emails": [
+    "austin.cobb@wichitafallstx.gov",
+    "david.coleman@wichitafallstx.gov",
+    "heather.reitsma@wichitafallstx.gov",
+    "mike.battaglino@wichitafallstx.gov",
+    "robert.brooks@wichitafallstx.gov",
+    "tim.short@wichitafallstx.gov",
+    "whitney.flack@wichitafallstx.gov"
+   ],
+   "excerpt": "tx/data/source/councils/wichita-falls-council-2026-11-29.txt",
+   "final": "https://www.wichitafallstx.gov/29/Wichita-Falls-City-Council",
+   "names": [
+    "Austin Cobb",
+    "David Coleman",
+    "Heather Reitsma",
+    "Mike Battaglino",
+    "Robert Brooks",
+    "Tim Short",
+    "Whitney Flack"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2d966e1b5a9a210daf2c6b1ff29caf6118eeca0143a18b8b12df4e39bd365276"
+  },
+  "https://www.wylietexas.gov/city_government/mayor_and_city_council/index.php": {
+   "bytes": 1175,
+   "client": "hand",
+   "emails": [
+    "dave.strang@wylietexas.gov",
+    "david.duke@wylietexas.gov",
+    "gino.mulliqi@wylietexas.gov",
+    "matthew.porter@wylietexas.gov",
+    "scott.williams@wylietexas.gov",
+    "sid.hoover@wylietexas.gov",
+    "todd.pickens@wylietexas.gov"
+   ],
+   "excerpt": "tx/data/source/councils/wylie-council-2026-11-29.txt",
+   "final": "https://www.wylietexas.gov/city_government/mayor_and_city_council/index.php",
+   "names": [
+    "Dave Strang",
+    "David R. Duke",
+    "Gino Mulliqi",
+    "Matthew Porter",
+    "Scott Williams",
+    "Sid Hoover",
+    "Todd Pickens"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4ddd0c1142bffebd43005f7fd7ce5457fce7cbfadfb3c79468e25f83c8805244"
+  }
+ }
+}

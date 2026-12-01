@@ -1,0 +1,122 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 3653,
+  "sha256": "12f06be9e127246d9ba5f9963a774a093a44e4976183fc7a3eb49ad492fbae46"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "12001": {
+   "item": "944d9a267daa4b6198f547ef1c336623",
+   "layer": "https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2026-03-10T18:32:48Z",
+   "records": 63
+  },
+  "12011": {
+   "item": "7b2cc986e3034befb0b8b3536120481d",
+   "layer": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/VoterPrecincts2026/FeatureServer/3",
+   "layer_edited": "2026-06-23T15:24:23Z",
+   "records": 346
+  },
+  "12055": {
+   "item": "ceb4e5bbc9b445cfa4f92df5a0c366d6",
+   "layer": "https://services2.arcgis.com/xEhz4K4uxbjGXOPE/arcgis/rest/services/Voting_Precinct_(agol)/FeatureServer/3",
+   "layer_edited": "2026-08-17T11:39:11Z",
+   "records": 38
+  },
+  "12057": {
+   "item": "80b941b23c074e2fbc93164d5d002dae",
+   "layer": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCSOE_2026_Precincts/FeatureServer/0",
+   "layer_edited": "2026-05-28T13:05:14Z",
+   "records": 446
+  },
+  "12073": {
+   "item": null,
+   "layer": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/0",
+   "layer_edited": null,
+   "records": 141
+  },
+  "12086": {
+   "item": "6dc0c7674b064d5ca5aa73330860fb29",
+   "layer": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Precinct_gdb/FeatureServer/0",
+   "layer_edited": "2025-01-14T14:40:46Z",
+   "records": 757
+  },
+  "12089": {
+   "item": "6f0a002461bd4cf4abe537f3d3ef6d28",
+   "layer": "https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/SOE_Precinct_Boundary/FeatureServer/19",
+   "layer_edited": "2026-10-16T13:37:51Z",
+   "records": 18
+  },
+  "12095": {
+   "item": "053acc9baadd43c38c9536c2536fecb2",
+   "layer": "https://services8.arcgis.com/KROpZDerJ9MICPIU/arcgis/rest/services/OCSOE_Precincts/FeatureServer/0",
+   "layer_edited": "2026-06-03T20:01:57Z",
+   "records": 263
+  },
+  "12097": {
+   "item": "81d0fda1fa9e472bbac3de95f6d46718",
+   "layer": "https://services6.arcgis.com/9zKHLCgIwu2HFA5O/arcgis/rest/services/Osceola_County_Voter_Precincts/FeatureServer/4",
+   "layer_edited": "2024-09-18T11:47:05Z",
+   "records": 175
+  },
+  "12099": {
+   "item": "1e69b3cc8acc47bfa5770798fd572198",
+   "layer": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/PRECINCTS/FeatureServer/0",
+   "layer_edited": "2026-06-15T12:35:20Z",
+   "records": 812
+  },
+  "12103": {
+   "item": "275f5743fdde46d7991596cec097886a",
+   "layer": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/Pinellas_VotingPrecinct_view/FeatureServer/0",
+   "layer_edited": "2026-07-09T15:45:29Z",
+   "records": 288
+  },
+  "12107": {
+   "item": "13ac507742e74f9c8a63ac560dfa0617",
+   "layer": "https://services1.arcgis.com/YZc1OyqL6jbIOeOv/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2026-11-12T19:03:37Z",
+   "records": 38
+  },
+  "12109": {
+   "item": "94415bd45b1a4e0fb53fdd27cd9c102d",
+   "layer": "https://services.arcgis.com/1H6r6pdNYrwylBWv/arcgis/rest/services/PRECINCT_12109/FeatureServer/0",
+   "layer_edited": "2026-04-08T14:30:58Z",
+   "records": 55
+  },
+  "12119": {
+   "item": "aa7417f285874a6b9aeeff1903e53e1d",
+   "layer": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2026-10-20T13:48:05Z",
+   "records": 33
+  },
+  "12127": {
+   "item": null,
+   "layer": "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_2/FeatureServer/10",
+   "layer_edited": null,
+   "records": 221
+  }
+ },
+ "part_records_joined": 41,
+ "precincts_per_county": {
+  "12001": 63,
+  "12011": 346,
+  "12055": 37,
+  "12057": 446,
+  "12073": 137,
+  "12086": 757,
+  "12089": 18,
+  "12095": 263,
+  "12097": 141,
+  "12099": 812,
+  "12103": 288,
+  "12107": 37,
+  "12109": 55,
+  "12119": 33,
+  "12127": 220
+ },
+ "shipped_sha256": "67488f2138f226ce9d056664020e3377fd718c8cc3cd13cf9b723fd84ac2a24d"
+}

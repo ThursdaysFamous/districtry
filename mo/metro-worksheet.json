@@ -221,10 +221,28 @@
       }
     },
     {
+      "id": "mo-judicial-circuit",
+      "label": "Judicial Circuit",
+      "group": "political",
+      "area_rank": 3,
+      "rank_note": "46 judicial circuits of whole counties, 3,925 km2 mean area, measured 2026-11-28 on the drawn file — larger on average than a county, smaller than a Senate district",
+      "source": {
+        "answers": "The judicial circuit covering the point, its counties, and the circuit judges the Missouri courts' directory names.",
+        "boundary": [
+          {
+            "label": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following the Missouri courts' table of the 46 judicial circuits and their counties, read 2026-11-28.",
+            "url": "https://www.courts.mo.gov/file.jsp?id=281"
+          }
+        ],
+        "people": "Each circuit's judges are named from the Missouri courts' Find a Court/Person directory, asked once on 2026-11-28 for every person whose position is Circuit Judge, with this project's own client, and kept as text in mo/data/source/courts/mo-courts.txt. A judge's circuit is the one the judge's courthouses lie in, and the fetch stops unless every circuit has at least one judge and exactly one presiding judge. No weekly job re-reads the directory, so the card gives the date. How judges are chosen is from the Missouri Constitution, Article V, sections 19 and 25, and the courts' Nonpartisan Court Plan page.",
+        "applies": "Missouri — statewide, all 115 counties."
+      }
+    },
+    {
       "id": "county",
       "label": "County",
       "group": "geography",
-      "area_rank": 3,
+      "area_rank": 4,
       "rank_note": "115 counties (114 counties and the independent City of St. Louis), pre-built from TIGERweb; the instance's offline anchor layer",
       "source": {
         "answers": "Which county contains the point, who sits on its county commission or county council (with its county executive where the county elects one), and who holds its other elected county offices.",
@@ -242,7 +260,7 @@
       "id": "mo-house",
       "label": "Missouri House District",
       "group": "political",
-      "area_rank": 4,
+      "area_rank": 5,
       "rank_note": "163 House districts — smaller on average than a county, larger than a school district",
       "source": {
         "answers": "The Missouri House district covering the point, and the representative holding it.",
@@ -260,7 +278,7 @@
       "id": "county-commissioner",
       "label": "County Commission District",
       "group": "political",
-      "area_rank": 5,
+      "area_rank": 6,
       "rank_note": "Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 43 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them",
       "source": {
         "answers": "The county commission district covering the point, and the district commissioner elected from it, in the 43 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.",
@@ -346,7 +364,7 @@
       "id": "school-district-unified",
       "label": "School District (Unified)",
       "group": "schools",
-      "area_rank": 6,
+      "area_rank": 7,
       "rank_note": "445 unified districts, about 372 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; with the 71 elementary districts they cover the state exactly",
       "source": {
         "answers": "The public school district covering the point.",
@@ -364,7 +382,7 @@
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "71 elementary districts, about 177 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified tiling leaves",
       "source": {
         "answers": "The elementary school district covering the point, where the point is in one.",
@@ -382,7 +400,7 @@
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "1,040 ZIP Code Tabulation Areas overlapping Missouri, of the 1,977 in the state's own bounding box, in a mirrored tile archive (measured 2026-10-26); about 163 km2 of land on average for the 1,977, and ranked by them, which are what the map draws where the archive is not used (on the raster basemap); the layer hides outside Missouri",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -400,7 +418,7 @@
       "id": "county-subdivision",
       "label": "Township",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "1,394 records tiling the state — 1,393 townships and the City of St. Louis, which the Census files as its own — about 128 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The township containing the point and its county, and whether the township has a government of its own.",
@@ -415,10 +433,72 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 11,
+      "rank_note": "2,634 precincts in 10 of the 114 counties and the City of St. Louis, pre-built from each election authority's published precinct layer — 6.01 km2 mean area (median 0.91), measured 2026-11-29 on the drawn file, and ranked above City, Town or Village, so a city and its council districts draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, as its election authority numbers or names it, in the 10 counties and the City of St. Louis whose precinct map was found (St. Louis County, Jackson with Kansas City, St. Charles, the City of St. Louis, Greene, Clay, Jefferson, Jasper, Franklin, Buchanan and Cape Girardeau); in the other 104 counties the card says which counties the map draws.",
+        "boundary": [
+          {
+            "label": "The St. Louis County Board of Election Commissioners' layer of its precincts for the 3 November 2026 election, \"November 3, 2026 General Election - Precincts\"; 1,213 precincts, 239 of them nonresidential. Last edited 2026-09-22. No licence is named.",
+            "url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Jackson County's layer of its precincts outside Kansas City, \"Jackson County Precincts\" (layer Jackson_County_7-2023), published in the Jackson County, Missouri GIS organisation; 647 records joined into 221 precincts. Last edited 2024-02-27. No licence is named.",
+            "url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "The Kansas City Board of Election Commissioners' layer of Kansas City's precincts in Jackson County, \"Precincts 2023 view\"; 436 precincts. Last edited 2025-03-14. No licence is named.",
+            "url": "https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22"
+          },
+          {
+            "label": "St. Charles County's layer of its voting precincts, \"ElectionGeography_public\" (layer 9, VotingPrecincts), published in St. Charles County Government's organisation; 115 precincts. Last edited 2026-09-03. Its licence field holds Esri's Apache licence for the solution template the layer was made from.",
+            "url": "https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9"
+          },
+          {
+            "label": "The City of St. Louis's layer of its 2024 precincts, \"Precincts 2024 Standard\"; 207 precincts. Last edited 2025-09-08. No licence is named.",
+            "url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0"
+          },
+          {
+            "label": "The voter district layer of the Sample Ballot Map that Greene County's election website links to, \"FebSampleBallot\" (layer 1, Voter District Outlines); 464 records joined into 118 voting districts. Last edited 2026-10-27. No licence is named.",
+            "url": "https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1"
+          },
+          {
+            "label": "The Clay County Board of Election Commissioners' ballot styles for the 3 November 2026 election, \"BallotLookup112026PL_WFL1\", credited \"Election Board, Clay County, MO\"; 104 records with a precinct name joined into 82 precincts. Last edited 2026-09-21. No licence is named.",
+            "url": "https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0"
+          },
+          {
+            "label": "Jefferson County's layer of its voting precincts, \"Voting Precincts\", kept by the county clerk and the county assessor; 88 records drawn as 84 precincts. Last edited 2025-09-10. A disclaimer of warranty and no licence.",
+            "url": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Jasper County's layer of its voting precincts, \"Voting Precincts\", published in Jasper County, MO GIS's organisation; 74 records joined into 69 precincts. Last edited 2019-09-17. No licence is named.",
+            "url": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Franklin County's layer of its precincts for the 3 November 2026 election, \"PRECINCT11_3_2026\", in the Franklin County Map the county's website links to; 35 precincts. Last edited 2026-10-19. No licence is named.",
+            "url": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0"
+          },
+          {
+            "label": "Buchanan County's layer of its voting precincts, \"Voting Information Map_New_WFL1\" (layer 3, Voting Precinct), published in Buchanan County GIS's organisation; 22 precincts. Last edited 2026-10-19. No licence is named.",
+            "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3"
+          },
+          {
+            "label": "Cape Girardeau County's layer of its voting districts, \"Elections PublicView\" (layer 0, Voting Districts); 221 records joined into 32 precincts. Last edited 2025-02-28. No licence is named.",
+            "url": "https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Missouri — 10 of the 114 counties and the City of St. Louis (58.5% of the 2020 population)."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 12,
       "rank_note": "947 incorporated places, about 8 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The city, town or village containing the point, if any.",
@@ -428,15 +508,81 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Missouri's cities, towns and villages elect their own officials, and no statewide roster of them was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mo-municipal-officeholders.",
+        "people": "In Missouri's twenty-seven cities of 25,000 people or more (Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, O'Fallon, St. Joseph, St. Charles, Blue Springs, St. Peters, Florissant, Joplin, Chesterfield, Wentzville, Jefferson City, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Kirkwood, Maryland Heights, Gladstone, Grandview and Hazelwood), the mayor and every member of the council or Board of Aldermen, written down from each city's own pages and proved against those pages by mo/scripts/build_mo_city_councils.py, which fails when a name is no longer on the page it cites (mo/data/app/mo-city-councils.json, 251 seats read 2026-11-28; three pages that refuse automated readers, Kansas City's, Kirkwood's and Grandview's, were read once by hand and are kept as dated excerpts). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's own voters or the whole city elect it, and the wards of nineteen cities are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap mo-municipal-officeholders.",
         "applies": "Missouri — statewide. A point outside every city, town and village is unincorporated, which the card states."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 13,
+      "rank_note": "the council districts and wards of nineteen cities, ranked just after City, which they divide, so a ward draws on top of its city",
+      "source": {
+        "answers": "The council district, ward or zone containing the point in Kansas City, St. Louis, Springfield, Columbia, Independence, Lee's Summit, St. Joseph, St. Charles, Florissant, Chesterfield, Wentzville, Cape Girardeau, Wildwood, University City, Ballwin, Liberty, Raytown, Maryland Heights or Hazelwood, and the members its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Kansas City — Data_Layers/Council_Districts, layer 0 on the city's own map server, which also names each district's two members: 6 council districts, read 2026-11-28.",
+            "url": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0"
+          },
+          {
+            "label": "City of St. Louis — Census_2020___2021_Wards_v2, layer 0 in the city's own ArcGIS Online organisation: 14 wards, read 2026-11-28.",
+            "url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0"
+          },
+          {
+            "label": "City of Springfield — City_Council_Zones, layer 3 in the city's own ArcGIS Online organisation: 4 council zones, read 2026-11-28.",
+            "url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3"
+          },
+          {
+            "label": "City of Columbia — View_Services/Wards, layer 0 on the city's own map server, carrying ordinance 24957 of 21 March 2022: 6 wards, read 2026-11-28.",
+            "url": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0"
+          },
+          {
+            "label": "City of Independence — Cadastral/City_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.",
+            "url": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0"
+          },
+          {
+            "label": "City of Lee's Summit — City_Officials, layer 2 on the city's own map server: 4 council districts, read 2026-11-28.",
+            "url": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2"
+          },
+          {
+            "label": "Buchanan County GIS — City_Council_Map_WFL1, layer 1, St. Joseph's council districts, last edited 2 December 2025: 4 districts, read 2026-11-28.",
+            "url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1"
+          },
+          {
+            "label": "City of St. Charles — Wards_2022 (\"Wards Authoritative\"), layer 0 in the city's own ArcGIS Online organisation, last edited 19 November 2026: 10 wards, read 2026-11-28.",
+            "url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0"
+          },
+          {
+            "label": "City of Wentzville — City_Wards_March_2026, layer 31 in the city's own ArcGIS Online organisation: 3 wards, read 2026-11-28.",
+            "url": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31"
+          },
+          {
+            "label": "City of Cape Girardeau — Boundaries_Dataset, layer 40 (Ward Council Members) in the city's own ArcGIS Online organisation: 6 wards; its member names and address field are not read, read 2026-11-28.",
+            "url": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40"
+          },
+          {
+            "label": "City of Liberty — CityWards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.",
+            "url": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0"
+          },
+          {
+            "label": "City of Raytown — Zoning_Wards_WFL1, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.",
+            "url": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0"
+          },
+          {
+            "label": "St. Louis County Election Board — Municipality_Wards_Jan2026, layer 0, the wards of every city in the county: read for Ballwin (4), Chesterfield (4), Florissant (9), Hazelwood (8), Maryland Heights (4), University City (3) and Wildwood (8), read 2026-11-28.",
+            "url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0"
+          }
+        ],
+        "people": "The members each ward elects, from the same roster the City card reads (mo/data/app/mo-city-councils.json), written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+        "applies": "The nineteen cities above. O'Fallon, Blue Springs, St. Peters, Jefferson City and Grandview also elect by ward and publish no map of their wards this app can read; Joplin, Kirkwood and Gladstone elect every member citywide. Ground inside a city's Census outline that its map leaves out lies in no ward here."
       }
     },
     {
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 14,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -454,7 +600,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 15,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -472,7 +618,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 16,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -487,7 +633,7 @@
       }
     }
   ],
-  "min_register_layer": 10,
+  "min_register_layer": 11,
   "anchor_point": {
     "lat": 38.5791,
     "lng": -92.1729,
@@ -509,6 +655,10 @@
     {
       "layer": "mo-house",
       "expected": "60"
+    },
+    {
+      "layer": "mo-judicial-circuit",
+      "expected": "19th Judicial Circuit"
     }
   ],
   "negative_point": {
@@ -573,6 +723,24 @@
         "min_features": 86,
         "max_features": 86,
         "note": "The county commission districts of the 43 counties whose map viewer, download, posted township map, GIS office or clerk publishes or sends them (mo/scripts/build_mo_commission_districts.py), two per county, clipped to the Census Bureau's county lines."
+      },
+      {
+        "file": "mo-judicial-districts.json",
+        "min_features": 46,
+        "max_features": 46,
+        "note": "The 46 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in mo/data/source/courts/mo-courts.txt."
+      },
+      {
+        "file": "mo-city-wards.json",
+        "min_features": 110,
+        "max_features": 110,
+        "note": "The council wards and districts of nineteen cities (110 in all), pre-built by mo/scripts/build_mo_city_wards.py through scripts/city_ward_maps.py from the map each city or its county's election board publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "mo-precincts.json",
+        "min_features": 2634,
+        "max_features": 2634,
+        "note": "The precincts of 10 Missouri counties and the City of St. Louis, pre-built by mo/scripts/build_mo_precincts.py through scripts/statewide_precincts.py's CountyLayers, Jackson County's from two layers (Kansas City's board's and the county's) (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline; 905 overlaps inside a county resolved and 527 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,634 count). 3.2 MB, 0.64 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -610,11 +778,21 @@
         "file": "coverage-gaps.json",
         "min_keys": 0,
         "note": "The recorded gaps this instance ships with, rendered by the data-gaps panel."
+      },
+      {
+        "file": "mo-district-judges.json",
+        "min_keys": 46,
+        "note": "The judges of each of the 46 court districts, keyed by district, 157 seats read 2026-11-28 from the state's own court website into mo/data/source/courts/mo-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "mo-city-councils.json",
+        "min_keys": 27,
+        "note": "The mayor and council of each of Missouri's twenty-seven cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by mo/scripts/build_mo_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the three hand-read pages by mo/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-mo-shell-v18",
+    "cache_name": "districtry-mo-shell-v19",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

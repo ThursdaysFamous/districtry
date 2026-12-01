@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-nm-shell-v3";
+const CACHE_NAME = "districtry-nm-shell-v6";
 
 const SHELL_URLS = [
   "./",
@@ -51,6 +51,11 @@ const GEOMETRY_URLS = [
   "./data/app/nm-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/nm-judicial-districts.json",
+  "./data/app/nm-city-wards.json",
+  "./data/app/nm-precincts.json",
+  "./data/app/nm-conservation-districts.json",
+  "./data/app/nm-special-districts.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -63,6 +68,10 @@ const ROSTER_URLS = [
   "./data/app/coverage-gaps.json",
   "./data/app/tribal-councils.json",
   "./data/app/statewide-officials.json",
+  "./data/app/nm-district-judges.json",
+  "./data/app/nm-city-councils.json",
+  "./data/app/nm-conservation-supervisors.json",
+  "./data/app/nm-special-district-boards.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

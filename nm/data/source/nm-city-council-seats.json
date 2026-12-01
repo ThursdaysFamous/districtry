@@ -1,0 +1,876 @@
+{
+ "_about": "The mayor and governing body of each of New Mexico's ten cities of 25,000 people or more (Census 2020), written down by hand from each city's own pages and proved against them on every build by nm/scripts/build_nm_city_councils.py. Each seat names the page it was read from; by is 'ward' where a district's or ward's own voters elect the seat and 'city' where the whole city does. A member's own e-mail address and number ship where the city's page prints them beside that member alone.",
+ "cities": {
+  "3502000": {
+   "name": "Albuquerque",
+   "body": "City Council",
+   "member": "Councilor",
+   "wardWord": "District",
+   "how": "Each of the city's nine council districts elects one councilor (the council's history page), and the whole city elects the mayor (the city's charter, Article V, section 1). Each January the councilors choose a President and a Vice-President from among themselves.",
+   "note": "As listed on the City of Albuquerque's own website, from each councilor's district page and the mayor's page.",
+   "page": "https://www.cabq.gov/council/find-your-councilor",
+   "sources": {
+    "mayor": "https://www.cabq.gov/mayor/mayor-tim-keller",
+    "d1": "https://www.cabq.gov/council/find-your-councilor/district-1",
+    "d2": "https://www.cabq.gov/council/find-your-councilor/district-2",
+    "d3": "https://www.cabq.gov/council/find-your-councilor/district-3",
+    "d4": "https://www.cabq.gov/council/find-your-councilor/district-4",
+    "d5": "https://www.cabq.gov/council/find-your-councilor/district-5",
+    "d6": "https://www.cabq.gov/council/find-your-councilor/district-6",
+    "d7": "https://www.cabq.gov/council/find-your-councilor/district-7",
+    "d8": "https://www.cabq.gov/council/find-your-councilor/district-8",
+    "d9": "https://www.cabq.gov/council/find-your-councilor/district-9"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tim Keller",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Stephanie Telles",
+     "email": "district1@cabq.gov",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Joaquín Baca",
+     "email": "joaquinbaca@cabq.gov",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Klarissa J. Peña",
+     "email": "kpena@cabq.gov",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Brook Bassan",
+     "email": "bbassan@cabq.gov",
+     "from": "d4"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Dan Lewis",
+     "email": "danlewis@cabq.gov",
+     "from": "d5"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Nichole Rogers",
+     "email": "district6@cabq.gov",
+     "from": "d6"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Tammy Fiebelkorn",
+     "email": "tfiebelkorn@cabq.gov",
+     "from": "d7"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Dan Champine",
+     "email": "district8@cabq.gov",
+     "from": "d8"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Renée Grout",
+     "email": "rgrout@cabq.gov",
+     "from": "d9"
+    }
+   ],
+   "officeLines": [
+    "505-768-3100"
+   ]
+  },
+  "3539380": {
+   "name": "Las Cruces",
+   "body": "City Council",
+   "member": "Councilor",
+   "wardWord": "District",
+   "how": "The voters of each of the city's six districts elect one councilor, and the whole city elects the mayor (the city's charter, section 2.01).",
+   "sources": {
+    "council": "https://www.lascruces.gov/government/city-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Eric Enriquez",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Cassie McClure",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Bill Mattiace",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Michael Harris",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Johana Bencomo",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Becky Corran",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "John Munoz",
+     "from": "council"
+    }
+   ]
+  },
+  "3563460": {
+   "name": "Rio Rancho",
+   "body": "Governing Body",
+   "member": "Councilor",
+   "wardWord": "District",
+   "how": "The qualified electors of each of the city's six council districts elect one councilor, and the mayor is elected at large (the city's charter, section 2.02).",
+   "note": "As listed on the City of Rio Rancho's own website, from its Governing Body page and each councilor's district page.",
+   "page": "https://rrnm.gov/29/Governing-Body",
+   "sources": {
+    "body": "https://rrnm.gov/29/Governing-Body",
+    "d1": "https://rrnm.gov/1781/District-1",
+    "d2": "https://rrnm.gov/57/District-2",
+    "d3": "https://rrnm.gov/1350/District-3",
+    "d4": "https://rrnm.gov/1811/District-4",
+    "d5": "https://rrnm.gov/1479/District-5",
+    "d6": "https://rrnm.gov/1812/District-6"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Paul Wymer",
+     "email": "pwymer@rrnm.gov",
+     "from": "body"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Deborah Dapson",
+     "email": "ddapson@rrnm.gov",
+     "phone": "mobile 505-264-3751",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "vacant": true,
+     "as": "resigned from his position and vacated his seat effective November 19, 2026",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Bob Tyler",
+     "email": "btyler@rrnm.gov",
+     "phone": "mobile 505-264-3753",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "David Mann",
+     "email": "dmann@rrnm.gov",
+     "phone": "mobile 505-264-3754",
+     "from": "d4"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Karissa Culbreath",
+     "email": "kculbreath@rrnm.gov",
+     "phone": "mobile 505-264-3755",
+     "from": "d5"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Nicole List",
+     "email": "nlist@rrnm.gov",
+     "phone": "mobile 505-264-3756",
+     "from": "d6"
+    }
+   ],
+   "officeLines": [
+    "505-891-5004",
+    "505-891-5000"
+   ]
+  },
+  "3570500": {
+   "name": "Santa Fe",
+   "body": "Governing Body",
+   "member": "Councilor",
+   "wardWord": "District",
+   "how": "The city has four districts with two councilors each, one elected from each district at every regular election, and the voters of the whole city elect the mayor (the city's charter, sections 5.01, 6.03 and 6.05).",
+   "note": "As listed on the City of Santa Fe's own website, from its Elected Officials page.",
+   "sources": {
+    "officials": "https://santafenm.gov/elected-officials"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Michael J. Garcia",
+     "phone": "505-955-6337",
+     "from": "officials"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Alma Castro",
+     "email": "agcastro@santafenm.gov",
+     "phone": "505-531-7612",
+     "from": "officials"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Patricia Feghali",
+     "email": "pcfeghali@santafenm.gov",
+     "phone": "505-955-6813",
+     "from": "officials"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Elizabeth Barrett",
+     "email": "eabarrett@santafenm.gov",
+     "phone": "505-469-4693",
+     "from": "officials"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Paul C. Bustamante",
+     "email": "pcbustamante@santafenm.gov",
+     "phone": "(505) 955-6816",
+     "from": "officials"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Pilar F.H. Faulkner",
+     "email": "pfhfaulkner@santafenm.gov",
+     "phone": "505-955-6818",
+     "from": "officials"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Lee Garcia",
+     "email": "lagarcia@santafenm.gov",
+     "phone": "505-955-6814",
+     "from": "officials"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Jamie Cassutt",
+     "email": "jcassutt@santafenm.gov",
+     "phone": "505-955-6817",
+     "from": "officials"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Amanda Chavez",
+     "email": "acchavez@santafenm.gov",
+     "phone": "505-955-6811",
+     "from": "officials"
+    }
+   ],
+   "officeMailboxes": [
+    "mayor@santafenm.gov"
+   ]
+  },
+  "3564930": {
+   "name": "Roswell",
+   "body": "City Council",
+   "member": "Councilor",
+   "wardWord": "Ward",
+   "how": "Two councilors represent each of the city's five wards, and the mayor, who chairs the council and votes only to break a tie, is elected at large (the city's City Council page).",
+   "note": "As listed on the City of Roswell's own website, from the City Council section of its staff directory.",
+   "page": "https://www.roswell-nm.gov/544/City-Council",
+   "sources": {
+    "directory": "https://www.roswell-nm.gov/Directory.aspx?DID=69"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Timothy Z. Jennings",
+     "email": "mayortimjennings@roswell-nm.gov",
+     "phone": "575-626-3232",
+     "as": "Tim Jennings",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Cristina A. Arnold",
+     "as": "Cristina Arnold",
+     "email": "c.arnold@roswell-nm.gov",
+     "phone": "505-353-6669",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Juan Oropesa",
+     "email": "j.oropesa@roswell-nm.gov",
+     "phone": "575-626-2043",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Juliana Halvorson",
+     "email": "j.halvorson@roswell-nm.gov",
+     "phone": "575-317-1568",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Riley Armstrong",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Edward Heldenbrand",
+     "as": "Ed Heldenbrand",
+     "email": "e.heldenbrand@roswell-nm.gov",
+     "phone": "575-317-4267",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Kurt Gass",
+     "phone": "575-420-0359",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Robert Corn",
+     "email": "r.corn@roswell-nm.gov",
+     "phone": "575-416-4516",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Darrell Johnson",
+     "email": "d.johnson@roswell-nm.gov",
+     "phone": "575-416-3180",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Angela G. Moore",
+     "as": "Angela Moore",
+     "email": "a.moore@roswell-nm.gov",
+     "phone": "575-291-6252",
+     "from": "directory"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Carlos Marrujo",
+     "email": "c.marrujo@roswell-nm.gov",
+     "phone": "575-416-1165",
+     "from": "directory"
+    }
+   ]
+  },
+  "3525800": {
+   "name": "Farmington",
+   "body": "City Council",
+   "member": "Councilor",
+   "wardWord": "District",
+   "how": "The city's council page lists one councilor for each of the city's four voting districts and a mayor for the whole city.",
+   "note": "As listed on the City of Farmington's own website, from its Meet Your City Council page.",
+   "sources": {
+    "council": "https://www.farmingtonnm.gov/141/Meet-Your-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Nate Duckett",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Linda Rodgers",
+     "email": "lrodgers@farmingtonnm.gov",
+     "phone": "505-599-1155",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Stewart Logan",
+     "email": "slogan@farmingtonnm.gov",
+     "phone": "505-599-1112",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jeanine Bingham-Kelly",
+     "email": "jbkelly@farmingtonnm.gov",
+     "phone": "505-599-1141",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Janis Jakino",
+     "email": "jjakino@farmingtonnm.gov",
+     "phone": "505-599-1105",
+     "from": "council"
+    }
+   ]
+  },
+  "3532520": {
+   "name": "Hobbs",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "wardWord": "District",
+   "how": "The registered voters of each of the city's six districts elect one commissioner, and the mayor is voted on at large (the city's charter, sections 4-1 and 4-2).",
+   "note": "As listed on the City of Hobbs' own website, from its City Commission page.",
+   "sources": {
+    "commission": "https://www.hobbsnm.gov/commission.html"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jonathan Sena",
+     "email": "jonathan.sena@hobbsnm.gov",
+     "phone": "575-391-7890",
+     "from": "commission"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "R. Finn Smith",
+     "email": "fsmith@hobbsnm.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Christopher Mills",
+     "email": "cmills@hobbsnm.gov",
+     "phone": "575-964-8999",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Larron Fields",
+     "email": "lfields@hobbsnm.gov",
+     "phone": "575-390-7162",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Joseph Calderon",
+     "email": "calderon@valornet.com",
+     "from": "commission"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Roy Dwayne Penick",
+     "email": "dpenick@hobbsnm.gov",
+     "phone": "575-318-9725",
+     "from": "commission"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Don R. Gerth",
+     "email": "dgerth@hobbsnm.gov",
+     "phone": "575-369-8302",
+     "from": "commission"
+    }
+   ],
+   "officeLines": [
+    "(575) 397-9200"
+   ]
+  },
+  "3516420": {
+   "name": "Clovis",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "wardWord": "District",
+   "how": "The registered voters of each of the city's four districts elect two commissioners, and the mayor is voted on at large (the city's charter, sections 4-2 and 4-3).",
+   "note": "As listed on the City of Clovis' own website, from each member's page in its staff directory.",
+   "page": "https://www.clovisnm.gov/217/City-Commission",
+   "sources": {
+    "e25": "https://www.clovisnm.gov/m/directory/employee?eid=25",
+    "e24": "https://www.clovisnm.gov/m/directory/employee?eid=24",
+    "e22": "https://www.clovisnm.gov/m/directory/employee?eid=22",
+    "e21": "https://www.clovisnm.gov/m/directory/employee?eid=21",
+    "e20": "https://www.clovisnm.gov/m/directory/employee?eid=20",
+    "e23": "https://www.clovisnm.gov/m/directory/employee?eid=23",
+    "e19": "https://www.clovisnm.gov/m/directory/employee?eid=19",
+    "e18": "https://www.clovisnm.gov/m/directory/employee?eid=18",
+    "e26": "https://www.clovisnm.gov/m/directory/employee?eid=26"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Morris",
+     "email": "mmorris@cityofclovis.org",
+     "phone": "cell 575-214-6791",
+     "from": "e25"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Juan F. Garza",
+     "email": "jgarza@cityofclovis.org",
+     "phone": "575-760-6364",
+     "phonesExtra": [
+      "575-763-9754"
+     ],
+     "from": "e24"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "George Jones",
+     "email": "gjones@cityofclovis.org",
+     "phone": "575-791-1411",
+     "from": "e22"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Gene Porter",
+     "email": "rporter@cityofclovis.org",
+     "phone": "575-693-5042",
+     "from": "e21"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Gail Tarson",
+     "email": "gtarson@cityofclovis.org",
+     "phone": "575-693-6389",
+     "from": "e20"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Helen Casaus",
+     "email": "hcasaus@cityofclovis.org",
+     "phone": "575-799-2725",
+     "from": "e23"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Debbie Zamora",
+     "email": "dzamora@cityofclovis.org",
+     "phone": "575-799-6112",
+     "from": "e19"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Chris Bryant",
+     "email": "cbryant@plateautel.net",
+     "phone": "575-763-7995",
+     "phonesExtra": [
+      "home 575-762-3509"
+     ],
+     "from": "e18"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Megan Palla",
+     "email": "mpalla@cityofclovis.org",
+     "phone": "575-760-2502",
+     "from": "e26"
+    }
+   ],
+   "officeLines": [
+    "575-763-9653"
+   ]
+  },
+  "3512150": {
+   "name": "Carlsbad",
+   "body": "City Council",
+   "wardWord": "District",
+   "how": "The city's Elected Officials page lists two council members for each of the city's four districts, beside its council district map, and a mayor for the whole city.",
+   "note": "As listed on the City of Carlsbad's own website, from its Elected Officials page.",
+   "sources": {
+    "officials": "https://www.cityofcarlsbadnm.com/Government/Elected-Officials"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Richard D. Lopez",
+     "from": "officials"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Lisa A. Anaya-Flores",
+     "email": "laflores@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Edward T. Rodriguez",
+     "email": "etrodriguez@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Jeff Forrest",
+     "email": "jjforrest@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "J.J. Chavez",
+     "email": "jochavez@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Karla Niemeier",
+     "email": "kjniemeier@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Mary Garwood",
+     "email": "mg@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Anthony Foreman",
+     "email": "arforeman@cityofcarlsbadnm.com",
+     "from": "officials"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Mark Walterscheid",
+     "email": "mcwalterscheid@cityofcarlsbadnm.com",
+     "from": "officials"
+    }
+   ],
+   "officeLines": [
+    "(575) 887-1191"
+   ],
+   "officeMailboxes": [
+    "mayor.office@cityofcarlsbadnm.com"
+   ]
+  },
+  "3501780": {
+   "name": "Alamogordo",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "wardWord": "District",
+   "how": "The qualified voters of each of the city's six single-member districts elect one commissioner, and the mayor is elected at large (the city's charter, Article VII, section 2). The commission and mayor elect one commissioner as Mayor Pro-Tem.",
+   "note": "As listed on the City of Alamogordo's own website, from each member's page.",
+   "page": "https://ci.alamogordo.nm.us/336/City-Commission",
+   "sources": {
+    "mayor": "https://ci.alamogordo.nm.us/342/Sharon-McDonald",
+    "d1": "https://ci.alamogordo.nm.us/338/Baxter-Pattillo",
+    "d2": "https://ci.alamogordo.nm.us/756/Stephen-Burnett",
+    "d3": "https://ci.alamogordo.nm.us/1019/Warren-Robinson",
+    "d4": "https://ci.alamogordo.nm.us/341/Josh-Rardin",
+    "d5": "https://ci.alamogordo.nm.us/1162/Al-Hernandez",
+    "d6": "https://ci.alamogordo.nm.us/1020/Mark-Tapley"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Sharon McDonald",
+     "email": "smcdonald@ci.alamogordo.nm.us",
+     "phone": "575-295-2155",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Baxter Pattillo",
+     "email": "bpattillo@ci.alamogordo.nm.us",
+     "phone": "(575) 446-8626",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Stephen Burnett",
+     "email": "sburnett@ci.alamogordo.nm.us",
+     "phone": "575-295-2152",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Warren Robinson",
+     "email": "wrobinson@ci.alamogordo.nm.us",
+     "phone": "575-295-2153",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Josh Rardin",
+     "email": "jrardin@ci.alamogordo.nm.us",
+     "phone": "575-295-2154",
+     "from": "d4"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Al Hernandez",
+     "email": "ahernandez@ci.alamogordo.nm.us",
+     "phone": "(575) 214-9371",
+     "from": "d5"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Mark Tapley",
+     "email": "mtapley@ci.alamogordo.nm.us",
+     "phone": "575-295-2053",
+     "from": "d6"
+    }
+   ],
+   "officeLines": [
+    "575-439-4100"
+   ]
+  }
+ }
+}

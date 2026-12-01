@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "33.44812,-112.09699"; // Arizona State Capitol, 1700 West Washington Street, Phoenix
-const OFFLINE = ["county", "us-house", "az-senate", "az-house"];
-const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11" };
+const OFFLINE = ["county", "us-house", "az-senate", "az-house", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11", "voting-precinct": "Precinct 0572 Washington" };
 const NEGATIVE_POINT = "31.00000,-111.50000"; // Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.
 const APP_NAME = "districtry Arizona";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ArizonaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct declares coverage: inArizona, so it hides in Sonora; the
+// other four anchors declare none and take the honest "no district here"
+// branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -855,19 +856,21 @@ try {
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
     const LOCAL = /Not named here/;
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "0455000", NAME: "Phoenix city", BASENAME: "Phoenix", STATE: "04", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Phoenix city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city's own website/],
+        // Sedona and Payson are under 25,000, so the card names nobody (section 11 holds the 31 that it names)
+        props: { GEOID: "0465350", NAME: "Sedona city", BASENAME: "Sedona", STATE: "04", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Sedona city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city is not one of them/],
         reject: [/Incorporated town/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "0427400", NAME: "Gilbert town", BASENAME: "Gilbert", STATE: "04", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Gilbert town/, /Incorporated town — a general-purpose local government over this point, alongside the county/, LOCAL, /this town's own website/],
+        props: { GEOID: "0453700", NAME: "Payson town", BASENAME: "Payson", STATE: "04", LSADC: "43", FUNCSTAT: "A" },
+        want: [/Payson town/, /Incorporated town — a general-purpose local government over this point, alongside the county/, LOCAL, /this town is not one of them/],
         reject: [/Incorporated city/]
       },
       {
@@ -897,7 +900,28 @@ try {
         props: { GEOID: "0499997", NAME: "School District Not Defined", STATE: "04", LOGRADE: "PK", HIGRADE: "12" },
         want: [/No school district defined here/, /a placeholder and not a district/],
         reject: [/runs every grade/, /Pre-kindergarten to grade 12/, /Your governing board/]
-      }
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0401392601", NAME: "Phoenix CCD", BASENAME: "Phoenix", STATE: "04", COUNTY: "013", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Phoenix/, /Maricopa County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Phoenix CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0401392601", NAME: "Phoenix CCD", BASENAME: "Phoenix", STATE: "04", COUNTY: "013", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Phoenix/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "0401392601", NAME: "Phoenix CCD", BASENAME: "Phoenix", STATE: "04", COUNTY: "013", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Phoenix/, /Maricopa County/],
+        reject: [/Government/]
+      },
     ];
 
     for (const c of cases) {
@@ -1030,6 +1054,30 @@ try {
     );
   }
 
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Phoenix CCD, Maricopa County
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Phoenix/, /Maricopa County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
+
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
   //    point query cannot be filtered server-side — and over a land border it
@@ -1101,30 +1149,46 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap az-county-officials), so the card must say nobody is
-  //    named rather than leave a reader to assume the list is empty. Two
-  //    counties, so a card that only worked for the Capitol's would fail.
-  //    Which county holds each point is read from the shipped county file, so
-  //    the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S SUPERVISORS FROM THE SHIPPED FILE.
+  //    At the Capitol (Maricopa) and Tucson City Hall (Pima) the card must
+  //    name every supervisor, the statutes that say how they are chosen, and
+  //    that the supervisorial districts are not drawn. In Flagstaff (Coconino,
+  //    read by hand) it must say so; in Clifton (Greenlee) and Parker (La Paz)
+  //    it must name nobody and say why. Which county holds each point, and who
+  //    governs it, are read from the shipped files, so the fixture moves with
+  //    a rebuild.
   {
     const counties = shipped("state-counties.json");
+    const boards = shipped("az-county-supervisors.json") || {};
     const TUCSON = "32.22170,-110.92650"; // Tucson City Hall, 255 West Alameda Street
-    const want = [/County officials/, /board of supervisors/, /None of them is named here yet/];
+    const named = [/Board of Supervisors/i, /11-211 and 11-213/, /does not draw the county's supervisorial/];
     const cases = [
-      { name: "the County card at the Capitol says no county official is named", point: POINT, want, reject: [] },
-      { name: "the County card at Tucson City Hall says no county official is named", point: TUCSON, want, reject: [] },
+      { name: "the County card at the Capitol names Maricopa County's supervisors from the shipped file",
+        point: POINT, count: 5, want: named.concat([/read on 28 November 2026/]), reject: [] },
+      { name: "the County card at Tucson City Hall names Pima County's supervisors from the shipped file",
+        point: TUCSON, count: 5, want: named, reject: [] },
+      { name: "Coconino County's card says its names were read by hand in a browser",
+        point: "35.19830,-111.65130", count: 5,
+        want: [/read by hand in a browser on 28 November 2026/], reject: [] },
+      { name: "Greenlee County's card names nobody and says why",
+        point: "33.05090,-109.29620", count: 0,
+        want: [/Not named here/, /certificate that has expired/], reject: [/How they are chosen/i] },
+      { name: "La Paz County's card names nobody and says why",
+        point: "34.15000,-114.28910", count: 0,
+        want: [/Not named here/, /offering the domain for sale/], reject: [/How they are chosen/i] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const people = ((boards[at.GEOID] || {}).members || []).filter(Boolean);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+        missing.length === 0 && present.length === 0,
+        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
       await context.close();
     }
   }
@@ -1262,6 +1326,150 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("28 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE 31 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR
+  //     AND COUNCIL, AND SIX CITIES' COUNCIL DISTRICTS ARE DRAWN
+  //     (az-city-councils.json and az-city-wards.json, since 2026-11-28).
+  //     The district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each city point is the
+  //     Census's internal point of the place (TIGERweb, read 2026-11-28);
+  //     each district point is one az/scripts/build_az_city_wards.py holds
+  //     inside its district.
+  //       - The City card at the State Capitol names Phoenix's mayor and all
+  //         8 district members and says the City Council District layer
+  //         draws its districts; in Tucson it names all 7, says the whole
+  //         city elects each ward's member and says nothing about districts;
+  //         in Gilbert it names all 7 and says the page was read once by
+  //         hand; in Chandler it names all 7, elected by the whole city; in
+  //         Sahuarita it names 6 and says one seat is not named.
+  //       - The district card in each of the six drawn cities names the
+  //         district's own member alone and says the whole city elects the
+  //         mayor.
+  //       - At a county island inside Glendale's outer line, in Tucson and in
+  //         Chandler no district is drawn, and the card says which cities it
+  //         draws.
+  {
+    const wards = shipped("az-city-wards.json");
+    const councils = shipped("az-city-councils.json");
+    const TUCSON = "32.15283,-110.87075";
+    const GILBERT = "33.31300,-111.74242";
+    const CHANDLER = "33.28277,-111.85182";
+    const SAHUARITA = "31.93224,-110.96540";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "0455000", word: "Phoenix", count: 9,
+        want: [/The City Council District layer draws Phoenix's districts/, /Council, District 7/,
+          /elected by District 7/],
+        reject: [/read once by hand/, /does not draw/, /Seats not named/, /Not named here/] },
+      { point: TUCSON, geoid: "0477000", word: "Tucson", count: 7,
+        want: [/Council, Ward 2/, /elected by the whole city/, /elected at large in the general election/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which ward/, /Not named here/] },
+      { point: GILBERT, geoid: "0427400", word: "Gilbert", count: 7,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/, /Which/, /Not named here/] },
+      { point: CHANDLER, geoid: "0412000", word: "Chandler", count: 7,
+        want: [/Council, At large/, /Vice Mayor/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Which/, /Not named here/] },
+      { point: SAHUARITA, geoid: "0462140", word: "Sahuarita", count: 6,
+        want: [/Seats not named/, /That is 1 of the 7 seats/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Which/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const MAYOR = "The mayor. The City card names the mayor.";
+    const cases = [
+      { point: "33.73343,-112.16262", geoid: "0455000", label: "District 1", word: "Phoenix" },
+      { point: "33.44477,-111.79664", geoid: "0446000", label: "District 1", word: "Mesa" },
+      { point: "33.57267,-112.18598", geoid: "0427820", label: "Barrel District", word: "Glendale" },
+      { point: "33.58576,-112.21593", geoid: "0454050", label: "District 5", word: "Peoria" },
+      { point: "33.72543,-112.44482", geoid: "0471510", label: "District 1", word: "Surprise" },
+      { point: "33.41070,-112.65154", geoid: "0407940", label: "District 1", word: "Buckeye" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === 1 && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(MAYOR) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [
+      ["a county island inside Glendale's outer line", "33.52229,-112.33565"],
+      ["Tucson", TUCSON], ["Chandler", CHANDLER]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /6 Arizona cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+
+  // 12. Voting Precinct, drawn county by county from each county's own map:
+  //       - In Tucson the card names the Pima precinct the shipped file puts
+  //         there, by number (Pima names none), whose map it is and the date
+  //         the county last edited that precinct.
+  //       - In Casa Grande, Pinal County, no precinct is drawn, and the card
+  //         says which counties the map draws and that no map was found for
+  //         Pinal.
+  {
+    const precincts = shipped("az-precincts.json");
+    const TUCSON = "32.22170,-110.92650"; // Tucson City Hall, 255 West Alameda Street, Pima County
+    // measured 2026-11-29: inside Pinal County's outline in state-counties.json, 36 km from its edge
+    const CASA_GRANDE = "32.87950,-111.75740";
+    const hits = propsAt(precincts, TUCSON);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${TUCSON}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    check("the Voting Precinct card in Tucson names the Pima precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "04019" && !!unit.number &&
+        text.includes("Precinct " + unit.number) && /Pima County's open data/.test(text) &&
+        /The county last edited this precinct's line on/.test(text) && /No one to public office/.test(text),
+      `unit=${unit.key} text=${text.slice(0, 200)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${CASA_GRANDE}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Casa Grande, Pinal County, is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, CASA_GRANDE).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Arizona's 15 counties/.test(none.text || "") && /Pinal/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

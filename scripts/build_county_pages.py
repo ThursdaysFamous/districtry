@@ -509,8 +509,9 @@ INSTANCES = [
     # concept path is the county's government, Kentucky's shape, and every
     # record names its own body. The City of St. Louis belongs to no county and
     # gets no page: the roster names its Board of Aldermen's president and none
-    # of its fourteen ward aldermen (gap mo-st-louis-aldermen), and a page whose
-    # whole content is one name is the thin shape these pages refuse.
+    # of its fourteen ward aldermen (the City card names them, from the city's
+    # own pages), and a page whose whole content is one name is the thin shape
+    # these pages refuse.
     # `district_layer` is the map layer, which is not the concept path here.
     dict(tag="mo", state="Missouri", concept="county-government",
          index_page="county-government.html",
@@ -699,6 +700,72 @@ HELD_INSTANCES = [
          district_word="", member_word="Commissioner",
          cta_layers="county",
          adapters=("oh_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # PENNSYLVANIA'S COMMISSIONERS ARE ELECTED TOGETHER BY THE WHOLE COUNTY
+    # (Pennsylvania Constitution, Article IX, section 4), three in each of 60
+    # counties, so every page is the at-large shape. The names are each
+    # county's own website, written down by hand on 2026-11-28 and proved
+    # against it, the file the app's County card reads. The seven home rule
+    # counties, governed by councils, get no page (the adapter says why). HELD
+    # 2026-11-28, the order Ohio took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs pa/county-commissioner.html
+    # written first, and NAMES_NOBODY entries for the nine counties the adapter
+    # leaves nameless (Columbia, Jefferson and the seven home rule counties;
+    # each reason is in pa/data/source/pa-county-commissioner-seats.json).
+    dict(tag="pa", state="Pennsylvania", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of commissioners", index_label="Boards of commissioners",
+         all_label="All Pennsylvania boards of county commissioners",
+         app_name="districtry Pennsylvania", app_url="https://districtry.com/pa/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("pa_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # FLORIDA'S BOARDS ARE ELECTED BY THE WHOLE COUNTY IN SOME COUNTIES AND BY
+    # DISTRICT IN OTHERS (Florida Statutes, section 124.011), and the map draws
+    # no commission district, so a page lists the members without claiming
+    # either. The names are each county's own website (Brevard's and
+    # Seminole's from their supervisor of elections), written down on
+    # 2026-11-28 and proved against it, the file the app's County card reads.
+    # HELD 2026-11-28, the order Ohio and Pennsylvania took: the names reach the
+    # County card first. Moving this entry into INSTANCES needs
+    # fl/county-commissioner.html written first, a heading_for entry for the
+    # boards with another name (Volusia's County Council, Jacksonville's City
+    # Council) and NAMES_NOBODY entries for the five counties the adapter
+    # leaves nameless (Orange, Baker, Broward, Dixie and Union; each reason is
+    # in fl/data/source/fl-county-commissioner-seats.json).
+    dict(tag="fl", state="Florida", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Florida boards of county commissioners",
+         app_name="districtry Florida", app_url="https://districtry.com/fl/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("fl_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # ARIZONA'S SUPERVISORS ARE EACH ELECTED BY ONE DISTRICT'S VOTERS (Arizona
+    # Revised Statutes 11-213), and the map draws no supervisorial district, so
+    # a page lists the members without naming their districts. The names are
+    # each county's own website, written down on 2026-11-28 and proved against
+    # it, the file the app's County card reads. HELD 2026-11-28, the order Ohio,
+    # Pennsylvania and Florida took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs az/board-of-supervisors.html
+    # written first and NAMES_NOBODY entries for Greenlee and La Paz (each
+    # reason is in az/data/source/az-county-supervisor-seats.json).
+    dict(tag="az", state="Arizona", concept="county-supervisor",
+         index_page="board-of-supervisors.html",
+         heading="%(county)s County Board of Supervisors",
+         page_title="%(county)s County Supervisors",
+         phrase="board of supervisors", index_label="Boards of supervisors",
+         all_label="All Arizona boards of supervisors",
+         app_name="districtry Arizona", app_url="https://districtry.com/az/",
+         district_word="", member_word="Supervisor",
+         cta_layers="county",
+         adapters=("az_supervisors",),
          index_provenance="each name as the county's own website lists it"),
 ]
 
@@ -4198,6 +4265,55 @@ OH_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
              "August", "September", "October", "November", "December")
 
 
+def _hand_read_boards(inst, filename, state, total, role, entry, seats=None,
+                      is_board=None):
+    """The shared reader for a state whose county boards are ONE file keyed by
+    county GEOID, each record one county's board as its own website names it
+    and proved against that page by the state's builder: Ohio, Pennsylvania,
+    Florida and Arizona. Each adapter says what differs: the file, the
+    state's county count, the members' role, `seats` where the law fixes the
+    board's size, `is_board` where some records name another kind of body, and
+    `entry(rec, how, date)`, the page's wording and its at-large claim.
+
+    A county whose record names nobody is nameless and must have a
+    NAMES_NOBODY entry; a record missing its county, its read date, the fixed
+    number of members or an http(s) source page is a problem."""
+    path = os.path.join(app_data(inst["tag"]), filename)
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != total:
+        problems.append("%s carries %d counties, not %s's %d"
+                        % (filename, len(records), state, total))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("%s %r carries no county or no read date" % (filename, geoid))
+            continue
+        members = [{"name": n.strip(), "role": role}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if not members or (is_board and not is_board(rec)):
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("%s %s County names no %s" % (inst["tag"], name, inst["phrase"]))
+            nameless.add(name)
+            continue
+        if (seats and len(members) != seats) or not link.startswith(("https://", "http://")):
+            problems.append("%s %s County lists %d members or no source page"
+                            % (inst["tag"], name, len(members)))
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
+                     "slug": county_slug(name), "disclaimer": OH_DISCLAIMER,
+                     "index_note": "", "source_file": path}
+        out[name].update(entry(rec, how, date))
+    return out, problems, nameless, path
+
+
 def oh_commissioners(inst):
     """Ohio: ONE file keyed by county GEOID ("39001"), each record one county's
     government as its own website names it
@@ -4213,50 +4329,119 @@ def oh_commissioners(inst):
     and Summit's at-large members; a page about a board of commissioners
     would be about a body those counties do not have. They are nameless here,
     as are the three counties whose record names nobody."""
-    path = os.path.join(app_data(inst["tag"]), "oh-county-commissioners.json")
-    out, problems, nameless = {}, [], set()
-    records = _read(path)
-    if len(records) != 88:
-        problems.append("oh-county-commissioners.json carries %d counties, not "
-                        "Ohio's 88" % len(records))
-    for geoid, rec in sorted(records.items()):
-        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
-        read = rec.get("read") or ""
-        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", read)
-        if not name or not m:
-            problems.append("oh-county-commissioners.json %r carries no county or "
-                            "no read date" % geoid)
-            continue
-        members = [{"name": n.strip(), "role": "Commissioner"}
-                   for n in rec.get("members") or [] if n.strip()]
-        link = (rec.get("sourceUrl") or "").strip()
-        if rec.get("kind") != "commissioners" or not members:
-            if _nobody_key(inst, name) not in NAMES_NOBODY:
-                problems.append("oh %s County names no board of commissioners"
-                                % name)
-            nameless.add(name)
-            continue
-        if len(members) != 3 or not link.startswith(("https://", "http://")):
-            problems.append("oh %s County lists %d commissioners or no source page"
-                            % (name, len(members)))
-            continue
-        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
-                             m.group(1))
-        how = "by hand in a browser " if rec.get("readByHand") else ""
-        out[name] = {"members": members,
-                     "structure": None,
-                     "verified": read,
-                     "sourceUrl": link,
-                     "sourceDocument": None,
-                     "seats": 3,
-                     "slug": county_slug(name), "at_large": True,
-                     "claims_at_large": True,
-                     "lede": OH_LEDE % {"how": how, "date": date},
-                     "desc": OH_DESC,
-                     "disclaimer": OH_DISCLAIMER, "cta_note": OH_CTA_NOTE,
-                     "index_note": ", elected countywide", "source_file": path}
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "oh-county-commissioners.json", "Ohio", 88, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": OH_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": OH_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
     note = ("%d of Ohio's 88 counties, every name from the county's own website"
             % len(out))
+    return out, problems, nameless, [path], note
+
+
+PA_LEDE = ("%%(county)s County's board has three commissioners, all elected "
+           "together by the voters of the whole county for four years "
+           "(Pennsylvania Constitution, Article IX, section 4). These are the "
+           "members the county's own website lists, read %(how)son %(date)s. "
+           "They were elected in 2023, and the next election is in November 2027.")
+PA_CTA_NOTE = OH_CTA_NOTE
+
+
+def pa_commissioners(inst):
+    """Pennsylvania: ONE file keyed by county GEOID ("42001"), each record one
+    county's government as its own website names it
+    (pa/scripts/build_pa_county_commissioners.py), the file the app's County
+    card reads.
+
+    AT LARGE, AND CLAIMED: Article IX, section 4 of the state constitution
+    elects all three commissioners by the whole county, so every page is one
+    list.
+
+    THE SEVEN HOME RULE COUNTIES GET NO PAGE. Each is governed by a council,
+    elected in five of them partly or wholly by district, which the map does
+    not draw; a page about a board of commissioners would be about a body
+    those counties do not have. They are nameless here, as are Columbia and
+    Jefferson, whose websites give only surnames."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "pa-county-commissioners.json", "Pennsylvania", 67, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": PA_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": PA_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
+    note = ("%d of Pennsylvania's 67 counties, every name from the county's own "
+            "website" % len(out))
+    return out, problems, nameless, [path], note
+
+
+AZ_LEDE = ("These are the members of %%(county)s County's board of supervisors that "
+           "the county's own website lists, read %(how)son %(date)s. Each supervisor "
+           "is elected by the voters of one supervisorial district (Arizona Revised "
+           "Statutes 11-213).")
+AZ_DESC = "%d members of the county's board of supervisors"
+AZ_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
+               "The map does not draw supervisorial districts yet, so it cannot show "
+               "which supervisor's district an address is in.")
+
+
+def az_supervisors(inst):
+    """Arizona: ONE file keyed by county GEOID ("04001"), each record one
+    county's board of supervisors as its own website names it
+    (az/scripts/build_az_county_supervisors.py), the file the app's County
+    card reads. Every supervisor is elected by one district (11-213), but the
+    record does not say which, so the page lists the members and claims no
+    district: `at_large` True is the plain-list shape, which reads no district
+    list, and `claims_at_large` False keeps the page from saying the whole
+    county elects them (Florida's shape)."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "az-county-supervisors.json", "Arizona", 15, "Member",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": False,
+            "lede": AZ_LEDE % {"how": how, "date": date}, "desc": AZ_DESC,
+            "cta_note": AZ_CTA_NOTE})
+    note = ("%d of Arizona's 15 counties, every name from the county's own "
+            "website" % len(out))
+    return out, problems, nameless, [path], note
+
+
+FL_LEDE = ("These are the members of %%(county)s County's governing board that "
+           "%(source)s lists, read %(how)son %(date)s. Depending on "
+           "the county, its commissioners are elected by the whole county or by "
+           "their district's voters (Florida Statutes, section 124.011).")
+FL_DESC = "%d members of the county's governing board"
+FL_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
+               "The map does not draw commission districts yet, so it cannot show "
+               "which member's district an address is in.")
+
+
+def fl_commissioners(inst):
+    """Florida: ONE file keyed by county GEOID ("12001"), each record one
+    county's governing board as its own website names it
+    (fl/scripts/build_fl_county_commissioners.py), the file the app's County
+    card reads. A record carries a body (the Board of County Commissioners,
+    Volusia's County Council, Jacksonville's City Council for Duval), its
+    members, and an executive where the county elects one (Miami-Dade's mayor,
+    Volusia's county chair, Jacksonville's mayor), who is not listed as a
+    member.
+
+    NOT CLAIMED AT LARGE. Some counties elect every commissioner countywide and
+    others by district (section 124.011), and the record does not say which, so
+    the page lists the members and claims neither. A board whose page prints
+    fewer members than its seats ships what it prints, and the seat count is
+    the members named."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "fl-county-commissioners.json", "Florida", 67, "Member",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": False,
+            "lede": FL_LEDE % {"how": how, "date": date, "source":
+                               "the county supervisor of elections' list"
+                               if rec.get("publisher") == "elections"
+                               else "the county's own website"},
+            "desc": FL_DESC, "cta_note": FL_CTA_NOTE})
+    note = ("%d of Florida's 67 counties, every name from the county's own "
+            "website or its supervisor of elections" % len(out))
     return out, problems, nameless, [path], note
 
 
@@ -4590,6 +4775,9 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "va_local_bodies": va_local_bodies,
             "wv_commissions": wv_commissions,
             "oh_commissioners": oh_commissioners,
+            "pa_commissioners": pa_commissioners,
+            "fl_commissioners": fl_commissioners,
+            "az_supervisors": az_supervisors,
             "ga_commissioners": ga_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
