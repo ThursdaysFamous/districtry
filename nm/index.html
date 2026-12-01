@@ -4675,8 +4675,8 @@ function initNewMexicoExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "nm-judicial-district": "nmj", "county": "co",
     "nm-senate": "nms", "conservation-district": "cvd", "nm-house": "nmh",
-    "school-district-unified": "su", "special-district": "spd", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "school-district-unified": "su", "county-commissioner": "cm", "special-district": "spd",
+    "zip-code": "zp", "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
     "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
     "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
@@ -4685,10 +4685,10 @@ function initNewMexicoExplorer() {
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["nm-senate"],
     "state-house": ["nm-house"], "trial-court-district": ["nm-judicial-district"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "conservation-district": ["conservation-district"], "police-station": ["police-station"],
     "fire-station": ["fire-station"], "post-office": ["post-office"],
     "tribal-government": ["tribal-government"] };
@@ -4712,7 +4712,8 @@ function initNewMexicoExplorer() {
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "nm-senate-districts.json", "nm-house-districts.json", "zip-index.json",
     "tribal-areas.json", "nm-judicial-districts.json", "nm-city-wards.json",
-    "nm-precincts.json", "nm-conservation-districts.json", "nm-special-districts.json" ];
+    "nm-precincts.json", "nm-conservation-districts.json", "nm-special-districts.json",
+    "nm-commission-districts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11615,6 +11616,7 @@ function initNewMexicoExplorer() {
     "conservation-district", // The 47 soil and water conservation districts on the Secretary of State's map of special districts, pre-built with the app: 6,257 km2 mean area (median 5,636, smallest 1,260, largest 13,519), measured 2026-11-30 on the drawn file, smaller on average than a Senate district (7,498) and larger than a House district (4,499).
     "nm-house",          // 70 House districts, each electing one representative
     "school-district-unified", // 89 school districts, drawn from a tile archive mirrored from TIGERweb
+    "county-commissioner", // 101 county commission districts in the 23 counties the Secretary of State's map draws as the board that sits, pre-built with the app: 2,400 km2 mean area (median 1,111, smallest 5.6, largest 20,018), measured 2026-11-30 on the drawn file, smaller on average than a House district (4,499) and larger than a special district (990).
     "special-district",  // The 31 elected special districts other than the conservation districts on the Secretary of State's map of special districts, pre-built with the app, the four boards elected by district drawn by district: 990 km2 mean area (median 83, smallest 0.3, largest 11,763), measured 2026-11-30 on the drawn file, smaller on average than a House district (4,499) and larger than a ZIP Code area (about 829).
     "zip-code",          // 379 ZIP Code Tabulation Areas that reach into New Mexico (474 in the app's bounding box), about 829 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 130 census county divisions, about 2,417 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
@@ -16988,22 +16990,61 @@ function initNewMexicoExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 33 counties.
    *
-   * NO OFFICEHOLDER YET. Each New Mexico county is governed by an elected
-   * board of county commissioners and elects officers such as a clerk, a
-   * treasurer, an assessor, a sheriff and a probate judge. Los Alamos
-   * (35028) is a county and a municipality in one government, run by an
-   * elected county council. No list of any of them was read in this pass, so
-   * the card names the county and says nobody is named here. Recorded as gap
-   * nm-county-officials.
+   * THE CARD NAMES THE BOARD OF COUNTY COMMISSIONERS, AS ELECTION WINNERS.
+   * Each New Mexico county is governed by an elected board of county
+   * commissioners; Los Alamos (35028), a county and a municipality in one
+   * government, by an elected county council. Each member is the winner of
+   * the seat's most recent general election, 2022 or 2024, read from the
+   * Secretary of State's Election Statistics Data Hub
+   * (nm/scripts/build_nm_county_commissioners.py;
+   * data/app/nm-county-commissioners.json, keyed by county GEOID). A winner
+   * is dated to the election that seated them and is not a claim about who
+   * sits today, so the card says that in words. The 2022 winners' terms end
+   * on 31 December 2026, and the seats on the 3 November 2026 ballot change
+   * hands on 1 January 2027 (Article XX, Section 3 of the constitution); the
+   * card marks those seats and lists the ballot, and does not yet name the
+   * 2026 winners. The other elected county officers (clerk, treasurer,
+   * assessor, sheriff, probate judge) are not named: gap nm-county-officials.
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  // A county whose government differs from the state's usual form, by GEOID,
-  // with the sentence its card prints instead of the general one.
-  var NM_COUNTY_NOTES = {
-    "35028": "Los Alamos is a county and a municipality in one government, run by an elected county council. They are not named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-  };
+  var loadNmCountyCommissioners = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-county-commissioners.json", {}, 2);
+  });
+  // One seat per row: the seat is the badge; the party, the election and,
+  // where it ends this year, the term are the note.
+  function nmSeatRow(seat, badge) {
+    var bits = [];
+    if (seat.party) bits.push(String(seat.party));
+    if (seat.election) bits.push("elected " + statewideDate(seat.election));
+    if (seat.changes) bits.push("term ends December 31, 2026");
+    var row = {
+      name: String(seat.name),
+      badge: badge || String(seat.seat),
+      note: bits.length ? bits.join(" · ") : null
+    };
+    if (seat.note) row.details = { label: "Note", items: [String(seat.note)] };
+    return row;
+  }
+  // {"District 1": 1, "At large": 2} -> "District 1 and two seats elected at large"
+  function nmBallotWords(ballot) {
+    var NUM = ["no", "one", "two", "three", "four", "five", "six", "seven"];
+    var parts = Object.keys(ballot || {}).sort().map(function (label) {
+      var n = Number(ballot[label]);
+      if (/^District/.test(label)) return label;
+      if (label === "At large") return n === 1 ? "one seat elected at large" :
+        (NUM[n] || String(n)) + " seats elected at large";
+      return label.replace(/^At-large/, "at-large");
+    });
+    if (parts.length < 2) return parts.join("");
+    return parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+  }
+  var NM_COMMISSIONERS_CREDIT = "The winner of each seat's most recent general election, " +
+    "in November 2022 or November 2024, from the Secretary of State's election records. " +
+    "They are not a list the county keeps up to date: a member who has resigned or died " +
+    "since the election, and anyone appointed in their place, is not in those " +
+    "results. The county's own website says who holds each seat today.";
 
   registerLayer({
     id: "county",
@@ -17023,11 +17064,21 @@ function initNewMexicoExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          board: null
         };
+        // A list that fails to load leaves the county answer standing and
+        // says so, rather than taking the boundary answer down with it.
+        return loadNmCountyCommissioners().then(function (r) {
+          result.board = (r && result.geoid != null) ? r[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
       });
     },
     render: function (result) {
@@ -17036,17 +17087,63 @@ function initNewMexicoExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
-      if (NM_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: NM_COUNTY_NOTES[geoid] });
+      var board = result.board;
+      var rows = [];
+      if (board && board.seats && board.seats.length) {
+        var council = board.body === "County Council";
+        wrap.appendChild(renderSectionLabel(String(board.body)));
+        wrap.appendChild(renderPersonRows(board.seats.map(function (seat) {
+          return nmSeatRow(seat);
+        })));
+        if (board.note) rows.push({ label: "Note", value: String(board.note) });
+        rows.push({ label: "Where these names come from", value: NM_COMMISSIONERS_CREDIT });
+        var ballot = nmBallotWords(board.ballot2026);
+        var onBallot = 0;
+        Object.keys(board.ballot2026 || {}).forEach(function (l) { onBallot += Number(board.ballot2026[l]) || 0; });
+        if (ballot) {
+          var one = onBallot === 1;
+          rows.push({
+            label: "From January 1, 2027",
+            value: "The " + (council ? "councilor" : "commissioner") + (one ? "" : "s") +
+              " elected on November 3, 2026, for " + ballot + ", take" + (one ? "s" : "") +
+              " office on January 1, 2027, in place of every seat above whose term ends " +
+              "December 31, 2026. " + (one ? "The winner is" : "They are") + " not named here until then."
+          });
+        }
+        var districted = board.seats.some(function (s) { return /^District/.test(s.seat); }) ||
+          Object.keys(board.ballot2026 || {}).some(function (l) { return /^District/.test(l); });
+        rows.push({
+          label: "Which seat is yours",
+          value: !districted
+            ? "Every " + (council ? "councilor" : "commissioner") + " is elected by the whole county."
+            : board.drawn
+            ? "The County Commission District layer shows which district this point is in."
+            : "Every seat in the county is listed, because the Secretary of State's map " +
+              "of commission districts does not draw this county's districts."
+        });
+        if (council) {
+          rows.push({
+            label: "County government",
+            value: "Los Alamos is a county and a municipality in one government, run by its " +
+              "elected county council."
+          });
+        }
       } else {
-        fields.push({
-          label: "County officials",
-          value: "Each New Mexico county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a probate judge. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
+        rows.push({
+          label: "County commissioners",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no one is named here. Try again."
+            : "No commissioner for this county is in the election results this app reads, " +
+              "so no one is named here. The county's own website is the current source."
         });
       }
-      wrap.appendChild(renderFieldStack(fields));
+      rows.push({
+        label: "Other county officials",
+        value: "Each county also elects officers such as a clerk, a treasurer, an assessor, " +
+          "a sheriff and a probate judge. None of them is named here yet, and this app does " +
+          "not guess in the meantime."
+      });
+      wrap.appendChild(renderFieldStack(rows));
       return wrap;
     }
   });
@@ -17163,6 +17260,151 @@ function initNewMexicoExplorer() {
     if (i > 0 && i + b.length === n.length) return n.slice(0, i).trim().toLowerCase() || null;
     return null;
   }
+
+  /* ---------- 4b. County Commission District — the Secretary of State's map ----------
+   * The districts county commissioners are elected from, in the 23 counties
+   * the Secretary of State's map of political districts draws as the board
+   * that sits: layer 4 of the NMSOS_Political map service the Earth Data
+   * Analysis Center at the University of New Mexico keeps for the Secretary,
+   * pre-built by nm/scripts/build_nm_commission_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/nm-commission-districts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. The layer hides
+   * in the other ten counties (coverage), where the County card lists every
+   * seat: Catron, Colfax, Harding, Hidalgo, Mora, San Miguel and Sierra are
+   * not on the map, Los Alamos and Union elect at large, and De Baca's map
+   * has four districts for a board of three.
+   *
+   * The commissioner is the seat's winner in the County card's file
+   * (data/app/nm-county-commissioners.json, the same loader), matched by
+   * county and district number. Neither the 2022 nor the 2024 general chose
+   * a commissioner for Quay County's District 3, which was on the
+   * 3 November 2026 ballot; its card says so.
+   * ---------- */
+  var loadNmCommissionDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/nm-commission-districts.json", {}, 2);
+  });
+  function nmBoardFor(boards, county) {
+    for (var g in boards) {
+      if (Object.prototype.hasOwnProperty.call(boards, g) && g.charAt(0) !== "_" &&
+          boards[g] && boards[g].county === county) return boards[g];
+    }
+    return null;
+  }
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), loadNmCountyCommissioners()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.drawn);
+        }
+      }
+      return false;
+    });
+  }
+
+  registerLayer({
+    id: "county-commissioner",
+    group: "political",
+    label: "County Commission District",
+    coverage: inDrawnCommissionCounty,
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No commission district is drawn at this point. The County card names " +
+      "the county's commissioners.",
+    overlay: {
+      load: loadNmCommissionDistricts,
+      // the fleet's county-board blue and width (root layer-concepts.json
+      // `colors` and `lines`)
+      style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadNmCommissionDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        var result = {
+          seq: seq,
+          county: p.county != null ? String(p.county) : null,
+          seat: p.seat != null ? "District " + String(p.seat) : null,
+          label: p.label != null ? String(p.label) : null,
+          board: null,
+          rosterFailed: false
+        };
+        // the names' own failure is not this layer's failure: the district
+        // still answers the question, and the card says no one is named
+        return loadNmCountyCommissioners().then(function (boards) {
+          result.board = nmBoardFor(boards || {}, result.county);
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    cardIdentifier: function (result) {
+      return result.seat || "Unknown district";
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({ title: result.label || "County Commission District" }));
+      var board = result.board;
+      var mine = null;
+      ((board && board.seats) || []).forEach(function (s) {
+        if (!mine && s.seat === result.seat) mine = s;
+      });
+      var rows = [];
+      if (mine) {
+        wrap.appendChild(renderPersonRows([nmSeatRow(mine, "Commissioner, " + result.seat)],
+          { tinted: true }));
+      } else if (board && board.ballot2026 &&
+                 Object.prototype.hasOwnProperty.call(board.ballot2026, result.seat)) {
+        rows.push({
+          label: "Commissioner",
+          value: "Neither the 2022 nor the 2024 general election chose a commissioner for " +
+            result.seat + ". The one elected on November 3, 2026 takes office on January 1, " +
+            "2027; until then the County card lists who holds the board's seats."
+        });
+      } else {
+        rows.push({
+          label: "Commissioner",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no one is named here. Try again."
+            : "No commissioner for this district is in the election results this app reads, " +
+              "so no one is named here."
+        });
+      }
+      if (mine && mine.changes) {
+        rows.push({
+          label: "From January 1, 2027",
+          value: "This seat was on the ballot on November 3, 2026, and the commissioner " +
+            "elected then takes office on January 1, 2027. They are not named here until then."
+        });
+      }
+      rows.push({
+        label: "County",
+        value: result.county || "Unknown county",
+        primary: true
+      });
+      if (mine) rows.push({ label: "Where this name comes from", value: NM_COMMISSIONERS_CREDIT });
+      rows.push({
+        label: "How exact this line is",
+        value: "The district's lines are drawn here to within 4 metres from the Secretary " +
+          "of State's map of county commission districts, which the Earth Data Analysis " +
+          "Center at the University of New Mexico keeps for the Secretary from what each " +
+          "county sends it. Near the line, the county clerk can say which district an " +
+          "address votes in."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    }
+  });
 
   /* ---------- 5. City, Town or Village — TIGERweb incorporated places ----------
    * New Mexico's municipalities are its incorporated cities, towns and
@@ -20192,7 +20434,8 @@ function initNewMexicoExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "nm-senate", "nm-house", "nm-judicial-district",
-    "school-district-unified", "county", "county-subdivision", "municipality",
+    // the county commission district follows the legislature, as Missouri's does
+    "county-commissioner", "school-district-unified", "county", "county-subdivision", "municipality",
     "city-ward",
     // The conservation district sits after the city, as Montana's, Oklahoma's and
     // Indiana's special districts do: a district on top of the governments a
@@ -20724,12 +20967,13 @@ function initNewMexicoExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#556E14": "#9BBE4E", "#6B7280": "#B1BACE",
-    "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8A4B16": "#E99251", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
-    "#B0316E": "#FF87B8", "#C27A3E": "#FDC294", "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#556E14": "#9BBE4E", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9",
+    "#8A4B16": "#E99251", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#C27A3E": "#FDC294",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

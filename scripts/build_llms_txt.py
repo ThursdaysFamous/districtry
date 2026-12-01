@@ -126,6 +126,12 @@ CONTACT_NOTE = {
     # and carry no contact details (the results print none).
     "ga": "with the election on the Secretary of State's results site that "
           "named each one, and no contact details yet",
+    # New Mexico's name each commissioner for the winner of that seat's most
+    # recent general election in the Secretary of State's Election Statistics
+    # Data Hub, dated to it, and carry no contact details (the results print
+    # none).
+    "nm": "with the general election in the Secretary of State's records that "
+          "named each one, and no contact details yet",
 }
 DEFAULT_CONTACT_NOTE = "with whatever contact details that county publishes"
 # The unit each instance's per-county pages are one per, where it is not a

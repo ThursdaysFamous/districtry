@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "nm-senate", "nm-house", "nm-judicial-dis
 const EXPECT_DISTRICT = { "county": "Santa Fe County", "us-house": "3", "nm-senate": "25", "nm-house": "47", "nm-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 36" };
 const NEGATIVE_POINT = "31.25000,-108.60000"; // Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry New Mexico";
-const EXPECT_LAYERS = 17;
+const EXPECT_LAYERS = 18;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NewMexicoExplorer";
@@ -1088,24 +1088,36 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap nm-county-officials), so the card must name the
-  //    county and say how a New Mexico county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS, and the County
+  //    Commission District card names the Capitol's district and its
+  //    commissioner. Which county and district hold the Capitol, and who is
+  //    named, are read from the shipped files, so the fixture moves with a
+  //    rebuild. The card must say where the names come from, mark a seat whose
+  //    term ends this year, and say who takes office on January 1, 2027.
   {
     const counties = shipped("state-counties.json");
     const at = propsAt(counties, POINT)[0] || {};
+    const boards = shipped("nm-county-commissioners.json");
+    const board = boards[String(at.GEOID)] || { seats: [] };
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county,county-commissioner`);
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    const names = board.seats.map((s) => s.name);
+    const want = [/the Secretary of State's election records/, /appointed in their place/,
+      /term ends December 31, 2026/, /From January 1, 2027/];
+    const missing = want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+    check("the County card at the Capitol names the county and every commissioner on its board",
+      !info.error && !!at.NAME && text.includes(at.NAME) && names.length >= 3 && missing.length === 0,
+      `file=${at.NAME} seats=${names.length} missing=${missing} text=${text.slice(0, 120)}`);
+    const district = propsAt(shipped("nm-commission-districts.json"), POINT)[0] || {};
+    const mine = board.seats.find((s) => s.seat === `District ${district.seat}`) || {};
+    const dinfo = await cardText(page, "county-commissioner");
+    const dtext = dinfo.text || "";
+    check("the County Commission District card at the Capitol names its district and commissioner",
+      !dinfo.error && !!district.label && dtext.includes(district.label) && !!mine.name &&
+        dtext.includes(mine.name) && /drawn here to within 4 metres/.test(dtext),
+      `district=${district.label} commissioner=${mine.name} text=${dtext.slice(0, 120)}`);
     await context.close();
   }
 
