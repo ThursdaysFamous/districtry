@@ -112,6 +112,8 @@ python3 scripts/build_statewide_officials.py --check        # each app's statewi
 python3 scripts/tribal_council_scraper.py --selftest        # the council page reader and its name checks, on fixtures
 python3 scripts/build_licence_register.py --selftest       # the register's checks catch a missing file, a moved quote, a bad class
 python3 scripts/build_licence_register.py --check          # LICENSE-DATA.md's register of source terms vs data/licence-register.json and the tree
+python3 scripts/build_downloads.py --selftest                # the zips leave out a show-only file, credit the rest, and give the same bytes twice
+python3 scripts/build_downloads.py --check                   # no restricted file in any state's download; data.html's state list vs metros.json
 python3 scripts/build_brand_tokens.py --check
 python3 scripts/validate_contrast.py                     # text vs ground, both tiers
 python3 scripts/compose_app.py --check                   # engine/ vs every instance's fences
