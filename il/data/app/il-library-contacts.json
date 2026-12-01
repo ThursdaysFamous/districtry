@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-23T22:40:22Z",
+  "generated": "2026-12-01T00:09:08Z",
   "libraries": {
     "A. Herr Smith & E.E. Smith Loda Township Library": {
       "address": "105 East Adams Street",
@@ -146,10 +146,6 @@
     },
     "Auburn Public Library District": {
       "address": "338 West Jefferson Street",
-      "admin": {
-        "name": "Amanda Kendall",
-        "role": "Library Director"
-      },
       "city": "Auburn",
       "phone": "(217) 438-6211",
       "url": "https://auburnpubliclibraryil.org/"
@@ -490,6 +486,10 @@
     },
     "Catlin Public Library District": {
       "address": "101 Mapleleaf Drive",
+      "admin": {
+        "name": "Kathleen Bennett",
+        "role": "Library Director"
+      },
       "city": "Catlin",
       "phone": "(217) 427-2550",
       "url": "https://catlinlibrary03.wixsite.com"
@@ -779,10 +779,6 @@
     },
     "Dodge Memorial Public Library District": {
       "address": "22440 Railroad Street",
-      "admin": {
-        "name": "Karen Schultz",
-        "role": "librarian"
-      },
       "city": "Olive Branch",
       "phone": "(618) 776-9200"
     },
@@ -1928,10 +1924,6 @@
     },
     "Mineral-Gold Public Library District": {
       "address": "120 East Main Street Post Office Box 87",
-      "admin": {
-        "name": "Cheri Long",
-        "role": "Director"
-      },
       "city": "Mineral",
       "phone": "(309) 288-3971",
       "url": "https://www.facebook.com/minerallibrary"
@@ -2558,10 +2550,6 @@
     },
     "Rochester Public Library District": {
       "address": "1 Community Drive",
-      "admin": {
-        "name": "Janet McAllister",
-        "role": "Director"
-      },
       "city": "Rochester",
       "phone": "(217) 498-8454",
       "url": "http://www.rochesterlibrary.org"
@@ -3075,6 +3063,10 @@
     },
     "Warren County Public Library District": {
       "address": "62 Public Square",
+      "admin": {
+        "name": "Larisa Good",
+        "role": "Library Staff"
+      },
       "city": "Monmouth",
       "phone": "(309) 734-3166",
       "url": "http://www.wcplibrary.org"
