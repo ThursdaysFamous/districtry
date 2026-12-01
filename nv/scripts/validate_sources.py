@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "nv-precincts.json",
+        "source_url": "https://services3.arcgis.com/iA234nnoeyVpVK86/arcgis/rest/services/NVSOS/FeatureServer/0",
+        "note": "Every Nevada precinct, from the Nevada Secretary of State's NVSOS Precincts 2026 layer; pre-built by nv/scripts/build_nv_precincts.py through scripts/statewide_precincts.py, whose --watch reads the layer and compares it with the fingerprint recorded when the shipped file was built, and reports a moved edit date (quarterly row in nv/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -189,6 +195,36 @@ PROVENANCE = [
         "app_file": "nv-district-judges.json",
         "source_url": "https://nvcourts.gov/find_a_court/district_courts",
         "note": "The district judges of each district, read by scripts/build_state_courts.py --fetch nv from the Second and Eighth district courts' own pages and, for the other nine districts, from the term-of-office list read by hand (nv/data/source/courts/nv-term-of-office.txt); the fetch stops unless every district fills the seats NRS 3.011 to 3.0197 set. The monthly re-read is a row in nv/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nv-city-wards.json",
+        "source_url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/ArcGIS/rest/services/Council_Wards/FeatureServer/337",
+        "note": "Las Vegas' 6 wards from the city's own layer on ArcGIS Online, pre-built by nv/scripts/build_nv_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from nv/data/source/nv-city-council-seats.json; the quarterly --watch row in nv/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and nv/scripts/build_nv_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nv-city-wards.json",
+        "source_url": "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataAdministrativeBoundaries/MapServer/2",
+        "note": "Henderson's 4 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nv-city-wards.json",
+        "source_url": "https://pwmaps.reno.gov/server/rest/services/PublicWorks/City_Wards/MapServer/0",
+        "note": "Reno's 6 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nv-city-wards.json",
+        "source_url": "https://maps.clarkcountynv.gov/arcgis/rest/services/OpenData/PoliticalBoundaries/MapServer/5",
+        "note": "North Las Vegas's 4 wards from Clark County's ward layer, the city publishing none this project could read, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "nv-city-wards.json",
+        "source_url": "https://gis.sparksnv.gov/server/rest/services/Accela/AccelaSparks/MapServer/4",
+        "note": "Sparks' 5 wards from the city's own map server, pre-built by the same builder into the same file.",
     },
 ]
 

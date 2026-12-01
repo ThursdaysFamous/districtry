@@ -1,0 +1,31 @@
+Read once by hand in Adam's Chrome on 2026-11-28 (the city's robots.txt, as served to a browser's identity, disallows every path for all readers; to this project's own reader the site answers HTTP 403, robots.txt included).
+https://fountain.colorado.gov/government/city-council
+The city is a Home Rule City governed by a mayor and six council members. The term of office is four years for both Mayor and council members. The Mayor, ward representatives, and at-large council members are all elected by voters.
+Mayor
+Sharon Thompson
+Email: sthompson@fountaincolorado.org
+Phone: (719) 308-4793
+Mayor Pro Tem (Ward 2)
+Tamara Estes
+Email: tjestes@fountaincolorado.org
+Phone: (719) 329-4315
+Ward 1
+Gordon Rick
+Email: grick@fountaincolorado.org
+Phone: (719) 820-0331
+Ward 3
+Marcia Gieck
+Email: mgieck@fountaincolorado.org
+Phone: (719) 967-3473
+At-Large
+Sean Verhoeff
+Email: sverhoeff@fountaincolorado.org
+Phone: (719) 214-5654
+At-Large
+Jennifer Herzberg
+Email: jherzberg@fountaincolorado.org
+Phone: (719) 308-1041
+At-Large
+Audra Ruffennach
+Email: aruffennach@fountaincolorado.org
+Phone: (719) 214-4654

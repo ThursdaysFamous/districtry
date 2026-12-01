@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">tx-house-members.json, rebuilt weekly by CI from the House's own site (house.texas.gov): the member's name from the House's member list and the member's own page, and the Capitol office, mailing address and telephone as printed there. Neither the House's site nor Texas Legislature Online prints a member's party or e-mail address, so neither is shown. A seat the House lists as inactive is shown as vacant.</td>
                 <td data-label="Where it applies">Texas — statewide, all 150 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0" target="_blank" rel="noopener">Each city's own map of its council districts, from its ArcGIS Online organisation or its own map server (Dallas County's for Duncanville, Farmers Branch, Irving and Lancaster, Bell County's for Temple), read 2026-11-29: 267 districts in Arlington, Austin, Balch Springs, Baytown, Beaumont, Bryan, Cibolo, Corpus Christi, Dallas, Duncanville, El Paso, Farmers Branch, Fort Worth, Galveston, Garland, Georgetown, Grand Prairie, Greenville, Harlingen, Houston, Irving, Kyle, La Porte, Lancaster, Laredo, Lubbock, McKinney, Midland, Nacogdoches, New Braunfels, Odessa, Port Arthur, Rosenberg, San Angelo, San Antonio, Seguin, Socorro, Sugar Land, Temple, Texarkana, Texas City, The Colony, Tyler, Victoria and Weslaco; tx/scripts/build_tx_city_wards.py names each layer. The link is Houston's.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (tx/data/app/tx-city-councils.json), written down from each city's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The 45 cities above. Alvin, Big Spring, Brownsville, Cleburne, Corsicana, Del Rio, Denton, Huntsville, Killeen, Little Elm, Longview, Lufkin, McAllen, Mesquite, Missouri City, Pasadena, Waco and Wichita Falls elect by district and publish no map this app can read; cities that tie a seat to a place or district and elect it citywide are not drawn, and the rest elect every member at large.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1392,7 +1403,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 1,230 features for Texas, measured 2026-11-11: 978 cities, 230 towns and 22 villages, of which the Census records 3 towns as inactive governments. MOST OF TEXAS IS IN NO CITY, TOWN OR VILLAGE (4.5% of its land, 30,285.5 of 676,659.0 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Texas's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap tx-municipal-officeholders.</td>
+                <td data-label="Who it names">In Texas's 119 cities and towns of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by tx/scripts/build_tx_city_councils.py, which fails when a name is no longer on the page it cites (tx/data/app/tx-city-councils.json, 864 seats read 2026-11-29; the pages of 24 cities refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 45 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap tx-municipal-officeholders.</td>
                 <td data-label="Where it applies">Texas — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1650,7 +1661,7 @@ table.matrix code {
       "@id": "https://districtry.com/tx/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City, Town or Village",
-      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Texas's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap tx-municipal-officeholders.",
+      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. In Texas's 119 cities and towns of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by tx/scripts/build_tx_city_councils.py, which fails when a name is no longer on the page it cites (tx/data/app/tx-city-councils.json, 864 seats read 2026-11-29; the pages of 24 cities refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 45 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap tx-municipal-officeholders.",
       "url": "https://districtry.com/tx/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/tx/sources.html#catalog"
@@ -1665,6 +1676,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Texas — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect. The member each district elects, from the same roster the City card reads (tx/data/app/tx-city-councils.json), written down from each city's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/tx/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Each city's own map of its council districts, from its ArcGIS Online organisation or its own map server (Dallas County's for Duncanville, Farmers Branch, Irving and Lancaster, Bell County's for Temple), read 2026-11-29: 267 districts in Arlington, Austin, Balch Springs, Baytown, Beaumont, Bryan, Cibolo, Corpus Christi, Dallas, Duncanville, El Paso, Farmers Branch, Fort Worth, Galveston, Garland, Georgetown, Grand Prairie, Greenville, Harlingen, Houston, Irving, Kyle, La Porte, Lancaster, Laredo, Lubbock, McKinney, Midland, Nacogdoches, New Braunfels, Odessa, Port Arthur, Rosenberg, San Angelo, San Antonio, Seguin, Socorro, Sugar Land, Temple, Texarkana, Texas City, The Colony, Tyler, Victoria and Weslaco; tx/scripts/build_tx_city_wards.py names each layer. The link is Houston's.",
+          "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The 45 cities above. Alvin, Big Spring, Brownsville, Cleburne, Corsicana, Del Rio, Denton, Huntsville, Killeen, Little Elm, Longview, Lufkin, McAllen, Mesquite, Missouri City, Pasadena, Waco and Wichita Falls elect by district and publish no map this app can read; cities that tie a seat to a place or district and elect it citywide are not drawn, and the rest elect every member at large"
       }
     },
     {

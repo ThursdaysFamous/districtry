@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "mo-senate", "mo-house", "mo-judicial-cir
 const EXPECT_DISTRICT = { "county": "Cole County", "us-house": "3", "mo-senate": "6", "mo-house": "60", "mo-judicial-circuit": "19th Judicial Circuit" };
 const NEGATIVE_POINT = "40.30000,-95.95000"; // Nemaha County, NEBRASKA, about 25 km from Missouri's outline and west of the Missouri River — outside Missouri and inside permalink_gate (maxLat 40.80, minLng -96.00), so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state and county layers name Nebraska and Nemaha County (STATE 31) here (control: the State Capitol returns Missouri and Cole County). THIS POINT WAS IN FRANKLIN COUNTY, KANSAS (38.6156, -95.2678) UNTIL KANSAS'S GO-LIVE (batch 3 of the state-level launch), which made the old point a routing case. NEBRASKA'S OUTLINE HAS COVERED THIS ONE SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Missouri and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Missouri";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MissouriExplorer";
@@ -87,9 +87,9 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inMissouri, so it hides in Nebraska; the
+// anchors take the honest "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 // Check 10's points: Christian's from its larger district's pole of
 // inaccessibility, Henry's the one check 9 uses.
 const CHRISTIAN_POINT = "36.95028,-93.04376";
@@ -931,17 +931,19 @@ try {
     const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
-        name: "a city names itself a city, alongside the county",
+        name: "a city names itself a city, alongside the county, and names its mayor and council",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2937000", NAME: "Jefferson City city", BASENAME: "Jefferson City", STATE: "29", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Jefferson City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/Status/, /Incorporated town/, /Incorporated village/, /County card names/]
+        want: [/Jefferson City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Councilmember, Ward 1/, /elected by Ward 1/, /How the seats are elected/],
+        reject: [/Status/, /Incorporated town/, /Incorporated village/, /County card names/, /Not named here/]
       },
       {
         name: "a town names itself a town, not a city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2902044", NAME: "Arrow Rock town", BASENAME: "Arrow Rock", STATE: "29", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Arrow Rock town/, /Incorporated town/],
+        want: [/Arrow Rock town/, /Incorporated town/, /Not named here/,
+          /Missouri's 27\s+cities of 25,000 people or more/],
         reject: [/Incorporated city/, /Incorporated village/]
       },
       {
@@ -969,7 +971,9 @@ try {
         name: "the City of St. Louis says it belongs to no county, never alongside one, and that the County card names its officials",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2965000", NAME: "St. Louis city", BASENAME: "St. Louis", STATE: "29", LSADC: "25", FUNCSTAT: "A" },
-        want: [/St\. Louis city/, /Independent city — the City of St\. Louis belongs to no county/, /The County card names them/],
+        want: [/St\. Louis city/, /Independent city — the City of St\. Louis belongs to no county/,
+          /The city's other elected officials/, /The County card names them/, /Alderperson, Ward 1/,
+          /President of the Board/],
         reject: [/alongside the county/, /Not named here/, /Status/]
       },
       {
@@ -1161,8 +1165,9 @@ try {
   //        executive's office named with the reason no one is named for it
   //        (the recall the roster's edition predates);
   //      - the City of St. Louis: the mayor, the president of the Board of
-  //        Aldermen, and the sentence saying the roster names no ward
-  //        alderman;
+  //        Aldermen, the sentence saying the roster names no ward alderman,
+  //        and the one sending the reader to the City card and the City
+  //        Council District layer, which name them;
   //      - Clay County: a seven-member commission;
   //      - St. Charles County: the council's own e-mail address, on the
   //        office block and on no member's row;
@@ -1230,7 +1235,7 @@ try {
             ? text.includes("This app does not have a map of the line between them yet")
             : text.includes("This app does not have a map of those districts yet, so it cannot say which of them represents this point."))
         : o.kind === "city"
-          ? text.includes("This app does not draw the city's wards yet") && (!o.bodyNote || text.includes(o.bodyNote))
+          ? text.includes("the City Council District layer draws the wards") && (!o.bodyNote || text.includes(o.bodyNote))
           : text.includes("The county executive is elected by the whole county.") &&
               text.includes(`Each of the ${seats.length} members of the ${o.kind}`);
       const creditOk = /Where these names come from/i.test(text) &&
@@ -1407,6 +1412,161 @@ try {
         `missing=${missing} leaked=${leaked} ${text.slice(0, 160)}`);
       await context.close();
     }
+  }
+  // 12. THE 27 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND NINETEEN CITIES' WARDS ARE DRAWN (mo-city-councils.json and
+  //     mo-city-wards.json, since 2026-11-28). The ward at each point and
+  //     every name are read from the shipped files, so the fixture moves with
+  //     a rebuild. Each ward point is more than 400 m inside its ward on the
+  //     map it is drawn from (city_ward_maps --check holds it there).
+  //       - The City card at the Capitol, in Jefferson City, names the mayor
+  //         and all 10 members and says the city's wards are not drawn; in
+  //         St. Louis it names the mayor, the Board's president and all 14
+  //         ward aldermen and says the City Council District layer draws the
+  //         wards; in Kirkwood, whose whole city elects every seat, it names
+  //         all 7, says the page was read once by hand and says nothing about
+  //         wards; in Independence it prints District 1 as vacant; in Kansas
+  //         City it names all 13 and says the page was read once by hand.
+  //       - The ward card in St. Louis, Kansas City, Springfield, Liberty and
+  //         Florissant names the ward's own members alone and says what the
+  //         whole city elects.
+  //       - In Kirkwood and in Mehlville no ward is drawn, and the card says
+  //         which cities it draws.
+  {
+    const wards = shipped("mo-city-wards.json");
+    const councils = shipped("mo-city-councils.json");
+    const STL = "38.65679,-90.19764";
+    const KC = "38.94034,-94.57703";
+    const INDEPENDENCE = "39.05389,-94.42651";
+    const KIRKWOOD = "38.57936,-90.42088";
+    const MEHLVILLE = "38.50231,-90.31445";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "2937000", word: "Jefferson City city", count: 11,
+        want: [/This app does not draw Jefferson City's wards yet/, /Councilmember, Ward 5/, /elected by Ward 5/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: STL, geoid: "2965000", word: "St. Louis city", count: 16,
+        want: [/City Council District layer draws St\. Louis's wards/, /President of the Board/,
+          /Alderperson, Ward 14/, /elected by Ward 14/, /The County card names them/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: KIRKWOOD, geoid: "2939044", word: "Kirkwood city", count: 7,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: INDEPENDENCE, geoid: "2935000", word: "Independence city", count: 6,
+        want: [/Vacant/, /Independence's own page shows this seat as vacant/, /Councilmember, District 1/,
+          /City Council District layer draws Independence's districts/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: KC, geoid: "2938000", word: "Kansas City city", count: 13,
+        want: [/read once by hand in a web browser/, /Councilmember, At large, District 1/,
+          /Councilmember, District 6/, /elected by District 6/],
+        reject: [/does not draw/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: STL, geoid: "2965000", label: "Ward 14", word: "St. Louis", whole: "The mayor and one alderperson. The City card names them." },
+      { point: KC, geoid: "2938000", label: "District 6", word: "Kansas City", whole: "The mayor and five councilmembers. The City card names them." },
+      { point: "37.14321,-93.25893", geoid: "2970000", label: "Zone 4", word: "Springfield", whole: "The mayor and four council members. The City card names them." },
+      { point: "39.21906,-94.40313", geoid: "2942032", label: "Ward 4", word: "Liberty", whole: "The mayor. The City card names the mayor." },
+      { point: "38.80475,-90.29141", geoid: "2924778", label: "Ward 9", word: "Florissant", whole: "The mayor. The City card names the mayor." }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      // a seat tied to the ward is named on its card, whoever elects it
+      // (Kansas City's at-large member for each district)
+      const mine = rec.seats.filter((s) => s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length >= 1 && own.length === mine.length &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(c.whole) && !!unit.drawnFrom && unit.drawnFrom.includes(c.word) &&
+          text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Kirkwood", KIRKWOOD], ["Mehlville", MEHLVILLE]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn ward, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district or ward this map draws/.test(none.text || "") &&
+          /those of 19 Missouri cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+  // 13. VOTING PRECINCT, DRAWN COUNTY BY COUNTY (mo-precincts.json, since
+  //     2026-11-29):
+  //       - At a point in Greene County the card names the precinct the
+  //         shipped file puts there, by number, whose map it is (the sample
+  //         ballot map on the county's election website), the layer's date in
+  //         the engine's "layer" wording, and links the Secretary of State's
+  //         voter page.
+  //       - At a point in Cole County no precinct is drawn (no precinct map
+  //         was found), and the card says which counties the map draws.
+  {
+    const precincts = shipped("mo-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Greene's outline
+    // 12.8 km from its edge (211 m inside voting district 9B, where the
+    // sample ballot map's own layer also answers 9B), and inside Cole's 10.3 km
+    const GREENE = "37.20900,-93.29230";
+    const COLE = "38.50000,-92.28000";
+    const hits = propsAt(precincts, GREENE);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${GREENE}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Greene County names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "29077" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /sample ballot map on Greene County's election website/.test(text) &&
+        /This layer was last edited on/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("sos.mo.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${COLE}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Cole County is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, COLE).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Missouri's 114 counties and the City of St. Louis/.test(none.text || "") &&
+        /board of election commissioners/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

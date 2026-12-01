@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-ak-shell-v2";
+const CACHE_NAME = "districtry-ak-shell-v3";
 
 const SHELL_URLS = [
   "./",
@@ -51,6 +51,8 @@ const GEOMETRY_URLS = [
   "./data/app/ak-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/tribal-areas.json",
+  "./data/app/ak-city-wards.json",
+  "./data/app/ak-precincts.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -61,6 +63,8 @@ const ROSTER_URLS = [
   "./data/app/ak-senate-members.json",
   "./data/app/ak-house-members.json",
   "./data/app/coverage-gaps.json",
+  "./data/app/ak-borough-officials.json",
+  "./data/app/ak-city-councils.json",
   "./data/app/statewide-officials.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */

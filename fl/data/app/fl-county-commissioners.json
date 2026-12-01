@@ -1,0 +1,905 @@
+{
+ "12001": {
+  "body": "Board of County Commissioners",
+  "county": "Alachua County",
+  "members": [
+   "Mary Alford",
+   "Tina Certain",
+   "Anna Prizzia",
+   "Ken Cornell",
+   "Charles \"Chuck\" Chestnut, IV"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://alachuacounty.us/Depts/BOCC"
+ },
+ "12003": {
+  "body": "Board of County Commissioners",
+  "county": "Baker County",
+  "members": [],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.bakercountyfl.org/commissioners.php",
+  "unnamed": "The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks."
+ },
+ "12005": {
+  "body": "Board of County Commissioners",
+  "county": "Bay County",
+  "members": [
+   "Daniel Raffield",
+   "Robert Carroll",
+   "Doug Crosby",
+   "Scott Duvall",
+   "Clair Pease"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners"
+ },
+ "12007": {
+  "body": "Board of County Commissioners",
+  "county": "Bradford County",
+  "members": [
+   "Carolyn Spooner",
+   "Jason Bennett",
+   "Chris Dougherty",
+   "Tom Germano",
+   "Diane Andrews"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/"
+ },
+ "12009": {
+  "body": "Board of County Commissioners",
+  "county": "Brevard County",
+  "members": [
+   "Micah Loyd",
+   "Tyler Sirois",
+   "Kim Adkinson",
+   "Rob Feltner",
+   "Thad Altman"
+  ],
+  "publisher": "elections",
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials"
+ },
+ "12011": {
+  "body": "Board of County Commissioners",
+  "county": "Broward County",
+  "members": [],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.broward.org/Commission",
+  "unnamed": "The county's commission page lists its nine districts without printing the commissioners' names."
+ },
+ "12013": {
+  "body": "Board of County Commissioners",
+  "county": "Calhoun County",
+  "members": [
+   "Ben Hall",
+   "Lance Clemons",
+   "Darryl O'Bryan",
+   "Scott Monlyn",
+   "Chad Bailey"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.calhouncountyfl.gov/government/"
+ },
+ "12015": {
+  "body": "Board of County Commissioners",
+  "county": "Charlotte County",
+  "members": [
+   "Ken Doherty",
+   "John M. Fleming",
+   "Bill Truex",
+   "Kim Amontree",
+   "Joe Tiseo"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://charlottecountyfl.gov/commission-office/"
+ },
+ "12017": {
+  "body": "Board of County Commissioners",
+  "county": "Citrus County",
+  "members": [
+   "Janet Barek",
+   "Holly L. Davis",
+   "Holli Herndon",
+   "Jeff Kinnard"
+  ],
+  "missing": "The county's page names four of its five commissioners.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+ },
+ "12019": {
+  "body": "Board of County Commissioners",
+  "county": "Clay County",
+  "members": [
+   "John Sgromolo",
+   "Leroy Edwards",
+   "Jim Renninger",
+   "Betsy Condon",
+   "Kristen Burke"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners"
+ },
+ "12021": {
+  "body": "Board of County Commissioners",
+  "county": "Collier County",
+  "members": [
+   "Rick LoCastro",
+   "Chris Hall",
+   "Burt L. Saunders",
+   "Dan Kowal",
+   "William L. McDaniel, Jr."
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners"
+ },
+ "12023": {
+  "body": "Board of County Commissioners",
+  "county": "Columbia County",
+  "members": [
+   "Kevin Parnell",
+   "Clint Pittman",
+   "Robbie Hollingsworth",
+   "Chris Dicks",
+   "Tim Murphy"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx"
+ },
+ "12027": {
+  "body": "Board of County Commissioners",
+  "county": "DeSoto County",
+  "members": [
+   "Jerod Gross",
+   "Judy Schaefer",
+   "Elton Langford",
+   "Steve Hickox"
+  ],
+  "missing": "The county's page names no one for District 2.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://desotobocc.com/315/Commissioners"
+ },
+ "12029": {
+  "body": "Board of County Commissioners",
+  "county": "Dixie County",
+  "members": [],
+  "read": "2026-11-28",
+  "unnamed": "The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning."
+ },
+ "12031": {
+  "body": "Jacksonville City Council",
+  "county": "Duval County",
+  "executive": "Donna Deegan",
+  "executiveTitle": "Mayor of Jacksonville",
+  "executiveUrl": "https://www.jacksonville.gov/mayor",
+  "how": "Nineteen council members serving four-year terms, 14 elected from districts and 5 at large, and an elected mayor.",
+  "members": [
+   "Ken Amaro",
+   "Mike Gay",
+   "Will Lahnen",
+   "Kevin Carrico",
+   "Joe Carlucci",
+   "Michael Boylan",
+   "Jimmy Peluso",
+   "Reggie Gaffney, Jr.",
+   "Tyrona Clark-Murray",
+   "Ju'Coby Pittman",
+   "Raul Arias",
+   "Randy White",
+   "Rory Diamond",
+   "Rahman Johnson",
+   "Moné Holder",
+   "Ronald B. Salem",
+   "Nick Howland",
+   "Matt Carlucci",
+   "Chris Miller"
+  ],
+  "note": "Duval County's government is consolidated with the City of Jacksonville's, so the city's mayor and City Council govern the county.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.jacksonville.gov/city-council"
+ },
+ "12033": {
+  "body": "Board of County Commissioners",
+  "county": "Escambia County",
+  "members": [
+   "Steve Stroberger",
+   "Mike Kohler",
+   "Lumon May",
+   "Joe Vinson",
+   "Steven Barry"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://myescambia.com/elected-officials/commissioners"
+ },
+ "12035": {
+  "body": "Board of County Commissioners",
+  "county": "Flagler County",
+  "members": [
+   "Kim Carney",
+   "Pam Richardson",
+   "Andy Dance",
+   "Theresa Pontieri",
+   "Leann Pennington"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners"
+ },
+ "12037": {
+  "body": "Board of County Commissioners",
+  "county": "Franklin County",
+  "members": [
+   "Ricky Jones",
+   "Cheryl K. Sanders",
+   "Anthony Croom, Jr.",
+   "Ottice D. Amison",
+   "Jessica Varnes Ward"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/"
+ },
+ "12039": {
+  "body": "Board of County Commissioners",
+  "county": "Gadsden County",
+  "members": [
+   "Eric Hinson",
+   "Alonzetta Simpkins",
+   "Shawn Wood",
+   "Michael Brown",
+   "Ronterious \"Ron\" Green"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners"
+ },
+ "12041": {
+  "body": "Board of County Commissioners",
+  "county": "Gilchrist County",
+  "members": [
+   "Sharon A Langford",
+   "William Bill Martin",
+   "Darrell Smith",
+   "Tommy Langford",
+   "Kenrick Thomas"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/"
+ },
+ "12043": {
+  "body": "Board of County Commissioners",
+  "county": "Glades County",
+  "members": [
+   "Jeffrey Patterson",
+   "Jefferson Barnes",
+   "Jerry Sapp",
+   "Hattie Taylor",
+   "Tim Stanley"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.myglades.com/commissioners/index.php"
+ },
+ "12045": {
+  "body": "Board of County Commissioners",
+  "county": "Gulf County",
+  "members": [
+   "Spike McLemore",
+   "Jack Husband",
+   "Randy Pridgeon",
+   "Sandy Quinn",
+   "Phillip McCroan"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners"
+ },
+ "12047": {
+  "body": "Board of County Commissioners",
+  "county": "Hamilton County",
+  "members": [
+   "Jimmy Murphy",
+   "Josh Altman",
+   "James Howell",
+   "Travis Erixton",
+   "Richie McCoy"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/"
+ },
+ "12049": {
+  "body": "Board of County Commissioners",
+  "county": "Hardee County",
+  "members": [
+   "Tim Wells",
+   "Noey Flores",
+   "Donald Chancey",
+   "Russell Melendy",
+   "Kenny Miller"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/"
+ },
+ "12051": {
+  "body": "Board of County Commissioners",
+  "county": "Hendry County",
+  "members": [
+   "Emma Byrd",
+   "Emory \"Rowdy\" Howard",
+   "Mitchell Wills",
+   "Ramon Iglesias",
+   "Michael Atkinson"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php"
+ },
+ "12053": {
+  "body": "Board of County Commissioners",
+  "county": "Hernando County",
+  "members": [
+   "Ryan Amsler",
+   "Kathryn Birren",
+   "John Allocco",
+   "Jeff Holcomb",
+   "Steve Champion"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/"
+ },
+ "12055": {
+  "body": "Board of County Commissioners",
+  "county": "Highlands County",
+  "members": [
+   "Kevin Roberts",
+   "Don Elwell",
+   "Scott Kirouac",
+   "Frank Youngman",
+   "Chris Campbell"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php"
+ },
+ "12057": {
+  "body": "Board of County Commissioners",
+  "county": "Hillsborough County",
+  "members": [
+   "Harry Cohen",
+   "Ken Hagan",
+   "Gwen Myers",
+   "Christine Miller",
+   "Neil Manimala",
+   "Chris Boles",
+   "Aileen Rodriguez"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners"
+ },
+ "12059": {
+  "body": "Board of County Commissioners",
+  "county": "Holmes County",
+  "members": [
+   "Wilmer Stafford",
+   "Mitch Johnson",
+   "Earl Stafford",
+   "Clint Erickson"
+  ],
+  "missing": "The county's page names no one for District 2.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/"
+ },
+ "12061": {
+  "body": "Board of County Commissioners",
+  "county": "Indian River County",
+  "members": [
+   "Susan Adams",
+   "Jennifer Pippin",
+   "Joe Earman",
+   "Deryl Loar",
+   "Laura Moss"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php"
+ },
+ "12063": {
+  "body": "Board of County Commissioners",
+  "county": "Jackson County",
+  "members": [
+   "Willie Spires",
+   "Peter Sonny Fortunato",
+   "Paul Donofro Jr.",
+   "Donnie Branch",
+   "Jamey Westbrook"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/"
+ },
+ "12065": {
+  "body": "Board of County Commissioners",
+  "county": "Jefferson County",
+  "members": [
+   "Jessica Gramling",
+   "Gene Hall",
+   "J.T. Surles",
+   "Austin Hosford",
+   "Ben White"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/"
+ },
+ "12067": {
+  "body": "Board of County Commissioners",
+  "county": "Lafayette County",
+  "members": [
+   "Lance Lamb",
+   "Mason Byrd",
+   "Lisa Walker",
+   "Anthony Adams",
+   "Andrew Branche"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/"
+ },
+ "12069": {
+  "body": "Board of County Commissioners",
+  "county": "Lake County",
+  "members": [
+   "Anthony Sabatini",
+   "Sean M. Parks",
+   "Kirby Smith",
+   "Leslie Campione",
+   "Timothy Morris"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners"
+ },
+ "12071": {
+  "body": "Board of County Commissioners",
+  "county": "Lee County",
+  "members": [
+   "Kevin Ruane",
+   "Cecil Pendergrass",
+   "David Mulicka",
+   "Brian Hamman",
+   "Amanda Cochran"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.leefl.gov/bocc"
+ },
+ "12073": {
+  "body": "Board of County Commissioners",
+  "county": "Leon County",
+  "members": [
+   "Christian Caban",
+   "David T. O'Keefe",
+   "Bill Proctor",
+   "Rick Minor",
+   "Brian Welch",
+   "Carolyn D. Cummings",
+   "Nick Maddox"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners"
+ },
+ "12075": {
+  "body": "Board of County Commissioners",
+  "county": "Levy County",
+  "members": [
+   "Charlie Kennedy",
+   "Matt Lemery",
+   "Desiree Mills",
+   "Tim Hodge",
+   "Johnny Hiers"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners"
+ },
+ "12077": {
+  "body": "Board of County Commissioners",
+  "county": "Liberty County",
+  "members": [
+   "Dewayne Branch",
+   "Hannah Casseaux",
+   "Jim Johnson",
+   "Doyle Brown",
+   "Derrick Arnold"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://libertycountyfl.org/county-commissioners/"
+ },
+ "12079": {
+  "body": "Board of County Commissioners",
+  "county": "Madison County",
+  "members": [
+   "Donnie Waldrep",
+   "Ronnie Moore",
+   "Alfred Martin",
+   "Rick Davis"
+  ],
+  "missing": "The county's page names no one for District 1.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/"
+ },
+ "12081": {
+  "body": "Board of County Commissioners",
+  "county": "Manatee County",
+  "members": [
+   "Elizabeth Arnold",
+   "Amanda Ballard",
+   "Tal Siddique",
+   "Mike Rahn",
+   "Bob McCann",
+   "Tara Poulton",
+   "George Kruse"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners"
+ },
+ "12083": {
+  "body": "Board of County Commissioners",
+  "county": "Marion County",
+  "members": [
+   "Craig Curry",
+   "Mike Crimi",
+   "Matt McClain",
+   "Jeff Bairstow",
+   "Michelle Stone"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.marionfl.org/my-commissioners"
+ },
+ "12085": {
+  "body": "Board of County Commissioners",
+  "county": "Martin County",
+  "members": [
+   "Eileen Vargas",
+   "Christopher Collins",
+   "J. Blake Capps",
+   "Sarah Heard",
+   "Edward V. Ciampi"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.martin.fl.us/Commissioners"
+ },
+ "12086": {
+  "body": "Board of County Commissioners",
+  "county": "Miami-Dade County",
+  "executive": "Daniella Levine Cava",
+  "executiveTitle": "Mayor",
+  "executiveUrl": "https://www.miamidade.gov/global/government/mayor/home.page",
+  "how": "Thirteen commissioners, each elected from a district, and a mayor elected by the whole county.",
+  "members": [
+   "Oliver G. Gilbert, III",
+   "Marleine Bastien",
+   "Keon Hardemon",
+   "Micky Steinberg",
+   "Vicki L. Lopez",
+   "Natalie Milian Orbis",
+   "Raquel A. Regalado",
+   "Danielle Cohen Higgins",
+   "Kionne L. McGhee",
+   "Anthony Rodriguez",
+   "Roberto J. Gonzalez",
+   "Juan Carlos \"JC\" Bermudez",
+   "René Garcia"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page"
+ },
+ "12087": {
+  "body": "Board of County Commissioners",
+  "county": "Monroe County",
+  "members": [
+   "David Rice",
+   "Craig Cates",
+   "Holly Merrill Raschein",
+   "Jim Scholl",
+   "Michelle Lincoln"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://monroecounty-fl.gov/"
+ },
+ "12089": {
+  "body": "Board of County Commissioners",
+  "county": "Nassau County",
+  "members": [
+   "John F. Martin",
+   "A.M. \"Hupp\" Huppmann",
+   "Jeff Gray",
+   "Alyson R. McCullough",
+   "Klynt A. Farmer"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners"
+ },
+ "12091": {
+  "body": "Board of County Commissioners",
+  "county": "Okaloosa County",
+  "members": [
+   "Paul Mixon",
+   "Carolyn Ketchel",
+   "Sherri Cox",
+   "Trey Goodwin",
+   "Drew Palmer"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://myokaloosa.com/board-county-commissioners"
+ },
+ "12093": {
+  "body": "Board of County Commissioners",
+  "county": "Okeechobee County",
+  "members": [
+   "Michael Sumner",
+   "Frank DeCarlo",
+   "David Hazellief",
+   "Terry Burroughs",
+   "Bradley Goodbread"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+ },
+ "12095": {
+  "body": "Board of County Commissioners",
+  "county": "Orange County",
+  "members": [],
+  "read": "2026-11-28",
+  "sourceUrl": "https://ocfl.net/BoardofCommissioners.aspx",
+  "withheld": "Not named here yet. The mayor and the commissioners for districts 2, 4 and 6 were elected in November 2026. In 2024 the county's newly elected commissioners took office on 3 December, so this card waits until the county's page shows the board that serves after this year's new members take office."
+ },
+ "12097": {
+  "body": "Board of County Commissioners",
+  "county": "Osceola County",
+  "members": [
+   "Peggy Choudhry",
+   "Viviana Janer",
+   "Brandon Arrington",
+   "Mary Downey",
+   "Ricky Booth"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners"
+ },
+ "12099": {
+  "body": "Board of County Commissioners",
+  "county": "Palm Beach County",
+  "members": [
+   "Marci Woodward",
+   "Joel G. Flores",
+   "Maria G. Marino",
+   "Erica Whitfield",
+   "Maria Sachs",
+   "Katherine M. Waldron",
+   "Bobby Powell Jr."
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx"
+ },
+ "12101": {
+  "body": "Board of County Commissioners",
+  "county": "Pasco County",
+  "members": [
+   "Ron Oakley",
+   "Seth Weightman",
+   "Kathryn Starkey",
+   "Lisa Yeager",
+   "Jack Mariano"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php"
+ },
+ "12103": {
+  "body": "Board of County Commissioners",
+  "county": "Pinellas County",
+  "members": [
+   "Chris Scherer",
+   "Tim Hughes",
+   "Vince Nowicki",
+   "Dave Eggers",
+   "Chris Latvala",
+   "Kathleen Peters",
+   "René Flowers"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/"
+ },
+ "12105": {
+  "body": "Board of County Commissioners",
+  "county": "Polk County",
+  "members": [
+   "Becky Troutman",
+   "Rick Wilson",
+   "Bill Braswell",
+   "Omar Arroyo",
+   "Michael Scott"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/"
+ },
+ "12107": {
+  "body": "Board of County Commissioners",
+  "county": "Putnam County",
+  "members": [
+   "JR Newbold",
+   "Leota Wilkinson",
+   "Josh Alexander",
+   "Larry Harvey",
+   "Walton Pellicer"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.putnam-fl.gov/"
+ },
+ "12109": {
+  "body": "Board of County Commissioners",
+  "county": "St. Johns County",
+  "members": [
+   "Christian Whitehurst",
+   "Martin Pyszczymuka",
+   "Clay Murphy",
+   "Krista Joseph",
+   "Ann Taylor"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/"
+ },
+ "12111": {
+  "body": "Board of County Commissioners",
+  "county": "St. Lucie County",
+  "members": [
+   "James Clasby",
+   "Larry Leet",
+   "Erin Lowry",
+   "Jean Eddy Leroy",
+   "Cathy Townsend"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners"
+ },
+ "12113": {
+  "body": "Board of County Commissioners",
+  "county": "Santa Rosa County",
+  "members": [
+   "Bobby Burkett",
+   "Jeff Ates",
+   "Rhett Rowell",
+   "Dean Light",
+   "Colten Wright"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners"
+ },
+ "12115": {
+  "body": "Board of County Commissioners",
+  "county": "Sarasota County",
+  "members": [
+   "Teresa Mast",
+   "Mark Smith",
+   "Tom Knight",
+   "Jim DeNiro",
+   "Ron Cutsinger"
+  ],
+  "read": "2026-11-28",
+  "readByHand": true,
+  "sourceUrl": "https://www.scgov.net/government/county-commission-bcc"
+ },
+ "12117": {
+  "body": "Board of County Commissioners",
+  "county": "Seminole County",
+  "members": [
+   "Bob Dallari",
+   "Jay Zembower",
+   "Lee Constantine",
+   "Charline Lorraine Santos",
+   "Andria Herr"
+  ],
+  "publisher": "elections",
+  "read": "2026-11-28",
+  "sourceUrl": "https://voteseminole.gov/elections/elected-officials/"
+ },
+ "12119": {
+  "body": "Board of County Commissioners",
+  "county": "Sumter County",
+  "members": [
+   "Debora K. Butterfield",
+   "Andrew Bilardello",
+   "Todd Coon",
+   "Jeffrey A. Bogue",
+   "Don Wiley"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners"
+ },
+ "12121": {
+  "body": "Board of County Commissioners",
+  "county": "Suwannee County",
+  "members": [
+   "Don Hale",
+   "Shea DeLoach",
+   "Travis Land",
+   "Leo Mobley",
+   "Franklin White"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/"
+ },
+ "12123": {
+  "body": "Board of County Commissioners",
+  "county": "Taylor County",
+  "members": [
+   "Jamie English",
+   "Jim Moody",
+   "Michael Newman",
+   "Wendy Slaughter",
+   "Thomas Demps"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php"
+ },
+ "12125": {
+  "body": "Board of County Commissioners",
+  "county": "Union County",
+  "members": [],
+  "read": "2026-11-28",
+  "sourceUrl": "https://unioncounty-fl.gov/",
+  "unnamed": "The county's website does not print its commissioners' names on the pages read."
+ },
+ "12127": {
+  "body": "County Council",
+  "county": "Volusia County",
+  "executive": "Jeff Brower",
+  "executiveTitle": "County Chair",
+  "executiveUrl": "https://www.volusia.org/government/county-council/",
+  "how": "A County Council of seven members serving four-year terms: the county chair, who leads it, and one other member elected by the whole county, and five elected from districts.",
+  "members": [
+   "Jake Johansson",
+   "Don Dempsey",
+   "Matt Reinhart",
+   "Danny Robins",
+   "Troy Kent",
+   "David Santiago"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.volusia.org/government/county-council/"
+ },
+ "12129": {
+  "body": "Board of County Commissioners",
+  "county": "Wakulla County",
+  "members": [
+   "Ralph Thomas",
+   "Fred Nichols",
+   "Valerie Russell",
+   "Carrie Hughes",
+   "Josh Lawhon"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php"
+ },
+ "12131": {
+  "body": "Board of County Commissioners",
+  "county": "Walton County",
+  "members": [
+   "Dan Curry",
+   "Warren Whitaker",
+   "Jim Bagby",
+   "Tony Anderson"
+  ],
+  "missing": "The county's page names no one for District 3.",
+  "read": "2026-11-28",
+  "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners"
+ },
+ "12133": {
+  "body": "Board of County Commissioners",
+  "county": "Washington County",
+  "members": [
+   "Ashlynn Marquez",
+   "Leigh (Lee) Cope",
+   "Joey Brock",
+   "Wesley Griffin",
+   "David Corbin"
+  ],
+  "read": "2026-11-28",
+  "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/"
+ }
+}

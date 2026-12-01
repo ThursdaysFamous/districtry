@@ -97,6 +97,96 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/PRECINCTS/FeatureServer/0",
+        "note": "Palm Beach County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Precinct_gdb/FeatureServer/0",
+        "note": "Miami-Dade County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCSOE_2026_Precincts/FeatureServer/0",
+        "note": "Hillsborough County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/VoterPrecincts2026/FeatureServer/3",
+        "note": "Broward County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/Pinellas_VotingPrecinct_view/FeatureServer/0",
+        "note": "Pinellas County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services8.arcgis.com/KROpZDerJ9MICPIU/arcgis/rest/services/OCSOE_Precincts/FeatureServer/0",
+        "note": "Orange County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_2/FeatureServer/10",
+        "note": "Volusia County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services6.arcgis.com/9zKHLCgIwu2HFA5O/arcgis/rest/services/Osceola_County_Voter_Precincts/FeatureServer/4",
+        "note": "Osceola County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/0",
+        "note": "Leon County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Alachua County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services.arcgis.com/1H6r6pdNYrwylBWv/arcgis/rest/services/PRECINCT_12109/FeatureServer/0",
+        "note": "St. Johns County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services2.arcgis.com/xEhz4K4uxbjGXOPE/arcgis/rest/services/Voting_Precinct_(agol)/FeatureServer/3",
+        "note": "Highlands County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services1.arcgis.com/YZc1OyqL6jbIOeOv/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Putnam County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Sumter County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "fl-precincts.json",
+        "source_url": "https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/SOE_Precinct_Boundary/FeatureServer/19",
+        "note": "Nassau County's own precinct layer, one of the 15 county layers fl/scripts/build_fl_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in fl/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/4",
@@ -188,6 +278,20 @@ PROVENANCE = [
         "app_file": "fl-district-judges.json",
         "source_url": "https://www.flcourts.gov/Florida-Courts/Trial-Courts-Circuit",
         "note": "The circuit judges of sixteen circuits, read from each circuit's own website by scripts/build_state_courts.py --fetch fl, which stops if a circuit's site names more judges than Florida Statutes 26.031 sets or fewer than 85% of them. The monthly re-read is a row in fl/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "fl-city-wards.json",
+        "source_url": "https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0",
+        "note": (
+            "The council and commission districts of 24 cities, each from the "
+            "city's or its county's own map (fl/scripts/build_fl_city_wards.py "
+            "names each layer; the link is Fort Lauderdale's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the cities to draw from "
+            "fl/data/source/fl-city-council-seats.json; the quarterly --watch "
+            "row in fl/WATCH.md compares each city's map with the fingerprint "
+            "recorded when the shipped file was built."
+        ),
     },
 ]
 

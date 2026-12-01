@@ -319,15 +319,51 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Vermont's local officials was read in this pass; the card names the town or city and links nothing it has not verified. Recorded as gap vt-municipal-officeholders.",
+        "people": "In Burlington, the one city of 25,000 people or more, the mayor and all 12 city councilors, written down from the city's own pages and proved against those pages by vt/scripts/build_vt_city_councils.py, which fails when a name is no longer on the page it cites (vt/data/app/vt-city-councils.json, 13 seats read 2026-11-28). The councilors come from the list the City Council page shows in a frame, a page of its own on the city's second web server, which sends its certificate without its intermediate and is read with the one pinned in scripts/aia_bundle.py. Where that page prints an e-mail address or a telephone number beside one councilor alone, the card shows it, and the build proves it on that page in the same way; the mayor's office line and City Hall's main line are the office's and are not shown, and no street address is. Each seat says whether its ward's or its district's own voters elect it, read from the city charter; the wards and districts are drawn on the Burlington Ward layer. Vermont's other towns and cities name nobody yet, recorded as gap vt-municipal-officeholders.",
         "applies": "Vermont — statewide."
+      }
+    },
+    {
+      "id": "voting-precinct",
+      "label": "Voting District",
+      "group": "geography",
+      "area_rank": 9,
+      "rank_note": "Every Vermont town and city as one voting district, and the 27 wards of the six places that have them, from the Vermont Center for Geographic Information's statewide layer, pre-built with the app: 268 districts, 90.6 km2 mean area (median 101.5), measured 2026-11-30 on the drawn file; ranked just after Town or City, which it matches or divides, and before the council wards.",
+      "source": {
+        "answers": "The municipal voting district covering the point: the town or city where it votes as one district, or its ward where it has wards.",
+        "boundary": [
+          {
+            "label": "Vermont Center for Geographic Information, VT Data - Vermont Municipal Voting Districts (ArcGIS item fae5aad934a74108812dbe8ecd6232d4), layer 0: 268 records for 247 towns and cities, compiled from the towns and the Secretary of State and current as of June 2023, read 2026-11-30, pre-built by vt/scripts/build_vt_voting_districts.py and shipped with the app. Burlington, Saint Albans City, Rutland City, Montpelier, Barre City and Brattleboro have wards; every other town is one district. The nine unincorporated towns, gores and grants are left out; their residents vote in a nearby town.",
+            "url": "https://services1.arcgis.com/BkFxaEFNwHqX3tAw/arcgis/rest/services/FS_VCGI_VT_Municipal_Voting_Districts_SP_v1/FeatureServer/0"
+          }
+        ],
+        "people": "No officeholder is named on this card (Burlington's ward councilors are on the Burlington Ward card); it links the Secretary of State's polling places page.",
+        "applies": "Vermont: statewide, all 247 towns and cities that hold elections."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "Burlington Ward",
+      "group": "political",
+      "area_rank": 10,
+      "rank_note": "8 wards and 4 districts of the City of Burlington, the one city of 25,000 people or more, whose wards and districts each elect a councilor, ranked just after Town or City, which they divide, so a ward draws on top of its city",
+      "source": {
+        "answers": "The Burlington ward and district containing the point, and the councilor each elects.",
+        "boundary": [
+          {
+            "label": "City of Burlington — City Wards 2024, layer 0 of its City_Wards_2024 service on the city's own map server, listed on its open data portal: 8 wards, the map the city charter describes for the 2024 annual meeting and every election since (24 App. V.S.A. chapter 3, section 2, as Act M-8 of 2026 restates it), read 2026-11-28, the ward field alone requested. The 4 districts are the wards joined two to a district as the charter sets them (East, Wards 1 and 8; Central, 2 and 3; South, 5 and 6; North, 4 and 7). The host sends its certificate without its intermediate and is read with the one pinned in scripts/aia_bundle.py.",
+            "url": "https://maps.burlingtonvt.gov/arcgis/rest/services/City_Wards_2024/FeatureServer/0"
+          }
+        ],
+        "people": "The councilor for each ward and each district, from the same roster the Town or City card reads (vt/data/app/vt-city-councils.json), written down from the city's own list of councilors and proved against it by vt/scripts/build_vt_city_councils.py, whose check holds every drawn ward and district to a seat its voters elect and every such seat to a drawn ward or district.",
+        "applies": "The City of Burlington, Vermont's one city of 25,000 people or more. Lake Champlain, which the Census outline of the city takes in and the city's map leaves out, lies in no ward here."
       }
     },
     {
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 11,
       "rank_note": "265 ZIP Code Tabulation Areas that reach into Vermont (504 in the app's bounding box), about 90 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -345,7 +381,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 10,
+      "area_rank": 12,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -363,7 +399,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 13,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -381,7 +417,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 12,
+      "area_rank": 14,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -462,6 +498,18 @@
         "note": "The 109 Vermont House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower)."
       },
       {
+        "file": "vt-city-wards.json",
+        "min_features": 12,
+        "max_features": 12,
+        "note": "The 8 wards and 4 districts of the City of Burlington, the one Vermont city of 25,000 people or more, pre-built by vt/scripts/build_vt_city_wards.py through scripts/city_ward_maps.py from the map the city publishes, each district its two wards joined as the city charter sets them (Douglas-Peucker at 4 m; an agreement gate; the map held to the city's Census outline). Fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "vt-voting-districts.json",
+        "min_features": 268,
+        "max_features": 268,
+        "note": "Vermont's municipal voting districts, every town and city and the 27 wards of six of them, pre-built by vt/scripts/build_vt_voting_districts.py through scripts/published_district_layers.py from the Vermont Center for Geographic Information's statewide layer (Douglas-Peucker at 4 m; a 98,800-point agreement gate, measured 99.99%; the wards per place and a per-county coverage check, all measured 2026-11-30). 0.44 MB, 115 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the layer's 268 records are each one district."
+      },
+      {
         "file": "zip-index.json",
         "min_features": 263,
         "max_features": 263,
@@ -490,6 +538,11 @@
         "note": "Each county's probate judge and two assistant judges, keyed by county FIPS code, read 2026-11-28 from the Vermont Judiciary's court location pages into vt/data/source/vt-county-judges.txt and built by vt/scripts/build_vt_county_judges.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
       },
       {
+        "file": "vt-city-councils.json",
+        "min_keys": 1,
+        "note": "The mayor and City Council of Burlington, the one Vermont city of 25,000 people or more, keyed by Census place id, written down from the city's own pages and proved against them by vt/scripts/build_vt_city_councils.py, whose --check holds the file to its seats file and its record of every page read. Every page it cites is re-read weekly (watch-city-council-pages.yml, listed in the North Carolina worksheet because one root workflow belongs to one instance), which opens a tracking issue when a name or a contact has gone from its page and never edits the file. Network-first: a new councilor must reach a returning visitor at once."
+      },
+      {
         "file": "coverage-gaps.json",
         "min_keys": 0,
         "note": "The recorded gaps this instance ships with, rendered by the data-gaps panel."
@@ -502,7 +555,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-vt-shell-v1",
+    "cache_name": "districtry-vt-shell-v2",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

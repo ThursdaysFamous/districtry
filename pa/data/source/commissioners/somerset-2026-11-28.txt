@@ -1,0 +1,9 @@
+Read by hand in Adam's Chrome on 2026-11-28 (Claude in Chrome, one page, read by eye).
+Page: https://www.co.somerset.pa.us/department.asp?deptnum=46 (the Commissioners department page)
+Why: the county's robots.txt disallows every automated reader ("User-agent: *", "Disallow: /", measured 2026-11-28).
+Excerpt (the page's right-hand column, as shown):
+
+Commissioners:
+Brian K. Fochtman
+Irvin H. Kimmel Jr
+Pamela A. Tokar-Ickes

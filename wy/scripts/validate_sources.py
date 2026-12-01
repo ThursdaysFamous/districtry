@@ -96,6 +96,66 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0",
+        "note": "The Cheyenne and Laramie County GIS Cooperative's precinct layer for Laramie County, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0",
+        "note": "The Natrona County Clerk's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7",
+        "note": "Campbell County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270",
+        "note": "Fremont County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0",
+        "note": "Sheridan County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1",
+        "note": "Teton County Emergency Management's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0",
+        "note": "Uinta County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0",
+        "note": "Carbon County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2",
+        "note": "Washakie County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "wy-precincts.json",
+        "source_url": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22",
+        "note": "Hot Springs County's own precinct layer, one of the 10 county layers wy/scripts/build_wy_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in wy/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -149,6 +209,18 @@ PROVENANCE = [
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 23 counties by wy/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wy-city-wards.json",
+        "source_url": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/1",
+        "note": "Cheyenne's 3 wards from the Cheyenne/Laramie County GIS Cooperative's map server, pre-built by wy/scripts/build_wy_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from wy/data/source/wy-city-council-seats.json; the quarterly --watch row in wy/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and wy/scripts/build_wy_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "wy-city-wards.json",
+        "source_url": "https://maps.casperwy.gov/nrgisc/rest/services/Administrative/Casper_Ward_Boundaries/MapServer/0?f=json",
+        "note": "Casper's 3 wards from the City of Casper's own map server (asked for JSON, because the server answers 403 to its HTML services page, measured 2026-11-28), pre-built by the same builder into the same file.",
     },
     {
         "layer": "wy-judicial-district",

@@ -324,6 +324,64 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 10,
+      "rank_note": "442 precincts in 11 of the 67 counties, pre-built from each county's published precinct layer — 55.07 km2 mean area (median 36.08), measured 2026-11-29 on the drawn file, and ranked above City or Town, so a town and its council districts draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, as its county numbers it, in the 11 counties whose precinct map was found (Mobile, Madison, Baldwin, Shelby, Lee, Houston, Lauderdale, Elmore, Russell, Dale and Pike); in the other 56 counties the card says which counties the map draws.",
+        "boundary": [
+          {
+            "label": "The Mobile County Commission's layer of the county's voting districts, \"VoterPrecincts\" (layer 3 of Political_Boundaries_of_Mobile_County), described as the authoritative source for all election data, for public use; 80 voting districts. Last edited 2025-01-30. No licence is named.",
+            "url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3"
+          },
+          {
+            "label": "The City of Madison's layer of Madison County's 2026 precincts, \"Precincts_2026\", which draws all 79 of the county's precincts. Last edited 2026-04-20. No licence is named.",
+            "url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0"
+          },
+          {
+            "label": "Baldwin County's precincts as published by Keet Consulting Services, the private firm that keeps the county's voter address files, \"AL05_Precincts\"; 63 precincts. Last edited 2026-02-18. No licence is named.",
+            "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0"
+          },
+          {
+            "label": "Shelby County's layer of its 2026 voter precincts, \"VoterPrecinct2026\", published by a Shelby County account from the county's GIS production database; 38 precincts. Last edited 2026-11-02. No licence is named.",
+            "url": "https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0"
+          },
+          {
+            "label": "The Lee County Commission's layer of the county's voting precincts, \"ElectoralDistricts_Voting_Precincts\"; 25 precincts. Last edited 2026-10-29. No licence is named.",
+            "url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1"
+          },
+          {
+            "label": "Houston County's precincts as published by Keet Consulting Services, \"AL38_Precincts\" (layer 9 of Houston_otherlayers_gdb); 27 precincts. Last edited 2023-04-12. No licence is named.",
+            "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9"
+          },
+          {
+            "label": "Lauderdale County's precincts as published by Keet Consulting Services, \"AL41_precinct_part_polygons\"; 96 records joined into 32 precincts. Last edited 2026-07-31. No licence is named.",
+            "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0"
+          },
+          {
+            "label": "Elmore County's layer of its voting precincts, \"VotingPrecinctsNEW\", published in Elmore County GIS's organisation; 29 precincts (three unnumbered records inside precinct 0331 are left out). Last edited 2025-04-03. No licence is named.",
+            "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1"
+          },
+          {
+            "label": "Russell County's precincts as published by Keet Consulting Services, \"AL57_Precincts\"; 17 precincts. Last edited 2022-12-27. No licence is named.",
+            "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7"
+          },
+          {
+            "label": "Dale County's precincts as published by Keet Consulting Services, \"AL26_Precincts\"; 18 precincts. Last edited 2022-12-20. No licence is named.",
+            "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7"
+          },
+          {
+            "label": "The Pike County Communications District's layer of the county's precincts, \"PikeCountyALPrecinctsRDOct23\"; 34 precincts. Last edited 2023-10-24. No licence is named.",
+            "url": "https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Alabama — 11 of the 67 counties (37.1% of the 2020 population)."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City or Town",
       "group": "geography",
@@ -337,15 +395,85 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Alabama's mayors and councils was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap al-municipal-officeholders.",
+        "people": "In Alabama's twenty-four cities of 25,000 people or more (Huntsville, Birmingham, Montgomery, Mobile, Tuscaloosa, Hoover, Auburn, Dothan, Decatur, Madison, Florence, Vestavia Hills, Phenix City, Prattville, Gadsden, Alabaster, Northport, Opelika, Enterprise, Daphne, Homewood, Trussville, Bessemer and Athens), the mayor and every member of the council, written down from each city's own pages and proved against those pages by al/scripts/build_al_city_councils.py, which fails when a name is no longer on the page it cites (al/data/app/al-city-councils.json, 172 seats read 2026-11-28; Montgomery's pages refuse automated readers and were read once by hand, and the card says so; Dothan's website did not answer, so its six commissioners are named from the city's own map of its commission districts and its mayor is not named). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of fourteen cities are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap al-municipal-officeholders.",
         "applies": "Alabama — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 11,
+      "rank_note": "the council districts and wards of fourteen cities, ranked just after City, which they divide, so a district draws on top of its city",
+      "source": {
+        "answers": "The council district or ward containing the point in Birmingham, Montgomery, Mobile, Tuscaloosa, Auburn, Dothan, Madison, Prattville, Alabaster, Northport, Opelika, Daphne, Homewood or Bessemer, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Birmingham \u2014 CityCouncil/CouncilDistricts, layer 0 on the city's own map server: 9 districts, read 2026-11-28.",
+            "url": "https://gisweb.birminghamal.gov/arcgis/rest/services/CityCouncil/CouncilDistricts/MapServer/0"
+          },
+          {
+            "label": "City of Montgomery \u2014 SDE_City_Council, layer 0 on the city's own map server: 9 districts, read 2026-11-28.",
+            "url": "https://gis.montgomeryal.gov/server/rest/services/SDE_City_Council/MapServer/0"
+          },
+          {
+            "label": "City of Mobile \u2014 the council districts adopted in October 2023 for the 2025 election, layer 0 in the city's own ArcGIS Online organisation: 7 districts, read 2026-11-28.",
+            "url": "https://services3.arcgis.com/AcvBA1fcgucsFQvO/arcgis/rest/services/COUNCIL_DISTRICTS_ADOPTED_OCT23_PENDING_2025_ELECTION_view/FeatureServer/0"
+          },
+          {
+            "label": "City of Auburn \u2014 Civic/VotingWards, layer 13 on the city's own map server, which also names each ward's council member: 8 wards, read 2026-11-28.",
+            "url": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/VotingWards/MapServer/13"
+          },
+          {
+            "label": "City of Tuscaloosa \u2014 Tuscaloosa_Administrative_Areas, layer 0 in the city's own ArcGIS Online organisation: 7 districts, read 2026-11-28.",
+            "url": "https://services1.arcgis.com/DADyRNMb7tdzKmmq/arcgis/rest/services/Tuscaloosa_Administrative_Areas/FeatureServer/0"
+          },
+          {
+            "label": "City of Dothan \u2014 DistrictsCommissioners, layer 0 in the city's own ArcGIS Online organisation, last edited 1 December 2025: 6 commission districts, read 2026-11-28.",
+            "url": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0"
+          },
+          {
+            "label": "City of Madison \u2014 DV_VotingBaseMapPro1_MIL1, layer 12 on the city's own map server: 7 districts, read 2026-11-28.",
+            "url": "https://madmaps1.madisonal.gov/server/rest/services/DV_VotingBaseMapPro1_MIL1/MapServer/12"
+          },
+          {
+            "label": "City of Prattville \u2014 Prattville_City_Council_Districts_2025, layer 30 in the city's own ArcGIS Online organisation: 7 districts, read 2026-11-28.",
+            "url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Prattville_City_Council_Districts_2025/FeatureServer/30"
+          },
+          {
+            "label": "City of Alabaster \u2014 VotingWards_Current_VIEW, layer 30 in the city's own ArcGIS Online organisation: 7 wards, read 2026-11-28.",
+            "url": "https://services5.arcgis.com/Z1v85DZS9DpIp2Y6/arcgis/rest/services/VotingWards_Current_VIEW/FeatureServer/30"
+          },
+          {
+            "label": "City of Northport \u2014 NportCouncilDist2024, layer 0 in the city's own ArcGIS Online organisation: 5 districts, read 2026-11-28.",
+            "url": "https://services2.arcgis.com/3u10F1chkeawsUZY/arcgis/rest/services/NportCouncilDist2024/FeatureServer/0"
+          },
+          {
+            "label": "City of Opelika \u2014 Opelika_Basemap_Future, layer 22 on the city's own map server: 5 wards, read 2026-11-28.",
+            "url": "https://explore.opelika-al.gov/server/rest/services/Opelika_Basemap_Future/MapServer/22"
+          },
+          {
+            "label": "City of Daphne \u2014 Council_Districts_Current_view, layer 1 in the city's own ArcGIS Online organisation: 7 districts, read 2026-11-28.",
+            "url": "https://services7.arcgis.com/7c7D9V3dsU3qPDB8/arcgis/rest/services/Council_Districts_Current_view/FeatureServer/1"
+          },
+          {
+            "label": "City of Homewood \u2014 New_Council_Wards, layer 0 in the city's own ArcGIS Online organisation: 4 wards, read 2026-11-28.",
+            "url": "https://services8.arcgis.com/aC6pR154SayQRkkS/arcgis/rest/services/New_Council_Wards/FeatureServer/0"
+          },
+          {
+            "label": "City of Bessemer \u2014 Voting_Districts2, layer 0 in the city's own ArcGIS Online organisation, last edited 15 September 2025: 7 districts, read 2026-11-28.",
+            "url": "https://services3.arcgis.com/SDcIl6cLonwsLfu4/arcgis/rest/services/Voting_Districts2/FeatureServer/0"
+          }
+        ],
+        "people": "The member each district elects, from the same roster the City card reads (al/data/app/al-city-councils.json), written down from each city's own pages and proved against them by al/scripts/build_al_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+        "applies": "The fourteen cities above. Huntsville, Decatur, Florence, Phenix City, Gadsden, Enterprise and Athens also elect by district and publish no map of their districts this app can read; Hoover, Vestavia Hills and Trussville elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 12,
       "rank_note": "Tribal land — Alabama has 3 pieces held by two nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Poarch Creek Reservation (1.079 km², Escambia and Elmore counties) and the Poarch Creek Off-Reservation Trust Land (0.529 km² in Alabama, 98.6% of it, mostly Escambia County, the rest in Florida and drawn whole), both held by the Poarch Band of Creek Indians; and the MOWA Choctaw (state) Reservation (2.694 km², Washington and Mobile counties), held by the MOWA Band of Choctaw Indians, which the State of Alabama recognizes and the United States does not. The Census draws no tribal district on any of it. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Alabama has 3 such areas, held by two nations seated in Alabama: the Poarch Band of Creek Indians, which the United States recognizes, and the MOWA Band of Choctaw Indians, which the State of Alabama recognizes.",
@@ -363,7 +491,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 13,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -381,7 +509,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 14,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -399,7 +527,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 15,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -500,6 +628,18 @@
         "min_features": 41,
         "max_features": 41,
         "note": "The 41 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in al/data/source/courts/al-courts.txt."
+      },
+      {
+        "file": "al-city-wards.json",
+        "min_features": 95,
+        "max_features": 95,
+        "note": "The council districts and wards of fourteen cities (95 in all), pre-built by al/scripts/build_al_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "al-precincts.json",
+        "min_features": 442,
+        "max_features": 442,
+        "note": "The precincts of 11 Alabama counties, pre-built by al/scripts/build_al_precincts.py through scripts/statewide_precincts.py's CountyLayers, six from a government office's layer and five from Keet Consulting Services' copies (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline; 175 overlaps inside a county resolved and 88 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 442 count). 2.6 MB, 0.68 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -537,11 +677,16 @@
         "file": "al-district-judges.json",
         "min_keys": 41,
         "note": "The judges of each of the 41 court districts, keyed by district, 149 seats read 2026-11-27 from the state's own court website into al/data/source/courts/al-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "al-city-councils.json",
+        "min_keys": 24,
+        "note": "The mayor and council of each of Alabama's twenty-four cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by al/scripts/build_al_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Montgomery pages by al/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-al-shell-v3",
+    "cache_name": "districtry-al-shell-v4",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

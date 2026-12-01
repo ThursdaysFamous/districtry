@@ -26,6 +26,7 @@
       "layer_ids": [
         "ak-house",
         "ak-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -35,6 +36,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -58,6 +60,7 @@
         "al-house",
         "al-judicial-circuit",
         "al-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -67,6 +70,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -127,6 +131,7 @@
       "layer_ids": [
         "az-house",
         "az-senate",
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -138,6 +143,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -205,6 +211,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "co-house",
         "co-judicial-district",
         "co-senate",
@@ -217,6 +224,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -300,6 +308,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -312,6 +321,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -434,6 +444,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -446,6 +457,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -722,6 +734,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -733,6 +746,7 @@
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -754,6 +768,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "me-house",
@@ -766,6 +781,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -869,6 +885,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-commissioner",
         "county-subdivision",
@@ -882,6 +899,7 @@
         "school-district-elementary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -939,6 +957,8 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
+        "conservation-district",
         "county",
         "county-subdivision",
         "fire-station",
@@ -953,6 +973,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1141,6 +1162,8 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
+        "conservation-district",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1151,8 +1174,10 @@
         "police-station",
         "post-office",
         "school-district-unified",
+        "special-district",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1173,6 +1198,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1185,6 +1211,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1352,6 +1379,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1381,6 +1409,7 @@
         "post-office",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1545,6 +1574,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1579,6 +1609,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1591,6 +1622,7 @@
         "ut-house",
         "ut-judicial-district",
         "ut-senate",
+        "voting-precinct",
         "zip-code"
       ]
     },
@@ -1648,6 +1680,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "fire-station",
         "municipality",
@@ -1657,6 +1690,7 @@
         "school-district-secondary",
         "school-district-unified",
         "us-house",
+        "voting-precinct",
         "vt-house",
         "vt-senate",
         "zip-code"
@@ -1679,6 +1713,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1688,6 +1723,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "wa-house",
         "wa-senate",
         "wa-superior-court",
@@ -1798,6 +1834,7 @@
       ],
       "atpoint_hooks_fired": 0,
       "layer_ids": [
+        "city-ward",
         "county",
         "county-subdivision",
         "fire-station",
@@ -1808,6 +1845,7 @@
         "school-district-unified",
         "tribal-government",
         "us-house",
+        "voting-precinct",
         "wy-house",
         "wy-judicial-district",
         "wy-senate",

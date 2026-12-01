@@ -1,0 +1,437 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://meridiancity.org/city-council/": {
+   "bytes": 1275,
+   "client": "hand",
+   "emails": [
+    "alittleroberts@meridiancity.org",
+    "bwhitlock@meridiancity.org",
+    "dtaylor@meridiancity.org",
+    "joverton@meridiancity.org",
+    "lcavener@meridiancity.org",
+    "lstrader@meridiancity.org"
+   ],
+   "excerpt": "id/data/source/councils/meridian-council-2026-11-28.txt",
+   "final": "https://meridiancity.org/city-council/",
+   "names": [
+    "Anne Little Roberts",
+    "Brian Whitlock",
+    "Doug Taylor",
+    "John Overton",
+    "Liz Strader",
+    "Luke Cavener"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8f40da2d0df7567c3d1d3b1eed6ea4f6262bda571c5a9f620dcb7b5cf2098c01"
+  },
+  "https://meridiancity.org/mayors-office/meet-mayor/": {
+   "bytes": 480,
+   "client": "hand",
+   "emails": [
+    "rsimison@meridiancity.org"
+   ],
+   "excerpt": "id/data/source/councils/meridian-mayor-2026-11-28.txt",
+   "final": "https://meridiancity.org/mayors-office/meet-mayor/",
+   "names": [
+    "Robert Simison"
+   ],
+   "phones": [
+    "2084890529"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ccb92cc736de41eaa913f15e2ed50fec7172d41c34974dd1547759aab91a2921"
+  },
+  "https://pocatello.gov/287/City-Council": {
+   "bytes": 113844,
+   "client": "token",
+   "emails": [
+    "ann.swanson@pocatello.gov",
+    "bnichols@pocatello.gov",
+    "cmangum@pocatello.gov",
+    "dakota.bates@pocatello.gov",
+    "hayden.paulsen@pocatello.gov",
+    "stacy.satterfield@pocatello.gov"
+   ],
+   "final": "https://pocatello.gov/287/City-Council",
+   "names": [
+    "Ann Swanson",
+    "Brent Nichols",
+    "Corey Mangum",
+    "Dakota Bates",
+    "Hayden Paulsen",
+    "Mark Dahlquist",
+    "Stacy Satterfield"
+   ],
+   "read": "2026-11-28",
+   "sha256": "48d0bc2267b753475a9e86450884558b347c1296fbb2647c30ac00b148dc6661"
+  },
+  "https://tfid.org/133/City-Council": {
+   "bytes": 96564,
+   "client": "token",
+   "emails": [
+    "chawkins@tfid.org",
+    "creid@tfid.org",
+    "jbrown@tfid.org",
+    "kherrgesell@tfid.org",
+    "lwills@tfid.org",
+    "nmurray@tfid.org",
+    "rpierce@tfid.org"
+   ],
+   "final": "https://tfid.org/133/City-Council",
+   "names": [
+    "Christopher Reid",
+    "Craig Hawkins",
+    "Jason Brown",
+    "Kelly Herrgesell",
+    "Lucy Wills",
+    "Nathan Murray",
+    "Ruth Pierce"
+   ],
+   "read": "2026-11-28",
+   "sha256": "74c6b079db36f3ff60e68eec7a9de0fed2d9dc49de4aa3c916e5ff9e1315493d"
+  },
+  "https://www.cdaid.org/government/mayor-and-council/council-members/": {
+   "bytes": 382988,
+   "client": "token",
+   "final": "https://www.cdaid.org/government/mayor-and-council/council-members/",
+   "names": [
+    "Amy Evans",
+    "Christie Wood",
+    "Dan English",
+    "Dan Sheckler",
+    "Kenny Gabriel",
+    "Kiki Miller"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5aaf87c4f7d8b95cec9e485a7c8c87843cea3baaa327535b97241c48e3e4be64"
+  },
+  "https://www.cdaid.org/government/mayor-and-council/mayor-dan-gookin/": {
+   "bytes": 373024,
+   "client": "token",
+   "final": "https://www.cdaid.org/government/mayor-and-council/mayor-dan-gookin/",
+   "names": [
+    "Dan Gookin"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3c61d6a6216e33688501f4880d2727c72664cc20407b8f75fc1cf0a92e4b0781"
+  },
+  "https://www.ci.moscow.id.us/314/City-Council": {
+   "bytes": 116664,
+   "client": "token",
+   "final": "https://www.ci.moscow.id.us/314/City-Council",
+   "names": [
+    "Bryce Blankenship",
+    "Drew Davis",
+    "Evan Holmes",
+    "Sage McCetich",
+    "Sandra Kelly",
+    "Scott Sumner"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8a6f344dd2e52cc84af5482f1beaa3de0218e32c0f9a1f76b1da3a1528505358"
+  },
+  "https://www.ci.moscow.id.us/337/Mayor-Lewis": {
+   "bytes": 105923,
+   "client": "token",
+   "final": "https://www.ci.moscow.id.us/337/Mayor-Lewis",
+   "names": [
+    "Hailey Lewis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a5f81af4ef22ffc0679c315c0b6efd65600b9effe275026898a65700ab02aa62"
+  },
+  "https://www.cityofboise.org/departments/city-council/": {
+   "bytes": 28437,
+   "client": "token",
+   "final": "https://www.cityofboise.org/departments/city-council/",
+   "names": [
+    "Colin Nash",
+    "Jimmy Hallyburton",
+    "Jordan Morales",
+    "Kathy Corless",
+    "Luci Willits",
+    "Meredith Stead"
+   ],
+   "read": "2026-11-28",
+   "sha256": "37c4bd567302f21a5aaad19d1561d902928779763080720ffd3c431756aa9394"
+  },
+  "https://www.cityofboise.org/departments/mayor/": {
+   "bytes": 26188,
+   "client": "token",
+   "final": "https://www.cityofboise.org/departments/mayor/",
+   "names": [
+    "Lauren McLean"
+   ],
+   "read": "2026-11-28",
+   "sha256": "727dab2ef22d0e934a4d5f0bfce8694f5a872e6beeed1c22d776190673481682"
+  },
+  "https://www.cityofcaldwell.org/Government/City-Council": {
+   "bytes": 116630,
+   "client": "token",
+   "emails": [
+    "callgood@cityofcaldwell.org",
+    "cstadick@cityofcaldwell.org",
+    "dregister@cityofcaldwell.org",
+    "gwilliams@cityofcaldwell.org",
+    "mdittenber@cityofcaldwell.org",
+    "stilmant@cityofcaldwell.org"
+   ],
+   "final": "https://www.cityofcaldwell.org/Government/City-Council",
+   "names": [
+    "Chris Allgood",
+    "Chuck Stadick",
+    "Diana Register",
+    "Geoff Williams",
+    "Mike Dittenber",
+    "Scott Tilmant"
+   ],
+   "phones": [
+    "2082490876",
+    "2082502410",
+    "2085047201",
+    "2085047574",
+    "2085047770",
+    "2086148462"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5f172dc5b97e73fba92583372150e2b776664ebc149b2e3a7800733e2a0942e9"
+  },
+  "https://www.cityofcaldwell.org/Government/Mayor/About-the-Mayor": {
+   "bytes": 88725,
+   "client": "token",
+   "final": "https://www.cityofcaldwell.org/Government/Mayor/About-the-Mayor",
+   "names": [
+    "Eric Phillips"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d7c41597ca22d6467a7102d020d8dcb312841723572032c7065bf3f29ec4f784"
+  },
+  "https://www.cityofeagle.org/2075/Mayors-Office": {
+   "bytes": 162349,
+   "client": "token",
+   "emails": [
+    "bpike@cityofeagle.org"
+   ],
+   "final": "https://www.cityofeagle.org/2075/Mayors-Office",
+   "names": [
+    "Brad Pike"
+   ],
+   "read": "2026-11-28",
+   "sha256": "89bac9a70db4f2918b036d7f14b449668f2407adaa7d7ad85d60f8356c9630fd"
+  },
+  "https://www.cityofeagle.org/312/City-Council": {
+   "bytes": 174992,
+   "client": "token",
+   "final": "https://www.cityofeagle.org/312/City-Council",
+   "names": [
+    "Craig Kvamme",
+    "Mary May",
+    "Nancy Merrill",
+    "Robert Gillis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "946c1fdd8baaf94d533588a12014256d3d4c94e2656e400fd6f4fd7d672578a9"
+  },
+  "https://www.cityoflewiston.org/368/Matthew-Wright": {
+   "bytes": 87849,
+   "client": "token",
+   "emails": [
+    "mwright@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/368/Matthew-Wright",
+   "names": [
+    "Matthew Wright"
+   ],
+   "phones": [
+    "2087906353"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d8547409aefc11de5589f4843b77601ecbbb4c8433d2c1f7a1bdbb66106b0b6f"
+  },
+  "https://www.cityoflewiston.org/371/Jim-Kleeburg": {
+   "bytes": 87550,
+   "client": "token",
+   "emails": [
+    "jkleeburg@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/371/Jim-Kleeburg",
+   "names": [
+    "Jim Kleeburg"
+   ],
+   "phones": [
+    "2087913180"
+   ],
+   "read": "2026-11-28",
+   "sha256": "134c7aab0fc4e2840f0fead0864beb6e9e435fdd134711a8026ca884d432144a"
+  },
+  "https://www.cityoflewiston.org/372/Daniel-Johnson": {
+   "bytes": 89631,
+   "client": "token",
+   "emails": [
+    "mayorjohnson@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/372/Daniel-Johnson",
+   "names": [
+    "Daniel Johnson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c3617614201572b62f8a3665b1405d095ea3c9ec2c08513d9afe6009b2d338f9"
+  },
+  "https://www.cityoflewiston.org/373/Kassee-Forsmann": {
+   "bytes": 87999,
+   "client": "token",
+   "emails": [
+    "kforsmann@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/373/Kassee-Forsmann",
+   "names": [
+    "Kassee Forsmann"
+   ],
+   "phones": [
+    "7609758448"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7154b5635815c8885948da20acc55f0eb4931631ffb02b5e0b5a22f8bbf51a3b"
+  },
+  "https://www.cityoflewiston.org/374/John-Spickelmire": {
+   "bytes": 87574,
+   "client": "token",
+   "emails": [
+    "jspickelmire@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/374/John-Spickelmire",
+   "names": [
+    "John Spickelmire"
+   ],
+   "phones": [
+    "2085534191"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4f735c4a50ad84a3e88085518c4bdd123c425a47b45d3492fe683ca988e7edf8"
+  },
+  "https://www.cityoflewiston.org/375/Jessica-Klein": {
+   "bytes": 88178,
+   "client": "token",
+   "emails": [
+    "jklein@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/375/Jessica-Klein",
+   "names": [
+    "Jessica Klein"
+   ],
+   "phones": [
+    "2087927365"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e35181267413ba55c79ce08f0e67f950fbc3cd1f862ea890e45b0e6ac5e6ee47"
+  },
+  "https://www.cityoflewiston.org/376/Bryan-Moree": {
+   "bytes": 87612,
+   "client": "token",
+   "emails": [
+    "bmoree@cityoflewiston.org"
+   ],
+   "final": "https://www.cityoflewiston.org/376/Bryan-Moree",
+   "names": [
+    "Bryan Moree"
+   ],
+   "phones": [
+    "2084133753"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fcf76efe11ce333343f5fe9bf4817b0c44d6cb8e5a090c65f185399546da7739"
+  },
+  "https://www.cityofnampa.us/108/City-Council": {
+   "bytes": 976,
+   "client": "hand",
+   "excerpt": "id/data/source/councils/nampa-council-2026-11-28.txt",
+   "final": "https://www.cityofnampa.us/108/City-Council",
+   "names": [
+    "Dale Reynolds",
+    "Darl Bruner",
+    "David Bills",
+    "Debbie Skaug",
+    "Natalie Jangula",
+    "Sebastian Griffin",
+    "Victor Rodriguez"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ac9fbcc7f849ee45327d2149b61152b30e30ad6255f7929f798d119f5b64b3e4"
+  },
+  "https://www.idahofallsidaho.gov/Directory.aspx?did=53": {
+   "bytes": 113566,
+   "client": "token",
+   "final": "https://www.idahofallsidaho.gov/m/directory/department?did=53",
+   "names": [
+    "Brandon Lee",
+    "Jim Francis",
+    "Jim Freeman",
+    "John Radford",
+    "Kirk Larsen",
+    "Lisa Burtenshaw",
+    "Michelle Ziel-Dingman"
+   ],
+   "phones": [
+    "2082064735",
+    "2083600138",
+    "2083601471",
+    "2084079283",
+    "2085200077",
+    "2085215789",
+    "2086128235"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08022c6982c138107f7dff9ba29d1ae47b081968461ba61042f2a9a13f1c8b23"
+  },
+  "https://www.postfalls.gov/159/City-Council": {
+   "bytes": 112057,
+   "client": "token",
+   "emails": [
+    "aplew@postfalls.gov",
+    "jmalloy@postfalls.gov",
+    "jmosby@postfalls.gov",
+    "mlucca@postfalls.gov",
+    "nziegler@postfalls.gov",
+    "ssteigleder@postfalls.gov"
+   ],
+   "final": "https://www.postfalls.gov/159/City-Council",
+   "names": [
+    "Aaron Plew",
+    "Jack Mosby",
+    "Joe Malloy",
+    "Marc Lucca",
+    "Nathan Ziegler",
+    "Samantha Steigleder"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2e42bd87e6c05601909e3d97c50addaed0dd5fd217c09c1a4e45b951882540d8"
+  },
+  "https://www.postfalls.gov/167/Mayor": {
+   "bytes": 115343,
+   "client": "token",
+   "final": "https://www.postfalls.gov/167/Mayor",
+   "names": [
+    "Randy Westlund"
+   ],
+   "read": "2026-11-28",
+   "sha256": "13992d7225c9d6c9f605c422564d5e34ef9041143849159b5dda54e1745ba4d4"
+  },
+  "https://www.rexburgid.gov/o/cor/page/city-council-biographies": {
+   "bytes": 1597443,
+   "client": "token",
+   "final": "https://www.rexburgid.gov/o/cor/page/city-council-biographies",
+   "names": [
+    "Alisha Tietjen",
+    "Bill Riggins",
+    "Bryanna Johnson",
+    "Colin Erickson",
+    "David Reeser",
+    "Eric Erickson",
+    "Jerry Merrill"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a6cad3b7ca961736b6a1f85984697c5a3ea3605315775c952aab3af4e015953c"
+  }
+ }
+}

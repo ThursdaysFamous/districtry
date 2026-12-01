@@ -1,0 +1,7 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/port_st._lucie/codes/code_of_ordinances?nodeId=CHPOSTLUFL
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+CHARTER OF THE CITY OF PORT ST. LUCIE, FLORIDA
+ARTICLE III. - LEGISLATURE
+Sec. 3.01. - City council; powers and composition.
+There shall be a city council with all legislative powers of the city vested therein consisting of one member residing in each of the council districts, and a mayor, all to be elected at large on a nonpartisan basis by the electors of the city.

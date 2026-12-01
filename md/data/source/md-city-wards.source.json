@@ -1,0 +1,115 @@
+{
+ "districts_per_geoid": {
+  "2401600": 8,
+  "2404000": 14,
+  "2408775": 4,
+  "2418750": 4,
+  "2445900": 2,
+  "2469925": 5
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 37,
+  "sha256": "ae50aeee7b0cfc62e5d1266b103b21bd3ec86cbbbb4c0ef397c00d749da99570"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "4b85738a2e8d5e752daf862416b3230ad3cb9a33f81ea31847347a4d4833bf6b",
+ "sources": {
+  "2401600": {
+   "city": "Annapolis",
+   "covers_place_pct": 99.3,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "56147dea9cce693ad49863aa9afd891db7731953c2f652e1d49d51ce1f4b3b4d"
+   },
+   "item": "9bf85ed8052048b18663fd82680f9bec",
+   "layer": "https://services.arcgis.com/7ww0md22RA7aTw3W/arcgis/rest/services/COAWards/FeatureServer/11",
+   "layer_edited": "2026-01-15T14:01:43Z",
+   "outside_place_pct": 4.3,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "2404000": {
+   "city": "Baltimore",
+   "covers_place_pct": 88.5,
+   "field": "AREA_NAME",
+   "fingerprint": {
+    "districts": 14,
+    "sha256": "e4bfbe730b30a0dbe5db6dc078449159dc769b7ec2d9b1bd8d6daab35fcdda51"
+   },
+   "item": "ae0aaac1963f49829705c5c0580905a6",
+   "layer": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/Baltimore_City_Council_District/FeatureServer/80",
+   "layer_edited": "2025-09-09T22:13:26Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 14,
+   "where": "1=1"
+  },
+  "2408775": {
+   "city": "Bowie",
+   "covers_place_pct": 99.2,
+   "field": "DISTRICT_NUMBER",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "116e9d8f19e6382621ff23863c9d5df39498d81cb9640c153acf5f3b99d83232"
+   },
+   "item": "6e7561d840b24c109e7d6671d66f5606",
+   "layer": "https://gis.cityofbowie.org/arcgis/rest/services/City_Elections/City_Elections/MapServer/1",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2418750": {
+   "city": "College Park",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "b56c4d62be50673f988b9a0656fab0dc051399782fbee0994314dbd6c3e2c18e"
+   },
+   "item": "ceb094ea2f35430082d1514ab8d7b32f",
+   "layer": "https://services7.arcgis.com/QbUU1hrC1rQBrOiZ/arcgis/rest/services/CP_Districts/FeatureServer/0",
+   "layer_edited": "2022-04-28T19:00:21Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2445900": {
+   "city": "Laurel",
+   "covers_place_pct": 98.7,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 2,
+    "sha256": "56ca5daae1b6666c11986aeee3e296c4afdfc17b3621b3057803a15ae6bb9283"
+   },
+   "item": "ad40e5b9c30f4e2d8720460cd07c7a86",
+   "layer": "https://services1.arcgis.com/AwDuFhONE9qxjJjX/arcgis/rest/services/Wards/FeatureServer/13",
+   "layer_edited": "2026-10-22T18:15:51Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 2,
+   "where": "1=1"
+  },
+  "2469925": {
+   "city": "Salisbury",
+   "covers_place_pct": 99.2,
+   "field": "district",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "ab5ed7ecaf3273a9689b59f75381e0a8d479c33a38957bacc6c74929de27642f"
+   },
+   "item": "8fb28c717a4542eaa425e63e335e250f",
+   "layer": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/City_Council_Districts/FeatureServer/4",
+   "layer_edited": "2026-11-22T11:27:09Z",
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

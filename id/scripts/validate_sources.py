@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "id-precincts.json",
+        "source_url": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Voting_Precincts_Precinct_Boundaries_-_Master_Data_-_DO_NOT_SHARE_view/FeatureServer/0",
+        "note": "Every active Idaho precinct, from the state's Idaho Voting Precincts layer; pre-built by id/scripts/build_id_precincts.py through scripts/statewide_precincts.py, whose --watch reads the layer and compares it with the fingerprint recorded when the shipped file was built, and reports a moved edit date (quarterly row in id/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -155,6 +161,24 @@ PROVENANCE = [
         "app_file": "id-district-judges.json",
         "source_url": "https://isc.idaho.gov/about-the-courts/judicial-directory",
         "note": "The district judges of each district, read from the Idaho Supreme Court's judicial directory by scripts/build_state_courts.py --fetch id, which stops unless each district's seats match the number Idaho Code sets; a vacant seat is listed as vacant. The monthly re-read is a row in id/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "id-city-wards.json",
+        "source_url": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/BoiseCityCouncilDistricts/FeatureServer/0",
+        "note": "Boise's 6 council districts from the city's own layer on ArcGIS Online, pre-built by id/scripts/build_id_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from id/data/source/id-city-council-seats.json; the quarterly --watch row in id/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and id/scripts/build_id_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "id-city-wards.json",
+        "source_url": "https://gis.meridiancity.org/server/rest/services/Council_Districts/FeatureServer/2",
+        "note": "Meridian's 6 council districts, clipped to the city's limits, from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "id-city-wards.json",
+        "source_url": "https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37",
+        "note": "Nampa's 6 council districts from the city's own map server, read through the ArcGIS Online address its Council District Lookup uses, pre-built by the same builder into the same file.",
     },
 ]
 

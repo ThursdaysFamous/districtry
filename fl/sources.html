@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">fl-house-members.json, rebuilt weekly by CI from the House's own site (flhouse.gov): the member's name and party from the House's member list, and the Capitol office address and telephone from each member's contact page. The House links an e-mail form for each member rather than printing an address, so none is shown. A seat the House lists as vacant says so.</td>
                 <td data-label="Where it applies">Florida — statewide, all 120 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council or commission district containing the point in 24 of Florida's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0" target="_blank" rel="noopener">Each city's own map of its council or commission districts, from its ArcGIS Online organisation or its own map server (Miami-Dade County's for Miami Gardens and North Miami, Alachua County's for Gainesville), read 2026-11-29: 108 districts in Fort Lauderdale, Hollywood, Pembroke Pines, Deerfield Beach, Pompano Beach, Davie, Miami, Miami Gardens, North Miami, Boynton Beach, Lake Worth Beach, Deltona, Orlando, Ormond Beach, Daytona Beach, Gainesville, Fort Myers, Fort Pierce, Key West, Leesburg, Panama City, Sanford, Sarasota and Ocoee; fl/scripts/build_fl_city_wards.py names each layer. The link is Fort Lauderdale's.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (fl/data/app/fl-city-councils.json), written down from each city's own pages and proved against them by fl/scripts/build_fl_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The 24 cities above. Jacksonville, Tampa, Pensacola, Tamarac, North Lauderdale, Winter Garden and Bonita Springs elect by district and publish no map this app can read; cities that tie a seat to a district and elect it citywide are not drawn, and the rest elect every member at large.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1321,7 +1332,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1337,7 +1348,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 67 features, measured 2026-11-11. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Each Florida county is governed by an elected board of county commissioners, unless its charter sets up another government (Miami-Dade's commission and mayor; Duval's government is consolidated with the City of Jacksonville's), and elects officers such as a sheriff, a clerk of the circuit court, a property appraiser, a tax collector and a supervisor of elections; no list of them was read in this pass, so the card names the county only. Recorded as gap fl-county-officials.</td>
+                <td data-label="Who it names">The county's governing board, from the county's own website (Brevard's and Seminole's from their supervisor of elections' lists): five or seven commissioners in most counties (Florida Constitution, Article VIII, section 1(e)); Miami-Dade's 13 commissioners and mayor; Volusia's County Council and county chair; and Duval's government, consolidated with Jacksonville's, as the city's mayor and City Council. 62 of 67 counties are named, written down on 2026-11-28 and proved against each page on every build by fl/scripts/build_fl_county_commissioners.py; ten pages were read by hand in a browser and the card says so. Orange is withheld until its page shows the members who take office in December 2026; Baker, Broward, Dixie and Union name nobody, each card saying why. No commission district is drawn, so the card does not say which member represents the point. The county's other elected officers are not named (gap fl-county-officials).</td>
                 <td data-label="Where it applies">Florida — statewide, all 67 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1362,6 +1373,31 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Florida has no township governments, so outside a city, town or village the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Florida — statewide.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers it, in the 15 counties whose own precinct map was found (Palm Beach, Miami-Dade, Hillsborough, Broward, Pinellas, Orange, Volusia, Osceola, Leon, Alachua, St. Johns, Highlands, Putnam, Sumter and Nassau); in the other 52 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/PRECINCTS/FeatureServer/0" target="_blank" rel="noopener">Palm Beach County's precinct layer, &quot;Precincts&quot; (Precincts_2026), published by Palm Beach County GIS; 812 numbered precincts (its 813th record, numbered NP, the county's ground outside them, is not read). Last edited 2026-06-15. No licence is named; its disclaimer gives it without warranty.</a></li>
+                    <li><a href="https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Precinct_gdb/FeatureServer/0" target="_blank" rel="noopener">Miami-Dade County's precinct layer, &quot;Precinct&quot;, published by Miami-Dade County (owner MDPublisher); 757 precincts. Last edited 2025-01-14. No licence is named; the county provides it as is.</a></li>
+                    <li><a href="https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCSOE_2026_Precincts/FeatureServer/0" target="_blank" rel="noopener">Hillsborough County's precinct layer, &quot;HCSOE_2026_Precincts&quot;, published in Hillsborough County's ArcGIS Online organisation by a Supervisor of Elections account (matthew.mchugh.soe); 446 precincts. Last edited 2026-05-28. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/VoterPrecincts2026/FeatureServer/3" target="_blank" rel="noopener">Broward County's precinct layer, &quot;Broward County Voter Precincts 2026&quot;, published by Broward County GIS and overwritten on 15 June 2026 with the Supervisor of Elections' changes; 346 precincts. Last edited 2026-06-23. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/Pinellas_VotingPrecinct_view/FeatureServer/0" target="_blank" rel="noopener">Pinellas County's precinct layer, &quot;Pinellas_VotingPrecinct&quot;, published by Pinellas County eGIS from the Supervisor of Elections' 2026 precincts; 288 precincts. Last edited 2026-07-09. No licence is named; the county offers it as is.</a></li>
+                    <li><a href="https://services8.arcgis.com/KROpZDerJ9MICPIU/arcgis/rest/services/OCSOE_Precincts/FeatureServer/0" target="_blank" rel="noopener">Orange County's precinct layer, &quot;Precincts&quot; (OCSOE_Precincts), published by the Orange County Supervisor of Elections' organisation: the boundaries the county commission adopted on 2 June 2026, in use after 4 June 2026; 263 precincts. Last edited 2026-06-03. No licence is named.</a></li>
+                    <li><a href="https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_2/FeatureServer/10" target="_blank" rel="noopener">Volusia County's precinct layer, &quot;Election Precincts&quot; (Open_Data_2, layer 10), published by the County of Volusia on its own map server, each record a lettered part of a precinct; 220 precincts and parts. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/9zKHLCgIwu2HFA5O/arcgis/rest/services/Osceola_County_Voter_Precincts/FeatureServer/4" target="_blank" rel="noopener">Osceola County's precinct layer, &quot;Osceola County Voter Precincts&quot;, published by the account OsceolaGIS (organisation not public); 141 precincts. Last edited 2024-09-18. No licence is named.</a></li>
+                    <li><a href="https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/0" target="_blank" rel="noopener">Leon County's precinct layer, the Supervisor of Elections' current districts map service (SOE_DistrictsCurrent_D_WM, layer 0) on Leon County's intervector server, which dates each precinct's last change; 137 precincts. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Alachua County's precinct layer, &quot;Voting Precincts&quot;, published by the Alachua County Board of County Commissioners (owner AlachuaCountyGIS); 63 precincts. Last edited 2026-03-10. No licence is named.</a></li>
+                    <li><a href="https://services.arcgis.com/1H6r6pdNYrwylBWv/arcgis/rest/services/PRECINCT_12109/FeatureServer/0" target="_blank" rel="noopener">St. Johns County's precinct layer, &quot;PRECINCT_12109&quot;, published by the account sjcsoegis (organisation not public); 55 precincts. Last edited 2026-04-08. No licence is named.</a></li>
+                    <li><a href="https://services2.arcgis.com/xEhz4K4uxbjGXOPE/arcgis/rest/services/Voting_Precinct_(agol)/FeatureServer/3" target="_blank" rel="noopener">Highlands County's precinct layer, &quot;Voting Precinct&quot;, published by the Highlands County Board of County Commissioners (owner sa_gisadmin_HCBCC); the layer's polling-place street address field is never read; 37 precincts. Last edited 2026-08-17. No licence is named; its terms of use ask only for responsible, lawful use and give the data as is.</a></li>
+                    <li><a href="https://services1.arcgis.com/YZc1OyqL6jbIOeOv/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Putnam County's precinct layer, &quot;Voting Precincts&quot;, published by the account putnam.opendata (organisation not public), credited to the Supervisor of Elections; 37 precincts. Last edited 2026-11-12. No licence is named; its disclaimer says it is not a legal representation of boundaries.</a></li>
+                    <li><a href="https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Sumter County's precinct layer, &quot;Voting Precincts&quot;, published by Sumter County BOCC GIS; the layer's NAME field is each precinct's polling place and is not printed; 33 precincts. Last edited 2026-10-20. No licence is named; the county gives it as is.</a></li>
+                    <li><a href="https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/SOE_Precinct_Boundary/FeatureServer/19" target="_blank" rel="noopener">Nassau County's precinct layer, &quot;SOE Precinct Boundary&quot;, published by Nassau County Florida GIS from the Supervisor of Elections' and the Property Appraiser's work; 18 precincts. Last edited 2026-10-16. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Florida — 15 of the 67 counties (56.5% of the 2020 population).</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City, Town or Village</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city, town or village containing the point, or that the point is outside every one.</td>
@@ -1370,7 +1406,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 411 features for Florida, measured 2026-11-11: 267 cities, 123 towns and 21 villages, every one an active government. MOST OF FLORIDA IS IN NO CITY, TOWN OR VILLAGE (10.3% of its land, 14,353.0 of 138,974.0 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Florida's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap fl-municipal-officeholders.</td>
+                <td data-label="Who it names">In Florida's 103 cities, towns and villages of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by fl/scripts/build_fl_city_councils.py, which fails when a name is no longer on the page it cites (fl/data/app/fl-city-councils.json, 598 seats read 2026-11-28 and 2026-11-29; the pages of Davie, Delray Beach, Lauderhill, North Lauderdale, Ocala, Palm Bay, Plantation, Sunrise, Venice, Wellington and Weston refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 24 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap fl-municipal-officeholders.</td>
                 <td data-label="Where it applies">Florida — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1474,7 +1510,7 @@ table.matrix code {
       "@id": "https://districtry.com/fl/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. NO OFFICEHOLDER YET. Each Florida county is governed by an elected board of county commissioners, unless its charter sets up another government (Miami-Dade's commission and mayor; Duval's government is consolidated with the City of Jacksonville's), and elects officers such as a sheriff, a clerk of the circuit court, a property appraiser, a tax collector and a supervisor of elections; no list of them was read in this pass, so the card names the county only. Recorded as gap fl-county-officials.",
+      "description": "Which county contains the point. The county's governing board, from the county's own website (Brevard's and Seminole's from their supervisor of elections' lists): five or seven commissioners in most counties (Florida Constitution, Article VIII, section 1(e)); Miami-Dade's 13 commissioners and mayor; Volusia's County Council and county chair; and Duval's government, consolidated with Jacksonville's, as the city's mayor and City Council. 62 of 67 counties are named, written down on 2026-11-28 and proved against each page on every build by fl/scripts/build_fl_county_commissioners.py; ten pages were read by hand in a browser and the card says so. Orange is withheld until its page shows the members who take office in December 2026; Baker, Broward, Dixie and Union name nobody, each card saying why. No commission district is drawn, so the card does not say which member represents the point. The county's other elected officers are not named (gap fl-county-officials).",
       "url": "https://districtry.com/fl/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/fl/sources.html#catalog"
@@ -1581,10 +1617,102 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/fl/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers it, in the 15 counties whose own precinct map was found (Palm Beach, Miami-Dade, Hillsborough, Broward, Pinellas, Orange, Volusia, Osceola, Leon, Alachua, St. Johns, Highlands, Putnam, Sumter and Nassau); in the other 52 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/fl/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/fl/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Palm Beach County's precinct layer, \"Precincts\" (Precincts_2026), published by Palm Beach County GIS; 812 numbered precincts (its 813th record, numbered NP, the county's ground outside them, is not read). Last edited 2026-06-15. No licence is named; its disclaimer gives it without warranty.",
+          "url": "https://services1.arcgis.com/ZWOoUZbtaYePLlPw/arcgis/rest/services/PRECINCTS/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Miami-Dade County's precinct layer, \"Precinct\", published by Miami-Dade County (owner MDPublisher); 757 precincts. Last edited 2025-01-14. No licence is named; the county provides it as is.",
+          "url": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/Precinct_gdb/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hillsborough County's precinct layer, \"HCSOE_2026_Precincts\", published in Hillsborough County's ArcGIS Online organisation by a Supervisor of Elections account (matthew.mchugh.soe); 446 precincts. Last edited 2026-05-28. No licence is named.",
+          "url": "https://services.arcgis.com/apTfC6SUmnNfnxuF/arcgis/rest/services/HCSOE_2026_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Broward County's precinct layer, \"Broward County Voter Precincts 2026\", published by Broward County GIS and overwritten on 15 June 2026 with the Supervisor of Elections' changes; 346 precincts. Last edited 2026-06-23. No licence is named.",
+          "url": "https://services.arcgis.com/JMAJrTsHNLrSsWf5/arcgis/rest/services/VoterPrecincts2026/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pinellas County's precinct layer, \"Pinellas_VotingPrecinct\", published by Pinellas County eGIS from the Supervisor of Elections' 2026 precincts; 288 precincts. Last edited 2026-07-09. No licence is named; the county offers it as is.",
+          "url": "https://services.arcgis.com/f5HgUpxURgEzTccH/arcgis/rest/services/Pinellas_VotingPrecinct_view/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Orange County's precinct layer, \"Precincts\" (OCSOE_Precincts), published by the Orange County Supervisor of Elections' organisation: the boundaries the county commission adopted on 2 June 2026, in use after 4 June 2026; 263 precincts. Last edited 2026-06-03. No licence is named.",
+          "url": "https://services8.arcgis.com/KROpZDerJ9MICPIU/arcgis/rest/services/OCSOE_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Volusia County's precinct layer, \"Election Precincts\" (Open_Data_2, layer 10), published by the County of Volusia on its own map server, each record a lettered part of a precinct; 220 precincts and parts. No licence is named.",
+          "url": "https://maps5.vcgov.org/arcgis/rest/services/Open_Data/Open_Data_2/FeatureServer/10"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Osceola County's precinct layer, \"Osceola County Voter Precincts\", published by the account OsceolaGIS (organisation not public); 141 precincts. Last edited 2024-09-18. No licence is named.",
+          "url": "https://services6.arcgis.com/9zKHLCgIwu2HFA5O/arcgis/rest/services/Osceola_County_Voter_Precincts/FeatureServer/4"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Leon County's precinct layer, the Supervisor of Elections' current districts map service (SOE_DistrictsCurrent_D_WM, layer 0) on Leon County's intervector server, which dates each precinct's last change; 137 precincts. No licence is named.",
+          "url": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Alachua County's precinct layer, \"Voting Precincts\", published by the Alachua County Board of County Commissioners (owner AlachuaCountyGIS); 63 precincts. Last edited 2026-03-10. No licence is named.",
+          "url": "https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "St. Johns County's precinct layer, \"PRECINCT_12109\", published by the account sjcsoegis (organisation not public); 55 precincts. Last edited 2026-04-08. No licence is named.",
+          "url": "https://services.arcgis.com/1H6r6pdNYrwylBWv/arcgis/rest/services/PRECINCT_12109/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Highlands County's precinct layer, \"Voting Precinct\", published by the Highlands County Board of County Commissioners (owner sa_gisadmin_HCBCC); the layer's polling-place street address field is never read; 37 precincts. Last edited 2026-08-17. No licence is named; its terms of use ask only for responsible, lawful use and give the data as is.",
+          "url": "https://services2.arcgis.com/xEhz4K4uxbjGXOPE/arcgis/rest/services/Voting_Precinct_(agol)/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Putnam County's precinct layer, \"Voting Precincts\", published by the account putnam.opendata (organisation not public), credited to the Supervisor of Elections; 37 precincts. Last edited 2026-11-12. No licence is named; its disclaimer says it is not a legal representation of boundaries.",
+          "url": "https://services1.arcgis.com/YZc1OyqL6jbIOeOv/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Sumter County's precinct layer, \"Voting Precincts\", published by Sumter County BOCC GIS; the layer's NAME field is each precinct's polling place and is not printed; 33 precincts. Last edited 2026-10-20. No licence is named; the county gives it as is.",
+          "url": "https://services8.arcgis.com/FTrtUCmxaVKdPC5e/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Nassau County's precinct layer, \"SOE Precinct Boundary\", published by Nassau County Florida GIS from the Supervisor of Elections' and the Property Appraiser's work; 18 precincts. Last edited 2026-10-16. No licence is named.",
+          "url": "https://services5.arcgis.com/F73IhFZbCCYUexxB/arcgis/rest/services/SOE_Precinct_Boundary/FeatureServer/19"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Florida — 15 of the 67 counties (56.5% of the 2020 population)"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/fl/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City, Town or Village",
-      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Florida's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap fl-municipal-officeholders.",
+      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. In Florida's 103 cities, towns and villages of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by fl/scripts/build_fl_city_councils.py, which fails when a name is no longer on the page it cites (fl/data/app/fl-city-councils.json, 598 seats read 2026-11-28 and 2026-11-29; the pages of Davie, Delray Beach, Lauderhill, North Lauderdale, Ocala, Palm Bay, Plantation, Sunrise, Venice, Wellington and Weston refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 24 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap fl-municipal-officeholders.",
       "url": "https://districtry.com/fl/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/fl/sources.html#catalog"
@@ -1599,6 +1727,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Florida — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/fl/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council or commission district containing the point in 24 of Florida's cities of 25,000 or more whose districts elect their own members, and the member its voters elect. The member each district elects, from the same roster the City card reads (fl/data/app/fl-city-councils.json), written down from each city's own pages and proved against them by fl/scripts/build_fl_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/fl/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/fl/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Each city's own map of its council or commission districts, from its ArcGIS Online organisation or its own map server (Miami-Dade County's for Miami Gardens and North Miami, Alachua County's for Gainesville), read 2026-11-29: 108 districts in Fort Lauderdale, Hollywood, Pembroke Pines, Deerfield Beach, Pompano Beach, Davie, Miami, Miami Gardens, North Miami, Boynton Beach, Lake Worth Beach, Deltona, Orlando, Ormond Beach, Daytona Beach, Gainesville, Fort Myers, Fort Pierce, Key West, Leesburg, Panama City, Sanford, Sarasota and Ocoee; fl/scripts/build_fl_city_wards.py names each layer. The link is Fort Lauderdale's.",
+          "url": "https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The 24 cities above. Jacksonville, Tampa, Pensacola, Tamarac, North Lauderdale, Winter Garden and Bonita Springs elect by district and publish no map this app can read; cities that tie a seat to a district and elect it citywide are not drawn, and the rest elect every member at large"
       }
     },
     {

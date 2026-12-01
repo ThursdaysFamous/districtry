@@ -97,8 +97,8 @@ EXPECT_LAYER_IDS = [
     "us-house", "county", "az-senate", "az-house",
     "school-district-secondary", "school-district-unified",
     "school-district-elementary", "zip-code", "county-subdivision",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -109,6 +109,8 @@ GEOMETRY_FILES = {
     "az-legislative-districts.json": (30, 30),  # The 30 Arizona legislative districts, TIGERweb layer 1 (identical to layer 2), the 2022 plan. Both the Senate and the House layers read this one file, because Arizona elects both chambers from the same districts.
     "zip-index.json": (415, 415),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (28, 28),  # Arizona's tribal land (scripts/build_tribal_areas.py) — 21 reservations and 7 pieces of off-reservation trust land, held by 21 nations, five of the reservations drawn whole across the state line, simplified by Douglas-Peucker at 3 m and held to a 25 m ceiling. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
+    "az-city-wards.json": (38, 38),  # The council districts of six cities (38 in all), pre-built by az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py from Maricopa County Elections' map of city council districts (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "az-precincts.json": (1508, 1508),  # The precincts of 10 Arizona counties, pre-built by az/scripts/build_az_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 57 km2 in all, because the counties' maps reach past their lines and over the state line; 85 overlaps inside a county resolved and 81 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 1,508 count). 5.2 MB, 1.41 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -119,6 +121,8 @@ ROSTER_FILES = {
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "tribal-councils.json": 13,  # The councils of the nations whose own page names the whole of it, keyed by the Census AIANNH code of each piece of land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "statewide-officials.json": 5,  # The officers Arizona elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from az/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
+    "az-county-supervisors.json": 15,  # Each county's board of supervisors, keyed by county GEOID: the supervisors of 13 counties and why Greenlee and La Paz name nobody, written down from each county's own website on 2026-11-28 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and built by az/scripts/build_az_county_supervisors.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "az-city-councils.json": 31,  # The mayor and council of each of Arizona's thirty-one cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by az/scripts/build_az_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the nine hand-read cities by az/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at
@@ -728,14 +732,13 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     same shape, closed this after seven counties sat greyed out for two days
     with every gate in the repo green; Iowa carried the identical hole.
 
-    ONE COMPARAND, THE COUNTY GEOMETRY. This instance ships no county roster
-    yet (gap az-county-officials), so state-counties.json, which draws the 15
-    counties, is the only file enumerating the counties its cards answer for,
-    the shape the instances without a county roster have always used. The
-    ring and the geometry must name the same counties: the wash may not grey
-    out a county whose card answers, and may not promise one the app cannot
-    draw. When a county roster ships, hold the ring to it as well, the way
-    Iowa and West Virginia do.
+    TWO COMPARANDS. state-counties.json draws the 15 counties, and since
+    2026-11-28 az-county-supervisors.json carries a record for each one (its
+    board, or why it names nobody). The ring, the geometry and the roster must
+    name the same counties: the wash may not grey out a county whose card
+    answers, may not promise one the app cannot draw, and no county card may
+    find no record, the way Iowa, West Virginia, Ohio, Pennsylvania and Florida
+    are held.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
@@ -780,6 +783,17 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
              "draw: %s. Either the county layer stopped resolving (rebuild it) or "
              "the county was added to the ring too early."
              % ("ies are" if len(promised) > 1 else "y is", ", ".join(promised)))
+
+    roster_path = os.path.join(app_dir, "az-county-supervisors.json")
+    if not os.path.exists(roster_path):
+        fail("az-county-supervisors.json not found — the County card reads it")
+        return 0
+    with open(roster_path, encoding="utf-8") as f:
+        roster = {k[-3:] for k in json.load(f) if len(k) == 5 and k.startswith("04")}
+    if roster != drawn:
+        fail("az-county-supervisors.json and state-counties.json name different "
+             "counties: no record for %s, a record for no drawn county %s"
+             % (sorted(drawn - roster) or "none", sorted(roster - drawn) or "none"))
 
     return len(in_ring)
 

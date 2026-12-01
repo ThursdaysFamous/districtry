@@ -848,7 +848,7 @@ try {
         name: "a council elected partly by district names each seat and who elects it",
         layer: "municipality", service: PLACES,
         props: { GEOID: "4659020", NAME: "Sioux Falls city", BASENAME: "Sioux Falls", STATE: "46", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Christine Erickson/, /Council, Central District/, /elected by Central District/, /Council, At large/,
+        want: [/Christine Erickson/, /Council, Central District/, /elected by the Central District/, /Council, At large/,
           /How the seats are elected/, /Read on [A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2}\./, /Which district this point is in/,
           /The City Council District layer draws Sioux Falls's districts/],
         reject: [/Not named here/, /read once by hand/, /does not draw/]
@@ -1325,12 +1325,12 @@ try {
   //     place named.
   for (const c of [
     { name: "Sioux Falls's Southwest District", point: "43.49523,-96.78528",
-      want: [/Southwest District/, /Sioux Falls City Council/, /Ryan Spellerberg/, /elected by Southwest District/,
+      want: [/Southwest District/, /Sioux Falls City Council/, /Ryan Spellerberg/, /elected by the Southwest District/,
         /Elected by the whole city/, /the City of Sioux Falls's own map/, /within 4 metres/],
       reject: [/Christine Erickson/, /Zak Okuwe/, /Miranda Basye/] },
     { name: "Aberdeen's Southwest District", point: "45.45131,-98.49395",
       want: [/Southwest District/, /Aberdeen City Council/, /Alan Johnson/, /Talmage Ekanger/,
-        /elected by Southwest District/, /the City of Aberdeen's map of its council districts/],
+        /elected by the Southwest District/, /the City of Aberdeen's map of its council districts/],
       reject: [/Travis Schaunaman/, /Rob Ronayne/] },
     { name: "Rapid City, whose wards are not drawn", point: "44.07107,-103.21792",
       want: [/not in a council (?:ward or district|ward|district) this map draws/, /Rapid City's wards are not drawn yet/],

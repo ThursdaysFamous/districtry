@@ -97,6 +97,72 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/3",
+        "note": "The Mobile County Commission's layer of the county's voting districts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/2026_Precincts/FeatureServer/0",
+        "note": "The City of Madison's layer of Madison County's 2026 precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL05_Precincts_gdb_02122026/FeatureServer/0",
+        "note": "Baldwin County's precincts as published by Keet Consulting Services, the private firm that keeps the county's voter address files, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services7.arcgis.com/rlLdOn8r3xxx5WJs/arcgis/rest/services/VoterPrecinct2023/FeatureServer/0",
+        "note": "Shelby County's layer of its 2026 voter precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/Voting_Precincts/FeatureServer/1",
+        "note": "The Lee County Commission's layer of the county's voting precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/Houston_otherlayers_gdb/FeatureServer/9",
+        "note": "Houston County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/lauderdale_precinct_parts_gdb/FeatureServer/0",
+        "note": "Lauderdale County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Voting_Locations___Precincts/FeatureServer/1",
+        "note": "Elmore County's layer of its voting precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL57_VAM_Layers_gdb/FeatureServer/7",
+        "note": "Russell County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/7",
+        "note": "Dale County's precincts as published by Keet Consulting Services, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "al-precincts.json",
+        "source_url": "https://services7.arcgis.com/HugTCvhyQ1Yngrdc/arcgis/rest/services/Pike_County_AL_Precincts_Oct_2023/FeatureServer/121",
+        "note": "The Pike County Communications District's layer of the county's precincts, one of the 11 county layers al/scripts/build_al_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in al/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/4",
@@ -162,6 +228,90 @@ PROVENANCE = [
         "app_file": "al-district-judges.json",
         "source_url": "https://www.alacourt.gov/JudicialCircuits.aspx",
         "note": "The circuit judges of each circuit, read from its counties' circuit court sites by scripts/build_state_courts.py --fetch al, which stops if a circuit's sites name more judges than Code of Alabama 12-17-20 sets. The monthly re-read is a row in al/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://gisweb.birminghamal.gov/arcgis/rest/services/CityCouncil/CouncilDistricts/MapServer/0",
+        "note": "Birmingham's 9 council districts from the city's own map server, pre-built by al/scripts/build_al_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from al/data/source/al-city-council-seats.json; the quarterly --watch row in al/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and al/scripts/build_al_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://gis.montgomeryal.gov/server/rest/services/SDE_City_Council/MapServer/0",
+        "note": "Montgomery's 9 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services3.arcgis.com/AcvBA1fcgucsFQvO/arcgis/rest/services/COUNCIL_DISTRICTS_ADOPTED_OCT23_PENDING_2025_ELECTION_view/FeatureServer/0",
+        "note": "Mobile's 7 council districts, adopted in October 2023, from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://ocean.auburnalabama.org/arcgis/rest/services/Civic/VotingWards/MapServer/13",
+        "note": "Auburn's 8 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services1.arcgis.com/DADyRNMb7tdzKmmq/arcgis/rest/services/Tuscaloosa_Administrative_Areas/FeatureServer/0",
+        "note": "Tuscaloosa's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0",
+        "note": "Dothan's 6 commission districts from the city's own layer on ArcGIS Online, which also names the six commissioners, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://madmaps1.madisonal.gov/server/rest/services/DV_VotingBaseMapPro1_MIL1/MapServer/12",
+        "note": "Madison's 7 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services1.arcgis.com/fWUhmUATXl9W5CJW/arcgis/rest/services/Prattville_City_Council_Districts_2025/FeatureServer/30",
+        "note": "Prattville's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services5.arcgis.com/Z1v85DZS9DpIp2Y6/arcgis/rest/services/VotingWards_Current_VIEW/FeatureServer/30",
+        "note": "Alabaster's 7 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services2.arcgis.com/3u10F1chkeawsUZY/arcgis/rest/services/NportCouncilDist2024/FeatureServer/0",
+        "note": "Northport's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://explore.opelika-al.gov/server/rest/services/Opelika_Basemap_Future/MapServer/22",
+        "note": "Opelika's 5 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services7.arcgis.com/7c7D9V3dsU3qPDB8/arcgis/rest/services/Council_Districts_Current_view/FeatureServer/1",
+        "note": "Daphne's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services8.arcgis.com/aC6pR154SayQRkkS/arcgis/rest/services/New_Council_Wards/FeatureServer/0",
+        "note": "Homewood's 4 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "al-city-wards.json",
+        "source_url": "https://services3.arcgis.com/SDcIl6cLonwsLfu4/arcgis/rest/services/Voting_Districts2/FeatureServer/0",
+        "note": "Bessemer's 7 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
 ]
 

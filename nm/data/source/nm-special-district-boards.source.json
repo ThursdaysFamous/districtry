@@ -1,0 +1,927 @@
+{
+ "record": {
+  "elections": [
+   {
+    "year": "2023",
+    "eid": 2858,
+    "recountEid": 2860,
+    "name": "2023 Regular Local Election",
+    "date": "2023-11-07",
+    "rows": 59,
+    "recountRows": 0,
+    "sha256": "c4fe9070a0aa4e1ceac8277593d8aaf45dd29fb15d57d2733a0ed3e3b1e65d82"
+   },
+   {
+    "year": "2025",
+    "eid": 2897,
+    "recountEid": 2899,
+    "name": "2025 Regular Local Election",
+    "date": "2025-11-04",
+    "rows": 50,
+    "recountRows": 0,
+    "sha256": "1c940eb24ce2bc967063a5b038f78b85c9d81af78c67da5e0feac6d2b33c3249"
+   }
+  ],
+  "read": "2026-11-30",
+  "boards": 31,
+  "named": 24,
+  "members": 62,
+  "shipped_sha256": "7b042718a418014176162b301e0bc349fd3468ca60469082273fcd88876ff6d6"
+ },
+ "elections": [
+  {
+   "year": "2023",
+   "eid": 2858,
+   "recountEid": 2860,
+   "name": "2023 Regular Local Election",
+   "date": "2023-11-07",
+   "sha256": "c4fe9070a0aa4e1ceac8277593d8aaf45dd29fb15d57d2733a0ed3e3b1e65d82",
+   "rows": [
+    {
+     "race": "9074",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "RONALD A ABRAMSHE",
+     "votes": 3194
+    },
+    {
+     "race": "9074",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "MICHAEL VIDAL",
+     "votes": 3653
+    },
+    {
+     "race": "9074",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "ROBERT JOSEPH MARTINEZ",
+     "votes": 3060
+    },
+    {
+     "race": "9074",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "MARIA ISABEL MARQUEZ",
+     "votes": 4007
+    },
+    {
+     "race": "8819",
+     "title": "Flood Control Director",
+     "area": "RIO SAN JOSE FLOOD CONTROL DISTRICT BOARD",
+     "votefor": 2,
+     "candidate": "REX L ROBINSON",
+     "votes": 500
+    },
+    {
+     "race": "8819",
+     "title": "Flood Control Director",
+     "area": "RIO SAN JOSE FLOOD CONTROL DISTRICT BOARD",
+     "votefor": 2,
+     "candidate": "ROY R JONES",
+     "votes": 753
+    },
+    {
+     "race": "8819",
+     "title": "Flood Control Director",
+     "area": "RIO SAN JOSE FLOOD CONTROL DISTRICT BOARD",
+     "votefor": 2,
+     "candidate": "DAN E CUNNINGHAM",
+     "votes": 440
+    },
+    {
+     "race": "8891",
+     "title": "DIRECTOR",
+     "area": "AMAFCA DISTRICT 5",
+     "votefor": 1,
+     "candidate": "BRUCE M THOMSON",
+     "votes": 11825
+    },
+    {
+     "race": "9220",
+     "title": "Hospital Board Member At Large",
+     "area": "JAL SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "W STEPHEN ALDRIDGE",
+     "votes": 192
+    },
+    {
+     "race": "9220",
+     "title": "Hospital Board Member At Large",
+     "area": "JAL SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "REBECCA D JAMISON",
+     "votes": 245
+    },
+    {
+     "race": "9220",
+     "title": "Hospital Board Member At Large",
+     "area": "JAL SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "JIMMIE L ELLISON",
+     "votes": 192
+    },
+    {
+     "race": "9221",
+     "title": "Hospital Board Member At Large",
+     "area": "EUNICE SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "BRIGITTE GAYLE GARDNER AGUILAR",
+     "votes": 237
+    },
+    {
+     "race": "9221",
+     "title": "Hospital Board Member At Large",
+     "area": "EUNICE SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "NICOLE ACOSTA",
+     "votes": 218
+    },
+    {
+     "race": "9221",
+     "title": "Hospital Board Member At Large",
+     "area": "EUNICE SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "ERICA ANN JONES",
+     "votes": 134
+    },
+    {
+     "race": "9221",
+     "title": "Hospital Board Member At Large",
+     "area": "EUNICE SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "SHAWNA L LUSTER",
+     "votes": 173
+    },
+    {
+     "race": "9221",
+     "title": "Hospital Board Member At Large",
+     "area": "EUNICE SPECIAL HOSPITAL DISTRICT",
+     "votefor": 3,
+     "candidate": "DENNIS MONROE TEETERS",
+     "votes": 148
+    },
+    {
+     "race": "8838",
+     "title": "Hospital Board Member At Large",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 3",
+     "votefor": 2,
+     "candidate": "STEVEN M BRIGGS",
+     "votes": 180
+    },
+    {
+     "race": "8838",
+     "title": "Hospital Board Member At Large",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 3",
+     "votefor": 2,
+     "candidate": "LOUISE L PORTILLOS",
+     "votes": 185
+    },
+    {
+     "race": "8840",
+     "title": "Hospital Board Member At Large",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 4",
+     "votefor": 1,
+     "candidate": "FREDERICK A MARTINEZ",
+     "votes": 64
+    },
+    {
+     "race": "9386",
+     "title": "Hospital Board Member 1",
+     "area": "NOR LEA HOSPITAL 1",
+     "votefor": 1,
+     "candidate": "AGUSTIN DORADO",
+     "votes": 339
+    },
+    {
+     "race": "9354",
+     "title": "Hospital Board Member 1",
+     "area": "ARTESIA HOSPITAL DISTRICT 1",
+     "votefor": 1,
+     "candidate": "LACEY BREIGHANNE ARCHULETA",
+     "votes": 135
+    },
+    {
+     "race": "9365",
+     "title": "Hospital Board Member 2",
+     "area": "ARTESIA HOSPITAL DISTRICT 2",
+     "votefor": 1,
+     "candidate": "JARROD L MOREAU",
+     "votes": 123
+    },
+    {
+     "race": "9335",
+     "title": "Hospital Board Member 2",
+     "area": "NOR LEA HOSPITAL 2",
+     "votefor": 1,
+     "candidate": "ROSINA A INSILAN",
+     "votes": 85
+    },
+    {
+     "race": "9377",
+     "title": "Hospital Board Member 3",
+     "area": "ARTESIA HOSPITAL DISTRICT 3",
+     "votefor": 1,
+     "candidate": "PERRY W CONNER",
+     "votes": 222
+    },
+    {
+     "race": "9279",
+     "title": "Water and Sanitation Director At Large",
+     "area": "ANTHONY WATER & SANITATION BOARD",
+     "votefor": 1,
+     "candidate": "RON E GILLETT",
+     "votes": 520
+    },
+    {
+     "race": "9203",
+     "title": "Water and Sanitation Director At Large",
+     "area": "ALPINE VILLAGE WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "CHERYL D KNOBEL",
+     "votes": 7
+    },
+    {
+     "race": "9203",
+     "title": "Water and Sanitation Director At Large",
+     "area": "ALPINE VILLAGE WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "MICHAEL M BUECHTER",
+     "votes": 9
+    },
+    {
+     "race": "9224",
+     "title": "Water and Sanitation Director At Large",
+     "area": "SUN VALLEY WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "CHARLES E BRITTEN",
+     "votes": 17
+    },
+    {
+     "race": "9224",
+     "title": "Water and Sanitation Director At Large",
+     "area": "SUN VALLEY WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "JIMMY LEE DEARING",
+     "votes": 22
+    },
+    {
+     "race": "9199",
+     "title": "Water and Sanitation Director At Large",
+     "area": "ALTO LAKES WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "DANIEL B KNORR",
+     "votes": 119
+    },
+    {
+     "race": "9199",
+     "title": "Water and Sanitation Director At Large",
+     "area": "ALTO LAKES WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "KENNETH L MEUNIER",
+     "votes": 101
+    },
+    {
+     "race": "9265",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL VALLE DE LOS RANCHOS WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "NORMAN P VIGIL",
+     "votes": 298
+    },
+    {
+     "race": "9265",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL VALLE DE LOS RANCHOS WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES P MAESTAS",
+     "votes": 302
+    },
+    {
+     "race": "9265",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL VALLE DE LOS RANCHOS WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "ANDREW D CHAVEZ",
+     "votes": 402
+    },
+    {
+     "race": "9266",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL PRADO WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "ANTONIO R APODACA",
+     "votes": 46
+    },
+    {
+     "race": "9266",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL PRADO WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "TRUDY SUFRIN ABRAMS",
+     "votes": 20
+    },
+    {
+     "race": "9266",
+     "title": "Water and Sanitation Director At Large",
+     "area": "EL PRADO WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "JOHN S PAINTER",
+     "votes": 46
+    },
+    {
+     "race": "9037",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "MARK R HARDING",
+     "votes": 27
+    },
+    {
+     "race": "9037",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "JESS RADLE",
+     "votes": 29
+    },
+    {
+     "race": "9037",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "PAUL DAVID HAGEMANN",
+     "votes": 39
+    },
+    {
+     "race": "9091",
+     "title": "Water and Sanitation Director",
+     "area": "EL DORADO AREA WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID W BURLING",
+     "votes": 994
+    },
+    {
+     "race": "9091",
+     "title": "Water and Sanitation Director",
+     "area": "EL DORADO AREA WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID W YARD",
+     "votes": 1103
+    },
+    {
+     "race": "9091",
+     "title": "Water and Sanitation Director",
+     "area": "EL DORADO AREA WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "JOHN CALZADA",
+     "votes": 953
+    },
+    {
+     "race": "9158",
+     "title": "Water and Sanitation Director At Large",
+     "area": "PEÑA BLANCA WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "JOHN W GURULE",
+     "votes": 47
+    },
+    {
+     "race": "8818",
+     "title": "Water and Sanitation Director At Large",
+     "area": "BLUEWATER WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "DANA ELIZABETH MC NEILL",
+     "votes": 38
+    },
+    {
+     "race": "8818",
+     "title": "Water and Sanitation Director At Large",
+     "area": "BLUEWATER WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "PAUL L SPENCER",
+     "votes": 43
+    },
+    {
+     "race": "9303",
+     "title": "Watershed Treasurer At Large",
+     "area": "LA UNION WATERSHED BOARD TREASURER",
+     "votefor": 1,
+     "candidate": "VERONICA VILLALOBOS",
+     "votes": 36
+    },
+    {
+     "race": "9060",
+     "title": "Watershed Supervisor At Large",
+     "area": "UPPER GILA VALLEY WATERSHED BOARD",
+     "votefor": 3,
+     "candidate": "DESTRE D SHELLEY",
+     "votes": 37
+    },
+    {
+     "race": "9060",
+     "title": "Watershed Supervisor At Large",
+     "area": "UPPER GILA VALLEY WATERSHED BOARD",
+     "votefor": 3,
+     "candidate": "GARRET A ALLSUP",
+     "votes": 42
+    },
+    {
+     "race": "9060",
+     "title": "Watershed Supervisor At Large",
+     "area": "UPPER GILA VALLEY WATERSHED BOARD",
+     "votefor": 3,
+     "candidate": "NEIL MICHAEL KASPAR",
+     "votes": 30
+    },
+    {
+     "race": "9008",
+     "title": "Watershed Supervisor At Large",
+     "area": "UPPER RIO GRANDE WATERSHED BOARD",
+     "votefor": 3,
+     "candidate": "JOE A ROMERO",
+     "votes": 869
+    },
+    {
+     "race": "8992",
+     "title": "Watershed Supervisor At Large",
+     "area": "COTTONWOOD WALNUT CREEK WATERSHED BOARD",
+     "votefor": 3,
+     "candidate": "JAMES H JOHNSON",
+     "votes": 145
+    },
+    {
+     "race": "8993",
+     "title": "Watershed Supervisor At Large",
+     "area": "HACKBERRY WATERSHED BOARD",
+     "votefor": 5,
+     "candidate": "MICHAEL ANTHONY CLICK",
+     "votes": 65
+    },
+    {
+     "race": "8993",
+     "title": "Watershed Supervisor At Large",
+     "area": "HACKBERRY WATERSHED BOARD",
+     "votefor": 5,
+     "candidate": "THOMAS L GARNER",
+     "votes": 68
+    },
+    {
+     "race": "8993",
+     "title": "Watershed Supervisor At Large",
+     "area": "HACKBERRY WATERSHED BOARD",
+     "votefor": 5,
+     "candidate": "WOODS E HOUGHTON",
+     "votes": 131
+    },
+    {
+     "race": "8993",
+     "title": "Watershed Supervisor At Large",
+     "area": "HACKBERRY WATERSHED BOARD",
+     "votefor": 5,
+     "candidate": "HEATH EUGENE WILLINGHAM",
+     "votes": 61
+    },
+    {
+     "race": "8993",
+     "title": "Watershed Supervisor At Large",
+     "area": "HACKBERRY WATERSHED BOARD",
+     "votefor": 5,
+     "candidate": "RICHARD G WEST",
+     "votes": 84
+    },
+    {
+     "race": "9293",
+     "title": "Public Water Works Authority Director",
+     "area": "LOWER RIO GRANDE PUBLIC WATER WORKS AUTHORITY 2",
+     "votefor": 1,
+     "candidate": "ENRIQUE ANCHONDO FRANCO (write in)",
+     "votes": 2
+    },
+    {
+     "race": "9294",
+     "title": "Public Water Works Authority Director",
+     "area": "LOWER RIO GRANDE PUBLIC WATER WORKS AUTHORITY 6",
+     "votefor": 1,
+     "candidate": "GLORY JUAREZ",
+     "votes": 153
+    }
+   ],
+   "recount": []
+  },
+  {
+   "year": "2025",
+   "eid": 2897,
+   "recountEid": 2899,
+   "name": "2025 Regular Local Election",
+   "date": "2025-11-04",
+   "sha256": "1c940eb24ce2bc967063a5b038f78b85c9d81af78c67da5e0feac6d2b33c3249",
+   "rows": [
+    {
+     "race": "10474",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "EDWARD L PAULSGROVE",
+     "votes": 8988
+    },
+    {
+     "race": "10474",
+     "title": "Flood Control Director",
+     "area": "SSCAFCA",
+     "votefor": 2,
+     "candidate": "RONALD A ABRAMSHE",
+     "votes": 7886
+    },
+    {
+     "race": "10502",
+     "title": "DISTRICT 3 DIRECTOR",
+     "area": "ALBUQUERQUE METROPOLITAN ARROYO FLOOD CONTROL AUTHORITY DIRECTOR DISTRICT 3",
+     "votefor": 1,
+     "candidate": "TIM EICHENBERG",
+     "votes": 24475
+    },
+    {
+     "race": "10503",
+     "title": "DISTRICT 4 DIRECTOR",
+     "area": "ALBUQUERQUE METROPOLITAN ARROYO FLOOD CONTROL AUTHORITY DIRECTOR DISTRICT 4",
+     "votefor": 1,
+     "candidate": "RONALD R BOHANNAN",
+     "votes": 17238
+    },
+    {
+     "race": "10503",
+     "title": "DISTRICT 4 DIRECTOR",
+     "area": "ALBUQUERQUE METROPOLITAN ARROYO FLOOD CONTROL AUTHORITY DIRECTOR DISTRICT 4",
+     "votefor": 1,
+     "candidate": "SANTOSH B MODY",
+     "votes": 6138
+    },
+    {
+     "race": "10598",
+     "title": "Hospital Board Member",
+     "area": "JAL HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "CHRISTINE ANNE LITTLE",
+     "votes": 163
+    },
+    {
+     "race": "10598",
+     "title": "Hospital Board Member",
+     "area": "JAL HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "JULIA E WATSON",
+     "votes": 42
+    },
+    {
+     "race": "10598",
+     "title": "Hospital Board Member",
+     "area": "JAL HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "BRIDGOT DENISE FULFER",
+     "votes": 178
+    },
+    {
+     "race": "10598",
+     "title": "Hospital Board Member",
+     "area": "JAL HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "KAYTLINNE DANIELLE SERNA",
+     "votes": 62
+    },
+    {
+     "race": "10598",
+     "title": "Hospital Board Member",
+     "area": "JAL HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "JOHNNY M OWEN II",
+     "votes": 262
+    },
+    {
+     "race": "10599",
+     "title": "Hospital Board Member",
+     "area": "EUNICE HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "ELIZABETH JACQUELINE BOONE",
+     "votes": 215
+    },
+    {
+     "race": "10599",
+     "title": "Hospital Board Member",
+     "area": "EUNICE HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "KYSHA ROCKELL MCBEE",
+     "votes": 234
+    },
+    {
+     "race": "10599",
+     "title": "Hospital Board Member",
+     "area": "EUNICE HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "CARI NICOLE COY",
+     "votes": 248
+    },
+    {
+     "race": "10599",
+     "title": "Hospital Board Member",
+     "area": "EUNICE HOSPITAL DISTRICT",
+     "votefor": 2,
+     "candidate": "RICHARD EUGENE FREDERICK JR",
+     "votes": 81
+    },
+    {
+     "race": "10257",
+     "title": "Hospital Board Member 1",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 1",
+     "votefor": 1,
+     "candidate": "KAYCEE M SANDOVAL",
+     "votes": 318
+    },
+    {
+     "race": "10258",
+     "title": "Hospital Board Member 2",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 2",
+     "votefor": 1,
+     "candidate": "DEBRA CHRIS CAMPBELL",
+     "votes": 211
+    },
+    {
+     "race": "10258",
+     "title": "Hospital Board Member 2",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 2",
+     "votefor": 1,
+     "candidate": "ERIN LYNN SCHUSTER-TAWNEY",
+     "votes": 115
+    },
+    {
+     "race": "10259",
+     "title": "Hospital Board Member 3",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 3",
+     "votefor": 1,
+     "candidate": "BOE CHARLES LOPEZ",
+     "votes": 318
+    },
+    {
+     "race": "10259",
+     "title": "Hospital Board Member 3",
+     "area": "SOUTH CENTRAL COLFAX COUNTY- DISTRICT 3",
+     "votefor": 1,
+     "candidate": "JOHNNY L CHAVEZ",
+     "votes": 112
+    },
+    {
+     "race": "10444",
+     "title": "Hospital Board Member 3",
+     "area": "NOR LEA HOSPITAL 3",
+     "votefor": 1,
+     "candidate": "ROBERT DELACRUZ",
+     "votes": 256
+    },
+    {
+     "race": "10445",
+     "title": "Hospital Board Member 4",
+     "area": "NOR LEA HOSPITAL 4",
+     "votefor": 1,
+     "candidate": "MANUEL QUIROZ JR",
+     "votes": 324
+    },
+    {
+     "race": "10210",
+     "title": "Hospital Board Member 4",
+     "area": "ARTESIA HOSPITAL DISTRICT 4",
+     "votefor": 1,
+     "candidate": "DANIEL K PARKER",
+     "votes": 589
+    },
+    {
+     "race": "10211",
+     "title": "Hospital Board Member 5",
+     "area": "ARTESIA HOSPITAL DISTRICT 5",
+     "votefor": 1,
+     "candidate": "PERRY D WILLIAMS",
+     "votes": 145
+    },
+    {
+     "race": "10211",
+     "title": "Hospital Board Member 5",
+     "area": "ARTESIA HOSPITAL DISTRICT 5",
+     "votefor": 1,
+     "candidate": "KAREN R WALDRIP",
+     "votes": 368
+    },
+    {
+     "race": "10211",
+     "title": "Hospital Board Member 5",
+     "area": "ARTESIA HOSPITAL DISTRICT 5",
+     "votefor": 1,
+     "candidate": "DAVID H ROMINE",
+     "votes": 69
+    },
+    {
+     "race": "10446",
+     "title": "Hospital Board Member 5",
+     "area": "NOR LEA HOSPITAL 5",
+     "votefor": 1,
+     "candidate": "JULIA ANN MYERS",
+     "votes": 178
+    },
+    {
+     "race": "10476",
+     "title": "Water and Sanitation Director",
+     "area": "PEÑA BLANCA WATER & SANITATION BOARD",
+     "votefor": 1,
+     "candidate": "AMANDA MARES",
+     "votes": 89
+    },
+    {
+     "race": "10520",
+     "title": "Water and Sanitation Director",
+     "area": "ALPINE VILLAGE WATER & SANITATION BOARD",
+     "votefor": 1,
+     "candidate": "LAY POWELL",
+     "votes": 7
+    },
+    {
+     "race": "10577",
+     "title": "Water and Sanitation Director",
+     "area": "EL PRADO WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "TELESFOR R GONZALES",
+     "votes": 98
+    },
+    {
+     "race": "10577",
+     "title": "Water and Sanitation Director",
+     "area": "EL PRADO WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "TRUDY SUFRIN ABRAMS",
+     "votes": 35
+    },
+    {
+     "race": "10625",
+     "title": "Water and Sanitation Director",
+     "area": "EL DORADO AREA WATER & SANITATION DISTRICT",
+     "votefor": 2,
+     "candidate": "ELIZABETH B ROGHAIR",
+     "votes": 1365
+    },
+    {
+     "race": "10625",
+     "title": "Water and Sanitation Director",
+     "area": "EL DORADO AREA WATER & SANITATION DISTRICT",
+     "votefor": 2,
+     "candidate": "GARY DEAN SANFORD",
+     "votes": 949
+    },
+    {
+     "race": "10519",
+     "title": "Water and Sanitation Director",
+     "area": "SUN VALLEY WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "BRENDA DAWSON LUKEFAHR",
+     "votes": 19
+    },
+    {
+     "race": "10519",
+     "title": "Water and Sanitation Director",
+     "area": "SUN VALLEY WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "SARAH J MAZUR",
+     "votes": 22
+    },
+    {
+     "race": "10091",
+     "title": "Water and Sanitation Director",
+     "area": "BLUEWATER WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "STEVEN N MCCOY",
+     "votes": 51
+    },
+    {
+     "race": "10091",
+     "title": "Water and Sanitation Director",
+     "area": "BLUEWATER WATER & SANITATION BOARD",
+     "votefor": 2,
+     "candidate": "MICHEAL TROY SANDS",
+     "votes": 45
+    },
+    {
+     "race": "10548",
+     "title": "Water and Sanitation Director",
+     "area": "ALTO LAKES WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "KENNETH L MEUNIER",
+     "votes": 79
+    },
+    {
+     "race": "10548",
+     "title": "Water and Sanitation Director",
+     "area": "ALTO LAKES WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "GALE OLEN MAXWELL",
+     "votes": 83
+    },
+    {
+     "race": "10548",
+     "title": "Water and Sanitation Director",
+     "area": "ALTO LAKES WATER & SANITATION BOARD",
+     "votefor": 3,
+     "candidate": "RONALD DON DUNCAN",
+     "votes": 89
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "ALLEN D BURMEISTER",
+     "votes": 68
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "JOSHUA DALE MCCURDY",
+     "votes": 115
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "JESSE JAMES DUCKETT",
+     "votes": 102
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "DERENDA WINDHAM ROBB",
+     "votes": 101
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "DAVID WAYNE CRUEY",
+     "votes": 33
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "EDWARD GLENN HARDESTY",
+     "votes": 45
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "OTIS LOYD PRICE",
+     "votes": 113
+    },
+    {
+     "race": "10123",
+     "title": "Water and Sanitation Director At Large",
+     "area": "TIMBERON WATER & SANITATION BOARD",
+     "votefor": 5,
+     "candidate": "CALEB BOONE FLORA",
+     "votes": 104
+    },
+    {
+     "race": "10333",
+     "title": "Public Water Works Authority Director",
+     "area": "LOWER RIO GRANDE PUBLIC WATER WORKS AUTHORITY 3",
+     "votefor": 1,
+     "candidate": "JAMES CADENA",
+     "votes": 190
+    },
+    {
+     "race": "10335",
+     "title": "Public Water Works Authority Director",
+     "area": "LOWER RIO GRANDE PUBLIC WATER WORKS AUTHORITY 5",
+     "votefor": 1,
+     "candidate": "JUAN L PEREZ SR",
+     "votes": 143
+    },
+    {
+     "race": "10336",
+     "title": "Public Water Works Authority Director",
+     "area": "LOWER RIO GRANDE PUBLIC WATER WORKS AUTHORITY 7",
+     "votefor": 1,
+     "candidate": "MURIEL E BOWLES",
+     "votes": 311
+    }
+   ],
+   "recount": []
+  }
+ ]
+}

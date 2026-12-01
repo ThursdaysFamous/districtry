@@ -14,9 +14,9 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the General Assembly's own data: **County** (`county`, all 64, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Colorado Senate** and **Colorado House** (35 and 65 districts, TIGERweb's 2026 state legislative districts joined to the General Assembly's own legislator list), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 272 incorporated places and one inactive town), **School District** (178) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the General Assembly's own data: **County** (`county`, all 64, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Colorado Senate** and **Colorado House** (35 and 65 districts, TIGERweb's 2026 state legislative districts joined to the General Assembly's own legislator list), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 272 incorporated places and one inactive town, its card naming the mayor and council of the 28 of 25,000 people or more), **School District** (178) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **City Council District** (`city-ward`, 90 districts and wards in 19 of the 28 cities and towns of 25,000 or more, from each one's own map, joined to the City card's roster), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 2,222 precincts in 19 of the 64 counties, from each county's own map).
 
-**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
+**COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting Precinct, which draws 19 of the 64, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
 `outside` and `edge` only). `co/scripts/build_metro_outline.py --check` holds it to 64
 INSIDE anchors, one per county, and 16 OUTSIDE anchors over the state line and offshore.
@@ -49,16 +49,36 @@ incorporated places (layer 4): 273 records, 197 towns, 75 cities and the town of
 Census records as an inactive government, about 2% of the state's land (measured 2026-11-12). An
 empty card says the point is outside every city and town and that the county is the local
 government there. **DENVER AND BROOMFIELD ARE EACH A CITY AND A COUNTY IN ONE GOVERNMENT**, run by
-an elected mayor and city council, and both their County and City cards say so.
+an elected mayor and city council, and both their County and City cards say so; the City card names them.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 178 unified districts for Colorado and nothing on
 its elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No
 school board member is named yet (gap `co-school-board-members`).
 
-**NO COUNTY OR MUNICIPAL OFFICIAL IS NAMED YET**, and the cards say so rather than leave a reader
-to assume the office is empty. Each county is governed by an elected board of county commissioners
-and elects officers such as a clerk and recorder, a treasurer, an assessor, a sheriff and a coroner.
-Recorded as gaps `co-county-officials` and `co-municipal-officeholders`.
+**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume
+the office is empty. Each county is governed by an elected board of county commissioners and elects
+officers such as a clerk and recorder, a treasurer, an assessor, a sheriff and a coroner. Recorded as
+gap `co-county-officials`.
+
+**THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 28 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE, AND
+THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS AND WARDS OF NINETEEN** (since 2026-11-28). No
+state office lists any city's officials, so each city's or town's own pages are written down in
+`co/data/source/co-city-council-seats.json` and proved against those pages on every build by
+`co/scripts/build_co_city_councils.py` through `scripts/city_councils.py`: 235 seats, Denver's and
+Broomfield's among them, shipped network-first as `co-city-councils.json`. Every seat says whether its
+ward's or district's voters or the whole city elect it, and the builder's docstring quotes what shows
+it for each city. Loveland's and Englewood's pages refuse every client this project has (HTTP 403),
+and Fountain's robots.txt disallows every path when served to a browser's headers, so each was read
+once by hand in Adam's Chrome and is kept as a dated excerpt in `co/data/source/councils/`; Arvada's,
+Castle Rock's, Windsor's and Wheat Ridge's are read with the pinned Chrome headers, the one client
+their hosts serve (`user-agent-measurements.json`). `co/scripts/build_co_city_wards.py` through
+`scripts/city_ward_maps.py` builds `co-city-wards.json` (90 districts and wards) from nineteen cities'
+and towns' own layers, Fort Collins's and Pueblo's merged from their precincts, each held to the
+Census outline of its city. Commerce City, Northglenn, Englewood and Windsor elect by ward or district
+and are not drawn (`UNDRAWN` in the councils builder says why); Westminster, Boulder, Grand Junction,
+Parker and Lafayette elect every member by the whole city. `watch-city-council-pages.yml` re-reads the
+pages weekly; `WATCH.md` carries the hand-read pages, the re-reads owed in December and the ward maps.
+The rest of Colorado's cities and towns stay in gap `co-municipal-officeholders`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF THE TWO UTE TRIBES AND NAMES NO COUNCIL YET**
 (`tribal-areas.json`, since 2026-11-13). The Census keeps two reservations in Colorado, the Southern
@@ -90,12 +110,35 @@ judges the mayor appoints) are not. The Governor appoints, and the district's vo
 judge for six-year terms (the Judicial Branch's nominating commissions page). No job refreshes the
 names; the monthly re-read is a row in `WATCH.md`.
 
+**THE VOTING PRECINCT LAYER DRAWS 19 OF THE 64 COUNTIES, EACH FROM THE COUNTY'S OWN MAP**
+(`voting-precinct`, since 2026-11-29, on Adam's "Every county" of that day). Each county clerk and
+recorder sets the county's precincts and no state office publishes one map of them, so
+`co/scripts/build_co_precincts.py` reads the layer each county publishes through the fleet module
+`scripts/statewide_precincts.py` and its `CountyLayers` fetcher: El Paso (339), Denver (301),
+Jefferson (298 precincts in 302 records), Adams (283), Douglas (216), Weld (198), Boulder (193),
+Pueblo (152), Mesa (67), Broomfield (58), Garfield (27), Summit (20), Routt (19), Teller (13), Pitkin
+(12), Archuleta (8), Saguache (7, from the San Luis Valley GIS/GPS Authority), Gilpin (6) and Ouray
+(5), 2,222 in all, where 71.9% of Coloradans lived in 2020. Jefferson, Boulder, Weld and Broomfield
+number their precincts with the state's ten-digit precinct number, and the card prints each number as
+the county writes it. Broomfield's three records numbered 0000000000, with no one living in them, are
+not read. The counties' maps reach past their lines (Pitkin's by 22 km2), so each precinct is cut to
+its county's Census outline (`clip_to_county`), the 237 overlaps inside a county are resolved and the
+drawn lines are trimmed (`trim_drawn`). Douglas-Peucker at 4 m (4.4 MB, 0.99 MB gzipped). Census 2020
+blocks put 110 people in narrow strips along the edges of Jefferson (77), Gilpin (12), Boulder (11)
+and Teller (10), where the county's map stops short of the Census line, in no precinct. The card
+prints whose map it is and the date the county last edited its layer where the layer gives one, and
+links the Secretary of State's where-and-how-to-vote page. Not drawn: Arapahoe's and Larimer's maps
+sit on servers whose robots.txt disallows this project's reader, Elbert's terms forbid copying its
+map, San Miguel's and Lake's layers predate the 2021 redrawing, and no map was found from the other
+counties (gap `co-precincts`); a point there gets the empty card, which says which counties the map
+draws. The quarterly re-check is in `WATCH.md`.
+
 **THE ZIP LAYER HIDES OUTSIDE COLORADO.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
 and the smoke test asserts both halves.
 
-**NO LAYER SENDS A READER'S POINT TO A SERVER.** The three TIGERweb fabric layers answer from
-same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
+**NO LAYER SENDS A READER'S POINT TO A SERVER.** The precinct layer answers from its pre-built file,
+and the three TIGERweb fabric layers from same-origin tile archives (`scripts/mirror_tiger_tiles.py`, refreshed by `update-tiger-tiles.yml`);
 their point query runs only when an archive cannot be read.
 
 **THE STATEWIDE OFFICIALS LINE** names the five officers Colorado elects statewide (the governor,
@@ -122,8 +165,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Colorado (`colorado`) — https://districtry.com/co/
 - Geocoders: address Photon (Colorado-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Colorado-bounded, serial >=1s queue)
-- Ground truth: 39.73924,-104.98480 (Colorado State Capitol, 200 East Colfax Avenue, Denver) → county Denver County; us-house 1; co-senate 31; co-house 6; co-judicial-district 2nd Judicial District. Negative point 41.15000,-105.90000 (Albany County, Wyoming, about 17 km north of the Colorado line west of Laramie — outside Colorado and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Colorado), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Colorado and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.ColoradoExplorer`.
+- Ground truth: 39.73924,-104.98480 (Colorado State Capitol, 200 East Colfax Avenue, Denver) → county Denver County; us-house 1; co-senate 31; co-house 6; co-judicial-district 2nd Judicial District; voting-precinct Precinct 604. Negative point 41.15000,-105.90000 (Albany County, Wyoming, about 17 km north of the Colorado line west of Laramie — outside Colorado and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Colorado), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Colorado and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.ColoradoExplorer`.
 - Scheduled workflows: `update-co-congress-roster.yml` (Mon 22:19 UTC); `update-co-legislature-roster.yml` (Tue 22:19 UTC); `co-validate-sources.yml` (1st of month 23:19 UTC).
 - Source registry: `co/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -185,8 +228,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster, nor
+does the municipality card outside the 28 cities and towns of 25,000 or more, and each **says so on
+the card**. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

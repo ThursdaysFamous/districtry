@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "39.73924,-104.98480"; // Colorado State Capitol, 200 East Colfax Avenue, Denver
-const OFFLINE = ["county", "us-house", "co-senate", "co-house", "co-judicial-district"];
-const EXPECT_DISTRICT = { "county": "Denver County", "us-house": "1", "co-senate": "31", "co-house": "6", "co-judicial-district": "2nd Judicial District" };
+const OFFLINE = ["county", "us-house", "co-senate", "co-house", "co-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Denver County", "us-house": "1", "co-senate": "31", "co-house": "6", "co-judicial-district": "2nd Judicial District", "voting-precinct": "Precinct 604" };
 const NEGATIVE_POINT = "41.15000,-105.90000"; // Albany County, Wyoming, about 17 km north of the Colorado line west of Laramie — outside Colorado and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Colorado), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Colorado and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Colorado";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ColoradoExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inColorado, so it hides in Wyoming; the
+// other anchors declare no coverage() test and take the honest "no district
+// here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -837,15 +838,24 @@ try {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0804000", NAME: "Aurora city", BASENAME: "Aurora", STATE: "08", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Aurora city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Aurora city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council, Ward 1/, /elected by Ward 1/, /How the seats are elected/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "0812415", NAME: "Castle Rock town", BASENAME: "Castle Rock", STATE: "08", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Castle\ Rock\ town/, /Incorporated town — a general-purpose local government/, /Not named here/],
-        reject: [/Incorporated city/]
+        want: [/Castle\ Rock\ town/, /Incorporated town — a general-purpose local government/,
+          /Councilmember, District 1/, /elected by District 1/],
+        reject: [/Incorporated city/, /Not named here/]
+      },
+      {
+        name: "a town of fewer than 25,000 people names no official and says why",
+        layer: "municipality", service: PLACES,
+        props: { GEOID: "0899998", NAME: "Smalltown town", BASENAME: "Smalltown", STATE: "08", LSADC: "43", FUNCSTAT: "A" },
+        want: [/Smalltown town/, /Not named here/, /Colorado's 28\s+cities and towns of 25,000 people or more/],
+        reject: [/Incorporated city/, /How the seats are elected/]
       },
       {
         name: "an inactive town says the county governs there",
@@ -1161,6 +1171,155 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("2 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE 28 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND
+  //     COUNCIL, AND NINETEEN CITIES' DISTRICTS AND WARDS ARE DRAWN
+  //     (co-city-councils.json and co-city-wards.json, since 2026-11-28).
+  //     The district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each city point is the
+  //     Census's internal point of the place (TIGERweb, read 2026-11-28),
+  //     more than 500 m inside it; each district point is held more than
+  //     400 m inside its district by city_ward_maps --check.
+  //       - The City card at the Capitol names Denver's mayor and all 13
+  //         members and says the City Council District layer draws its
+  //         districts; in Commerce City it names all 9 and says its wards are
+  //         not drawn; in Loveland it names all 9, says the page was read
+  //         once by hand and prints a member's voicemail number; in
+  //         Westminster, whose whole city elects every seat, it names all 7
+  //         and says nothing about wards.
+  //       - The district card in Denver, Aurora, Fort Collins, Pueblo,
+  //         Greeley and Castle Rock names the district's own members alone
+  //         and says what the whole city elects.
+  //       - In Westminster and in the Pawnee National Grassland no district
+  //         is drawn, and the card says which cities it draws.
+  {
+    const wards = shipped("co-city-wards.json");
+    const councils = shipped("co-city-councils.json");
+    const COMMERCE_CITY = "39.88279,-104.79491";
+    const LOVELAND = "40.41691,-105.06311";
+    const WESTMINSTER = "39.88012,-105.06151";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "0820000", word: "Denver", count: 14,
+        want: [/The City Council District layer draws Denver's districts/, /Council, District 10/,
+          /elected by District 10/, /Council, At large/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: COMMERCE_CITY, geoid: "0816495", word: "Commerce City", count: 9,
+        want: [/This app does not draw Commerce City's wards yet/, /Councilmember, Ward 1/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: LOVELAND, geoid: "0846465", word: "Loveland", count: 9,
+        want: [/read once by hand in a web browser/, /voicemail/, /The City Council District layer draws Loveland's wards/],
+        reject: [/does not draw/, /Not named here/] },
+      { point: WESTMINSTER, geoid: "0883835", word: "Westminster", count: 7,
+        want: [/Councillor, At large/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which ward/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: POINT, geoid: "0820000", label: "District 10", word: "Denver", whole: "The mayor and two council members. The City card names them." },
+      { point: "39.60201,-104.68433", geoid: "0804000", label: "Ward 6", word: "Aurora", whole: "The mayor and four council members. The City card names them." },
+      { point: "40.59029,-105.09110", geoid: "0827425", label: "District 6", word: "Fort Collins", whole: "The mayor. The City card names the mayor." },
+      { point: "38.22325,-104.63695", geoid: "0862000", label: "District 4", word: "Pueblo", whole: "The mayor and three council members. The City card names them." },
+      { point: "40.42704,-104.76863", geoid: "0832155", label: "Ward 4", word: "Greeley", whole: "The mayor and two council members. The City card names them." },
+      { point: "39.32689,-104.89786", geoid: "0812415", label: "District 6", word: "Castle Rock", whole: "The mayor. The City card names the mayor." }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      // a member the city's own account of its elections names (Greeley's)
+      // is printed there, not as a seat
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length >= 1 && own.length === mine.length &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(c.whole) && !!unit.drawnFrom && unit.drawnFrom.includes(c.word) &&
+          text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Westminster", WESTMINSTER], ["the Pawnee National Grassland", "40.75000,-104.00000"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /19 Colorado cities and towns/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+
+  // 12. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (co-precincts.json, since 2026-11-29):
+  //       - In downtown Colorado Springs the card names the El Paso precinct
+  //         the shipped file puts there, by number, whose map it is, prints no
+  //         edit date (El Paso's layer gives none), and links the Secretary of
+  //         State's where-and-how-to-vote page.
+  //       - In Fort Collins, Larimer County, no precinct is drawn, and the
+  //         card says which counties the map draws.
+  {
+    const precincts = shipped("co-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside El Paso's outline
+    // 11.1 km from its edge, and Larimer's 11.9 km
+    const SPRINGS = "38.83390,-104.82140";
+    const FORT_COLLINS = "40.58530,-105.08440";
+    const hits = propsAt(precincts, SPRINGS);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${SPRINGS}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in downtown Colorado Springs names the El Paso precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "08041" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /El Paso County's layer of its precincts, which the Clerk and Recorder's Office keeps/.test(text) &&
+        !/last edited/.test(text) && /No one to public office/.test(text) &&
+        /Where and how to vote, from the Secretary of State/.test(link.text) &&
+        link.href.includes("coloradosos.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${FORT_COLLINS}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Fort Collins, Larimer County, is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, FORT_COLLINS).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /19 of Colorado's 64 counties/.test(none.text || "") && /county clerk and recorder/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

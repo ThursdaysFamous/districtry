@@ -162,6 +162,48 @@ PROVENANCE = [
         "source_url": "https://msa.maryland.gov/msa/mdmanual/29ap/html/ap.html",
         "note": "Each circuit's justice of the Supreme Court of Maryland and judge of the Appellate Court of Maryland, read from the Maryland Manual by scripts/build_state_courts.py --fetch md, which stops unless every circuit has exactly one of each. The monthly re-read is a row in md/WATCH.md.",
     },
+    {
+        "layer": "voting-precinct",
+        "app_file": "md-precincts.json",
+        "source_url": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+        "note": "Every Maryland precinct, from Maryland Precincts 2026, the layer the Department of Planning builds on MD iMAP from the precinct maps the State Board of Elections collects from each county and Baltimore City; pre-built by md/scripts/build_md_precincts.py through scripts/statewide_precincts.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in md/WATCH.md).",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://services1.arcgis.com/UWYHeuuJISiGmgXx/arcgis/rest/services/Baltimore_City_Council_District/FeatureServer/80",
+        "note": "Baltimore's 14 council districts from the city's own layer on ArcGIS Online, pre-built by md/scripts/build_md_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from md/data/source/md-city-council-seats.json; the quarterly --watch row in md/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and md/scripts/build_md_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://services.arcgis.com/7ww0md22RA7aTw3W/arcgis/rest/services/COAWards/FeatureServer/11",
+        "note": "Annapolis' 8 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://gis.cityofbowie.org/arcgis/rest/services/City_Elections/City_Elections/MapServer/1",
+        "note": "Bowie's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://services7.arcgis.com/QbUU1hrC1rQBrOiZ/arcgis/rest/services/CP_Districts/FeatureServer/0",
+        "note": "College Park's 4 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://services1.arcgis.com/AwDuFhONE9qxjJjX/arcgis/rest/services/Wards/FeatureServer/13",
+        "note": "Laurel's 2 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "md-city-wards.json",
+        "source_url": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/City_Council_Districts/FeatureServer/4",
+        "note": "Salisbury's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Maryland's envelope, as index.html writes it for the ZIP layer

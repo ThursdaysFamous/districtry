@@ -251,33 +251,41 @@
   "county": "Cass",
   "districts": {
    "1": {
+    "email": "thomasl@cassco.org",
     "name": "Thomas Langley"
    },
    "2": {
+    "email": "jamesl@cassco.org",
     "name": "James Lawrence",
     "role": "Vice Chair"
    },
    "3": {
+    "email": "alann@cassco.org",
     "name": "Alan Northrop"
    },
    "4": {
+    "email": "jeremiahj@cassco.org",
     "name": "Jeremiah Jones",
     "role": "Chair"
    },
    "5": {
+    "email": "mikeg@cassco.org",
     "name": "Michael Grice"
    },
    "6": {
+    "email": "samuelb@cassco.org",
     "name": "Sam Barrera"
    },
    "7": {
+    "email": "roseannm@cassco.org",
     "name": "Roseann Marchetti"
    },
    "8": {
+    "email": "rjlee@cassco.org",
     "name": "RJ Lee"
    }
   },
-  "readAt": "2026-11-29",
+  "readAt": "2026-12-01",
   "seats": 8,
   "sourceUrl": "https://casscountymi.org/1289/Board-of-Commissioners"
  },
@@ -1840,16 +1848,18 @@
     "name": "Kim Morley"
    },
    "3": {
-    "name": "Rex Wolfsen"
+    "name": "Rex Wolfsen",
+    "role": "Vice-Chairperson"
    },
    "4": {
     "name": "Marc Milburn"
    },
    "5": {
-    "name": "Darlene Sensor"
+    "name": "Darlene Sensor",
+    "role": "Chairperson"
    }
   },
-  "readAt": "2026-11-29",
+  "readAt": "2026-12-01",
   "seats": 5,
   "sourceUrl": "https://roscommoncounty.net/202/Board-of-Commissioners"
  },

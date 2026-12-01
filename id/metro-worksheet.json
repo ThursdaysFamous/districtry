@@ -324,10 +324,28 @@
       }
     },
     {
+      "id": "voting-precinct",
+      "label": "Voting Precinct",
+      "group": "geography",
+      "area_rank": 9,
+      "rank_note": "976 precincts in all 44 counties, pre-built from the state's layer of every county's precincts — 221 km2 mean area (median 15.4), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its wards draw on top",
+      "source": {
+        "answers": "The election precinct containing the point, named as its county names it, its county, and the date the state's layer gives for it becoming active.",
+        "boundary": [
+          {
+            "label": "State of Idaho — Idaho Voting Precincts, layer 0 of the view service behind the ArcGIS Online item Idaho Voting Precincts Boundaries (owner State_of_Idaho, organisation State of Idaho), which the Secretary of State and the Office of Information Technology Services put together from the county clerks' maps; last edited 2026-09-02: 976 active precincts in all 44 counties, read 2026-11-29; pre-built for the state by id/scripts/build_id_precincts.py and shipped with the app. No licence is named; its use constraints say the two offices keep it as a public service and take no legal responsibility for its accuracy.",
+            "url": "https://services1.arcgis.com/CNPdEkvnGl65jCX8/arcgis/rest/services/Idaho_Voting_Precincts_Precinct_Boundaries_-_Master_Data_-_DO_NOT_SHARE_view/FeatureServer/0"
+          }
+        ],
+        "people": "NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+        "applies": "Idaho — statewide."
+      }
+    },
+    {
       "id": "municipality",
       "label": "City",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "199 incorporated cities, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city containing the point, or that the point is outside every one.",
@@ -337,15 +355,41 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No statewide roster of Idaho's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap id-municipal-officeholders.",
+        "people": "In Idaho's thirteen cities of 25,000 people or more (Boise, Meridian, Nampa, Idaho Falls, Caldwell, Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls, Lewiston, Eagle and Moscow), the mayor and every member of the council, written down from each city's own pages and proved against those pages by id/scripts/build_id_city_councils.py, which fails when a name is no longer on the page it cites (id/data/app/id-city-councils.json, 89 seats read 2026-11-28; Meridian's and Nampa's pages refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of Boise, Meridian and Nampa are drawn on the City Council District layer. Every other city names no one yet, recorded as gap id-municipal-officeholders.",
         "applies": "Idaho — statewide."
+      }
+    },
+    {
+      "id": "city-ward",
+      "label": "City Council District",
+      "group": "political",
+      "area_rank": 11,
+      "rank_note": "the council districts of Boise, Meridian and Nampa (six each), ranked just after City, which they divide, so a district draws on top of its city",
+      "source": {
+        "answers": "The Boise, Meridian or Nampa council district containing the point, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "City of Boise \u2014 layer 0 of BoiseCityCouncilDistricts in the city's own ArcGIS Online organisation: 6 districts, read 2026-11-28.",
+            "url": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/BoiseCityCouncilDistricts/FeatureServer/0"
+          },
+          {
+            "label": "City of Meridian \u2014 Council Districts in City, layer 2 of Council_Districts on the city's own map server: 6 districts, read 2026-11-28.",
+            "url": "https://gis.meridiancity.org/server/rest/services/Council_Districts/FeatureServer/2"
+          },
+          {
+            "label": "City of Nampa \u2014 City Council District, layer 37 of Public/NampaOpenData on the city's own map server, read through the address its Council District Lookup uses: 6 districts, read 2026-11-28.",
+            "url": "https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37"
+          }
+        ],
+        "people": "The member each district elects, from the same roster the City card reads (id/data/app/id-city-councils.json), written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+        "applies": "The cities of Boise, Meridian and Nampa, which Idaho Code section 50-707A requires to elect by district. Idaho's other ten cities of 25,000 people or more elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here."
       }
     },
     {
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 10,
+      "area_rank": 12,
       "rank_note": "Tribal land — Idaho has 7 pieces, 5 reservations and 2 pieces of off-reservation trust land, held by five nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines: the Nez Perce Reservation (3,120.9 km², Nez Perce, Lewis, Idaho and Clearwater counties), the Fort Hall Reservation (2,214.0 km², Bingham, Power, Bannock and Caribou counties) and its trust land (2.068 km²), the Coeur d'Alene Reservation (1,389.4 km², Benewah and Kootenai counties), the Duck Valley Reservation (588.7 km² in Idaho, 50.3% of it, Owyhee County, drawn whole into Nevada) and the Kootenai Reservation (4.580 km²) and its trust land (8.038 km²), Boundary County. The Census draws no tribal district on any of it. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Idaho has 7 such areas, held by five nations: the Nez Perce Tribe, the Shoshone-Bannock Tribes, the Coeur d'Alene Tribe and the Kootenai Tribe of Idaho, all seated in Idaho, and the Shoshone-Paiute Tribes of the Duck Valley Reservation, seated in Nevada.",
@@ -363,7 +407,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 13,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -381,7 +425,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 14,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -399,7 +443,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 13,
+      "area_rank": 15,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -440,6 +484,10 @@
     {
       "layer": "id-judicial-district",
       "expected": "4th Judicial District"
+    },
+    {
+      "layer": "voting-precinct",
+      "expected": "Precinct 1921"
     }
   ],
   "negative_point": {
@@ -494,6 +542,18 @@
         "min_features": 7,
         "max_features": 7,
         "note": "The 7 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in id/data/source/courts/id-courts.txt."
+      },
+      {
+        "file": "id-city-wards.json",
+        "min_features": 18,
+        "max_features": 18,
+        "note": "The council districts of Boise, Meridian and Nampa (six each), pre-built by id/scripts/build_id_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "id-precincts.json",
+        "min_features": 976,
+        "max_features": 976,
+        "note": "Every active Idaho precinct, pre-built by id/scripts/build_id_precincts.py through scripts/statewide_precincts.py from the state's layer of every county's precincts (ten overlaps across county lines and four inside counties resolved, and 25 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 976 count; Bonner County's cover floor lowered for Lake Pend Oreille and Priest Lake and Bannock County's for an undrawn part of the Fort Hall Reservation). 6.4 MB, 1.7 MB gzipped, fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -531,11 +591,16 @@
         "file": "id-district-judges.json",
         "min_keys": 7,
         "note": "The judges of each of the 7 court districts, keyed by district, 51 seats read 2026-11-27 from the state's own court website into id/data/source/courts/id-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "id-city-councils.json",
+        "min_keys": 13,
+        "note": "The mayor and council of each of Idaho's thirteen cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Meridian and Nampa pages by id/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-id-shell-v3",
+    "cache_name": "districtry-id-shell-v4",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

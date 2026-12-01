@@ -1,0 +1,150 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 2222,
+  "sha256": "9e08a8256e16d11c345e3ae13ea1c93fe4880cf56cab1b52d6bb4356a16170e4"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "08001": {
+   "item": "42cc32247dcf464d87f148fa3d43f3e1",
+   "layer": "https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Voter_Precincts/FeatureServer/0",
+   "layer_edited": "2026-11-29T13:10:57Z",
+   "records": 283
+  },
+  "08007": {
+   "item": "11236098794c4798ae7386471f42aea1",
+   "layer": "https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/1",
+   "layer_edited": "2026-11-02T14:31:06Z",
+   "records": 8
+  },
+  "08013": {
+   "item": null,
+   "layer": "https://maps.bouldercounty.org/arcgis/rest/services/POLITICAL/PRECINCTS/MapServer/0",
+   "layer_edited": null,
+   "records": 193
+  },
+  "08014": {
+   "item": "5c30aecbbd9541ea8456c621ea8a6cff",
+   "layer": "https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Precincts/FeatureServer/0",
+   "layer_edited": "2026-11-28T10:46:35Z",
+   "records": 58
+  },
+  "08031": {
+   "item": "f730804d9eb34dcca40c161e504367a8",
+   "layer": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ELEC_ELECTIONPRECINCTS_A/FeatureServer/34",
+   "layer_edited": "2024-06-12T15:46:16Z",
+   "records": 301
+  },
+  "08035": {
+   "item": "3de6839224584b1fae43ed814bec6a2e",
+   "layer": "https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/PRECINCTS_View/FeatureServer/0",
+   "layer_edited": "2026-05-18T14:04:24Z",
+   "records": 216
+  },
+  "08041": {
+   "item": null,
+   "layer": "https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Precincts/FeatureServer/0",
+   "layer_edited": null,
+   "records": 339
+  },
+  "08045": {
+   "item": null,
+   "layer": "https://maps.garfield-county.com/arcgis/rest/services/webmaps/precincts/MapServer/0",
+   "layer_edited": null,
+   "records": 27
+  },
+  "08047": {
+   "item": "993ad41470ca4ebd8b110a0f75df57a5",
+   "layer": "https://gis.gilpincounty.org/server/rest/services/Hosted/Voting_Precincts_of_Gilpin_County_Colorado/FeatureServer/1",
+   "layer_edited": "2023-04-05T18:57:18Z",
+   "records": 6
+  },
+  "08059": {
+   "item": "7534016c3cf94c7dbbcf261cfa28c2da",
+   "layer": "https://gisportal.jeffco.us/server/rest/services/County_Precinct/FeatureServer/12",
+   "layer_edited": null,
+   "records": 302
+  },
+  "08077": {
+   "item": "2ec2e32b8b4d46bfaab43a0e6d13dd77",
+   "layer": "https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/20",
+   "layer_edited": null,
+   "records": 67
+  },
+  "08091": {
+   "item": "bb7ba987cefe4b809b233797951cf654",
+   "layer": "https://services7.arcgis.com/pehZWDHjiyZAAcRP/arcgis/rest/services/Voter_Precincts/FeatureServer/0",
+   "layer_edited": "2023-04-18T16:54:57Z",
+   "records": 5
+  },
+  "08097": {
+   "item": "00581c3f328e45baab9b1e6f5cb6b72c",
+   "layer": "https://maps.pitkincounty.com/arcgis/rest/services/Hosted/VoterPrecinct/FeatureServer/0",
+   "layer_edited": "2026-06-24T09:19:30Z",
+   "records": 12
+  },
+  "08101": {
+   "item": "1d33842e08fb4ec78812d26c714c3288",
+   "layer": "https://maps.co.pueblo.co.us/outside/rest/services/Landbase/PuebloCounty_ElectionPrecincts/MapServer/0",
+   "layer_edited": null,
+   "records": 152
+  },
+  "08107": {
+   "item": "80f786064e7d47139fa789729ad3bc0c",
+   "layer": "https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2025-11-13T15:05:06Z",
+   "records": 19
+  },
+  "08109": {
+   "item": "1e640bb3b7af4dc385a82ae5c6605f03",
+   "layer": "https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/SaguVotingPrecincts/FeatureServer/30",
+   "layer_edited": "2024-09-09T19:41:40Z",
+   "records": 7
+  },
+  "08117": {
+   "item": "0ce98e2fedbe49eea805d595e77cf155",
+   "layer": "https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Voting_Precincts/FeatureServer/12",
+   "layer_edited": "2026-07-01T16:39:52Z",
+   "records": 20
+  },
+  "08119": {
+   "item": "fc39a5c2be3347e888f8dd247c2e02e9",
+   "layer": "https://services5.arcgis.com/haXoJFLDtvxGvyC1/arcgis/rest/services/Precincts_2025/FeatureServer/0",
+   "layer_edited": "2025-05-02T20:26:10Z",
+   "records": 13
+  },
+  "08123": {
+   "item": "7205d33baa7d48d285bf08c5e9803213",
+   "layer": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Precincts_open_data/FeatureServer/0",
+   "layer_edited": "2025-11-12T21:54:58Z",
+   "records": 198
+  }
+ },
+ "part_records_joined": 4,
+ "precincts_per_county": {
+  "08001": 283,
+  "08007": 8,
+  "08013": 193,
+  "08014": 58,
+  "08031": 301,
+  "08035": 216,
+  "08041": 339,
+  "08045": 27,
+  "08047": 6,
+  "08059": 298,
+  "08077": 67,
+  "08091": 5,
+  "08097": 12,
+  "08101": 152,
+  "08107": 19,
+  "08109": 7,
+  "08117": 20,
+  "08119": 13,
+  "08123": 198
+ },
+ "shipped_sha256": "5eee7612b770a721cb190f40650c15e17dbd8ce9f334e39cd1a69a835e631bb8"
+}

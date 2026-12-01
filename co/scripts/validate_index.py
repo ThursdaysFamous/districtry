@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "co-judicial-district", "co-senate", "county", "co-house",
     "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -110,6 +110,8 @@ GEOMETRY_FILES = {
     "zip-index.json": (523, 523),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (2, 2),  # Colorado's tribal land (scripts/build_tribal_areas.py) — the Southern Ute and Ute Mountain reservations, the second drawn whole into New Mexico and Utah, at the Census's own detail (89 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "co-judicial-districts.json": (23, 23),  # The 23 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in co/data/source/courts/co-courts.txt.
+    "co-city-wards.json": (90, 90),  # The council wards and districts of nineteen cities and towns (90 in all), pre-built by co/scripts/build_co_city_wards.py through scripts/city_ward_maps.py from the map each one publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "co-precincts.json": (2222, 2222),  # The precincts of 19 Colorado counties, pre-built by co/scripts/build_co_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 42.6 km2 in all, 22.2 km2 of it Pitkin's; 237 overlaps inside a county resolved and 237 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 2,222 count). 4.4 MB, 0.99 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -120,6 +122,7 @@ ROSTER_FILES = {
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "statewide-officials.json": 5,  # The officers Colorado elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from co/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "co-district-judges.json": 23,  # The judges of each of the 23 court districts, keyed by district, 208 seats read 2026-11-27 from the state's own court website into co/data/source/courts/co-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "co-city-councils.json": 28,  # The mayor and council of each of Colorado's twenty-eight cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by co/scripts/build_co_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Loveland, Englewood and Fountain pages by co/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

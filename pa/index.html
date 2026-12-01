@@ -4675,14 +4675,16 @@ function initPennsylvaniaExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "pa-senate": "pas", "pa-judicial-district": "paj",
     "county": "co", "pa-house": "pah", "school-district-unified": "su", "zip-code": "zp",
-    "municipality": "mu", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "voting-precinct": "vp", "municipality": "mu", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["pa-senate"],
     "state-house": ["pa-house"], "trial-court-district": ["pa-judicial-district"],
-    "county": ["county"], "municipality": ["municipality"], "zip-code": ["zip-code"],
+    "county": ["county"], "municipality": ["municipality"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"] };
@@ -4705,7 +4707,7 @@ function initPennsylvaniaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "pa-senate-districts.json", "pa-house-districts.json", "zip-index.json",
-    "pa-judicial-districts.json" ];
+    "pa-judicial-districts.json", "pa-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11608,6 +11610,7 @@ function initPennsylvaniaExplorer() {
     "pa-house",          // 203 single-member House districts — smaller on average than a county, larger than a school district
     "school-district-unified", // 500 school districts, every one unified, plus the Census placeholder for Lake Erie, drawn from a tile archive mirrored from TIGERweb
     "zip-code",          // 2,382 ZIP Code Tabulation Areas in the state's own bounding box, drawn from a tile archive of the ones inside Pennsylvania; the layer hides outside the state
+    "voting-precinct",   // 5,939 precincts in 22 of the 67 counties, pre-built from each county's own precinct layer — 6.31 km2 mean area (median 0.70), measured 2026-11-29 on the drawn file, and ranked above Municipality, so a municipality draws on top
     "municipality",      // 2,567 municipalities (1,544 townships, 960 borough pieces, 56 city pieces, 6 home rule municipalities and the town of Bloomsburg), about 46 km2 on average, drawn from a tile archive mirrored from TIGERweb
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16523,6 +16526,125 @@ function initPennsylvaniaExplorer() {
     tryNext();
   }
   /* ==== ENGINE:END next-election ==== */
+  /* ==== ENGINE:BEGIN county-precincts ==== */
+  /* ---------- Voting Precinct, drawn county by county ----------
+   * One copy for every state where no state office publishes one map of its
+   * precincts, so scripts/statewide_precincts.py's CountyLayers reads each
+   * county's own layer into data/app/<tag>-precincts.json (Arizona's first,
+   * 2026-11-29). Each feature carries key, countyFips and county, and
+   * optionally number, name and part as the county writes them, and edited,
+   * a date.
+   *
+   * registerCountyPrecinctLayer(opts) registers the layer:
+   *   opts.id, opts.label  as registerLayer's
+   *   opts.style       the overlay's style, written in the state's module where
+   *                    generate_metro_files.py holds it to the concept's colours
+   *   opts.file        the precinct file
+   *   opts.coverage    the state's coverage test, so the layer hides outside
+   *                    the state
+   *   opts.emptyNote   what the card says at a point in no drawn precinct:
+   *                    which counties the map draws, and which it does not
+   *   opts.sources     county GEOID -> the sentence saying whose map it is
+   *   opts.editedBy    county GEOID -> "precinct" where the county's layer
+   *                    dates each precinct, "file" where the date is the
+   *                    county's download's, or "copy" where the layer is
+   *                    someone else's copy of the county's precincts (a
+   *                    contractor's), so the date is the copy's, or "layer"
+   *                    where the layer is an election board's or a city's,
+   *                    not the county's (Missouri's, 2026-11-29); any other
+   *                    county's date is its layer's
+   *   opts.exactness   the sentence saying how exact the line is
+   *   opts.whereToVote {label, url}, the state's where-to-vote page
+   * The state's builder holds each sources sentence and the exactness
+   * sentence to what it built (statewide_precincts.check_card), so they are
+   * written in the state's own module, beside the call.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why.
+   * ---------- */
+  var COUNTY_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  // "Precinct 0572 Washington", "Precinct 235" (a county that names none),
+  // "Precinct Beatty #01" (a county whose name carries the number)
+  function countyPrecinctTitle(props) {
+    function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+    var num = text(props.number);
+    var name = text(props.name);
+    if (!num && !name) return null;
+    return "Precinct " + (num && name ? num + " " + name : num || name);
+  }
+
+  function registerCountyPrecinctLayer(opts) {
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    var editedBy = opts.editedBy || {};
+    function own(map, key) {
+      return key != null && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    }
+    registerLayer({
+      id: opts.id,
+      group: "geography",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: load, style: opts.style },
+      hoverName: function (feature) {
+        return countyPrecinctTitle(feature.properties || {});
+      },
+      query: function (point, seq) {
+        return queryFeatureAt(load, point).then(function (feature) {
+          if (!feature) return null;
+          var props = feature.properties || {};
+          function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+          return {
+            seq: seq,
+            title: countyPrecinctTitle(props),
+            part: text(props.part),
+            countyFips: text(props.countyFips),
+            county: text(props.county),
+            edited: text(props.edited)
+          };
+        });
+      },
+      render: function (result) {
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: result.title || "Unknown precinct",
+          note: result.county
+        }));
+        var rows = [{ label: "Who it elects", value: COUNTY_PRECINCT_ELECTS }];
+        if (result.part) {
+          rows.push({
+            label: "Part of the precinct",
+            value: "Part " + result.part + ", which the county numbers separately within the precinct."
+          });
+        }
+        var source = own(opts.sources || {}, result.countyFips);
+        if (source) rows.push({ label: "The county's copy", value: source });
+        if (result.edited) {
+          var by = own(editedBy, result.countyFips);
+          var day = statewideDate(result.edited);
+          rows.push({
+            label: "Last edited",
+            value: by === "precinct" ? "The county last edited this precinct's line on " + day + "."
+              : by === "file" ? "The county last updated the file on " + day + "."
+              : by === "copy" ? "This copy was last edited on " + day + "."
+              : by === "layer" ? "This layer was last edited on " + day + "."
+              : "The county last edited its precinct layer on " + day + "."
+          });
+        }
+        rows.push({ label: "How exact this line is", value: opts.exactness });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function () {
+        return opts.whereToVote ? { label: opts.whereToVote.label, url: opts.whereToVote.url } : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END county-precincts ==== */
   // Statewide officials: the line at the top of the results naming the
   // officers this state elects statewide and its two U.S. senators,
   // anywhere inside the app's widest outline.
@@ -16623,18 +16745,121 @@ function initPennsylvaniaExplorer() {
    * them: the county and the City of Philadelphia are one government, and
    * the Census Bureau files the county.
    *
-   * NO OFFICEHOLDER YET. Most Pennsylvania counties elect three
-   * commissioners by the whole county; a county that adopted a home rule
-   * charter may elect a council and an executive instead, and Philadelphia's
-   * government is the city's. Each county also elects row officers such as a
-   * sheriff and a district attorney. No list of any of them was read in this
-   * pass, so the card names the county and says nobody is named here.
-   * Recorded as gap pa-county-officials.
+   * THE CARD NAMES THE COUNTY'S GOVERNMENT, FROM ITS OWN WEBSITE. Sixty
+   * counties are governed by three commissioners, all elected together by
+   * the whole county every four years in an odd-numbered year (Pennsylvania
+   * Constitution, Article IX, section 4); the last election was in 2023 and
+   * the next is in November 2027. Seven home rule counties are governed by a
+   * council, with an elected executive in five of them (in Philadelphia, the
+   * mayor). The names were written down from each county's own website and
+   * every build proves them against it (pa/scripts/
+   * build_pa_county_commissioners.py; data/app/pa-county-commissioners.json,
+   * keyed by county GEOID). No council's districts are drawn, so a card
+   * where members are elected from districts says it cannot tell which one
+   * represents the point. Columbia and Jefferson name nobody, each card
+   * saying why. The county's row officers are not named (gap
+   * pa-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  var PA_PHILADELPHIA_COUNTY = "42101";
+  var loadCountyCommissioners = makeCached(function () {
+    return fetchJSONWithRetry("data/app/pa-county-commissioners.json", {}, 2);
+  });
+  var PA_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+    "August", "September", "October", "November", "December"];
+  function paDate(iso) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return null;
+    return Number(m[3]) + " " + PA_MONTHS[Number(m[2]) - 1] + " " + m[1];
+  }
+  var PA_OTHER_OFFICERS = "The county also elects officers such as a sheriff and a " +
+    "district attorney. They are not named here yet.";
+  function paCharterHow(rec) {
+    var seats = Number(rec.seats);
+    var ds = rec.districtSeats;
+    var lead = String(rec.county) + " is governed under its home rule charter by " +
+      (rec.executive ? "an elected " + String(rec.executiveTitle).toLowerCase() + " and " : "") +
+      "a council of " + seats + " members";
+    if (ds === 0) return lead + ", all elected by the whole county.";
+    if (ds === seats) return lead + ", each elected from a district.";
+    if (typeof ds === "number") {
+      return lead + ": " + ds + " elected from districts and " + (seats - ds) +
+        " by the whole county.";
+    }
+    if (rec.mixed) {
+      return lead + ", some elected from districts and some by the whole county.";
+    }
+    return lead + ".";
+  }
+  function paCountyGovernment(wrap, rec, failed) {
+    if (!rec) {
+      wrap.appendChild(renderFieldStack([{
+        label: "County government",
+        value: failed
+          ? "The list of county governments did not load, so no names are shown."
+          : "No county government is listed for this county."
+      }]));
+      return;
+    }
+    var read = paDate(rec.read);
+    if (rec.kind === "charter") {
+      if (rec.executive) {
+        wrap.appendChild(renderSectionLabel(String(rec.executiveTitle)));
+        wrap.appendChild(renderPersonRows([{ name: String(rec.executive) }]));
+      }
+      var members = (rec.members || []).map(function (m) {
+        var row = { name: String(m.name) };
+        if (m.seat) row.badge = String(m.seat);
+        return row;
+      });
+      var fields = [{ label: "How it is chosen", value: paCharterHow(rec) }];
+      if (rec.note) fields.unshift({ label: "County government", value: String(rec.note) });
+      if (members.length) {
+        wrap.appendChild(renderSectionLabel(String(rec.body)));
+        wrap.appendChild(renderPersonRows(members));
+      } else if (rec.withheld) {
+        fields.push({ label: String(rec.body), value: String(rec.withheld) });
+      }
+      if (rec.districtSeats > 0 || rec.mixed) {
+        fields.push({ label: "Your district member",
+          value: "Not shown: this map does not draw the council's districts yet, " +
+            "so it cannot say which district member represents this point. The " +
+            "council's own website can (link below)." });
+      }
+      fields.push({ label: "Where these names come from",
+        value: "The county's own website" + (read ? ", read on " + read : "") + "." });
+      fields.push({ label: "Other county officers", value: PA_OTHER_OFFICERS });
+      wrap.appendChild(renderFieldStack(fields));
+      return;
+    }
+    var names = rec.members || [];
+    if (!names.length) {
+      wrap.appendChild(renderFieldStack([
+        { label: "Board of Commissioners",
+          value: "Not named here. " + String(rec.unnamed || "") },
+        { label: "Other county officers", value: PA_OTHER_OFFICERS }
+      ]));
+      return;
+    }
+    wrap.appendChild(renderSectionLabel("Board of Commissioners"));
+    wrap.appendChild(renderPersonRows(names.map(function (n) {
+      return { name: String(n) };
+    })));
+    wrap.appendChild(renderFieldStack([
+      { label: "How they are chosen",
+        value: "Three commissioners, all elected together by the whole county " +
+          "for four years at the November election of an odd-numbered year. Each " +
+          "voter may vote for up to two, and the three with the most votes win " +
+          "(Pennsylvania Constitution, Article IX, section 4). They were last " +
+          "elected in 2023; the next election is in November 2027, and its " +
+          "winners take office in January 2028." },
+      { label: "Where these names come from",
+        value: "The county's own website" + (read ? ", read " +
+          (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") + "." },
+      { label: "Other county officers", value: PA_OTHER_OFFICERS }
+    ]));
+  }
 
   registerLayer({
     id: "county",
@@ -16654,12 +16879,32 @@ function initPennsylvaniaExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"])
         };
+        // the government list is same-origin; its failure shows in the card
+        // section only, never as a failed County card
+        return loadCountyCommissioners().then(function (r) {
+          result.government = (r && r[String(result.geoid)]) || null;
+          return result;
+        }, function () {
+          result.governmentFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      var rec = result && result.government;
+      if (!rec) return null;
+      if (rec.kind === "charter" && rec.councilUrl) {
+        return { label: String(rec.body), url: String(rec.councilUrl) };
+      }
+      if (rec.sourceUrl) {
+        return { label: String(rec.county) + " commissioners", url: String(rec.sourceUrl) };
+      }
+      return null;
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -16667,27 +16912,7 @@ function initPennsylvaniaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var fields = [];
-      if (result.geoid != null && String(result.geoid) === PA_PHILADELPHIA_COUNTY) {
-        fields.push({
-          label: "County government",
-          value: "Philadelphia County and the City of Philadelphia are one " +
-            "government, so the city's mayor and City Council govern the " +
-            "county too. They are not named here yet; the city's own website " +
-            "is the current source."
-        });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Most Pennsylvania counties elect three commissioners by the " +
-            "whole county, and a county with a home rule charter may elect a " +
-            "council and an executive instead. Each county also elects officers " +
-            "such as a sheriff and a district attorney. None of them is named " +
-            "here yet, and this app does not guess in the meantime, so the " +
-            "county's own website is the current source."
-        });
-      }
-      wrap.appendChild(renderFieldStack(fields));
+      paCountyGovernment(wrap, result.government, result.governmentFailed);
       return wrap;
     }
   });
@@ -16824,11 +17049,64 @@ function initPennsylvaniaExplorer() {
    * (LSADC 00). The query returns nothing there, so the empty card says the
    * point is on the lake rather than naming a place that does not exist.
    *
-   * NO OFFICEHOLDER YET. Pennsylvania's municipalities elect their own
-   * officials, and no statewide roster of them has been read for this app,
-   * so the card names the municipality and no one in it. Recorded as gap
-   * pa-municipal-officeholders.
+   * THE CARD NAMES THE MAYOR AND GOVERNING BODY OF EVERY MUNICIPALITY, from
+   * the Department of Community and Economic Development's list of local
+   * officials, which each municipality updates itself
+   * (pa/scripts/build_pa_municipal_officials.py, refreshed weekly;
+   * data/app/pa-municipal-officials.json, a roster, so network-first). Names
+   * and titles only, keyed by the subdivision's GEOID, so each piece of a
+   * borough across a county line carries the same officials. A row whose term
+   * has ended or whose name is not whole is left out and counted. Which ward
+   * a member represents is not in the list (gap pa-municipal-officeholders).
    * ---------- */
+  var loadMunicipalOfficials = makeCached(function () {
+    return fetchJSONWithRetry("data/app/pa-municipal-officials.json", {}, 2);
+  });
+  var PA_DCED_REPORT = "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx" +
+    "?report=LocalOfficial_Excel";
+  function paMunicipalOfficials(rec, failed) {
+    if (!rec) {
+      return {
+        rows: [{
+          label: "Your local officials",
+          value: failed
+            ? "The list of local officials did not load, so no name is shown. This " +
+              "municipality's own website names its officials."
+            : "Not named here: the state's list of local officials has no entry " +
+              "matched to this place. This municipality's own website names its officials."
+        }]
+      };
+    }
+    var mayor = [], body = [];
+    (rec.officials || []).forEach(function (o) {
+      var row = o.vacant
+        ? { name: "Vacant", badge: String(o.role), note: "the state's list shows this seat vacant" }
+        : o.role === "Mayor" ? { name: String(o.name) } : { name: String(o.name), badge: String(o.role) };
+      (o.role === "Mayor" ? mayor : body).push(row);
+    });
+    var updated = rec.updated ? paDate(rec.updated) : null;
+    var read = rec.read ? paDate(rec.read) : null;
+    var rows = [];
+    if (rec.note) rows.push({ label: "Government", value: String(rec.note) });
+    if (!mayor.length && !body.length) {
+      rows.push({ label: "Your local officials",
+        value: "Not named here: the state's list names no current official for this municipality." });
+    }
+    if (rec.notListed) {
+      rows.push({ label: "Not listed",
+        value: rec.notListed + (rec.notListed === 1 ? " entry" : " entries") +
+          " in the state's list, because the term shown there has ended or the name is " +
+          "not a full name." });
+    }
+    rows.push({ label: "Where these names come from",
+      value: "The Pennsylvania Department of Community and Economic Development's list of " +
+        "local officials, which each municipality keeps up to date itself" +
+        (updated ? "; this one last updated its entries on " + updated : "") + "." +
+        (read ? " Read on " + read + "." : "") +
+        " The list may leave out a member the municipality has not reported, and the " +
+        "titles are the state's: a municipality with a home rule charter may use others." });
+    return { mayor: mayor, body: body, bodyName: String(rec.body), rows: rows };
+  }
   var loadMunicipalities = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 1,
     "GEOID,NAME,BASENAME,STATE,COUNTY,LSADC,FUNCSTAT", "county subdivisions");
@@ -16893,15 +17171,29 @@ function initPennsylvaniaExplorer() {
             }
           }
         }
-        return {
+        var result = {
           seq: seq,
           name: name,
           kind: subdivisionKind(name, base),
           county: countyName,
           inactive: String(findPropCI(props, ["funcstat"]) || "") === "I",
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          officials: null
         };
+        if (result.inactive) return result;
+        return loadMunicipalOfficials().then(function (roster) {
+          result.officials = (roster && result.geoid != null)
+            ? roster[String(result.geoid)] || null : null;
+          return result;
+        }, function () {
+          result.officialsFailed = true;
+          return result;
+        });
       });
+    },
+    primaryLink: function (result) {
+      return result && result.officials
+        ? { label: "The state's list of local officials", url: PA_DCED_REPORT } : null;
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -16922,15 +17214,103 @@ function initPennsylvaniaExplorer() {
           value: "The Census Bureau records this township as an inactive government."
         });
       }
-      rows.push({
-        label: "Your local officials",
-        value: "Not named here. No statewide list of Pennsylvania's mayors, " +
-          "council members, supervisors and commissioners has been read for " +
-          "this app, and it does not guess in the meantime, so this " +
-          "municipality's own website is the current source."
-      });
+      if (result.inactive) {
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      }
+      var gov = paMunicipalOfficials(result.officials, result.officialsFailed);
       wrap.appendChild(renderFieldStack(rows));
+      if (gov.mayor && gov.mayor.length) {
+        wrap.appendChild(renderSectionLabel("Mayor"));
+        wrap.appendChild(renderPersonRows(gov.mayor));
+      }
+      if (gov.body && gov.body.length) {
+        wrap.appendChild(renderSectionLabel(gov.bodyName));
+        wrap.appendChild(renderPersonRows(gov.body));
+      }
+      wrap.appendChild(renderFieldStack(gov.rows));
       return wrap;
+    }
+  });
+
+  /* ---------- 5b. Voting Precinct — each county's own precinct map ----------
+   * The precincts (election districts) of 22 of Pennsylvania's 67 counties,
+   * read from the layer each county publishes (Philadelphia's from the
+   * city), because no state office publishes one map of Pennsylvania's
+   * precincts: Philadelphia, Allegheny, Montgomery, Bucks, Delaware,
+   * Chester, York, Berks, Dauphin, Erie, Cumberland, Washington, Centre,
+   * Franklin, Schuylkill, Cambria, Pike, Bedford, Union, McKean, Snyder and
+   * Wyoming. Pre-built by pa/scripts/build_pa_precincts.py through
+   * scripts/statewide_precincts.py's CountyLayers (data/app/pa-precincts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere. Each precinct is cut to its own county as the Census Bureau
+   * draws it, because the counties' maps reach past their lines into one
+   * another.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Each county names and
+   * numbers its precincts its own way (Philadelphia by ward and division, as
+   * in 1303, and Erie with numbers such as 32-0-6), and the card prints them
+   * as the county writes them, with whose map it is (Berks's with the
+   * sentence its terms require, Chester's with its licence) and the date the
+   * county last edited its layer where the layer gives one. A point in any
+   * other county gets the empty card, which says which counties the map
+   * draws. The card is the engine's county-precincts block.
+   * ---------- */
+  registerCountyPrecinctLayer({
+    id: "voting-precinct",
+    label: "Voting Precinct",
+    file: "data/app/pa-precincts.json",
+    // the finest tiling on the map: a light stroke, so it reads under the
+    // broader boundaries rather than competing with them
+    style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 },
+    coverage: inPennsylvania,
+    emptyNote: "This point is in no precinct this map draws. It draws the precincts of 22 of " +
+      "Pennsylvania's 67 counties: Philadelphia, Allegheny, Montgomery, Bucks, " +
+      "Delaware, Chester, York, Berks, Dauphin, Erie, Cumberland, Washington, Centre, " +
+      "Franklin, Schuylkill, Cambria, Pike, Bedford, Union, McKean, Snyder and " +
+      "Wyoming. A few small pieces of those counties, most of them narrow strips along " +
+      "their edges where a county's map stops short of the Census Bureau's county line, " +
+      "are in no precinct here either. There, or anywhere else, ask your county's board " +
+      "of elections which precinct you are in.",
+    // whose map each county's precincts are drawn from, by county GEOID;
+    // pa/scripts/build_pa_precincts.py refuses to build unless each is here
+    sources: {
+      "42003": "From Allegheny County's layer of its voting districts.",
+      "42009": "From Bedford County's layer of its voting precincts.",
+      // the sentence Berks's terms require on any product that uses its data
+      "42011": "From Berks County's layer of its election precincts. Information is based on " +
+        "geospatial data from the County of Berks.",
+      "42017": "From Bucks County's layer of its voting precincts.",
+      "42021": "From Cambria County's layer of its voting precincts.",
+      "42027": "From Centre County's layer of its voting precincts.",
+      "42029": "From Chester County's layer of its voting precincts, which the county shares " +
+        "under the Creative Commons Attribution-NonCommercial-ShareAlike licence (CC " +
+        "BY-NC-SA). This copy, cut to the county line and simplified, is shared under " +
+        "the same licence.",
+      "42041": "From Cumberland County's layer of its voting precincts.",
+      "42043": "From Dauphin County's layer of its voting districts.",
+      "42045": "From the Delaware County Planning Department's layer of the county's voting " +
+        "precincts.",
+      "42049": "From Erie County's layer of its voting precincts.",
+      "42055": "From Franklin County's layer of its local election districts.",
+      "42083": "From McKean County's layer of its voter precincts.",
+      "42091": "From Montgomery County's layer of its voting districts.",
+      "42101": "From the City of Philadelphia's layer of its political divisions.",
+      "42103": "From Pike County's layer of its voting districts.",
+      "42107": "From Schuylkill County's layer of its election precincts.",
+      "42109": "From Union County's layer of Snyder County's voting precincts.",
+      "42119": "From Union County's layer of its voting precincts.",
+      "42125": "From Washington County's layer of its election precincts.",
+      "42131": "From Wyoming County's layer of its voting districts.",
+      "42133": "From York County's layer of its precincts."
+    },
+    exactness: "The county's lines are drawn here to within 4 metres, and at the county's edge " +
+      "the line is the Census Bureau's county line. For a definitive answer, ask your " +
+      "county's board of elections.",
+    whereToVote: {
+      label: "Find your polling place, from the Department of State",
+      url: "https://www.pa.gov/services/vote/find-your-local-polling-place"
     }
   });
 
@@ -19132,7 +19512,7 @@ function initPennsylvaniaExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "pa-senate", "pa-house", "pa-judicial-district",
     "school-district-unified",
-    "county", "municipality", "zip-code",
+    "county", "municipality", "voting-precinct", "zip-code",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19658,10 +20038,11 @@ function initPennsylvaniaExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#2F6B3A": "#6FBE7B",
-    "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1",
-    "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
+    "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8",
+    "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-vt-shell-v1";
+const CACHE_NAME = "districtry-vt-shell-v2";
 
 const SHELL_URLS = [
   "./",
@@ -49,6 +49,8 @@ const GEOMETRY_URLS = [
   "./data/app/congress-districts.json",
   "./data/app/vt-senate-districts.json",
   "./data/app/vt-house-districts.json",
+  "./data/app/vt-city-wards.json",
+  "./data/app/vt-voting-districts.json",
   "./data/app/zip-index.json",
 ];
 
@@ -60,6 +62,7 @@ const ROSTER_URLS = [
   "./data/app/vt-senate-members.json",
   "./data/app/vt-house-members.json",
   "./data/app/vt-county-judges.json",
+  "./data/app/vt-city-councils.json",
   "./data/app/coverage-gaps.json",
   "./data/app/statewide-officials.json",
 ];

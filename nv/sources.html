@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,21 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">nv-assembly-members.json, rebuilt weekly by CI from the Assembly member list on the Legislature's own site (leg.state.nv.us): name (from the member's own page), party, the member's Carson City room and telephone, the chamber's mailing address for mail during session, any work telephone printed for the member, and the member's e-mail address.</td>
                 <td data-label="Where it applies">Nevada — statewide, all 42 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Las Vegas, Henderson, Reno, North Las Vegas or Sparks council ward containing the point, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/F1v0ufATbBQScMtY/ArcGIS/rest/services/Council_Wards/FeatureServer/337" target="_blank" rel="noopener">City of Las Vegas — Six Council Wards (CLV_WARDS), layer 337 of Council_Wards on ArcGIS Online in the city's own organisation: 6 wards, the 84 records of unincorporated county islands left out, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataAdministrativeBoundaries/MapServer/2" target="_blank" rel="noopener">City of Henderson — City Council Wards, layer 2 of public/OpenDataAdministrativeBoundaries on the city's own map server: 4 wards, read 2026-11-28, the ward field alone requested.</a></li>
+                    <li><a href="https://pwmaps.reno.gov/server/rest/services/PublicWorks/City_Wards/MapServer/0" target="_blank" rel="noopener">City of Reno — City Wards, layer 0 of PublicWorks/City_Wards on the city's own map server: 6 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.clarkcountynv.gov/arcgis/rest/services/OpenData/PoliticalBoundaries/MapServer/5" target="_blank" rel="noopener">Clark County GIS — Ward, layer 5 of OpenData/PoliticalBoundaries on the county's map server, the voter wards of every city in the county: North Las Vegas's 4 wards (PLACE 80), read 2026-11-28, because the city publishes no ward map this project could read.</a></li>
+                    <li><a href="https://gis.sparksnv.gov/server/rest/services/Accela/AccelaSparks/MapServer/4" target="_blank" rel="noopener">City of Sparks — Wards, layer 4 of Accela/AccelaSparks on the city's own map server: 5 wards, read 2026-11-28, the ward field alone requested.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each ward elects, from the same roster the City card reads (nv/data/app/nv-city-councils.json), written down from each city's own pages and proved against them by nv/scripts/build_nv_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Las Vegas, Henderson, Reno, North Las Vegas and Sparks. Carson City elects its mayor and supervisors by the whole city, and its wards are not drawn. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1317,7 +1332,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1358,6 +1373,17 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Nevada has no township governments, so outside a city the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Nevada — statewide.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, numbered as the Secretary of State's map writes it, and its county.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services3.arcgis.com/iA234nnoeyVpVK86/arcgis/rest/services/NVSOS/FeatureServer/0" target="_blank" rel="noopener">Nevada Secretary of State — NVSOS Precincts 2026, layer 0 of the NVSOS feature service in the Secretary's ArcGIS Online organisation (item NVSOS 2026 Precincts, owner NVSOSGIS), last edited 2026-04-24: 2,033 records for 1,855 precincts in all 17 counties, read 2026-11-29; pre-built for the state by nv/scripts/build_nv_precincts.py and shipped with the app. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Nevada — statewide.</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city containing the point, or that the point is outside every city.</td>
@@ -1366,7 +1392,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 19 features for Nevada, measured 2026-11-10: 18 cities and Carson City, which the Census records with no type because the city and its county are one government. MOST OF NEVADA IS IN NO CITY (about 1% of its land is inside one), the Las Vegas Strip among it, and there the county is the general-purpose local government, so an empty card says the point is outside every city rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Nevada's mayors and council members was read in this pass; the card names the city and links nothing it has not verified. Recorded as gap nv-municipal-officeholders.</td>
+                <td data-label="Who it names">In Nevada's six cities of 25,000 people or more (Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City), the mayor and every council member, and Carson City's mayor and Board of Supervisors, written down from each city's own pages and proved against those pages by nv/scripts/build_nv_city_councils.py, which fails when a name is no longer on the page it cites (nv/data/app/nv-city-councils.json, 35 seats read 2026-11-28; the pages of Henderson, North Las Vegas and Carson City refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line the page gives the office is not shown. The council members of the first five cities are elected by their ward's own voters, and those wards are drawn on the City Council District layer; Carson City elects its mayor and supervisors by the whole city. Every other city names no one yet, recorded as gap nv-municipal-officeholders.</td>
                 <td data-label="Where it applies">Nevada — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1577,10 +1603,32 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/nv/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, numbered as the Secretary of State's map writes it, and its county. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/nv/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/nv/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Nevada Secretary of State — NVSOS Precincts 2026, layer 0 of the NVSOS feature service in the Secretary's ArcGIS Online organisation (item NVSOS 2026 Precincts, owner NVSOSGIS), last edited 2026-04-24: 2,033 records for 1,855 precincts in all 17 counties, read 2026-11-29; pre-built for the state by nv/scripts/build_nv_precincts.py and shipped with the app. No licence is named.",
+          "url": "https://services3.arcgis.com/iA234nnoeyVpVK86/arcgis/rest/services/NVSOS/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Nevada — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/nv/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City",
-      "description": "The incorporated city containing the point, or that the point is outside every city. NO OFFICEHOLDER YET. No statewide roster of Nevada's mayors and council members was read in this pass; the card names the city and links nothing it has not verified. Recorded as gap nv-municipal-officeholders.",
+      "description": "The incorporated city containing the point, or that the point is outside every city. In Nevada's six cities of 25,000 people or more (Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City), the mayor and every council member, and Carson City's mayor and Board of Supervisors, written down from each city's own pages and proved against those pages by nv/scripts/build_nv_city_councils.py, which fails when a name is no longer on the page it cites (nv/data/app/nv-city-councils.json, 35 seats read 2026-11-28; the pages of Henderson, North Las Vegas and Carson City refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line the page gives the office is not shown. The council members of the first five cities are elected by their ward's own voters, and those wards are drawn on the City Council District layer; Carson City elects its mayor and supervisors by the whole city. Every other city names no one yet, recorded as gap nv-municipal-officeholders.",
       "url": "https://districtry.com/nv/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/nv/sources.html#catalog"
@@ -1595,6 +1643,48 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Nevada — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/nv/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Las Vegas, Henderson, Reno, North Las Vegas or Sparks council ward containing the point, and the member its voters elect. The member each ward elects, from the same roster the City card reads (nv/data/app/nv-city-councils.json), written down from each city's own pages and proved against them by nv/scripts/build_nv_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/nv/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/nv/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Las Vegas — Six Council Wards (CLV_WARDS), layer 337 of Council_Wards on ArcGIS Online in the city's own organisation: 6 wards, the 84 records of unincorporated county islands left out, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/F1v0ufATbBQScMtY/ArcGIS/rest/services/Council_Wards/FeatureServer/337"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Henderson — City Council Wards, layer 2 of public/OpenDataAdministrativeBoundaries on the city's own map server: 4 wards, read 2026-11-28, the ward field alone requested.",
+          "url": "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataAdministrativeBoundaries/MapServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Reno — City Wards, layer 0 of PublicWorks/City_Wards on the city's own map server: 6 wards, read 2026-11-28.",
+          "url": "https://pwmaps.reno.gov/server/rest/services/PublicWorks/City_Wards/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Clark County GIS — Ward, layer 5 of OpenData/PoliticalBoundaries on the county's map server, the voter wards of every city in the county: North Las Vegas's 4 wards (PLACE 80), read 2026-11-28, because the city publishes no ward map this project could read.",
+          "url": "https://maps.clarkcountynv.gov/arcgis/rest/services/OpenData/PoliticalBoundaries/MapServer/5"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Sparks — Wards, layer 4 of Accela/AccelaSparks on the city's own map server: 5 wards, read 2026-11-28, the ward field alone requested.",
+          "url": "https://gis.sparksnv.gov/server/rest/services/Accela/AccelaSparks/MapServer/4"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Las Vegas, Henderson, Reno, North Las Vegas and Sparks. Carson City elects its mayor and supervisors by the whole city, and its wards are not drawn. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

@@ -4675,8 +4675,9 @@ function initUtahExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "ut-judicial-district": "utj", "ut-senate": "uts",
     "county": "co", "school-district-unified": "su", "ut-house": "uth", "zip-code": "zp",
-    "county-subdivision": "cs", "municipality": "mu", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4684,7 +4685,8 @@ function initUtahExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["ut-senate"],
     "state-house": ["ut-house"], "trial-court-district": ["ut-judicial-district"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
@@ -4707,7 +4709,7 @@ function initUtahExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "ut-senate-districts.json", "ut-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "ut-judicial-districts.json" ];
+    "tribal-areas.json", "ut-judicial-districts.json", "ut-city-wards.json", "ut-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,7 +11614,9 @@ function initUtahExplorer() {
     "ut-house",          // 75 House districts, each electing one representative
     "zip-code",          // 303 ZIP Code Tabulation Areas that reach into Utah (361 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 93 census county divisions, about 2,300 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 3,331 ballot areas in 2,783 precincts tiling the state, pre-built from the state's voter database layer — 66.01 km2 mean area, land and water (median 1.02), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 2,300 km2 of land), and ranked above City, so a city and its council districts draw on top
     "municipality",      // 255 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
+    "city-ward",         // the council districts of seventeen cities and metro townships, ranked just after City, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Utah has 9 pieces, 7 reservations and 2 pieces of off-reservation trust land, held by 7 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Uintah and Ouray Reservation (17,671.4 km², mostly Duchesne and Uintah counties), the Navajo Nation Reservation (5,188.9 km² in Utah, 8.9% of it, San Juan County), the Goshute Reservation (202.5 km² in Utah, 41.6% of it, Juab County), the Paiute (UT) Reservation (131.2 km²) and the Skull Valley Reservation (72.9 km², Tooele County); the smallest is the Northwestern Shoshone Reservation (0.788 km², Box Elder County). Three pieces cross the state line and are drawn whole: the Navajo Nation, Goshute and Ute Mountain reservations. The Navajo Nation is seated in Arizona and the Ute Mountain Ute Tribe in Colorado. The Census draws tribal subdivisions on the Navajo Nation alone. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -16284,6 +16288,362 @@ function initUtahExplorer() {
     });
   }
   /* ==== ENGINE:END statewide-officials ==== */
+  /* ==== ENGINE:BEGIN city-council-cards ==== */
+  /* ---------- City councils: the City card's council rows and the City Council District layer ----------
+   * One copy for every state whose data/app/<tag>-city-councils.json is
+   * written by scripts/city_councils.py: one record per city, keyed by its
+   * Census place GEOID, with the city's name, body, how (how the seats are
+   * elected, in the city's own words), read (the oldest read of its pages),
+   * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
+   * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
+   * phonesExtra, email and sourceUrl.
+   *
+   * cityCouncils(opts) returns what a state's City card calls:
+   *   opts.file       the roster file
+   *   opts.titleSeat  a RegExp for seat labels that are titles the council
+   *                   gives one of its members ("Mayor Pro Tem", "Council
+   *                   President"); a matching seat shows its label as its badge
+   *   opts.memberWord what the city calls one member (default "council
+   *                   member"; "assembly member", "city councilor")
+   * registerCityWardLayer(opts) registers the City Council District layer
+   * (see its own comment for its options).
+   * ---------- */
+  var CITY_COUNCIL_NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
+    "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  function cityCouncils(opts) {
+    var memberWord = opts.memberWord || "council member";
+    // "member", "councilor"
+    var noun = memberWord.split(" ").pop();
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "town" for a council its own name calls a town's ("Town Council"),
+    // otherwise "city"
+    function place(council) {
+      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+    }
+    // the mayor, or the chief executive of a consolidated city and county
+    function isHead(seat) {
+      return seat.role === "Mayor" || seat.role === "Chief Executive";
+    }
+    // "Ward 3", or, for a ward a city names, "Northeast Ward"; a council may
+    // give some wards a word of their own (council.wardWords: Burlington's
+    // four districts beside its eight wards)
+    function wardName(council, ward) {
+      var w = String(ward);
+      var word = String((council.wardWords && council.wardWords[w]) || council.wardWord || "Ward");
+      return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+    }
+    // The seat as its body names its members: "Mayor", "Vice Mayor",
+    // "Council, District 1", "Council, At large", and "Mayor, District 5" for
+    // a member the council chose as mayor whose district's seat the whole
+    // city elects
+    function seatBadge(council, seat) {
+      var role = String(seat.role);
+      if (isHead(seat) || role === "Vice Mayor") {
+        return seat.ward != null && !seat.byWard ? role + ", " + wardName(council, seat.ward) : role;
+      }
+      if (opts.titleSeat && opts.titleSeat.test(String(seat.seat))) return String(seat.seat);
+      return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+    }
+    // Who elects the seat, unless its own label already says so. `whole` is
+    // what a city that is more than a city says instead ("elected by the
+    // whole municipality").
+    function seatElectedBy(council, seat, whole) {
+      if (/at large/i.test(String(seat.seat))) return null;
+      if (seat.byWard && seat.ward != null) {
+        // a mayor or vice mayor the council chose from among its ward
+        // members; "the East Ward" for a ward a city names
+        return (isHead(seat) || seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+          (/^[A-Z][a-z]+$/.test(String(seat.ward)) ? "the " : "") + wardName(council, seat.ward);
+      }
+      return whole || "elected by the whole " + place(council);
+    }
+    // A named seat and a seat the city shows as vacant each get a row; a
+    // seat no page names is said once, below the rows.
+    function people(council, seats, whole) {
+      var out = [];
+      seats.forEach(function (seat) {
+        if (seat.unnamed) return;
+        var by = seatElectedBy(council, seat, whole);
+        out.push(seat.vacant ? {
+          name: "Vacant",
+          badge: seatBadge(council, seat),
+          note: [String(council.name) + "'s own page shows this seat as vacant", by].filter(Boolean).join(" · ")
+        } : {
+          name: String(seat.name),
+          badge: seatBadge(council, seat),
+          note: by,
+          phone: seat.phone,
+          phonesExtra: seat.phonesExtra,
+          email: seat.email
+        });
+      });
+      return out;
+    }
+    // Below the names: any seat no page names, how the seats are elected,
+    // where the names come from and when they were read, and, for a city
+    // that elects by ward, which layer draws its wards or that they are not
+    // drawn.
+    function readNote(council) {
+      var read = council.read ? statewideDate(council.read) : null;
+      return (read ? " Read on " + read + "." : "") + (council.readByHand
+        ? " The " + place(council) + "'s website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+        : "");
+    }
+    function sourceRow(council) {
+      return {
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
+          " If a seat has changed hands since, " + String(council.name) +
+          "'s own website or clerk says who holds it now."
+      };
+    }
+    function after(council, seats) {
+      var rows = [];
+      var unnamed = seats.filter(function (s) { return s.unnamed; });
+      var none = unnamed.length === seats.length;
+      if (unnamed.length) {
+        rows.push({
+          label: none ? "Who holds the seats" : "Seats not named",
+          value: String(unnamed[0].unnamed) + (none
+            ? readNote(council)
+            : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+        });
+      }
+      rows.push({ label: "How the seats are elected", value: String(council.how) });
+      if (!none) rows.push(sourceRow(council));
+      var word = String(council.wardWord || "Ward").toLowerCase();
+      var byWard = seats.filter(function (s) { return s.byWard; });
+      if (council.wardsDrawn === false) {
+        rows.push({
+          label: "Which " + word + " this point is in",
+          value: "This app does not draw " + String(council.name) + "'s " + word +
+            "s yet, so it cannot say which " + word + " this point is in. The " + place(council) + "'s own " +
+            word + " map shows it."
+        });
+      } else if (byWard.length) {
+        // "ward", or "ward and district" for a city with two kinds
+        var kinds = [];
+        byWard.forEach(function (s) {
+          var k = String((council.wardWords && council.wardWords[String(s.ward)]) ||
+            council.wardWord || "Ward").toLowerCase();
+          if (kinds.indexOf(k) < 0) kinds.push(k);
+        });
+        // a point in two kinds of ward, or in a ward that elects two members
+        var two = kinds.length > 1 || byWard.some(function (s, i) {
+          return byWard.some(function (t, j) { return j !== i && String(t.ward) === String(s.ward); });
+        });
+        rows.push({
+          label: "Which " + kinds.join(" and ") + " this point is in",
+          value: "The " + (api.wardLayer || "City Council District") + " layer draws " +
+            String(council.name) + "'s " + kinds.join("s and ") + "s and names the " + noun +
+            (two ? "s" : "") + " for this point's " + kinds.join(" and ") + "."
+        });
+      }
+      return rows;
+    }
+    function link(council) {
+      // the council's own page where the names come from several pages
+      if (council && council.page) {
+        return { label: String(council.name) + "'s " + String(council.body), url: String(council.page) };
+      }
+      var seats = (council && council.seats) || [];
+      for (var i = 0; i < seats.length; i++) {
+        if (!isHead(seats[i]) && seats[i].sourceUrl) {
+          return {
+            label: council.note ? "The page these names come from"
+              : String(council.name) + "'s " + String(council.body),
+            url: String(seats[i].sourceUrl)
+          };
+        }
+      }
+      return null;
+    }
+    // A roster that fails to load leaves the card standing and says so,
+    // rather than taking the boundary answer down with it.
+    function join(result, key) {
+      return load().then(function (roster) {
+        result.council = (roster && key != null) ? roster[String(key)] || null : null;
+        return result;
+      }, function () {
+        result.rosterFailed = true;
+        return result;
+      });
+    }
+    // Card convention: identity -> officeholders. Each seat names who elects
+    // it, its ward's own voters or the whole city.
+    function addTo(wrap, council, whole) {
+      var seats = council.seats || [];
+      var rows = people(council, seats, whole);
+      if (rows.length) wrap.appendChild(renderPersonRows(rows));
+      wrap.appendChild(renderFieldStack(after(council, seats)));
+    }
+    // wardLayer: the label of the layer that draws the wards, which
+    // registerCityWardLayer sets
+    var api = {
+      load: load, place: place, isHead: isHead, people: people, sourceRow: sourceRow, link: link, join: join, addTo: addTo,
+      memberWord: memberWord, wardLayer: null
+    };
+    return api;
+  }
+
+  /* The City Council District layer: the wards or council districts of a
+   * state's cities, from data/app/<tag>-city-wards.json (scripts/
+   * city_ward_maps.py, each map held to the Census outline of its city, so a
+   * click is answered in the browser and no point is sent anywhere), joined
+   * to the roster the City card reads. Options:
+   *   id, label, coverage, emptyNote, style   as registerLayer's
+   *   councils    the state's cityCouncils(...)
+   *   file        the ward file
+   *   drawnFrom   whose map a ward is drawn from when the ward does not say
+   *               (default "the map its city publishes")
+   *   cardName    the card that names the whole city's seats (default "City card")
+   *   place       function (council) giving what the council governs, "city"
+   *               or "town", for "Elected by the whole town" (default: "town"
+   *               where the council's own name says so, "Town Council")
+   *   clerk       who gives a definitive answer (default "the city clerk", or
+   *               the town's)
+   *   notes       {GEOID: {wholeLabel, whole, reach}} for a city that is more
+   *               than a city: the label over the seats its whole electorate
+   *               elects, what follows their count, and a row on who else
+   *               votes in its wards
+   */
+  function registerCityWardLayer(opts) {
+    var councils = opts.councils;
+    councils.wardLayer = opts.label;
+    var cardName = opts.cardName || "City card";
+    var memberWord = councils.memberWord;
+    var loadWards = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "The mayor and two council members. The City card names them.": the
+    // seats the whole city elects, which the City card names, without saying
+    // whether the mayor sits on the council, which differs by city
+    function wholeCity(seats, note) {
+      var named = seats.filter(function (s) { return !s.byWard && !s.unnamed; });
+      var head = null;
+      named.forEach(function (s) { if (!head && councils.isHead(s)) head = s; });
+      var vice = named.some(function (s) { return s.role === "Vice Mayor"; });
+      var president = named.some(function (s) { return String(s.seat) === "Council President"; });
+      var others = named.filter(function (s) {
+        return !councils.isHead(s) && s.role !== "Vice Mayor" && String(s.seat) !== "Council President";
+      });
+      var n = others.length;
+      // "director" on a board of directors, "commissioner", and otherwise
+      // the state's word for a member
+      var word = n && others[0].role !== "Council member" && others.every(function (s) {
+        return s.role === others[0].role;
+      }) ? String(others[0].role).toLowerCase() : memberWord;
+      var headWord = head ? "the " + String(head.role).toLowerCase() : null;
+      var parts = [];
+      if (headWord) parts.push(headWord);
+      if (vice) parts.push("the vice mayor");
+      if (president) parts.push("the Council President");
+      // "aldermen", "commissioners"
+      if (n) parts.push((CITY_COUNCIL_NUMBERS[n] || String(n)) + " " +
+        (n === 1 ? word : /man$/.test(word) ? word.slice(0, -3) + "men" : word + "s"));
+      if (!parts.length) return null;
+      var text = parts.length === 1 ? parts[0]
+        : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+      return text.charAt(0).toUpperCase() + text.slice(1) + (note ? ", " + note : "") +
+        ". The " + cardName + " names " +
+        (parts.length > 1 ? "them" : head ? headWord : n === 1 ? "that " + word
+          : vice ? "the vice mayor" : president ? "the Council President" : "them") + ".";
+    }
+    registerLayer({
+      id: opts.id,
+      group: "political",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: loadWards, style: opts.style },
+      hoverName: function (feature) {
+        var p = feature.properties || {};
+        return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+      },
+      query: function (point, seq) {
+        // every ward holding the point: one, or one of each kind in a city
+        // with two (Burlington's wards and districts, Memphis's districts and
+        // super districts)
+        return featureSetAt(loadWards, point).then(function (geo) {
+          var wards = ((geo && geo.features) || []).filter(function (f) {
+            return f.geometry && pointInGeometry(point, f.geometry);
+          }).map(function (f) { return f.properties || {}; });
+          if (!wards.length) return null;
+          // the roster failing is not this layer failing: the ward still
+          // answers, and the card says the names did not load
+          var result = { seq: seq, props: wards[0], wards: wards, council: null };
+          return councils.join(result, result.props.geoid);
+        });
+      },
+      render: function (result) {
+        var p = result.props;
+        var council = result.council;
+        var notes = (opts.notes && opts.notes[String(p.geoid)]) || {};
+        var place = !council ? "city" : opts.place ? opts.place(council) : councils.place(council);
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: String(p.label),
+          note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+        }));
+        // Card convention: identity -> officeholder. The members for this
+        // ward, its own voters' or, where a city ties a seat to a ward and
+        // the whole city elects it (Gastonia's Wards 3, 4 and 6 until 2027),
+        // the whole city's; then a second ward of the same city holding the
+        // point under its own label. The other seats the whole city elects
+        // are named on the City card.
+        var seats = (council && council.seats) || [];
+        function electedBy(ward) {
+          return seats.filter(function (s) {
+            return s.ward != null && String(s.ward) === String(ward.ward);
+          });
+        }
+        var mine = electedBy(p);
+        var people = council ? councils.people(council, mine, "elected by the whole " + place) : [];
+        if (people.length) wrap.appendChild(renderPersonRows(people));
+        (result.wards || []).slice(1).forEach(function (w) {
+          if (String(w.geoid) !== String(p.geoid)) return;
+          var theirs = electedBy(w);
+          mine = mine.concat(theirs);
+          wrap.appendChild(renderSectionLabel(String(w.label)));
+          var more = council ? councils.people(council, theirs, "elected by the whole " + place) : [];
+          if (more.length) wrap.appendChild(renderPersonRows(more, { tinted: true }));
+        });
+        var rows = [];
+        if (result.rosterFailed) {
+          rows.push({
+            label: memberWord.charAt(0).toUpperCase() + memberWord.slice(1),
+            value: "The list of " + memberWord + "s did not load, so no name is shown."
+          });
+        }
+        if (council) {
+          var unnamed = mine.filter(function (s) { return s.unnamed; });
+          if (unnamed.length) {
+            rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+          }
+          var whole = wholeCity(seats.filter(function (s) { return mine.indexOf(s) < 0; }), notes.whole);
+          if (whole) rows.push({ label: notes.wholeLabel || "Elected by the whole " + place, value: whole });
+          rows.push({ label: "How the seats are elected", value: String(council.how) });
+          rows.push(councils.sourceRow(council));
+        }
+        if (notes.reach) rows.push({ label: "Beyond the city", value: notes.reach });
+        rows.push({
+          label: "How this line is drawn",
+          value: "Drawn from " + String(p.drawnFrom || opts.drawnFrom || "the map its city publishes") +
+            ". The lines are drawn here to within 4 metres; for a definitive " +
+            "answer, ask " + (opts.clerk || "the " + place + " clerk") + "."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function (result) {
+        return result && result.council ? councils.link(result.council) : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END city-council-cards ==== */
   /* ==== ENGINE:BEGIN next-election ==== */
   /* ---------- Next election (Adam, 2026-11-15: "Most of my traffic came in
    * the lead up to the midterms. I want visitors to know I'll have election
@@ -16813,9 +17173,25 @@ function initUtahExplorer() {
    * AREALAND, 6,191.6 of 213,921.7 km2, measured 2026-11-12), and the county is the
    * general-purpose local government everywhere else.
    *
-   * NO OFFICEHOLDER YET. No statewide list of Utah's mayors and councils
-   * has been read, so the card names no one rather than guessing. Recorded as
-   * gap ut-municipal-officeholders.
+   * THE THIRTY-EIGHT CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND
+   * COUNCIL (Salt Lake City, West Valley City, West Jordan, Provo, Orem,
+   * Sandy, St. George, Ogden, Layton, South Jordan, Lehi, Millcreek,
+   * Taylorsville, Herriman, Logan, Draper, Murray, Bountiful, Riverton,
+   * Eagle Mountain, Spanish Fork, Roy, Pleasant Grove, Saratoga Springs,
+   * Kearns, Midvale, Tooele, Springville, Cedar City, Cottonwood Heights,
+   * American Fork, Kaysville, Syracuse, Holladay, Clearfield, Magna,
+   * Washington and South Salt Lake), written down from each one's own pages
+   * and proved against those pages on every build
+   * (ut/scripts/build_ut_city_councils.py through scripts/city_councils.py;
+   * data/app/ut-city-councils.json, a roster, so network-first). Every seat
+   * says whether its district's own voters or the whole city elect it; the
+   * builder says what shows it for each city. Seventeen cities' districts
+   * are drawn on the City Council District layer (5b below); West Valley
+   * City elects by district with no map this app can read, and twenty
+   * cities elect every member at large.
+   *
+   * Utah's other cities and towns name nobody: the card names no one rather
+   * than guessing. Recorded as gap ut-municipal-officeholders.
    * ---------- */
   var loadPlaces = tigerStatewideLoader(
     TIGERWEB_SERVICES + "Places_CouSub_ConCity_SubMCD/MapServer", 4,
@@ -16827,6 +17203,14 @@ function initUtahExplorer() {
   // A place whose government differs from the usual form, by GEOID: its type
   // row and the officials row its card prints instead of the general ones.
   var UT_SPECIAL_PLACES = {};
+  // The mayor and council of each city of 25,000 people or more, keyed by
+  // the city's Census id; every seat says who elects it and which page
+  // names it.
+  var utCouncils = cityCouncils({
+    file: "data/app/ut-city-councils.json"
+  });
+
+
 
   registerLayer({
     id: "municipality",
@@ -16855,15 +17239,17 @@ function initUtahExplorer() {
         var props = feature.properties || {};
         var name = findPropCI(props, ["name"]);
         var base = findPropCI(props, ["basename"]);
-        return {
+        var result = {
           seq: seq,
           name: name,
           // NAME minus BASENAME, so the type can never contradict the name
           // above it
           kind: subdivisionKind(name, base),
           funcstat: String(findPropCI(props, ["funcstat"]) || ""),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        return utCouncils.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -16888,20 +17274,70 @@ function initUtahExplorer() {
       } else if (result.kind && UT_PLACE_KINDS.hasOwnProperty(result.kind)) {
         rows.push({ label: "Type", value: UT_PLACE_KINDS[result.kind] });
       }
-      if (special) {
-        rows.push({ label: special.officialsLabel, value: special.officials });
-      } else {
-        rows.push({
+      var council = result.council;
+      if (!council) {
+        rows.push(result.rosterFailed ? {
           label: "Your local officials",
-          value: "Not named here. No statewide list of Utah's mayors and " +
-            "councils has been read for this app, and it does not guess in the " +
-            "meantime, so this city or town's own website is the current source."
+          value: "The list of mayors and councils did not load, so no name is shown. " +
+            "This city or town's own website names its officials."
+        } : {
+          label: "Your local officials",
+          value: "Not named here. This app names the mayor and council of Utah's 38 " +
+            "cities of 25,000 people or more, from each one's own website, and this " +
+            "city or town is not one of them. Its own website is the current source."
         });
       }
       wrap.appendChild(renderFieldStack(rows));
+      if (council) {
+        utCouncils.addTo(wrap, council);
+      }
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? utCouncils.link(result.council) : null;
     }
   });
+  /* ---------- 5b. City Council District ----------
+   * The council districts of seventeen of Utah's cities of 25,000 or more
+   * (Salt Lake City, West Jordan, Provo, Sandy, Ogden, South Jordan,
+   * Millcreek, Taylorsville, Herriman, Murray, Riverton, Kearns, Magna,
+   * Midvale, Cottonwood Heights, Holladay and South Salt Lake), read from the
+   * map each one, or for Kearns and Magna the Greater Salt Lake Municipal
+   * Services District, publishes, because no state office publishes one.
+   * West Valley City elects by district and publishes its map only on a
+   * server this app's reader cannot read; the other twenty cities elect every
+   * member at large. Pre-built by ut/scripts/build_ut_city_wards.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its city, so a click is answered in the browser and no point is sent
+   * anywhere. Each district's card says whose map it is drawn from, and that
+   * it is drawn here to within 4 metres. Ground inside a city's Census
+   * outline that its map leaves out (about a quarter of Provo's, the mountain
+   * land east of the city) is in no district here.
+   *
+   * The members are the council roster the City card reads
+   * (data/app/ut-city-councils.json): the seats each district's own voters
+   * elect, proved on the city's own page when the roster was built;
+   * ut/scripts/build_ut_city_councils.py --check holds every drawn district
+   * to a seat its voters elect.
+   * ---------- */
+  registerCityWardLayer({
+    id: "city-ward",
+    label: "City Council District",
+    councils: utCouncils,
+    file: "data/app/ut-city-wards.json",
+    coverage: inUtah,
+    emptyNote: "This point is not in a council district this map draws. It draws the " +
+      "districts of 17 Utah cities: Salt Lake City, West Jordan, Provo, Sandy, Ogden, " +
+      "South Jordan, Millcreek, Taylorsville, Herriman, Murray, Riverton, Kearns, Magna, " +
+      "Midvale, Cottonwood Heights, Holladay and South Salt Lake. The City card names the " +
+      "mayor and council of all 38 Utah cities of 25,000 people or more. Ground inside a " +
+      "city that its map leaves out, such as the mountain land east of Provo, is in no " +
+      "district here.",
+    // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+    style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
+  });
+
+
 
   /* ---------- 6. School District — TIGERweb's unified districts ----------
    * Measured 2026-11-12 against TIGERweb School/MapServer for STATE='49':
@@ -17320,6 +17756,101 @@ function initUtahExplorer() {
       var gov = status && GOVERNMENT.hasOwnProperty(status) ? GOVERNMENT[status] : null;
       if (gov) wrap.appendChild(renderFieldStack([{ label: "Government", value: gov }]));
       return wrap;
+    }
+  });
+
+  /* ---------- 7a2. Voting Precinct — the ballot areas in the state's voter database ----------
+   * Utah's 3,331 ballot areas in 2,783 precincts, from VistaBallotAreas, the
+   * one statewide layer the Utah Geospatial Resource Center keeps with the
+   * Lieutenant Governor's Office of Elections: each county's precinct and
+   * subprecinct map as loaded into VISTA, the state's voter database, which
+   * decides which ballot a voter gets. Where a district line crosses a
+   * precinct the county splits it into subprecincts, one for each ballot, so
+   * the map draws ballot areas and the card says which part of the precinct
+   * the point is in. Pre-built by ut/scripts/build_ut_precincts.py through
+   * scripts/statewide_precincts.py (data/app/ut-precincts.json, same-origin),
+   * so a click is answered in the browser and no point is sent anywhere.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Each county writes its
+   * precinct codes its own way and the card prints them as written, with
+   * the date the county's current map took effect in VISTA.
+   * ---------- */
+  var loadUtPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/ut-precincts.json", {}, 2);
+  });
+
+  var UT_PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  registerLayer({
+    id: "voting-precinct",
+    group: "geography",
+    label: "Voting Precinct",
+    overlay: {
+      load: loadUtPrecincts,
+      // the finest tiling on this map: a light stroke, so it reads under the
+      // broader boundaries rather than competing with them
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.name != null && String(p.name) !== "" ? "Precinct " + String(p.name) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadUtPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        function text(v) { return v != null && String(v) !== "" ? String(v) : null; }
+        return {
+          seq: seq,
+          name: text(props.name),
+          key: text(props.key),
+          sub: text(props.sub),
+          alias: text(props.alias),
+          effective: text(props.effective),
+          county: text(props.county)
+        };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.name ? "Precinct " + result.name : "Unknown precinct",
+        note: result.county
+      }));
+      var rows = [{ label: "Who it elects", value: UT_PRECINCT_ELECTS }];
+      if (result.alias) rows.push({ label: "The county's name for it", value: result.alias });
+      if (result.key) {
+        rows.push({
+          label: "Ballot area",
+          value: result.sub
+            ? result.key + " in the state's voter database: subprecinct " + result.sub + " of this " +
+              "precinct. A county splits a precinct where a district line crosses it, so that each " +
+              "part gets the ballot for its own districts."
+            : result.key + " in the state's voter database, the whole precinct."
+        });
+      }
+      rows.push({
+        label: "In effect since",
+        value: result.effective
+          ? "The county's current precinct map took effect in the state's voter database on " +
+            statewideDate(result.effective) + "."
+          : "The state's map gives no date for this county's precinct map."
+      });
+      rows.push({
+        label: "How exact this line is",
+        value: "The state's lines are drawn here to within 4 metres. For a definitive " +
+          "answer, ask your county clerk."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "Find where to vote",
+        url: "https://votesearch.utah.gov/voter-search/search/search-by-address/how-and-where-can-i-vote"
+      };
     }
   });
 
@@ -19341,7 +19872,8 @@ function initUtahExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "ut-senate", "ut-house", "ut-judicial-district",
     "school-district-unified",
-    "county", "county-subdivision", "municipality", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
+    "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -19867,11 +20399,12 @@ function initUtahExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#14181C": "#696F76", "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA",
-    "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8",
-    "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE",
-    "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE",
-    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

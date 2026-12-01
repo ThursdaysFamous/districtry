@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">12 layers — 4 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">14 layers — 5 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1227,6 +1227,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">ak-house-members.json, rebuilt weekly by CI from the Legislature's own page of representatives (akleg.gov/house.php): each representative's name, party, page, Capitol telephone, the toll-free number the page prints beside it (labelled so on the card) and e-mail address at akleg.gov, which the page hides behind Cloudflare's e-mail protection and its own script turns back into the address for every visitor. Each entry's town line is never read.</td>
                 <td data-label="Where it applies">Alaska — statewide, all 40 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">Anchorage Assembly District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Anchorage assembly district containing the point, and the two members for it.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0" target="_blank" rel="noopener">Municipality of Anchorage GIS — Assembly Districts, layer 0 of its AssemblyDistrict_Links service in ArcGIS Online: 6 districts from the 2022 redistricting, published 22 November 2026, read 2026-11-28, the district field alone requested.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The two members for each district, from the same roster the City card reads (ak/data/app/ak-city-councils.json), written down from the feed the Assembly's members page fills itself in from and proved against it by ak/scripts/build_ak_city_councils.py, whose check holds every drawn district to a seat its voters elect and every such seat to a drawn district.</td>
+                <td data-label="Where it applies">The Municipality of Anchorage, the one Alaska city of 25,000 people or more whose districts elect their own members. Juneau ties assembly seats to districts and every voter votes for each, and Fairbanks elects every seat by the whole city. Ground inside the Census outline of the municipality that its map leaves out lies in no district here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1306,7 +1317,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1322,7 +1333,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 30 features, measured 2026-11-12: Alaska's 19 organized boroughs and the 11 census areas the Census Bureau draws over the Unorganized Borough, which it files as the state's county equivalents. The Near Islands past the 180th meridian are left off, because a web map draws them on the far side of the world (ak/scripts/build_state_counties.py). Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Each organized borough is governed by an elected assembly and a mayor, and Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. No list of any borough's officials was read in this pass. Recorded as gap ak-county-officials.</td>
+                <td data-label="Who it names">Each organized borough's mayor and assembly, from the borough's own website: 15 of 19 mayors and 129 of 142 assembly seats named, written down on 2026-11-28 and proved against each page on every build by ak/scripts/build_ak_borough_officials.py (Haines, Skagway and Yakutat read by hand). A seat whose term ended at the October or November 2026 election, on a page not brought up to date since, is left unnamed with the reason; Kodiak Island's vacant seat prints as vacant. Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. Assembly districts are not drawn. Recorded as gap ak-county-officials.</td>
                 <td data-label="Where it applies">Alaska — statewide, all 19 boroughs and 11 census areas.</td>
               </tr>
               <tr id="layer-county-subdivision">
@@ -1347,6 +1358,17 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Alaska. The layer is hidden outside the state outline, the rule every app's ZIP layer follows.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point and its House district.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://www.elections.alaska.gov/doc/maps/AK_Election_Precincts_2023Final.zip" target="_blank" rel="noopener">Alaska Division of Elections — 2023 Final Proclamation Plan Precinct Shapefiles (AK_Election_Precincts_2023Final.zip), linked from the Division's District and Precinct Maps page; 402 precincts, pre-built for the state by ak/scripts/build_ak_precincts.py and shipped with the app. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Alaska — statewide.</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city containing the point, or that the point is outside every one.</td>
@@ -1355,7 +1377,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 149 records: 145 cities, the Municipality of Anchorage and the City and Borough of Juneau, Sitka and Wrangell, the last four each a city and a borough in one government, measured 2026-11-12. MOST OF ALASKA IS IN NO INCORPORATED CITY (about 2% of its land, 31,679.7 of 1,479,942.8 km2, is inside one), and an organized borough is the local government everywhere else, and in the Unorganized Borough, which has no borough government, the state provides its services, so an empty card says the point is outside every one rather than naming a place. Anchorage, Juneau, Sitka and Wrangell are each a city and a borough in one government, which the Census draws as a place, and their cards say so. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Alaska's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap ak-municipal-officeholders.</td>
+                <td data-label="Who it names">In the 3 cities of 25,000 people or more (Anchorage, Fairbanks and Juneau), the mayor and every assembly or council member, written down from each city's own pages and proved against those pages by ak/scripts/build_ak_city_councils.py, which fails when a name is no longer on the page it cites (ak/data/app/ak-city-councils.json, 29 seats read 2026-11-28). Anchorage's members come from the feed its assembly's members page fills itself in from. Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office or several members is not shown, and no street address is. Each seat says whether its district's own voters or the whole city elect it, read from the city's charter or its guide for candidates and measured from election results. Anchorage elects by district, and its six assembly districts are drawn on the Anchorage Assembly District layer. Anchorage, Juneau, Sitka and Wrangell are each a city and a borough in one government, whose mayor and assembly the Borough card names too. Alaska's other cities name nobody yet, recorded as gap ak-municipal-officeholders.</td>
                 <td data-label="Where it applies">Alaska — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1437,7 +1459,7 @@ table.matrix code {
       "@id": "https://districtry.com/ak/sources.html#dataset-county",
       "identifier": "county",
       "name": "Borough or Census Area",
-      "description": "Which borough or census area (Alaska's county equivalents) contains the point. NO OFFICEHOLDER YET. Each organized borough is governed by an elected assembly and a mayor, and Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. No list of any borough's officials was read in this pass. Recorded as gap ak-county-officials.",
+      "description": "Which borough or census area (Alaska's county equivalents) contains the point. Each organized borough's mayor and assembly, from the borough's own website: 15 of 19 mayors and 129 of 142 assembly seats named, written down on 2026-11-28 and proved against each page on every build by ak/scripts/build_ak_borough_officials.py (Haines, Skagway and Yakutat read by hand). A seat whose term ended at the October or November 2026 election, on a page not brought up to date since, is left unnamed with the reason; Kodiak Island's vacant seat prints as vacant. Anchorage, Juneau, Sitka, Wrangell, Yakutat and Skagway are each a city and a borough in one government. The Unorganized Borough has no borough government: its census areas are drawn for statistics, the state provides the services a borough would, and the card says so. Assembly districts are not drawn. Recorded as gap ak-county-officials.",
       "url": "https://districtry.com/ak/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ak/sources.html#catalog"
@@ -1544,10 +1566,32 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/ak/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point and its House district. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/ak/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/ak/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Alaska Division of Elections — 2023 Final Proclamation Plan Precinct Shapefiles (AK_Election_Precincts_2023Final.zip), linked from the Division's District and Precinct Maps page; 402 precincts, pre-built for the state by ak/scripts/build_ak_precincts.py and shipped with the app. No licence is named.",
+          "url": "https://www.elections.alaska.gov/doc/maps/AK_Election_Precincts_2023Final.zip"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Alaska — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/ak/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City",
-      "description": "The incorporated city containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Alaska's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap ak-municipal-officeholders.",
+      "description": "The incorporated city containing the point, or that the point is outside every one. In the 3 cities of 25,000 people or more (Anchorage, Fairbanks and Juneau), the mayor and every assembly or council member, written down from each city's own pages and proved against those pages by ak/scripts/build_ak_city_councils.py, which fails when a name is no longer on the page it cites (ak/data/app/ak-city-councils.json, 29 seats read 2026-11-28). Anchorage's members come from the feed its assembly's members page fills itself in from. Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office or several members is not shown, and no street address is. Each seat says whether its district's own voters or the whole city elect it, read from the city's charter or its guide for candidates and measured from election results. Anchorage elects by district, and its six assembly districts are drawn on the Anchorage Assembly District layer. Anchorage, Juneau, Sitka and Wrangell are each a city and a borough in one government, whose mayor and assembly the Borough card names too. Alaska's other cities name nobody yet, recorded as gap ak-municipal-officeholders.",
       "url": "https://districtry.com/ak/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ak/sources.html#catalog"
@@ -1562,6 +1606,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Alaska — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/ak/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "Anchorage Assembly District",
+      "description": "The Anchorage assembly district containing the point, and the two members for it. The two members for each district, from the same roster the City card reads (ak/data/app/ak-city-councils.json), written down from the feed the Assembly's members page fills itself in from and proved against it by ak/scripts/build_ak_city_councils.py, whose check holds every drawn district to a seat its voters elect and every such seat to a drawn district.",
+      "url": "https://districtry.com/ak/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/ak/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Municipality of Anchorage GIS — Assembly Districts, layer 0 of its AssemblyDistrict_Links service in ArcGIS Online: 6 districts from the 2022 redistricting, published 22 November 2026, read 2026-11-28, the district field alone requested.",
+          "url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The Municipality of Anchorage, the one Alaska city of 25,000 people or more whose districts elect their own members. Juneau ties assembly seats to districts and every voter votes for each, and Fairbanks elects every seat by the whole city. Ground inside the Census outline of the municipality that its map leaves out lies in no district here"
       }
     },
     {

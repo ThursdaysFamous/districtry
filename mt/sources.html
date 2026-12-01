@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">18 layers — 6 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,19 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">mt-house-members.json, rebuilt weekly by CI from Open States' export of current legislators, compiled from the Legislature's own pages, for the reason the Senate roster gives: each representative's name, party, e-mail address at legmt.gov and page on the Legislature's site, and nothing at any other domain.</td>
                 <td data-label="Where it applies">Montana — statewide, all 100 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The Billings or Missoula council ward or the Butte-Silver Bow commissioner district containing the point, and the members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://billingsgis.com/arcgis_public/rest/services/ArcOnline_Public/Election_Districts_EXT/MapServer/3" target="_blank" rel="noopener">City of Billings — layer 3 of ArcOnline_Public/Election_Districts_EXT on the city's own map server: 5 wards, the layer the city's Election Districts map draws, read 2026-11-28, the ward field alone requested.</a></li>
+                    <li><a href="https://services.arcgis.com/HfwHS0BxZBQ1E5DY/ArcGIS/rest/services/Council_Wards_mso/FeatureServer/1" target="_blank" rel="noopener">City of Missoula — Council Wards, layer 1 of Council_Wards_mso on ArcGIS Online, the city's authoritative data service for its wards and the layer its ward map draws: 6 wards in 11 records (Ward 6 with five small islands), read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/fx7Bgf8S8sf5BcNs/arcgis/rest/services/Commissioner_Districts/FeatureServer/0" target="_blank" rel="noopener">Butte-Silver Bow — Commissioner_Districts, layer 0 on ArcGIS Online in the city and county's own organisation, from the district finder its Council of Commissioners page links: 12 districts drawn in 2021, read 2026-11-28, the district field alone requested.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The members each ward or district elects, from the same roster the City or Town card reads (mt/data/app/mt-city-councils.json), written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The cities of Billings and Missoula, and Butte-Silver Bow. Great Falls, Bozeman and Helena elect every member by the whole city and have no wards. Ground inside a city's Census outline that its map leaves out lies in no ward here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1343,7 +1356,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1361,6 +1374,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER YET. Each Montana county is governed by an elected board of county commissioners, and also elects officers such as a clerk and recorder, a treasurer, a sheriff and a county attorney. Butte-Silver Bow and Anaconda-Deer Lodge are each a city and a county in one consolidated government. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap mt-county-officials.</td>
                 <td data-label="Where it applies">Montana — statewide, all 56 counties.</td>
+              </tr>
+              <tr id="layer-conservation-district">
+                <th scope="row"><span class="layer-name">Conservation District</span><code>conservation-district</code></th>
+                <td data-label="What it answers">The conservation district covering the point and the supervisors on its board.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gis.dnrc.mt.gov/arcgis/rest/services/CARDD/CARDD_Administrative/MapServer/2" target="_blank" rel="noopener">Montana Department of Natural Resources and Conservation, Conservation and Resource Development Division: CARDD_Administrative, layer 2 (Conservation Districts), 58 districts and Yellowstone National Park in 59 records, measured 2026-11-30, pre-built by mt/scripts/build_mt_conservation_districts.py and shipped with the app. Two districts carry their former names on the map (Cascade County is now High Plains, Deer Lodge County is now Deer Lodge Valley) and the card uses the names in the department's directory. The map leaves about a third of Custer County and all or part of many cities and towns in no district; the law allows a city to lie only partly inside a district.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">mt-conservation-boards.json: each district's supervisors, with each officer's office and which supervisors are urban supervisors, read from the department's Conservation District Directory (a PDF, created 2026-02-27, read 2026-11-30) by mt/scripts/build_mt_conservation_boards.py: 58 boards, 374 seats, one vacant. The directory also prints addresses, telephone numbers and e-mail addresses; the card carries none of them and links the directory. Associate supervisors, whom a board appoints to advise it, are left out.</td>
+                <td data-label="Where it applies">Montana: statewide, all 58 districts.</td>
               </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
@@ -1384,6 +1408,17 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Montana has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Montana — statewide.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, its county, and the date the state's copy of that precinct was last updated.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gisservice.mt.gov/ArcGIS/rest/services/msdi_administrative_boundaries_map_v1/MapServer/10" target="_blank" rel="noopener">Montana State Library — Voting Precincts, Montana Spatial Data Infrastructure, from each county's precinct map (34 of the 56 counties updated after the 2023 legislative districts, the layer says); 728 precincts, pre-built for the state by mt/scripts/build_mt_precincts.py and shipped with the app. Each record gives the date the state's copy was last updated, which the card prints (the oldest 2012-07-31). Neighbouring maps overlap in 87 slivers across county lines (6,775 m2), each given to the precinct whose county the Census draws there. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Montana — statewide.</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city or town containing the point, or that the point is outside every one.</td>
@@ -1392,7 +1427,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 127 records: 73 towns, 52 cities, the balance of Butte-Silver Bow and Anaconda-Deer Lodge County, the last two each a city and a county in one consolidated government, measured 2026-11-12. MOST OF MONTANA IS IN NO INCORPORATED CITY OR TOWN (about 1% of its land, 4,572.2 of 376,973.5 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. Butte-Silver Bow and Anaconda-Deer Lodge are each a city and a county in one consolidated government, which the Census draws as a place, and their cards say so. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Montana's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mt-municipal-officeholders.</td>
+                <td data-label="Who it names">In Montana's six cities of 25,000 people or more (Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena), the mayor and every council member or commissioner, and Butte-Silver Bow's chief executive, written down from each city's own pages and proved against those pages by mt/scripts/build_mt_city_councils.py, which fails when a name is no longer on the page it cites (mt/data/app/mt-city-councils.json, 52 seats read 2026-11-28; Bozeman's page refuses automated readers and was read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Billings' and Missoula's council members are elected by their ward's own voters and Butte-Silver Bow's commissioners by their district's, and those wards and districts are drawn on the City Council District layer; Great Falls, Bozeman and Helena elect every member by the whole city. Every other city and town names no one yet, recorded as gap mt-municipal-officeholders.</td>
                 <td data-label="Where it applies">Montana — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1511,6 +1546,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Montana — statewide, all 56 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mt/sources.html#dataset-conservation-district",
+      "identifier": "conservation-district",
+      "name": "Conservation District",
+      "description": "The conservation district covering the point and the supervisors on its board. mt-conservation-boards.json: each district's supervisors, with each officer's office and which supervisors are urban supervisors, read from the department's Conservation District Directory (a PDF, created 2026-02-27, read 2026-11-30) by mt/scripts/build_mt_conservation_boards.py: 58 boards, 374 seats, one vacant. The directory also prints addresses, telephone numbers and e-mail addresses; the card carries none of them and links the directory. Associate supervisors, whom a board appoints to advise it, are left out.",
+      "url": "https://districtry.com/mt/sources.html#layer-conservation-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Montana Department of Natural Resources and Conservation, Conservation and Resource Development Division: CARDD_Administrative, layer 2 (Conservation Districts), 58 districts and Yellowstone National Park in 59 records, measured 2026-11-30, pre-built by mt/scripts/build_mt_conservation_districts.py and shipped with the app. Two districts carry their former names on the map (Cascade County is now High Plains, Deer Lodge County is now Deer Lodge Valley) and the card uses the names in the department's directory. The map leaves about a third of Custer County and all or part of many cities and towns in no district; the law allows a city to lie only partly inside a district.",
+          "url": "https://gis.dnrc.mt.gov/arcgis/rest/services/CARDD/CARDD_Administrative/MapServer/2"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Montana: statewide, all 58 districts"
       }
     },
     {
@@ -1647,10 +1704,32 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/mt/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, its county, and the date the state's copy of that precinct was last updated. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/mt/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Montana State Library — Voting Precincts, Montana Spatial Data Infrastructure, from each county's precinct map (34 of the 56 counties updated after the 2023 legislative districts, the layer says); 728 precincts, pre-built for the state by mt/scripts/build_mt_precincts.py and shipped with the app. Each record gives the date the state's copy was last updated, which the card prints (the oldest 2012-07-31). Neighbouring maps overlap in 87 slivers across county lines (6,775 m2), each given to the precinct whose county the Census draws there. No licence is named.",
+          "url": "https://gisservice.mt.gov/ArcGIS/rest/services/msdi_administrative_boundaries_map_v1/MapServer/10"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Montana — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/mt/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Montana's local officials was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap mt-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Montana's six cities of 25,000 people or more (Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena), the mayor and every council member or commissioner, and Butte-Silver Bow's chief executive, written down from each city's own pages and proved against those pages by mt/scripts/build_mt_city_councils.py, which fails when a name is no longer on the page it cites (mt/data/app/mt-city-councils.json, 52 seats read 2026-11-28; Bozeman's page refuses automated readers and was read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Billings' and Missoula's council members are elected by their ward's own voters and Butte-Silver Bow's commissioners by their district's, and those wards and districts are drawn on the City Council District layer; Great Falls, Bozeman and Helena elect every member by the whole city. Every other city and town names no one yet, recorded as gap mt-municipal-officeholders.",
       "url": "https://districtry.com/mt/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/mt/sources.html#catalog"
@@ -1665,6 +1744,38 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Montana — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mt/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The Billings or Missoula council ward or the Butte-Silver Bow commissioner district containing the point, and the members its voters elect. The members each ward or district elects, from the same roster the City or Town card reads (mt/data/app/mt-city-councils.json), written down from each city's own pages and proved against them by mt/scripts/build_mt_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/mt/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City of Billings — layer 3 of ArcOnline_Public/Election_Districts_EXT on the city's own map server: 5 wards, the layer the city's Election Districts map draws, read 2026-11-28, the ward field alone requested.",
+          "url": "https://billingsgis.com/arcgis_public/rest/services/ArcOnline_Public/Election_Districts_EXT/MapServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Missoula — Council Wards, layer 1 of Council_Wards_mso on ArcGIS Online, the city's authoritative data service for its wards and the layer its ward map draws: 6 wards in 11 records (Ward 6 with five small islands), read 2026-11-28.",
+          "url": "https://services.arcgis.com/HfwHS0BxZBQ1E5DY/ArcGIS/rest/services/Council_Wards_mso/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Butte-Silver Bow — Commissioner_Districts, layer 0 on ArcGIS Online in the city and county's own organisation, from the district finder its Council of Commissioners page links: 12 districts drawn in 2021, read 2026-11-28, the district field alone requested.",
+          "url": "https://services.arcgis.com/fx7Bgf8S8sf5BcNs/arcgis/rest/services/Commissioner_Districts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The cities of Billings and Missoula, and Butte-Silver Bow. Great Falls, Bozeman and Helena elect every member by the whole city and have no wards. Ground inside a city's Census outline that its map leaves out lies in no ward here"
       }
     },
     {

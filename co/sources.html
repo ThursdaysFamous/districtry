@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,35 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">co-house-members.json, rebuilt weekly by CI from the General Assembly's own legislator list (leg.colorado.gov/legislators): each representative's name, party, Capitol office and telephone, General Assembly e-mail address and page.</td>
                 <td data-label="Where it applies">Colorado — statewide, all 65 districts.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council ward or district containing the point in Denver, Colorado Springs, Aurora, Fort Collins, Lakewood, Thornton, Arvada, Pueblo, Greeley, Centennial, Longmont, Loveland, Broomfield, Castle Rock, Littleton, Brighton, Wheat Ridge, Erie or Fountain, and the member or members its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3" target="_blank" rel="noopener">City and County of Denver — ODC_ADMN_COUNCILDIST_A, layer 3 in the city's own ArcGIS Online organisation, last edited 29 June 2026: 11 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/CityCouncilDistricts2023/FeatureServer/0" target="_blank" rel="noopener">City of Colorado Springs — CityCouncilDistricts2023, layer 0 in the city's own ArcGIS Online organisation: the 6 council districts of 2023, read 2026-11-28.</a></li>
+                    <li><a href="https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/22" target="_blank" rel="noopener">City of Aurora — OpenData, layer 22 on the city's own map server, which also names each ward's council member: 6 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/dLpFH5mwVvxSN4OE/arcgis/rest/services/DistrictPrecinct/FeatureServer/0" target="_blank" rel="noopener">City of Fort Collins — DistrictPrecinct, layer 0 in the city's own ArcGIS Online organisation, last edited 23 November 2026: 67 precincts merged into 6 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Wards_Update/FeatureServer/0" target="_blank" rel="noopener">City of Lakewood — Wards_Update, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.thorntonco.gov/citydevweb/rest/services/PoliticalDistricts/MapServer/0" target="_blank" rel="noopener">City of Thornton — PoliticalDistricts, layer 0 on the city's own map server: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/eQyVgDz2cjhzbzN7/arcgis/rest/services/Council_Districts/FeatureServer/1" target="_blank" rel="noopener">City of Arvada — Council_Districts, layer 1 in the city's own ArcGIS Online organisation, last edited 18 October 2026: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Precincts_by_Council_District/FeatureServer/2" target="_blank" rel="noopener">City of Pueblo — Precincts_by_Council_District, layer 2 in the city's own ArcGIS Online organisation, last edited 5 January 2026: 110 precincts merged into 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://gis.greeleygov.com/arcgis_svr/rest/services/Data_Services/VotingInfo/FeatureServer/1" target="_blank" rel="noopener">City of Greeley — VotingInfo, layer 1 on the city's own map server, which the City Clerk's ward finder draws: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.centennialco.gov/arcgis/rest/services/Council_Council_Districts/FeatureServer/0" target="_blank" rel="noopener">City of Centennial — Council_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.ci.longmont.co.us/arcgis_public/rest/services/Longmont/CityMapOverlays/MapServer/3" target="_blank" rel="noopener">City of Longmont — CityMapOverlays, layer 3 on the city's own map server: 3 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://mapserv.cityofloveland.org/arcgis/rest/services/layers/CityCouncilWards/FeatureServer/0" target="_blank" rel="noopener">City of Loveland — CityCouncilWards, layer 0 on the city's own map server, which also names each ward's members: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/DistrictCouncilWards/FeatureServer/0" target="_blank" rel="noopener">City and County of Broomfield — DistrictCouncilWards, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.crgov.com/web/rest/services/Accessibility/ElectionDistrictsCache/MapServer/0" target="_blank" rel="noopener">Town of Castle Rock — ElectionDistrictsCache, layer 0 on the town's own map server (the 2021 election district map): 6 districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services6.arcgis.com/lJUBf9F1fZJRB4zT/arcgis/rest/services/City_Council_District/FeatureServer/60" target="_blank" rel="noopener">City of Littleton — City_Council_District, layer 60 in the city's own ArcGIS Online organisation, last edited 24 January 2026: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://maps.brightonco.gov/public/rest/services/CoreLayers/Ward_Districts/MapServer/0" target="_blank" rel="noopener">City of Brighton — Ward_Districts, layer 0 on the city's own map server: 4 wards, read 2026-11-28.</a></li>
+                    <li><a href="https://services1.arcgis.com/aZEZgA7GEh819dvL/arcgis/rest/services/CouncilDistricts/FeatureServer/0" target="_blank" rel="noopener">City of Wheat Ridge — CouncilDistricts, layer 0 in the city's own ArcGIS Online organisation: 4 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://eags.erieco.gov/arcgis/rest/services/OpenData/MapServer/20" target="_blank" rel="noopener">Town of Erie — OpenData, layer 20 (Home Rule Districts) on the town's own map server: 3 council districts, read 2026-11-28.</a></li>
+                    <li><a href="https://services.arcgis.com/5gc69Jsswzt1M6r4/arcgis/rest/services/Council_Wards/FeatureServer/0" target="_blank" rel="noopener">City of Fountain — Council_Wards, layer 0 in the city's own ArcGIS Online organisation, last edited 28 March 2025: 3 wards, read 2026-11-28.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each ward or district elects, from the same roster the City card reads (co/data/app/co-city-councils.json), written down from each city's own pages and proved against them by co/scripts/build_co_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.</td>
+                <td data-label="Where it applies">The nineteen cities and towns above. Commerce City, Northglenn, Englewood and Windsor also elect by ward or district and publish no map of them this app can read; Westminster, Boulder, Grand Junction, Parker and Lafayette elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1317,7 +1346,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1358,6 +1387,35 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Colorado has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Colorado — statewide.</td>
               </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers it, in the 19 counties whose own precinct map was found (El Paso, Denver, Jefferson, Adams, Douglas, Boulder, Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt, Teller, Pitkin, Archuleta, Saguache, Gilpin and Ouray); in the other 45 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Precincts/FeatureServer/0" target="_blank" rel="noopener">El Paso County's precinct layer, &quot;Precincts&quot; in the county's HubPublic service on its own map server, credited to the Clerk and Recorder's Office; 339 precincts. The layer gives no edit date. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ELEC_ELECTIONPRECINCTS_A/FeatureServer/34" target="_blank" rel="noopener">The City and County of Denver's precinct layer, &quot;Election Precincts&quot; (ODC_ELEC_ELECTIONPRECINCTS_A), published by geospatialDENVER; 301 precincts. Last edited 2024-06-12. No licence is named; the city gives it as is.</a></li>
+                    <li><a href="https://gisportal.jeffco.us/server/rest/services/County_Precinct/FeatureServer/12" target="_blank" rel="noopener">Jefferson County's precinct layer, &quot;County Precinct&quot;, published by Jefferson County, Colorado GIS on its own portal under CC BY 4.0; 298 precincts in 302 records, each numbered with the state's ten-digit precinct number.</a></li>
+                    <li><a href="https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Adams County's precinct layer, &quot;Voter Precincts&quot;, published by Adams County Colorado Government under CC BY 4.0; 283 precincts. Last edited 2026-11-29.</a></li>
+                    <li><a href="https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/PRECINCTS_View/FeatureServer/0" target="_blank" rel="noopener">Douglas County's precinct layer, &quot;Voter Precincts&quot; (PRECINCTS_View), published by Douglas County, CO; 216 precincts. Last edited 2026-05-18. No licence is named.</a></li>
+                    <li><a href="https://maps.bouldercounty.org/arcgis/rest/services/POLITICAL/PRECINCTS/MapServer/0" target="_blank" rel="noopener">Boulder County's precinct layer, &quot;Precincts&quot; on the county's own map server (POLITICAL/PRECINCTS), under CC BY 4.0; 193 precincts, each numbered with the state's ten-digit precinct number.</a></li>
+                    <li><a href="https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Precincts_open_data/FeatureServer/0" target="_blank" rel="noopener">Weld County's precinct layer, &quot;Precincts_open_data&quot;, published by the account WeldCounty, which says the precincts took effect on 19 January 2022; 198 precincts, each numbered with the state's ten-digit precinct number. Last edited 2025-11-12. Its terms say it was developed for Weld County's internal use and give it without warranty; they do not forbid copying it.</a></li>
+                    <li><a href="https://maps.co.pueblo.co.us/outside/rest/services/Landbase/PuebloCounty_ElectionPrecincts/MapServer/0" target="_blank" rel="noopener">Pueblo County's precinct layer, &quot;PuebloCounty_ElectionPrecincts&quot; on the county's own map server; 152 precincts. No licence is named.</a></li>
+                    <li><a href="https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/20" target="_blank" rel="noopener">Mesa County's precinct layer, &quot;Voting Precincts&quot; in Mesa County GIS's Open_Data service on its own map server, under CC BY; 67 precincts.</a></li>
+                    <li><a href="https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Precincts/FeatureServer/0" target="_blank" rel="noopener">The City and County of Broomfield's precinct layer, &quot;Precincts&quot;, published by the account BroomfieldOpenData; 58 precincts, each numbered with the state's ten-digit precinct number (its three records numbered 0000000000, with no one living in them in 2020, are not read). Last edited 2026-11-28. No licence is named; it is given as is.</a></li>
+                    <li><a href="https://maps.garfield-county.com/arcgis/rest/services/webmaps/precincts/MapServer/0" target="_blank" rel="noopener">Garfield County's precinct layer, &quot;Garfield County Voter Precincts&quot; on the county's own map server; 27 precincts. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Voting_Precincts/FeatureServer/12" target="_blank" rel="noopener">Summit County's precinct layer, &quot;Voting Precincts&quot;, published by the County of Summit; 20 precincts. Last edited 2026-07-01. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Routt County's precinct layer, &quot;Routt County Voting Precincts&quot;, published by Routt County GIS; 19 precincts. Last edited 2025-11-13. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/haXoJFLDtvxGvyC1/arcgis/rest/services/Precincts_2025/FeatureServer/0" target="_blank" rel="noopener">Teller County's precinct layer, &quot;Precincts_2025&quot;, published by the account tellergis, &quot;final precinct boundaries for 2025 realignment&quot;; 13 precincts. Last edited 2025-05-02. No licence is named.</a></li>
+                    <li><a href="https://maps.pitkincounty.com/arcgis/rest/services/Hosted/VoterPrecinct/FeatureServer/0" target="_blank" rel="noopener">Pitkin County's precinct layer, &quot;Voter Precincts&quot; on the county's own map server; 12 precincts. Last edited 2026-06-24. No licence is named.</a></li>
+                    <li><a href="https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/1" target="_blank" rel="noopener">Archuleta County's precinct layer, &quot;Voting Precincts&quot; in its ElectionGeography_public service; 8 precincts. Last edited 2026-11-02. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/SaguVotingPrecincts/FeatureServer/30" target="_blank" rel="noopener">Saguache County's precinct layer, &quot;SaguVotingPrecincts&quot;, published by the account slvgis and credited to the San Luis Valley GIS/GPS Authority; 7 precincts. Last edited 2024-09-09. No licence is named.</a></li>
+                    <li><a href="https://gis.gilpincounty.org/server/rest/services/Hosted/Voting_Precincts_of_Gilpin_County_Colorado/FeatureServer/1" target="_blank" rel="noopener">Gilpin County's precinct layer, &quot;Voting Precincts of Gilpin County Colorado&quot; on the county's own server; 6 precincts. Last edited 2023-04-05. No licence is named; the county gives it as is.</a></li>
+                    <li><a href="https://services7.arcgis.com/pehZWDHjiyZAAcRP/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Ouray County's precinct layer, &quot;Voter Precincts&quot;, published by Ouray County; 5 precincts. Last edited 2023-04-18. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Colorado — 19 of the 64 counties (71.9% of the 2020 population).</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city or town containing the point, or that the point is outside every one.</td>
@@ -1366,7 +1424,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 273 records: 197 towns, 75 cities and the town of Bonanza, which the Census records as an inactive government, measured 2026-11-12. MOST OF COLORADO IS IN NO INCORPORATED CITY OR TOWN (about 2% of its land, 5,271.4 of 268,419.3 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. Denver and Broomfield are each a city and a county in one government, and their cards say so. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Colorado's mayors and councils was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap co-municipal-officeholders.</td>
+                <td data-label="Who it names">In Colorado's twenty-eight cities and towns of 25,000 people or more (Denver, Colorado Springs, Aurora, Fort Collins, Lakewood, Thornton, Arvada, Westminster, Pueblo, Greeley, Centennial, Boulder, Longmont, Loveland, Broomfield, Castle Rock, Grand Junction, Commerce City, Parker, Littleton, Brighton, Northglenn, Englewood, Windsor, Wheat Ridge, Lafayette, Erie and Fountain), the mayor and every member of the council or town board, written down from each one's own pages and proved against those pages by co/scripts/build_co_city_councils.py, which fails when a name is no longer on the page it cites (co/data/app/co-city-councils.json, 235 seats read 2026-11-28; Loveland's, Englewood's and Fountain's pages refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's or district's own voters or the whole city elect it, and the wards and districts of nineteen of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap co-municipal-officeholders.</td>
                 <td data-label="Where it applies">Colorado — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1577,10 +1635,122 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/co/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers it, in the 19 counties whose own precinct map was found (El Paso, Denver, Jefferson, Adams, Douglas, Boulder, Weld, Pueblo, Mesa, Broomfield, Garfield, Summit, Routt, Teller, Pitkin, Archuleta, Saguache, Gilpin and Ouray); in the other 45 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/co/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/co/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "El Paso County's precinct layer, \"Precincts\" in the county's HubPublic service on its own map server, credited to the Clerk and Recorder's Office; 339 precincts. The layer gives no edit date. No licence is named.",
+          "url": "https://gisservices.elpasoco.com/arcgis2/rest/services/HubPublic/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City and County of Denver's precinct layer, \"Election Precincts\" (ODC_ELEC_ELECTIONPRECINCTS_A), published by geospatialDENVER; 301 precincts. Last edited 2024-06-12. No licence is named; the city gives it as is.",
+          "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ELEC_ELECTIONPRECINCTS_A/FeatureServer/34"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jefferson County's precinct layer, \"County Precinct\", published by Jefferson County, Colorado GIS on its own portal under CC BY 4.0; 298 precincts in 302 records, each numbered with the state's ten-digit precinct number.",
+          "url": "https://gisportal.jeffco.us/server/rest/services/County_Precinct/FeatureServer/12"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Adams County's precinct layer, \"Voter Precincts\", published by Adams County Colorado Government under CC BY 4.0; 283 precincts. Last edited 2026-11-29.",
+          "url": "https://services3.arcgis.com/4PNQOtAivErR7nbT/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Douglas County's precinct layer, \"Voter Precincts\" (PRECINCTS_View), published by Douglas County, CO; 216 precincts. Last edited 2026-05-18. No licence is named.",
+          "url": "https://services.arcgis.com/seTexOicoRXDvRsJ/arcgis/rest/services/PRECINCTS_View/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Boulder County's precinct layer, \"Precincts\" on the county's own map server (POLITICAL/PRECINCTS), under CC BY 4.0; 193 precincts, each numbered with the state's ten-digit precinct number.",
+          "url": "https://maps.bouldercounty.org/arcgis/rest/services/POLITICAL/PRECINCTS/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Weld County's precinct layer, \"Precincts_open_data\", published by the account WeldCounty, which says the precincts took effect on 19 January 2022; 198 precincts, each numbered with the state's ten-digit precinct number. Last edited 2025-11-12. Its terms say it was developed for Weld County's internal use and give it without warranty; they do not forbid copying it.",
+          "url": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Precincts_open_data/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pueblo County's precinct layer, \"PuebloCounty_ElectionPrecincts\" on the county's own map server; 152 precincts. No licence is named.",
+          "url": "https://maps.co.pueblo.co.us/outside/rest/services/Landbase/PuebloCounty_ElectionPrecincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mesa County's precinct layer, \"Voting Precincts\" in Mesa County GIS's Open_Data service on its own map server, under CC BY; 67 precincts.",
+          "url": "https://mcgis.mesacounty.us/arcgis/rest/services/maps/Open_Data/FeatureServer/20"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City and County of Broomfield's precinct layer, \"Precincts\", published by the account BroomfieldOpenData; 58 precincts, each numbered with the state's ten-digit precinct number (its three records numbered 0000000000, with no one living in them in 2020, are not read). Last edited 2026-11-28. No licence is named; it is given as is.",
+          "url": "https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Garfield County's precinct layer, \"Garfield County Voter Precincts\" on the county's own map server; 27 precincts. No licence is named.",
+          "url": "https://maps.garfield-county.com/arcgis/rest/services/webmaps/precincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Summit County's precinct layer, \"Voting Precincts\", published by the County of Summit; 20 precincts. Last edited 2026-07-01. No licence is named.",
+          "url": "https://services6.arcgis.com/dmNYNuTJZDtkcRJq/arcgis/rest/services/Voting_Precincts/FeatureServer/12"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Routt County's precinct layer, \"Routt County Voting Precincts\", published by Routt County GIS; 19 precincts. Last edited 2025-11-13. No licence is named.",
+          "url": "https://services6.arcgis.com/VxFGFP4XeHMTNgVs/arcgis/rest/services/Routt_County_Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Teller County's precinct layer, \"Precincts_2025\", published by the account tellergis, \"final precinct boundaries for 2025 realignment\"; 13 precincts. Last edited 2025-05-02. No licence is named.",
+          "url": "https://services5.arcgis.com/haXoJFLDtvxGvyC1/arcgis/rest/services/Precincts_2025/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Pitkin County's precinct layer, \"Voter Precincts\" on the county's own map server; 12 precincts. Last edited 2026-06-24. No licence is named.",
+          "url": "https://maps.pitkincounty.com/arcgis/rest/services/Hosted/VoterPrecinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Archuleta County's precinct layer, \"Voting Precincts\" in its ElectionGeography_public service; 8 precincts. Last edited 2026-11-02. No licence is named.",
+          "url": "https://services5.arcgis.com/b1fZk1fY2MHCTEXz/arcgis/rest/services/ElectionGeography_public/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Saguache County's precinct layer, \"SaguVotingPrecincts\", published by the account slvgis and credited to the San Luis Valley GIS/GPS Authority; 7 precincts. Last edited 2024-09-09. No licence is named.",
+          "url": "https://services1.arcgis.com/zH7gQ37AKcpvTX6d/arcgis/rest/services/SaguVotingPrecincts/FeatureServer/30"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Gilpin County's precinct layer, \"Voting Precincts of Gilpin County Colorado\" on the county's own server; 6 precincts. Last edited 2023-04-05. No licence is named; the county gives it as is.",
+          "url": "https://gis.gilpincounty.org/server/rest/services/Hosted/Voting_Precincts_of_Gilpin_County_Colorado/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Ouray County's precinct layer, \"Voter Precincts\", published by Ouray County; 5 precincts. Last edited 2023-04-18. No licence is named.",
+          "url": "https://services7.arcgis.com/pehZWDHjiyZAAcRP/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Colorado — 19 of the 64 counties (71.9% of the 2020 population)"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/co/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City or Town",
-      "description": "The incorporated city or town containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Colorado's mayors and councils was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap co-municipal-officeholders.",
+      "description": "The incorporated city or town containing the point, or that the point is outside every one. In Colorado's twenty-eight cities and towns of 25,000 people or more (Denver, Colorado Springs, Aurora, Fort Collins, Lakewood, Thornton, Arvada, Westminster, Pueblo, Greeley, Centennial, Boulder, Longmont, Loveland, Broomfield, Castle Rock, Grand Junction, Commerce City, Parker, Littleton, Brighton, Northglenn, Englewood, Windsor, Wheat Ridge, Lafayette, Erie and Fountain), the mayor and every member of the council or town board, written down from each one's own pages and proved against those pages by co/scripts/build_co_city_councils.py, which fails when a name is no longer on the page it cites (co/data/app/co-city-councils.json, 235 seats read 2026-11-28; Loveland's, Englewood's and Fountain's pages refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its ward's or district's own voters or the whole city elect it, and the wards and districts of nineteen of them are drawn on the City Council District layer. Every other city and town names no one yet, recorded as gap co-municipal-officeholders.",
       "url": "https://districtry.com/co/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/co/sources.html#catalog"
@@ -1595,6 +1765,118 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Colorado — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/co/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council ward or district containing the point in Denver, Colorado Springs, Aurora, Fort Collins, Lakewood, Thornton, Arvada, Pueblo, Greeley, Centennial, Longmont, Loveland, Broomfield, Castle Rock, Littleton, Brighton, Wheat Ridge, Erie or Fountain, and the member or members its voters elect. The member each ward or district elects, from the same roster the City card reads (co/data/app/co-city-councils.json), written down from each city's own pages and proved against them by co/scripts/build_co_city_councils.py, whose --check holds every drawn ward to a seat its voters elect.",
+      "url": "https://districtry.com/co/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/co/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "City and County of Denver — ODC_ADMN_COUNCILDIST_A, layer 3 in the city's own ArcGIS Online organisation, last edited 29 June 2026: 11 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Colorado Springs — CityCouncilDistricts2023, layer 0 in the city's own ArcGIS Online organisation: the 6 council districts of 2023, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/CityCouncilDistricts2023/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Aurora — OpenData, layer 22 on the city's own map server, which also names each ward's council member: 6 wards, read 2026-11-28.",
+          "url": "https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/22"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Fort Collins — DistrictPrecinct, layer 0 in the city's own ArcGIS Online organisation, last edited 23 November 2026: 67 precincts merged into 6 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/dLpFH5mwVvxSN4OE/arcgis/rest/services/DistrictPrecinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Lakewood — Wards_Update, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Wards_Update/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Thornton — PoliticalDistricts, layer 0 on the city's own map server: 4 wards, read 2026-11-28.",
+          "url": "https://maps.thorntonco.gov/citydevweb/rest/services/PoliticalDistricts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Arvada — Council_Districts, layer 1 in the city's own ArcGIS Online organisation, last edited 18 October 2026: 4 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/eQyVgDz2cjhzbzN7/arcgis/rest/services/Council_Districts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Pueblo — Precincts_by_Council_District, layer 2 in the city's own ArcGIS Online organisation, last edited 5 January 2026: 110 precincts merged into 4 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Precincts_by_Council_District/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Greeley — VotingInfo, layer 1 on the city's own map server, which the City Clerk's ward finder draws: 4 wards, read 2026-11-28.",
+          "url": "https://gis.greeleygov.com/arcgis_svr/rest/services/Data_Services/VotingInfo/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Centennial — Council_Council_Districts, layer 0 on the city's own map server: 4 council districts, read 2026-11-28.",
+          "url": "https://maps.centennialco.gov/arcgis/rest/services/Council_Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Longmont — CityMapOverlays, layer 3 on the city's own map server: 3 wards, read 2026-11-28.",
+          "url": "https://maps.ci.longmont.co.us/arcgis_public/rest/services/Longmont/CityMapOverlays/MapServer/3"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Loveland — CityCouncilWards, layer 0 on the city's own map server, which also names each ward's members: 4 wards, read 2026-11-28.",
+          "url": "https://mapserv.cityofloveland.org/arcgis/rest/services/layers/CityCouncilWards/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City and County of Broomfield — DistrictCouncilWards, layer 0 in the city's own ArcGIS Online organisation: 5 wards, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/DistrictCouncilWards/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Town of Castle Rock — ElectionDistrictsCache, layer 0 on the town's own map server (the 2021 election district map): 6 districts, read 2026-11-28.",
+          "url": "https://maps.crgov.com/web/rest/services/Accessibility/ElectionDistrictsCache/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Littleton — City_Council_District, layer 60 in the city's own ArcGIS Online organisation, last edited 24 January 2026: 4 council districts, read 2026-11-28.",
+          "url": "https://services6.arcgis.com/lJUBf9F1fZJRB4zT/arcgis/rest/services/City_Council_District/FeatureServer/60"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Brighton — Ward_Districts, layer 0 on the city's own map server: 4 wards, read 2026-11-28.",
+          "url": "https://maps.brightonco.gov/public/rest/services/CoreLayers/Ward_Districts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Wheat Ridge — CouncilDistricts, layer 0 in the city's own ArcGIS Online organisation: 4 council districts, read 2026-11-28.",
+          "url": "https://services1.arcgis.com/aZEZgA7GEh819dvL/arcgis/rest/services/CouncilDistricts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Town of Erie — OpenData, layer 20 (Home Rule Districts) on the town's own map server: 3 council districts, read 2026-11-28.",
+          "url": "https://eags.erieco.gov/arcgis/rest/services/OpenData/MapServer/20"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "City of Fountain — Council_Wards, layer 0 in the city's own ArcGIS Online organisation, last edited 28 March 2025: 3 wards, read 2026-11-28.",
+          "url": "https://services.arcgis.com/5gc69Jsswzt1M6r4/arcgis/rest/services/Council_Wards/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The nineteen cities and towns above. Commerce City, Northglenn, Englewood and Windsor also elect by ward or district and publish no map of them this app can read; Westminster, Boulder, Grand Junction, Parker and Lafayette elect every member at large. Ground inside a city's Census outline that its map leaves out lies in no district here"
       }
     },
     {

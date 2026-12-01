@@ -96,8 +96,8 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "us-house", "county", "vt-senate", "school-district-secondary",
     "vt-house", "school-district-unified", "school-district-elementary",
-    "municipality", "zip-code", "police-station", "fire-station",
-    "post-office",
+    "municipality", "voting-precinct", "city-ward", "zip-code",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -107,6 +107,8 @@ GEOMETRY_FILES = {
     "congress-districts.json": (1, 1),  # The one U.S. House district, the whole state ("Congressional District (at Large)"), TIGERweb layer 0 (CD120), the same as layer 4 (CD119).
     "vt-senate-districts.json": (16, 16),  # The 16 Vermont Senate districts, TIGERweb layer 1 (2026 State Legislative Districts - Upper).
     "vt-house-districts.json": (109, 109),  # The 109 Vermont House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower).
+    "vt-city-wards.json": (12, 12),  # The 8 wards and 4 districts of the City of Burlington, the one Vermont city of 25,000 people or more, pre-built by vt/scripts/build_vt_city_wards.py through scripts/city_ward_maps.py from the map the city publishes, each district its two wards joined as the city charter sets them (Douglas-Peucker at 4 m; an agreement gate; the map held to the city's Census outline). Fetched only when a reader switches the layer on.
+    "vt-voting-districts.json": (268, 268),  # Vermont's municipal voting districts, every town and city and the 27 wards of six of them, pre-built by vt/scripts/build_vt_voting_districts.py through scripts/published_district_layers.py from the Vermont Center for Geographic Information's statewide layer (Douglas-Peucker at 4 m; a 98,800-point agreement gate, measured 99.99%; the wards per place and a per-county coverage check, all measured 2026-11-30). 0.44 MB, 115 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the layer's 268 records are each one district.
     "zip-index.json": (263, 263),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
 }
 
@@ -116,6 +118,7 @@ ROSTER_FILES = {
     "vt-senate-members.json": 16,  # Vermont Senate roster, one record per district, refreshed weekly by update-vt-legislature-roster.yml.
     "vt-house-members.json": 109,  # Vermont House roster, one record per district holding its seat count and every member listed, refreshed weekly by update-vt-legislature-roster.yml.
     "vt-county-judges.json": 14,  # Each county's probate judge and two assistant judges, keyed by county FIPS code, read 2026-11-28 from the Vermont Judiciary's court location pages into vt/data/source/vt-county-judges.txt and built by vt/scripts/build_vt_county_judges.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "vt-city-councils.json": 1,  # The mayor and City Council of Burlington, the one Vermont city of 25,000 people or more, keyed by Census place id, written down from the city's own pages and proved against them by vt/scripts/build_vt_city_councils.py, whose --check holds the file to its seats file and its record of every page read. Every page it cites is re-read weekly (watch-city-council-pages.yml, listed in the North Carolina worksheet because one root workflow belongs to one instance), which opens a tracking issue when a name or a contact has gone from its page and never edits the file. Network-first: a new councilor must reach a returning visitor at once.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "statewide-officials.json": 5,  # The officers Vermont elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from vt/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
 }
