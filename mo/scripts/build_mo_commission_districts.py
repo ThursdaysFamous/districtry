@@ -60,8 +60,16 @@ from the page like Ste. Genevieve's. And Cedar's, on 2026-11-23, a township
 map whose line runs along whole townships. And Grundy's clerk listed, on
 2026-11-25, the townships and Trenton wards in each district, drawn like
 Saline's from TIGER's townships and, inside Trenton township, the 2020
-voting districts of the city's four wards.
-Those 43 are SOURCES below. The other 71 counties and the City of St. Louis are not
+voting districts of the city's four wards. And Pettis's clerk's own
+election site posts, read 2026-12-01, township maps coloured by district
+whose line runs along township lines but through Sedalia township, which it
+splits by the city's ward precincts, drawn the same way. And Johnson's
+Elections Office e-mailed, the same day, a scanned map whose line runs the
+same way through Warrensburg township, drawn from its 2020 precincts. And
+Stoddard's clerk's office listed, the same day, the whole townships in each
+district. And Newton's clerk listed, the same day, the voting precincts in
+each district, drawn from the Census Bureau's 2020 voting districts alone.
+Those 47 are SOURCES below. The other 67 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -320,6 +328,108 @@ SOURCES = {
                 "First District": ["Trenton Ward 1", "Trenton Ward 4"],
                 "Second District": ["Trenton Ward 2", "Trenton Ward 3"]}},
             "listed": "2026-11-25"},
+    # Pettis's clerk (Megan Page) answered the follow-up letter on 2026-12-01
+    # that the districts are on the county's Beacon parcel viewer. That site
+    # refused this app's reader with a challenge, and in a browser it asks the
+    # reader to agree to terms that forbid automated reading, so it was not
+    # used. The clerk's own election site posts the same line instead: its
+    # County/City Map page (https://pettisclerk.gov/county-city-map, robots.txt
+    # allows it) shows two "Townships of Pettis County" maps coloured East and
+    # West, kept out of this repository (SHA-256 b025f9ea92fda6281e6b036b681b
+    # 07db0b4924db7854da7e9220cfb2c3e19658 and b3aae481239c277ea88ef3b9e8c447
+    # 84c3630b10688f94f77d8e8635f7d19a3d). The line runs along township lines
+    # but through Sedalia township, which it splits by precinct: Wards 1 and 4
+    # and Sedalia West are West, Wards 2 and 3 and Sedalia East are East. The
+    # Census's 2020 voting districts of those names cover Sedalia township;
+    # the wards reach past it, and 1st Ward 2nd Precinct's part in Cedar
+    # township is East on the map, as Cedar is. Sedalia may have redrawn its
+    # wards since 2020, which this does not see.
+    "159": {"townships": {
+                "Eastern District": ["Bowling Green", "Cedar", "Flat Creek", "Heath Creek",
+                                     "Lake Creek", "Longwood", "Smithton"],
+                "Western District": ["Blackwater", "Dresden", "Elk Fork", "Green Ridge",
+                                     "Houstonia", "Hughesville", "La Monte", "Prairie",
+                                     "Washington"]},
+            "precincts": {"Sedalia": {
+                "Eastern District": ["2nd Ward 1st Precinct", "2nd Ward 2nd Precinct",
+                                     "2nd Ward 3rd Precinct", "3rd Ward 1st Precinct",
+                                     "3rd Ward 2nd Precinct", "3rd Ward 3rd Precinct",
+                                     "Sedalia East"],
+                "Western District": ["1st Ward 1st Precinct", "1st Ward 2nd Precinct",
+                                     "1st Ward 3rd Precinct", "4th Ward 1st Precinct",
+                                     "4th Ward 2nd Precinct", "4th Ward 3rd Precinct",
+                                     "Sedalia West"]}},
+            "map": "https://pettisclerk.gov/county-city-map"},
+    # Johnson's Elections Office (Jennifer Pyle) e-mailed, on 2026-12-01 after
+    # the follow-up letter, a scanned county map shading the Western District
+    # purple and labelling the rest East (kept out of this repository; SHA-256
+    # caafc4276794db5fc53e10cb809075d658ac6e53f525a2c9ed46a66dbf9ade05). The
+    # map's frame cuts off the county's edges, so it was lined up with TIGER
+    # by fitting its purple edge to the line below (scan vs that line: 98.6% of
+    # purple and 98.3% of the rest on their side, the misses in strips along
+    # the edge where the scan is stretched). The line runs along township
+    # lines but through Warrensburg township, where it follows the Census's
+    # 2020 precinct line between Warrensburg Northwest and Southwest (West) and
+    # Northeast and Southeast No. 1 and 2 (East) north and south of the city.
+    # The map leaves the city itself uncoloured, so inside Warrensburg the line
+    # is that precinct line, not read off the map. Warrensburg may have
+    # redrawn its precincts since 2020, which this does not see.
+    "101": {"townships": {
+                "Eastern District": ["Grover", "Hazel Hill", "Jefferson", "Montserrat",
+                                     "Post Oak", "Simpson", "Washington"],
+                "Western District": ["Centerview", "Chilhowee", "Columbus", "Jackson",
+                                     "Kingsville", "Madison", "Rose Hill"]},
+            "precincts": {"Warrensburg": {
+                "Eastern District": ["Warrensburg Northeast",
+                                     "Warrensburg Southeast No. 1",
+                                     "Warrensburg Southeast No. 2"],
+                "Western District": ["Warrensburg Northwest",
+                                     "Warrensburg Southwest"]}},
+            "sent": "2026-12-01"},
+    # Stoddard's clerk's office (Courtney Aslin, Election Supervisor) answered
+    # the follow-up letter on 2026-12-01 that the county keeps no district map
+    # because "the associate commissioner boundaries are determined by the
+    # township boundaries", and listed them: District I is Castor, Duck Creek,
+    # New Lisbon, Pike and Richland townships, District II Liberty and Elk,
+    # each with the special road districts inside it. The roster prints First
+    # and Second District. She sent the county 911 office's 2026 township and
+    # special road district map (kept out of this repository; SHA-256
+    # 4537925265a2a52d533b6652b34fc8680aa68e881a9822ccc61e56f5ec6eccd2). Lined
+    # up with TIGER's county outline (median 50 m off), each township's colour
+    # falls at least 99.8% inside TIGER's township of that name, and each road
+    # district inside one township: Bluff in Castor, Crowder Zeta in Pike,
+    # Dudley in Duck Creek, Essex and Gray Ridge in Richland, Lavalle in Elk.
+    "207": {"townships": {
+                "First District": ["Castor", "Duck Creek", "New Lisbon", "Pike", "Richland"],
+                "Second District": ["Elk", "Liberty"]},
+            "listed": "2026-12-01"},
+    # Newton's county clerk (Tami Owens) answered the follow-up letter on
+    # 2026-12-01 with a one-page list headed COMMISSION (kept out of this
+    # repository as the county's own record; SHA-256 505e886f45e54399f452f7
+    # 921a669a2e2c6b50ce17793382e385f39c57cdf2ed) and wrote that maps "will
+    # come from the Assessor's Office". The list puts 12 precincts under
+    # District #1 and 11 under District #2, and they are the Census Bureau's
+    # 23 voting districts of 2020 for the county, name for name (the list
+    # prints "E. Neosho", "W. Neosho" and "Neosho #3" where the Census prints
+    # East Neosho, West Neosho and Neosho No. 3). Newton's townships do not
+    # govern and their lines do not follow the precincts, so the districts
+    # are drawn from the precincts alone. Each district is one piece. The
+    # roster prints First and Second District.
+    # A handwritten note on the page reads "Crowder District / #2 - everything
+    # except / #1 - Stella, Fairview". It is NOT drawn, and what it means is
+    # not settled: Crowder precinct touches District #1 nowhere (its only
+    # border with a District #1 precinct, Granby, is a single corner), and
+    # Stella and Fairview are typed under District #2. So Crowder is drawn
+    # whole in the Second District, as typed, until the clerk says what the
+    # note means.
+    "145": {"precincts": {
+                "First District": ["Diamond", "Granby", "Hornet", "Newtonia", "Reding",
+                                   "Ritchey", "Staples East", "Staples West", "Staples #21",
+                                   "Staples #27", "Thurman", "Wentworth"],
+                "Second District": ["Crowder", "East Neosho", "Fairview", "Neosho #1",
+                                    "Neosho #2", "Neosho No. 3", "Neosho #4", "Seneca",
+                                    "Stella", "West Neosho", "Westview"]},
+            "listed": "2026-12-01"},
     # Wayne's clerk's office answered on 2026-10-26 with a map of the county's
     # ten townships (a 2014 Mapping Solutions plat page, kept out of this
     # repository because it is that firm's work; SHA-256 5e415b83d49c7409ba
@@ -679,7 +789,12 @@ def fetch_city(spec, county):
 def fetch_split_township(c3, township, shape_, seats):
     """A township a county splits by precinct, as {seat: part}, from the
     Census Bureau's 2020 voting districts. The precincts named must be every
-    voting district inside the township, and together they must tile it."""
+    voting district inside the township, and together they must cover it.
+    A precinct may reach past the township (Sedalia's ward precincts reach
+    into four neighbouring townships); that part is cut off here, and the
+    neighbouring township is drawn whole in the district SOURCES names.
+    A county listed precinct by precinct (Newton) passes the whole county as
+    the township."""
     from shapely.ops import unary_union  # noqa: PLC0415
     data = _get(VTD2020, {
         "where": "STATE='%s' AND COUNTY='%s'" % (STATE, c3),
@@ -696,8 +811,8 @@ def fetch_split_township(c3, township, shape_, seats):
         raise RuntimeError("county %s %s: SOURCES names precincts %r, the Census draws %r"
                            % (c3, township, sorted(named), sorted(inside)))
     whole = unary_union(list(inside.values()))
-    if whole.symmetric_difference(shape_).area > 0.001 * shape_.area:
-        raise RuntimeError("county %s: the %s precincts do not tile the township"
+    if shape_.difference(whole).area > 0.001 * shape_.area:
+        raise RuntimeError("county %s: the %s precincts do not cover the township"
                            % (c3, township))
     return {seat: unary_union([inside[p] for p in ps]).intersection(shape_)
             for seat, ps in seats.items()}
@@ -897,6 +1012,12 @@ def build_county(c3, spec, county_feature, roster, today):
     if "townships" in spec:
         got = fetch_townships(c3, spec)
         spec = dict(spec, names={seat: seat for seat in spec["townships"]})
+    elif "precincts" in spec:
+        # a whole county listed precinct by precinct: one "township" the size of the county
+        parts = fetch_split_township(c3, name, shape(county_feature["geometry"]).buffer(0),
+                                     spec["precincts"])
+        got = sorted(parts.items())
+        spec = dict(spec, names={seat: seat for seat in parts})
     elif "traced" in spec or "posted" in spec or "blocks" in spec:
         got = fetch_traced(c3, spec)
         spec = dict(spec, names={seat: seat for seat, _ in got})
@@ -997,10 +1118,12 @@ def build_county(c3, spec, county_feature, roster, today):
             feats[-1]["properties"]["describedOn"] = spec["described"]
             feats[-1]["properties"]["city"] = spec["cityName"]
             feats[-1]["properties"]["cityDistrict"] = spec["inside"]
+        if spec.get("precincts"):
+            feats[-1]["properties"]["byPrecinct"] = True
+            if "townships" not in spec:
+                feats[-1]["properties"]["precinctsOnly"] = True
         if spec.get("listed"):
             feats[-1]["properties"]["listedOn"] = spec["listed"]
-            if spec.get("precincts"):
-                feats[-1]["properties"]["byPrecinct"] = True
             if spec.get("blocks"):
                 feats[-1]["properties"]["byStreet"] = True
     people = {spec["names"][n]: 0 for n in names}
@@ -1185,6 +1308,10 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: read %r is not a date" % (where, p.get("read")))
         if bool(p.get("byStreet")) != ("blocks" in spec):
             problems.append("%s: byStreet %r" % (where, p.get("byStreet")))
+        if bool(p.get("byPrecinct")) != ("precincts" in spec):
+            problems.append("%s: byPrecinct %r" % (where, p.get("byPrecinct")))
+        if bool(p.get("precinctsOnly")) != ("precincts" in spec and "townships" not in spec):
+            problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:
             t = read_traced(spec)
             listed = [g for gs in t["blocks"].values() for g in gs]
