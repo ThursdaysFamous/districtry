@@ -640,8 +640,16 @@ try {
   //      gives a `supervisorSource`; with none left, drop the two rows and say
   //      so here, because the sentence then renders for nobody.
   //
-  //      BOTH BRANCHES, for the reason 2a4 already gives. Humboldt must name a
-  //      supervisor AND carry the county-named sentence; Wright, whose names
+  //      Humboldt left on 2026-12-01: the statewide directory listed its five
+  //      supervisors, matching its five districts, and the weekly update took
+  //      the board from there. No county carries a `supervisorSource` after
+  //      that, so the two Humboldt rows are dropped and the county-named
+  //      sentence renders for nobody. The same update withheld two boards,
+  //      because the directory listed six names for Carroll (its sheriff filed
+  //      as a supervisor) and four for Crawford; each takes a withheld row,
+  //      which must say "Not shown" and name no county-named sentence.
+  //
+  //      BOTH BRANCHES, for the reason 2a4 already gives. Wright, whose names
   //      come from the statewide directory, must name one with NO
   //      county-named sentence; and Marshall, the anchor county, comes from the
   //      statewide directory like the other 95 and must name a supervisor with
@@ -654,10 +662,11 @@ try {
   {
     const context = await browser.newContext({ serviceWorkers: "block" });
     for (const [lat, lng, county, want, absent, why] of [
-      [42.77700, -94.20700, "Humboldt County", "Named by the county",
-       null, "Humboldt, named by the county's own page"],
-      [42.77700, -94.20700, "Humboldt County", "Rick Pedersen",
-       null, "Humboldt names a supervisor from the county's own page"],
+      // Points measured inside each county against state-counties.json, 2026-12-01.
+      [42.06580, -94.86700, "Carroll County", "Not shown",
+       "Named by the county", "Carroll, withheld (directory lists 6)"],
+      [42.01780, -95.35530, "Crawford County", "Not shown",
+       "Named by the county", "Crawford, withheld (directory lists 4)"],
       [42.73160, -93.73270, "Wright County", "Dean Kluss",
        "Named by the county", "Wright, from the statewide directory"],
       [42.04940, -92.90710, "Marshall County", "Supervisor",
