@@ -1,0 +1,87 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 260,
+  "sha256": "5390f061583ee409c1e01784bd549b86f54b0dd6543171b56aac673b35885b1d"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "56005": {
+   "item": "6234d3901fb44761b6d61a3075627b89",
+   "layer": "https://services3.arcgis.com/4bXlKnUVV4OdWWbc/arcgis/rest/services/CampbellCountyWY_BeaconUpdated/FeatureServer/7",
+   "layer_edited": "2026-11-27T13:32:48Z",
+   "records": 57
+  },
+  "56007": {
+   "item": "a58382decd284f49a0f3c6d1d2aafc20",
+   "layer": "https://services1.arcgis.com/qEJ3hgR2R81AFChw/arcgis/rest/services/Election_Precincts/FeatureServer/0",
+   "layer_edited": "2026-05-05T17:08:54Z",
+   "records": 29
+  },
+  "56013": {
+   "item": "67d87587fa34412a9d52cf2a9d0c688c",
+   "layer": "https://services8.arcgis.com/rlGvD2ZEQWYJHMZp/arcgis/rest/services/VOTER_PRECINCTS/FeatureServer/270",
+   "layer_edited": "2026-05-14T22:07:50Z",
+   "records": 32
+  },
+  "56017": {
+   "item": "1755c524fde84e8fbef856e28400ec9b",
+   "layer": "https://services5.arcgis.com/pEpADGtGAxLth6gk/arcgis/rest/services/HotSpringsCountyWY_BeaconUpdated/FeatureServer/22",
+   "layer_edited": "2026-11-29T11:41:49Z",
+   "records": 5
+  },
+  "56021": {
+   "item": "0942214deffe4c78a3669f125e4f1aeb",
+   "layer": "https://maps.clcgisc.com/server/rest/services/administrative_restricted_CLK/administrative_restricted_CLK/FeatureServer/0",
+   "layer_edited": null,
+   "records": 43
+  },
+  "56025": {
+   "item": null,
+   "layer": "https://maps.casperwy.gov/nrgisc/rest/services/County_Elections/Precincts_2018/MapServer/0",
+   "layer_edited": null,
+   "records": 61
+  },
+  "56033": {
+   "item": "2c016861296b440f8b19ae859b6b5f41",
+   "layer": "https://services5.arcgis.com/V4b98G4pSkzvUam9/arcgis/rest/services/District_Precinct_Boundaries_with_Labels_for_Sheridan_Wyoming_view/FeatureServer/0",
+   "layer_edited": "2026-08-08T00:28:43Z",
+   "records": 32
+  },
+  "56039": {
+   "item": "e7b7b35275804bec8b5316f858ee8782",
+   "layer": "https://services9.arcgis.com/6ukHJ1QHS9lvQoRO/arcgis/rest/services/WY_Teton_Voter_Precincts_view/FeatureServer/1",
+   "layer_edited": "2023-02-10T21:15:33Z",
+   "records": 18
+  },
+  "56041": {
+   "item": "c5b629c1e4ad4ac3a60743d60fa510d2",
+   "layer": "https://services.arcgis.com/3lhSvleboHW33hAj/arcgis/rest/services/Precints/FeatureServer/0",
+   "layer_edited": "2026-11-03T15:09:09Z",
+   "records": 21
+  },
+  "56043": {
+   "item": "a72c21518398470587f0dc257e48a7f4",
+   "layer": "https://services6.arcgis.com/ZaepYkZEwJCIdB2c/arcgis/rest/services/WashakieCountyWY_BeaconUpdated/FeatureServer/2",
+   "layer_edited": "2026-11-27T13:29:51Z",
+   "records": 9
+  }
+ },
+ "part_records_joined": 47,
+ "precincts_per_county": {
+  "56005": 37,
+  "56007": 29,
+  "56013": 32,
+  "56017": 5,
+  "56021": 42,
+  "56025": 46,
+  "56033": 32,
+  "56039": 18,
+  "56041": 14,
+  "56043": 5
+ },
+ "shipped_sha256": "9175471e95a27b6fbdf9fefba91a2904cc09fe4b1ce3e7818d7f2e14f581e4c3"
+}

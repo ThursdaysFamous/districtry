@@ -1,0 +1,421 @@
+{
+ "districts_per_geoid": {
+  "1207875": 4,
+  "1216475": 4,
+  "1216525": 6,
+  "1216725": 4,
+  "1217200": 6,
+  "1224000": 4,
+  "1224125": 6,
+  "1224300": 2,
+  "1225175": 4,
+  "1232000": 6,
+  "1236550": 6,
+  "1239081": 4,
+  "1239875": 5,
+  "1245000": 5,
+  "1245060": 4,
+  "1249450": 4,
+  "1251075": 4,
+  "1253000": 6,
+  "1253150": 4,
+  "1254700": 4,
+  "1255775": 4,
+  "1258050": 5,
+  "1263650": 4,
+  "1264175": 3
+ },
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "districts": 108,
+  "sha256": "bcb9d3ae719d2bcc8e87853603445f57a69e0e60b7ba72012507dad50eeb7dd0"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "8a693a56e1d213058a71a8467770b24e68fd45689131bbd31bca38a924209172",
+ "sources": {
+  "1207875": {
+   "city": "Boynton Beach",
+   "covers_place_pct": 99.7,
+   "field": "COMM_DIST",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "88ac6619126c09230bb7652448693268649801adf4eabf674576d9ca614ff0f6"
+   },
+   "item": "2e786a756b554576aaad8d7a15c4e5f5",
+   "layer": "https://gispub.bbfl.us/pubmap/rest/services/Mapping/CommissionDistricts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1216475": {
+   "city": "Davie",
+   "covers_place_pct": 99.2,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "74d4aab3be69e5a399f19bd485168c04d8fa1945b6e30f03f05fe228f998f45f"
+   },
+   "item": null,
+   "layer": "https://gis.davie-fl.gov/gis/rest/services/AdminAreas/AdministrativeAreas_wm/MapServer/4",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1216525": {
+   "city": "Daytona Beach",
+   "covers_place_pct": 99.4,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "75faaccddb1a396406bc5b3d5c6f21c83683da40fadb587b100a887adc474647"
+   },
+   "item": "197a8bb13b7c494d85cc1a30094f77f8",
+   "layer": "https://gis2.codb.us/arcgis/rest/services/BaseFeatures/AdministrativeData/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1216725": {
+   "city": "Deerfield Beach",
+   "covers_place_pct": 99.8,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "2a8168fc0fb338de2d35080d7fccf623151c323355f186eae615aa5cbb097b0b"
+   },
+   "item": "52b8d04baf4a4e1c866f159c18ef6abd",
+   "layer": "https://services1.arcgis.com/yJ4j7ns7W6juha0m/arcgis/rest/services/Commission_Districts/FeatureServer/0",
+   "layer_edited": "2025-04-23T15:45:03Z",
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1217200": {
+   "city": "Deltona",
+   "covers_place_pct": 99.8,
+   "field": "CC_District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "c9f2c6db707cefc5fe70f63573dcb377217ba26eb1ce01ec077d9966dc114c71"
+   },
+   "item": "a7528bffff2746ba8d43653a129d107d",
+   "layer": "https://services8.arcgis.com/6cL9bvCl36WFhJd3/arcgis/rest/services/City_of_Deltona_Commission_Districts_Aug2019/FeatureServer/8",
+   "layer_edited": "2026-05-12T11:55:18Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1224000": {
+   "city": "Fort Lauderdale",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "1a9210a4cd161d042153fd88ee14c334c1686bd42c036a93fa29c0a52913ad31"
+   },
+   "item": "58feb18381d14e25abad3863db21f1da",
+   "layer": "https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1224125": {
+   "city": "Fort Myers",
+   "covers_place_pct": 99.7,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "8322e6dea320b54474789f25d2e713f037c062caf44dedc1f5bd02fe6a767ef9"
+   },
+   "item": "e6fb3487dfc34156800afa66378a28b7",
+   "layer": "https://services1.arcgis.com/T37xMyv8DRNzouiI/arcgis/rest/services/Wards1/FeatureServer/0",
+   "layer_edited": "2026-11-28T08:02:13Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1224300": {
+   "city": "Fort Pierce",
+   "covers_place_pct": 98.3,
+   "field": "District",
+   "fingerprint": {
+    "districts": 2,
+    "sha256": "e275209c9413dded0364580ddae900b78b11ac94b889e641ae1741493ab9bfaf"
+   },
+   "item": "e7856508c5f9482db66a1c2f0744d6a5",
+   "layer": "https://services1.arcgis.com/oDRzuf2MGmdEHAbQ/arcgis/rest/services/FP_CityCommissioner_ElectionDistricts/FeatureServer/0",
+   "layer_edited": "2026-09-24T15:31:54Z",
+   "outside_place_pct": 3.1,
+   "part_records_joined": 0,
+   "records": 2,
+   "where": "1=1"
+  },
+  "1225175": {
+   "city": "Gainesville",
+   "covers_place_pct": 99.8,
+   "field": "WRD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "1cdcf3013b5cc83debc5410a16ca9f4ecbc56208e23e0c0c76f0e1801b4974e2"
+   },
+   "item": "deabc784e8b54f3eb7df24835866e4dc",
+   "layer": "https://services1.arcgis.com/MiBZ4u97DWldovjI/arcgis/rest/services/City_of_Gainesville_Commissioner_Districts_view/FeatureServer/0",
+   "layer_edited": "2025-09-10T17:19:19Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1232000": {
+   "city": "Hollywood",
+   "covers_place_pct": 94.7,
+   "field": "DISTRICT_",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "1ddff6bab572262010344a2745b42ab285eb9f7a155bc322d934590fa1588f5f"
+   },
+   "item": "6cf66059d49f482db4c7cc8722c64aae",
+   "layer": "https://services1.arcgis.com/lfAczuQbfdRGdFQE/arcgis/rest/services/CommissionDistricts/FeatureServer/0",
+   "layer_edited": "2026-11-25T16:59:22Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1236550": {
+   "city": "Key West",
+   "covers_place_pct": 84.4,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "9a0f11c2c5dfe77f3ef339b4c88e0f27e6ad0154fabcef6efdb4e3983d0cf102"
+   },
+   "item": "31523f21fe19426aaec3e0650224ad3f",
+   "layer": "https://services3.arcgis.com/aIpcLPHSEqH4LbLl/arcgis/rest/services/Single_Member_Commission_Districts_2021/FeatureServer/0",
+   "layer_edited": "2026-11-09T17:22:24Z",
+   "outside_place_pct": 0.6,
+   "part_records_joined": 1,
+   "records": 7,
+   "where": "1=1"
+  },
+  "1239081": {
+   "city": "Lake Worth Beach",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "98ce21c2362e276c0d68986b8a908b9c1996b62c22072e4341e9f396c076ca6a"
+   },
+   "item": "1c40231d3cc1426ca9f2e6b289f7215f",
+   "layer": "https://services.arcgis.com/7WhCoUCKiV0gpuKp/arcgis/rest/services/HostedService_CommissionDistricts/FeatureServer/0",
+   "layer_edited": "2026-11-10T15:50:22Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1239875": {
+   "city": "Leesburg",
+   "covers_place_pct": 85.5,
+   "field": "DIST",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "1d542cd4f6ac3b2e65de924163d9b032d49e4d44ba3b3dde8ae64661eea39a36"
+   },
+   "item": "f48fc7e58d644572aed6f35267ed2e08",
+   "layer": "https://services.arcgis.com/G6KtuA4UmA7KXzkM/arcgis/rest/services/CommissionDistrictsNew/FeatureServer/0",
+   "layer_edited": "2022-03-24T16:12:45Z",
+   "outside_place_pct": 2.8,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "1245000": {
+   "city": "Miami",
+   "covers_place_pct": 99.2,
+   "field": "COMDISTID",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "1f71afa92bf8f583ae7a8edd72253ea08788d5e8e36d94a351b4c3fd751d85ec"
+   },
+   "item": "1ff4f95b49e142ee8d4e93bb33a9f42d",
+   "layer": "https://services1.arcgis.com/CvuPhqcTQpZPT9qY/arcgis/rest/services/Commission_Districts/FeatureServer/0",
+   "layer_edited": "2025-12-17T19:01:54Z",
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "1245060": {
+   "city": "Miami Gardens",
+   "covers_place_pct": 99.8,
+   "field": "ID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "1aba9eea20137e4556ce39b241a25d8e5e909e8e75f0602b3f9fdf4f0b67bfdb"
+   },
+   "item": "70d245096c464405a1dbb1400ec2825c",
+   "layer": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/MiamiGardensDistrict_gdb/FeatureServer/0",
+   "layer_edited": "2024-09-27T13:54:24Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1249450": {
+   "city": "North Miami",
+   "covers_place_pct": 100.0,
+   "field": "ID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "b4539514be07ee5e743657b47b9323d346f685b599f3e1d0ff8ccea85be16855"
+   },
+   "item": "63705c6813414e21a2d109d2b8f805c2",
+   "layer": "https://services.arcgis.com/8Pc9XBTAsYuxx9Ny/arcgis/rest/services/NorthMiamiDistrict_gdb/FeatureServer/0",
+   "layer_edited": "2023-04-05T16:09:21Z",
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1251075": {
+   "city": "Ocoee",
+   "covers_place_pct": 98.3,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e793c7ba705d7c2df47c1cb157d0a6ea28e1e6584cabd5da865560d50bc4b645"
+   },
+   "item": "1b6bb0756b8a4fe0a4f1ca3ae8a9c751",
+   "layer": "https://maps.ocoee.org/arcgis/rest/services/Electedofficialstest_MIL1/MapServer/5",
+   "layer_edited": null,
+   "outside_place_pct": 0.5,
+   "part_records_joined": 104,
+   "records": 108,
+   "where": "1=1"
+  },
+  "1253000": {
+   "city": "Orlando",
+   "covers_place_pct": 99.6,
+   "field": "CommissionerDistrictID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "8a9133c7168f41cd4145c1644c334bf3cb93626d5d7843ca73e5087c7f589839"
+   },
+   "item": "4840957fb5124a96804b7a9ccbd68cbf",
+   "layer": "https://services5.arcgis.com/mMuoPCaIYD4wEgDl/arcgis/rest/services/OrlandoPoliticalCommDist/FeatureServer/0",
+   "layer_edited": "2026-11-22T03:37:23Z",
+   "outside_place_pct": 0.9,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1253150": {
+   "city": "Ormond Beach",
+   "covers_place_pct": 98.9,
+   "field": "Zone",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "dd8dcf72a7df8f835aa71a02844dd6e64c99a84d0e73a7da6555cda165cfa7f1"
+   },
+   "item": "057c69d9bfec4a0dbf9c878d4b69c96e",
+   "layer": "https://services5.arcgis.com/tHety5Dlgpjia0CW/arcgis/rest/services/City_Commission_Zones/FeatureServer/0",
+   "layer_edited": "2026-11-20T14:17:56Z",
+   "outside_place_pct": 2.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1254700": {
+   "city": "Panama City",
+   "covers_place_pct": 99.7,
+   "field": "WardNumber",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "59dfb3c3c717f04c59685ca02cc8b9adb03020b2108cdef02146b948082e38d5"
+   },
+   "item": "88c0c3531065474d908b1b7e313f01fa",
+   "layer": "https://services3.arcgis.com/RfAh242jlP6Nb5vP/arcgis/rest/services/Commission_Districts_2022/FeatureServer/0",
+   "layer_edited": "2025-10-06T20:15:30Z",
+   "outside_place_pct": 0.5,
+   "part_records_joined": 4,
+   "records": 8,
+   "where": "1=1"
+  },
+  "1255775": {
+   "city": "Pembroke Pines",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "753fc7b85d32da7275578835460632af42443d9fe398e8a8832bb0a321ae4371"
+   },
+   "item": "3c9ea1c1f0d548c4bab365f91d678317",
+   "layer": "https://services6.arcgis.com/OlJkQnf39yF1a7pM/arcgis/rest/services/CC_Districts/FeatureServer/0",
+   "layer_edited": "2025-01-21T15:45:27Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1258050": {
+   "city": "Pompano Beach",
+   "covers_place_pct": 99.2,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "04953fb6e6e96b19d2fddad242558def7712811a61bf079c08d9efaa97398516"
+   },
+   "item": "73add70ce81a408b8f65212049f7ae14",
+   "layer": "https://services.arcgis.com/HnPbdNoPBNAJ6Oel/arcgis/rest/services/Commission_District/FeatureServer/0",
+   "layer_edited": "2024-07-15T15:26:16Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "1263650": {
+   "city": "Sanford",
+   "covers_place_pct": 97.6,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "16b9241c35115c4fa9f8635392e1dda9f98efabc8c940e6b1b993eea3b588e6d"
+   },
+   "item": "77f7c3c08eb648dfb2b514b8249dd519",
+   "layer": "https://services1.arcgis.com/EPXb1p5YttfWtj8l/arcgis/rest/services/ElectoralDistricts/FeatureServer/0",
+   "layer_edited": "2025-08-28T19:12:06Z",
+   "outside_place_pct": 2.7,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "1264175": {
+   "city": "Sarasota",
+   "covers_place_pct": 78.5,
+   "field": "Commission_District",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "eb27bee7a9e3a575a948e547d6f19820911764a11e284def5b4bbd9036cf9f6b"
+   },
+   "item": "a8d1187df0c44c2489dc80fb2c97d319",
+   "layer": "https://services3.arcgis.com/AWDwYUpli8WqpWxQ/arcgis/rest/services/CommissionDistricts/FeatureServer/0",
+   "layer_edited": "2019-11-06T12:02:51Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  }
+ }
+}

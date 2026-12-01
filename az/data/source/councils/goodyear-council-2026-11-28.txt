@@ -1,0 +1,20 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.goodyearaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.goodyearaz.gov/government/mayor-and-council
+
+Tenure
+
+Goodyear has a Council-Manager form of government. Our charter provides for six councilmembers and a mayor - all elected at large on a non-partisan ballot. The Mayor and Council serve four-year terms. The Mayor has a two-term limit and Council a three-term limit. Councilmembers serve staggered terms to ensure continuity.
+
+Mayor Term Salary
+Joe Pizzillo 2023 - 2026 $34,728.98
+
+Vice Mayor Term Salary
+Brannon Hampton 2023 - 2026 $19,100.90
+
+Council Members Term Salary
+Wally Campbell 2023 - 2026 $13,891.28
+Laura Kaino 2025 - 2028 $13,891.28
+Vicki Gillis 2023 - 2026 $13,891.28
+Benita Beckles 2025 - 2028 $13,891.28
+Trey Terry 2025 - 2028 $13,891.28

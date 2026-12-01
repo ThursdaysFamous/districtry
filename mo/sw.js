@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-mo-shell-v17";
+const CACHE_NAME = "districtry-mo-shell-v19";
 
 const SHELL_URLS = [
   "./",
@@ -52,6 +52,9 @@ const GEOMETRY_URLS = [
   "./data/app/mo-senate-districts.json",
   "./data/app/mo-house-districts.json",
   "./data/app/mo-commission-districts.json",
+  "./data/app/mo-judicial-districts.json",
+  "./data/app/mo-city-wards.json",
+  "./data/app/mo-precincts.json",
 ];
 
 // Roster/officeholder data (also in data/app/) is refreshed by the weekly CI
@@ -65,6 +68,8 @@ const ROSTER_URLS = [
   "./data/app/mo-county-officials.json",
   "./data/app/mo-commission-counties.json",
   "./data/app/coverage-gaps.json",
+  "./data/app/mo-district-judges.json",
+  "./data/app/mo-city-councils.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

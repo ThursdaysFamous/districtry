@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "40.80814,-96.69957"; // Nebraska State Capitol, 1445 K Street, Lincoln, Lancaster County
-const OFFLINE = ["county", "us-house", "ne-legislature"];
-const EXPECT_DISTRICT = { "county": "Lancaster County", "us-house": "1", "ne-legislature": "28" };
+const OFFLINE = ["county", "us-house", "ne-legislature", "ne-judicial-district"];
+const EXPECT_DISTRICT = { "county": "Lancaster County", "us-house": "1", "ne-legislature": "28", "ne-judicial-district": "Judicial District 3" };
 const NEGATIVE_POINT = "42.87000,-97.05000"; // Clay County, South Dakota, north of the Missouri River — outside Nebraska and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names South Dakota here (control: the Nebraska State Capitol returns Nebraska), none of the state's shipped boundary files contains it, and of every outline in the fleet only South Dakota's does (South Dakota goes live in the same change as Nebraska). Nebraska borders no water and no other country, and every one of its neighbours (South Dakota, Iowa, Missouri, Kansas, Colorado and Wyoming) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.
 const APP_NAME = "districtry Nebraska";
-const EXPECT_LAYERS = 10;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NebraskaExplorer";
@@ -162,6 +162,14 @@ async function booted(context, url, routeFn) {
 // completion accepts either card generation and the returned text prepends
 // the pill — the "District N" assertions read the whole card, not just the
 // body, exactly as a user does.
+// A card's text carries members' own e-mail addresses and numbers; a check
+// that prints card text prints it through this, so a log never carries one.
+function noContacts(text) {
+  return String(text)
+    .replace(/[^\s<>"'(),;:@]+@[^\s<>"'(),;:@]+\.[A-Za-z]{2,}/g, "<e-mail>")
+    .replace(/\(?\b\d{3}\)?[\s.\-\u2011]*\d{3}[\s.\-\u2011]*\d{4}\b/g, "<number>");
+}
+
 async function cardText(page, id) {
   await page
     .waitForFunction(
@@ -825,13 +833,38 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3128000", NAME: "Lincoln city", BASENAME: "Lincoln", STATE: "31", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Lincoln city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Lincoln city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Leirion Gaylor Baird/, /Council, District 1/, /elected by District 1/, /Bennie Shobe/, /Council, At large/,
+          /How the seats are elected/, /Read on [A-Z][a-z]+ [0-9]{1,2}, 20[0-9]{2}\./, /Which district this point is in/,
+          /The City Council District layer draws Lincoln's districts/],
+        reject: [/inactive government/, /Not named here/, /does not draw/]
+      },
+      {
+        name: "a council elected at large names every member, and a mayor chosen from it",
+        layer: "municipality", service: PLACES,
+        props: { GEOID: "3125055", NAME: "Kearney city", BASENAME: "Kearney", STATE: "31", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Jonathan Nikkila/, /Council, At large \(acting\)/, /Pete Kotsiopulos/, /mobilized/],
+        reject: [/elected by Ward/, /Which ward/, /Not named here/]
+      },
+      {
+        name: "a city whose page was read once by hand says so",
+        layer: "municipality", service: PLACES,
+        props: { GEOID: "3137000", NAME: "Omaha city", BASENAME: "Omaha", STATE: "31", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Council, District 1/, /elected by District 1/, /read once by hand in a web browser/],
+        reject: [/Not named here/]
+      },
+      {
+        name: "a roster that fails to load leaves the city card standing and says so",
+        layer: "municipality", service: PLACES, block: "**/data/app/ne-city-councils.json",
+        props: { GEOID: "3128000", NAME: "Lincoln city", BASENAME: "Lincoln", STATE: "31", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Lincoln city/, /did not load, so no name is shown/],
+        reject: [/Leirion Gaylor Baird/]
       },
       {
         name: "a town, which Nebraska does not have, prints NO type row",
@@ -867,15 +900,52 @@ try {
         props: { GEOID: "3172840", NAME: "Lincoln Public Schools", STATE: "31", LOGRADE: "PK", HIGRADE: "12" },
         want: [/Lincoln Public Schools/],
         reject: []
+      },
+      {
+        name: "the Mullen precinct card names it, its county and what the Census records about its government",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3109192055", "NAME": "Mullen precinct", "BASENAME": "Mullen", "STATE": "31", "COUNTY": "091", "LSADC": "29", "FUNCSTAT": "N" },
+        want: [/Mullen precinct/, /Hooker County/, /a legal area with no\s+government of its own/],
+        reject: [/None operating/, /An active government/]
+      },
+      {
+        name: "an active township is a government of its own and its officers are not named yet",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3109199991", "NAME": "Example township", "BASENAME": "Example", "STATE": "31", "COUNTY": "091", "LSADC": "44", "FUNCSTAT": "A" },
+        want: [/Example township/, /Hooker County/, /An active government of its own/, /does not name its officers yet/],
+        reject: [/inactive/]
+      },
+      {
+        name: "an inactive township says no government is operating",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3109199992", "NAME": "Example township", "BASENAME": "Example", "STATE": "31", "COUNTY": "091", "LSADC": "44", "FUNCSTAT": "I" },
+        want: [/Example township/, /None operating/, /records this township's\s+government as inactive/],
+        reject: [/An active government of its own/]
+      },
+      {
+        name: "a city the Census counts as its own subdivision says the city governs and the City or Village card names it",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3109199994", "NAME": "Lincoln city", "BASENAME": "Lincoln", "STATE": "31", "COUNTY": "091", "LSADC": "25", "FUNCSTAT": "F" },
+        want: [/Lincoln city/, /apart from every township and precinct/, /City or Village card names it/],
+        reject: [/An active government of its own/, /no government of its own/]
+      },
+      {
+        name: "a status the card does not carry prints NO Government row",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3109199998", "NAME": "Example township", "BASENAME": "Example", "STATE": "31", "COUNTY": "091", "LSADC": "44", "FUNCSTAT": "Z" },
+        want: [/Example township/, /Hooker County/],
+        reject: [/Government/]
       }
     ];
 
     for (const c of cases) {
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${POINT}&layers=${c.layer}`, async (p) => {
+      const layers = c.also ? `${c.also},${c.layer}` : c.layer;
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=${layers}`, async (p) => {
         await p.route(`**/data/app/tiles/${c.layer}.pmtiles`, (r) => r.abort());
         await p.route(`**/${c.service}/query**`, (r) =>
           r.fulfill({ status: 200, contentType: "application/json", body: esriBody(c.props) }));
+        if (c.block) await p.route(c.block, (r) => r.abort());
       });
       const info = await cardText(page, c.layer);
       const text = info.text || "";
@@ -883,8 +953,56 @@ try {
       const present = c.reject.filter((re) => re.test(text));
       check(c.name, !info.error && (!c.empty || info.empty) && missing.length === 0 && present.length === 0,
         missing.length || present.length
-          ? `missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`
-          : text.slice(0, 90));
+          ? `missing=${missing} unwanted=${present} text=${noContacts(text).slice(0, 160)}`
+          : noContacts(text).slice(0, 90));
+      await context.close();
+    }
+
+    // A member's own e-mail address and numbers reach that member's row as
+    // links. Where a city's page prints them beside one member, the seat
+    // carries them (scripts/city_councils.py, CONTACTS), and the build proved
+    // every one in the shipped file on the page its seat cites. The expected
+    // links are read from that file, so this check prints counts and never a
+    // value; a member the file gives nothing must show no link.
+    {
+      const roster = JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/ne-city-councils.json"), "utf8"));
+      const props = { GEOID: "3117670", NAME: "Fremont city", BASENAME: "Fremont", STATE: "31", LSADC: "25", FUNCSTAT: "A" };
+      const dial = (phone) => {
+        // the engine's cardPhoneDial: the digits, stopping at an extension
+        let s = String(phone);
+        const m = /(^|[^A-Za-z])(?:ext(?:ension)?|x)[.:]?\s*\d/i.exec(s);
+        if (m) s = s.slice(0, m.index + m[1].length);
+        return "tel:" + s.replace(/[^\d+]/g, "");
+      };
+      const want = roster[props.GEOID].seats.filter((s) => s.name).map((s) => ({
+        name: s.name,
+        mails: s.email ? ["mailto:" + s.email] : [],
+        tels: [s.phone].concat(s.phonesExtra || []).filter(Boolean).map(dial)
+      }));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=municipality`, async (p) => {
+        await p.route("**/data/app/tiles/municipality.pmtiles", (r) => r.abort());
+        await p.route(`**/${PLACES}/query**`, (r) =>
+          r.fulfill({ status: 200, contentType: "application/json", body: esriBody(props) }));
+      });
+      await cardText(page, "municipality");
+      const rows = await page.evaluate(() =>
+        Array.from(document.querySelectorAll("#card-municipality .card-person")).map((row) => ({
+          name: (row.querySelector(".card-person-name") || {}).textContent || "",
+          mails: Array.from(row.querySelectorAll('a[href^="mailto:"]')).map((a) => a.getAttribute("href")),
+          tels: Array.from(row.querySelectorAll('a[href^="tel:"]')).map((a) => a.getAttribute("href"))
+        })));
+      const differ = want.filter((w) => {
+        const row = rows.find((r) => r.name === w.name);
+        return !row || JSON.stringify(row.mails) !== JSON.stringify(w.mails) ||
+          JSON.stringify(row.tels) !== JSON.stringify(w.tels);
+      }).length;
+      const mails = want.filter((w) => w.mails.length).length;
+      const tels = want.reduce((n, w) => n + w.tels.length, 0);
+      check(`${props.BASENAME}'s members' own e-mail addresses and numbers are links on their own rows`,
+        (mails > 0 || tels > 0) && differ === 0,
+        `${mails} e-mail links and ${tels} numbers across ${want.length} named members; ` +
+        `${differ} rows differ from the shipped file`);
       await context.close();
     }
   }
@@ -948,6 +1066,33 @@ try {
     await context.close();
   }
 
+
+  // 7d. THE TOWNSHIP ARCHIVE ANSWERS, WITH THE CENSUS UNREACHABLE. The
+  //     Capitol is in Lincoln city, which the Census counts as a county
+  //     subdivision of its own (FUNCSTAT F), and the rural point in Hooker
+  //     County (42.00000,-101.00000) is in Mullen precinct, a legal area
+  //     with no government of its own (TIGERweb's layer 1, read
+  //     2026-11-27). The card turns on with the County layer, whose child
+  //     it is.
+  {
+    for (const [where, point, want] of [
+      ["the Capitol", POINT, [/Lincoln city/, /Lancaster County/, /apart from every township and precinct/]],
+      ["the rural point in Hooker County", "42.00000,-101.00000", [/Mullen precinct/, /Hooker County/, /a legal area with no\s+government of its own/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county,county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the township archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1159,6 +1304,54 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("9 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. CITY COUNCIL DISTRICT. A point inside each drawn city answers its
+  //     ward from the shipped file and names only the member or members that
+  //     ward's own voters elect, from the council roster the City card reads;
+  //     a point in a city whose wards are not drawn, or that elects every seat
+  //     by the whole city, answers nothing and the card says why. Each inside
+  //     point is the ward builder's own anchor (more than 400 metres inside
+  //     its ward and inside the Census outline of the city, TIGERweb, read
+  //     2026-11-28); each outside point is the Census's internal point of the
+  //     place named.
+  for (const c of [
+    { name: "Omaha", point: "41.29258,-96.12166",
+      want: [/District 7\b/, /Omaha City Council/, /Aimee Melton/, /elected by District 7/,
+        /The mayor\./, /the map Douglas County's GIS office keeps for the City of Omaha/, /within 4 metres/],
+      reject: [/John Ewing Jr\./, /Pete Festersen/, /elected by Ward/] },
+    { name: "Lincoln", point: "40.84607,-96.73911",
+      want: [/District 4\b/, /Lincoln City Council/, /Brodey Weber/, /elected by District 4/,
+        /Elected by the whole city/, /the City of Lincoln's own map/],
+      reject: [/Leirion Gaylor Baird/, /Bennie Shobe/, /Tom Duden/] },
+    { name: "Bellevue, drawn from Sarpy County's map", point: "41.14965,-95.92878",
+      want: [/Ward 6\b/, /Bellevue City Council/, /Jerry McCaw/, /elected by Ward 6/, /Sarpy County's election map/],
+      reject: [/Rusty Hike/, /Thomas Burns/] },
+    { name: "Grand Island", point: "40.92775,-98.36972",
+      want: [/Ward 5\b/, /Grand Island City Council/, /Doug Lanfear/, /Chuck Haase/, /elected by Ward 5/,
+        /the City of Grand Island's own map/],
+      reject: [/Roger Steele/, /Jack Sheard/] },
+    { name: "Fremont", point: "41.43090,-96.47119",
+      want: [/Ward 4\b/, /Fremont City Council/, /Lori Lathrop/, /Sally Ganem/, /elected by Ward 4/,
+        /the City of Fremont's own map/],
+      reject: [/Dev Sookram/, /Paul Von Behren/] },
+    { name: "Hastings", point: "40.59875,-98.37691",
+      want: [/Ward 4\b/, /Hastings City Council/, /Matt Fong/, /Brian Hoffman/, /elected by Ward 4/,
+        /the City of Hastings's own map/],
+      reject: [/Steven Huntley/, /Michael Anderson/] },
+    { name: "Kearney, which elects every seat by the whole city", point: "40.70175,-99.08231",
+      want: [/not in a council (?:ward or district|ward|district) this map draws/, /Kearney elects every seat by the whole city/],
+      reject: [/Kearney City Council/] },
+  ]) {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+    const info = await cardText(page, "city-ward");
+    const text = info.text || "";
+    const missing = c.want.filter((re) => !re.test(text));
+    const present = c.reject.filter((re) => re.test(text));
+    check(`city-ward card at ${c.name} names only what that ward elects, in the city's own word`,
+      !info.error && missing.length === 0 && present.length === 0,
+      `missing=${missing} unwanted=${present} text=${noContacts(text).slice(0, 200)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "40.77749,-111.88800"; // Utah State Capitol, 350 State Street, Salt Lake City, Salt Lake County
-const OFFLINE = ["county", "us-house", "ut-senate", "ut-house"];
-const EXPECT_DISTRICT = { "county": "Salt Lake County", "us-house": "1", "ut-senate": "8", "ut-house": "22" };
+const OFFLINE = ["county", "us-house", "ut-senate", "ut-house", "ut-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Salt Lake County", "us-house": "1", "ut-senate": "8", "ut-house": "22", "ut-judicial-district": "3rd Judicial District", "voting-precinct": "Precinct SLC008" };
 const NEGATIVE_POINT = "41.45000,-110.90000"; // Uinta County, Wyoming, north of Evanston and about 12 km east of the Utah line — outside Utah and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Utah), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Utah and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Utah";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "UtahExplorer";
@@ -823,20 +823,23 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "4967000", NAME: "Salt Lake City city", BASENAME: "Salt Lake City", STATE: "49", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Salt\ Lake\ City\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Salt\ Lake\ City\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council, District 1/, /elected by District 1/, /How the seats are elected/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "4900650", NAME: "Alta town", BASENAME: "Alta", STATE: "49", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Alta\ town/, /Incorporated town — a general-purpose local government/, /Not named here/],
-        reject: [/Incorporated city/]
+        want: [/Alta\ town/, /Incorporated town — a general-purpose local government/, /Not named here/,
+          /Utah's 38\s+cities of 25,000 people or more/],
+        reject: [/Incorporated city/, /How the seats are elected/]
       },
       {
         name: "an inactive town says the county governs there",
@@ -858,6 +861,27 @@ try {
         props: { GEOID: "4900870", NAME: "Salt Lake City School District", STATE: "49" },
         want: [/Salt Lake City School District/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4903593010", NAME: "Salt Lake City CCD", BASENAME: "Salt Lake City", STATE: "49", COUNTY: "035", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Salt Lake City/, /Salt Lake County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Salt Lake City CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4903593010", NAME: "Salt Lake City CCD", BASENAME: "Salt Lake City", STATE: "49", COUNTY: "035", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Salt Lake City/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4903593010", NAME: "Salt Lake City CCD", BASENAME: "Salt Lake City", STATE: "49", COUNTY: "035", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Salt Lake City/, /Salt Lake County/],
+        reject: [/Government/]
       }
     ];
 
@@ -930,6 +954,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Salt Lake City CCD, Salt Lake
+  //     County (TIGERweb's layer 1, read 2026-11-27, which the archive is
+  //     mirrored from). An archive that stopped being read would send the
+  //     click to the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Salt Lake City/, /Salt Lake County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1132,6 +1180,112 @@ try {
         propsAt(areas, POINT).length === 0 &&
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("9 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
+    }
+  }
+  // 11. THE 38 CITIES AND METRO TOWNSHIPS OF 25,000 PEOPLE OR MORE NAME THEIR
+  //     MAYOR AND COUNCIL, AND SEVENTEEN CITIES' COUNCIL DISTRICTS ARE DRAWN
+  //     (ut-city-councils.json and ut-city-wards.json, since 2026-11-28).
+  //     The district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each city point is the
+  //     Census's internal point of the place (TIGERweb, read 2026-11-28);
+  //     each district point is held more than 400 m inside its district by
+  //     city_ward_maps --check.
+  //       - The City card at the Capitol names Salt Lake City's mayor and all
+  //         7 members and says the City Council District layer draws its
+  //         districts; in Cottonwood Heights it names all 5 and says the page
+  //         was read once by hand; in West Valley City it names all 7 and
+  //         says its districts are not drawn; in Orem, whose whole city
+  //         elects every seat, it names all 7 and says nothing about
+  //         districts; in Magna, whose page names no mayor, it names the 5
+  //         members.
+  //       - The district card in Salt Lake City, Provo, Kearns, Magna,
+  //         Cottonwood Heights and South Salt Lake names the district's own
+  //         member alone and says what the whole city elects, or, in Magna,
+  //         says nothing about it.
+  //       - In Orem and in the West Desert no district is drawn, and the card
+  //         says which cities it draws.
+  {
+    const wards = shipped("ut-city-wards.json");
+    const councils = shipped("ut-city-councils.json");
+    const COTTONWOOD_HEIGHTS = "40.61373,-111.81414";
+    const WEST_VALLEY_CITY = "40.68849,-112.01176";
+    const OREM = "40.29807,-111.69946";
+    const MAGNA = "40.75082,-112.19122";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "4967000", word: "Salt Lake City", count: 8,
+        want: [/The City Council District layer draws Salt Lake City's districts/, /Council, District 3/,
+          /elected by District 3/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: COTTONWOOD_HEIGHTS, geoid: "4916270", word: "Cottonwood Heights", count: 5,
+        want: [/read once by hand in a web browser/, /The City Council District layer draws Cottonwood Heights's districts/],
+        reject: [/does not draw/, /Not named here/] },
+      { point: WEST_VALLEY_CITY, geoid: "4983470", word: "West Valley City", count: 7,
+        want: [/This app does not draw West Valley City's districts yet/, /Council, District 1/, /Council, At large/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: OREM, geoid: "4957300", word: "Orem", count: 7,
+        want: [/Council, At large/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/,
+          /Which district/, /Not named here/] },
+      { point: MAGNA, geoid: "4947290", word: "Magna", count: 5,
+        want: [/Council, District 1/, /names no mayor/, /The City Council District layer draws Magna's districts/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: "40.71967,-111.84725", geoid: "4967000", label: "District 7", word: "Salt Lake City", whole: "The mayor. The City card names the mayor." },
+      { point: "40.23806,-111.65780", geoid: "4962470", label: "District 5", word: "Provo", whole: "The mayor and two council members. The City card names them." },
+      { point: "40.64580,-112.00823", geoid: "4940470", label: "District 4", word: "Kearns", whole: "The mayor. The City card names the mayor." },
+      { point: "40.69153,-112.06903", geoid: "4947290", label: "District 5", word: "Magna", whole: null },
+      { point: "40.60239,-111.79229", geoid: "4916270", label: "District 4", word: "Cottonwood Heights", whole: "The mayor. The City card names the mayor." },
+      { point: "40.69325,-111.89876", geoid: "4971070", label: "District 5", word: "South Salt Lake", whole: "The mayor and two council members. The City card names them." }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length >= 1 && own.length === mine.length &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          (c.whole ? text.includes(c.whole) : !/Elected by the whole city/.test(text)) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Orem", OREM], ["the West Desert", "40.00000,-113.50000"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /17 Utah cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
     }
   }
 } finally {

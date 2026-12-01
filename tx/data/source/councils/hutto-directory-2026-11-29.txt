@@ -1,0 +1,10 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.huttotx.gov/m/directory/department?did=30
+(www.huttotx.gov answers this project's reader with HTTP 403, robots.txt included. The directory lists five of the seven members.)
+
+City Council
+Aaron King Councilmember, Place 6 [mail:aaron.king@huttotx.gov] Email Aaron King
+Jim Morris Councilmember, Place 3 [mail:jim.morris@huttotx.gov] Email Jim Morris
+Mike Snyder Mayor [mail:mike.snyder@huttotx.gov] Email Mike Snyder
+Dan Thornton Mayor Pro Tem, Councilmember, Place 2 [mail:dan.thornton@huttotx.gov] Email Dan Thornton
+Evan Porterfield Councilmember, Place 5 [mail:Evan.porterfield@huttotx.gov] Email: Evan Porterfield

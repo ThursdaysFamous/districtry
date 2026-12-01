@@ -1,0 +1,115 @@
+{
+ "districts_per_geoid": {
+  "0407940": 6,
+  "0427820": 6,
+  "0446000": 6,
+  "0454050": 6,
+  "0455000": 8,
+  "0471510": 6
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 38,
+  "sha256": "49caf615fe76be8bc5dee426d434dbc9bea297f0e28eca6247780cc0e9bd1977"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "6bd70ae4a41f20233d0f83ad5c879cfde5ec5874078a5c918de5409fba2335a0",
+ "sources": {
+  "0407940": {
+   "city": "Buckeye",
+   "covers_place_pct": 99.6,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "daa57dbaa1de4930f7fc3a5974162e9ef2cd39b96c5281f25d1e0aedb254fb06"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 7.6,
+   "part_records_joined": 6,
+   "records": 12,
+   "where": "Juris='BUCKEYE'"
+  },
+  "0427820": {
+   "city": "Glendale",
+   "covers_place_pct": 100.0,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "ff88448ddf06d241a21f54ee2a8a25cfb666ae9387829576443363f0447d9a50"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 26.2,
+   "part_records_joined": 6,
+   "records": 12,
+   "where": "Juris='GLENDALE'"
+  },
+  "0446000": {
+   "city": "Mesa",
+   "covers_place_pct": 99.8,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "7a5391b89467a4c5a64d26a6854ede0e9a037f6d15c292ee9f2ae7ac07e43885"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 9.1,
+   "part_records_joined": 6,
+   "records": 12,
+   "where": "Juris='MESA'"
+  },
+  "0454050": {
+   "city": "Peoria",
+   "covers_place_pct": 99.9,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "36993ddb06801a4f2702bfa7adede48034a993530b2fadd44f7f9782ee8857c5"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 6,
+   "records": 12,
+   "where": "Juris='PEORIA'"
+  },
+  "0455000": {
+   "city": "Phoenix",
+   "covers_place_pct": 99.9,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "51a31fed167a3a97ed0eadda07efaaacd48e9e75db3d3054b0490db940fa631b"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 0.7,
+   "part_records_joined": 8,
+   "records": 16,
+   "where": "Juris='PHOENIX'"
+  },
+  "0471510": {
+   "city": "Surprise",
+   "covers_place_pct": 99.6,
+   "field": "BdName",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "980676515e776d82eb058590149e8b9ba1ae065e6e8f1f23dc489fd970f76347"
+   },
+   "item": "959475b65a4b4067bbc2d76698653519",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-01-01T18:34:15Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 6,
+   "records": 12,
+   "where": "Juris='SURPRISE'"
+  }
+ }
+}

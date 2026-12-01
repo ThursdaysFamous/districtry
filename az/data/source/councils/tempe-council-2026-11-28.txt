@@ -1,0 +1,46 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.tempe.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer, the staff assistants' entries, the photograph notices and the postal address left out; notes in square brackets are this project's, not the page's.
+
+https://www.tempe.gov/government/mayor-and-city-council
+
+Members of the Tempe City Council serve four year terms. They are elected at large by the voters of Tempe.
+
+Corey D Woods, Mayor
+W: 480-350-8793
+email: Corey_Woods@tempe.gov
+Term Expires in 2028
+
+Arlene Chin, Vice Mayor
+W: 480-350-8797
+email: arlene_chin@tempe.gov
+Term Expires in 2030
+
+Nikki Amberg, Councilmember
+W: 480-350-8209
+e-mail: nikki_amberg@tempe.gov
+Term Expires in 2028
+
+Doreen Garlid,Councilmember
+W: 480-350-8796
+email: Doreen_Garlid@tempe.gov
+Term Expires in 2028
+
+Randy Keating, Councilmember
+W: 480-350-8798
+e-mail: randy_keating@tempe.gov
+Term Expires in 2028
+
+Bobby Nichols, Councilmember
+W: 480-350-8926
+e-mail: bobby_nichols@tempe.gov
+Term Expires in 2030
+
+Brooke St. George, Councilmember
+W: 480-350-8253
+email: brooke_st.george@tempe.gov
+Term Expires in 2030
+
+Reaching the Entire Tempe City Council
+Telephone
+To leave a phone message for Mayor Corey Woods and all Councilmembers, call 480-350-8110. You may also call individual Councilmembers as listed above.
+Email
+Reach the entire City Council and their support staff all at once by sending an email to council@tempe.gov.

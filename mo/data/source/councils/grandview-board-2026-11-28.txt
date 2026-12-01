@@ -1,0 +1,28 @@
+Read once by hand in Adam's Chrome on 2026-11-28 (the city's site answers this project's reader with HTTP 403, Server AkamaiGHost, robots.txt included, with its own token and with a browser's client):
+https://www.grandview.org/government/city-government/mayor-and-aldermen
+
+The City of Grandview local government is made up of:
+Mayor
+six Aldermen
+two from each ward (Wards I, II and III)
+
+MAYOR LEONARD JONES
+Mayor Leonard Jones
+
+ALDERMAN WARD I
+Alderman Damon Randolph
+
+ALDERWOMAN WARD I
+Alderwoman Sandra Champion Jones
+
+ALDERWOMAN WARD II
+Alderwoman Annette Turnbaugh
+
+ALDERWOMAN WARD II
+Alderwoman Irene Kendrick
+
+ALDERMAN WARD III
+Alderman John Maloney
+
+ALDERMAN WARD III
+Alderman Rodney Mcduffie II

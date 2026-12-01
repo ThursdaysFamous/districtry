@@ -16293,6 +16293,362 @@ function initOklahomaExplorer() {
     });
   }
   /* ==== ENGINE:END statewide-officials ==== */
+  /* ==== ENGINE:BEGIN city-council-cards ==== */
+  /* ---------- City councils: the City card's council rows and the City Council District layer ----------
+   * One copy for every state whose data/app/<tag>-city-councils.json is
+   * written by scripts/city_councils.py: one record per city, keyed by its
+   * Census place GEOID, with the city's name, body, how (how the seats are
+   * elected, in the city's own words), read (the oldest read of its pages),
+   * and optionally note, page, wardWord, wardsDrawn and readByHand, and its
+   * seats: role, seat, then name, vacant or unnamed, byWard, ward, phone,
+   * phonesExtra, email and sourceUrl.
+   *
+   * cityCouncils(opts) returns what a state's City card calls:
+   *   opts.file       the roster file
+   *   opts.titleSeat  a RegExp for seat labels that are titles the council
+   *                   gives one of its members ("Mayor Pro Tem", "Council
+   *                   President"); a matching seat shows its label as its badge
+   *   opts.memberWord what the city calls one member (default "council
+   *                   member"; "assembly member", "city councilor")
+   * registerCityWardLayer(opts) registers the City Council District layer
+   * (see its own comment for its options).
+   * ---------- */
+  var CITY_COUNCIL_NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
+    "seven", "eight", "nine", "ten", "eleven", "twelve"];
+  function cityCouncils(opts) {
+    var memberWord = opts.memberWord || "council member";
+    // "member", "councilor"
+    var noun = memberWord.split(" ").pop();
+    var load = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "town" for a council its own name calls a town's ("Town Council"),
+    // otherwise "city"
+    function place(council) {
+      return /^Town\b/.test(String(council.body)) ? "town" : "city";
+    }
+    // the mayor, or the chief executive of a consolidated city and county
+    function isHead(seat) {
+      return seat.role === "Mayor" || seat.role === "Chief Executive";
+    }
+    // "Ward 3", or, for a ward a city names, "Northeast Ward"; a council may
+    // give some wards a word of their own (council.wardWords: Burlington's
+    // four districts beside its eight wards)
+    function wardName(council, ward) {
+      var w = String(ward);
+      var word = String((council.wardWords && council.wardWords[w]) || council.wardWord || "Ward");
+      return /^[A-Z][a-z]+$/.test(w) ? w + " " + word : word + " " + w;
+    }
+    // The seat as its body names its members: "Mayor", "Vice Mayor",
+    // "Council, District 1", "Council, At large", and "Mayor, District 5" for
+    // a member the council chose as mayor whose district's seat the whole
+    // city elects
+    function seatBadge(council, seat) {
+      var role = String(seat.role);
+      if (isHead(seat) || role === "Vice Mayor") {
+        return seat.ward != null && !seat.byWard ? role + ", " + wardName(council, seat.ward) : role;
+      }
+      if (opts.titleSeat && opts.titleSeat.test(String(seat.seat))) return String(seat.seat);
+      return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
+    }
+    // Who elects the seat, unless its own label already says so. `whole` is
+    // what a city that is more than a city says instead ("elected by the
+    // whole municipality").
+    function seatElectedBy(council, seat, whole) {
+      if (/at large/i.test(String(seat.seat))) return null;
+      if (seat.byWard && seat.ward != null) {
+        // a mayor or vice mayor the council chose from among its ward
+        // members; "the East Ward" for a ward a city names
+        return (isHead(seat) || seat.role === "Vice Mayor" ? "elected to the council by " : "elected by ") +
+          (/^[A-Z][a-z]+$/.test(String(seat.ward)) ? "the " : "") + wardName(council, seat.ward);
+      }
+      return whole || "elected by the whole " + place(council);
+    }
+    // A named seat and a seat the city shows as vacant each get a row; a
+    // seat no page names is said once, below the rows.
+    function people(council, seats, whole) {
+      var out = [];
+      seats.forEach(function (seat) {
+        if (seat.unnamed) return;
+        var by = seatElectedBy(council, seat, whole);
+        out.push(seat.vacant ? {
+          name: "Vacant",
+          badge: seatBadge(council, seat),
+          note: [String(council.name) + "'s own page shows this seat as vacant", by].filter(Boolean).join(" · ")
+        } : {
+          name: String(seat.name),
+          badge: seatBadge(council, seat),
+          note: by,
+          phone: seat.phone,
+          phonesExtra: seat.phonesExtra,
+          email: seat.email
+        });
+      });
+      return out;
+    }
+    // Below the names: any seat no page names, how the seats are elected,
+    // where the names come from and when they were read, and, for a city
+    // that elects by ward, which layer draws its wards or that they are not
+    // drawn.
+    function readNote(council) {
+      var read = council.read ? statewideDate(council.read) : null;
+      return (read ? " Read on " + read + "." : "") + (council.readByHand
+        ? " The " + place(council) + "'s website is closed to this app's automated reader, so its page was read once by hand in a web browser."
+        : "");
+    }
+    function sourceRow(council) {
+      return {
+        label: "Where these names come from",
+        value: (council.note ? String(council.note)
+          : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
+          " If a seat has changed hands since, " + String(council.name) +
+          "'s own website or clerk says who holds it now."
+      };
+    }
+    function after(council, seats) {
+      var rows = [];
+      var unnamed = seats.filter(function (s) { return s.unnamed; });
+      var none = unnamed.length === seats.length;
+      if (unnamed.length) {
+        rows.push({
+          label: none ? "Who holds the seats" : "Seats not named",
+          value: String(unnamed[0].unnamed) + (none
+            ? readNote(council)
+            : " That is " + unnamed.length + " of the " + seats.length + " seats.")
+        });
+      }
+      rows.push({ label: "How the seats are elected", value: String(council.how) });
+      if (!none) rows.push(sourceRow(council));
+      var word = String(council.wardWord || "Ward").toLowerCase();
+      var byWard = seats.filter(function (s) { return s.byWard; });
+      if (council.wardsDrawn === false) {
+        rows.push({
+          label: "Which " + word + " this point is in",
+          value: "This app does not draw " + String(council.name) + "'s " + word +
+            "s yet, so it cannot say which " + word + " this point is in. The " + place(council) + "'s own " +
+            word + " map shows it."
+        });
+      } else if (byWard.length) {
+        // "ward", or "ward and district" for a city with two kinds
+        var kinds = [];
+        byWard.forEach(function (s) {
+          var k = String((council.wardWords && council.wardWords[String(s.ward)]) ||
+            council.wardWord || "Ward").toLowerCase();
+          if (kinds.indexOf(k) < 0) kinds.push(k);
+        });
+        // a point in two kinds of ward, or in a ward that elects two members
+        var two = kinds.length > 1 || byWard.some(function (s, i) {
+          return byWard.some(function (t, j) { return j !== i && String(t.ward) === String(s.ward); });
+        });
+        rows.push({
+          label: "Which " + kinds.join(" and ") + " this point is in",
+          value: "The " + (api.wardLayer || "City Council District") + " layer draws " +
+            String(council.name) + "'s " + kinds.join("s and ") + "s and names the " + noun +
+            (two ? "s" : "") + " for this point's " + kinds.join(" and ") + "."
+        });
+      }
+      return rows;
+    }
+    function link(council) {
+      // the council's own page where the names come from several pages
+      if (council && council.page) {
+        return { label: String(council.name) + "'s " + String(council.body), url: String(council.page) };
+      }
+      var seats = (council && council.seats) || [];
+      for (var i = 0; i < seats.length; i++) {
+        if (!isHead(seats[i]) && seats[i].sourceUrl) {
+          return {
+            label: council.note ? "The page these names come from"
+              : String(council.name) + "'s " + String(council.body),
+            url: String(seats[i].sourceUrl)
+          };
+        }
+      }
+      return null;
+    }
+    // A roster that fails to load leaves the card standing and says so,
+    // rather than taking the boundary answer down with it.
+    function join(result, key) {
+      return load().then(function (roster) {
+        result.council = (roster && key != null) ? roster[String(key)] || null : null;
+        return result;
+      }, function () {
+        result.rosterFailed = true;
+        return result;
+      });
+    }
+    // Card convention: identity -> officeholders. Each seat names who elects
+    // it, its ward's own voters or the whole city.
+    function addTo(wrap, council, whole) {
+      var seats = council.seats || [];
+      var rows = people(council, seats, whole);
+      if (rows.length) wrap.appendChild(renderPersonRows(rows));
+      wrap.appendChild(renderFieldStack(after(council, seats)));
+    }
+    // wardLayer: the label of the layer that draws the wards, which
+    // registerCityWardLayer sets
+    var api = {
+      load: load, place: place, isHead: isHead, people: people, sourceRow: sourceRow, link: link, join: join, addTo: addTo,
+      memberWord: memberWord, wardLayer: null
+    };
+    return api;
+  }
+
+  /* The City Council District layer: the wards or council districts of a
+   * state's cities, from data/app/<tag>-city-wards.json (scripts/
+   * city_ward_maps.py, each map held to the Census outline of its city, so a
+   * click is answered in the browser and no point is sent anywhere), joined
+   * to the roster the City card reads. Options:
+   *   id, label, coverage, emptyNote, style   as registerLayer's
+   *   councils    the state's cityCouncils(...)
+   *   file        the ward file
+   *   drawnFrom   whose map a ward is drawn from when the ward does not say
+   *               (default "the map its city publishes")
+   *   cardName    the card that names the whole city's seats (default "City card")
+   *   place       function (council) giving what the council governs, "city"
+   *               or "town", for "Elected by the whole town" (default: "town"
+   *               where the council's own name says so, "Town Council")
+   *   clerk       who gives a definitive answer (default "the city clerk", or
+   *               the town's)
+   *   notes       {GEOID: {wholeLabel, whole, reach}} for a city that is more
+   *               than a city: the label over the seats its whole electorate
+   *               elects, what follows their count, and a row on who else
+   *               votes in its wards
+   */
+  function registerCityWardLayer(opts) {
+    var councils = opts.councils;
+    councils.wardLayer = opts.label;
+    var cardName = opts.cardName || "City card";
+    var memberWord = councils.memberWord;
+    var loadWards = makeCached(function () {
+      return fetchJSONWithRetry(opts.file, {}, 2);
+    });
+    // "The mayor and two council members. The City card names them.": the
+    // seats the whole city elects, which the City card names, without saying
+    // whether the mayor sits on the council, which differs by city
+    function wholeCity(seats, note) {
+      var named = seats.filter(function (s) { return !s.byWard && !s.unnamed; });
+      var head = null;
+      named.forEach(function (s) { if (!head && councils.isHead(s)) head = s; });
+      var vice = named.some(function (s) { return s.role === "Vice Mayor"; });
+      var president = named.some(function (s) { return String(s.seat) === "Council President"; });
+      var others = named.filter(function (s) {
+        return !councils.isHead(s) && s.role !== "Vice Mayor" && String(s.seat) !== "Council President";
+      });
+      var n = others.length;
+      // "director" on a board of directors, "commissioner", and otherwise
+      // the state's word for a member
+      var word = n && others[0].role !== "Council member" && others.every(function (s) {
+        return s.role === others[0].role;
+      }) ? String(others[0].role).toLowerCase() : memberWord;
+      var headWord = head ? "the " + String(head.role).toLowerCase() : null;
+      var parts = [];
+      if (headWord) parts.push(headWord);
+      if (vice) parts.push("the vice mayor");
+      if (president) parts.push("the Council President");
+      // "aldermen", "commissioners"
+      if (n) parts.push((CITY_COUNCIL_NUMBERS[n] || String(n)) + " " +
+        (n === 1 ? word : /man$/.test(word) ? word.slice(0, -3) + "men" : word + "s"));
+      if (!parts.length) return null;
+      var text = parts.length === 1 ? parts[0]
+        : parts.slice(0, -1).join(", ") + " and " + parts[parts.length - 1];
+      return text.charAt(0).toUpperCase() + text.slice(1) + (note ? ", " + note : "") +
+        ". The " + cardName + " names " +
+        (parts.length > 1 ? "them" : head ? headWord : n === 1 ? "that " + word
+          : vice ? "the vice mayor" : president ? "the Council President" : "them") + ".";
+    }
+    registerLayer({
+      id: opts.id,
+      group: "political",
+      label: opts.label,
+      coverage: opts.coverage,
+      emptyNote: opts.emptyNote,
+      overlay: { load: loadWards, style: opts.style },
+      hoverName: function (feature) {
+        var p = feature.properties || {};
+        return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
+      },
+      query: function (point, seq) {
+        // every ward holding the point: one, or one of each kind in a city
+        // with two (Burlington's wards and districts, Memphis's districts and
+        // super districts)
+        return featureSetAt(loadWards, point).then(function (geo) {
+          var wards = ((geo && geo.features) || []).filter(function (f) {
+            return f.geometry && pointInGeometry(point, f.geometry);
+          }).map(function (f) { return f.properties || {}; });
+          if (!wards.length) return null;
+          // the roster failing is not this layer failing: the ward still
+          // answers, and the card says the names did not load
+          var result = { seq: seq, props: wards[0], wards: wards, council: null };
+          return councils.join(result, result.props.geoid);
+        });
+      },
+      render: function (result) {
+        var p = result.props;
+        var council = result.council;
+        var notes = (opts.notes && opts.notes[String(p.geoid)]) || {};
+        var place = !council ? "city" : opts.place ? opts.place(council) : councils.place(council);
+        var wrap = cardEl("div", "card-flush");
+        wrap.appendChild(renderBodyIntro({
+          title: String(p.label),
+          note: council ? String(council.name) + " " + String(council.body) : String(p.city)
+        }));
+        // Card convention: identity -> officeholder. The members for this
+        // ward, its own voters' or, where a city ties a seat to a ward and
+        // the whole city elects it (Gastonia's Wards 3, 4 and 6 until 2027),
+        // the whole city's; then a second ward of the same city holding the
+        // point under its own label. The other seats the whole city elects
+        // are named on the City card.
+        var seats = (council && council.seats) || [];
+        function electedBy(ward) {
+          return seats.filter(function (s) {
+            return s.ward != null && String(s.ward) === String(ward.ward);
+          });
+        }
+        var mine = electedBy(p);
+        var people = council ? councils.people(council, mine, "elected by the whole " + place) : [];
+        if (people.length) wrap.appendChild(renderPersonRows(people));
+        (result.wards || []).slice(1).forEach(function (w) {
+          if (String(w.geoid) !== String(p.geoid)) return;
+          var theirs = electedBy(w);
+          mine = mine.concat(theirs);
+          wrap.appendChild(renderSectionLabel(String(w.label)));
+          var more = council ? councils.people(council, theirs, "elected by the whole " + place) : [];
+          if (more.length) wrap.appendChild(renderPersonRows(more, { tinted: true }));
+        });
+        var rows = [];
+        if (result.rosterFailed) {
+          rows.push({
+            label: memberWord.charAt(0).toUpperCase() + memberWord.slice(1),
+            value: "The list of " + memberWord + "s did not load, so no name is shown."
+          });
+        }
+        if (council) {
+          var unnamed = mine.filter(function (s) { return s.unnamed; });
+          if (unnamed.length) {
+            rows.push({ label: "Seats not named", value: String(unnamed[0].unnamed) });
+          }
+          var whole = wholeCity(seats.filter(function (s) { return mine.indexOf(s) < 0; }), notes.whole);
+          if (whole) rows.push({ label: notes.wholeLabel || "Elected by the whole " + place, value: whole });
+          rows.push({ label: "How the seats are elected", value: String(council.how) });
+          rows.push(councils.sourceRow(council));
+        }
+        if (notes.reach) rows.push({ label: "Beyond the city", value: notes.reach });
+        rows.push({
+          label: "How this line is drawn",
+          value: "Drawn from " + String(p.drawnFrom || opts.drawnFrom || "the map its city publishes") +
+            ". The lines are drawn here to within 4 metres; for a definitive " +
+            "answer, ask " + (opts.clerk || "the " + place + " clerk") + "."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+        return wrap;
+      },
+      primaryLink: function (result) {
+        return result && result.council ? councils.link(result.council) : null;
+      }
+    });
+  }
+  /* ==== ENGINE:END city-council-cards ==== */
   /* ==== ENGINE:BEGIN next-election ==== */
   /* ---------- Next election (Adam, 2026-11-15: "Most of my traffic came in
    * the lead up to the midterms. I want visitors to know I'll have election
@@ -17120,13 +17476,18 @@ function initOklahomaExplorer() {
    * MEAN AREA 6,963 km2 against the Senate's 3,771, which puts the layer
    * second in the area rank, under the U.S. House.
    *
-   * NOBODY IS NAMED YET: the roster names each judge beside their home town,
-   * which this project never copies, and reading the names alone and keeping
-   * them current between rosters is its own change (gap
-   * ok-judicial-district-judges). The card links the roster.
+   * THE JUDGES ARE NAMED SINCE 2026-11-25 (ok-district-judges.json, built
+   * offline by ok/scripts/build_ok_district_judges.py): the roster's names,
+   * the Governor's appointments since it was compiled from the Judicial
+   * Nominating Commission's list, and who takes each office in January 2027
+   * from the Election Board's April 2026 candidate list and its official 2026
+   * results. Nothing refreshes it, so the card gives the date it was read.
    * ---------- */
   var loadOkJudicialDistricts = makeCached(function () {
     return fetchJSONWithRetry("data/app/ok-judicial-districts.json", {}, 2);
+  });
+  var loadOkDistrictJudges = makeCached(function () {
+    return fetchJSONWithRetry("data/app/ok-district-judges.json", {}, 2);
   });
   var OK_OFFICER_ROSTER =
     "https://oklahoma.gov/content/dam/ok/en/elections/rosters/officer-roster-2024.pdf";
@@ -17184,15 +17545,23 @@ function initOklahomaExplorer() {
       return unit == null ? null : "Judicial District " + unit;
     },
     query: function (point, seq) {
-      return queryFeatureAt(loadOkJudicialDistricts, point).then(function (feature) {
+      // The judges file failing is not this layer failing: the district still
+      // answers, and the card says who elects each office.
+      return Promise.all([
+        queryFeatureAt(loadOkJudicialDistricts, point),
+        loadOkDistrictJudges().catch(function () { return null; })
+      ]).then(function (parts) {
+        var feature = parts[0];
         if (!feature) return null;
         var props = feature.properties || {};
+        var unit = okJudicialUnit(feature);
         var result = {
           seq: seq,
-          unit: okJudicialUnit(feature),
+          unit: unit,
           counties: findPropCI(props, ["counties"]),
           authority: findPropCI(props, ["authority"]),
           electorates: okElectorates(findPropCI(props, ["offices"])),
+          bench: (parts[1] && unit != null) ? parts[1][unit] || null : null,
           county: null
         };
         if (result.electorates.length < 2) return result;
@@ -17246,12 +17615,21 @@ function initOklahomaExplorer() {
           return { label: okOfficePhrase(g.offices), value: "Elected by " + okCountyPhrase(g.counties) };
         })));
       }
+      var bench = result.bench;
+      var read = bench ? okElectionDate(bench.read) : null;
+      // no read date, no names: a list that cannot say when it was read is not shown
+      var held = (read && bench.offices) || [];
       var rows = [
         {
           label: "Who holds each office",
-          value: "This app does not name the judges yet. The State Election " +
-            "Board's roster, linked below, lists who held each office when it " +
-            "was published in March 2025."
+          value: held.length
+            ? "Below, as of " + read + ": the State Election Board's roster of " +
+              "March 2025, with the Governor's appointments since then. Where " +
+              "the 2026 election chose someone else, that person is named too; " +
+              "the new term starts in January 2027."
+            : "This app does not name the judges yet. The State Election " +
+              "Board's roster, linked below, lists who held each office when it " +
+              "was published in March 2025."
         },
         {
           label: "The court",
@@ -17264,6 +17642,35 @@ function initOklahomaExplorer() {
         rows.push({ label: "Drawn from", value: String(result.authority) });
       }
       wrap.appendChild(renderFieldStack(rows));
+      var people = held.map(function (o) {
+        var notes = [];
+        if (okElectionDate(o.appointed)) {
+          notes.push("Appointed by the Governor on " + okElectionDate(o.appointed) + ".");
+        }
+        if (o.next && o.next.name) {
+          notes.push("From January 2027: " + String(o.next.name) + (o.next.how === "elected"
+            ? ", elected in 2026." : ", the only candidate who filed in 2026."));
+        }
+        if (o.noVote === true) {
+          notes.push("The Election Board's official 2026 results show no vote " +
+            "for this office, so who holds it from January 2027 is not shown.");
+        }
+        return { name: String(o.name), badge: "Office " + String(o.office),
+          note: notes.length ? notes.join(" ") : null };
+      });
+      if (people.length > 8) {
+        // Oklahoma County has 15 offices and Tulsa's district 14: the bench
+        // goes behind one expander so the card stays a card (closed by default)
+        var det = cardEl("details", "card-row-b");
+        var summary = document.createElement("summary");
+        summary.appendChild(cardEl("span", null, String(people.length) + " district judges"));
+        summary.appendChild(cardDetailsHint());
+        det.appendChild(summary);
+        det.appendChild(renderPersonRows(people));
+        wrap.appendChild(det);
+      } else if (people.length) {
+        wrap.appendChild(renderPersonRows(people));
+      }
       return wrap;
     },
     primaryLink: function () {
@@ -17647,90 +18054,7 @@ function initOklahomaExplorer() {
     "GEOID,NAME,BASENAME,STATE,LSADC,FUNCSTAT", "incorporated places");
   // The mayor and council of each city above 25,000 people, keyed by the
   // place's Census id; every seat says who elects it and which page names it.
-  var loadOkCityCouncils = makeCached(function () {
-    return fetchJSONWithRetry("data/app/ok-city-councils.json", {}, 2);
-  });
-  // A ward as its city names it: "Ward 3", and in Tulsa "District 3".
-  function okWardName(council, ward) {
-    return String(council.wardWord || "Ward") + " " + String(ward);
-  }
-  // The seat as the body names it: "Council, Ward 3", "Councilor, District
-  // 4", "Commissioner, Ward 2", "Council, At large". The mayor is an office
-  // of its own.
-  function okCouncilBadge(seat) {
-    var role = String(seat.role);
-    if (role === "Mayor" || role === "Vice Mayor") return role;
-    return (role === "Council member" ? "Council" : role) + ", " + String(seat.seat);
-  }
-  // Who elects the seat, unless its own label already says so: its ward's
-  // own voters, or the whole city. A mayor the council chose from its own
-  // members keeps the ward of the seat the voters gave, so the note names
-  // that ward too.
-  function okSeatElectedBy(council, seat) {
-    if (/at large/i.test(String(seat.seat))) return null;
-    if (seat.byWard && seat.ward != null) return "elected by " + okWardName(council, seat.ward);
-    if (seat.ward != null && (seat.role === "Mayor" || seat.role === "Vice Mayor")) {
-      return okWardName(council, seat.ward) + ", elected by the whole city";
-    }
-    return "elected by the whole city";
-  }
-  // A seat the city says is empty reads "Vacant"; one whose holder the
-  // sources disagree about names no one, and okUnnamedRows says why.
-  function okCouncilPeople(council, seats) {
-    return seats.map(function (seat) {
-      return {
-        name: seat.name != null ? String(seat.name)
-          : (seat.vacant ? "Vacant" : "Not named here"),
-        badge: okCouncilBadge(seat),
-        note: okSeatElectedBy(council, seat),
-        phone: seat.phone,
-        phonesExtra: seat.phonesExtra,
-        email: seat.email
-      };
-    });
-  }
-  function okUnnamedRows(seats) {
-    var rows = [];
-    for (var i = 0; i < seats.length; i++) {
-      if (seats[i].unnamed) {
-        rows.push({ label: "Why one seat is not named", value: String(seats[i].unnamed) });
-      }
-    }
-    return rows;
-  }
-  // Where the names come from and when they were read. A city whose names
-  // come from somewhere other than its own website (Muskogee) carries a
-  // `page`, and its `note` says where they come from in place of the
-  // sentence naming the website; any other city's `note` follows that
-  // sentence.
-  function okCouncilSourceRow(council) {
-    var name = String(council.name);
-    var read = okElectionDate(council.read);
-    return {
-      label: "Where these names come from",
-      value: (council.page && council.note
-        ? String(council.note)
-        : "As listed on " + name + "'s own website." +
-          (council.note ? " " + String(council.note) : "")) +
-        (read ? " Read on " + read + "." : "") +
-        " If a seat has changed hands since, " + name +
-        "'s own website or clerk says who holds it now."
-    };
-  }
-  // The council's own page: `page` where the pages its names come from are
-  // not ones a reader would open, and otherwise the page a member's name is
-  // read from.
-  function okCouncilLink(council) {
-    var label = String(council.name) + "'s " + String(council.body);
-    if (council.page) return { label: label, url: String(council.page) };
-    var seats = (council && council.seats) || [];
-    for (var i = 0; i < seats.length; i++) {
-      if (seats[i].role !== "Mayor" && seats[i].sourceUrl) {
-        return { label: label, url: String(seats[i].sourceUrl) };
-      }
-    }
-    return null;
-  }
+  var okCouncils = cityCouncils({ file: "data/app/ok-city-councils.json" });
 
   registerLayer({
     id: "municipality",
@@ -17771,16 +18095,7 @@ function initOklahomaExplorer() {
           geoid: findPropCI(props, ["geoid"]),
           council: null
         };
-        // A roster that fails to load leaves the place's card standing and
-        // says so, rather than taking the boundary answer down with it.
-        return loadOkCityCouncils().then(function (roster) {
-          result.council = (roster && result.geoid != null)
-            ? roster[String(result.geoid)] || null : null;
-          return result;
-        }, function () {
-          result.rosterFailed = true;
-          return result;
-        });
+        return okCouncils.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -17828,25 +18143,11 @@ function initOklahomaExplorer() {
       if (rows.length) wrap.appendChild(renderFieldStack(rows));
       // Card convention: identity -> officeholders. Each seat names who
       // elects it, its ward's own voters or the whole city.
-      var seats = council.seats || [];
-      wrap.appendChild(renderPersonRows(okCouncilPeople(council, seats)));
-      var after = okUnnamedRows(seats).concat([
-        { label: "How the seats are elected", value: String(council.how) },
-        okCouncilSourceRow(council)
-      ]);
-      if (council.wardsDrawn !== false && seats.some(function (s) { return s.byWard; })) {
-        var word = String(council.wardWord || "Ward").toLowerCase();
-        after.push({
-          label: "Which " + word + " this point is in",
-          value: "The City Council District layer draws " + String(council.name) +
-            "'s " + word + "s and names the member for this point's " + word + "."
-        });
-      }
-      wrap.appendChild(renderFieldStack(after));
+      okCouncils.addTo(wrap, council);
       return wrap;
     },
     primaryLink: function (result) {
-      return result && result.council ? okCouncilLink(result.council) : null;
+      return result && result.council ? okCouncils.link(result.council) : null;
     }
   });
 
@@ -17886,16 +18187,11 @@ function initOklahomaExplorer() {
    * (data/app/ok-city-councils.json): the seats each ward's own voters elect,
    * each proved on its page when the roster was built.
    * ---------- */
-  var loadOkCityWards = makeCached(function () {
-    return fetchJSONWithRetry("data/app/ok-city-wards.json", {}, 2);
-  });
-  var OK_SMALL_NUMBERS = ["no", "one", "two", "three", "four", "five", "six",
-    "seven", "eight", "nine", "ten"];
-
-  registerLayer({
+  registerCityWardLayer({
     id: "city-ward",
-    group: "political",
     label: "City Council District",
+    councils: okCouncils,
+    file: "data/app/ok-city-wards.json",
     coverage: inOklahoma,
     emptyNote: "This point is not in a council ward or district this map " +
       "draws. It draws the wards of the 10 Oklahoma cities above 25,000 " +
@@ -17905,97 +18201,9 @@ function initOklahomaExplorer() {
       "and Stillwater's council has no wards. The City or Town card names " +
       "the mayor and council of all 16. Ground a city has added since its " +
       "map was drawn can be in no ward here.",
-    overlay: {
-      load: loadOkCityWards,
-      // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
-      style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
-    },
-    hoverName: function (feature) {
-      var p = feature.properties || {};
-      return p.city != null && p.label != null ? String(p.city) + ", " + String(p.label) : null;
-    },
-    query: function (point, seq) {
-      return featureSetAt(loadOkCityWards, point).then(function (geo) {
-        var feats = (geo && geo.features) ? geo.features : [];
-        var props = null;
-        for (var i = 0; i < feats.length; i++) {
-          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
-            props = feats[i].properties || {};
-            break;
-          }
-        }
-        if (!props) return null;
-        var result = { seq: seq, props: props, council: null };
-        return loadOkCityCouncils().then(function (roster) {
-          result.council = roster ? roster[String(props.geoid)] || null : null;
-          return result;
-        }, function () {
-          result.rosterFailed = true;
-          return result;
-        });
-      });
-    },
-    render: function (result) {
-      var p = result.props;
-      var council = result.council;
-      var wrap = cardEl("div", "card-flush");
-      wrap.appendChild(renderBodyIntro({
-        title: String(p.label),
-        note: council ? String(council.name) + " " + String(council.body) : String(p.city)
-      }));
-      // Card convention: identity -> officeholder. The member or members
-      // this ward's own voters elect, the mayor among them in Bartlesville's
-      // and Bixby's; a mayor and members the whole city elects are named on
-      // the City or Town card.
-      var seats = (council && council.seats) || [];
-      var mine = seats.filter(function (s) {
-        return s.ward != null && String(s.ward) === String(p.ward);
-      });
-      var mayorCitywide = seats.some(function (s) {
-        return s.role === "Mayor" && !s.byWard;
-      });
-      var citywide = seats.filter(function (s) {
-        return !s.byWard && s.role !== "Mayor" &&
-          !(s.ward != null && String(s.ward) === String(p.ward));
-      });
-      if (mine.length) wrap.appendChild(renderPersonRows(okCouncilPeople(council, mine)));
-      var rows = [];
-      if (result.rosterFailed) {
-        rows.push({
-          label: "Council member",
-          value: "The list of council members did not load, so no name is shown."
-        });
-      }
-      if (council) {
-        var n = citywide.length;
-        if (mayorCitywide || n) {
-          var count = OK_SMALL_NUMBERS[n] || String(n);
-          var noun = n === 1 ? "member" : "members";
-          rows.push({
-            label: "Elected by the whole city",
-            value: (mayorCitywide
-              ? "The mayor" + (n ? " and " + count + " more " + noun : "")
-              : count.charAt(0).toUpperCase() + count.slice(1) + " " + noun) +
-              ". The City or Town card names " +
-              (mayorCitywide && !n ? "the mayor" : "them") + "."
-          });
-        }
-        rows = rows.concat(okUnnamedRows(mine));
-        rows.push({ label: "How the seats are elected", value: String(council.how) });
-        rows.push(okCouncilSourceRow(council));
-      }
-      rows.push({
-        label: "How this line is drawn",
-        value: "Drawn from " + String(p.drawnFrom || "the map its city publishes") +
-          ". The lines are drawn here to within 4 metres; for a definitive " +
-          "answer, ask the city clerk."
-      });
-      wrap.appendChild(renderFieldStack(rows));
-      return wrap;
-    },
-    primaryLink: function (result) {
-      return result && result.council ? okCouncilLink(result.council) : null;
-    }
+    cardName: "City or Town card",
+    // the fleet's city-council blue (layer-concepts.json `colors` and `lines`)
+    style: { color: "#0B5394", weight: 2, fillColor: "#41B6E6", fillOpacity: 0.07 }
   });
 
   /* ---------- 8-9. School District (Unified) + School District (Elementary) ----------

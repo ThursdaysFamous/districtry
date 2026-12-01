@@ -1,0 +1,15 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.cityofkeller.com/services/city-council
+(www.cityofkeller.com answers this project's reader with HTTP 403.)
+
+The Keller City Council is composed of a mayor and six council members in places designated as 1 through 6, all elected at-large for three-year terms by a majority of the registered voters within the city limits of Keller
+Mayor and City Council Members
+Position Name EMail Elected Term Expires
+Mayor Ross McMullin [mail:rmcmullin@cityofkeller.com] rmcmullin@cityofkeller.com May 2026 2029
+Mayor Pro Tem/ Council Member, Place 1 Shannon Dubberly [mail:sdubberly@cityofkeller.com] sdubberly@cityofkeller.com May 2024 2027
+Council Member, Place 2 Greg Will [mail:gwill@cityofkeller.com] gwill@cityofkeller.com May 2024 2027
+Council Member, Place 3 Karen Brennan [mail:kbrennan@cityofkeller.com] kbrennan@cityofkeller.com May 2025 2028
+Council Member, Place 4 Jarrett Armstrong [mail:jarmstrong@cityofkeller.com] jarmstrong@cityofkeller.com June 2026 2028
+Council Member, Place 5 Chris Whatley [mail:cwhatley@cityofkeller.com] cwhatley@cityofkeller.com May 2026 2029
+Council Member, Place 6 Charles Randklev [mail:crandklev@cityofkeller.com] crandklev@cityofkeller.com May 2026 2029
+To contact all Keller City Council Members, email [mail:mayorandcouncil@cityofkeller.com] mayorandcouncil@cityofkeller.com

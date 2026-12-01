@@ -1,0 +1,60 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because my.spokanecity.org answers this project's reader with HTTP 403 to its own token and with a 'Checking Your Browser' page to the pinned Chrome client (user-agent-measurements.json); in Adam's Chrome the check cleared by itself. Two pages, each under its own address, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://my.spokanecity.org/citycouncil/members/
+
+Council Members
+City Council
+
+City Council President
+Betsy Wilkerson
+City Council President
+Term: 2024-2027
+bwilkerson@spokanecity.org
+
+District 1
+Michael Cathcart
+City Council Member, District 1
+Term: 2024-2027
+mcathcart@spokanecity.org
+
+Sarah Dixit
+City Council Member, District 1
+Term: 2026-2029
+sdixit@spokanecity.org
+
+District 2
+Paul Dillon
+City Council Member, District 2
+Term: 2024-2027
+pdillon@spokanecity.org
+
+Kate Telis
+City Council Member, District 2
+Term: November 2025 – December 2029
+ktelis@spokanecity.org
+
+District 3
+Kitty Klitzke
+City Council Member, District 3
+Term: 2024-2027
+kklitzke@spokanecity.org
+
+Zack Zappone
+City Council Member, District 3
+Term: 2026-2029
+zzappone@spokanecity.org
+
+Contact Information
+City Council Office
+509.625.6255
+Email Us: citycouncil2@spokanecity.org
+
+
+https://my.spokanecity.org/mayor/
+
+Mayor
+About Mayor
+Lisa Brown
+Mayor's Initiatives
+Mayor Brown's Initiatives
+Contact Mayor Brown's Office

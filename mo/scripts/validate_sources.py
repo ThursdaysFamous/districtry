@@ -94,6 +94,78 @@ SOCRATA = []
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0",
+        "note": "The St. Louis County Board of Election Commissioners' layer of its precincts for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0",
+        "note": "Jackson County's layer of its precincts outside Kansas City, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22",
+        "note": "The Kansas City Board of Election Commissioners' layer of Kansas City's precincts in Jackson County, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9",
+        "note": "St. Charles County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0",
+        "note": "The City of St. Louis's layer of its 2024 precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1",
+        "note": "The voter district layer of the Sample Ballot Map that Greene County's election website links to, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0",
+        "note": "The Clay County Board of Election Commissioners' ballot styles for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Jefferson County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Jasper County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0",
+        "note": "Franklin County's layer of its precincts for the 3 November 2026 election, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3",
+        "note": "Buchanan County's layer of its voting precincts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "mo-precincts.json",
+        "source_url": "https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0",
+        "note": "Cape Girardeau County's layer of its voting districts, one of the 12 layers mo/scripts/build_mo_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in mo/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Legislative/MapServer/4",
@@ -249,6 +321,96 @@ PROVENANCE = [
             "INSIDE anchor per drawn county and an OUTSIDE anchor in every "
             "other county."
         ),
+    },
+    {
+        "layer": "mo-judicial-circuit",
+        "app_file": "mo-judicial-districts.json",
+        "source_url": "https://www.courts.mo.gov/file.jsp?id=281",
+        "note": "Missouri's 46 judicial circuits, dissolved from the 114 counties and the city of St. Louis by scripts/build_state_courts.py from the Missouri courts' circuit table (excerpt in mo/data/source/courts/mo-courts.txt, read 2026-11-28).",
+    },
+    {
+        "layer": "mo-judicial-circuit",
+        "app_file": "mo-district-judges.json",
+        "source_url": "https://www.courts.mo.gov/page.jsp?id=1754",
+        "note": "The circuit judges of all 46 circuits, read from the Missouri courts' Find a Court/Person directory by scripts/build_state_courts.py --fetch mo, which stops unless every circuit has at least one judge and exactly one presiding judge. The monthly re-read is a row in mo/WATCH.md.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0",
+        "note": "Kansas City's 6 council districts from the city's own map server, pre-built by mo/scripts/build_mo_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from mo/data/source/mo-city-council-seats.json; the quarterly --watch row in mo/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and mo/scripts/build_mo_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0",
+        "note": "St. Louis's 14 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3",
+        "note": "Springfield's 4 council zones from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0",
+        "note": "Columbia's 6 wards from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0",
+        "note": "Independence's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2",
+        "note": "Lee's Summit's 4 council districts from the city's own map server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1",
+        "note": "St. Joseph's 4 council districts from Buchanan County GIS's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0",
+        "note": "St. Charles's 10 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31",
+        "note": "Wentzville's 3 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40",
+        "note": "Cape Girardeau's 6 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0",
+        "note": "Liberty's 4 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0",
+        "note": "Raytown's 5 wards from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "mo-city-wards.json",
+        "source_url": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+        "note": "The wards of Ballwin, Chesterfield, Florissant, Hazelwood, Maryland Heights, University City and Wildwood (40 in all) from the St. Louis County Election Board's layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
 ]
 

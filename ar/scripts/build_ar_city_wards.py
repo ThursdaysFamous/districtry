@@ -118,6 +118,7 @@ SPEC = psb.Spec(
     interval="4",
     where=WHERE,
     measure_field="Shape__Area",
+    engine_block="city-council-cards",
     card_claims=(
         "Arkansas GIS Office's map of municipal wards",
         "not the exact legal boundaries",

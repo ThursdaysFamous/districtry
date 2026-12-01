@@ -1,0 +1,7 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/fort_pierce/codes/code_of_ordinances?nodeId=PTICH_ARTVIEL
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+PART I - CHARTER, ARTICLE VI. - ELECTIONS
+The mayor-commissioner shall be elected in an at-large citywide election. Candidates for the office of mayor-commissioner may reside anywhere in the City of Fort Pierce without regard to election district.
+The city commissioners who occupy seat 3 and seat 5 shall be elected solely by the voters within election District 1. Candidates for city commission seats 3 and 5 shall be residents of District 1. (See Code Section 12-6)
+The city commissioners who occupy seat 2 and seat 4 shall be elected solely by the voters within election District 2. Candidates for city commission seats 2 and 4 shall be residents of District 2. (See Code Section 12-6)

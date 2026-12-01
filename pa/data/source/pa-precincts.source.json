@@ -1,0 +1,171 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 5939,
+  "sha256": "2cecdc230ba60012008bda127334da5a18f3c5bf5f8fef10017b136c0ae8c892"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "42003": {
+   "item": "faaf42d7eaa041cb9fa623ac7b42f475",
+   "layer": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Allegheny_County_Election_Districts/FeatureServer/0",
+   "layer_edited": "2025-11-21T20:09:26Z",
+   "records": 1327
+  },
+  "42009": {
+   "item": "f32ed1cd6ef24ac3979397113cac1530",
+   "layer": "https://services2.arcgis.com/tXFMtuwRfEDEFdnG/arcgis/rest/services/Voting_Precinct/FeatureServer/0",
+   "layer_edited": "2026-11-04T03:02:56Z",
+   "records": 40
+  },
+  "42011": {
+   "item": "d902fd21320f4de786f83510486883ee",
+   "layer": "https://services3.arcgis.com/dGYe1jDYrTw1wwpc/arcgis/rest/services/Berks_County_Election_Precincts_Public/FeatureServer/0",
+   "layer_edited": "2023-04-24T13:54:01Z",
+   "records": 205
+  },
+  "42017": {
+   "item": "a77d671e6a0d4e71a2996890578dafea",
+   "layer": "https://services3.arcgis.com/SP47Tddf7RK32lBU/arcgis/rest/services/Bucks_County_Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2024-05-30T15:11:06Z",
+   "records": 304
+  },
+  "42021": {
+   "item": "751326be6cf743c8980bcd469db29ad1",
+   "layer": "https://services1.arcgis.com/Fw15y9AZK02r2ZNA/arcgis/rest/services/GIS_Layers/FeatureServer/10",
+   "layer_edited": "2026-11-25T15:16:21Z",
+   "records": 126
+  },
+  "42027": {
+   "item": "c29c0f8124934e18901c7b6eb2cdef80",
+   "layer": "https://gissites4.centrecountypa.gov/arcgis/rest/services/OpenData/MapServer/22",
+   "layer_edited": null,
+   "records": 91
+  },
+  "42029": {
+   "item": "8b6c70f6779246f9af1b9399e292a041",
+   "layer": "https://services.arcgis.com/G4S1dGvn7PIgYd6Y/arcgis/rest/services/ElectionPollingPlaces/FeatureServer/1",
+   "layer_edited": "2026-10-05T15:00:42Z",
+   "records": 230
+  },
+  "42041": {
+   "item": "420db26e24cc4b889ab9d4e6d7b6d597",
+   "layer": "https://services1.arcgis.com/1Cfo0re3un0w6a30/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2026-11-28T09:00:46Z",
+   "records": 119
+  },
+  "42043": {
+   "item": "1f088409613e44db81b5d95b1ed937a9",
+   "layer": "https://services2.arcgis.com/EEtiX55QzkHKYQKY/arcgis/rest/services/DC_VotingDistricts/FeatureServer/0",
+   "layer_edited": "2024-01-26T19:17:03Z",
+   "records": 158
+  },
+  "42045": {
+   "item": "bb4511b8564f44bc9106ab7a5f93c3c4",
+   "layer": "https://services3.arcgis.com/n2RXARD7dbpeC4OO/arcgis/rest/services/Delaware_County_Voting_Areas/FeatureServer/1",
+   "layer_edited": "2026-10-26T15:34:27Z",
+   "records": 384
+  },
+  "42049": {
+   "item": "db1aacf6b8874b74bbcffdfa84e58850",
+   "layer": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/Polling_App_Layer/FeatureServer/1",
+   "layer_edited": "2026-11-04T13:02:44Z",
+   "records": 149
+  },
+  "42055": {
+   "item": "e93585562d3b449f9df8db011faa25f4",
+   "layer": "https://fcgis.franklincountypa.gov/fcgishosting/rest/services/FranklinGIS/ReferenceLayers/MapServer/6",
+   "layer_edited": null,
+   "records": 73
+  },
+  "42083": {
+   "item": "af19af52e19740aab56ce5e113241fe2",
+   "layer": "https://gis.mckeancountypa.gov/server/rest/services/Voter_Polling_Place_and_Precinct_Map/FeatureServer/5",
+   "layer_edited": null,
+   "records": 42
+  },
+  "42091": {
+   "item": "ba0c3de7253244e2a881820224cf6148",
+   "layer": "https://gis.montcopa.org/arcgis/rest/services/Voters/Montgomery_County_Voting_Districts/FeatureServer/1",
+   "layer_edited": null,
+   "records": 431
+  },
+  "42101": {
+   "item": "160a3665943d4864806d7b1399029a04",
+   "layer": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Political_Divisions/FeatureServer/0",
+   "layer_edited": "2026-09-10T18:35:34Z",
+   "records": 1703
+  },
+  "42103": {
+   "item": "f99d6597355c4821a89071507fa748f6",
+   "layer": "https://services6.arcgis.com/xIGA1KfsQZHmSD90/arcgis/rest/services/Pike_County_Voting_Districts/FeatureServer/0",
+   "layer_edited": "2026-10-15T15:49:11Z",
+   "records": 17
+  },
+  "42107": {
+   "item": "0f632cc808d847ff8e04f35c331e386f",
+   "layer": "https://services1.arcgis.com/5X0VJhfr7n6bBVwH/arcgis/rest/services/Elect_Precincts/FeatureServer/0",
+   "layer_edited": "2025-07-11T13:36:57Z",
+   "records": 125
+  },
+  "42109": {
+   "item": "3f98b5f2976a411094c99e1d84b92102",
+   "layer": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9",
+   "layer_edited": "2025-12-09T20:14:23Z",
+   "records": 25
+  },
+  "42119": {
+   "item": "3f98b5f2976a411094c99e1d84b92102",
+   "layer": "https://services1.arcgis.com/oX0kbxItOpLtURFa/arcgis/rest/services/VotingPrecincts/FeatureServer/9",
+   "layer_edited": "2025-12-09T20:14:23Z",
+   "records": 27
+  },
+  "42125": {
+   "item": "8f51297c80de4760a13d993530948a2b",
+   "layer": "https://services2.arcgis.com/LgK9DpUhNjdU0HLy/arcgis/rest/services/Elections_Precincts/FeatureServer/0",
+   "layer_edited": "2024-06-20T15:19:53Z",
+   "records": 180
+  },
+  "42131": {
+   "item": "4e28382e480944abb46809acaab30151",
+   "layer": "https://services.arcgis.com/0POQ0PQT9pHLMnL2/arcgis/rest/services/VOTING_gdb/FeatureServer/1",
+   "layer_edited": "2023-05-15T14:38:42Z",
+   "records": 28
+  },
+  "42133": {
+   "item": "3edf9798374d4ec5bad5c9e0bb2155dc",
+   "layer": "https://arcweb1.ycpc.org/server/rest/services/OPEN_DATA/DIST_Precinct/FeatureServer/0",
+   "layer_edited": null,
+   "records": 162
+  }
+ },
+ "part_records_joined": 7,
+ "precincts_per_county": {
+  "42003": 1327,
+  "42009": 40,
+  "42011": 205,
+  "42017": 304,
+  "42021": 125,
+  "42027": 87,
+  "42029": 230,
+  "42041": 119,
+  "42043": 158,
+  "42045": 383,
+  "42049": 149,
+  "42055": 73,
+  "42083": 42,
+  "42091": 431,
+  "42101": 1703,
+  "42103": 17,
+  "42107": 125,
+  "42109": 25,
+  "42119": 27,
+  "42125": 180,
+  "42131": 28,
+  "42133": 161
+ },
+ "shipped_sha256": "376296d46c649b0c2b8f406b377e24f7a5b2950d0f40b2c6af9f6866478f8d93"
+}
