@@ -174,6 +174,21 @@ const NEWTON_POINT = "36.85547,-94.41457";
 // voting district, county 059, there, which the county lists in the North
 // (control: the State Capitol answers JC-Ward 2 Precinct 1, Cole).
 const DALLAS_POINT = "37.77692,-93.05747";
+// The pole of inaccessibility of Caldwell's Western District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names Mirabile
+// township, county 025, there (control: the State Capitol answers Jefferson
+// township, Cole).
+const CALDWELL_POINT = "39.69817,-94.11754";
+// The pole of inaccessibility of Lafayette's Southern District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names Washington
+// township, county 107, there (same control).
+const LAFAYETTE_POINT = "39.00798,-93.86542";
+// The pole of inaccessibility of Pemiscot's First District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names the 2020
+// Pascola voting district and Pascola township, county 155, there, which the
+// clerk's list puts in District 1 (control: the State Capitol answers JC-Ward 2
+// Precinct 1 and Jefferson township, Cole).
+const PEMISCOT_POINT = "36.28215,-89.85711";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -1326,7 +1341,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);

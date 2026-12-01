@@ -108,13 +108,14 @@ STATE_COUNTY_FIPS = (
 )
 # The COVERAGE ring: the counties whose commission or council district lines
 # the County Commission District layer draws, exactly the keys of
-# data/app/mo-commission-counties.json (48 on 2026-12-01).
+# data/app/mo-commission-counties.json (51 on 2026-12-01).
 METRO_COUNTY_FIPS = (
-    "007", "011", "013", "017", "021", "029", "031", "037", "039", "041",
-    "043", "051", "053", "057", "059", "063", "065", "067", "079", "089",
-    "093", "101", "109", "111", "113", "115", "117", "119", "125", "127",
-    "131", "143", "145", "157", "159", "161", "167", "169", "173", "177",
-    "185", "186", "195", "201", "207", "217", "219", "223",
+    "007", "011", "013", "017", "021", "025", "029", "031", "037", "039",
+    "041", "043", "051", "053", "057", "059", "063", "065", "067", "079",
+    "089", "093", "101", "107", "109", "111", "113", "115", "117", "119",
+    "125", "127", "131", "143", "145", "155", "157", "159", "161", "167",
+    "169", "173", "177", "185", "186", "195", "201", "207", "217", "219",
+    "223",
 )
 STATE_FIPS = "29"
 # No dispatch entries: none of this instance's layers is county-dispatched
@@ -314,6 +315,7 @@ RING_COUNTIES = (
     "Bates",
     "Bollinger",
     "Buchanan",
+    "Caldwell",
     "Camden",
     "Cape Girardeau",
     "Cass",
@@ -331,6 +333,7 @@ RING_COUNTIES = (
     "Howard",
     "Iron",
     "Johnson",
+    "Lafayette",
     "Lawrence",
     "Lewis",
     "Lincoln",
@@ -342,6 +345,7 @@ RING_COUNTIES = (
     "Miller",
     "New Madrid",
     "Newton",
+    "Pemiscot",
     "Perry",
     "Pettis",
     "Phelps",
