@@ -16400,8 +16400,9 @@ function initMaineExplorer() {
         label: "Where these names come from",
         value: (council.note ? String(council.note)
           : "As listed on " + String(council.name) + "'s own website.") + readNote(council) +
-          " If a seat has changed hands since, " + String(council.name) +
-          "'s own website or clerk says who holds it now."
+          " " + (council.current ? String(council.current)
+            : "If a seat has changed hands since, " + String(council.name) +
+              "'s own website or clerk says who holds it now.")
       };
     }
     function after(council, seats) {

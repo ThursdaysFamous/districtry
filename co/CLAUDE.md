@@ -55,10 +55,22 @@ an elected mayor and city council, and both their County and City cards say so; 
 its elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No
 school board member is named yet (gap `co-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume
-the office is empty. Each county is governed by an elected board of county commissioners and elects
-officers such as a clerk and recorder, a treasurer, an assessor, a sheriff and a coroner. Recorded as
-gap `co-county-officials`.
+**THE COUNTY CARD NAMES EVERY COUNTY'S BOARD OF COMMISSIONERS** (since 2026-12-01, on Adam's
+"County boards, names now" of 2026-11-30): 196 seats in the 62 counties outside Denver and Broomfield,
+each written down from the county's own page and proved against it by
+`co/scripts/build_co_county_commissioners.py` through the shared council module
+(`co/data/app/co-county-commissioners.json`). Twenty-six pages refuse this project's reader (twenty
+on the state's `<county>.colorado.gov` platform with HTTP 403, Arapahoe's robots.txt disallowing
+every client, four more with HTTP 403 and Ouray's resetting the connection), so they were read once by
+hand in Adam's Chrome and are kept as excerpts in `co/data/source/councils/`. Cheyenne County has no
+website that was found, so its names come from the Secretary of State's 2024 Biennial Abstract (June
+2025); that directory was not used elsewhere because 7 of its seats in the first 29 counties checked
+had changed hands. Where a county's page says the whole county elects its commissioners (25 counties,
+and two of Weld's five) the seat says so; everywhere else the card says the page does not say (gap
+`co-commission-district-maps`). Denver and Broomfield have no board; the City card names their
+councils. The winners of 3 November 2026 take office in January 2027, which the card says. The other
+county officers, such as the clerk and recorder and the sheriff, are not named (gap
+`co-county-officials`).
 
 **THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 28 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE, AND
 THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS AND WARDS OF NINETEEN** (since 2026-11-28). No

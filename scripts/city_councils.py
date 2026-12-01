@@ -144,6 +144,9 @@ THE FILES:
     council members names them in `member` ("Director" on a board of
     directors), and `note` carries a sentence the card shows about where the
     names came from when that is not simply the city's own council page.
+    `current` replaces the card's closing sentence, which sends a reader to
+    the body's own website or clerk for who sits now, where the body has no
+    website (Cheyenne County, Colorado).
     `page` is the council's own page for the card to link where the pages
     its seats cite are not ones a reader would open (a block of data the
     council page fills itself in from, or a zip of election results); it is
@@ -161,7 +164,7 @@ THE FILES:
     downloaded.
   * the app's file (<tag>/data/app/<out_file>), which every app reads through
     the one shared card, engine/index.html/city-council-cards.txt: each city by its Census id,
-    `{name, body, how, read, seats}` (`note`, `page` and `wardWord` where set, and
+    `{name, body, how, read, seats}` (`note`, `current`, `page` and `wardWord` where set, and
     `wardsDrawn: false` for a city whose wards elect seats and are not drawn),
     every seat `{seat, name, role, byWard, sourceUrl}` plus `ward` where it has
     one, `byUnknown: true` for a seat whose `by` is "unknown", `email`,
@@ -231,8 +234,8 @@ SERVER_ERROR_WAIT = 20
 LATER_WAIT = 60
 MAX_HOPS = 8
 
-CITY_KEYS = {"name", "census", "body", "how", "note", "page", "sources", "seats", "wardWord",
-             "wardWords", "member", "officeLines", "officeMailboxes"}
+CITY_KEYS = {"name", "census", "body", "how", "note", "current", "page", "sources", "seats",
+             "wardWord", "wardWords", "member", "officeLines", "officeMailboxes"}
 OFFICES = ("Mayor", "Vice Mayor", "Chief Executive")
 SEAT_KEYS = {"seat", "by", "ward", "name", "as", "from", "vacant", "unnamed",
              "email", "phone", "phonesExtra"}
@@ -384,7 +387,7 @@ def check_seats(spec, cities):
         for key in ("name", "body", "how"):
             if not isinstance(c.get(key), str) or not c[key].strip():
                 problems.append("%s has no %s" % (where, key))
-        for key in ("member", "wardWord", "note", "census"):
+        for key in ("member", "wardWord", "note", "current", "census"):
             if key in c and (not isinstance(c[key], str) or not c[key].strip()):
                 problems.append("%s: %s is set and empty" % (where, key))
         unit = units.get(geoid)
@@ -1164,7 +1167,7 @@ def app_doc(cities, pages, undrawn=()):
                  "read": min(reads), "seats": []}
         if any(pages[c["sources"][s["from"]]].get("client") == "hand" for s in c["seats"]):
             entry["readByHand"] = True
-        for key in ("note", "page", "wardWord", "wardWords"):
+        for key in ("note", "current", "page", "wardWord", "wardWords"):
             if c.get(key):
                 entry[key] = c[key]
         if geoid in undrawn:

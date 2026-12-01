@@ -738,6 +738,27 @@ INSTANCES = [
          adapters=("wy_commissioners",),
          index_provenance="each name from the county's own website, with the "
                           "day it was read"),
+    # COLORADO NAMES TODAY'S COMMISSIONERS from each county's own page
+    # (Adam's "names now" of 2026-11-30), every name proved against it; 26
+    # counties' pages were read once by hand, and Cheyenne's names come from
+    # the Secretary of State's 2024 abstract because no county site was found.
+    # Denver and Broomfield have no board (the City card names their councils)
+    # and no page. Commissioners are elected countywide where the page says so
+    # and the app draws no commissioner districts, so every page opens the
+    # County layer.
+    dict(tag="co", state="Colorado", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Colorado boards of county commissioners",
+         app_name="districtry Colorado", app_url="https://districtry.com/co/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("co_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read (Cheyenne's from the state's directory)"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5319,12 +5340,12 @@ def mt_commissioners(inst):
             if seat.get("party"):
                 member["party"] = seat["party"]
             label = seat.get("seat") or "Board seat"
-            same = [d for d in districts if d["label"] in (label, label + "s")]
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
             if same:
                 # results that name no lasting district give every seat one
                 # label; one section holds them, so no anchor or @id repeats
                 same[0]["members"].append(member)
-                same[0]["label"] = label + "s"
+                same[0]["label"] = _seats_label(label)
             else:
                 districts.append(district(label, [member]))
         if not _count_named(districts, []):
@@ -5450,9 +5471,55 @@ def wy_commissioners(inst):
         "%d of Wyoming's 23 counties, every name from the county's own website")
 
 
+CO_STATE_DIRECTORY = {
+    # county name -> where its names come from, for a county with no website
+    # of its own found (co/scripts/build_co_county_commissioners.py says why)
+    "Cheyenne": "the Colorado Secretary of State's 2024 Biennial Abstract, published "
+                "in June 2025",
+}
+
+
+def co_commissioners(inst):
+    """Colorado: the board of county commissioners of each of the 62 counties
+    outside Denver and Broomfield, in the shape nv_commissioners reads, from
+    co/scripts/build_co_county_commissioners.py. A county in CO_STATE_DIRECTORY
+    says that source instead of the county's own website."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "co-county-commissioners.json", WY_LEDE, NV_STANDFIRST, NV_DESC,
+        "commissioners page",
+        "%d of Colorado's 62 counties outside Denver and Broomfield, every name from "
+        "the county's own website but Cheyenne's")
+    for name, source in CO_STATE_DIRECTORY.items():
+        rec = out.get(name)
+        if rec is None:
+            problems.append("co: %s County has no page, so CO_STATE_DIRECTORY no longer "
+                            "describes the file" % name)
+            continue
+        if "the county's own" not in rec["source_html"]:
+            problems.append("co: %s County's source line no longer reads as the county's "
+                            "own page" % name)
+        rec["source_html"] = rec["source_html"].replace("the county's own commissioners page",
+                                                        esc(source))
+        rec["lede"] = rec["lede"].replace(esc("that the county's own website lists"),
+                                          esc("that %s lists" % source))
+        rec["standfirst"] = rec["standfirst"].replace("the county's own website", source)
+        rec["desc"] = rec["desc"].replace("the county's own website", source)
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is in "
+                             "the Colorado Secretary of State's 2024 abstract,\nand this page "
+                             "says when that abstract was read.")
+    return out, problems, nameless, paths, note
+
+
+def _seats_label(label):
+    """The heading over two or more seats that share one label: "Commissioners",
+    but "At Large" stays as it is (Utah's Grand and Colorado's Weld each have two)."""
+    return label if label.lower().replace("-", " ").startswith("at large") else label + "s"
+
+
 def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
                          titles=False):
-    """Nevada, Utah and Wyoming: ONE file keyed by county GEOID, each record one county's board
+    """Nevada, Utah, Wyoming and Colorado: ONE file keyed by county GEOID, each record one county's board
     of county commissioners as its own page names it, in the shared council
     shape (`name`, `body`, `how`, `read`, `readByHand`?, `wardsDrawn`?, and
     `seats` of {seat, name | unnamed, byWard, byUnknown?, email?, phone?,
@@ -5483,10 +5550,10 @@ def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note
                 for key in ("email", "phone", "phonesExtra"):
                     if seat.get(key):
                         member[key] = seat[key]
-            same = [d for d in districts if d["label"] in (label, label + "s")]
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
             if same and member:
                 same[0]["members"].append(member)
-                same[0]["label"] = label + "s"
+                same[0]["label"] = _seats_label(label)
             else:
                 districts.append(district(label, [member] if member else []))
         if not _count_named(districts, []):
@@ -5567,6 +5634,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "nv_commissioners": nv_commissioners,
             "ut_commissioners": ut_commissioners,
             "wy_commissioners": wy_commissioners,
+            "co_commissioners": co_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,
