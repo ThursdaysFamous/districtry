@@ -153,6 +153,17 @@
   "spreadPct": 14.7,
   "unplaced2020": 0
  },
+ "29059": {
+  "county": "Dallas County",
+  "people2020": {
+   "Northern District": 8665,
+   "Southern District": 8406
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 3.0,
+  "unplaced2020": 0
+ },
  "29063": {
   "county": "DeKalb County",
   "people2020": {
