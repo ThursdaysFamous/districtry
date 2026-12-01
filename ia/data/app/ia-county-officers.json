@@ -589,6 +589,7 @@
   }
  },
  "19027": {
+  "boardPhone": "(712) 792-4923",
   "county": "Carroll",
   "countyAttorney": {
    "email": "csteger@carrollcountyattorney.org",
@@ -607,7 +608,31 @@
    "name": "Ken Pingrey",
    "phone": "(712) 792-4393"
   },
-  "supervisorsWithheld": "the county directory lists 6, and Iowa Code 331.201 allows only 3 or 5",
+  "supervisorPlan": "PLAN 2",
+  "supervisorSeats": 5,
+  "supervisors": [
+   {
+    "name": "Michael Andersen",
+    "party": "Republican"
+   },
+   {
+    "name": "Stephanie Hausman",
+    "party": "Republican"
+   },
+   {
+    "name": "Scott Johnson",
+    "party": "Republican"
+   },
+   {
+    "name": "Mark McCrea",
+    "party": "Republican"
+   },
+   {
+    "name": "Eugene Meiners",
+    "party": "Democratic"
+   }
+  ],
+  "supervisorsLastRead": "2026-11-15",
   "treasurer": {
    "email": "lwagner@carrollcountyiowa.org",
    "name": "Lisa Wagner",
@@ -1048,6 +1073,7 @@
   }
  },
  "19047": {
+  "boardPhone": "(712) 263-5356",
   "county": "Crawford",
   "countyAttorney": {
    "email": "colin.johnson@crawfordca.org",
@@ -1066,7 +1092,31 @@
    "name": "James Steinkuehler",
    "phone": "(712) 263-2146"
   },
-  "supervisorsWithheld": "the county directory lists 4, and Iowa Code 331.201 allows only 3 or 5",
+  "supervisorPlan": "PLAN 1",
+  "supervisorSeats": 5,
+  "supervisors": [
+   {
+    "name": "Craig Dozark",
+    "party": "Republican"
+   },
+   {
+    "name": "Jean Heiden",
+    "party": "Republican"
+   },
+   {
+    "name": "Dave Muhlbauer",
+    "party": "Democratic"
+   },
+   {
+    "name": "Ty Rosburg",
+    "party": "Republican"
+   },
+   {
+    "name": "Kyle Schultz",
+    "party": "Republican"
+   }
+  ],
+  "supervisorsLastRead": "2026-11-15",
   "treasurer": {
    "email": "Treasurer@crawfordcounty.iowa.gov",
    "name": "Sheri Neddermeyer",
@@ -1462,7 +1512,8 @@
     "party": "Republican"
    },
    {
-    "name": "Larry Popenhagen"
+    "name": "Larry Popenhagen",
+    "party": "Democratic"
    }
   ],
   "treasurer": {
@@ -1709,7 +1760,11 @@
  "19077": {
   "boardPhone": "(641) 747-3512",
   "county": "Guthrie",
-  "countyAttorneyWithheld": "the county directory names Dana Minteer and the county attorney's own statewide directory names CHARLES J. ABEL",
+  "countyAttorney": {
+   "email": "c.abel@guthriecounty.gov",
+   "name": "Charles J. Abel",
+   "phone": "641-747-3765"
+  },
   "recorder": {
    "email": "recorder@guthriecounty.gov",
    "name": "Tristen Richard",

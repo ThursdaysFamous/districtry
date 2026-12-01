@@ -1,5 +1,5 @@
 {
- "measured": "2026-12-01",
+ "measured": "2026-10-15",
  "note": "The Census's own internal point per county \u2014 guaranteed inside, which a centroid is not for a concave shape. Recorded so --check runs offline.",
  "points": {
   "black-hawk": {
@@ -15,20 +15,6 @@
    "lng": -92.3273559,
    "name": "Bremer County",
    "slug": "bremer"
-  },
-  "carroll": {
-   "fips": "027",
-   "lat": 42.0395021,
-   "lng": -94.8676496,
-   "name": "Carroll County",
-   "slug": "carroll"
-  },
-  "crawford": {
-   "fips": "047",
-   "lat": 42.0431192,
-   "lng": -95.3890903,
-   "name": "Crawford County",
-   "slug": "crawford"
   },
   "dickinson": {
    "fips": "059",

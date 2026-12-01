@@ -644,10 +644,11 @@ try {
   //      supervisors, matching its five districts, and the weekly update took
   //      the board from there. No county carries a `supervisorSource` after
   //      that, so the two Humboldt rows are dropped and the county-named
-  //      sentence renders for nobody. The same update withheld two boards,
-  //      because the directory listed six names for Carroll (its sheriff filed
-  //      as a supervisor) and four for Crawford; each takes a withheld row,
-  //      which must say "Not shown" and name no county-named sentence.
+  //      sentence renders for nobody. The same update found the directory
+  //      listing six names for Carroll (its sheriff filed as a supervisor) and
+  //      four for Crawford, and the builder carries each county's last shipped
+  //      board (supervisorsLastRead); each takes a row that must name a
+  //      carried supervisor and must not say "Not shown".
   //
   //      BOTH BRANCHES, for the reason 2a4 already gives. Wright, whose names
   //      come from the statewide directory, must name one with NO
@@ -663,10 +664,10 @@ try {
     const context = await browser.newContext({ serviceWorkers: "block" });
     for (const [lat, lng, county, want, absent, why] of [
       // Points measured inside each county against state-counties.json, 2026-12-01.
-      [42.06580, -94.86700, "Carroll County", "Not shown",
-       "Named by the county", "Carroll, withheld (directory lists 6)"],
-      [42.01780, -95.35530, "Crawford County", "Not shown",
-       "Named by the county", "Crawford, withheld (directory lists 4)"],
+      [42.06580, -94.86700, "Carroll County", "Michael Andersen",
+       "Not shown", "Carroll, carried from the last shipped board"],
+      [42.01780, -95.35530, "Crawford County", "Craig Dozark",
+       "Not shown", "Crawford, carried from the last shipped board"],
       [42.73160, -93.73270, "Wright County", "Dean Kluss",
        "Named by the county", "Wright, from the statewide directory"],
       [42.04940, -92.90710, "Marshall County", "Supervisor",
@@ -683,7 +684,7 @@ try {
       check(`county board, ${why}`,
         info.text.includes(want), info.text.slice(0, 200));
       if (absent) {
-        check(`county board, ${why} — no county-named sentence`,
+        check(`county board, ${why} — does not say "${absent}"`,
           !info.text.includes(absent), info.text.slice(0, 200));
       }
       await page.close();
