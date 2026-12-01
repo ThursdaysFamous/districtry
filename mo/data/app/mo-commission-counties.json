@@ -219,6 +219,17 @@
   "spreadPct": 27.5,
   "unplaced2020": 0
  },
+ "29101": {
+  "county": "Johnson County",
+  "people2020": {
+   "Eastern District": 30572,
+   "Western District": 23441
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 26.4,
+  "unplaced2020": 0
+ },
  "29109": {
   "county": "Lawrence County",
   "people2020": {
@@ -329,6 +340,17 @@
   "spreadPct": 29.5,
   "unplaced2020": 0
  },
+ "29145": {
+  "county": "Newton County",
+  "people2020": {
+   "First District": 28309,
+   "Second District": 30339
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 6.9,
+  "unplaced2020": 0
+ },
  "29157": {
   "county": "Perry County",
   "people2020": {
@@ -338,6 +360,17 @@
   "read": "2026-10-26",
   "source": "arcgis",
   "spreadPct": 3.9,
+  "unplaced2020": 0
+ },
+ "29159": {
+  "county": "Pettis County",
+  "people2020": {
+   "Eastern District": 21861,
+   "Western District": 21119
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 3.5,
   "unplaced2020": 0
  },
  "29161": {
@@ -423,7 +456,7 @@
    "Northern District": 10207,
    "Southern District": 13126
   },
-  "read": "2026-10-26",
+  "read": "2026-12-01",
   "source": "listed",
   "spreadPct": 25.0,
   "unplaced2020": 0
@@ -437,6 +470,17 @@
   "read": "2026-10-26",
   "source": "arcgis",
   "spreadPct": 0.1,
+  "unplaced2020": 0
+ },
+ "29207": {
+  "county": "Stoddard County",
+  "people2020": {
+   "First District": 13412,
+   "Second District": 15260
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 12.9,
   "unplaced2020": 0
  },
  "29217": {
