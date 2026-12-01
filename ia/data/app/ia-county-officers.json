@@ -632,6 +632,7 @@
     "party": "Democratic"
    }
   ],
+  "supervisorsLastRead": "2026-11-15",
   "treasurer": {
    "email": "lwagner@carrollcountyiowa.org",
    "name": "Lisa Wagner",
@@ -831,6 +832,7 @@
    }
   ],
   "treasurer": {
+   "email": "cherokeetreas@co.cherokee.ia.us",
    "name": "Rob Byers",
    "party": "Republican",
    "phone": "(712) 225-6740"
@@ -1114,6 +1116,7 @@
     "party": "Republican"
    }
   ],
+  "supervisorsLastRead": "2026-11-15",
   "treasurer": {
    "email": "Treasurer@crawfordcounty.iowa.gov",
    "name": "Sheri Neddermeyer",
@@ -1278,7 +1281,8 @@
     "party": "Republican"
    },
    {
-    "name": "Dan Wheeler"
+    "name": "Dan Wheeler",
+    "party": "Republican"
    }
   ],
   "treasurer": {
@@ -1508,7 +1512,8 @@
     "party": "Republican"
    },
    {
-    "name": "Alex Popenhagen"
+    "name": "Larry Popenhagen",
+    "party": "Democratic"
    }
   ],
   "treasurer": {
@@ -1755,7 +1760,11 @@
  "19077": {
   "boardPhone": "(641) 747-3512",
   "county": "Guthrie",
-  "countyAttorneyWithheld": "the county directory names Dana Minteer and the county attorney's own statewide directory names CHARLES J. ABEL",
+  "countyAttorney": {
+   "email": "c.abel@guthriecounty.gov",
+   "name": "Charles J. Abel",
+   "phone": "641-747-3765"
+  },
   "recorder": {
    "email": "recorder@guthriecounty.gov",
    "name": "Tristen Richard",
@@ -2061,6 +2070,7 @@
   }
  },
  "19091": {
+  "boardPhone": "(515) 332-5677",
   "county": "Humboldt",
   "countyAttorney": {
    "email": "jbeaty@humboldtcounty.iowa.gov",
@@ -2068,7 +2078,12 @@
    "party": "Republican",
    "phone": "515-332-7139"
   },
-  "recorderWithheld": "the county directory names Diane Amundson and the recorder's own statewide directory names Nicole Niemeyer",
+  "recorder": {
+   "email": "nniemeyer@humboldtcountyia.org",
+   "name": "Nicole Niemeyer",
+   "party": "Republican",
+   "phone": "(515) 332-3693"
+  },
   "sheriff": {
    "name": "Dean Kruger",
    "party": "Republican",
@@ -2076,31 +2091,35 @@
   },
   "supervisorPlan": "PLAN 3",
   "supervisorSeats": 5,
-  "supervisorSource": "https://www.humboldtcounty.iowa.gov/offices/administrative/board_of_supervisors/index.php",
   "supervisors": [
    {
     "email": "mcarpenter@humboldtcounty.iowa.gov",
     "name": "Mike Carpenter",
+    "party": "Republican",
     "phone": "515 332-0596"
    },
    {
     "email": "rpedersen@humboldtcounty.iowa.gov",
     "name": "Rick Pedersen",
+    "party": "Republican",
     "phone": "515 779-4591"
    },
    {
     "email": "brasmussen@humboldtcounty.iowa.gov",
     "name": "Bob Rasmussen",
+    "party": "Republican",
     "phone": "515 770-0014"
    },
    {
     "email": "breimers@humboldtcounty.iowa.gov",
     "name": "Bruce Reimers",
+    "party": "Republican",
     "phone": "515 770-1067"
    },
    {
     "email": "dthompson@humboldtcounty.iowa.gov",
     "name": "Dennis Thompson",
+    "party": "Republican",
     "phone": "515 332-0597"
    }
   ],
@@ -3570,9 +3589,6 @@
   "supervisorSeats": 5,
   "supervisors": [
    {
-    "name": "Keith Jones"
-   },
-   {
     "name": "Jeff Jorgensen",
     "party": "Republican"
    },
@@ -3583,6 +3599,9 @@
    {
     "name": "Brian Shea",
     "party": "Republican"
+   },
+   {
+    "name": "Mark Shoemaker"
    },
    {
     "name": "Tim Wichman",

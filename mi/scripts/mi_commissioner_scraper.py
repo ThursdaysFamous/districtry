@@ -157,6 +157,7 @@ import re
 import sys
 import time
 from datetime import datetime, timezone
+from urllib.parse import urljoin
 
 try:
     import requests
@@ -1109,7 +1110,8 @@ def parse_sanilac(page):
 # and was not among the saved pages, so Cass waited rather than being read
 # off the wrong one. It shipped as tranche 7 the same day, off that board
 # page, with the committees page kept for the addresses it carries and
-# nothing else — parse_cass() states the split.
+# nothing else. That page answered 404 on 2026-11-29; the addresses now come
+# from each member's own district page — parse_cass() states the split.
 
 def lines(page):
     """Flatten a page to its visible lines, keeping mailto: and tel: targets
@@ -1596,16 +1598,22 @@ def parse_presqueisle(page):
 
 
 def parse_roscommon(page):
-    """One line per member under MEMBERS: "Name , District N" or
-    "Name , Role, District N", followed by a mailto: for most."""
+    """One line per member: "Name , District N", "Name , Role, District N"
+    or "Name, District N, Role", followed by a mailto: for some.
+
+    THE ROLE MOVED AFTER THE DISTRICT on the page as read 2026-12-01 ("Rex
+    Wolfsen, District 3, Vice-Chairperson"), and the page then carried no
+    mailto at all; both orders are read."""
     out = {}
     for l in lines(page):
-        m = re.match(r"^(.{3,40}?)\s*,\s*(?:(.{3,25}?)\s*,\s*)?District (\d{1,2})\b", l)
+        m = re.match(r"^(.{3,40}?)\s*,\s*(?:(.{3,25}?)\s*,\s*)?District (\d{1,2})\b"
+                     r"(?:\s*,\s*([^,\[]{3,25}))?", l)
         if not m or not NAME.match(m.group(1).strip()):
             continue
         rec = {"name": m.group(1).strip()}
-        if m.group(2) and ROLE.search(m.group(2)):
-            rec["role"] = m.group(2).strip()
+        role = next((g.strip() for g in (m.group(2), m.group(4)) if g and ROLE.search(g)), None)
+        if role:
+            rec["role"] = role
         mail = take_mail(l)
         if mail:
             rec["email"] = mail
@@ -1644,88 +1652,88 @@ def parse_schoolcraft(page):
 
 
 
+CASS_BUTTON = re.compile(
+    r'<a href="([^"]*?/District-(\d{1,2}))"[^>]*class="fancyButton[^>]*>.*?'
+    r'<span class="textStyle1">([^<]+)</span>\s*(?:<br\s*/?>)?\s*'
+    r'<span class="textStyle2">([^<]*)</span>', re.S | re.I)
+
+
+def cass_district_pages(page, base):
+    """{district: absolute URL} of each board-page button, which is where each
+    commissioner's own address is printed."""
+    return {m.group(2): urljoin(base, m.group(1)) for m in CASS_BUTTON.finditer(page)}
+
+
 def parse_cass(page, also=None):
-    """Two of the county's own pages, and NEITHER IS A ROSTER ON ITS OWN.
+    """The board page, plus each commissioner's own district page.
 
     The board page is eight photo buttons, each an <a> to /NNNN/District-N
     holding a <span class="textStyle1">Name</span> and a
     <span class="textStyle2">District N Commissioner</span> caption: the people
-    and the districts, and no way to contact any of them. The committees page,
-    which is the URL the probe scored, puts a mailto and the member's own
-    district on one line ("Thomas Langley (District 1, Committee Chair)"): the
-    addresses, and no roster. It lists five standing committees, so a
-    commissioner who sits on none appears nowhere on it, and it names two
-    people who are not on the board at all — the County Administrator and the
-    HR/Payroll Director, each captioned with a job title where a member carries
-    a district.
+    and the districts, and no way to contact any of them. THE BOARD PAGE
+    DECIDES WHO IS ON THE BOARD, and the board page is also its own witness:
+    each button's href slug and its printed caption name the district
+    separately, and a button whose two halves disagree is not read.
 
-    SO THE BOARD PAGE DECIDES WHO IS ON THE BOARD, and the committees page only
-    adds an address to a district the board page has already named. The two
-    agree on all eight districts today, which is a second witness on the
-    pairing; a district where they disagree gets no address and keeps its name,
-    because the board page is the roster and a committee list going stale is
-    not evidence against it.
+    THE ADDRESSES COME FROM EACH DISTRICT PAGE since 2026-12-01. Until then
+    they came from the committees page (/1500/BOC-Committees), which answered
+    404 on the 2026-11-29 run and is gone from the site's menu; each district
+    page the board page links to prints the member's name, then a caption
+    naming the district, then a mailto, within four lines (all eight read
+    2026-12-01; the Chair, Jeremiah Jones, now has one too). An address is
+    taken only when that page's name and district both equal the board page's
+    for the button that linked it. The telephone printed under it is not taken: it is
+    the county's main line, not the member's own.
 
-    THE BOARD PAGE IS ALSO ITS OWN WITNESS: each button's href slug and its
-    printed caption name the district separately, and a button whose two halves
-    disagree is not read.
-
-    Seven of the eight have an address. Jeremiah Jones, the Chair, is named on
-    both pages with no mailto on either.
-
-    The committees page is OPTIONAL — when it does not fetch, the county ships
-    names without addresses and the run says so, and check_roster_retention.py
-    is what notices, since it measures each county in this file as its own
-    source. A committees page that fetches and yields fewer than five joinable
-    addresses is a DIFFERENT failure — the page's shape has moved under this
-    parser rather than the network having dropped — and refuses.
+    `also` is {district: page text} for the district pages that were read; a
+    page that did not fetch costs that district its address and nothing else,
+    and check_roster_retention.py is what notices. Pages that fetch and join
+    fewer than five addresses mean the page's shape has moved under this
+    parser, and that refuses.
     """
     out = {}
-    button = re.compile(
-        r'<a href="[^"]*?/District-(\d{1,2})"[^>]*class="fancyButton[^>]*>.*?'
-        r'<span class="textStyle1">([^<]+)</span>\s*(?:<br\s*/?>)?\s*'
-        r'<span class="textStyle2">([^<]*)</span>', re.S | re.I)
-    for m in button.finditer(page):
-        label, caption = txt(m.group(2)), txt(m.group(3))
+    for m in CASS_BUTTON.finditer(page):
+        label, caption = txt(m.group(3)), txt(m.group(4))
         said = re.search(r"District (\d{1,2})", caption)
-        if not (said and said.group(1) == m.group(1) and NAME.match(label)):
+        if not (said and said.group(1) == m.group(2) and NAME.match(label)):
             continue
         rec = {"name": label}
         role = ROLE.search(caption)
         if role:
             rec["role"] = role.group(1)
-        out.setdefault(m.group(1), rec)
+        out.setdefault(m.group(2), rec)
     if not also:
         return out
 
-    # (District N, ...) OR (Some Role, District N) — Jones's line puts the role
-    # first — and the name is whatever precedes the bracket. A line whose
-    # bracket holds no district belongs to a member of staff, not to the board.
-    mails = {}
-    for l in lines(also):
-        m = re.match(r"^(?:\[mail:([^\]]+)\]\s*)?(.+?)\s*\(([^)]*)\)\s*$", l)
-        if not m:
-            continue
-        keyed = re.search(r"District (\d{1,2})", m.group(3))
-        label = txt(m.group(2))
-        if not (keyed and NAME.match(label)):
-            continue
-        rec = mails.setdefault(keyed.group(1), {"name": label, "email": None})
-        if rec["name"] == label and m.group(1) and not rec["email"]:
-            rec["email"] = m.group(1).strip()
     joined = 0
-    for d, rec in out.items():
-        seen = mails.get(d)
-        if seen and seen["name"] == rec["name"] and seen["email"]:
-            rec["email"] = seen["email"]
-            joined += 1
+    for d, body in also.items():
+        rec = out.get(d)
+        if not rec or not body:
+            continue
+        ls = lines(body)
+        for i, l in enumerate(ls):
+            if txt(l) != rec["name"]:
+                continue
+            # Name, then within three lines a caption naming this district
+            # and then the first mailto. The caption varies by page ("District
+            # 1 Commissioner", "Chair, District 4 Commissioner", "District 7",
+            # or the caption then an office such as "Vice Chair" on its own line).
+            said = None
+            for nxt in ls[i + 1:i + 4]:
+                mail = re.match(r"^\[mail:([^\]]+)\]", nxt)
+                if mail:
+                    break
+                said = said or re.search(r"\bDistrict (\d{1,2})\b", nxt)
+            if mail and said and said.group(1) == d:
+                rec["email"] = mail.group(1).strip()
+                joined += 1
+                break
     if joined < 5:
         raise ValueError(
-            "the committees page joined %d addresses to the board page's %d "
-            "districts; it named %d district-keyed people. Five is the floor: "
-            "a member leaving a committee moves this by one, a page whose "
-            "shape has moved answers zero."
-            % (joined, len(out), len(mails)))
+            "the district pages joined %d addresses to the board page's %d "
+            "districts from %d page(s) read. Five is the floor: a page that "
+            "did not fetch moves this by one, a page whose shape has moved "
+            "answers zero." % (joined, len(out), len([b for b in also.values() if b])))
     return out
 
 
@@ -2013,12 +2021,12 @@ COUNTIES = (
             "commissioners"},
     # --- tranche 7, 2026-09-19: Cass, the last county on the probe's list ---
     # THE ONLY ENTRY HERE WITH AN `also`, and parse_cass() says why: the board
-    # page names the eight districts and carries no contact, the committees
-    # page carries the addresses and is not a roster. The second page is read
-    # through the same gate, pacer and retries as the first.
+    # page names the eight districts and carries no contact, and each
+    # district page it links to carries that member's address. Those pages are
+    # read through the same gate, pacer and retries as the first.
     {"fips": "027", "county": "Cass", "seats": 8, "parse": parse_cass,
      "url": "https://casscountymi.org/1289/Board-of-Commissioners",
-     "also": "https://casscountymi.org/1500/BOC-Committees"},
+     "also": cass_district_pages},
     # --- tranche 8, 2026-09-24: four counties the probe had recorded shut.
     # --- EVERY URL HERE IS ON A HOST NO EARLIER SWEEP ASKED FOR. The probe's
     # --- candidate generator could not produce these spellings, so
@@ -2311,18 +2319,20 @@ def main():
             continue
         # A SECOND PAGE THAT DOES NOT ANSWER COSTS ITS OWN COLUMN AND NOTHING
         # ELSE. Cass is the one county here that reads two — its board page
-        # names the districts and its committees page carries the addresses —
+        # names the districts and its district pages carry the addresses —
         # and a network failure on the second is not a reason to withhold the
         # eight names the first one gave. The run says so, and
         # check_roster_retention.py is what fails the weekly PR, since it
         # measures each county in this file as its own source.
         also = None
         if spec.get("also"):
-            extra, why2, _kind, gate, pacer = read_page(spec["also"], session, gate, pacer)
-            if extra is None:
-                print("  %-10s second page not read — %s" % (county, why2))
-            else:
-                also = strip_comments(extra.text)
+            also = {}
+            for key, url2 in spec["also"](resp.text, resp.url).items():
+                extra, why2, _kind, gate, pacer = read_page(url2, session, gate, pacer)
+                if extra is None:
+                    print("  %-10s %s not read — %s" % (county, url2, why2))
+                else:
+                    also[key] = strip_comments(extra.text)
         try:
             body = strip_comments(resp.text)
             keyed = spec["parse"](body, also) if spec.get("also") else spec["parse"](body)
@@ -2346,7 +2356,7 @@ def main():
         if spec.get("also"):
             # Provenance for whoever reads this cache — the shipped roster
             # names the page the ROSTER came from, which is `sourceUrl`.
-            entries[spec["fips"]]["alsoUrl"] = spec["also"]
+            entries[spec["fips"]]["alsoUrl"] = sorted(spec["also"](resp.text, resp.url).values())
         print("  %-10s %2d/%2d districts (%s, %d bytes)"
               % (county, len(keyed), spec["seats"], url, len(resp.content)))
         if not keyed:

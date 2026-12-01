@@ -1456,7 +1456,7 @@ try {
         pill === "District 1", `pill=${JSON.stringify(pill)}`);
       check("Cass District 1 names the commissioner its board page names",
         /Thomas Langley/.test(text), text.slice(0, 200));
-      check("Cass District 1 carries the address only its committees page publishes",
+      check("Cass District 1 carries the address its own district page publishes",
         mailtos.indexOf("mailto:thomasl@cassco.org") !== -1, JSON.stringify(mailtos));
       await page.close();
     }
