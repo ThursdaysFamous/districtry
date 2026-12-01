@@ -720,6 +720,24 @@ INSTANCES = [
          adapters=("ut_commissioners",),
          index_provenance="each name from the county's own website, with the "
                           "day it was read"),
+    # WYOMING NAMES TODAY'S COMMISSIONERS from each county's own page (Adam's
+    # "names now" of 2026-11-30), every name proved against it; Crook's and
+    # Natrona's pages were read once by hand. No county's page says whether
+    # the whole county or a district's voters elect its commissioners, so
+    # every page opens the County layer.
+    dict(tag="wy", state="Wyoming", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Wyoming boards of county commissioners",
+         app_name="districtry Wyoming", app_url="https://districtry.com/wy/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("wy_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5419,9 +5437,22 @@ def ut_commissioners(inst):
         titles=True)
 
 
+WY_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Commissioners elected on November 3, 2026, "
+           "take office in January 2027, so some of these names change then.")
+
+
+def wy_commissioners(inst):
+    """Wyoming: the board of county commissioners of each of the 23 counties, in
+    the shape nv_commissioners reads, from wy/scripts/build_wy_county_commissioners.py."""
+    return _council_file_bodies(
+        inst, "wy-county-commissioners.json", WY_LEDE, NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Wyoming's 23 counties, every name from the county's own website")
+
+
 def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
                          titles=False):
-    """Nevada and Utah: ONE file keyed by county GEOID, each record one county's board
+    """Nevada, Utah and Wyoming: ONE file keyed by county GEOID, each record one county's board
     of county commissioners as its own page names it, in the shared council
     shape (`name`, `body`, `how`, `read`, `readByHand`?, `wardsDrawn`?, and
     `seats` of {seat, name | unnamed, byWard, byUnknown?, email?, phone?,
@@ -5535,6 +5566,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "mt_commissioners": mt_commissioners,
             "nv_commissioners": nv_commissioners,
             "ut_commissioners": ut_commissioners,
+            "wy_commissioners": wy_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

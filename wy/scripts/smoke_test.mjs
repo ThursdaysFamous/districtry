@@ -1077,24 +1077,57 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap wy-county-officials), so the card must name the
-  //    county and say how a Wyoming county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S BOARD OF COMMISSIONERS AND SAYS
+  //    THE COUNTY'S PAGE DOES NOT SAY WHO ELECTS EACH SEAT. Every name is read
+  //    from the shipped roster (wy-county-commissioners.json) for the county the
+  //    shipped county file puts the point in, so the fixture moves with a
+  //    rebuild; each point was measured inside its county in that file on
+  //    2026-12-01. No county's page says whether the whole county or a
+  //    district's voters elect its commissioners, so the card must claim
+  //    neither. Fremont's page numbers its districts; Crook's and Natrona's
+  //    pages were read once by hand and the card says so through its source.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("wy-county-commissioners.json");
+    const unsaid = /does not say whether the whole county or each district's own voters elect its commissioners/;
+    const cases = [
+      { name: "the County card at the Capitol names Laramie County's five commissioners and claims no way of electing them",
+        point: POINT, want: [/Commissioner/, unsaid, /January 2027/] },
+      { name: "the County card in Lander names Fremont's commissioners by district, with the numbers the page prints",
+        point: "42.83300,-108.73070", want: [/Commissioner, District 1/, /Commissioner, District 5/, unsaid, /cell \(307\) 349-2243/] },
+      { name: "the County card in Casper names Natrona's commissioners from the page read by hand",
+        point: "42.86660,-106.31310", want: [/Commissioner/, unsaid, /307-262-4764/] },
+      { name: "the County card in Sundance names Crook's commissioners from the page read by hand",
+        point: "44.40640,-104.37580", want: [/Commissioner/, unsaid, /307-680-5665 · Email/] },
+      { name: "the County card in Rock Springs names Sweetwater's commissioners with each desk line and cell number",
+        point: "41.58750,-109.20290", want: [/Commissioner/, unsaid, /cell \(307\) 371-1664/] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      // the card joins a number with non-breaking hyphens so it never wraps
+      const flat = text.replace(/\u2011/g, "-");
+      const missing = c.want.filter((re) => !re.test(flat)).concat(names.filter((n) => !text.includes(n)));
+      const present = [/elected by the whole county/, /elected by District/].filter((re) => re.test(text));
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 && present.length === 0,
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/wy-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Laramie County/.test(text) && /did not load, so no name is shown/.test(text) && !/Gunnar Malm/.test(text),
+      `text=${text.slice(0, 160)}`);
     await context.close();
   }
 

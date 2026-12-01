@@ -2830,7 +2830,7 @@ ANSWERS = {
         # county's own page (nv/scripts/build_nv_county_commissioners.py,
         # since 2026-11-30). Clark and Washoe elect by district and ten
         # counties' pages do not say how they elect; none is drawn
-        # (_nv_county_maps_owed; gap nv-commission-district-maps).
+        # (_council_maps_owed; gap nv-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
@@ -3508,7 +3508,7 @@ ANSWERS = {
         # from the county's own page (ut/scripts/build_ut_county_commissioners.py,
         # since 2026-12-01). Grand and Salt Lake elect some members by district
         # and 23 counties' pages do not say how some or all members are elected;
-        # none is drawn (_ut_county_maps_owed; gap ut-commission-district-maps).
+        # none is drawn (_council_maps_owed; gap ut-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The thirty-eight cities and metro townships of 25,000 or more name
@@ -4351,8 +4351,11 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("wy-senate", "wy-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's board of commissioners is named on the County card
+        # from the county's own page (wy/scripts/build_wy_county_commissioners.py,
+        # since 2026-12-01). No county's page says whether the whole county or a
+        # district's voters elect its commissioners, and none is drawn
+        # (_council_maps_owed; gap wy-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Cheyenne, Casper, Gillette and Laramie, the four cities of 25,000 or
@@ -4993,19 +4996,22 @@ def _mt_county_maps_owed(B, records):
     return {B.slug_of(name) for name in records if name in by_district}
 
 
-def _nv_county_maps_owed(B, records):
-    """Nevada counties with a seat elected by district or a seat whose
-    county's page does not say who elects it (`byWard` or `byUnknown` in
-    nv-county-commissioners.json, nv/scripts/build_nv_county_commissioners.py):
+def _council_maps_owed(tag):
+    """Nevada's, Utah's and Wyoming's counties with a seat elected by district
+    or a seat whose county's page does not say who elects it (`byWard` or
+    `byUnknown` in <tag>-county-commissioners.json, written through
+    scripts/city_councils.py by <tag>/scripts/build_<tag>_county_commissioners.py):
     nothing shows those seats are elected countywide, and no district is drawn
-    (gap nv-commission-district-maps)."""
-    rel = "nv/data/app/nv-county-commissioners.json"
-    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
-        boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
-                  for rec in json.load(fh).values()}
-    owed = {name for name, rec in boards.items()
-            if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
-    return {B.slug_of(name) for name in records if name in owed}
+    (gaps nv-, ut- and wy-commission-district-maps)."""
+    def owed_maps(B, records):
+        rel = "%s/data/app/%s-county-commissioners.json" % (tag, tag)
+        with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
+            boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
+                      for rec in json.load(fh).values()}
+        owed = {name for name, rec in boards.items()
+                if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
+        return {B.slug_of(name) for name in records if name in owed}
+    return owed_maps
 
 
 def _me_county_maps_owed(B, records):
@@ -5019,20 +5025,6 @@ def _me_county_maps_owed(B, records):
 # and the audit below fails the day its county-government entry gains a layer,
 # because which counties that layer draws then has to be measured. A state
 # whose entry draws some (Illinois, Iowa, Kentucky, Indiana) measures it itself.
-def _ut_county_maps_owed(B, records):
-    """Utah counties with a seat elected by district or a seat whose county's
-    page does not say who elects it, read from ut-county-commissioners.json
-    the same way as Nevada's (ut/scripts/build_ut_county_commissioners.py;
-    gap ut-commission-district-maps)."""
-    rel = "ut/data/app/ut-county-commissioners.json"
-    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
-        boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
-                  for rec in json.load(fh).values()}
-    owed = {name for name, rec in boards.items()
-            if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
-    return {B.slug_of(name) for name in records if name in owed}
-
-
 COUNTY_MAPS_OWED = {
     "ky": _ky_county_maps_owed,
     "in": _in_county_maps_undrawn,
@@ -5045,8 +5037,9 @@ COUNTY_MAPS_OWED = {
     "nm": _nm_county_maps_owed,
     "me": _me_county_maps_owed,
     "mt": _mt_county_maps_owed,
-    "nv": _nv_county_maps_owed,
-    "ut": _ut_county_maps_owed,
+    "nv": _council_maps_owed("nv"),
+    "ut": _council_maps_owed("ut"),
+    "wy": _council_maps_owed("wy"),
 }
 
 

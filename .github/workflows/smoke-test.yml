@@ -2144,7 +2144,7 @@ jobs:
       # county's or borough's own pages. Offline: every county or borough the
       # layer draws, and every name a page read by hand holds in its kept
       # excerpt.
-      - name: PA, FL, AZ, NV and UT county boards and Alaska's borough officials match their pages
+      - name: PA, FL, AZ, NV, UT and WY county boards and Alaska's borough officials match their pages
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2153,6 +2153,7 @@ jobs:
           python3 ak/scripts/build_ak_borough_officials.py --check
           python3 nv/scripts/build_nv_county_commissioners.py --check
           python3 ut/scripts/build_ut_county_commissioners.py --check
+          python3 wy/scripts/build_wy_county_commissioners.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

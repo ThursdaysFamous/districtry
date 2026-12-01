@@ -229,7 +229,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. Each Wyoming county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a county attorney. No list of them was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap wy-county-officials.",
+        "people": "The board of county commissioners of each of the 23 counties, written down from each county's own commissioners page and proved against it by wy/scripts/build_wy_county_commissioners.py, which fails when a name is no longer on the page it cites (wy/data/app/wy-county-commissioners.json, 93 seats read 2026-11-30 and 2026-12-01; Crook's and Natrona's pages read once by hand and kept as excerpts). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. No county's page says whether the whole county or a district's voters elect its commissioners, so the card says the page does not say (gap wy-commission-district-maps). The counties' other elected officers, such as the clerk and the sheriff, are not named (gap wy-county-officials).",
         "applies": "Wyoming — statewide, all 23 counties."
       }
     },
@@ -647,6 +647,11 @@
         "file": "wy-city-councils.json",
         "min_keys": 4,
         "note": "The mayor and City Council of each of Wyoming's four cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by wy/scripts/build_wy_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
+        "file": "wy-county-commissioners.json",
+        "min_keys": 23,
+        "note": "The board of county commissioners of each of Wyoming's 23 counties, keyed by Census county id, written down from each county's own page and proved against it by wy/scripts/build_wy_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Crook and Natrona pages by wy/WATCH.md. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },

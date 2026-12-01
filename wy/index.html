@@ -17110,18 +17110,24 @@ function initWyomingExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 23 counties.
    *
-   * NO OFFICEHOLDER YET. Each Wyoming county is governed by an elected board
-   * of county commissioners and elects officers such as a clerk, a
-   * treasurer, an assessor, a sheriff and a county attorney. No list of any
-   * of them was read in this pass, so the card names the county and says
-   * nobody is named here. Recorded as gap wy-county-officials.
+   * THE COUNTY'S BOARD OF COMMISSIONERS, from data/app/wy-county-commissioners.json
+   * (wy/scripts/build_wy_county_commissioners.py: each county's own page,
+   * every name proved against it on every build), through the shared council
+   * card (cityCouncils). No county's page says whether the whole county or a
+   * district's own voters elect its commissioners, so beside each seat the
+   * card says the page does not say. The county's other elected officers,
+   * such as the clerk and the sheriff, are not named (gap wy-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  // A county whose government differs from the state's usual form, by GEOID,
-  // with the sentence its card prints instead of the general one.
-  var WY_COUNTY_NOTES = {};
+  var wyCommissions = cityCouncils({
+    file: "data/app/wy-county-commissioners.json",
+    memberWord: "commissioner",
+    place: "county",
+    // a seat its county's page names no district for shows the word alone
+    titleSeat: /^Commissioner$/
+  });
 
   registerLayer({
     id: "county",
@@ -17141,11 +17147,13 @@ function initWyomingExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        return wyCommissions.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -17154,18 +17162,30 @@ function initWyomingExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
-      if (WY_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: WY_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Wyoming county is governed by an elected board of county commissioners, and also elects officers such as a clerk, a treasurer, an assessor, a sheriff and a county attorney. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-        });
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County commissioners",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
       }
-      wrap.appendChild(renderFieldStack(fields));
+      wyCommissions.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "January 2027",
+        value: "Commissioners elected on November 3, 2026, take office in January 2027, " +
+          "so some of these names change then."
+      }, {
+        label: "Other county officials",
+        value: "The county also elects officers such as a clerk, a treasurer, an assessor, " +
+          "a sheriff and a county attorney, who are not named here."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? wyCommissions.link(result.council) : null;
     }
   });
 

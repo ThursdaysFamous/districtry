@@ -83,10 +83,16 @@ Defined" (GEOID 5699997) files about 4,499 km2 of land in Park County, with Cany
 Springs in Yellowstone National Park inside it, and the card answers it as no school district. No school
 board member is named yet (gap `wy-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the office
-is empty. Each county is governed by an elected board of county commissioners and elects officers such
-as a clerk, a treasurer, an assessor, a sheriff and a county attorney. Recorded as gap
-`wy-county-officials`.
+**THE COUNTY CARD NAMES EVERY COUNTY'S BOARD OF COMMISSIONERS** (since 2026-12-01, on Adam's
+"County boards, names now" of 2026-11-30): 93 seats in 23 counties, each written down from the county's
+own commissioners page and proved against it by `wy/scripts/build_wy_county_commissioners.py` through the
+shared council module (`wy/data/app/wy-county-commissioners.json`). Crook's site disallows every
+automated reader and Natrona's answers this project's reader with HTTP 403, so both pages were read once
+by hand in Adam's Chrome and are kept as excerpts in `wy/data/source/councils/`. No county's page says
+whether the whole county or a district's voters elect its commissioners, so the card says the page does
+not say (gap `wy-commission-district-maps`). The winners of 3 November 2026 take office in January 2027,
+which the card says. The other county officers, such as the clerk and the sheriff, are not named (gap
+`wy-county-officials`).
 
 **TRIBAL GOVERNMENT DRAWS THE WIND RIVER RESERVATION AND NAMES NO COUNCIL YET**
 (`tribal-areas.json`, since 2026-11-13). The Census keeps the Wind River Reservation (9,128.7 km2)

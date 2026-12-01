@@ -403,6 +403,7 @@ python3 az/scripts/build_az_county_supervisors.py --check       # the same for A
 python3 ak/scripts/build_ak_borough_officials.py --check        # Alaska's Borough card mayor and assembly: every borough the layer draws, every hand-read name in its kept excerpt
 python3 nv/scripts/build_nv_county_commissioners.py --check     # Nevada's 16 county boards on the County card against each county's own page, Esmeralda's in its kept excerpt
 python3 ut/scripts/build_ut_county_commissioners.py --check     # Utah's 29 county commissions and councils on the County card against each county's own page
+python3 wy/scripts/build_wy_county_commissioners.py --check     # Wyoming's 23 county boards on the County card against each county's own page, Crook's and Natrona's in their kept excerpts
 python3 pa/scripts/build_pa_municipal_officials.py --check      # Pennsylvania's municipal officials on the City, Borough or Township card: the file's shape, floors and name rules
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed
