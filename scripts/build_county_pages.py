@@ -5503,7 +5503,10 @@ def co_commissioners(inst):
         rec["lede"] = rec["lede"].replace(esc("that the county's own website lists"),
                                           esc("that %s lists" % source))
         rec["standfirst"] = rec["standfirst"].replace("the county's own website", source)
-        rec["desc"] = rec["desc"].replace("the county's own website", source)
+        # the search result's description has 155 characters, so it names the
+        # directory without its date
+        rec["desc"] = rec["desc"].replace("the county's own website",
+                                          "the Colorado Secretary of State's directory")
         rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
                              "It never guesses at who holds a seat: every name above is in "
                              "the Colorado Secretary of State's 2024 abstract,\nand this page "
