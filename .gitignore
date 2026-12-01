@@ -72,3 +72,4 @@ dist/
 
 # wrangler dev cache for services/link-lookup
 .wrangler/
+/downloads/

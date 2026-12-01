@@ -115,7 +115,10 @@ SERVICE = "s3"
 # What this script owns in the bucket, under any instance tag: the two folders,
 # and a .json directly inside an app's data/app/ (where the boundary files
 # are). A key outside that is never uploaded, compared or deleted.
-MANAGED_RE = re.compile(r"^[a-z]{2}/data/app/(?:(?:tiles|population)/.+|[^/]+\.json)$")
+# downloads/<tag>.zip: the free per-state downloads scripts/build_downloads.py
+# writes into the assembled tree (Adam, 2026-12-01, "2 downloads"). Their
+# index.json is not managed: it stays with the page that reads it.
+MANAGED_RE = re.compile(r"^(?:[a-z]{2}/data/app/(?:(?:tiles|population)/.+|[^/]+\.json)|downloads/[a-z]{2}\.zip)$")
 FOLDER_RE = re.compile(r"^[a-z]{2}/data/app/(tiles|population)/.+")
 TAG_RE = re.compile(r"^[a-z]{2}$")
 # The worker's cache-first list, as generate_metro_files.py writes it into each
@@ -123,7 +126,8 @@ TAG_RE = re.compile(r"^[a-z]{2}$")
 # a worksheet, for the reason the tree is read at all.
 GEOMETRY_LIST_RE = re.compile(r"^const GEOMETRY_URLS = \[\n(.*?)^\];", re.S | re.M)
 GEOMETRY_ENTRY_RE = re.compile(r'^\s*"\./data/app/([^"/]+\.json)",?\s*$')
-CONTENT_TYPES = {".pmtiles": "application/octet-stream", ".json": "application/json"}
+CONTENT_TYPES = {".pmtiles": "application/octet-stream", ".json": "application/json",
+                 ".zip": "application/zip"}
 # GitHub Pages serves every file with max-age=600; the files keep that, since
 # an archive keeps its address when it is rebuilt.
 CACHE_CONTROL = "public, max-age=600"
@@ -297,10 +301,16 @@ def local_files(tree):
                     take(os.path.join(dirpath, n))
         for n in boundary_files(tree, tag):
             take(os.path.join(tree, tag, "data", "app", n))
+    top = os.path.join(tree, "downloads")
+    if os.path.isdir(top):
+        for n in sorted(os.listdir(top)):
+            take(os.path.join(top, n))
     return out
 
 
 def kind_of(key):
+    if key.startswith("downloads/"):
+        return "downloads"
     m = FOLDER_RE.match(key)
     return m.group(1) if m else "boundary"
 
@@ -310,7 +320,7 @@ def by_kind(keys):
     counts = {}
     for k in keys:
         counts[kind_of(k)] = counts.get(kind_of(k), 0) + 1
-    return ", ".join("%d %s" % (counts[k], k) for k in ("tiles", "population", "boundary") if k in counts) or "none"
+    return ", ".join("%d %s" % (counts[k], k) for k in ("tiles", "population", "boundary", "downloads") if k in counts) or "none"
 
 
 def plan(local, remote):
@@ -432,6 +442,9 @@ def selftest():
                       "il/index.html", "fleet-outlines.json", "app/data/app/x.json2", "ill/data/app/x.json"):
         assert not MANAGED_RE.match(not_owned), not_owned
     assert by_kind(local) == "2 tiles, 1 population, 2 boundary", by_kind(local)
+    assert MANAGED_RE.match("downloads/il.zip") and kind_of("downloads/il.zip") == "downloads"
+    for not_owned in ("downloads/index.json", "downloads/x/il.zip", "downloads/ill.zip", "il/downloads/il.zip"):
+        assert not MANAGED_RE.match(not_owned), not_owned
     big = {"il/data/app/tiles/%d.pmtiles" % i: "x" for i in range(100)}
     assert delete_refusal(sorted(big)[:21], big, False)  # 21 of 100: refused
     assert delete_refusal(sorted(big)[:21], big, True) is None
@@ -552,6 +565,7 @@ def check_files_url(keys):
     BOUNDARY_FILES (bare names) and the worker's GEOMETRY_URLS (./data/app/
     paths), both generated from one worksheet key. Each case is therefore run
     twice, once as the page and once as the worker, and the two must agree."""
+    keys = [k for k in keys if kind_of(k) != "downloads"]  # no page reads a download
     import json
     import shutil
     import subprocess
