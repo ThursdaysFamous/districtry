@@ -54,6 +54,17 @@
   "spreadPct": 4.0,
   "unplaced2020": 0
  },
+ "29025": {
+  "county": "Caldwell County",
+  "people2020": {
+   "Eastern District": 4018,
+   "Western District": 4797
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 17.7,
+  "unplaced2020": 0
+ },
  "29029": {
   "county": "Camden County",
   "people2020": {
@@ -239,6 +250,17 @@
   "read": "2026-12-01",
   "source": "townships",
   "spreadPct": 26.4,
+  "unplaced2020": 0
+ },
+ "29107": {
+  "county": "Lafayette County",
+  "people2020": {
+   "Northern District": 18103,
+   "Southern District": 14881
+  },
+  "read": "2026-12-01",
+  "source": "viewer",
+  "spreadPct": 19.5,
   "unplaced2020": 0
  },
  "29109": {

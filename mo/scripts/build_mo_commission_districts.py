@@ -71,8 +71,11 @@ district. And Newton's clerk listed, the same day, the voting precincts in
 each district, drawn from the Census Bureau's 2020 voting districts alone.
 And Dallas's county office listed, the same day, the precincts in each
 district, writing that its own line is slightly different, so it is drawn
-the same way and marked approximate.
-Those 48 are SOURCES below. The other 66 counties and the City of St. Louis are not
+the same way and marked approximate. And Caldwell's clerk e-mailed, on
+2026-11-19, a map of its townships in two colours, west and east, drawn from
+TIGER's townships; and Lafayette's clerk pointed, on 2026-11-30, to the
+Commissioner District layer of its own map viewer.
+Those 50 are SOURCES below. The other 64 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -440,6 +443,20 @@ SOURCES = {
     # 2020 voting district of that name, and 97.9% of its coloured pixels have
     # the colour of a precinct in the same district as the 2020 voting district
     # under them. The roster prints Northern and Southern District.
+    # Caldwell's county clerk (Jamy Aubrey) answered the 18 November follow-up
+    # on 2026-11-19 with a map of the county's twelve townships in two colours
+    # and no title or legend (kept out of this repository; SHA-256 7587b03cd4
+    # 16284b2eca1943135c9a962b51b16a31ee6ef30bbe7978033a76ee): blue Kidder,
+    # Hamilton, Mirabile, Kingston and Rockford in the west, tan the other
+    # seven in the east, and the split runs along township lines only. The
+    # roster prints Eastern and Western District, so the western half is the
+    # Western District. Lined up with TIGER's county outline, 98.6% of the
+    # coloured area falls in a township of the colour's side.
+    "025": {"townships": {
+                "Eastern District": ["Breckenridge", "Davis", "Fairview", "Gomer", "Grant",
+                                     "Lincoln", "New York"],
+                "Western District": ["Hamilton", "Kidder", "Kingston", "Mirabile", "Rockford"]},
+            "sent": "2026-11-19"},
     "059": {"precincts": {
                 "Northern District": ["Benton North", "Grant", "Jasper", "Lincoln", "Miller",
                                       "Sherman"],
@@ -650,6 +667,13 @@ SOURCES = {
     "143": {"posted": "new-madrid-commission-blocks.json", "clerk": "2026-10-29"},
     "113": {"viewer": ("phelpsgis", "Lincoln_County_MO", "1", "35"),
             "names": {"DISTRICT I": "First District", "DISTRICT II": "Second District"}},
+    # Lafayette's county clerk (Jessica White) answered the follow-up letter on
+    # the evening of 2026-11-30 that the county's public GIS site has the
+    # lines: "In this instance Commissioner District is what you would select".
+    "107": {"viewer": ("lafayettegis", "Lafayette_County_MO", "3", "51"),
+            "names": {"NORTHERN COMMISSIONER DISTRICT": "Northern District",
+                      "SOUTHERN COMMISSIONER DISTRICT": "Southern District"},
+            "clerk": "2026-11-30"},
     "119": {"viewer": ("christiangis", "McDonald_County_MO", "2", "35"), "field": "district_n",
             "names": {"EASTERN COMMISSIONER DISTRICT": "Eastern District",
                       "WESTERN COMMISSIONER DISTRICT": "Western District"}},
