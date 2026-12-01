@@ -1463,10 +1463,11 @@ try {
   //     a weekly rebuild that moves a name moves the check with it: a seat
   //     whose ballot marked a different judge as its incumbent, a district
   //     attorney and a judge not named because the court directory lists them
-  //     in another office, a circuit formed from another with no district
-  //     attorney elected yet, and a seat whose winner takes office later with
-  //     no incumbent marked. Points measured 2026-10-30 on the drawn file,
-  //     each 4 km or more inside its circuit.
+  //     in another office (one circuit each since the 2026-11-03 results), a
+  //     circuit formed from another whose first elected district attorney has
+  //     not taken office, and a seat whose winner takes office later with no
+  //     incumbent marked. Points measured 2026-10-30 (Paulding 2026-12-01) on
+  //     the drawn file, each 4 km or more inside its circuit.
   {
     const CIRCUITS = shipped("ga-judicial-circuits.json");
     const COURTS = shipped("ga-circuit-officials.json");
@@ -1493,10 +1494,13 @@ try {
         want.push(`${da.withheld.name} was elected district attorney on ${longDate(da.withheld.elected)}`,
           "so the district attorney is not named here.");
       } else if (!da.runoff) {
-        want.push("No general election on the Secretary of State's results site has chosen a district attorney for this circuit");
+        want.push(da.elect && da.elect.name
+          ? "No district attorney elected on the Secretary of State's results site has taken office in this circuit"
+          : "No general election on the Secretary of State's results site has chosen a district attorney for this circuit");
         if (rec.formedFrom) want.push(`its counties voted in the ${rec.formedFrom.circuit} circuit's contests on ${longDate(rec.formedFrom.through)}`);
         if (da.nominated) want.push(`Party primaries on ${longDate(da.nominated)} chose nominees for the office`);
       }
+      if (da.elect && da.elect.name) want.push(`${da.elect.name}`, `was elected district attorney on ${longDate(da.elect.elected)}`);
       return want;
     }
     const cases = [
@@ -1504,14 +1508,17 @@ try {
         point: POINT,
         reaches: (r) => !!r.districtAttorney.name &&
           r.judges.some((s) => s.name && s.elect && s.elect.name && s.elect.name !== s.name) },
-      { name: "the Atlantic circuit names neither the district attorney nor the judge the court directory lists in another office",
+      { name: "the Atlantic circuit does not name the judge the court directory lists in another office",
         point: "31.84680,-81.59600",
-        reaches: (r) => !!r.districtAttorney.withheld && r.districtAttorney.withheld.listedBy === "directory" &&
-          r.judges.some((s) => s.withheld) },
-      { name: "West Georgia, formed from Coweta, says no district attorney has been elected yet and places its 2024 judges from Coweta's ballot",
+        reaches: (r) => r.judges.some((s) => s.withheld) },
+      { name: "the Paulding circuit does not name the district attorney the court directory lists in another office",
+        point: "33.89020,-84.86200",
+        reaches: (r) => !!r.districtAttorney.withheld && r.districtAttorney.withheld.listedBy === "directory" },
+      { name: "West Georgia, formed from Coweta, says its first elected district attorney has not taken office and places its 2024 judges from Coweta's ballot",
         point: "33.58010,-85.07660",
         reaches: (r) => !r.districtAttorney.name && !r.districtAttorney.withheld && !!r.formedFrom &&
-          !!r.districtAttorney.nominated && r.judges.some((s) => s.ballotCircuit && s.name && !s.elect) },
+          !!(r.districtAttorney.elect && r.districtAttorney.elect.name) &&
+          r.judges.some((s) => s.ballotCircuit && s.name && !s.elect) },
       { name: "a Towaliga seat whose ballot marked no incumbent names its judge-elect and nobody in office",
         point: "33.03430,-83.93820",
         reaches: (r) => r.judges.some((s) => !s.name && !s.withheld && s.elect && s.elect.name) },
