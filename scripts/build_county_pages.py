@@ -5609,7 +5609,13 @@ def al_commissioners(inst):
                           "office on November 11, 2026."
                           % (where, "s" if where == AL_SITE else "", date))
         rec["standfirst"] = "Who sits on the %%(heading)s, from %s." % where
-        rec["desc"] = "Who sits on the %%(heading)s, from %s, with each seat and who elects it." % where
+        # a search result shows about 155 characters, so the mixed sentence
+        # names the state's results more briefly here
+        rec["desc"] = ("Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % where.replace(AL_STATE, "the state's election results")
+                       if pages and where != AL_SITE else
+                       "Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % where)
         located = {AL_SITE: "on " + AL_SITE, AL_STATE: "in " + AL_STATE}.get(
             where, "on %s or in %s" % (AL_SITE, AL_STATE))
         rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
