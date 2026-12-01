@@ -52,7 +52,7 @@ different thing from one it failed.
 | ct | **--M·** | — | — | 0 | 0 | — | 13 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 12 | all | 9 of 14 levels |
 | fl | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 20 | all | 10 of 14 levels |
-| ga | **EAM·** | 159 | 159/159 § | 754 | 436 | all | 19 | all | 10 of 14 levels |
+| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 19 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 12 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 58 | all | 13 of 14 levels |
 | id | **EAM·** | 44 | 44/44 § | 0 | 0 | by record | 18 | all | 11 of 14 levels |
@@ -64,7 +64,7 @@ different thing from one it failed.
 | ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
 | md | **EAM·** | 23 | 23/23 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | me | **EAM·** | 16 | 16/16 § | 0 | 0 | by record | 16 | all | 8 of 14 levels |
-| mi | **EAM·** | 83 | 83/83 | 619 | 617 | all | 73 | all | 13 of 14 levels |
+| mi | **EAM·** | 83 | 83/83 | 619 | 616 | all | 73 | all | 13 of 14 levels |
 | mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 29 | all | 13 of 14 levels |
 | mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 21 | all | 9 of 14 levels |
 | ms | **EAM·** | 82 | 82/82 | 410 | 409 | all | 26 | all | 8 of 14 levels |
@@ -74,7 +74,7 @@ different thing from one it failed.
 | ne | **EAM·** | 93 | 93/93 § | 0 | 0 | by record | 16 | all | 9 of 14 levels |
 | nh | **EAM·** | 10 | 10/10 § | 0 | 0 | by record | 12 | all | 8 of 14 levels |
 | nj | **EAM·** | 21 | 21/21 § | 0 | 0 | by record | 11 | all | 8 of 14 levels |
-| nm | **EAM·** | 33 | 33/33 § | 0 | 0 | by record | 23 | all | 10 of 14 levels |
+| nm | **EAM·** | 33 | 33/33 | 132 | 138 | all | 25 | all | 10 of 14 levels |
 | nv | **EAM·** | 17 | 17/17 § | 0 | 0 | by record | 19 | all | 11 of 14 levels |
 | ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 39 | all | 10 of 14 levels |
 | oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 15 | all | 8 of 14 levels |
@@ -516,12 +516,10 @@ this instance is in maintenance.
 
 ### nm — EAM·
 
-- **Examined by a statewide record:** `nm-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 33 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `nm/data/app/nm-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nm-city-wards.json`, `nm-conservation-districts.json`, `nm-conservation-supervisors.json`, `nm-district-judges.json`, `nm-house-districts.json`, `nm-judicial-districts.json`, `nm-precincts.json`, `nm-senate-districts.json`, `nm-special-district-boards.json`, `nm-special-districts.json`, `nm/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (17):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nm-city-wards.json`, `nm-commission-districts.json`, `nm-conservation-districts.json`, `nm-conservation-supervisors.json`, `nm-county-commissioners.json`, `nm-district-judges.json`, `nm-house-districts.json`, `nm-judicial-districts.json`, `nm-precincts.json`, `nm-senate-districts.json`, `nm-special-district-boards.json`, `nm-special-districts.json`, `nm/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 33 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 25 of 33 counties name a governing body and draw it where it is elected by district; 8 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 8 of 10 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Farmington city, Las Cruces city
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)

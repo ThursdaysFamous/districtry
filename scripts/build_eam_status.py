@@ -3754,9 +3754,15 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("nm-senate", "nm-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
-        "county-government": depth(),
+        # Every county's board of county commissioners (Los Alamos's county
+        # council) is named on the County card, each member the winner of the
+        # seat's most recent general election in the Secretary of State's
+        # records (nm/scripts/build_nm_county_commissioners.py, since
+        # 2026-11-30), and the County Commission District layer draws the
+        # districts of the 23 counties the Secretary of State's map draws as
+        # the board that sits; COUNTY_MAPS_OWED holds the other districted
+        # counties open.
+        "county-government": depth("county-commissioner"),
         "municipal-boundaries": answers("municipality"),
         # The ten cities of 25,000 or more name their mayor and council or
         # commission (nm/scripts/build_nm_city_councils.py, since 2026-11-28),
@@ -4908,6 +4914,39 @@ def _ga_county_maps_owed(B, records):
             if name in by_district and name not in drawn}
 
 
+def _nm_county_maps_owed(B, records):
+    """New Mexico counties whose board seats members by district and whose
+    districts are not drawn.
+
+    A county is elected by district when a seat its board holds, or a seat on
+    the 3 November 2026 ballot, is a district (nm-county-commissioners.json,
+    nm/scripts/build_nm_county_commissioners.py): so Harding, Hidalgo and
+    Sierra, whose boards are at large until their first district members take
+    office on 1 January 2027, owe a map with the rest. Los Alamos and Union
+    elect at large and owe none. Which counties the layer draws is read off
+    the shipped districts file, and held to the roster's own `drawn` flags.
+    """
+    rel = "nm/data/app/nm-county-commissioners.json"
+    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
+        boards = {re.sub(r" County$", "", (rec or {}).get("county") or ""): rec
+                  for k, rec in json.load(fh).items() if not k.startswith("_")}
+    map_rel = "nm/data/app/nm-commission-districts.json"
+    with open(os.path.join(REPO_ROOT, map_rel), encoding="utf-8") as fh:
+        drawn = {re.sub(r" County$", "", (f.get("properties") or {}).get("county") or "")
+                 for f in json.load(fh).get("features") or []}
+    flagged = {name for name, rec in boards.items() if rec.get("drawn")}
+    if flagged != drawn:
+        fail("nm: `%s` draws %s and `%s` marks %s as drawn"
+             % (map_rel, ", ".join(sorted(drawn)) or "nothing", rel,
+                ", ".join(sorted(flagged)) or "nothing"))
+    by_district = {name for name, rec in boards.items()
+                   if any(str(s.get("seat", "")).startswith("District")
+                          for s in rec.get("seats") or [])
+                   or any(str(l).startswith("District") for l in rec.get("ballot2026") or {})}
+    return {B.slug_of(name) for name in records
+            if name in by_district and name not in drawn}
+
+
 def _no_layer(derive):
     """A state whose county-government level draws no county district."""
     def wrapped(B, records):
@@ -4929,6 +4968,7 @@ COUNTY_MAPS_OWED = {
     "la": _la_county_maps_owed,
     "mo": _mo_county_maps_owed,
     "ga": _ga_county_maps_owed,
+    "nm": _nm_county_maps_owed,
 }
 
 

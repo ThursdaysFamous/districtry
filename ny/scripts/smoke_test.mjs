@@ -976,7 +976,8 @@ try {
   // and the United States does not, so its card must say so and link the
   // state law that names it (Adam's ruling, 2026-10-10); Onondaga names
   // nobody and has to say why. Points are shapely's representative point for
-  // each shipped area (2026-10-10).
+  // each shipped area (2026-10-10). The President named is the one sni.org
+  // shows: Tina Abrams, who followed J. Conrad Seneca (page read 2026-12-01).
   {
     const context = await browser.newContext({ serviceWorkers: "block" });
     const fieldsOf = (page) => page.$$eval("#card-tribal-government .card-field",
@@ -993,7 +994,7 @@ try {
     check("Allegany names the Seneca Nation and its council from the nation's own page",
           seneca.text.indexOf("Seneca Nation of Indians") !== -1 &&
           field(f1, "Land") === "Allegany Reservation" &&
-          seneca.text.indexOf("J. Conrad Seneca") !== -1 &&
+          seneca.text.indexOf("Tina Abrams") !== -1 &&
           seneca.text.indexOf("From the nation's own council page") !== -1 &&
           !field(f1, "Why no names"),
           JSON.stringify(seneca.text.slice(0, 200)));

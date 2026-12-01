@@ -444,8 +444,9 @@ All 105 counties: cities, school districts, ZIP codes, and the nearest police st
 
 All 33 counties: cities, towns and villages, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the New Mexico Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [New Mexico district lookup](https://districtry.com/nm/): 17 layers, all 33 counties.
+- [New Mexico district lookup](https://districtry.com/nm/): 18 layers, all 33 counties.
 - [Who is my U.S. representative?](https://districtry.com/nm/congress.html)
+- [Who are my county commissioners?](https://districtry.com/nm/county-commissioner.html): links a page per county, 33 of them, each naming every member with the general election in the Secretary of State's records that named each one, and no contact details yet.
 - [Sources & data layers](https://districtry.com/nm/sources.html)
 - [Who is my New Mexico legislator?](https://districtry.com/nm/state-legislature.html)
 - [New Mexico district questions](https://districtry.com/nm/faq.html)

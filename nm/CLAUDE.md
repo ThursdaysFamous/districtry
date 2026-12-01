@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell), **School District** (89 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,169 precincts from the Secretary of State's statewide layer), **Conservation District** (`conservation-district`, the 47 soil and water conservation districts from the Secretary of State's map of special districts, naming the supervisors the 2023 and 2025 regular local elections chose), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own member pages: **County** (`county`, all 33, Census TIGERweb, the state outline the coverage wash covers, naming each county's board of county commissioners from the 2022 and 2024 general election results), **County Commission District** (`county-commissioner`, 101 districts in 23 counties from the Secretary of State's map of political districts), **U.S. House** (3 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **New Mexico Senate** and **New Mexico House** (42 and 70 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member pages), the TIGERweb fabric drawn from mirrored tile archives — **City, Town or Village** (`municipality`, 105 incorporated places, naming the mayor and council of the ten cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the districts of Albuquerque, Rio Rancho, Santa Fe, Hobbs, Clovis, Carlsbad and Alamogordo and the wards of Roswell), **School District** (89 unified districts) and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 2,169 precincts from the Secretary of State's statewide layer), **Conservation District** (`conservation-district`, the 47 soil and water conservation districts from the Secretary of State's map of special districts, naming the supervisors the 2023 and 2025 regular local elections chose), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -166,6 +166,25 @@ was not on the 2025 ballot, nobody elected earlier; 62 members of 24 boards. Eve
 results is listed by name in `RACES` or `NOT_DRAWN`, and the build stops on any other, so a new race is read by a
 person first (gap `nm-special-district-boards` holds what stays open).
 
+**THE COUNTY CARD NAMES EVERY BOARD OF COUNTY COMMISSIONERS, AS ELECTION WINNERS, AND THE COUNTY COMMISSION
+DISTRICT LAYER DRAWS 23 COUNTIES** (`county-commissioner`, since 2026-11-30, Adam's "County boards, names now").
+The names are read by `nm/scripts/build_nm_county_commissioners.py` from the Secretary of State's Election
+Statistics Data Hub (its CSV download, office 36, the 2022 and 2024 generals; about 140 MB a year, filtered to
+county-level general-election rows). The hub's `is_winner` marks who led each vote channel, not who won, so a
+winner is found by adding each candidate's county rows; a "*" cell is a masked small count and the build stops on
+a contest closer than 50 votes that has one. Terms are four years from the first of January after the election
+(constitution Article X, Section 2 and Article XX, Section 3), so the board on a day in 2026 is the 2022 and 2024
+winners; a seat on both ballots takes its 2024 winner. The official results of the 3 November 2026 general (eid
+2917) are a witness only: they give each board's size and mark the 71 seats whose new members take office on
+1 January 2027 (WATCH.md has the day's row). Los Alamos's 2024 council contest is filed in the hub as one seat and
+is read as three (`SEATS_OVERRIDE`). Union's 2022 and 2024 winners outnumber its three seats, so its record's
+`note` says one of the 2022 winners no longer holds a seat. The map is layer 4 of the Secretary of State's map of
+political districts, pre-built by `nm/scripts/build_nm_commission_districts.py` at Douglas-Peucker 4 m (2.2 MB,
+594 KB gzipped): seven counties are not on it, Los Alamos and Union come as one record numbered 0, and De Baca's
+four districts are left out because its board has three seats (gap `nm-commission-district-maps`). The district
+card takes its commissioner from the County card's file, by county and district number. Names ship as the hub
+prints them, but for Mc casing; nothing else about a candidate is read.
+
 **THE COURT LAYER DRAWS NEW MEXICO'S 13 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
 (`nm-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
 `state-counties.json` by `scripts/build_state_courts.py` from the Judicial Branch's Courts by
@@ -215,7 +234,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: New Mexico (`newmexico`) — https://districtry.com/nm/
 - Geocoders: address Photon (New Mexico-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, New Mexico-bounded, serial >=1s queue)
 - Ground truth: 35.68226,-105.93964 (New Mexico State Capitol, 490 Old Santa Fe Trail, Santa Fe, Santa Fe County) → county Santa Fe County; us-house 3; nm-senate 25; nm-house 47; nm-judicial-district 1st Judicial District; voting-precinct Precinct 36. Negative point 31.25000,-108.60000 (Sonora, Mexico, just south of New Mexico's bootheel — outside New Mexico and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Mexico (control: the New Mexico State Capitol returns New Mexico), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN MEXICO, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 17 registered (political 6, safety 2, schools 1, geography 8); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
+- Layers: 18 registered (political 7, safety 2, schools 1, geography 8); `registerLayer(` floor 10. Debug namespace `window.NewMexicoExplorer`.
 - Scheduled workflows: `update-nm-congress-roster.yml` (Wed 22:05 UTC); `update-nm-legislature-roster.yml` (Thu 22:05 UTC); `nm-validate-sources.yml` (2nd of month 22:05 UTC).
 - Source registry: `nm/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

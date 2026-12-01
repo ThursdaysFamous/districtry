@@ -78,6 +78,7 @@ import glob
 import json
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 import urllib.parse
@@ -594,6 +595,27 @@ INSTANCES = [
          index_provenance="each name the winner of that seat's most recent "
                           "election on the Georgia Secretary of State's official "
                           "results site, dated to it"),
+    # NEW MEXICO NAMES ELECTION WINNERS, from the Secretary of State's
+    # Election Statistics Data Hub (the 2022 and 2024 generals), with the
+    # seats on the 3 November 2026 ballot marked as changing on 1 January
+    # 2027 (Adam's "names now" of 2026-11-30). Los Alamos's record names its
+    # own body, a county council. A county whose districts the app draws opens
+    # the County Commission District layer; every other opens the County layer
+    # (its record carries `cta_layers`). `district_word` is empty because a
+    # seat is named as the results name it: "District 3", "At large".
+    dict(tag="nm", state="New Mexico", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All New Mexico boards of county commissioners",
+         app_name="districtry New Mexico", app_url="https://districtry.com/nm/",
+         district_word="", member_word="Commissioner",
+         adapters=("nm_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the New Mexico Secretary of "
+                          "State's election records, dated to it"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -4749,6 +4771,152 @@ def tx_commissioners_courts(inst):
     return out, problems, nameless, [path, judges_path], note
 
 
+NM_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the New Mexico Secretary of State's election records, each dated to "
+           "that election. They are election winners, not a list the county keeps "
+           "up to date: a member who has resigned or died since, and anyone "
+           "appointed in their place, is not in those results.")
+NM_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
+                 "general election, from the New Mexico Secretary of State's "
+                 "election records.")
+NM_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from New Mexico's election records.")
+NM_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in the New Mexico Secretary of State's records,\nand "
+                 "this page dates each name to that election rather than "
+                 "claiming the seat is still held.")
+NM_RECORDS_URL = "https://electionstats.sos.nm.gov/"
+_NM_NUM = ("no", "one", "two", "three", "four", "five", "six", "seven")
+
+
+def _nm_ballot(ballot):
+    """{"District 1": 1, "At large": 2} as the card's nmBallotWords writes it."""
+    parts = []
+    for label in sorted(ballot or {}):
+        n = int(ballot[label])
+        if label.startswith("District"):
+            parts.append(label)
+        elif label == "At large":
+            parts.append("one seat elected at large" if n == 1 else
+                         "%s seats elected at large" % _NM_NUM[n])
+        else:
+            parts.append(label.replace("At-large", "at-large"))
+    if len(parts) < 2:
+        return "".join(parts)
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def nm_commissioners(inst):
+    """New Mexico: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, party?,
+    election, changes?, note?}, whether the app draws its districts (`drawn`)
+    and the seats on the 3 November 2026 ballot (`ballot2026`)
+    (nm/scripts/build_nm_county_commissioners.py).
+
+    Seats are grouped by label, because Los Alamos and Union elect several in
+    one "At large" contest. A seat whose term ends on 31 December 2026 says
+    so beside its election date, and the page closes with the seats on the
+    2026 ballot, whose winners take office on 1 January 2027."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "nm-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("nm-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        council = rec.get("body") == "County Council"
+        groups = {}
+        for seat in seats:
+            groups.setdefault(seat.get("seat") or "Board seat", []).append(seat)
+        districts = []
+        for label, group in groups.items():
+            members = []
+            for seat in group:
+                when = _mn_date(seat.get("election"))
+                if not (seat.get("name") or "").strip() or not when:
+                    problems.append("nm %s County %r names %r with no election "
+                                    "date" % (name, label, seat.get("name")))
+                    continue
+                note = "Elected %s." % when
+                if seat.get("changes"):
+                    note += " Term ends December 31, 2026."
+                if seat.get("note"):
+                    note += " " + seat["note"]
+                member = {"name": seat["name"].strip(), "elected": note}
+                if seat.get("party"):
+                    member["party"] = seat["party"]
+                members.append(member)
+            districts.append(district(label, members))
+        if not _count_named(districts, []):
+            problems.append("nm %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        who = "councilors" if council else "commissioners"
+        closing = [rec["note"]] if rec.get("note") else []
+        ballot = _nm_ballot(rec.get("ballot2026"))
+        if ballot:
+            one = sum(int(n) for n in (rec.get("ballot2026") or {}).values()) == 1
+            closing.append("The %s elected on November 3, 2026, for %s, %s office "
+                           "on January 1, 2027, in place of each seat above whose "
+                           "term ends December 31, 2026. %s not named here until "
+                           "then." % (who[:-1] if one else who, ballot,
+                                      "takes" if one else "take",
+                                      "The winner is" if one else "They are"))
+        if rec.get("drawn"):
+            cta_layers = None
+            cta_note = ("Opens the map with the county and County Commission "
+                        "District layers on. Each district is drawn from the "
+                        "Secretary of State's map of county commission "
+                        "districts; near a line, the county clerk can say which "
+                        "district an address votes in.")
+        else:
+            cta_layers = "county"
+            cta_note = ("Opens the map with the county layer on, whose card "
+                        "lists this %s from the same records. %s"
+                        % ("council" if council else "board",
+                           "Every member is elected by the whole county."
+                           if not any(d["label"].startswith("District") for d in districts)
+                           and not any(l.startswith("District") for l in (rec.get("ballot2026") or {}))
+                           else "The Secretary of State's map does not draw this "
+                                "county's commission districts."))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "New Mexico Secretary of State's Election Statistics Data "
+                       "Hub</a>, read on %s, with each member's own election "
+                       "dated beside their name." % (esc(NM_RECORDS_URL), esc(asof)))
+        # Doña Ana's page is dona-ana.html: no other path in the repo is
+        # outside ASCII, and a URL with an n-tilde is percent-encoded anyway
+        ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+        entry = {"districts": districts, "extras": [], "skipped": [],
+                 "slug": county_slug(ascii_name), "at_large": False,
+                 "source_file": path,
+                 "lede": esc(NM_LEDE), "standfirst": NM_STANDFIRST,
+                 "desc": NM_DESC, "disclaimer": NM_DISCLAIMER,
+                 "cta_note": cta_note, "source_html": source_html,
+                 "closing": closing}
+        if council:
+            entry["heading"] = "%s County Council" % name
+            entry["page_title"] = "%s County Council" % name
+            entry["member_word"] = "Councilor"
+        if cta_layers:
+            entry["cta_layers"] = cta_layers
+        out[name] = entry
+    note = ("%d of New Mexico's 33 counties, every seat named from the Secretary "
+            "of State's election records, %d with commission districts drawn"
+            % (len(out), sum(1 for r in out.values() if not r.get("cta_layers"))))
+    return out, problems, nameless, [path], note
+
+
 # Every adapter returns (counties, problems, nameless, paths_read, note):
 #   counties    {county name: record} — the pages to write.
 #   problems    anything that should fail the build, in words.
@@ -4779,6 +4947,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "fl_commissioners": fl_commissioners,
             "az_supervisors": az_supervisors,
             "ga_commissioners": ga_commissioners,
+            "nm_commissioners": nm_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,
