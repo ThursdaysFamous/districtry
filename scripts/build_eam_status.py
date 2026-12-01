@@ -3504,8 +3504,11 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("ut-senate", "ut-house"),
         "county-boundaries": answers("county"),
-        # No county governing body is named yet (the state-level launch names
-        # the legislature first, Adam's plan of 2026-11-10).
+        # Every county's commission or council is named on the County card
+        # from the county's own page (ut/scripts/build_ut_county_commissioners.py,
+        # since 2026-12-01). Grand and Salt Lake elect some members by district
+        # and 23 counties' pages do not say how some or all members are elected;
+        # none is drawn (_ut_county_maps_owed; gap ut-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The thirty-eight cities and metro townships of 25,000 or more name
@@ -5016,6 +5019,20 @@ def _me_county_maps_owed(B, records):
 # and the audit below fails the day its county-government entry gains a layer,
 # because which counties that layer draws then has to be measured. A state
 # whose entry draws some (Illinois, Iowa, Kentucky, Indiana) measures it itself.
+def _ut_county_maps_owed(B, records):
+    """Utah counties with a seat elected by district or a seat whose county's
+    page does not say who elects it, read from ut-county-commissioners.json
+    the same way as Nevada's (ut/scripts/build_ut_county_commissioners.py;
+    gap ut-commission-district-maps)."""
+    rel = "ut/data/app/ut-county-commissioners.json"
+    with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
+        boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
+                  for rec in json.load(fh).values()}
+    owed = {name for name, rec in boards.items()
+            if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
+    return {B.slug_of(name) for name in records if name in owed}
+
+
 COUNTY_MAPS_OWED = {
     "ky": _ky_county_maps_owed,
     "in": _in_county_maps_undrawn,
@@ -5029,6 +5046,7 @@ COUNTY_MAPS_OWED = {
     "me": _me_county_maps_owed,
     "mt": _mt_county_maps_owed,
     "nv": _nv_county_maps_owed,
+    "ut": _ut_county_maps_owed,
 }
 
 

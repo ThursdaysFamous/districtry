@@ -410,6 +410,9 @@ CHIP_TOPIC_BY_INSTANCE = {
     # an elected council or legislature in the four charter counties, so
     # the page names both rather than Kentucky's fiscal court.
     ("mo", "county-government.html"): "county commission",
+    # Utah's county is governed by a commission in 23 of its 29 and by a
+    # council in six.
+    ("ut", "county-government.html"): "commission or council",
 }
 
 # Where the page answers for a CITY inside the instance rather than the whole

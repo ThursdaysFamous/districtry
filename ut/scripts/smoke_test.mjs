@@ -1052,24 +1052,72 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap ut-county-officials), so the card must name the
-  //    county, say how a Utah county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COMMISSION OR COUNCIL AND SAYS WHO
+  //    ELECTS EACH SEAT. Every name is read from the shipped roster
+  //    (ut-county-commissioners.json) for the county the shipped county file
+  //    puts the point in, so the fixture moves with a rebuild; each point was
+  //    measured inside its county in that file on 2026-12-01. Salt Lake elects
+  //    three members countywide and six by district, which is not drawn; Weber
+  //    elects every seat countywide; Utah County's page does not say, and the
+  //    card must then claim neither; Grand elects five by district and two at
+  //    large; Summit's council is elected countywide and moving to districts;
+  //    Morgan's page names three districts and two at-large seats and does not
+  //    say who votes for the district seats.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("ut-county-commissioners.json");
+    const cases = [
+      { name: "the County card at the Capitol names Salt Lake's nine council members, says who elects each, and says the districts are not drawn",
+        point: POINT,
+        want: [/Council, At-Large A/, /Council, District 6/, /elected by District 1/, /elected by the whole county/,
+          /does not draw Salt Lake County's districts/, /January 2027/],
+        reject: [/does not say whether/] },
+      { name: "the County card in Ogden names Weber's commissioners, each elected by the whole county",
+        point: "41.22300,-111.97380",
+        want: [/Commissioner/, /elected by the whole county/, /elected at large by the whole county/],
+        reject: [/elected by District/, /does not say whether/] },
+      { name: "the County card in Provo says Utah County's page does not say who elects each seat, and claims neither",
+        point: "40.23380,-111.65850",
+        want: [/does not say whether the whole county or each district's own voters elect its members/, /801/],
+        reject: [/elected by the whole county/, /elected by District/] },
+      { name: "the County card in Moab names Grand's five district members and two at-large members",
+        point: "38.57330,-109.54980",
+        want: [/Commission member, District 1/, /elected by District 5/, /Commission member, At Large/,
+          /does not draw Grand County's districts/],
+        reject: [/does not say whether/] },
+      { name: "the County card in Park City names Summit's council, elected by the whole county",
+        point: "40.64610,-111.49800",
+        want: [/Council member/, /elected by the whole county/, /moves the council to districts/],
+        reject: [/elected by District/] },
+      { name: "the County card in Morgan names its district and at-large seats and claims no district's voters",
+        point: "41.03610,-111.67690",
+        want: [/Council, District 1/, /Council, At Large A/, /does not say whether the whole county or only a district's own voters/],
+        reject: [/elected by District/, /elected by the whole county/] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+      const present = c.reject.filter((re) => re.test(text));
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 && present.length === 0,
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/ut-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected county commission/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Salt Lake County/.test(text) && /did not load, so no name is shown/.test(text) && !/Council, District/.test(text),
+      `text=${text.slice(0, 160)}`);
     await context.close();
   }
 

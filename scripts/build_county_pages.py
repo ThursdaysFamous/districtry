@@ -700,6 +700,26 @@ INSTANCES = [
          adapters=("nv_commissioners",),
          index_provenance="each name from the county's own website, with the "
                           "day it was read"),
+    # UTAH NAMES TODAY'S COMMISSIONS AND COUNCILS from each county's own page
+    # (Adam's "names now" of 2026-11-30), every name proved against it. 22
+    # counties are governed by a three-member commission, Grand by a commission
+    # of seven and six by a council, so the concept is the county's
+    # government, Missouri's shape, and each page is titled for its own body.
+    # Grand and Salt Lake elect some members by district, which the app does
+    # not draw, so every page opens the County layer.
+    dict(tag="ut", state="Utah", concept="county-government",
+         index_page="county-government.html",
+         heading="%(county)s County Commission",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commission",
+         phrase="county commission or council", index_label="County governments",
+         all_label="All Utah county commissions and councils",
+         app_name="districtry Utah", app_url="https://districtry.com/ut/",
+         district_word="", member_word="Member",
+         cta_layers="county",
+         adapters=("ut_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5374,7 +5394,34 @@ NV_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
 
 
 def nv_commissioners(inst):
-    """Nevada: ONE file keyed by county GEOID, each record one county's board
+    return _council_file_bodies(
+        inst, "nv-county-commissioners.json", NV_LEDE, NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Nevada's 17 counties, every name from the county's own website "
+        "(Carson City's board is on the City card)")
+
+
+UT_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Members elected on November 3, 2026, take "
+           "office in January 2027, so some of these names change then.")
+UT_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+UT_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat and who elects it.")
+
+
+def ut_commissioners(inst):
+    """Utah: the commission or council of each of the 29 counties, in the
+    shape nv_commissioners reads, from ut/scripts/build_ut_county_commissioners.py.
+    A council's page is titled "<county> County Council", a commission's
+    "<county> County Commissioners"."""
+    return _council_file_bodies(
+        inst, "ut-county-commissioners.json", UT_LEDE, UT_STANDFIRST, UT_DESC, "page",
+        "%d of Utah's 29 counties, every name from the county's own website",
+        titles=True)
+
+
+def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
+                         titles=False):
+    """Nevada and Utah: ONE file keyed by county GEOID, each record one county's board
     of county commissioners as its own page names it, in the shared council
     shape (`name`, `body`, `how`, `read`, `readByHand`?, `wardsDrawn`?, and
     `seats` of {seat, name | unnamed, byWard, byUnknown?, email?, phone?,
@@ -5385,7 +5432,7 @@ def nv_commissioners(inst):
     ("Commissioner") share one. The page closes with the county's own sentence
     on who elects each seat, and Carson City, whose board is the City card's,
     has no record and no page."""
-    path = os.path.join(app_data(inst["tag"]), "nv-county-commissioners.json")
+    path = os.path.join(app_data(inst["tag"]), filename)
     doc = _read(path)
     out, problems, nameless = {}, [], set()
     for geoid, rec in sorted(doc.items()):
@@ -5394,8 +5441,8 @@ def nv_commissioners(inst):
         seats = rec.get("seats") or []
         date = _mn_date(rec.get("read"))
         if not name or not seats or not date:
-            problems.append("nv-county-commissioners.json %r carries no county, no seats "
-                            "or no read date" % geoid)
+            problems.append("%s %r carries no county, no seats or no read date"
+                            % (filename, geoid))
             continue
         districts = []
         for seat in seats:
@@ -5412,7 +5459,7 @@ def nv_commissioners(inst):
             else:
                 districts.append(district(label, [member] if member else []))
         if not _count_named(districts, []):
-            problems.append("nv %s County names nobody" % name)
+            problems.append("%s %s County names nobody" % (inst["tag"], name))
             nameless.add(name)
             continue
         how = "by hand in a browser " if rec.get("readByHand") else ""
@@ -5426,7 +5473,7 @@ def nv_commissioners(inst):
                 urls.append((seat["sourceUrl"], seat.get("seat") or ""))
         if len(urls) == 1:
             where = ('<a href="%s" rel="noopener" target="_blank">the county\'s own '
-                     "commissioners page</a>" % esc(urls[0][0]))
+                     "%s</a>" % (esc(urls[0][0]), page_word))
         else:
             where = ("the county's own page for each seat (%s)"
                      % ", ".join('<a href="%s" rel="noopener" target="_blank">%s</a>'
@@ -5440,15 +5487,16 @@ def nv_commissioners(inst):
         out[name] = {"districts": districts, "extras": [], "skipped": [],
                      "slug": county_slug(name), "at_large": False, "source_file": path,
                      "heading": heading,
-                     "lede": esc(NV_LEDE % {"how": how, "date": date}),
-                     "standfirst": NV_STANDFIRST, "desc": NV_DESC,
+                     "lede": esc(lede % {"how": how, "date": date}),
+                     "standfirst": standfirst, "desc": desc,
                      "disclaimer": NV_DISCLAIMER,
                      "cta_note": ("Opens the map with the county layer on, whose card "
                                   "lists this board from the same file."),
                      "source_html": source_html, "closing": [c for c in closing if c]}
-    note = ("%d of Nevada's 17 counties, every name from the county's own website "
-            "(Carson City's board is on the City card)" % len(out))
-    return out, problems, nameless, [path], note
+        if titles:
+            out[name]["page_title"] = "%s County %s" % (
+                name, "Council" if "Council" in body else "Commissioners")
+    return out, problems, nameless, [path], note_fmt % len(out)
 
 
 # Every adapter returns (counties, problems, nameless, paths_read, note):
@@ -5486,6 +5534,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "me_commissioners": me_commissioners,
             "mt_commissioners": mt_commissioners,
             "nv_commissioners": nv_commissioners,
+            "ut_commissioners": ut_commissioners,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

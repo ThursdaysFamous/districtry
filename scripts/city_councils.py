@@ -694,8 +694,9 @@ def page_text(body):
 
 
 QUOTES = {"‘": "'", "’": "'", "ʼ": "'", "`": "'"}
-# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29).
-PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|]")
+# A pipe separates words: Wichita Falls's page prints "MIKE BATTAGLINO| DISTRICT 4" (2026-11-29),
+# and so does a bullet: Grand County, Utah's page prints "•Mike McCurdy" (2026-12-01).
+PUNCT_RE = re.compile(r"[.,;:()\[\]\"“”«»|•]")
 DASH_RE = re.compile(r"[‐-―−]")
 # A dash with a space beside it separates words, where a hyphen inside a name
 # has letters on both sides: Longview's page prints "District 1 -Derrick Conley".
