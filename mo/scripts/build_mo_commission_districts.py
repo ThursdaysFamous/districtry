@@ -67,8 +67,9 @@ splits by the city's ward precincts, drawn the same way. And Johnson's
 Elections Office e-mailed, the same day, a scanned map whose line runs the
 same way through Warrensburg township, drawn from its 2020 precincts. And
 Stoddard's clerk's office listed, the same day, the whole townships in each
-district.
-Those 46 are SOURCES below. The other 68 counties and the City of St. Louis are not
+district. And Newton's clerk listed, the same day, the voting precincts in
+each district, drawn from the Census Bureau's 2020 voting districts alone.
+Those 47 are SOURCES below. The other 67 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -401,6 +402,33 @@ SOURCES = {
     "207": {"townships": {
                 "First District": ["Castor", "Duck Creek", "New Lisbon", "Pike", "Richland"],
                 "Second District": ["Elk", "Liberty"]},
+            "listed": "2026-12-01"},
+    # Newton's county clerk (Tami Owens) answered the follow-up letter on
+    # 2026-12-01 with a one-page list headed COMMISSION (kept out of this
+    # repository as the county's own record; SHA-256 505e886f45e54399f452f7
+    # 921a669a2e2c6b50ce17793382e385f39c57cdf2ed) and wrote that maps "will
+    # come from the Assessor's Office". The list puts 12 precincts under
+    # District #1 and 11 under District #2, and they are the Census Bureau's
+    # 23 voting districts of 2020 for the county, name for name (the list
+    # prints "E. Neosho", "W. Neosho" and "Neosho #3" where the Census prints
+    # East Neosho, West Neosho and Neosho No. 3). Newton's townships do not
+    # govern and their lines do not follow the precincts, so the districts
+    # are drawn from the precincts alone. Each district is one piece. The
+    # roster prints First and Second District.
+    # A handwritten note on the page reads "Crowder District / #2 - everything
+    # except / #1 - Stella, Fairview". It is NOT drawn, and what it means is
+    # not settled: Crowder precinct touches District #1 nowhere (its only
+    # border with a District #1 precinct, Granby, is a single corner), and
+    # Stella and Fairview are typed under District #2. So Crowder is drawn
+    # whole in the Second District, as typed, until the clerk says what the
+    # note means.
+    "145": {"precincts": {
+                "First District": ["Diamond", "Granby", "Hornet", "Newtonia", "Reding",
+                                   "Ritchey", "Staples East", "Staples West", "Staples #21",
+                                   "Staples #27", "Thurman", "Wentworth"],
+                "Second District": ["Crowder", "East Neosho", "Fairview", "Neosho #1",
+                                    "Neosho #2", "Neosho No. 3", "Neosho #4", "Seneca",
+                                    "Stella", "West Neosho", "Westview"]},
             "listed": "2026-12-01"},
     # Wayne's clerk's office answered on 2026-10-26 with a map of the county's
     # ten townships (a 2014 Mapping Solutions plat page, kept out of this
@@ -764,7 +792,9 @@ def fetch_split_township(c3, township, shape_, seats):
     voting district inside the township, and together they must cover it.
     A precinct may reach past the township (Sedalia's ward precincts reach
     into four neighbouring townships); that part is cut off here, and the
-    neighbouring township is drawn whole in the district SOURCES names."""
+    neighbouring township is drawn whole in the district SOURCES names.
+    A county listed precinct by precinct (Newton) passes the whole county as
+    the township."""
     from shapely.ops import unary_union  # noqa: PLC0415
     data = _get(VTD2020, {
         "where": "STATE='%s' AND COUNTY='%s'" % (STATE, c3),
@@ -982,6 +1012,12 @@ def build_county(c3, spec, county_feature, roster, today):
     if "townships" in spec:
         got = fetch_townships(c3, spec)
         spec = dict(spec, names={seat: seat for seat in spec["townships"]})
+    elif "precincts" in spec:
+        # a whole county listed precinct by precinct: one "township" the size of the county
+        parts = fetch_split_township(c3, name, shape(county_feature["geometry"]).buffer(0),
+                                     spec["precincts"])
+        got = sorted(parts.items())
+        spec = dict(spec, names={seat: seat for seat in parts})
     elif "traced" in spec or "posted" in spec or "blocks" in spec:
         got = fetch_traced(c3, spec)
         spec = dict(spec, names={seat: seat for seat, _ in got})
@@ -1084,6 +1120,8 @@ def build_county(c3, spec, county_feature, roster, today):
             feats[-1]["properties"]["cityDistrict"] = spec["inside"]
         if spec.get("precincts"):
             feats[-1]["properties"]["byPrecinct"] = True
+            if "townships" not in spec:
+                feats[-1]["properties"]["precinctsOnly"] = True
         if spec.get("listed"):
             feats[-1]["properties"]["listedOn"] = spec["listed"]
             if spec.get("blocks"):
@@ -1272,6 +1310,8 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: byStreet %r" % (where, p.get("byStreet")))
         if bool(p.get("byPrecinct")) != ("precincts" in spec):
             problems.append("%s: byPrecinct %r" % (where, p.get("byPrecinct")))
+        if bool(p.get("precinctsOnly")) != ("precincts" in spec and "townships" not in spec):
+            problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:
             t = read_traced(spec)
             listed = [g for gs in t["blocks"].values() for g in gs]

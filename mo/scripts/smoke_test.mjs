@@ -164,6 +164,11 @@ const JOHNSON_POINT = "38.72367,-93.76878";
 // TIGERweb names Liberty township, county 207, there (control: the State
 // Capitol answers Jefferson township, Cole).
 const STODDARD_POINT = "36.71514,-89.99059";
+// The pole of inaccessibility of Newton's Second District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names the 2020 West
+// Neosho voting district, county 145, there, which the clerk's list puts in
+// District #2 (control: the State Capitol answers JC-Ward 2 Precinct 1, Cole).
+const NEWTON_POINT = "36.85547,-94.41457";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -1316,7 +1321,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);
@@ -1353,6 +1358,10 @@ try {
             ? text.includes(`${p.county}'s own map at SEMO GIS`) &&
               (p.pointedOn ? text.includes(`clerk pointed this app to that map on ${longDate(p.pointedOn)}`)
                 : !text.includes("clerk pointed this app"))
+          : p.source === "listed" && p.precinctsOnly
+            ? text.includes(`county clerk listed them, precinct by precinct on ${longDate(p.listedOn)}`) &&
+              text.includes("2020 lines of the precincts the list puts in it") &&
+              text.includes("2020 and may be older than the county's own") && !text.includes("township")
           : p.source === "listed" && p.byStreet
             ? text.includes(`county clerk listed them, precinct by precinct on ${longDate(p.listedOn)}`) &&
               text.includes("on each side of the streets the clerk named") &&
@@ -1368,7 +1377,7 @@ try {
         at.length === 1 && !!drawn[p.countyfips] && !info.error && !!mine.name && !!pres.name &&
           text.includes(p.seat) && text.includes(mine.name) && text.includes(pres.name) &&
           whereOk && (p.source === "sent" || p.source === "traced" || p.source === "listed" || (p.source === "townships" && p.sentOn) || text.includes(`read on ${longDate(p.read)}`)) &&
-          (p.byStreet ? !/has not checked this line/.test(text)
+          (p.byStreet || p.precinctsOnly ? !/has not checked this line/.test(text)
             : /has not checked this line against the precinct records/.test(text)) &&
           /Where these names come from/.test(text),
         `districts here=${at.length} ${text.slice(0, 140)}`);

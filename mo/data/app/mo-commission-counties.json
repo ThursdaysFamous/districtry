@@ -340,6 +340,17 @@
   "spreadPct": 29.5,
   "unplaced2020": 0
  },
+ "29145": {
+  "county": "Newton County",
+  "people2020": {
+   "First District": 28309,
+   "Second District": 30339
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 6.9,
+  "unplaced2020": 0
+ },
  "29157": {
   "county": "Perry County",
   "people2020": {
