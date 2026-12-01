@@ -76,7 +76,9 @@ the same way and marked approximate. And Caldwell's clerk e-mailed, on
 TIGER's townships; and Lafayette's clerk pointed, on 2026-11-30, to the
 Commissioner District layer of its own map viewer. And Pemiscot's clerk
 listed, on 2026-12-01, the precincts in each district, drawn like Newton's.
-Those 51 are SOURCES below. The other 63 counties and the City of St. Louis are not
+And Callaway's clerk forwarded, the same day, a shapefile of each district
+from the county's GIS Specialist.
+Those 52 are SOURCES below. The other 62 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -478,6 +480,30 @@ SOURCES = {
                 "Second District": ["Caruthersville", "Cooter", "Cottonwood", "Holland",
                                     "McCarty", "Steele 1,2,Rural", "Tyler", "Virginia"]},
             "listed": "2026-12-01"},
+    # Callaway's county clerk (Ronda Miller) forwarded, on 2026-12-01, two
+    # shapefiles from the county's GIS Specialist, one per district, exported
+    # that day from the county's Commissioner District layer and named EASTERN
+    # DISTRICT and WESTERN DISTRICT. Each file's one record carries only the
+    # county's own fields (its name, 2020 people and area), so the file's name
+    # is the district's. The roster prints Eastern and Western District. The
+    # .shp, .shx, .dbf and .prj are kept as sent, renamed eastern.* and
+    # western.*, and held to their SHA-256 below.
+    "027": {"files": {"Eastern District": "callaway-commission-districts/eastern",
+                      "Western District": "callaway-commission-districts/western"},
+            "sha256": {
+                "Eastern District": {
+                    "shp": "b8323e03ce2a96ee0b7e4d0e3ad42adb7100d773343c87a0ebec72d10339af34",
+                    "shx": "df0d860118045cbaa1c53524a906db0406a65086e9e55d60a40ab3e1286af242",
+                    "dbf": "7d7ee666f47503a80781da54d22c8849254cbdbc7a83a17f6e02d359b645d63d",
+                    "prj": "2cb3df10960dd1fbed52369195c67be1af9b6a09d0764cc47f1a1930e4f7a52d"},
+                "Western District": {
+                    "shp": "103bd2f00cdeed7fe5e844ba3046912a1ad2f1efee3117529a96f7c065101301",
+                    "shx": "1a9e988beff3505f35f46a8deb88eb990ee4f58706dc6e2aa3300c02aab9cb7f",
+                    "dbf": "2a642c7da37d7a677391cbcb4ef0fc13cab613b5e1db0c69c737a6198a7a82ac",
+                    "prj": "2cb3df10960dd1fbed52369195c67be1af9b6a09d0764cc47f1a1930e4f7a52d"}},
+            "names": {"Eastern District": "Eastern District",
+                      "Western District": "Western District"},
+            "sent": "2026-12-01"},
     "059": {"precincts": {
                 "Northern District": ["Benton North", "Grant", "Jasper", "Lincoln", "Miller",
                                       "Sherman"],
@@ -964,7 +990,7 @@ def _source_kind(spec):
             else "arcgis" if "arcgis" in spec
             else "listed" if "listed" in spec
             else "townships" if "townships" in spec
-            else "sent" if "file" in spec else "viewer")
+            else "sent" if "file" in spec or "files" in spec else "viewer")
 
 
 def _dbf_rows(raw):
@@ -1029,7 +1055,13 @@ def _raw_file(spec, ext):
 
 
 def read_sent(spec):
-    """A shapefile a county sent, kept under data/source/raw/."""
+    """A shapefile a county sent, kept under data/source/raw/; or, under
+    "files", one shapefile per district, named for the district it draws."""
+    if "files" in spec:
+        from shapely.ops import unary_union  # noqa: PLC0415
+        return [(seat, unary_union([g for _, g in read_sent(
+                    {"file": stem, "sha256": spec["sha256"][seat], "field": None})]).buffer(0))
+                for seat, stem in sorted(spec["files"].items())]
     from pyproj import Transformer  # noqa: PLC0415
     t = Transformer.from_crs(_raw_file(spec, "prj").decode("latin-1"), "EPSG:4326",
                              always_xy=True)
@@ -1094,7 +1126,7 @@ def build_county(c3, spec, county_feature, roster, today):
         got = fetch_city(spec, shape(county_feature["geometry"]).buffer(0))
         spec = dict(spec, names={seat: seat for seat, _ in got})
     else:
-        got = (fetch_zip(spec) if "zip" in spec else read_sent(spec) if "file" in spec
+        got = (fetch_zip(spec) if "zip" in spec else read_sent(spec) if "file" in spec or "files" in spec
                else fetch_arcgis(spec) if "arcgis" in spec else fetch_viewer(spec))
     if len(got) != 2:
         raise RuntimeError("%s: the source answers %d districts, not 2" % (name, len(got)))

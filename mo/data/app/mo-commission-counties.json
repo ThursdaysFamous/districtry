@@ -65,6 +65,17 @@
   "spreadPct": 17.7,
   "unplaced2020": 0
  },
+ "29027": {
+  "county": "Callaway County",
+  "people2020": {
+   "Eastern District": 20872,
+   "Western District": 23411
+  },
+  "read": "2026-12-01",
+  "source": "sent",
+  "spreadPct": 11.5,
+  "unplaced2020": 0
+ },
  "29029": {
   "county": "Camden County",
   "people2020": {
