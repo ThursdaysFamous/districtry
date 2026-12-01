@@ -5301,12 +5301,12 @@ def mt_commissioners(inst):
             if seat.get("party"):
                 member["party"] = seat["party"]
             label = seat.get("seat") or "Board seat"
-            same = [d for d in districts if d["label"] in (label, label + "s")]
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
             if same:
                 # results that name no lasting district give every seat one
                 # label; one section holds them, so no anchor or @id repeats
                 same[0]["members"].append(member)
-                same[0]["label"] = label + "s"
+                same[0]["label"] = _seats_label(label)
             else:
                 districts.append(district(label, [member]))
         if not _count_named(districts, []):
@@ -5419,6 +5419,12 @@ def ut_commissioners(inst):
         titles=True)
 
 
+def _seats_label(label):
+    """The heading over two or more seats that share one label: "Commissioners",
+    but "At Large" stays as it is (Utah's Grand and Colorado's Weld each have two)."""
+    return label if label.lower().replace("-", " ").startswith("at large") else label + "s"
+
+
 def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
                          titles=False):
     """Nevada and Utah: ONE file keyed by county GEOID, each record one county's board
@@ -5452,10 +5458,10 @@ def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note
                 for key in ("email", "phone", "phonesExtra"):
                     if seat.get(key):
                         member[key] = seat[key]
-            same = [d for d in districts if d["label"] in (label, label + "s")]
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
             if same and member:
                 same[0]["members"].append(member)
-                same[0]["label"] = label + "s"
+                same[0]["label"] = _seats_label(label)
             else:
                 districts.append(district(label, [member] if member else []))
         if not _count_named(districts, []):
