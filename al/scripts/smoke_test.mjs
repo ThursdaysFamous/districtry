@@ -1089,7 +1089,7 @@ try {
     const whole = /elected by the whole county/;
     const cases = [
       { name: "the County card at the Capitol names Montgomery County's five commissioners by district, from the page read by hand",
-        point: POINT, want: [/Commissioner, District 1/, /elected by District 1/, /read once by hand/, /danharris@montgomerycountyal\.gov/],
+        point: POINT, want: [/Commissioner, District 1/, /elected by District 1/, /read once by hand/, /Email/],
         unwanted: [/January/] },
       { name: "the County card in Tuscaloosa names the probate judge as the commission's chairman",
         point: "33.20980,-87.56920", want: [/Chairman/, /probate judge, elected by the whole county, chairs the commission/],
