@@ -1070,24 +1070,68 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap al-county-officials), so the card must name the
-  //    county, say how an Alabama county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COMMISSION AND WHO ELECTS EACH
+  //    SEAT, AS THE STATE'S RESULTS MEASURED IT. Every name is read from the
+  //    shipped roster (al-county-commissioners.json) for the county the
+  //    shipped county file puts the point in, so the fixture moves with a
+  //    rebuild; each point was measured inside its county in that file on
+  //    2026-12-01 (shapely: the Capitol about 3.5 km from Montgomery County's
+  //    edge, the others 6 km or more). Montgomery's page was read once by
+  //    hand; Tuscaloosa's probate judge chairs its commission; Lauderdale's
+  //    names come only from the Secretary of State's results, so its card
+  //    says a later appointee would not show; Chilton elects all seven
+  //    commissioners in one countywide race; Houston's page did not yet name
+  //    two 2026 winners. Alabama's winners took office on 11 November 2026,
+  //    so no card says January.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("al-county-commissioners.json");
+    const whole = /elected by the whole county/;
+    const cases = [
+      { name: "the County card at the Capitol names Montgomery County's five commissioners by district, from the page read by hand",
+        point: POINT, want: [/Commissioner, District 1/, /elected by District 1/, /read once by hand/, /Email/],
+        unwanted: [/January/] },
+      { name: "the County card in Tuscaloosa names the probate judge as the commission's chairman",
+        point: "33.20980,-87.56920", want: [/Chairman/, /probate judge, elected by the whole county, chairs the commission/],
+        unwanted: [/January/] },
+      { name: "the County card north of Florence names Lauderdale's commissioners from the state's results and says an appointee would not show",
+        point: "34.88000,-87.65000", want: [/Commissioner, District 1, Place 2/, /could not read a website of Lauderdale County's own/, /appointment since its last election would not show/],
+        unwanted: [/Lauderdale County's own website or clerk/] },
+      { name: "the County card in Clanton names Chilton's seven commissioners, all elected by the whole county",
+        point: "32.83870,-86.62940", want: [whole], unwanted: [/elected by District/], seven: true },
+      { name: "the County card in Dothan names Houston's two 2026 winners from the state's results and says why",
+        point: "31.22320,-85.39050", want: [/Chairman/, /in office since November 11/, /Letetia Daniels Jackson/],
+        unwanted: [/January/] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const flat = plain(text);
+      const missing = c.want.filter((re) => !re.test(flat)).concat(names.filter((n) => !text.includes(n)));
+      const present = c.unwanted.filter((re) => re.test(flat));
+      const shape = c.seven ? names.length === 7 : names.length > 0;
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && shape && missing.length === 0 && present.length === 0,
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const TUSCALOOSA_POINT = "33.20980,-87.56920";
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${TUSCALOOSA_POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/al-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected county commission/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    const tusc = roster[String((propsAt(counties, TUSCALOOSA_POINT)[0] || {}).GEOID)] || { seats: [] };
+    const leaked = tusc.seats.filter((s) => s.name && text.includes(s.name));
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Tuscaloosa County/.test(text) && /did not load, so no name is shown/.test(text) && tusc.seats.length > 0 && leaked.length === 0,
+      `leaked=${leaked.map((s) => s.name)} text=${text.slice(0, 160)}`);
     await context.close();
   }
 

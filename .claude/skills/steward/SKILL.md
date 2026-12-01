@@ -385,6 +385,9 @@ python3 mo/scripts/build_mo_county_officials.py --check         # Missouri's cou
 python3 mo/scripts/build_mo_commission_districts.py --check     # Missouri's commission districts: two per drawn county, the roster's seats, each pair the county's whole area, and the County layer agreeing at 2,000 points
 python3 nm/scripts/build_nm_county_commissioners.py --check     # New Mexico's county boards against the saved 2022 and 2024 results they were read from, with the 2026 results marking the seats that change on 1 January 2027
 python3 nm/scripts/build_nm_commission_districts.py --check     # New Mexico's commission districts against their record: 101 in 23 counties, every county's districts once, and the card's wording
+python3 id/scripts/build_id_county_commissioners.py --check     # Idaho's county boards against the saved 2022 and 2024 results they were read from, with each county's 2026 results marking the seats that change in January 2027
+python3 me/scripts/build_me_county_commissioners.py --check     # Maine's county boards against the saved 2022 and 2024 tabulations and four appointees, with the 2026 tabulation equal to the state's cycle list marking the seats that change on 1 January 2027
+python3 mt/scripts/build_mt_county_commissioners.py --check     # Montana's county boards against the saved 2020, 2022 and 2024 results pages, with the 2026 pages marking the seats that change on 1 January 2027 and how each county elects
 python3 ga/scripts/check_ga_county_maps.py --check           # Georgia's county map check: every map's verdict follows from its districts, every district's from its contests (the record alone, offline)
 python3 ga/scripts/build_ga_county_officials.py --check       # Georgia's county commissioners and school board members as shipped: one record per county, every name the winner of its seat's newest contest in office that day, every winner not yet in office dated after it, and the floors
 python3 ga/scripts/build_ga_superior_courts.py --check        # Georgia's judicial circuits: whole counties, every county in exactly one, each placed by its recorded court contests, and every judge and district attorney the winner of an election in office that day (offline)
@@ -400,6 +403,11 @@ python3 pa/scripts/build_pa_county_commissioners.py --check     # Pennsylvania's
 python3 fl/scripts/build_fl_county_commissioners.py --check     # the same for Florida
 python3 az/scripts/build_az_county_supervisors.py --check       # the same for Arizona's supervisors
 python3 ak/scripts/build_ak_borough_officials.py --check        # Alaska's Borough card mayor and assembly: every borough the layer draws, every hand-read name in its kept excerpt
+python3 nv/scripts/build_nv_county_commissioners.py --check     # Nevada's 16 county boards on the County card against each county's own page, Esmeralda's in its kept excerpt
+python3 ut/scripts/build_ut_county_commissioners.py --check     # Utah's 29 county commissions and councils on the County card against each county's own page
+python3 wy/scripts/build_wy_county_commissioners.py --check     # Wyoming's 23 county boards on the County card against each county's own page, Crook's and Natrona's in their kept excerpts
+python3 co/scripts/build_co_county_commissioners.py --check     # Colorado's 62 county boards on the County card against each county's own page, 26 in their kept excerpts and Cheyenne's in the state's directory
+python3 al/scripts/build_al_county_commissioners.py --check     # Alabama's 67 county commissions on the County card against each county's own page (4 in their kept excerpts) and the Secretary of State's results kept as text
 python3 pa/scripts/build_pa_municipal_officials.py --check      # Pennsylvania's municipal officials on the City, Borough or Township card: the file's shape, floors and name rules
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed

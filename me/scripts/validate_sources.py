@@ -186,6 +186,12 @@ PROVENANCE = [
         "source_url": "https://services5.arcgis.com/Cxl8RQ4PEBjdRbtW/arcgis/rest/services/Voting/FeatureServer/177",
         "note": "Westbrook's 5 wards from the City of Westbrook's own ArcGIS Online account, pre-built by the same builder into the same file.",
     },
+    {
+        "layer": "county",
+        "app_file": "me-county-commissioners.json",
+        "source_url": "https://www.maine.gov/sos/elections-voting/election-results-data/election-results-2024",
+        "note": "Every county's board of county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's county commissioner tabulations (one spreadsheet per election, linked from each year's results page), with the 2026 tabulation marking the seats that change on 1 January 2027 and four appointees named from the Governor's notices of appointment or the county's own page, read by me/scripts/build_me_county_commissioners.py (row in me/WATCH.md for January 2027 and after each general election).",
+    },
 ]
 
 # Maine's envelope, as index.html writes it for the ZIP layer

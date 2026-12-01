@@ -1,0 +1,148 @@
+Extracted once by this project's own reader on 2026-12-01 from the Alabama Secretary of State's precinct results for the general election of 3 November 2026, the zip on this line:
+https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip
+Every county commission and probate judge contest in its 67 county files, each candidate with the votes the file gives (over and under votes left out), the votes cast in the county's Governor race, and how many of the county's precincts that race and the contest carried votes on.
+
+Baldwin County | MEMBER, BALDWIN COUNTY COMMISSION, DISTRICT NO. 1 | Richard Cox (REP) 64781; Write-In (NON) 1147 | 65928 votes; Governor 86023; on 65 of 65 precincts
+Baldwin County | MEMBER, BALDWIN COUNTY COMMISSION, DISTRICT NO. 2 | Angelo Fermo (REP) 64686; Write-In (NON) 1152 | 65838 votes; Governor 86023; on 65 of 65 precincts
+Baldwin County | MEMBER, BALDWIN COUNTY COMMISSION, DISTRICT NO. 3 | Billie Jo Underwood (REP) 64736; Write-In (NON) 1245 | 65981 votes; Governor 86023; on 65 of 65 precincts
+Baldwin County | MEMBER, BALDWIN COUNTY COMMISSION, DISTRICT NO. 4 | John "Tater" Harris (REP) 64553; Write-In (NON) 1281 | 65834 votes; Governor 86023; on 65 of 65 precincts
+Bibb County | MEMBER, BIBB COUNTY COMMISSION, DISTRICT NO. 2 | Gary Uber (REP) 1166; Write-In (NON) 17 | 1183 votes; Governor 6179; on 3 of 10 precincts
+Bibb County | MEMBER, BIBB COUNTY COMMISSION, DISTRICT NO. 4 | Ty Corbell (REP) 1097; Write-In (NON) 16 | 1113 votes; Governor 6179; on 4 of 10 precincts
+Blount County | MEMBER, BLOUNT COUNTY COMMISSION, DISTRICT NO. 1 | Allen Armstrong (REP) 4858; Write-In (NON) 69 | 4927 votes; Governor 17874; on 8 of 26 precincts
+Blount County | MEMBER, BLOUNT COUNTY COMMISSION, DISTRICT NO. 3 | Chase Moore (REP) 3302; Write-In (NON) 87 | 3389 votes; Governor 17874; on 8 of 26 precincts
+Bullock County | MEMBER, BULLOCK COUNTY COMMISSION, DISTRICT NO. 2 | Curtis E. Pritchett (DEM) 2665; Sean "Sg" Gallagher (IND) 793; Write-In (NON) 2 | 3460 votes; Governor 3672; on 10 of 10 precincts
+Bullock County | MEMBER, BULLOCK COUNTY COMMISSION, DISTRICT NO. 4 | Solomon Marlow, Jr. (DEM) 2994; Write-In (NON) 25 | 3019 votes; Governor 3672; on 10 of 10 precincts
+Butler County | MEMBER, BUTLER COUNTY COMMISSION, DISTRICT NO. 2 | Dexter Davidson (DEM) 779; Daniel Autrey (REP) 650; Write-In (NON) 3 | 1432 votes; Governor 6764; on 5 of 23 precincts
+Butler County | MEMBER, BUTLER COUNTY COMMISSION, DISTRICT NO. 3 | Rebecca Manning Butts (REP) 890; Write-In (NON) 21 | 911 votes; Governor 6764; on 4 of 23 precincts
+Calhoun County | MEMBER, CALHOUN COUNTY COMMISSION, DISTRICT NO. 1 | Fred Wilson (DEM) 3558; Jackson Hodges (REP) 1446; Write-In (NON) 8 | 5012 votes; Governor 32597; on 11 of 44 precincts
+Calhoun County | MEMBER, CALHOUN COUNTY COMMISSION, DISTRICT NO. 2 | Danny Shears (REP) 5762; Write-In (NON) 143 | 5905 votes; Governor 32597; on 13 of 44 precincts
+Calhoun County | MEMBER, CALHOUN COUNTY COMMISSION, DISTRICT NO. 3 | Michael R. Webb (REP) 4677; Write-In (NON) 108 | 4785 votes; Governor 32597; on 10 of 44 precincts
+Calhoun County | MEMBER, CALHOUN COUNTY COMMISSION, DISTRICT NO. 4 | Tobi Burt (REP) 5257; Write-In (NON) 163 | 5420 votes; Governor 32597; on 9 of 44 precincts
+Calhoun County | MEMBER, CALHOUN COUNTY COMMISSION, DISTRICT NO. 5 | Lee Patterson (REP) 4208; Write-In (NON) 173 | 4381 votes; Governor 32597; on 11 of 44 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 3 | John Benefield (REP) 1479; Write-In (NON) 219 | 1698 votes; Governor 10372; on 13 of 18 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 5 | Sara Crutchfield (REP) 1032; Sandra Calloway Crim (DEM) 550; Write-In (NON) 5 | 1587 votes; Governor 10372; on 4 of 18 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 6 | Debra Riley (REP) 883; Write-In (NON) 52 | 935 votes; Governor 10372; on 2 of 18 precincts
+Cherokee County | MEMBER, CHEROKEE COUNTY COMMISSION, DISTRICT NO. 2 | Roger Nichols (REP) 7071; Write-In (NON) 87 | 7158 votes; Governor 8550; on 25 of 25 precincts
+Cherokee County | MEMBER, CHEROKEE COUNTY COMMISSION, DISTRICT NO. 4 | Carlton "Bubba" Teague (REP) 7105; Write-In (NON) 64 | 7169 votes; Governor 8550; on 25 of 25 precincts
+Choctaw County | MEMBER, CHOCTAW COUNTY COMMISSION, DISTRICT NO. 2 | Victor B. Jackson, Sr. (DEM) 735; Stacy S. Smith (IND) 398; Write-In (NON) 10 | 1143 votes; Governor 5395; on 10 of 34 precincts
+Choctaw County | MEMBER, CHOCTAW COUNTY COMMISSION, DISTRICT NO. 4 | Johnathan Mayfield (REP) 962; Write-In (NON) 30 | 992 votes; Governor 5395; on 17 of 34 precincts
+Clarke County | MEMBER, CLARKE COUNTY COMMISSION, DISTRICT NO. 1 | Abbey Walker Haag (REP) 1311; Write-In (NON) 19 | 1330 votes; Governor 9539; on 9 of 31 precincts
+Clarke County | MEMBER, CLARKE COUNTY COMMISSION, DISTRICT NO. 3 | Barry Chancey (REP) 1269; Write-In (NON) 26 | 1295 votes; Governor 9539; on 7 of 31 precincts
+Cleburne County | MEMBER, CLEBURNE COUNTY COMMISSION, DISTRICT NO. 2 | Emmett Owen (REP) 917; Write-In (NON) 9 | 926 votes; Governor 4461; on 2 of 16 precincts
+Cleburne County | MEMBER, CLEBURNE COUNTY COMMISSION, DISTRICT NO. 3 | Mike Pollard (REP) 1057; Write-In (NON) 7 | 1064 votes; Governor 4461; on 3 of 16 precincts
+Coosa County | MEMBER, COOSA COUNTY COMMISSION, DISTRICT NO. 1 | John R. Forbus Jr. (REP) 460; Write-In (NON) 16 | 476 votes; Governor 3827; on 6 of 13 precincts
+Coosa County | MEMBER, COOSA COUNTY COMMISSION, DISTRICT NO. 2 | Bertha Kelly McElrath (DEM) 465; Write-In (NON) 10 | 475 votes; Governor 3827; on 4 of 13 precincts
+Coosa County | MEMBER, COOSA COUNTY COMMISSION, DISTRICT NO. 3 | Brandon Davis (DEM) 516; Write-In (NON) 8 | 524 votes; Governor 3827; on 5 of 13 precincts
+Coosa County | MEMBER, COOSA COUNTY COMMISSION, DISTRICT NO. 4 | Matthew Reams (REP) 792; Write-In (NON) 5 | 797 votes; Governor 3827; on 5 of 13 precincts
+Coosa County | MEMBER, COOSA COUNTY COMMISSION, DISTRICT NO. 5 | Dillon Adams (REP) 733; Write-In (NON) 6 | 739 votes; Governor 3827; on 4 of 13 precincts
+Crenshaw County | MEMBER, CRENSHAW COUNTY COMMISSION, DISTRICT NO. 1 | Ricky McElwain (REP) 809; Write-In (NON) 8 | 817 votes; Governor 4737; on 6 of 17 precincts
+Crenshaw County | MEMBER, CRENSHAW COUNTY COMMISSION, DISTRICT NO. 2 | Bo Mount (REP) 863; Write-In (NON) 12 | 875 votes; Governor 4737; on 5 of 17 precincts
+Crenshaw County | MEMBER, CRENSHAW COUNTY COMMISSION, DISTRICT NO. 3 | Merrill Sport (REP) 666; Write-In (NON) 16 | 682 votes; Governor 4737; on 3 of 17 precincts
+Crenshaw County | MEMBER, CRENSHAW COUNTY COMMISSION, DISTRICT NO. 4 | Stallion Sasser (REP) 709; Write-In (NON) 12 | 721 votes; Governor 4737; on 4 of 17 precincts
+Crenshaw County | MEMBER, CRENSHAW COUNTY COMMISSION, DISTRICT NO. 5 | Charlie Sankey Jr. (DEM) 704; Write-In (NON) 25 | 729 votes; Governor 4737; on 4 of 17 precincts
+Cullman County | MEMBER, CULLMAN COUNTY COMM., ASSOC. COMMISSIONER DIST 1 | Kenneth Walker (REP) 23385; Write-In (NON) 213 | 23598 votes; Governor 27205; on 51 of 51 precincts
+Cullman County | MEMBER, CULLMAN COUNTY COMM., ASSOC. COMMISSIONER DIST 2 | Richard Barnett (REP) 23338; Write-In (NON) 204 | 23542 votes; Governor 27205; on 51 of 51 precincts
+Dale County | MEMBER, DALE COUNTY COMMISSION, DISTRICT NO. 1 | Chris Carroll (REP) 2089; Write-In (NON) 54 | 2143 votes; Governor 13665; on 6 of 20 precincts
+Dale County | MEMBER, DALE COUNTY COMMISSION, DISTRICT NO. 3 | Adam Enfinger (REP) 2889; Write-In (NON) 76 | 2965 votes; Governor 13665; on 10 of 20 precincts
+DeKalb County | PRESIDENT, DEKALB COUNTY COMMISSION | Ron Saferite (REP) 15273; Write-In (NON) 244 | 15517 votes; Governor 19124; on 42 of 42 precincts
+DeKalb County | MEMBER, DEKALB COUNTY COMMISSION, DISTRICT NO. 3 | David Bowen (REP) 3304; Write-In (NON) 72 | 3376 votes; Governor 19124; on 14 of 42 precincts
+DeKalb County | MEMBER, DEKALB COUNTY COMMISSION, DISTRICT NO. 4 | Lester Black (REP) 4462; Write-In (NON) 65 | 4527 votes; Governor 19124; on 11 of 42 precincts
+Escambia County | MEMBER, ESCAMBIA COUNTY COMMISSION, DISTRICT NO. 1 | Steven Dickey (REP) 1236; Write-In (NON) 21 | 1257 votes; Governor 9737; on 4 of 31 precincts
+Escambia County | MEMBER, ESCAMBIA COUNTY COMMISSION, DISTRICT NO. 3 | Billy Blair (REP) 1934; Write-In (NON) 18 | 1952 votes; Governor 9737; on 14 of 31 precincts
+Escambia County | MEMBER, ESCAMBIA COUNTY COMMISSION, DISTRICT NO. 5 | Karean L. Reynolds (DEM) 1043; Write-In (NON) 19 | 1062 votes; Governor 9737; on 7 of 31 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 1 | Mike Powell (REP) 5267; Write-In (NON) 73 | 5340 votes; Governor 31100; on 6 of 21 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 4 | Tim F. Ramsey (REP) 3606; Johnny Cook (IND) 1268; Write-In (NON) 17 | 4891 votes; Governor 31100; on 7 of 21 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 5 | Jeffery Washington (DEM) 3422; Write-In (NON) 76 | 3498 votes; Governor 31100; on 10 of 21 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 6 | Write-In (NON) 1768 | 1768 votes; Governor 31100; on 9 of 21 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 1 | Brad Cox (REP) 1004; Write-In (NON) 11 | 1015 votes; Governor 5947; on 7 of 26 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 3 | David Hubbert (REP) 812; Write-In (NON) 14 | 826 votes; Governor 5947; on 9 of 26 precincts
+Franklin County | MEMBER, FRANKLIN COUNTY COMMISSION, DISTRICT NO. 1 | Curtis Baker (REP) 6300; Write-In (NON) 116 | 6416 votes; Governor 8003; on 25 of 25 precincts
+Geneva County | MEMBER, GENEVA COUNTY COMMISSION, DISTRICT NO. 1 | Bryan Hatton (REP) 2099; Write-In (NON) 25 | 2124 votes; Governor 9015; on 6 of 23 precincts
+Geneva County | MEMBER, GENEVA COUNTY COMMISSION, DISTRICT NO. 3 | Bart Wilks (REP) 1799; Write-In (NON) 30 | 1829 votes; Governor 9015; on 7 of 23 precincts
+Greene County | MEMBER, GREENE COUNTY COMMISSION, DISTRICT NO. 1 | Garria Spencer (DEM) 542; Write-In (NON) 11 | 553 votes; Governor 3599; on 6 of 16 precincts
+Greene County | MEMBER, GREENE COUNTY COMMISSION, DISTRICT NO. 2 | Tennyson Smith (DEM) 563; Write-In (NON) 2 | 565 votes; Governor 3599; on 3 of 16 precincts
+Greene County | MEMBER, GREENE COUNTY COMMISSION, DISTRICT NO. 3 | Jacqueline Stewart (DEM) 719; Write-In (NON) 8 | 727 votes; Governor 3599; on 3 of 16 precincts
+Greene County | MEMBER, GREENE COUNTY COMMISSION, DISTRICT NO. 4 | Allen Turner, Jr. (DEM) 665; Write-In (NON) 6 | 671 votes; Governor 3599; on 3 of 16 precincts
+Greene County | MEMBER, GREENE COUNTY COMMISSION, DISTRICT NO. 5 | Wesley Hodges (DEM) 552; Write-In (NON) 4 | 556 votes; Governor 3599; on 4 of 16 precincts
+Hale County | MEMBER, HALE COUNTY COMMISSION, DISTRICT NO. 1 | Don Wallace (REP) 866; Jonathan Rossell (DEM) 664; Write-In (NON) 3 | 1533 votes; Governor 6110; on 4 of 15 precincts
+Hale County | MEMBER, HALE COUNTY COMMISSION, DISTRICT NO. 4 | Charles Patrick (DEM) 980; Beatrice Nichols (REP) 443; Write-In (NON) 3 | 1426 votes; Governor 6110; on 9 of 15 precincts
+Henry County | MEMBER, HENRY COUNTY COMMISSION, DISTRICT NO. 2 | Ashley Clements (REP) 1358; Write-In (NON) 17 | 1375 votes; Governor 6807; on 10 of 16 precincts
+Henry County | MEMBER, HENRY COUNTY COMMISSION, DISTRICT NO. 3 | Randy Ketchum (REP) 980; Write-In (NON) 9 | 989 votes; Governor 6807; on 7 of 16 precincts
+Henry County | MEMBER, HENRY COUNTY COMMISSION, DISTRICT NO. 4 | Henry "Dick" Grimsley (DEM) 635; Ronnie Brown (REP) 518; Write-In (NON) 2 | 1155 votes; Governor 6807; on 10 of 16 precincts
+Houston County | CHAIRMAN, HOUSTON COUNTY COMMISSION | Brandon Shoupe (REP) 21744; Write-In (NON) 1232 | 22976 votes; Governor 32293; on 30 of 30 precincts
+Houston County | MEMBER, HOUSTON COUNTY COMMISSION, DISTRICT NO. 1 | Letetia Daniels Jackson (DEM) 3419; Jeffrey A. Williams (REP) 2130; Write-In (NON) 16 | 5565 votes; Governor 32293; on 10 of 30 precincts
+Houston County | MEMBER, HOUSTON COUNTY COMMISSION, DISTRICT NO. 2 | Tracy Adams (REP) 4301; Write-In (NON) 1398 | 5699 votes; Governor 32293; on 11 of 30 precincts
+Houston County | MEMBER, HOUSTON COUNTY COMMISSION, DISTRICT NO. 3 | Ashley E. Enfinger (REP) 7084; Write-In (NON) 145 | 7229 votes; Governor 32293; on 10 of 30 precincts
+Houston County | MEMBER, HOUSTON COUNTY COMMISSION, DISTRICT NO. 4 | James Ivey (REP) 7563; Write-In (NON) 176 | 7739 votes; Governor 32293; on 9 of 30 precincts
+Jackson County | CHAIRMAN, JACKSON COUNTY COMMISSION | Bill Nance (REP) 11420; Write-In (NON) 150 | 11570 votes; Governor 14391; on 32 of 32 precincts
+Jackson County | MEMBER, JACKSON COUNTY COMMISSION, DISTRICT NO. 1 | Chris Gulley (REP) 11314; Write-In (NON) 179 | 11493 votes; Governor 14391; on 32 of 32 precincts
+Jackson County | MEMBER, JACKSON COUNTY COMMISSION, DISTRICT NO. 2 | Paul Kennamer (REP) 11440; Write-In (NON) 132 | 11572 votes; Governor 14391; on 32 of 32 precincts
+Jefferson County | MEMBER, JEFFERSON COUNTY COMMISSION DISTRICT NO. 1 | Lashunda Scales (DEM) 43676; Write-In (NON) 273 | 43949 votes; Governor 244720; on 44 of 179 precincts
+Jefferson County | MEMBER, JEFFERSON COUNTY COMMISSION DISTRICT NO. 2 | Sheila Tyson (DEM) 40000; Write-In (NON) 155 | 40155 votes; Governor 244720; on 49 of 179 precincts
+Jefferson County | MEMBER, JEFFERSON COUNTY COMMISSION DISTRICT NO. 3 | Jimmie Stephens (REP) 26609; Camara Blue (DEM) 26217; Write-In (NON) 42 | 52868 votes; Governor 244720; on 41 of 179 precincts
+Jefferson County | MEMBER, JEFFERSON COUNTY COMMISSION DISTRICT NO. 4 | Joe Knight (REP) 26092; Write-In (NON) 1420 | 27512 votes; Governor 244720; on 31 of 179 precincts
+Jefferson County | MEMBER, JEFFERSON COUNTY COMMISSION DISTRICT NO. 5 | Mike Bolin (REP) 30397; Write-In (NON) 1090 | 31487 votes; Governor 244720; on 31 of 179 precincts
+Lamar County | MEMBER, LAMAR COUNTY COMMISSION, DISTRICT NO. 1 | Johnny Allen (REP) 1020; Write-In (NON) 11 | 1031 votes; Governor 4533; on 7 of 27 precincts
+Lamar County | MEMBER, LAMAR COUNTY COMMISSION, DISTRICT NO. 3 | David Gunnels (REP) 841; Write-In (NON) 9 | 850 votes; Governor 4533; on 8 of 27 precincts
+Lauderdale County | MEMBER, LAUDERDALE CO. COMMISSION, DIST NO. 1 PL NO. 2 | Brad Black (REP) 10846; Vickey Louis Gilbert (DEM) 4601; Write-In (NON) 13 | 15460 votes; Governor 29960; on 18 of 33 precincts
+Lauderdale County | MEMBER, LAUDERDALE CO. COMMISSION, DIST NO. 2 PL NO. 2 | Joe Hackworth (REP) 8870; Jose Victor Figueroa-Cifuentes (DEM) 5209; Write-In (NON) 23 | 14102 votes; Governor 29960; on 22 of 33 precincts
+Lawrence County | MEMBER, LAWRENCE COUNTY COMMISSION, DISTRICT NO. 1 | Amard Martin (DEM) 1350; Adam Terry (REP) 778; Write-In (NON) 3 | 2131 votes; Governor 10142; on 9 of 31 precincts
+Lawrence County | MEMBER, LAWRENCE COUNTY COMMISSION, DISTRICT NO. 2 | Brandon Kerby (REP) 1724; Write-In (NON) 22 | 1746 votes; Governor 10142; on 9 of 31 precincts
+Lawrence County | MEMBER, LAWRENCE COUNTY COMMISSION, DISTRICT NO. 3 | Ben Logston (REP) 1545; Write-In (NON) 12 | 1557 votes; Governor 10142; on 9 of 31 precincts
+Lawrence County | MEMBER, LAWRENCE COUNTY COMMISSION, DISTRICT NO. 4 | Gunnar Walling (REP) 1780; Write-In (NON) 22 | 1802 votes; Governor 10142; on 10 of 31 precincts
+Lawrence County | MEMBER, LAWRENCE COUNTY COMMISSION, DISTRICT NO. 5 | Nathan Kitchens (REP) 1668; Write-In (NON) 26 | 1694 votes; Governor 10142; on 6 of 31 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 2 | Ross Morris (REP) 6410; Write-In (NON) 221 | 6631 votes; Governor 54532; on 9 of 27 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 4 | Tony Langley (REP) 10606; Write-In (NON) 230 | 10836 votes; Governor 54532; on 15 of 27 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 5 | Richard Lagrand Sr. (DEM) 6915; Write-In (NON) 200 | 7115 votes; Governor 54532; on 15 of 27 precincts
+Limestone County | CHAIRMAN, LIMESTONE COUNTY COMMISSION | Collin Daly (REP) 26670; Write-In (NON) 1208 | 27878 votes; Governor 40053; on 28 of 28 precincts
+Limestone County | MEMBER, LIMESTONE COUNTY COMMISSION, DISTRICT NO. 1 | David Ruf (REP) 6991; Bryan A. Lorge (DEM) 2278; Write-In (NON) 15 | 9284 votes; Governor 40053; on 12 of 28 precincts
+Limestone County | MEMBER, LIMESTONE COUNTY COMMISSION, DISTRICT NO. 3 | Chris Townsend (DEM) 5409; Derrick Gatlin (REP) 5336; Write-In (NON) 13 | 10758 votes; Governor 40053; on 13 of 28 precincts
+Lowndes County | MEMBER, LOWNDES COUNTY COMMISSION, DISTRICT NO. 1 | Clifford "Cee" Jackson (DEM) 849; Write-In (NON) 26 | 875 votes; Governor 4845; on 4 of 14 precincts
+Lowndes County | MEMBER, LOWNDES COUNTY COMMISSION, DISTRICT NO. 4 | Joseph (Joey) Barganier, Jr. (DEM) 643; Write-In (NON) 10 | 653 votes; Governor 4845; on 8 of 14 precincts
+Macon County | MEMBER, MACON COUNTY COMMISSION, DISTRICT NO. 2 | Raymon "Ray" Hall (DEM) 1663; Write-In (NON) 12 | 1675 votes; Governor 6602; on 6 of 16 precincts
+Macon County | MEMBER, MACON COUNTY COMMISSION, DISTRICT NO. 4 | Janice "Jan" Fountain (DEM) 1287; Frank Dillman (IND) 287; Write-In (NON) 7 | 1581 votes; Governor 6602; on 6 of 16 precincts
+Marengo County | MEMBER, MARENGO COUNTY COMMISSION, DISTRICT NO. 1 | Freddie Armstead Jr. (DEM) 1120; Write-In (NON) 16 | 1136 votes; Governor 7942; on 3 of 20 precincts
+Marengo County | MEMBER, MARENGO COUNTY COMMISSION, DISTRICT NO. 3 | Terry Hinton Sr. (DEM) 1004; Write-In (NON) 63 | 1067 votes; Governor 7942; on 5 of 20 precincts
+Marengo County | MEMBER, MARENGO COUNTY COMMISSION, DISTRICT NO. 5 | Patrick Champion (DEM) 825; Michael Thompson (REP) 812; Write-In (NON) 6 | 1643 votes; Governor 7942; on 8 of 20 precincts
+Marion County | MEMBER, MARION COUNTY COMMISSION, DISTRICT NO. 1 | Keith Nichols (REP) 1290; Write-In (NON) 22 | 1312 votes; Governor 8199; on 7 of 17 precincts
+Marion County | MEMBER, MARION COUNTY COMMISSION, DISTRICT NO. 2 | Kenneth Cochran (REP) 1369; Write-In (NON) 21 | 1390 votes; Governor 8199; on 5 of 17 precincts
+Marion County | MEMBER, MARION COUNTY COMMISSION, DISTRICT NO. 3 | Greg Gunnin (REP) 1334; Write-In (NON) 14 | 1348 votes; Governor 8199; on 6 of 17 precincts
+Marion County | MEMBER, MARION COUNTY COMMISSION, DISTRICT NO. 4 | Tim Estes (REP) 1710; Write-In (NON) 22 | 1732 votes; Governor 8199; on 8 of 17 precincts
+Marion County | MEMBER, MARION COUNTY COMMISSION, DISTRICT NO. 5 | James Larry Akers (REP) 1448; Write-In (NON) 15 | 1463 votes; Governor 8199; on 7 of 17 precincts
+Marshall County | CHAIRMAN, MARSHALL COUNTY COMMISSION | John Young (REP) 21692; Write-In (NON) 335 | 22027 votes; Governor 26926; on 30 of 30 precincts
+Marshall County | MEMBER, MARSHALL COUNTY COMMISSION, DISTRICT NO. 1 | Charles Whisenant (REP) 5524; Chris Lemaster (IND) 1827; Write-In (NON) 13 | 7364 votes; Governor 26926; on 9 of 30 precincts
+Marshall County | MEMBER, MARSHALL COUNTY COMMISSION, DISTRICT NO. 4 | Joey Baker (REP) 4297; Write-In (NON) 63 | 4360 votes; Governor 26926; on 10 of 30 precincts
+Monroe County | MEMBER, MONROE COUNTY COMMISSION, DISTRICT NO. 2 | Justin Dean Sawyer (REP) 1147; Write-In (NON) 34 | 1181 votes; Governor 7495; on 14 of 29 precincts
+Monroe County | MEMBER, MONROE COUNTY COMMISSION, DISTRICT NO. 3 | Billy Ghee (DEM) 1164; Ronnie L. Lambert (REP) 731; Write-In (NON) 2 | 1897 votes; Governor 7495; on 14 of 29 precincts
+Morgan County | MEMBER, MORGAN COUNTY COMMISSION, DISTRICT NO. 1 | Blake White (REP) 24724; Samuel King (DEM) 11809; Write-In (NON) 21 | 36554 votes; Governor 37005; on 41 of 41 precincts
+Morgan County | MEMBER, MORGAN COUNTY COMMISSION, DISTRICT NO. 2 | Randy Vest (REP) 26145; Write-In (NON) 564 | 26709 votes; Governor 37005; on 41 of 41 precincts
+Perry County | MEMBER, PERRY COUNTY COMMISSION, DISTRICT NO. 1 | Donald Bennett (DEM) 593; Write-In (NON) 573 | 1166 votes; Governor 4110; on 4 of 14 precincts
+Perry County | MEMBER, PERRY COUNTY COMMISSION, DISTRICT NO. 2 | Anthony J Long (DEM) 538; Write-In (NON) 20 | 558 votes; Governor 4110; on 2 of 14 precincts
+Perry County | MEMBER, PERRY COUNTY COMMISSION, DISTRICT NO. 3 | Brett Harrison (REP) 503; Donald Nichols (DEM) 319; Write-In (NON) 2 | 824 votes; Governor 4110; on 9 of 14 precincts
+Pickens County | MEMBER, PICKENS COUNTY COMMISSION, DISTRICT NO. 1 | Lucas Roger Swedenburg (REP) 873; Write-In (NON) 17 | 890 votes; Governor 6954; on 8 of 21 precincts
+Pickens County | MEMBER, PICKENS COUNTY COMMISSION, DISTRICT NO. 2 | Jill Noland (DEM) 782; Bobby Ingram (IND) 687; Write-In (NON) 2 | 1471 votes; Governor 6954; on 3 of 21 precincts
+Pickens County | MEMBER, PICKENS COUNTY COMMISSION, DISTRICT NO. 3 | Rodney K. Homan (REP) 1253; Write-In (NON) 27 | 1280 votes; Governor 6954; on 6 of 21 precincts
+Pickens County | MEMBER, PICKENS COUNTY COMMISSION, DISTRICT NO. 4 | Al Wilkins (DEM) 1035; Write-In (NON) 35 | 1070 votes; Governor 6954; on 8 of 21 precincts
+Pickens County | MEMBER, PICKENS COUNTY COMMISSION, DISTRICT NO. 5 | Jody McGee (REP) 954; Write-In (NON) 12 | 966 votes; Governor 6954; on 7 of 21 precincts
+St. Clair County | CHAIRMAN, ST. CLAIR COUNTY COMMISSION | David Evans (REP) 22411; Beverly Owen Barber (DEM) 8535; Write-In (NON) 43 | 30989 votes; Governor 31308; on 32 of 32 precincts
+St. Clair County | MEMBER, ST. CLAIR COUNTY COMMISSION, DISTRICT NO. 1 | Katrina Hennings (REP) 23782; Write-In (NON) 504 | 24286 votes; Governor 31308; on 32 of 32 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 1 | Ron Hutchins (DEM) 856; Write-In (NON) 9 | 865 votes; Governor 4446; on 7 of 15 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 2 | Marcus Campbell (DEM) 649; Murray Pruitt Mayo (REP) 185; Write-In (NON) 1 | 835 votes; Governor 4446; on 7 of 15 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 3 | Ricky Walker (DEM) 593; Richard Watt (REP) 91; Write-In (NON) 0 | 684 votes; Governor 4446; on 5 of 15 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 4 | Jazmin "Jaz" Mitchell (DEM) 563; Write-In (NON) 9 | 572 votes; Governor 4446; on 3 of 15 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 5 | Carolyn Daniels (DEM) 749; Write-In (NON) 6 | 755 votes; Governor 4446; on 7 of 15 precincts
+Sumter County | MEMBER, SUMTER COUNTY COMMISSION, DISTRICT NO. 6 | Pat Ezell (DEM) 245; Write-In (NON) 1 | 246 votes; Governor 4446; on 3 of 15 precincts
+Talladega County | MEMBER, TALLADEGA COUNTY COMMISSION, DISTRICT NO. 2 | Tony Haynes (REP) 3616; Write-In (NON) 105 | 3721 votes; Governor 24454; on 10 of 28 precincts
+Talladega County | MEMBER, TALLADEGA COUNTY COMMISSION, DISTRICT NO. 4 | Malley Limbaugh (REP) 2889; Charles Fredrick Leonard (DEM) 1808; Write-In (NON) 141 | 4838 votes; Governor 24454; on 10 of 28 precincts
+Tallapoosa County | MEMBER, TALLAPOOSA COUNTY COMMISSION, DISTRICT NO. 1 | Thomas "T.C." Coley, Jr. (DEM) 1534; Write-In (NON) 40 | 1574 votes; Governor 14720; on 7 of 28 precincts
+Tallapoosa County | MEMBER, TALLAPOOSA COUNTY COMMISSION, DISTRICT NO. 2 | Steve Robinson (REP) 2164; Write-In (NON) 23 | 2187 votes; Governor 14720; on 10 of 28 precincts
+Tallapoosa County | MEMBER, TALLAPOOSA COUNTY COMMISSION, DISTRICT NO. 3 | John McKelvey (REP) 1937; Frank H. Tapley (IND) 710; Write-In (NON) 6 | 2653 votes; Governor 14720; on 14 of 28 precincts
+Tallapoosa County | MEMBER, TALLAPOOSA COUNTY COMMISSION, DISTRICT NO. 4 | Kevin N. Thweatt (DEM) 1698; Rod Siggers (REP) 1663; Write-In (NON) 6 | 3367 votes; Governor 14720; on 11 of 28 precincts
+Tallapoosa County | MEMBER, TALLAPOOSA COUNTY COMMISSION, DISTRICT NO. 5 | George Carleton, Jr. (REP) 2666; Write-In (NON) 45 | 2711 votes; Governor 14720; on 10 of 28 precincts
+Washington County | MEMBER, WASHINGTON COUNTY COMMISSION, DISTRICT NO. 2 | Allen Bailey (REP) 1168; Write-In (NON) 4 | 1172 votes; Governor 6273; on 11 of 21 precincts
+Washington County | MEMBER, WASHINGTON COUNTY COMMISSION, DISTRICT NO. 4 | Jason Boothe (REP) 1053; Write-In (NON) 6 | 1059 votes; Governor 6273; on 6 of 21 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 3 | Charilyn Rosetta McConnico "Silky" (DEM) 484; Write-In (NON) 318 | 802 votes; Governor 5084; on 5 of 21 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 4 | Charles Lawson (DEM) 760; Write-In (NON) 30 | 790 votes; Governor 5084; on 6 of 21 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 6 | Lisa Johnson (DEM) 484; Write-In (NON) 137 | 621 votes; Governor 5084; on 5 of 21 precincts
+Winston County | MEMBER, WINSTON COUNTY COMMISSION, DISTRICT NO. 1 | Rutger Hyche (REP) 6172; Write-In (NON) 65 | 6237 votes; Governor 6947; on 20 of 20 precincts
+Winston County | MEMBER, WINSTON COUNTY COMMISSION, DISTRICT NO. 2 | Heath Tidwell (REP) 6175; Write-In (NON) 37 | 6212 votes; Governor 6947; on 19 of 20 precincts

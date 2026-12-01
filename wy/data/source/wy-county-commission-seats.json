@@ -1,0 +1,1060 @@
+{
+  "cities": {
+    "56001": {
+      "name": "Albany County",
+      "census": "Albany County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.albanycountywy.gov/338/Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Terri Jones"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Pete Gosar"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Thad Hoff"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "56003": {
+      "name": "Big Horn County",
+      "census": "Big Horn County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.bighorncountywy.gov/departments/commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Deb Craft",
+          "phone": "307-272-4152",
+          "email": "deb.craft@bighorncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bruce H. Jolley",
+          "phone": "307-272-5255",
+          "email": "bruce.jolley@bighorncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dave Neves",
+          "phone": "307-272-1107"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 568-2357"
+      ]
+    },
+    "56005": {
+      "name": "Campbell County",
+      "census": "Campbell County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.campbellcountywy.gov/165/County-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bob Jordan",
+          "phone": "307-689-7059"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jerry Means",
+          "phone": "307-680-6061"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jim Ford",
+          "phone": "307-680-3445",
+          "email": "jim.ford@campbellcountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kelley McCreery",
+          "phone": "307-680-9859",
+          "email": "kelley.mccreery@campbellcountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Clem",
+          "phone": "307-363-0058"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 682-7283"
+      ]
+    },
+    "56007": {
+      "name": "Carbon County",
+      "census": "Carbon County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.carboncountywy.gov/319/Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Gwynn G. Bartlett"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "John Espy"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "John Johnson"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Sue Jones"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "R. Travis Moore"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-328-2668"
+      ],
+      "officeMailboxes": [
+        "commissioners@carboncountywy.gov"
+      ]
+    },
+    "56009": {
+      "name": "Converse County",
+      "census": "Converse County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.conversecountywy.gov/148/County-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jim Willox",
+          "phone": "307-358-3551",
+          "email": "jim.willox@conversecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Trent Kaufman",
+          "phone": "307-359-8200",
+          "email": "trent.kaufman@conversecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Rick Grant",
+          "phone": "307-262-6977",
+          "email": "rick.grant@conversecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Donald J. Blackburn",
+          "phone": "307-359-1168",
+          "email": "donald.blackburn@conversecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Robert G. Short",
+          "phone": "307-267-2389",
+          "email": "robert.short@conversecountywy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-358-2244"
+      ]
+    },
+    "56011": {
+      "name": "Crook County",
+      "census": "Crook County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Fred M. Devish",
+          "phone": "307-680-5665",
+          "email": "fredd@crookcounty.wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bob Latham",
+          "phone": "307-756-2662",
+          "email": "bobl@crookcounty.wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "John D. Davis",
+          "phone": "307-391-0224",
+          "email": "johnd@crookcounty.wy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 283-1323"
+      ]
+    },
+    "56013": {
+      "name": "Fremont County",
+      "census": "Fremont County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.fremontcountywy.gov/government/elected_officials/commissioners/index.php"
+      },
+      "seats": [
+        {
+          "seat": "District 1",
+          "by": "unknown",
+          "from": "page",
+          "name": "Clarence Thomas",
+          "phone": "cell (307) 349-2243",
+          "email": "clarence.thomas@fremontcountywy.gov"
+        },
+        {
+          "seat": "District 2",
+          "by": "unknown",
+          "from": "page",
+          "name": "Larry Allen",
+          "phone": "home (307) 876-2696",
+          "email": "larry.allen@fremontcountywy.gov"
+        },
+        {
+          "seat": "District 3",
+          "by": "unknown",
+          "from": "page",
+          "name": "Ron Fabrizius",
+          "phone": "cell (307) 709-5598",
+          "email": "ron.fabrizius@fremontcountywy.gov"
+        },
+        {
+          "seat": "District 4",
+          "by": "unknown",
+          "from": "page",
+          "name": "Michael Jones",
+          "phone": "cell (970) 297-8957",
+          "email": "michael.jones@fremontcountywy.gov"
+        },
+        {
+          "seat": "District 5",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jennifer Wilson",
+          "phone": "home (307) 345-1956"
+        }
+      ],
+      "member": "Commissioner",
+      "officeMailboxes": [
+        "commission@fremontcountywy.gov"
+      ]
+    },
+    "56015": {
+      "name": "Goshen County",
+      "census": "Goshen County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.goshencountywy.gov/262/County-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Michael McNamee",
+          "phone": "307-338-8905",
+          "email": "mmcnamee@goshencountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Justin Burkart",
+          "phone": "307-338-8970",
+          "email": "jburkart@goshencountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Aaron P. Walsh",
+          "phone": "307-338-8965",
+          "email": "awalsh@goshencountywy.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "56017": {
+      "name": "Hot Springs County",
+      "census": "Hot Springs County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.hscounty.com/government/commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bob Aguiar",
+          "phone": "cell 307-480-0019"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Paul Galovich",
+          "phone": "cell 307-921-1317"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tom Ryan",
+          "phone": "cell 307-921-1212"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-864-8040"
+      ]
+    },
+    "56019": {
+      "name": "Johnson County",
+      "census": "Johnson County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.johnsoncowy.gov/departments/commission-members"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bill Novotny III"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jeff Shelley",
+          "phone": "(307) 351-2442"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Steve Kozisek",
+          "phone": "307-217-0100"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-684-7555"
+      ],
+      "officeMailboxes": [
+        "commissioners@johnsoncowy.gov"
+      ]
+    },
+    "56021": {
+      "name": "Laramie County",
+      "census": "Laramie County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Gunnar Malm"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Troy Thompson"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Don Hollingshead"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Linda Heath"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Ty Zwonitzer"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-633-4260"
+      ],
+      "officeMailboxes": [
+        "commissioners@laramiecountywy.gov"
+      ]
+    },
+    "56023": {
+      "name": "Lincoln County",
+      "census": "Lincoln County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.lincolncountywy.gov/government/county_commissioners/index.php"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kent Connelly",
+          "phone": "(307)877-2003",
+          "email": "kent.connelly@lincolncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mel Shumway",
+          "phone": "(307)877-2001",
+          "email": "mel.shumway@lincolncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Teri Bowers",
+          "phone": "(307)877-2002",
+          "email": "teri.bowers@lincolncountywy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307)877-2004"
+      ]
+    },
+    "56025": {
+      "name": "Natrona County",
+      "census": "Natrona County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.natronacounty-wy.gov/299/Members"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jim Milne",
+          "phone": "307-262-4764",
+          "email": "jmilne@natronacounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Casey Coates",
+          "phone": "307-262-4053",
+          "email": "ccoates@natronacounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dallas Laird",
+          "phone": "307-277-8156",
+          "email": "dlaird@natronacounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Peter Nicolaysen",
+          "phone": "307-452-7350",
+          "email": "pnicolaysen@natronacounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dave North",
+          "phone": "307-394-7211",
+          "email": "dnorth@natronacounty-wy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-235-9200"
+      ]
+    },
+    "56027": {
+      "name": "Niobrara County",
+      "census": "Niobrara County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.niobraracounty.org/_departments/_commissioners/index.asp"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Patrick H. Wade",
+          "email": "patwadecc@gmail.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Elaine B. Griffith",
+          "email": "elainegriffithcc@gmail.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jeb Hanson",
+          "email": "jebhansoncc@gmail.com"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-334-2211"
+      ]
+    },
+    "56029": {
+      "name": "Park County",
+      "census": "Park County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://parkcounty-wy.gov/county-commissioners/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Mangold",
+          "phone": "307-202-0527",
+          "email": "scott.mangold@parkcounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kelly Simone",
+          "phone": "307-250-3045",
+          "email": "kelly.simone@parkcounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dossie Overfield",
+          "phone": "307-587-5388",
+          "email": "dossie.overfield@parkcounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lloyd Thiel",
+          "phone": "307-272-9372",
+          "email": "lloyd.thiel@parkcounty-wy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Steward",
+          "phone": "307-250-8638",
+          "email": "scott.steward@parkcounty-wy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 527 8510",
+        "(307) 754-8510"
+      ],
+      "officeMailboxes": [
+        "commissioners@parkcounty-wy.gov"
+      ]
+    },
+    "56031": {
+      "name": "Platte County",
+      "census": "Platte County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.plattecountywyoming.com/directory/commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Steve Shockley",
+          "phone": "(307)322-1608",
+          "email": "sshockley@plattecountywyoming.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Ian Jolovich",
+          "phone": "(307)331-3499",
+          "email": "ijolovich@plattecountywyoming.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jeb Baker",
+          "phone": "(307)331-3747",
+          "email": "jbaker@plattecountywyoming.com",
+          "as": "John \"Jeb\" Baker"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 322-2315"
+      ],
+      "officeMailboxes": [
+        "commissioners@plattecountywyoming.com"
+      ]
+    },
+    "56033": {
+      "name": "Sheridan County",
+      "census": "Sheridan County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Christi Haswell",
+          "phone": "307-752-1660"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lonnie Wright",
+          "phone": "307-751-4864"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Nick Siddle",
+          "phone": "307-751-1832"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mike Arzy",
+          "phone": "307-752-3226"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Holly Jennings",
+          "phone": "307-752-1082"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "307-674-2900"
+      ],
+      "officeMailboxes": [
+        "bocc@sheridancountywy.gov"
+      ]
+    },
+    "56035": {
+      "name": "Sublette County",
+      "census": "Sublette County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.sublettecountywy.gov/231/Commissioner-Profiles"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Doug Vickrey",
+          "phone": "(307) 749-0009",
+          "email": "doug.vickrey@sublettecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mack Bradley",
+          "phone": "(307) 231-0297",
+          "email": "mack.bradley@sublettecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Sam White",
+          "phone": "(307) 360-6489",
+          "email": "sam.white@sublettecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dave Stephens",
+          "phone": "(307) 749-5975",
+          "email": "dave.stephens@sublettecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lynn Bernard",
+          "phone": "(307) 360-0122",
+          "email": "lynn.bernard@sublettecountywy.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "56037": {
+      "name": "Sweetwater County",
+      "census": "Sweetwater County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Robb Slaughter",
+          "phone": "(307) 872-3893",
+          "phonesExtra": [
+            "cell (307) 371-1664"
+          ],
+          "email": "slaughterr@sweetwatercountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Taylor C. Jones",
+          "phone": "(307) 872-3889",
+          "phonesExtra": [
+            "cell (307) 922-2323"
+          ],
+          "email": "jonest@sweetwatercountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Island Richards",
+          "phone": "(307) 872-3894",
+          "phonesExtra": [
+            "cell (307) 371-1061"
+          ],
+          "email": "richardsi@sweetwatercountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mary E. Thoman",
+          "phone": "307-872-3899",
+          "phonesExtra": [
+            "cell 307-705-6640"
+          ]
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Keaton D. West",
+          "phone": "(307) 872-3895",
+          "phonesExtra": [
+            "cell 307-389-1888"
+          ],
+          "email": "westk@sweetwatercountywy.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "56039": {
+      "name": "Teton County",
+      "census": "Teton County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Luther Propst",
+          "phone": "(307) 732-8405",
+          "email": "lpropst@tetoncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Natalia D. Macker",
+          "phone": "(307) 732-8406",
+          "email": "nmacker@tetoncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Len Carlman",
+          "phone": "(307) 732-8404",
+          "email": "lcarlman@tetoncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mark Newcomb",
+          "phone": "(307) 732-8407",
+          "email": "mnewcomb@tetoncountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Wes Gardner",
+          "phone": "(307) 690-4209",
+          "email": "wgardner@tetoncountywy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 733-8094"
+      ],
+      "officeMailboxes": [
+        "commissioners@tetoncountywy.gov"
+      ]
+    },
+    "56041": {
+      "name": "Uinta County",
+      "census": "Uinta County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.uintacountywy.gov/15/county-commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mark Anderson",
+          "email": "mark.anderson@uintacountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Eric South",
+          "email": "ersouth@uintacountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Brent Hatch",
+          "email": "brent.hatch@uintacountywy.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(307) 783-0301"
+      ]
+    },
+    "56043": {
+      "name": "Washakie County",
+      "census": "Washakie County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.washakiecountywy.gov/169/Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tom Schmeltzer",
+          "phone": "307-431-5234",
+          "email": "tomschmeltzer@washakiecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Terry Wolf",
+          "phone": "307-388-4508",
+          "phonesExtra": [
+            "307-347-8227"
+          ],
+          "email": "terrywolf@washakiecountywy.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Morgan Martinez",
+          "email": "morganmartinez@washakiecountywy.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "56045": {
+      "name": "Weston County",
+      "census": "Weston County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "sources": {
+        "page": "https://www.westongov.com/county-commissioners/commissioners-emails/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Nathan Todd",
+          "email": "ntodd@westongov.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Vera Huber",
+          "email": "vhuberwyo@gmail.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Ed Wagoner",
+          "email": "mrmrsedwyo@hotmail.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Marty Ertman",
+          "email": "wyopitbull@gmail.com"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Garrett Borton",
+          "email": "gborton@westongov.com"
+        }
+      ],
+      "member": "Commissioner"
+    }
+  }
+}

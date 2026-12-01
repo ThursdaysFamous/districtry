@@ -1,0 +1,2036 @@
+{
+ "record": {
+  "appointed": 4,
+  "appointees": {
+   "PIS-3": "2f8353f909bbc70e08a099e5976c0f1c4e1389bdfbc1d384883d6605edeac2a6",
+   "SOM-2": "edd426a2ea2460fd5e15fa9069bbc7f5fe4a00e6f786f7098a5823a03d31b3b2",
+   "WAL-1": "46acb52c21f5ed4ed7c66252536be89f228c549dadf5340e269a09f7ccb2f749",
+   "WAS-3": "1ac3e49e4ca63150837a9a77472e6a80034abe0d40fabef60b9a01522640a136"
+  },
+  "changing": 28,
+  "counties": 16,
+  "members": 60,
+  "read": "2026-11-30",
+  "shipped_sha256": "224fa714b7084fcf12c098be13bb8b535e4766b41eebda466e868324cc550900",
+  "years": {
+   "2022": {
+    "races": 27,
+    "sha256": "11e6082160b14da7444690c51030d592afb33bf978adbef3648688e6dc16defb"
+   },
+   "2024": {
+    "races": 37,
+    "sha256": "cf8850bbeaf4ba0558bdd989a47a6f83f405a3f2029560f5423aa658064d5fde"
+   },
+   "2026": {
+    "races": 28,
+    "sha256": "ec41ded3f0963523f92ed6c8c1a1649b27bad4fd195acd91876f456056f19df2"
+   }
+  }
+ },
+ "source": {
+  "appointees": {
+   "PIS-3": "2f8353f909bbc70e08a099e5976c0f1c4e1389bdfbc1d384883d6605edeac2a6",
+   "SOM-2": "edd426a2ea2460fd5e15fa9069bbc7f5fe4a00e6f786f7098a5823a03d31b3b2",
+   "WAL-1": "46acb52c21f5ed4ed7c66252536be89f228c549dadf5340e269a09f7ccb2f749",
+   "WAS-3": "1ac3e49e4ca63150837a9a77472e6a80034abe0d40fabef60b9a01522640a136"
+  },
+  "read": "2026-11-30",
+  "years": {
+   "2022": {
+    "date": "2022-11-08",
+    "races": [
+     {
+      "county": "AND",
+      "district": 1,
+      "party": {
+       "Martel, Bret Michael": "Republican",
+       "Plourde, Edouard G.": "Democratic"
+      },
+      "towns": [
+       "Lewiston"
+      ],
+      "votes": {
+       "Martel, Bret Michael": 1513,
+       "Plourde, Edouard G.": 2406
+      }
+     },
+     {
+      "county": "AND",
+      "district": 2,
+      "party": {
+       "Poirier, Roland L.": "Democratic"
+      },
+      "towns": [
+       "Lewiston"
+      ],
+      "votes": {
+       "Poirier, Roland L.": 4973
+      }
+     },
+     {
+      "county": "AND",
+      "district": 3,
+      "party": {
+       "Ames, Brian": "Republican",
+       "Coffin, William J.": "Democratic"
+      },
+      "towns": [
+       "Durham",
+       "Greene",
+       "Lewiston"
+      ],
+      "votes": {
+       "Ames, Brian": 4288,
+       "Coffin, William J.": 3296
+      }
+     },
+     {
+      "county": "AND",
+      "district": 4,
+      "party": {
+       "Bianconi, Gregory F.": "Democratic",
+       "Mason, Garrett Paul": "Republican"
+      },
+      "towns": [
+       "Lisbon",
+       "Sabattus",
+       "Wales"
+      ],
+      "votes": {
+       "Bianconi, Gregory F.": 2763,
+       "Mason, Garrett Paul": 4375
+      }
+     },
+     {
+      "county": "AND",
+      "district": 5,
+      "party": {
+       "Lewis, Andrew Taylor": "Democratic",
+       "Michael, John M.": "Independent"
+      },
+      "towns": [
+       "Auburn"
+      ],
+      "votes": {
+       "Lewis, Andrew Taylor": 3069,
+       "Michael, John M.": 2875
+      }
+     },
+     {
+      "county": "AND",
+      "district": 7,
+      "party": {
+       "Christner, Sally A.": "Republican",
+       "Ricci, Amanda L.": "Democratic"
+      },
+      "towns": [
+       "Leeds",
+       "Livermore",
+       "Livermore Falls",
+       "Minot",
+       "Turner"
+      ],
+      "votes": {
+       "Christner, Sally A.": 4951,
+       "Ricci, Amanda L.": 2629
+      }
+     },
+     {
+      "county": "ARO",
+      "district": 1,
+      "party": {
+       "Adams, Paul J.": "Independent Non-Party",
+       "Dobbins, William": "Republican"
+      },
+      "towns": [
+       "Amity",
+       "Blaine",
+       "Bridgewater",
+       "Crystal",
+       "Dyer Brook",
+       "Easton",
+       "Fort Fairfield",
+       "Glenwood Plt",
+       "Hammond",
+       "Haynesville",
+       "Hersey",
+       "Hodgdon/Cary Twp",
+       "Houlton",
+       "Island Falls",
+       "Linneus/Forkstown Twp",
+       "Littleton",
+       "Ludlow",
+       "Macwahoc Plt",
+       "Mars Hill",
+       "Merrill",
+       "Molunkus Twp",
+       "Monticello",
+       "Moro Plt",
+       "New Limerick",
+       "Oakfield",
+       "Orient",
+       "Reed Plt",
+       "Sherman",
+       "Smyrna",
+       "Weston"
+      ],
+      "votes": {
+       "Adams, Paul J.": 3862,
+       "Dobbins, William": 5314
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 3,
+      "party": {
+       "Gorden, Stephen F.": "Democratic"
+      },
+      "towns": [
+       "Brunswick",
+       "Chebeague Island",
+       "Cumberland",
+       "Freeport",
+       "Harpswell",
+       "Long Island",
+       "North Yarmouth",
+       "Pownal",
+       "Yarmouth"
+      ],
+      "votes": {
+       "Gorden, Stephen F.": 26498
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 4,
+      "party": {
+       "Smith, Patricia A.": "Democratic"
+      },
+      "towns": [
+       "Cape Elizabeth",
+       "Portland",
+       "South Portland",
+       "Westbrook"
+      ],
+      "votes": {
+       "Smith, Patricia A.": 24393
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 5,
+      "party": {
+       "Cloutier, James F.": "Democratic"
+      },
+      "towns": [
+       "Portland"
+      ],
+      "votes": {
+       "Cloutier, James F.": 26097
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 3,
+      "party": {
+       "Carlton, Robert S.": "Republican",
+       "Listowich, Elizabeth Ann": "Democratic"
+      },
+      "towns": [
+       "Avon",
+       "Carrabassett Valley",
+       "Coplin Plt",
+       "Eustis/Wyman Twp",
+       "Industry",
+       "Kingfield",
+       "New Sharon",
+       "New Vineyard",
+       "Phillips/Madrid Twp",
+       "Rangeley",
+       "Strong/Freeman Twp/Salem Twp",
+       "Wyman Twp"
+      ],
+      "votes": {
+       "Carlton, Robert S.": 3312,
+       "Listowich, Elizabeth Ann": 2162
+      }
+     },
+     {
+      "county": "HAN",
+      "district": 2,
+      "party": {
+       "Wombacher, John A.": "Democratic"
+      },
+      "towns": [
+       "Brooklin",
+       "Brooksville",
+       "Bucksport",
+       "Castine",
+       "Dedham",
+       "Deer Isle",
+       "Orland",
+       "Penobscot",
+       "Sedgwick",
+       "Stonington",
+       "Verona Island"
+      ],
+      "votes": {
+       "Wombacher, John A.": 7387
+      }
+     },
+     {
+      "county": "KEN",
+      "district": 2,
+      "party": {
+       "Pietroski, Joseph J. Jr.": "Republican",
+       "Warren, Charlotte May": "Democratic"
+      },
+      "towns": [
+       "Farmingdale",
+       "Fayette",
+       "Gardiner",
+       "Hallowell",
+       "Litchfield",
+       "Monmouth",
+       "Mount Vernon",
+       "Pittston",
+       "Randolph",
+       "Readfield",
+       "Vienna",
+       "Wayne",
+       "West Gardiner",
+       "Winthrop"
+      ],
+      "votes": {
+       "Pietroski, Joseph J. Jr.": 11454,
+       "Warren, Charlotte May": 10297
+      }
+     },
+     {
+      "county": "KNO",
+      "district": 1,
+      "party": {
+       "Glaser, Edward B.": "Democratic"
+      },
+      "towns": [
+       "Rockland",
+       "Saint George",
+       "South Thomaston",
+       "Thomaston"
+      ],
+      "votes": {
+       "Glaser, Edward B.": 5464
+      }
+     },
+     {
+      "county": "LIN",
+      "district": 2,
+      "party": {
+       "Blodgett, William B.": "Democratic",
+       "Simmons, Henry B.": "Republican"
+      },
+      "towns": [
+       "Bremen",
+       "Bristol",
+       "Monhegan Island Plt",
+       "Nobleboro",
+       "South Bristol",
+       "Waldoboro"
+      ],
+      "votes": {
+       "Blodgett, William B.": 4081,
+       "Simmons, Henry B.": 2743
+      }
+     },
+     {
+      "county": "OXF",
+      "district": 3,
+      "party": {
+       "Turner, Timothy Greg": "Republican"
+      },
+      "towns": [
+       "Buckfield",
+       "Hartford",
+       "Hebron",
+       "Otisfield",
+       "Oxford",
+       "Paris",
+       "Sumner",
+       "West Paris",
+       "Woodstock"
+      ],
+      "votes": {
+       "Turner, Timothy Greg": 7595
+      }
+     },
+     {
+      "county": "PEN",
+      "district": 3,
+      "party": {
+       "Marshall, David S.": "Republican",
+       "Sanborn, Laura J.": "Democratic"
+      },
+      "towns": [
+       "Alton",
+       "Argyle Twp",
+       "Bradford",
+       "Bradley",
+       "Burlington",
+       "Carroll Plt",
+       "Chester",
+       "Drew Plt",
+       "East Millinocket",
+       "Edinburg",
+       "Enfield",
+       "Greenbush",
+       "Herseytown Twp",
+       "Howland",
+       "Kingman Twp",
+       "Lagrange",
+       "Lakeville",
+       "Lee",
+       "Lincoln",
+       "Lowell",
+       "Mattamiscontis Twp",
+       "Mattawamkeag",
+       "Maxfield",
+       "Medway",
+       "Milford",
+       "Millinocket/Twps",
+       "Mount Chase",
+       "Old Town/Argyle Twp",
+       "Orono",
+       "Passadumkeag",
+       "Patten",
+       "Penobscot Nation Voting District",
+       "Prentiss Twp (T7 R3 NBPP)",
+       "Seboeis Plt",
+       "Springfield",
+       "Stacyville",
+       "Veazie",
+       "Webster Plt",
+       "Winn",
+       "Woodville"
+      ],
+      "votes": {
+       "Marshall, David S.": 11684,
+       "Sanborn, Laura J.": 10052
+      }
+     },
+     {
+      "county": "PIS",
+      "district": 1,
+      "party": {
+       "Davis, Paul T. Sr.": "Republican"
+      },
+      "towns": [
+       "Abbot",
+       "Bowerbank",
+       "Guilford/Kingsbury Plt",
+       "Monson/Elliotsville Twp",
+       "Parkman",
+       "Sangerville",
+       "Shirley",
+       "Wellington",
+       "Willimantic"
+      ],
+      "votes": {
+       "Davis, Paul T. Sr.": 2284
+      }
+     },
+     {
+      "county": "SAG",
+      "district": 2,
+      "party": {
+       "Lenna, Robert O.": "Democratic"
+      },
+      "towns": [
+       "Bath",
+       "Bowdoinham"
+      ],
+      "votes": {
+       "Lenna, Robert O.": 4980
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 3,
+      "party": {
+       "Seekins, Scott A.": "Non-Partisan"
+      },
+      "towns": [
+       "Cambridge",
+       "Detroit",
+       "Harmony",
+       "Palmyra",
+       "Pittsfield",
+       "Ripley",
+       "Saint Albans"
+      ],
+      "votes": {
+       "Seekins, Scott A.": 3953
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 4,
+      "party": {
+       "Alsop, John D.": "Non-Partisan"
+      },
+      "towns": [
+       "Cornville",
+       "Skowhegan"
+      ],
+      "votes": {
+       "Alsop, John D.": 3426
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 5,
+      "party": {
+       "Costa, Lori Ann": "Non-Partisan",
+       "Sparrow, Anthony J.": "Non-Partisan",
+       "Stetkis, Joel R.": "Non-Partisan",
+       "Trafton, Lloyd K.": "Non-Partisan"
+      },
+      "towns": [
+       "Athens",
+       "Bingham/Twps",
+       "Brighton Plt",
+       "Canaan",
+       "Caratunk",
+       "Dennistown Plt",
+       "Embden/Concord Twp",
+       "Hartland",
+       "Jackman/Twps",
+       "Moose River",
+       "Moscow/Twps",
+       "Moxie Gore Twp",
+       "Pleasant Ridge Plt",
+       "Rockwood Strip Twp",
+       "Solon/Concord Twp",
+       "The Forks Plt",
+       "West Forks Plt"
+      ],
+      "votes": {
+       "Costa, Lori Ann": 1007,
+       "Sparrow, Anthony J.": 600,
+       "Stetkis, Joel R.": 1270,
+       "Trafton, Lloyd K.": 1269
+      }
+     },
+     {
+      "county": "WAL",
+      "district": 1,
+      "party": {
+       "Johnson, Betty I.": "Democratic",
+       "Thompson, David A.": "Republican"
+      },
+      "towns": [
+       "Belfast",
+       "Belmont",
+       "Islesboro",
+       "Lincolnville",
+       "Northport",
+       "Waldo"
+      ],
+      "votes": {
+       "Johnson, Betty I.": 4656,
+       "Thompson, David A.": 2570
+      }
+     },
+     {
+      "county": "WAS",
+      "district": 3,
+      "party": {
+       "Crowley, John B. Sr.": "Republican"
+      },
+      "towns": [
+       "Addison",
+       "Beals",
+       "Cherryfield",
+       "Columbia",
+       "Columbia Falls",
+       "Harrington",
+       "Jonesboro",
+       "Jonesport",
+       "Machiasport",
+       "Milbridge",
+       "Roque Bluffs",
+       "Steuben"
+      ],
+      "votes": {
+       "Crowley, John B. Sr.": 4227
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 1,
+      "party": {
+       "Andrews, Robert L.": "Republican",
+       "Cote, Michael J.": "Independent"
+      },
+      "towns": [
+       "Acton",
+       "Berwick",
+       "Cornish",
+       "Lebanon",
+       "Limington",
+       "Newfield",
+       "North Berwick",
+       "Parsonsfield",
+       "Shapleigh",
+       "South Berwick"
+      ],
+      "votes": {
+       "Andrews, Robert L.": 9395,
+       "Cote, Michael J.": 9036
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 2,
+      "party": {
+       "Bennett, Paul E.": "Republican",
+       "Dutremble, Richard R.": "Democratic"
+      },
+      "towns": [
+       "Arundel",
+       "Biddeford",
+       "Kennebunk",
+       "Kennebunkport"
+      ],
+      "votes": {
+       "Bennett, Paul E.": 7553,
+       "Dutremble, Richard R.": 12339
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 3,
+      "party": {
+       "Chenette, Justin M.": "Democratic"
+      },
+      "towns": [
+       "Buxton",
+       "Hollis",
+       "Old Orchard Beach",
+       "Saco"
+      ],
+      "votes": {
+       "Chenette, Justin M.": 16908
+      }
+     }
+    ],
+    "sha256": "11e6082160b14da7444690c51030d592afb33bf978adbef3648688e6dc16defb"
+   },
+   "2024": {
+    "date": "2024-11-05",
+    "races": [
+     {
+      "county": "AND",
+      "district": 1,
+      "party": {
+       "Abdirahman, Shukri Idris (Declared Write-In)": "Democratic",
+       "Shannon, Thomas Paul (Declared Write-In)": "Democratic"
+      },
+      "towns": [
+       "Lewiston"
+      ],
+      "votes": {
+       "Abdirahman, Shukri Idris (Declared Write-In)": 146,
+       "Shannon, Thomas Paul (Declared Write-In)": 39
+      }
+     },
+     {
+      "county": "AND",
+      "district": 4,
+      "party": {
+       "Mason, Garrett Paul": "Republican"
+      },
+      "towns": [
+       "Lisbon",
+       "Sabattus",
+       "Wales"
+      ],
+      "votes": {
+       "Mason, Garrett Paul": 7126
+      }
+     },
+     {
+      "county": "AND",
+      "district": 6,
+      "party": {
+       "Cormier, Katharyn J. (Declared Write-In)": "Republican",
+       "Pentheny, Jane E. (Declared Write-In)": "Democratic"
+      },
+      "towns": [
+       "Auburn",
+       "Mechanic Falls",
+       "Poland"
+      ],
+      "votes": {
+       "Cormier, Katharyn J. (Declared Write-In)": 51,
+       "Pentheny, Jane E. (Declared Write-In)": 144
+      }
+     },
+     {
+      "county": "ARO",
+      "district": 2,
+      "party": {
+       "Underwood, Paul J.": "Republican"
+      },
+      "towns": [
+       "Ashland",
+       "Caribou",
+       "Castle Hill",
+       "Chapman",
+       "E Twp",
+       "Mapleton",
+       "Oxbow North Twp",
+       "Presque Isle",
+       "T11 R4 WELS Twp",
+       "T7 R5 WELS Twp",
+       "TD R2 WELS Twp",
+       "Washburn",
+       "Westfield"
+      ],
+      "votes": {
+       "Underwood, Paul J.": 9845
+      }
+     },
+     {
+      "county": "ARO",
+      "district": 3,
+      "party": {
+       "Deveau, Daniel Victor": "Republican",
+       "Fournier, Norman": "Democratic"
+      },
+      "towns": [
+       "Allagash",
+       "Caswell",
+       "Connor Twp",
+       "Cross Lake Twp",
+       "Cyr Plantation",
+       "Eagle Lake/T15 R6 WELS Twp",
+       "Fort Kent",
+       "Frenchville",
+       "Garfield Plantation",
+       "Grand Isle",
+       "Hamlin",
+       "Limestone",
+       "Madawaska",
+       "Madawaska Lake Twp",
+       "Masardis",
+       "Nashville Plt",
+       "New Canada",
+       "New Sweden",
+       "Perham",
+       "Portage Lake",
+       "Saint Agatha",
+       "Saint Francis",
+       "Saint John Plantation",
+       "Stockholm",
+       "T15 R6 WELS Twp",
+       "Van Buren",
+       "Wade",
+       "Wallagrass",
+       "Westmanland",
+       "Winterville Plt",
+       "Woodland"
+      ],
+      "votes": {
+       "Deveau, Daniel Victor": 5931,
+       "Fournier, Norman": 5575
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 1,
+      "party": {
+       "Caterina, Jean-Marie": "Democratic"
+      },
+      "towns": [
+       "Baldwin",
+       "Bridgton",
+       "Gorham",
+       "Scarborough",
+       "Sebago",
+       "Standish"
+      ],
+      "votes": {
+       "Caterina, Jean-Marie": 27599
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 2,
+      "party": {
+       "Tyler, Thomas M.": "Unenrolled"
+      },
+      "towns": [
+       "Casco",
+       "Falmouth",
+       "Frye Island",
+       "Gray",
+       "Harrison",
+       "Naples",
+       "New Gloucester",
+       "Raymond",
+       "Windham"
+      ],
+      "votes": {
+       "Tyler, Thomas M.": 28351
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 1,
+      "party": {
+       "Morgan, Ryan David": "Republican",
+       "Saviello, Thomas B.": "Independent"
+      },
+      "towns": [
+       "Farmington",
+       "Temple",
+       "Wilton"
+      ],
+      "votes": {
+       "Morgan, Ryan David": 1337,
+       "Saviello, Thomas B.": 1919
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 2,
+      "party": {
+       "Fowler, Fenwick L.": "Democratic",
+       "Johnson, Erik R.": "Republican"
+      },
+      "towns": [
+       "Farmington"
+      ],
+      "votes": {
+       "Fowler, Fenwick L.": 1730,
+       "Johnson, Erik R.": 1197
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 3,
+      "party": {
+       "Skolfield, Thomas H.": "Republican"
+      },
+      "towns": [
+       "Avon",
+       "Carthage",
+       "Coplin Plantation",
+       "Eustis/Twps",
+       "Phillips",
+       "Rangeley",
+       "Rangeley Plt",
+       "Sandy River Plantation",
+       "Strong",
+       "Washington Twp",
+       "Weld"
+      ],
+      "votes": {
+       "Skolfield, Thomas H.": 3330
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 4,
+      "party": {
+       "Carlton, Robert": "Republican"
+      },
+      "towns": [
+       "Carrabassett Valley",
+       "Dallas Plantation",
+       "Freeman Twp/Salem Twp",
+       "Industry",
+       "Kingfield",
+       "Madrid Twp",
+       "New Sharon",
+       "New Vineyard",
+       "Wyman Twp"
+      ],
+      "votes": {
+       "Carlton, Robert": 3072
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 5,
+      "party": {
+       "Gilbert, Jeffrey P.": "Republican",
+       "McGrane, Gary T.": "Democratic"
+      },
+      "towns": [
+       "Chesterville",
+       "Jay"
+      ],
+      "votes": {
+       "Gilbert, Jeffrey P.": 2098,
+       "McGrane, Gary T.": 1319
+      }
+     },
+     {
+      "county": "HAN",
+      "district": 1,
+      "party": {
+       "Clark, William F.": "Republican",
+       "Wentworth, Rebecca": "Democratic"
+      },
+      "towns": [
+       "Amherst",
+       "Aurora",
+       "Blue Hill",
+       "Eastbrook",
+       "Ellsworth/Fletchers Landing Twp",
+       "Gouldsboro/T7 SD Twp",
+       "Great Pond",
+       "Mariaville",
+       "Osborn",
+       "Otis",
+       "Sorrento",
+       "Sullivan",
+       "Surry",
+       "T10 SD Twp (Cherryfield)",
+       "T10 SD Twp (Milbridge)",
+       "T22 MD Twp (Beddington)",
+       "T3 ND Twp (Burlington)",
+       "T7 SD Twp (Steuben)",
+       "T9/T10 SD Twp (Franklin)",
+       "Waltham",
+       "Winter Harbor"
+      ],
+      "votes": {
+       "Clark, William F.": 6548,
+       "Wentworth, Rebecca": 5421
+      }
+     },
+     {
+      "county": "HAN",
+      "district": 3,
+      "party": {
+       "Dibella, Samuel D.": "Democratic",
+       "Paradis, Paul Albert": "Republican"
+      },
+      "towns": [
+       "Bar Harbor",
+       "Cranberry Isles",
+       "Franklin",
+       "Frenchboro",
+       "Hancock",
+       "Lamoine",
+       "Mount Desert",
+       "Southwest Harbor",
+       "Swans Island",
+       "Tremont",
+       "Trenton"
+      ],
+      "votes": {
+       "Dibella, Samuel D.": 6107,
+       "Paradis, Paul Albert": 5885
+      }
+     },
+     {
+      "county": "KEN",
+      "district": 1,
+      "party": {
+       "Crockett, Patsy A.": "Democratic"
+      },
+      "towns": [
+       "Augusta",
+       "Chelsea",
+       "China",
+       "Manchester",
+       "Sidney",
+       "Vassalboro",
+       "Windsor"
+      ],
+      "votes": {
+       "Crockett, Patsy A.": 17359
+      }
+     },
+     {
+      "county": "KEN",
+      "district": 3,
+      "party": {
+       "Jabar, George M. II": "Democratic"
+      },
+      "towns": [
+       "Albion/Unity Twp",
+       "Belgrade",
+       "Benton",
+       "Clinton",
+       "Oakland",
+       "Rome",
+       "Waterville",
+       "Winslow"
+      ],
+      "votes": {
+       "Jabar, George M. II": 18173
+      }
+     },
+     {
+      "county": "KNO",
+      "district": 2,
+      "party": {
+       "Hynd, Morgan (Declared Write-In)": "Democratic"
+      },
+      "towns": [
+       "Appleton",
+       "Cushing",
+       "Friendship",
+       "Union",
+       "Warren",
+       "Washington"
+      ],
+      "votes": {
+       "Hynd, Morgan (Declared Write-In)": 184
+      }
+     },
+     {
+      "county": "KNO",
+      "district": 3,
+      "party": {
+       "Page, Gordon V.": "Unenrolled/Independent",
+       "Ratner, Marc": "Democratic"
+      },
+      "towns": [
+       "Camden",
+       "Hope",
+       "Isle Au Haut",
+       "Matinicus Isle Plantation",
+       "North Haven",
+       "Owls Head",
+       "Rockport",
+       "Vinalhaven"
+      ],
+      "votes": {
+       "Page, Gordon V.": 3719,
+       "Ratner, Marc": 5073
+      }
+     },
+     {
+      "county": "LIN",
+      "district": 1,
+      "party": {
+       "Goodkowsky, Evan C.": "Democratic"
+      },
+      "towns": [
+       "Boothbay",
+       "Boothbay Harbor",
+       "Edgecomb",
+       "Southport",
+       "Westport Island",
+       "Wiscasset"
+      ],
+      "votes": {
+       "Goodkowsky, Evan C.": 5984
+      }
+     },
+     {
+      "county": "LIN",
+      "district": 3,
+      "party": {
+       "Levesque, David J.": "Democratic"
+      },
+      "towns": [
+       "Alna",
+       "Damariscotta",
+       "Dresden",
+       "Jefferson",
+       "Newcastle",
+       "Somerville",
+       "Whitefield"
+      ],
+      "votes": {
+       "Levesque, David J.": 6268
+      }
+     },
+     {
+      "county": "OXF",
+      "district": 1,
+      "party": {
+       "Millett, H. Sawin Jr.": "Republican"
+      },
+      "towns": [
+       "Albany Township",
+       "Brownfield",
+       "Denmark",
+       "Fryeburg",
+       "Greenwood",
+       "Hiram",
+       "Lovell",
+       "Mason Twp",
+       "Norway",
+       "Porter",
+       "Stoneham",
+       "Stow",
+       "Sweden",
+       "Waterford"
+      ],
+      "votes": {
+       "Millett, H. Sawin Jr.": 9272
+      }
+     },
+     {
+      "county": "OXF",
+      "district": 2,
+      "party": {
+       "Keim, Lisa M.": "Republican",
+       "Walker, John": "Independent"
+      },
+      "towns": [
+       "Andover",
+       "Bethel",
+       "Byron",
+       "Canton",
+       "Dixfield",
+       "Gilead",
+       "Hanover",
+       "Lincoln Plantation",
+       "Mexico",
+       "Milton Twp",
+       "Newry",
+       "Peru",
+       "Rangeley/Twps",
+       "Roxbury",
+       "Rumford",
+       "Upton"
+      ],
+      "votes": {
+       "Keim, Lisa M.": 6439,
+       "Walker, John": 3345
+      }
+     },
+     {
+      "county": "PEN",
+      "district": 1,
+      "party": {
+       "Tremble, Daniel J.": "Democratic",
+       "Weston, Cary M.": "Republican"
+      },
+      "towns": [
+       "Bangor",
+       "Brewer",
+       "Clifton",
+       "Eddington",
+       "Holden",
+       "Orrington"
+      ],
+      "votes": {
+       "Tremble, Daniel J.": 14459,
+       "Weston, Cary M.": 12503
+      }
+     },
+     {
+      "county": "PEN",
+      "district": 2,
+      "party": {
+       "Cushing, Andre E. III": "Republican"
+      },
+      "towns": [
+       "Carmel",
+       "Charleston",
+       "Corinna",
+       "Corinth",
+       "Dexter",
+       "Dixmont",
+       "Etna",
+       "Exeter",
+       "Garland",
+       "Glenburn",
+       "Hampden",
+       "Hermon",
+       "Hudson",
+       "Kenduskeag",
+       "Levant",
+       "Newburgh",
+       "Newport",
+       "Plymouth",
+       "Stetson"
+      ],
+      "votes": {
+       "Cushing, Andre E. III": 24007
+      }
+     },
+     {
+      "county": "PIS",
+      "district": 2,
+      "party": {
+       "Torbett, Andrew R.": "Republican"
+      },
+      "towns": [
+       "Atkinson Township",
+       "Dover-Foxcroft",
+       "Medford",
+       "Orneville Twp",
+       "Sebec"
+      ],
+      "votes": {
+       "Torbett, Andrew R.": 2631
+      }
+     },
+     {
+      "county": "PIS",
+      "district": 3,
+      "party": {
+       "Erkkinen, Wayne E.": "Republican"
+      },
+      "towns": [
+       "Beaver Cove",
+       "Brownville/Twps",
+       "Greenville/Twps",
+       "Lake View Plantation",
+       "Milo",
+       "Monson",
+       "Piscataquis Twps"
+      ],
+      "votes": {
+       "Erkkinen, Wayne E.": 2766
+      }
+     },
+     {
+      "county": "SAG",
+      "district": 1,
+      "party": {
+       "Crosby, Charles Earl III": "Democratic"
+      },
+      "towns": [
+       "Bowdoin",
+       "Topsham"
+      ],
+      "votes": {
+       "Crosby, Charles Earl III": 6583
+      }
+     },
+     {
+      "county": "SAG",
+      "district": 2,
+      "party": {
+       "August, Stephen M.": "Democratic",
+       "Wright, Wendy A.": "Republican"
+      },
+      "towns": [
+       "Bath",
+       "Bowdoinham"
+      ],
+      "votes": {
+       "August, Stephen M.": 4390,
+       "Wright, Wendy A.": 2589
+      }
+     },
+     {
+      "county": "SAG",
+      "district": 3,
+      "party": {
+       "James, Kelly F.": "Republican",
+       "McPhee, Todd W.": "Democratic"
+      },
+      "towns": [
+       "Arrowsic",
+       "Georgetown",
+       "Phippsburg",
+       "Richmond",
+       "West Bath",
+       "Woolwich"
+      ],
+      "votes": {
+       "James, Kelly F.": 3990,
+       "McPhee, Todd W.": 4417
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 1,
+      "party": {
+       "Sezak, Robert": "Non-Partisan",
+       "Toto-Lawrence, Caroline W.": "Non-Partisan"
+      },
+      "towns": [
+       "Fairfield",
+       "Norridgewock"
+      ],
+      "votes": {
+       "Sezak, Robert": 3063,
+       "Toto-Lawrence, Caroline W.": 1426
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 2,
+      "party": {
+       "Johnson, Cyprien J.": "Non-Partisan"
+      },
+      "towns": [
+       "Anson",
+       "Bingham",
+       "Concord Twp",
+       "Highland Plantation",
+       "Jackman/Twps",
+       "Lexington Twp",
+       "Madison",
+       "Mercer",
+       "Moscow/Twps",
+       "New Portland",
+       "Smithfield",
+       "Starks"
+      ],
+      "votes": {
+       "Johnson, Cyprien J.": 4892
+      }
+     },
+     {
+      "county": "WAL",
+      "district": 2,
+      "party": {
+       "Cohen, Alan M.": "Democratic",
+       "Kelley, Kevin J.": "Republican"
+      },
+      "towns": [
+       "Frankfort",
+       "Jackson",
+       "Monroe",
+       "Prospect",
+       "Searsport",
+       "Stockton Springs",
+       "Swanville",
+       "Winterport"
+      ],
+      "votes": {
+       "Cohen, Alan M.": 3470,
+       "Kelley, Kevin J.": 4435
+      }
+     },
+     {
+      "county": "WAL",
+      "district": 3,
+      "party": {
+       "Brown, Elise S.": "Democratic",
+       "Parker, Timothy Allen Jr.": "Republican"
+      },
+      "towns": [
+       "Brooks",
+       "Burnham",
+       "Freedom",
+       "Knox",
+       "Liberty",
+       "Montville",
+       "Morrill",
+       "Palermo",
+       "Searsmont",
+       "Thorndike",
+       "Troy",
+       "Unity"
+      ],
+      "votes": {
+       "Brown, Elise S.": 3871,
+       "Parker, Timothy Allen Jr.": 4036
+      }
+     },
+     {
+      "county": "WAS",
+      "district": 1,
+      "party": {
+       "Howard, William W. III": "Republican"
+      },
+      "towns": [
+       "Alexander",
+       "Baileyville",
+       "Baring Plantation",
+       "Beddington",
+       "Calais",
+       "Centerville Twp",
+       "Charlotte",
+       "Cooper",
+       "Crawford",
+       "Danforth/Brookton Twp",
+       "Day Block Twp (T31 MD BPP)",
+       "Deblois",
+       "Grand Lake Stream Plantation",
+       "Greenlaw Chopping Twp",
+       "Indian Township",
+       "Marshfield",
+       "Meddybemps",
+       "Northfield",
+       "Princeton/Big Lake Twp",
+       "Robbinston",
+       "Sakom Twp",
+       "Talmadge",
+       "Topsfield",
+       "Vanceboro",
+       "Waite",
+       "Wesley",
+       "Whitneyville"
+      ],
+      "votes": {
+       "Howard, William W. III": 4822
+      }
+     },
+     {
+      "county": "WAS",
+      "district": 2,
+      "party": {
+       "Burns, David C.": "Republican"
+      },
+      "towns": [
+       "Cathance Twp",
+       "Cutler",
+       "Dennysville/Edmunds Twp",
+       "East Machias",
+       "Eastport",
+       "Lubec",
+       "Machias",
+       "Pembroke",
+       "Perry",
+       "Pleasant Point Voting District",
+       "Whiting"
+      ],
+      "votes": {
+       "Burns, David C.": 4235
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 4,
+      "party": {
+       "Ring, Donna L.": "Republican"
+      },
+      "towns": [
+       "Alfred",
+       "Dayton",
+       "Limerick",
+       "Lyman",
+       "Sanford",
+       "Waterboro"
+      ],
+      "votes": {
+       "Ring, Donna L.": 18888
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 5,
+      "party": {
+       "Clark, Richard": "Democratic",
+       "Wiswell, Susan Jane": "Republican"
+      },
+      "towns": [
+       "Eliot",
+       "Kittery",
+       "Ogunquit",
+       "Wells",
+       "York"
+      ],
+      "votes": {
+       "Clark, Richard": 17230,
+       "Wiswell, Susan Jane": 11494
+      }
+     }
+    ],
+    "sha256": "cf8850bbeaf4ba0558bdd989a47a6f83f405a3f2029560f5423aa658064d5fde"
+   },
+   "2026": {
+    "date": "2026-11-03",
+    "races": [
+     {
+      "county": "AND",
+      "district": 2,
+      "party": {
+       "Poirier, Roland L.": "Democratic"
+      },
+      "towns": [
+       "Lewiston"
+      ],
+      "votes": {
+       "Poirier, Roland L.": 5129
+      }
+     },
+     {
+      "county": "AND",
+      "district": 3,
+      "party": {
+       "Chateauvert, Glenn Evan": "Republican"
+      },
+      "towns": [
+       "Durham",
+       "Greene",
+       "Lewiston"
+      ],
+      "votes": {
+       "Chateauvert, Glenn Evan": 6416
+      }
+     },
+     {
+      "county": "AND",
+      "district": 5,
+      "party": {
+       "Bell, Gordon W.": "Republican"
+      },
+      "towns": [
+       "Auburn"
+      ],
+      "votes": {
+       "Bell, Gordon W.": 4805
+      }
+     },
+     {
+      "county": "AND",
+      "district": 7,
+      "party": {
+       "Baumann, Coreene A.": "Republican"
+      },
+      "towns": [
+       "Leeds",
+       "Livermore",
+       "Livermore Falls",
+       "Minot",
+       "Turner"
+      ],
+      "votes": {
+       "Baumann, Coreene A.": 6729
+      }
+     },
+     {
+      "county": "ARO",
+      "district": 1,
+      "party": {
+       "Dobbins, William T.": "Republican"
+      },
+      "towns": [
+       "Amity",
+       "Benedicta/Silver Ridge Twps",
+       "Blaine",
+       "Bridgewater",
+       "Crystal",
+       "Dyer Brook",
+       "Easton",
+       "Fort Fairfield",
+       "Glenwood Plt",
+       "Hammond",
+       "Haynesville",
+       "Hersey",
+       "Hodgdon/Cary Twp",
+       "Houlton",
+       "Island Falls",
+       "Linneus",
+       "Littleton",
+       "Ludlow",
+       "Macwahoc Plt/Molunkus Twp",
+       "Mars Hill",
+       "Merrill",
+       "Molunkus Twp",
+       "Molunkus Twp/T1 R5 WELS",
+       "Monticello",
+       "Moro Plt",
+       "New Limerick",
+       "Oakfield",
+       "Orient",
+       "Reed Plt",
+       "Sherman",
+       "Smyrna",
+       "Weston"
+      ],
+      "votes": {
+       "Dobbins, William T.": 8176
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 3,
+      "party": {
+       "Leshure, Amy": "Democratic",
+       "Vail, Robert P.": "Unenrolled"
+      },
+      "towns": [
+       "Brunswick",
+       "Chebeague Island",
+       "Cumberland",
+       "Freeport",
+       "Harpswell",
+       "Long Island",
+       "North Yarmouth",
+       "Pownal",
+       "Yarmouth"
+      ],
+      "votes": {
+       "Leshure, Amy": 25748,
+       "Vail, Robert P.": 9510
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 4,
+      "party": {
+       "Smith, Patricia A.": "Democratic"
+      },
+      "towns": [
+       "Cape Elizabeth",
+       "Portland",
+       "South Portland",
+       "Westbrook"
+      ],
+      "votes": {
+       "Smith, Patricia A.": 27445
+      }
+     },
+     {
+      "county": "CUM",
+      "district": 5,
+      "party": {
+       "Chann, Marpheen": "Democratic"
+      },
+      "towns": [
+       "Portland"
+      ],
+      "votes": {
+       "Chann, Marpheen": 28774
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 4,
+      "party": {
+       "Ireland, Earl Lee": "Republican"
+      },
+      "towns": [
+       "Carrabassett Valley",
+       "Dallas Plt",
+       "Freeman/Salem Twp",
+       "Industry",
+       "Kingfield",
+       "Madrid Twp",
+       "New Sharon",
+       "New Vineyard",
+       "Wyman Twp"
+      ],
+      "votes": {
+       "Ireland, Earl Lee": 2590
+      }
+     },
+     {
+      "county": "FRA",
+      "district": 5,
+      "party": {
+       "Gilbert, Jeffrey P.": "Republican",
+       "McGrane, Gary T.": "Democratic"
+      },
+      "towns": [
+       "Chesterville",
+       "Jay"
+      ],
+      "votes": {
+       "Gilbert, Jeffrey P.": 1667,
+       "McGrane, Gary T.": 1252
+      }
+     },
+     {
+      "county": "HAN",
+      "district": 2,
+      "party": {
+       "Wombacher, John A.": "Democratic"
+      },
+      "towns": [
+       "Brooklin",
+       "Brooksville",
+       "Bucksport",
+       "Castine",
+       "Dedham",
+       "Deer Isle",
+       "Orland",
+       "Penobscot",
+       "Sedgwick",
+       "Stonington",
+       "Verona Island"
+      ],
+      "votes": {
+       "Wombacher, John A.": 8036
+      }
+     },
+     {
+      "county": "KEN",
+      "district": 2,
+      "party": {
+       "Madore, Noel": "Democratic",
+       "Pietroski, Joseph J.": "Republican"
+      },
+      "towns": [
+       "Farmingdale",
+       "Fayette",
+       "Gardiner",
+       "Hallowell",
+       "Litchfield",
+       "Monmouth",
+       "Mount Vernon",
+       "Pittston",
+       "Randolph",
+       "Readfield",
+       "Vienna",
+       "Wayne",
+       "West Gardiner",
+       "Winthrop"
+      ],
+      "votes": {
+       "Madore, Noel": 11417,
+       "Pietroski, Joseph J.": 11372
+      }
+     },
+     {
+      "county": "KNO",
+      "district": 1,
+      "party": {
+       "Glaser, Edward B.": "Democratic"
+      },
+      "towns": [
+       "Rockland",
+       "Saint George",
+       "South Thomaston",
+       "Thomaston"
+      ],
+      "votes": {
+       "Glaser, Edward B.": 5848
+      }
+     },
+     {
+      "county": "LIN",
+      "district": 2,
+      "party": {
+       "Voskian, Walter J.": "Democratic"
+      },
+      "towns": [
+       "Bremen",
+       "Bristol/Louds Island Twp",
+       "Monhegan Island Plt",
+       "Nobleboro",
+       "South Bristol",
+       "Waldoboro"
+      ],
+      "votes": {
+       "Voskian, Walter J.": 5404
+      }
+     },
+     {
+      "county": "OXF",
+      "district": 3,
+      "party": {
+       "Herrick, Lloyd C.": "Republican",
+       "Jamison, Janet A.": "Democratic"
+      },
+      "towns": [
+       "Buckfield",
+       "Hartford",
+       "Hebron",
+       "Otisfield",
+       "Oxford",
+       "Paris",
+       "Sumner",
+       "West Paris",
+       "Woodstock"
+      ],
+      "votes": {
+       "Herrick, Lloyd C.": 6160,
+       "Jamison, Janet A.": 3763
+      }
+     },
+     {
+      "county": "PEN",
+      "district": 3,
+      "party": {
+       "Marshall, David S.": "Republican"
+      },
+      "towns": [
+       "Alton",
+       "Argyle Twp",
+       "Bradford",
+       "Bradley",
+       "Burlington",
+       "Carroll Plt",
+       "Chester/Mattamiscontis Twp",
+       "Drew Twp",
+       "East Millinocket",
+       "Edinburg",
+       "Enfield",
+       "Greenbush",
+       "Howland",
+       "Lagrange",
+       "Lakeville",
+       "Lee",
+       "Lincoln",
+       "Lowell",
+       "Mattawamkeag",
+       "Maxfield",
+       "Medway",
+       "Milford/Greenfield Twp",
+       "Millinocket/Penobscot Twps",
+       "Mount Chase",
+       "Old Town/Argyle Twp",
+       "Orono",
+       "Passadumkeag",
+       "Patten",
+       "Penobscot Nation Voting District/Argyle Twp",
+       "Seboeis Plt",
+       "Springfield/Kingman Twp/Prentiss Twp",
+       "Stacyville/Herseytown Twp",
+       "Veazie",
+       "Webster Plt",
+       "Winn",
+       "Woodville"
+      ],
+      "votes": {
+       "Marshall, David S.": 18102
+      }
+     },
+     {
+      "county": "PIS",
+      "district": 1,
+      "party": {
+       "Davis, Paul T. Sr": "Republican"
+      },
+      "towns": [
+       "Abbot",
+       "Bowerbank",
+       "Guilford/Kingsbury Plt",
+       "Monson/Blanchard Twp",
+       "Parkman",
+       "Sangerville",
+       "Shirley",
+       "Wellington",
+       "Willimantic"
+      ],
+      "votes": {
+       "Davis, Paul T. Sr": 2447
+      }
+     },
+     {
+      "county": "PIS",
+      "district": 3,
+      "party": {
+       "Coover, Adam B.": "Republican"
+      },
+      "towns": [
+       "Beaver Cove",
+       "Brownville/Twps",
+       "Elliotsville Twp",
+       "Greenville",
+       "Lake View Plt",
+       "Millinocket PIS Twps",
+       "Milo"
+      ],
+      "votes": {
+       "Coover, Adam B.": 2375
+      }
+     },
+     {
+      "county": "SAG",
+      "district": 2,
+      "party": {
+       "August, Stephen M.": "Democratic"
+      },
+      "towns": [
+       "Bath",
+       "Bowdoinham"
+      ],
+      "votes": {
+       "August, Stephen M.": 5364
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 2,
+      "party": {
+       "Skillings, Donald L.": "Non-Partisan"
+      },
+      "towns": [
+       "Anson",
+       "Attean Twp/Raytown Twp/Upper Enchanted",
+       "Carrying Place Twp/Concord Twp",
+       "Concord Twp",
+       "Highland Plt",
+       "Lexington Twp",
+       "Madison",
+       "Mercer",
+       "New Portland",
+       "Smithfield",
+       "Spring Lake Twp",
+       "Starks"
+      ],
+      "votes": {
+       "Skillings, Donald L.": 4143
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 3,
+      "party": {
+       "Seekins, Scott Allen": "Non-Partisan",
+       "Short, Stanley B. Jr.": "Non-Partisan"
+      },
+      "towns": [
+       "Cambridge",
+       "Detroit",
+       "Harmony",
+       "Palmyra",
+       "Pittsfield",
+       "Ripley",
+       "Saint Albans"
+      ],
+      "votes": {
+       "Seekins, Scott Allen": 184,
+       "Short, Stanley B. Jr.": 176
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 4,
+      "party": {
+       "Alsop, John D.": "Non-Partisan",
+       "Johnson, Cyprien J.": "Non-Partisan"
+      },
+      "towns": [
+       "Cornville",
+       "Skowhegan"
+      ],
+      "votes": {
+       "Alsop, John D.": 1901,
+       "Johnson, Cyprien J.": 1933
+      }
+     },
+     {
+      "county": "SOM",
+      "district": 5,
+      "party": {
+       "Dunphy, Larry C.": "Non-Partisan"
+      },
+      "towns": [
+       "Athens",
+       "Bingham",
+       "Brighton Plt",
+       "Canaan",
+       "Caratunk",
+       "Dennistown Plt",
+       "Embden",
+       "Hartland",
+       "Jackman/Long Pond Twp/Parlin Pond Twp",
+       "Moose River",
+       "Moscow",
+       "Moxie Gore",
+       "Pleasant Ridge Plt",
+       "Rockwood Strip Twp",
+       "Sapling Twp/Seeboomook Twp/Tomhegan Twp",
+       "Solon",
+       "The Forks Plt",
+       "West Forks Plt"
+      ],
+      "votes": {
+       "Dunphy, Larry C.": 4097
+      }
+     },
+     {
+      "county": "WAL",
+      "district": 1,
+      "party": {
+       "Pinkham Bebb, Breanna": "Democratic",
+       "Wagner, Alphonzo Thomas III": "Republican"
+      },
+      "towns": [
+       "Belfast",
+       "Belmont",
+       "Islesboro",
+       "Lincolnville",
+       "Northport",
+       "Waldo"
+      ],
+      "votes": {
+       "Pinkham Bebb, Breanna": 5387,
+       "Wagner, Alphonzo Thomas III": 2269
+      }
+     },
+     {
+      "county": "WAS",
+      "district": 3,
+      "party": {
+       "Hammond, Courtney K.": "Republican"
+      },
+      "towns": [
+       "Addison",
+       "Beals",
+       "Cherryfield",
+       "Columbia",
+       "Columbia Falls/Centerville Twp",
+       "Harrington",
+       "Jonesboro",
+       "Jonesport",
+       "Machiasport",
+       "Milbridge",
+       "Roque Bluffs",
+       "Steuben"
+      ],
+      "votes": {
+       "Hammond, Courtney K.": 4119
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 1,
+      "party": {
+       "Andrews, Robert L.": "Republican"
+      },
+      "towns": [
+       "Acton",
+       "Berwick",
+       "Cornish",
+       "Lebanon",
+       "Limington",
+       "Newfield",
+       "North Berwick",
+       "Parsonsfield",
+       "Shapleigh",
+       "South Berwick"
+      ],
+      "votes": {
+       "Andrews, Robert L.": 14463
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 2,
+      "party": {
+       "Ortiz, Doris E.": "Democratic"
+      },
+      "towns": [
+       "Arundel",
+       "Biddeford",
+       "Kennebunk",
+       "Kennebunkport"
+      ],
+      "votes": {
+       "Ortiz, Doris E.": 17575
+      }
+     },
+     {
+      "county": "YOR",
+      "district": 3,
+      "party": {
+       "Chenette, Justin M.": "Democratic"
+      },
+      "towns": [
+       "Buxton",
+       "Hollis",
+       "Old Orchard Beach",
+       "Saco"
+      ],
+      "votes": {
+       "Chenette, Justin M.": 18372
+      }
+     }
+    ],
+    "sha256": "ec41ded3f0963523f92ed6c8c1a1649b27bad4fd195acd91876f456056f19df2"
+   }
+  }
+ }
+}

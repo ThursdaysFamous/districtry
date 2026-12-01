@@ -17,8 +17,8 @@
   "robots-unreadable": 4,
   "stack-not-token": 9,
   "tls-chain": 1,
-  "token-ok": 256,
-  "token-refused": 6,
+  "token-ok": 258,
+  "token-refused": 7,
   "token-refused-and-stack": 58
  },
  "hosts": {
@@ -3750,6 +3750,25 @@
     "wi/scripts/build_wi_county_board_directory.py": "browser"
    }
   },
+  "somersetcounty-me.org": {
+   "host": "somersetcounty-me.org",
+   "url": "https://somersetcounty-me.org/county-commissioners/",
+   "cells": {
+    "requests+token": {
+     "kind": "ok",
+     "note": "HTTP 200, 184673 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 2 group(s) bind this client with 3 rule(s)"
+   },
+   "verdict": "token-ok",
+   "note": "requests+token HTTP 200, 184673 bytes",
+   "callers": {
+    "me/scripts/build_me_county_commissioners.py": "both"
+   },
+   "measured": "2026-11-30"
+  },
   "sos.iowa.gov": {
    "host": "sos.iowa.gov",
    "url": "https://sos.iowa.gov/auditors/",
@@ -4287,6 +4306,25 @@
     "scripts/washington_county_board_scraper.py": "self",
     "scripts/washington_municipal_officials_scraper.py": "unknown"
    }
+  },
+  "washingtoncountymaine.com": {
+   "host": "washingtoncountymaine.com",
+   "url": "https://washingtoncountymaine.com/policies/commissioners/",
+   "cells": {
+    "requests+token": {
+     "kind": "ok",
+     "note": "HTTP 200, 259301 bytes (page carries a captcha widget)"
+    }
+   },
+   "robots": {
+    "requests+token": "read, 1 group(s) bind this client with 26 rule(s)"
+   },
+   "verdict": "token-ok",
+   "note": "requests+token HTTP 200, 259301 bytes (page carries a captcha widget)",
+   "callers": {
+    "me/scripts/build_me_county_commissioners.py": "both"
+   },
+   "measured": "2026-11-30"
   },
   "webapi.legistar.com": {
    "host": "webapi.legistar.com",
@@ -7978,6 +8016,39 @@
    "callers": {
     "ia/scripts/ia_county_minutes_chair_scraper.py": "self"
    }
+  },
+  "www.maine.gov": {
+   "host": "www.maine.gov",
+   "url": "https://www.maine.gov/sos/elections-voting/election-results-data",
+   "cells": {
+    "requests+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "stdlib+token": {
+     "kind": "refused",
+     "note": "HTTP 403"
+    },
+    "requests+chrome": {
+     "kind": "ok",
+     "note": "HTTP 200, 124615 bytes"
+    }
+   },
+   "robots": {
+    "requests+token": "refused to this client (HTTP 403) \u2014 no readable policy"
+   },
+   "verdict": "token-refused",
+   "note": "requests+token HTTP 403; stdlib+token HTTP 403; requests+chrome HTTP 200, 124615 bytes",
+   "root": {
+    "kind": "refused",
+    "note": "HTTP 403"
+   },
+   "callers": {
+    "scripts/build_county_pages.py": "unknown",
+    "me/scripts/build_me_county_commissioners.py": "both",
+    "me/scripts/validate_sources.py": "self"
+   },
+   "measured": "2026-11-30"
   },
   "www.manitowoc.org": {
    "host": "www.manitowoc.org",

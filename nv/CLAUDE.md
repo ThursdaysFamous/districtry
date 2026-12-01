@@ -75,8 +75,20 @@ names them.
 counties and Carson City, and no elementary or secondary ones. No trustee is named yet (gap
 `nv-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
-office is empty. Recorded as gap `nv-county-officials`.
+**THE COUNTY CARD NAMES EVERY COUNTY'S COMMISSIONERS SINCE 2026-11-30** (16 counties, 70 seats; Carson
+City's board is the City card's). `data/source/nv-county-commission-seats.json` writes them down by hand
+from each county's own page, and `nv/scripts/build_nv_county_commissioners.py`, through the same fleet
+module (`scripts/city_councils.py`, with its `units` and `unknown_by` options), re-reads every page on each
+build and refuses to write unless every name is on its page. The Secretary of State's results sites answer
+this project's reader with an Incapsula challenge, so no statewide list was read. **WHO ELECTS EACH SEAT**:
+Clark's and Washoe's commissioners by one district's voters (NRS 244.016, 244.014), not drawn (gap
+`nv-commission-district-maps`); Douglas's, Eureka's, Lyon's and Storey's by the whole county, as their pages
+say; in the other ten counties the page does not say (NRS 244.050 lets them choose), the seat carries
+`by: "unknown"`, and the card says the page does not say rather than "the whole county". **ESMERALDA'S SITE
+DISALLOWS EVERY PATH** in its robots.txt, so its page was read once by hand in Adam's Chrome
+(`data/source/councils/`). The winners of 3 November 2026 take office on 4 January 2027 (a `WATCH.md` row),
+and the card says names change then. The counties' other elected officers are not named (gap
+`nv-county-officials`). Per-county pages: `county-commissioner/`, with `county-commissioner.html`.
 
 **THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Las Vegas,
 Henderson, Reno, North Las Vegas, Sparks and Carson City (35 seats). `data/source/nv-city-council-seats.json`

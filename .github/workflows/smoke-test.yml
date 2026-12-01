@@ -1995,6 +1995,40 @@ jobs:
           python3 nm/scripts/build_nm_county_commissioners.py --check
           python3 nm/scripts/build_nm_commission_districts.py --check
 
+      # Idaho names every county's three county commissioners from the
+      # Secretary of State's 2022 and 2024 general election results, with Ada
+      # County's 2024 races from the county's own official results. Offline:
+      # the names against the saved results they were read from, and the
+      # card's wording.
+      - name: ID county commissioners match their record
+        if: ${{ !cancelled() }}
+        run: python3 id/scripts/build_id_county_commissioners.py --check
+
+      # Maine names every county's county commissioners from the Secretary
+      # of State's 2022 and 2024 county commissioner tabulations, with four
+      # appointees named from the Governor's notices or the county's own page.
+      # Offline: the names against the saved results they were read from, the
+      # 2026 ballot against the state's cycle list, and the card's wording.
+      - name: ME county commissioners match their record
+        if: ${{ !cancelled() }}
+        run: |
+          # openpyxl is real for the build path, which reads the Secretary of
+          # State's spreadsheets, and validate_workflow_deps.py reads an entry
+          # point's function-local imports as what running it needs, so it is
+          # installed here (the Georgia county maps step's rule).
+          pip install -c scripts/requirements.txt openpyxl
+          python3 me/scripts/build_me_county_commissioners.py --check
+
+      - name: MT county commissioners match their record
+        if: ${{ !cancelled() }}
+        run: |
+          # openpyxl is real for the build path, which reads Treasure County's
+          # 2024 races from the Secretary of State's precinct workbook, and
+          # validate_workflow_deps.py reads an entry point's function-local
+          # imports as what running it needs (the Georgia county maps step's rule).
+          pip install -c scripts/requirements.txt openpyxl
+          python3 mt/scripts/build_mt_county_commissioners.py --check
+
       # Georgia draws a county's commission or school board districts only
       # from a map office file the precinct check passed: each district
       # contest on the 2024 and 2026 ballots read against the 2024 precinct
@@ -2119,13 +2153,18 @@ jobs:
       # county's or borough's own pages. Offline: every county or borough the
       # layer draws, and every name a page read by hand holds in its kept
       # excerpt.
-      - name: PA, FL and AZ county boards and Alaska's borough officials match their pages
+      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards and Alaska's borough officials match their pages
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
           python3 fl/scripts/build_fl_county_commissioners.py --check
           python3 az/scripts/build_az_county_supervisors.py --check
           python3 ak/scripts/build_ak_borough_officials.py --check
+          python3 nv/scripts/build_nv_county_commissioners.py --check
+          python3 ut/scripts/build_ut_county_commissioners.py --check
+          python3 wy/scripts/build_wy_county_commissioners.py --check
+          python3 co/scripts/build_co_county_commissioners.py --check
+          python3 al/scripts/build_al_county_commissioners.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

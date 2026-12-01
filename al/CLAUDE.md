@@ -57,9 +57,17 @@ town and that the county is the local government there.
 and city systems) and nothing on its elementary or secondary layers (measured 2026-11-12), so those
 two layers are not drawn. No school board member is named yet (gap `al-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
-office is empty. Each county is governed by an elected county commission and elects officers such as
-a probate judge and a sheriff. Recorded as gap `al-county-officials`.
+**THE COUNTY CARD NAMES ALL 67 COUNTY COMMISSIONS SINCE 2026-12-01** (354 seats, Adam's
+"County sites, checked by results"): `data/source/al-county-commission-seats.json` writes them down
+by hand from each county's own page where one could be read (39 with the token, 4 once by hand in
+Adam's Chrome), and from the Secretary of State's precinct results, kept as text in
+`data/source/councils/al-results-<year>-general.txt`, in the 24 counties with no readable page and
+for every seat a 3 November 2026 race replaced. `scripts/build_al_county_commissioners.py` proves
+every name against its source on every build; its docstring says which counties and why. Who elects
+each seat was measured from the results (no district is drawn: gap `al-commission-district-maps`);
+in 13 counties the probate judge chairs. **Alabama's commissioners take office on the second
+Wednesday after the general election** (11 November 2026), so the card never says January. The
+other county officers, such as the sheriff, are not named (gap `al-county-officials`).
 
 **THE 24 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**:
 Huntsville, Birmingham, Montgomery, Mobile, Tuscaloosa, Hoover, Auburn, Dothan, Decatur, Madison,

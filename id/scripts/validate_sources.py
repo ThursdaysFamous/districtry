@@ -180,6 +180,12 @@ PROVENANCE = [
         "source_url": "https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37",
         "note": "Nampa's 6 council districts from the city's own map server, read through the ArcGIS Online address its Council District Lookup uses, pre-built by the same builder into the same file.",
     },
+    {
+        "layer": "county",
+        "app_file": "id-county-commissioners.json",
+        "source_url": "https://canvass.sos.idaho.gov/",
+        "note": "Every county's board of three county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's Elections Database (its CSV export of office 607, County Commissioner), with Ada County's 2024 races from the county's own official results and each county's official 2026 results on results.voteidaho.gov marking the seats that change in January 2027, read by id/scripts/build_id_county_commissioners.py (row in id/WATCH.md for January 2027 and after each general election).",
+    },
 ]
 
 # Idaho's envelope, as index.html writes it for the ZIP layer

@@ -67,6 +67,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/co-district-judges.json",
   "./data/app/co-city-councils.json",
+  "./data/app/co-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

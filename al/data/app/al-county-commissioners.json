@@ -1,0 +1,3591 @@
+{
+ "01001": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Autauga County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "rusty.jacksland@autauga.com",
+    "name": "Rusty Jacksland",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.autaugaco.org/home/county-government/commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "john@thrailkillbuilders.com",
+    "name": "John L. Thrailkill",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.autaugaco.org/home/county-government/commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "bill.tatum@autauga.com",
+    "name": "Bill Tatum",
+    "phone": "cell 334-657-3641",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.autaugaco.org/home/county-government/commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jaythompson3@gmail.com",
+    "name": "Jay Thompson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.autaugaco.org/home/county-government/commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "terry.tanner@autauga.com",
+    "name": "Terry Tanner",
+    "phone": "cell 334-657-4152",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.autaugaco.org/home/county-government/commissioners/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01003": {
+  "body": "County Commission",
+  "how": "The whole county elects every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Baldwin County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Richard L. Cox",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Angelo Fermo",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Billie Jo Underwood",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "John \"Tater\" Harris",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.baldwincountyal.gov/government/baldwin-county-commission/county-commissioners"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01005": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Barbour County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Barbour County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Rachel T. Smith",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jason Bennett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Frances Crews Shipman",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Eric Pomeroy",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jerry A. McGilvray",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Karen Y. Collins",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Stan Adams",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01007": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Bibb County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Jeremy Lightsey",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://bibbal.com/the-county-commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Gary Uber",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://bibbal.com/the-county-commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Matt Downs",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://bibbal.com/the-county-commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ty Corbell",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://bibbal.com/the-county-commission/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Rodney Stabler",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://bibbal.com/the-county-commission/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01009": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Blount County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bradley Harvey",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://blountcountyal.gov/government/county-commissioners/"
+   },
+   {
+    "byWard": true,
+    "name": "Allen Armstrong",
+    "phone": "205-590-2851",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://blountcountyal.gov/government/county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Chad Trammell",
+    "phone": "205-429-5155",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://blountcountyal.gov/government/county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Chase Moore",
+    "phone": "205-493-1742",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://blountcountyal.gov/government/county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Nick Washburn",
+    "phone": "205-973-0744",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://blountcountyal.gov/government/county-commissioners/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01011": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Bullock County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Bullock County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Alonza B. Ellis, Jr.",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Don Larkins",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Curtis E. Pritchett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   },
+   {
+    "byWard": false,
+    "name": "John McGowan",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Solomon Marlow, Jr.",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01013": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Butler County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "jdpeavy52@gmail.com",
+    "name": "Joey Peavy",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.butlercogov.com/commissioner-bios",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "dexterdavidson24@gmail.com",
+    "name": "Dexter Davidson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.butlercogov.com/commissioner-bios",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Rebecca M. Butts",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.butlercogov.com/commissioner-bios",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Allin Whittle",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.butlercogov.com/commissioner-bios",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "darrellsanders63@yahoo.com",
+    "name": "Darrell Sanders",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.butlercogov.com/commissioner-bios",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01015": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Calhoun County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Fred Wilson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.calhouncounty.org/govt/index.html",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Danny Shears",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.calhouncounty.org/govt/index.html",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Michael Webb",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.calhouncounty.org/govt/index.html",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tobi Burt",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.calhouncounty.org/govt/index.html",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Lee Patterson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.calhouncounty.org/govt/index.html",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01017": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Chambers County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Charlie Williams",
+    "phone": "(706) 773-5890",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Douglas Jones, Sr.",
+    "phone": "home (334) 864-0427",
+    "phonesExtra": [
+     "cell (334) 497-1661"
+    ],
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "John Benefield",
+    "phone": "cell (334) 755-5301",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Samuel Bradford",
+    "phone": "home (334) 576-3729",
+    "phonesExtra": [
+     "cell (706) 773-6179"
+    ],
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Sara Crutchfield",
+    "phone": "cell (706) 773-0083",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Debra Riley",
+    "phone": "(706) 773-3186",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.chamberscountyal.gov/government/commissioners",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01019": {
+  "body": "County Commission",
+  "how": "The whole county elects every district's commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Cherokee County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tburgess@cherokeecounty-al.gov",
+    "name": "Tim Burgess",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://cherokeecounty-al.gov/commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "eyes3@tds.net",
+    "name": "Randy Jones",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://cherokeecounty-al.gov/commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "rnichols1@tds.net",
+    "name": "Roger Nichols",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://cherokeecounty-al.gov/commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "ronniecshaw@gmail.com",
+    "name": "Ronnie Shaw",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://cherokeecounty-al.gov/commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "cteague1971@gmail.com",
+    "name": "Carlton \"Bubba\" Teague",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://cherokeecounty-al.gov/commissioners/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01021": {
+  "body": "County Commission",
+  "how": "The whole county elects every commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Chilton County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "bbillingsley@chiltoncounty.org",
+    "name": "William \"Butch\" Billingsley",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "dbone@chiltoncounty.org",
+    "name": "Darrell Bone",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "achildress@chiltoncounty.org",
+    "name": "Alan Childress",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "shall@chiltoncounty.org",
+    "name": "Sheila Hall",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "headley25@aol.com",
+    "name": "Joe Headley",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "rperkins@chiltoncounty.org",
+    "name": "Roger Perkins",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   },
+   {
+    "byWard": false,
+    "email": "topshelflogistics@yahoo.com",
+    "name": "Allen Williams",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://chiltoncounty.org/commission/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01023": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Choctaw County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Choctaw County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jason B. Sturdivant",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Tony L. Cherry",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Victor B. Jackson, Sr.",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Gary Doggett",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Johnathan Mayfield",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01025": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Clarke County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "ahaag@clarkecountyal.com",
+    "name": "Abbey Walker Haag",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://clarkecountyal.com/office-of-county-commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jackie Ray Rush",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://clarkecountyal.com/office-of-county-commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Barry Chancey",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://clarkecountyal.com/office-of-county-commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "tmoye@clarkecountyal.com",
+    "name": "Tyrone Moye",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://clarkecountyal.com/office-of-county-commission/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "rrhone@clarkecountyal.com",
+    "name": "Rhondel Rhone",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://clarkecountyal.com/office-of-county-commission/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01027": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Clay County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Clay County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Billy Robertson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Roy Johnson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Shane Davidson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jamey Crawford",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Robert \"Dank\" Person",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01029": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Cleburne County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Cleburne County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Lane Kilgore",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Laura Morrow Cobb",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Emmett Owen",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Pollard",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Mark Truett",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01031": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Coffee County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Clint Grantham",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kim Ellis",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Sonny Moore",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Joey Powell",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jimmy E. Jones",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Jim Thompson",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Al Miller",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.coffeecounty.us/151/County-Commission",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01033": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Colbert County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "tommybarnes1958@gmail.com",
+    "name": "Tommy Barnes",
+    "phone": "256-284-5852",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "wtyrusmansell@yahoo.com",
+    "name": "W. Tyrus Mansell",
+    "phone": "256-627-8804",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "drgsrd64@gmail.com",
+    "name": "Jimmy Gardiner",
+    "phone": "256-710-5843",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "toricbailey@gmail.com",
+    "name": "Tori Bailey",
+    "phone": "256-394-8674",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "debbendall@gmail.com",
+    "name": "Darol Bendall",
+    "phone": "256-810-0953",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "dcicrane@aol.com",
+    "name": "David C. Isom",
+    "phone": "256-366-3510",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.colbertcounty.org/commissioners.html",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01035": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Conecuh County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Conecuh County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Lee Talbot",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Michael Riley",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ray Dewberry",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Johnny Dees",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Leonard \"Punch\" Millender",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01037": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Coosa County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Coosa County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "John R. Forbus Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Bertha Kelly McElrath",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Brandon Davis",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Matthew Reams",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Dillon Adams",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01039": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Covington County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Michael Smith",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.covingtoncountyal.gov/161/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Ben Courson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.covingtoncountyal.gov/161/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Robbie Weaver",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.covingtoncountyal.gov/161/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Lynne Holmes",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.covingtoncountyal.gov/161/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Tommy McGaha",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.covingtoncountyal.gov/161/County-Commission"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01041": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Crenshaw County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Crenshaw County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Ricky McElwain",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Bo Mount",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Merrill Sport",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Stallion Sasser",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Charlie Sankey Jr.",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01043": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Cullman County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jclemons@co.cullman.al.us",
+    "name": "Jeff Clemons",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.co.cullman.al.us/commission.html"
+   },
+   {
+    "byWard": false,
+    "email": "kwalker@co.cullman.al.us",
+    "name": "Kenneth Walker",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.co.cullman.al.us/commission.html"
+   },
+   {
+    "byWard": false,
+    "email": "rbarnett@co.cullman.al.us",
+    "name": "Richard Barnett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.co.cullman.al.us/commission.html"
+   },
+   {
+    "byWard": false,
+    "email": "kduke@co.cullman.al.us",
+    "name": "Kelly Duke",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.co.cullman.al.us/commission.html"
+   },
+   {
+    "byWard": false,
+    "email": "cfreeman@co.cullman.al.us",
+    "name": "Corey Freeman",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.co.cullman.al.us/commission.html"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01045": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Dale County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steve McKinnon",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Carroll",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Donald O. Grantham",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Adam Enfinger",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Frankie Wilson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://dalecountyal.org/county-commision/dale-county-alabama-county-commission-commissioners/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01047": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Dallas County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Dallas County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jimmy Nunn",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Connel \"Big Dadd\" Towns, Sr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Vivian Rogers",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Curtis Williams",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "William Lumpkin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01049": {
+  "body": "County Commission",
+  "how": "The whole county elects the president, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "DeKalb County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rsaferite@dekalbcountyal.us",
+    "name": "Ron Saferite",
+    "role": "Commissioner",
+    "seat": "President",
+    "sourceUrl": "https://dekalbcountyal.us/members/"
+   },
+   {
+    "byWard": true,
+    "email": "swootten@farmerstel.com",
+    "name": "Shane Wootten",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://dekalbcountyal.us/members/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "brhodes@dekalbcountyal.us",
+    "name": "Brent Rhodes",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://dekalbcountyal.us/members/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "dbowen@dekalbcountyal.us",
+    "name": "David Bowen",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://dekalbcountyal.us/members/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "lblack@dekalbcountyal.us",
+    "name": "Lester Black",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://dekalbcountyal.us/members/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01051": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Elmore County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Henry Hines",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.elmoreco.org/elmore-county-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Brad Davis",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.elmoreco.org/elmore-county-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Dennis Hill",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.elmoreco.org/elmore-county-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Bart Mercer",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.elmoreco.org/elmore-county-commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Desirae Lewis Jackson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.elmoreco.org/elmore-county-commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01053": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Escambia County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Escambia County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Steven Dickey",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Raymond Wiggins",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Billy Blair",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Brandon Smith",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Karean L. Reynolds",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01055": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Etowah County",
+  "note": "As listed on Etowah County's own website. District 6 was on the ballot on November 3, 2026, with no candidate named, only write-ins, and the Secretary of State's results name no winner.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Mike Powell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Johnny Grant",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jamie W. Grant",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tim Ramsey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jeffery Washington",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Craig Inzer, Jr.",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://etowahcounty.org/department/county-commissioners/",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01057": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Fayette County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Fayette County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mike Freeman",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Brad Cox",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Shane Hughes",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "David Hubbert",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Wesley Jacobs",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Billy \"Jo Jo\" Rodgers",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Valerie Branyon",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01059": {
+  "body": "County Commission",
+  "how": "The whole county elects every district's commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Franklin County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Barry Moore",
+    "phone": "(256) 324-2420",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://franklincountyal.org/county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Curtis Baker",
+    "phone": "(256) 366-4995",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://franklincountyal.org/county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Greg Hovater",
+    "phone": "(256) 412-8086",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://franklincountyal.org/county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Joseph Baldwin",
+    "phone": "(256) 668-5999",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://franklincountyal.org/county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Tracie Clark",
+    "phone": "(256) 436-6809",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://franklincountyal.org/county-commission/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01061": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Geneva County",
+  "note": "As listed on Geneva County's own website, except Bryan Hatton (District 1), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Toby Seay",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://genevacountyal.gov/commission/"
+   },
+   {
+    "byWard": true,
+    "name": "Bryan Hatton",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Todd Brannon",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://genevacountyal.gov/commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Bart Wilks",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://genevacountyal.gov/commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Hatcher",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://genevacountyal.gov/commission/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01063": {
+  "body": "County Commission",
+  "current": "If a seat has changed hands since, the Greene County Commission's own website or office says who holds it now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Greene County",
+  "note": "As the Secretary of State's results show: all five seats were on the ballot on November 3, 2026, and the winners have been in office since November 11. The commission's own website still names the commission that served before that election.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Garria Spencer",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tennyson Smith",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jacqueline Stewart",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Allen Turner, Jr.",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Wesley Hodges",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01065": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Hale County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "david.parker@halecountyal.gov",
+    "name": "David L. Parker",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://halecountyal.gov/county-commissioners/"
+   },
+   {
+    "byWard": true,
+    "email": "dw@donwallacecpa.com",
+    "name": "Don Wallace",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://halecountyal.gov/county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "edussett43@gmail.com",
+    "name": "Earlean Dussett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://halecountyal.gov/county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "jhhalecounty@att.net",
+    "name": "Joe Lee Hamilton, Jr.",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://halecountyal.gov/county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Charles Patrick",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://halecountyal.gov/county-commissioners/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01067": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Henry County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "raymarler@henrycountyal.net",
+    "name": "Ray Marler",
+    "phone": "(334) 585-3257",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission"
+   },
+   {
+    "byWard": true,
+    "email": "falkner01@msn.com",
+    "name": "Joe Falkner",
+    "phone": "(334) 726-6967",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "aclem929@yahoo.com",
+    "name": "Ashley Clements",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "randle.ketchum@dobbsequipment.com",
+    "name": "Randy Ketchum",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "hlgrimsley51@gmail.com",
+    "name": "Henry Grimsley",
+    "phone": "(334) 618-0802",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "jayjones@henrycountyal.net",
+    "name": "Jay Jones",
+    "phone": "(334) 796-5341",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.henrycountyal.com/county-commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01069": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Houston County",
+  "note": "As listed on Houston County's own website, except Letetia Daniels Jackson (District 1) and Ashley E. Enfinger (District 3), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Brandon Shoupe",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://houstoncountyal.gov/commission/"
+   },
+   {
+    "byWard": true,
+    "name": "Letetia Daniels Jackson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tracy Adams",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://houstoncountyal.gov/commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ashley E. Enfinger",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "James Ivey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://houstoncountyal.gov/commission/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01071": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Jackson County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "billnance@jcch.net",
+    "name": "Bill Nance",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.jacksoncountyal.gov/239/Commission"
+   },
+   {
+    "byWard": false,
+    "email": "chrisgulley@jcch.net",
+    "name": "Chris Gulley",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.jacksoncountyal.gov/239/Commission"
+   },
+   {
+    "byWard": false,
+    "email": "paulkennamer@jcch.net",
+    "name": "Paul Kennamer",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.jacksoncountyal.gov/239/Commission"
+   },
+   {
+    "byWard": false,
+    "email": "ajbuckner@jcch.net",
+    "name": "AJ Buckner",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.jacksoncountyal.gov/239/Commission"
+   },
+   {
+    "byWard": false,
+    "email": "kevinmcbride@jcch.net",
+    "name": "Kevin McBride",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.jacksoncountyal.gov/239/Commission"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01073": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Jefferson County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Lashunda Scales",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.jccal.org/27/Government",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Sheila Tyson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.jccal.org/27/Government",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "James A. \"Jimmie\" Stephens",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.jccal.org/27/Government",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "T. Joe Knight",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.jccal.org/27/Government",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Bolin",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.jccal.org/27/Government",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01075": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Lamar County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Lamar County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "David Boyett",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Johnny Allen",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mitchell Puckett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "David Gunnels",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Long",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01077": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Lauderdale County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Lauderdale County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Danny Pettus",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "William \"Roger\" Garner",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Brad Black",
+    "role": "Commissioner",
+    "seat": "District 1, Place 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Todd Nix",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Joe Hackworth",
+    "role": "Commissioner",
+    "seat": "District 2, Place 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01079": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Lawrence County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Lawrence County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Amard Martin",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Brandon Kerby",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ben Logston",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Gunnar Walling",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Nathan Kitchens",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01081": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Lee County",
+  "note": "As listed on Lee County's own website, which says the probate judge chairs the commission without naming the judge; Jere Colley, Jr. won the county's probate judge race in November 2024, as the Secretary of State's results show.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jere Colley, Jr.",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Doug Cannon",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Ross Morris",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Drury",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tony Langley",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Richard LaGrand, Sr.",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.leecountyal.gov/government/lee_county_commission/index.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01083": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Limestone County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "collin.daly@limestonecounty-al.gov",
+    "name": "Collin Daly",
+    "phone": "(256) 800-4544",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.limestonecounty-al.gov/Government/County-Commission"
+   },
+   {
+    "byWard": true,
+    "name": "David Ruf",
+    "phone": "(938) 256-6986",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.limestonecounty-al.gov/Government/County-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Johnny Turner",
+    "phone": "(256) 800-4634",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.limestonecounty-al.gov/Government/County-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "chris.townsend@limestonecounty-al.gov",
+    "name": "Christopher Townsend",
+    "phone": "(938) 463-1408",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.limestonecounty-al.gov/Government/County-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "ladon.townsend@limestonecounty-al.gov",
+    "name": "LaDon Townsend",
+    "phone": "(256) 800-4138",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.limestonecounty-al.gov/Government/County-Commission",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01085": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Lowndes County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Lowndes County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Clifford \"Cee\" Jackson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Charlie King, Jr.",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Fletcher Hayes",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Joseph \"Joey\" Barganier, Jr.",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Dickson Farrior",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01087": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Macon County",
+  "note": "As listed on Macon County's own website, except the chairman, whom its pages do not name, and Raymon \"Ray\" Hall (District 2), elected on November 3, 2026, and in office since November 11, whom the county's page does not yet name: both names come from the Secretary of State's results.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Louis Maxwell",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Miles D. Robinson, Sr.",
+    "phone": "334.202.6885",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.maconalabama.com/government/county_commission/commissioner_district_1.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Raymon \"Ray\" Hall",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "tolbertedistrict3@gmail.com",
+    "name": "Elise Tolbert",
+    "phone": "334-731-1813",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.maconalabama.com/government/county_commission/commissioner_district_3.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jan Fountain",
+    "phone": "334.452.9518",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.maconalabama.com/government/county_commission/commissioner_district_4.php",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01089": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the county's own page says.",
+  "name": "Madison County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rex Vaughn",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county"
+   },
+   {
+    "byWard": true,
+    "name": "Tom Brandon",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Haraway",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Craig Hill",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Phil Vandiver",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Phil Riddick",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Violet Edwards",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.madisoncountyal.gov/government/about-madison-county",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01091": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Marengo County",
+  "note": "As listed on Marengo County's own website, except Terry Hinton Sr. (District 3), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Freddie Armstead, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.marengocountyal.com/home/commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jason Windham",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.marengocountyal.com/home/commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Terry Hinton Sr.",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Calvin Martin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.marengocountyal.com/home/commission/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick Champion",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.marengocountyal.com/home/commission/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01093": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Marion County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Marion County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Keith Nichols",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kenneth Cochran",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Greg Gunnin",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tim Estes",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "James Larry Akers",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01095": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Marshall County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "John Young",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.marshallal.gov/departments/commission/commission.html"
+   },
+   {
+    "byWard": true,
+    "name": "Charles Whisenant",
+    "phone": "office (256) 753-2557",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.marshallal.gov/departments/commission/commission.html",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Watson",
+    "phone": "office (256) 728-4117",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.marshallal.gov/departments/commission/commission.html",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Lee Sims",
+    "phone": "office (256) 891-1771",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.marshallal.gov/departments/commission/commission.html",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Joey Baker",
+    "phone": "office (256) 878-0421",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.marshallal.gov/departments/commission/commission.html",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01097": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Mobile County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Merceria L. Ludgood",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mobilecountyal.gov/government/meet-the-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Connie Hudson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mobilecountyal.gov/government/meet-the-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Randall Dueitt",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mobilecountyal.gov/government/meet-the-commissioners/",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01099": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Monroe County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Monroe County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Sonya Stinson",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "Larry Wesley Weaver",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Justin Dean Sawyer",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Billy Ghee",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Corey Morrow",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01101": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Montgomery County",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": true,
+    "email": "danharris@montgomerycountyal.gov",
+    "name": "Daniel Harris, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.montgomerycountyal.gov/government/county-commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "carmenmoore-zeigler@montgomerycountyal.gov",
+    "name": "Carmen Moore-Zeigler",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.montgomerycountyal.gov/government/county-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "justincastanza@montgomerycountyal.gov",
+    "name": "Justin M. Castanza",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.montgomerycountyal.gov/government/county-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "isaiahsankey@montgomerycountyal.gov",
+    "name": "Isaiah Sankey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.montgomerycountyal.gov/government/county-commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "dougsingleton@montgomerycountyal.gov",
+    "name": "Doug Singleton",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.montgomerycountyal.gov/government/county-commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01103": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Morgan County",
+  "note": "As listed on Morgan County's own website, except Blake White (District 1), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ray Long",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://morgancounty-al.gov/government/morgan-county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Blake White",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Randy Vest",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://morgancounty-al.gov/government/morgan-county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Matthew Frost",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://morgancounty-al.gov/government/morgan-county-commission/"
+   },
+   {
+    "byWard": false,
+    "name": "Greg Abercrombie",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://morgancounty-al.gov/government/morgan-county-commission/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01105": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Perry County",
+  "note": "As listed on Perry County's own website, except Donald Bennett (District 1), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Donald Bennett",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Anthony Long",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.perrycountyal.gov/county-commission/county-commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Brett Harrison",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.perrycountyal.gov/county-commission/county-commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Barbara Howze",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.perrycountyal.gov/county-commission/county-commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Carlton Lewis",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.perrycountyal.gov/county-commission/county-commission",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01107": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Pickens County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Pickens County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Lucas Roger Swedenburg",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jill Noland",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Rodney K. Homan",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Al Wilkins",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jody McGee",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01109": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Pike County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Lawanda Green Bell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Robin Sullivan",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jimmy Barron",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Chad Copeland",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Cynthia S. Pearson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Russell Johnson",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.pikecommission.com/commissioners",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01111": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Randolph County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Chris Lunsford",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://randolphcountyal.gov/commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Larry Roberts",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://randolphcountyal.gov/commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Pam Johnson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://randolphcountyal.gov/commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Derek Farr",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://randolphcountyal.gov/commission/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Lorenzo Foster",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://randolphcountyal.gov/commission/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01113": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Russell County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Russell County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Gentry Lee",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Scott Chambers",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Rod Costello",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ronnie Reed",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Cedric Darrell Darty",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Chance Corbett",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Larry D. Screws",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01115": {
+  "body": "County Commission",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "St. Clair County",
+  "note": "As listed on St. Clair County's own website, except David Evans (the chairman) and Katrina Hennings (District 1), elected on November 3, 2026, and in office since November 11, whom the Secretary of State's results name and the county's page does not yet.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "David Evans",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Katrina Hennings",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Ricky Parker",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.stclairco.com/277/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Joey Stevens",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.stclairco.com/277/County-Commission"
+   },
+   {
+    "byWard": false,
+    "name": "Bob Mize",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.stclairco.com/277/County-Commission"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "01117": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Shelby County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Kevin Morris",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tommy Edwards",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jon Parker",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ward Williams",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Elwyn Bearden",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Josh Sisk",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Lindsey Allison",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Shepherd",
+    "role": "Commissioner",
+    "seat": "District 8",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "name": "Robbie Hayes",
+    "role": "Commissioner",
+    "seat": "District 9",
+    "sourceUrl": "https://www.shelbyal.com/93/County-Commission",
+    "ward": "9"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01119": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Sumter County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Sumter County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Ron Hutchins",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Marcus Campbell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ricky Walker",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jazmin \"Jaz\" Mitchell",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Carolyn Daniels",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Pat Ezell",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01121": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Talladega County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Darrell Ingram",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.talladegacountyal.org/government/county_commission/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tony Haynes",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.talladegacountyal.org/government/county_commission/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Kelvin Cunningham",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.talladegacountyal.org/government/county_commission/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Malley Limbaugh",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.talladegacountyal.org/government/county_commission/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Phillip Morris",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.talladegacountyal.org/government/county_commission/index.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01123": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Tallapoosa County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "tcoley@tallaco.com",
+    "name": "T.C. Coley, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://tallaco.com/commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Robinson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://tallaco.com/commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "John McKelvey",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://tallaco.com/commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kthweatt@tallaco.com",
+    "name": "Kevin Thweatt",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://tallaco.com/commission/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "George Carleton",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://tallaco.com/commission/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01125": {
+  "body": "County Commission",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show. The county's probate judge, elected by the whole county, chairs the commission, as the Legislative Services Agency's Handbook for Alabama County Commissioners lists.",
+  "name": "Tuscaloosa County",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ward D. \"Rob\" Robertson, III",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.tuscco.com/county-officials/county-commission/"
+   },
+   {
+    "byWard": true,
+    "name": "Stan Acker",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.tuscco.com/county-officials/county-commission/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jerry Tingle",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.tuscco.com/county-officials/county-commission/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mark Nelson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.tuscco.com/county-officials/county-commission/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Reginald Murray",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.tuscco.com/county-officials/county-commission/",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01127": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "The whole county elects the chairman, and each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Walker County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Walker County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steve Miller",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": true,
+    "name": "John Dunagan",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Burrough",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "James \"Jim\" Borden",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Steven Aderholt",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01129": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Washington County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Washington County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Tony \"Rocky\" Odom",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Allen Bailey",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Daniel \"Danny\" Smith",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jason Boothe",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Joseph Abston",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01131": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "Each district's own voters elect its commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Wilcox County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Wilcox County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "William Wood \"Bill\" Albritton",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Robert L. \"Chub\" Stallworth, Jr.",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Charilyn Rosetta McConnico \"Silky\"",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Charles Lawson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Quarre Calhoun",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Lisa Johnson",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "01133": {
+  "body": "County Commission",
+  "current": "A seat filled by appointment since its last election would not show here; the county commission's office says who holds each seat now.",
+  "how": "The whole county elects the chairman and every district's commissioner, as the Secretary of State's precinct results for each seat's last election show.",
+  "name": "Winston County",
+  "note": "As the Alabama Secretary of State's precinct results show for each seat's last general election, because this app could not read a website of Winston County's own that names its commissioners.",
+  "read": "2026-12-01",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "David Cummings",
+    "role": "Commissioner",
+    "seat": "Chairman",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Rutger Hyche",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   },
+   {
+    "byWard": false,
+    "name": "Heath Tidwell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip"
+   }
+  ],
+  "wardWord": "District"
+ }
+}
