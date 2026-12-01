@@ -926,12 +926,14 @@ blockquote { margin: 0 0 14px; padding: 10px 16px; border-left: 3px solid var(--
   load();
 
   // Downloads: the links work as written. Counts and sizes come from the
-  // index the deploy writes beside the zips, when it is there.
+  // index the deploy writes (scripts/build_downloads.py), which only the live
+  // site has: a copy served anywhere else (localhost, the page tests) asks for
+  // nothing, so a missing index is never a console error.
   document.getElementById("dl-rows").addEventListener("click", function (e) {
     var a = e.target.closest ? e.target.closest("a[data-tag]") : null;
     if (a) track("download/" + a.getAttribute("data-tag"), "Download: " + a.getAttribute("data-tag"));
   });
-  fetch("/downloads/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
+  if (location.hostname === "districtry.com") fetch("/downloads/index.json").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
     if (!d || !d.states) return;
     d.states.forEach(function (s) {
       var row = document.querySelector('tr[data-tag="' + s.tag + '"]');
