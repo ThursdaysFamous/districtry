@@ -15,7 +15,7 @@
   </url>
   <url>
     <loc>https://districtry.com/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -13310,6 +13310,12 @@
     <priority>0.3</priority>
   </url>
   <url>
+    <loc>https://districtry.com/data.html</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://districtry.com/feedback.html</loc>
     <lastmod>2026-11-12</lastmod>
     <changefreq>yearly</changefreq>
@@ -13323,7 +13329,7 @@
   </url>
   <url>
     <loc>https://districtry.com/privacy.html</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

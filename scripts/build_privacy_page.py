@@ -1660,7 +1660,8 @@ def render_recipient_rows(apps):
             "A page count and a few named events. See "
             '<a href="#analytics">Analytics, precisely</a>.',
             "Every visit to any page. The named events come from an app\u2019s map, "
-            "and two from the front page: its address box and its worked example.",
+            "two from the front page: its address box and its worked example, and two from "
+            "the page of data and embeds: its download links and its embed code.",
             counter_who(), once=True))
     ga_users = [a["name"] for a in apps if a["ga"]]
     if ga_users:
@@ -1995,7 +1996,11 @@ def render_analytics_section(apps):
         "counts a visit once per window as visit/first/front or visit/return/front, and a visit "
         "counted there is not counted again on a map you go on to. A press of its Sponsor "
         "button sends sponsor/front, as a press of a map\u2019s sends sponsor/ followed by that "
-        "map\u2019s tag, and nothing about you. Any other page that is not an app, such as a county list, a question "
+        "map\u2019s tag, and nothing about you. "
+        "The page of data and embeds sends download/ followed by a state\u2019s tag when you follow one "
+        "of its download links, such as download/il, and embed-code/ followed by the tag when you "
+        "copy its embed code; neither says anything about you or the view you set up. "
+        "Any other page that is not an app, such as a county list, a question "
         "page or this one, sends the page view and nothing else. <strong>Nothing you type is "
         "ever sent to it.</strong></p>"
         % (where,
