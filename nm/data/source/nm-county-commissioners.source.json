@@ -1,0 +1,2061 @@
+{
+ "record": {
+  "changing": 71,
+  "counties": 33,
+  "generals": {
+   "2022": {
+    "contests": 69,
+    "sha256": "a3a9a968ae7ba847c3c0ad5f0983ec0fcb0e9455f4098273699c9a5b0fbe7e0d"
+   },
+   "2024": {
+    "contests": 66,
+    "sha256": "4a2926b665e8dc24c7498ce33dd80c15f8f5114c0d6015dc9c3fd0af0c0252b9"
+   }
+  },
+  "members": 138,
+  "read": "2026-11-30",
+  "shipped_sha256": "72fe90d4bed39e919cf3bc51f6bc1057cad78f65f504d4e198dab2b7b38382a4",
+  "witness": {
+   "eid": 2917,
+   "sha256": "ee526afd7ecf71123caf029358dc11dcec72090134a4c4338cc0cc194e0c4b41"
+  }
+ },
+ "source": {
+  "generals": {
+   "2022": {
+    "contests": [
+     {
+      "contest": "11214",
+      "county": "Bernalillo",
+      "masked": 0,
+      "party": {
+       "Barbara Christine Baca": "Democratic",
+       "Michaela M. Chavez": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Barbara Christine Baca": 31702,
+       "Michaela M. Chavez": 19209
+      }
+     },
+     {
+      "contest": "11215",
+      "county": "Bernalillo",
+      "masked": 0,
+      "party": {
+       "Eric Olivas": "Democratic",
+       "Judy K. Young": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Eric Olivas": 30784,
+       "Judy K. Young": 26242
+      }
+     },
+     {
+      "contest": "11218",
+      "county": "Luna",
+      "masked": 0,
+      "party": {
+       "Barbara Reedy": "Republican",
+       "Ray J. Trejo": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Barbara Reedy": 710,
+       "Ray J. Trejo": 757
+      }
+     },
+     {
+      "contest": "11219",
+      "county": "Luna",
+      "masked": 3,
+      "party": {
+       "Colette M. Chandler": "Republican",
+       "Rebecca L. Lescombes": "Libertarian",
+       "Susan R. Schiffner": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Colette M. Chandler": 1226,
+       "Rebecca L. Lescombes": 1000,
+       "Susan R. Schiffner": 0
+      }
+     },
+     {
+      "contest": "11222",
+      "county": "Union",
+      "masked": 0,
+      "party": {
+       "Joe Allen Reeser": "Independent",
+       "Lloyd W. Miller": "Republican"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "Joe Allen Reeser": 554,
+       "Lloyd W. Miller": 884
+      }
+     },
+     {
+      "contest": "11223",
+      "county": "Union",
+      "masked": 1,
+      "party": {
+       "Clayton F. Kiesling": "Republican"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "Clayton F. Kiesling": 1297
+      }
+     },
+     {
+      "contest": "11224",
+      "county": "Union",
+      "masked": 0,
+      "party": {
+       "Frankie J. Aragon": "Democratic",
+       "Weatherly Carr Vincent": "Republican"
+      },
+      "seat": "At-large position 3",
+      "seats": 1,
+      "votes": {
+       "Frankie J. Aragon": 477,
+       "Weatherly Carr Vincent": 1009
+      }
+     },
+     {
+      "contest": "11227",
+      "county": "San Miguel",
+      "masked": 0,
+      "party": {
+       "Harold Mark Garcia": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Harold Mark Garcia": 1379
+      }
+     },
+     {
+      "contest": "11228",
+      "county": "San Miguel",
+      "masked": 0,
+      "party": {
+       "Max O. Trujillo Jr.": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Max O. Trujillo Jr.": 1524
+      }
+     },
+     {
+      "contest": "11231",
+      "county": "Curry",
+      "masked": 0,
+      "party": {
+       "Fidel M. Madrid": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Fidel M. Madrid": 791
+      }
+     },
+     {
+      "contest": "11232",
+      "county": "Curry",
+      "masked": 2,
+      "party": {
+       "Bradley Dean Bender": "Republican",
+       "Thomas W. Martin III": "Independent"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Bradley Dean Bender": 1439,
+       "Thomas W. Martin III": 1014
+      }
+     },
+     {
+      "contest": "11233",
+      "county": "Curry",
+      "masked": 1,
+      "party": {
+       "Dusty W. Leatherwood": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Dusty W. Leatherwood": 1794
+      }
+     },
+     {
+      "contest": "11236",
+      "county": "Santa Fe",
+      "masked": 1,
+      "party": {
+       "Justin S. Greene": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Justin S. Greene": 10818
+      }
+     },
+     {
+      "contest": "11237",
+      "county": "Santa Fe",
+      "masked": 0,
+      "party": {
+       "Camilla M. Bustamante": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Camilla M. Bustamante": 7276
+      }
+     },
+     {
+      "contest": "11240",
+      "county": "Lea",
+      "masked": 0,
+      "party": {
+       "Bradley D. Weber": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Bradley D. Weber": 3118
+      }
+     },
+     {
+      "contest": "11241",
+      "county": "Lea",
+      "masked": 0,
+      "party": {
+       "Gary G. Eidson": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Gary G. Eidson": 2823
+      }
+     },
+     {
+      "contest": "11244",
+      "county": "Socorro",
+      "masked": 0,
+      "party": {
+       "Joe R. Gonzales": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Joe R. Gonzales": 810
+      }
+     },
+     {
+      "contest": "11245",
+      "county": "Socorro",
+      "masked": 0,
+      "party": {
+       "John J. Aguilar": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "John J. Aguilar": 891
+      }
+     },
+     {
+      "contest": "11248",
+      "county": "Sandoval",
+      "masked": 2,
+      "party": {
+       "Jeanette M. Nowers Clark": "Republican",
+       "Katherine A. Bruch": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Jeanette M. Nowers Clark": 6155,
+       "Katherine A. Bruch": 8865
+      }
+     },
+     {
+      "contest": "11249",
+      "county": "Sandoval",
+      "masked": 0,
+      "party": {
+       "Gregory Deforest Bennett": "Democratic",
+       "Michael Meek": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Gregory Deforest Bennett": 6534,
+       "Michael Meek": 7636
+      }
+     },
+     {
+      "contest": "11252",
+      "county": "Quay",
+      "masked": 0,
+      "party": {
+       "Brian Dale Fortner": "Republican",
+       "Tommy Wallace": "Democratic"
+      },
+      "seat": "At-large position 3",
+      "seats": 1,
+      "votes": {
+       "Brian Dale Fortner": 1983,
+       "Tommy Wallace": 997
+      }
+     },
+     {
+      "contest": "11255",
+      "county": "Eddy",
+      "masked": 0,
+      "party": {
+       "Ernest B. Carlson": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Ernest B. Carlson": 2202
+      }
+     },
+     {
+      "contest": "11256",
+      "county": "Eddy",
+      "masked": 1,
+      "party": {
+       "James William Bowen III": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "James William Bowen III": 3390
+      }
+     },
+     {
+      "contest": "11259",
+      "county": "Otero",
+      "masked": 0,
+      "party": {
+       "Gerald R. Matherly": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Gerald R. Matherly": 3421
+      }
+     },
+     {
+      "contest": "11260",
+      "county": "Otero",
+      "masked": 0,
+      "party": {
+       "Amy A. Barela": "Republican",
+       "Stephanie L. Dubois": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Amy A. Barela": 3282,
+       "Stephanie L. Dubois": 1915
+      }
+     },
+     {
+      "contest": "11263",
+      "county": "Dona Ana",
+      "masked": 0,
+      "party": {
+       "Christopher Schaljo-Hernandez": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Christopher Schaljo-Hernandez": 8640
+      }
+     },
+     {
+      "contest": "11264",
+      "county": "Dona Ana",
+      "masked": 0,
+      "party": {
+       "Patricia Susan Kimble": "Republican",
+       "Shannon Dale Reynolds": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Patricia Susan Kimble": 5254,
+       "Shannon Dale Reynolds": 6543
+      }
+     },
+     {
+      "contest": "11267",
+      "county": "De Baca",
+      "masked": 0,
+      "party": {
+       "Becky S. Harris": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Becky S. Harris": 611
+      }
+     },
+     {
+      "contest": "11268",
+      "county": "De Baca",
+      "masked": 1,
+      "party": {
+       "Marshall S. Stinnett": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Marshall S. Stinnett": 529
+      }
+     },
+     {
+      "contest": "11271",
+      "county": "Mora",
+      "masked": 0,
+      "party": {
+       "Joseph T. Griego": "Republican",
+       "Veronica Serna": "Democratic"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "Joseph T. Griego": 931,
+       "Veronica Serna": 1488
+      }
+     },
+     {
+      "contest": "11272",
+      "county": "Mora",
+      "masked": 0,
+      "party": {
+       "April S. Benton": "Republican",
+       "George A. Trujillo": "Democratic"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "April S. Benton": 715,
+       "George A. Trujillo": 1308
+      }
+     },
+     {
+      "contest": "11275",
+      "county": "Cibola",
+      "masked": 0,
+      "party": {
+       "Christine Theresa Lowery": "Democratic",
+       "Richard S. Coop": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Christine Theresa Lowery": 948,
+       "Richard S. Coop": 225
+      }
+     },
+     {
+      "contest": "11276",
+      "county": "Cibola",
+      "masked": 0,
+      "party": {
+       "Martin W. Hicks": "Republican",
+       "Ralph A. Lucero": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Martin W. Hicks": 531,
+       "Ralph A. Lucero": 956
+      }
+     },
+     {
+      "contest": "11279",
+      "county": "Lincoln",
+      "masked": 1,
+      "party": {
+       "Samantha J. Mendez": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Samantha J. Mendez": 1006
+      }
+     },
+     {
+      "contest": "11280",
+      "county": "Lincoln",
+      "masked": 0,
+      "party": {
+       "Lorri K. Mcknight": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Lorri K. Mcknight": 1527
+      }
+     },
+     {
+      "contest": "11281",
+      "county": "Lincoln",
+      "masked": 2,
+      "party": {
+       "James J. Spiri Sr.": "Independent",
+       "Mark G. Fischer": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "James J. Spiri Sr.": 252,
+       "Mark G. Fischer": 911
+      }
+     },
+     {
+      "contest": "11284",
+      "county": "Chaves",
+      "masked": 0,
+      "party": {
+       "Dara Dana": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Dara Dana": 2187
+      }
+     },
+     {
+      "contest": "11285",
+      "county": "Chaves",
+      "masked": 1,
+      "party": {
+       "Michael Jack Perry": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Michael Jack Perry": 2468
+      }
+     },
+     {
+      "contest": "11288",
+      "county": "Hidalgo",
+      "masked": 2,
+      "party": {
+       "Anthony J. Mora": "Democratic",
+       "Joel A. Edwards": "Republican"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "Anthony J. Mora": 759,
+       "Joel A. Edwards": 855
+      }
+     },
+     {
+      "contest": "11289",
+      "county": "Hidalgo",
+      "masked": 0,
+      "party": {
+       "Caesar G. Alvarez": "Democratic",
+       "Kelly R. Peterson": "Republican",
+       "Vanessa S. Haynes": "Independent"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "Caesar G. Alvarez": 375,
+       "Kelly R. Peterson": 846,
+       "Vanessa S. Haynes": 336
+      }
+     },
+     {
+      "contest": "11292",
+      "county": "Rio Arriba",
+      "masked": 0,
+      "party": {
+       "Brandon M. Bustos": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Brandon M. Bustos": 3168
+      }
+     },
+     {
+      "contest": "11293",
+      "county": "Rio Arriba",
+      "masked": 0,
+      "party": {
+       "Alex M. Naranjo": "Democratic",
+       "Dale T. Salazar": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Alex M. Naranjo": 2507,
+       "Dale T. Salazar": 1127
+      }
+     },
+     {
+      "contest": "11296",
+      "county": "Los Alamos",
+      "masked": 0,
+      "party": {
+       "Gary Lane Stradling": "Republican",
+       "James Curtis Wernicke Jr.": "Libertarian",
+       "Melanee M. Hand": "Democratic",
+       "Randall T. Ryti": "Democratic",
+       "Reginald Thomas Page Jr.": "Republican",
+       "Sharon L. Dry": "Republican",
+       "Suzie Havemann": "Democratic",
+       "Theresa A. Cull": "Democratic"
+      },
+      "seat": "At large",
+      "seats": 4,
+      "votes": {
+       "Gary Lane Stradling": 3564,
+       "James Curtis Wernicke Jr.": 3572,
+       "Melanee M. Hand": 5133,
+       "Randall T. Ryti": 5133,
+       "Reginald Thomas Page Jr.": 2943,
+       "Sharon L. Dry": 3765,
+       "Suzie Havemann": 5471,
+       "Theresa A. Cull": 5342
+      }
+     },
+     {
+      "contest": "11299",
+      "county": "Torrance",
+      "masked": 0,
+      "party": {
+       "Kevin Neil Mccall": "Republican",
+       "Stephen E. Garrett": "Independent"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Kevin Neil Mccall": 1165,
+       "Stephen E. Garrett": 540
+      }
+     },
+     {
+      "contest": "11300",
+      "county": "Torrance",
+      "masked": 0,
+      "party": {
+       "Leanne M. Tapia": "Independent",
+       "Ryan S. Schwebach": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Leanne M. Tapia": 481,
+       "Ryan S. Schwebach": 944
+      }
+     },
+     {
+      "contest": "11303",
+      "county": "Valencia",
+      "masked": 0,
+      "party": {
+       "Gerard Saiz": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Gerard Saiz": 4347
+      }
+     },
+     {
+      "contest": "11304",
+      "county": "Valencia",
+      "masked": 0,
+      "party": {
+       "Morris R. Sparkman": "Republican",
+       "Sabrina Marie Sweeney": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Morris R. Sparkman": 2519,
+       "Sabrina Marie Sweeney": 2300
+      }
+     },
+     {
+      "contest": "11307",
+      "county": "Grant",
+      "masked": 1,
+      "party": {
+       "Chris M. Ponce": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Chris M. Ponce": 1574
+      }
+     },
+     {
+      "contest": "11308",
+      "county": "Grant",
+      "masked": 0,
+      "party": {
+       "Armando D. Aguilera": "Republican",
+       "Eloy H. Medina": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Armando D. Aguilera": 874,
+       "Eloy H. Medina": 1162
+      }
+     },
+     {
+      "contest": "11311",
+      "county": "Sierra",
+      "masked": 1,
+      "party": {
+       "James E. Paxon Jr.": "Republican"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "James E. Paxon Jr.": 3504
+      }
+     },
+     {
+      "contest": "11312",
+      "county": "Sierra",
+      "masked": 1,
+      "party": {
+       "Travis L. Day": "Republican"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "Travis L. Day": 3522
+      }
+     },
+     {
+      "contest": "11315",
+      "county": "Catron",
+      "masked": 0,
+      "party": {
+       "Buster Floyd Green": "Republican",
+       "Rae D. Towner": "Democratic"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "Buster Floyd Green": 1458,
+       "Rae D. Towner": 521
+      }
+     },
+     {
+      "contest": "11316",
+      "county": "Catron",
+      "masked": 0,
+      "party": {
+       "Audrey H. Mcqueen": "Republican"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "Audrey H. Mcqueen": 1537
+      }
+     },
+     {
+      "contest": "11319",
+      "county": "Colfax",
+      "masked": 0,
+      "party": {
+       "Kerry D. Medina": "Democratic",
+       "Si S. Trujillo": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Kerry D. Medina": 614,
+       "Si S. Trujillo": 899
+      }
+     },
+     {
+      "contest": "11320",
+      "county": "Colfax",
+      "masked": 2,
+      "party": {
+       "Bobby Ledoux": "Democratic",
+       "Mary Lou Kern": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Bobby Ledoux": 589,
+       "Mary Lou Kern": 940
+      }
+     },
+     {
+      "contest": "11323",
+      "county": "Taos",
+      "masked": 0,
+      "party": {
+       "F R Bob Romero": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "F R Bob Romero": 1918
+      }
+     },
+     {
+      "contest": "11324",
+      "county": "Taos",
+      "masked": 1,
+      "party": {
+       "Miguel Alfonso Romero Jr.": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Miguel Alfonso Romero Jr.": 1890
+      }
+     },
+     {
+      "contest": "11325",
+      "county": "Taos",
+      "masked": 0,
+      "party": {
+       "Ronald J. Mascarenas": "Democratic"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Ronald J. Mascarenas": 2016
+      }
+     },
+     {
+      "contest": "11328",
+      "county": "Guadalupe",
+      "masked": 0,
+      "party": {
+       "Ricky Alex Chavez": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Ricky Alex Chavez": 1360
+      }
+     },
+     {
+      "contest": "11329",
+      "county": "Guadalupe",
+      "masked": 0,
+      "party": {
+       "Randal W. Brown": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Randal W. Brown": 1284
+      }
+     },
+     {
+      "contest": "11332",
+      "county": "San Juan",
+      "masked": 0,
+      "party": {
+       "Glojean B. Todacheene": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Glojean B. Todacheene": 5764
+      }
+     },
+     {
+      "contest": "11333",
+      "county": "San Juan",
+      "masked": 0,
+      "party": {
+       "Gary M. McDaniel": "Republican",
+       "Zac Zachariah J George": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Gary M. McDaniel": 4648,
+       "Zac Zachariah J George": 2577
+      }
+     },
+     {
+      "contest": "11336",
+      "county": "McKinley",
+      "masked": 0,
+      "party": {
+       "Danielle Notah": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Danielle Notah": 5864
+      }
+     },
+     {
+      "contest": "11337",
+      "county": "McKinley",
+      "masked": 0,
+      "party": {
+       "Walt Eddy": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Walt Eddy": 4128
+      }
+     },
+     {
+      "contest": "11340",
+      "county": "Roosevelt",
+      "masked": 1,
+      "party": {
+       "Roy L. Criswell": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Roy L. Criswell": 889
+      }
+     },
+     {
+      "contest": "11341",
+      "county": "Roosevelt",
+      "masked": 0,
+      "party": {
+       "Tina M. Dixon": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Tina M. Dixon": 567
+      }
+     },
+     {
+      "contest": "11342",
+      "county": "Roosevelt",
+      "masked": 0,
+      "party": {
+       "Paul E. Grider": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Paul E. Grider": 900
+      }
+     },
+     {
+      "contest": "11345",
+      "county": "Harding",
+      "masked": 0,
+      "party": {
+       "Pablo Trujillo": "Democratic"
+      },
+      "seat": "At-large position 1",
+      "seats": 1,
+      "votes": {
+       "Pablo Trujillo": 293
+      }
+     },
+     {
+      "contest": "11346",
+      "county": "Harding",
+      "masked": 0,
+      "party": {
+       "James Edward Herron": "Republican",
+       "Michael E. Lewis": "Democratic"
+      },
+      "seat": "At-large position 2",
+      "seats": 1,
+      "votes": {
+       "James Edward Herron": 170,
+       "Michael E. Lewis": 233
+      }
+     }
+    ],
+    "date": "2022-11-08",
+    "sha256": "a3a9a968ae7ba847c3c0ad5f0983ec0fcb0e9455f4098273699c9a5b0fbe7e0d"
+   },
+   "2024": {
+    "contests": [
+     {
+      "contest": "14912",
+      "county": "Bernalillo",
+      "masked": 0,
+      "party": {
+       "Frank A. Baca": "Democratic",
+       "Mary Kay Ingham": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Frank A. Baca": 23473,
+       "Mary Kay Ingham": 14980
+      }
+     },
+     {
+      "contest": "14913",
+      "county": "Bernalillo",
+      "masked": 0,
+      "party": {
+       "Adriann Barboa": "Democratic",
+       "Rene Coronado": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Adriann Barboa": 33787,
+       "Rene Coronado": 14008
+      }
+     },
+     {
+      "contest": "14914",
+      "county": "Bernalillo",
+      "masked": 0,
+      "party": {
+       "Walt Benson": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Walt Benson": 47020
+      }
+     },
+     {
+      "contest": "14918",
+      "county": "Santa Fe",
+      "masked": 0,
+      "party": {
+       "Lisa Cacari-Stone": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Lisa Cacari-Stone": 10660
+      }
+     },
+     {
+      "contest": "14919",
+      "county": "Santa Fe",
+      "masked": 0,
+      "party": {
+       "Adam Fulton Johnson": "Democratic"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Adam Fulton Johnson": 14755
+      }
+     },
+     {
+      "contest": "14920",
+      "county": "Santa Fe",
+      "masked": 0,
+      "party": {
+       "Hank Hughes": "Democratic"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Hank Hughes": 14521
+      }
+     },
+     {
+      "contest": "14924",
+      "county": "Sierra",
+      "masked": 1,
+      "party": {
+       "William H. Hopkins": "Republican"
+      },
+      "seat": "At large",
+      "seats": 1,
+      "votes": {
+       "William H. Hopkins": 4195
+      }
+     },
+     {
+      "contest": "14927",
+      "county": "Guadalupe",
+      "masked": 0,
+      "party": {
+       "Albert E. Campos, Jr.": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Albert E. Campos, Jr.": 1364
+      }
+     },
+     {
+      "contest": "14930",
+      "county": "McKinley",
+      "masked": 1,
+      "party": {
+       "Robert B. Baca": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Robert B. Baca": 5942
+      }
+     },
+     {
+      "contest": "14933",
+      "county": "Colfax",
+      "masked": 0,
+      "party": {
+       "Gary Todd Tatum": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Gary Todd Tatum": 1456
+      }
+     },
+     {
+      "contest": "14935",
+      "county": "Valencia",
+      "masked": 0,
+      "party": {
+       "Duana M. Draszkiewicz": "Democratic",
+       "Troy Dean Richardson": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Duana M. Draszkiewicz": 1965,
+       "Troy Dean Richardson": 3036
+      }
+     },
+     {
+      "contest": "14936",
+      "county": "Valencia",
+      "masked": 0,
+      "party": {
+       "Charles Daniel Eaton": "Democratic",
+       "Joseph Aaron Bizzell": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Charles Daniel Eaton": 2893,
+       "Joseph Aaron Bizzell": 3744
+      }
+     },
+     {
+      "contest": "14937",
+      "county": "Valencia",
+      "masked": 0,
+      "party": {
+       "Dante Estefan Berry": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Dante Estefan Berry": 4975
+      }
+     },
+     {
+      "contest": "14938",
+      "county": "Taos",
+      "masked": 0,
+      "party": {
+       "Darlene J. Vigil": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Darlene J. Vigil": 2590
+      }
+     },
+     {
+      "contest": "14939",
+      "county": "Taos",
+      "masked": 0,
+      "party": {
+       "Anjanette K. Brush": "Democratic"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Anjanette K. Brush": 2904
+      }
+     },
+     {
+      "contest": "14941",
+      "county": "Curry",
+      "masked": 0,
+      "party": {
+       "Brad D. Bender": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Brad D. Bender": 2795
+      }
+     },
+     {
+      "contest": "14942",
+      "county": "Curry",
+      "masked": 1,
+      "party": {
+       "Seth H. Martin": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Seth H. Martin": 1758
+      }
+     },
+     {
+      "contest": "14943",
+      "county": "Curry",
+      "masked": 1,
+      "party": {
+       "Derek Kyle Cain": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Derek Kyle Cain": 3112
+      }
+     },
+     {
+      "contest": "14949",
+      "county": "Lea",
+      "masked": 1,
+      "party": {
+       "Dee Ann Kimbro": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Dee Ann Kimbro": 3706
+      }
+     },
+     {
+      "contest": "14950",
+      "county": "Lea",
+      "masked": 0,
+      "party": {
+       "Tyson Pierce": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Tyson Pierce": 2197
+      }
+     },
+     {
+      "contest": "14951",
+      "county": "Lea",
+      "masked": 1,
+      "party": {
+       "Pat Sims": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Pat Sims": 2949
+      }
+     },
+     {
+      "contest": "14954",
+      "county": "Lincoln",
+      "masked": 0,
+      "party": {
+       "Kendal D. Wilson": "Republican"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Kendal D. Wilson": 1799
+      }
+     },
+     {
+      "contest": "14955",
+      "county": "Lincoln",
+      "masked": 0,
+      "party": {
+       "Mp Chavez": "Independent"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Mp Chavez": 1335
+      }
+     },
+     {
+      "contest": "14956",
+      "county": "Lincoln",
+      "masked": 0,
+      "party": {
+       "Pierre Sebastian Pfeffer": "Democratic",
+       "Timothy Aaron Prather": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Pierre Sebastian Pfeffer": 640,
+       "Timothy Aaron Prather": 1641
+      }
+     },
+     {
+      "contest": "14958",
+      "county": "Quay",
+      "masked": 0,
+      "party": {
+       "Dallas Dexter Dowell": "Republican",
+       "Robert J. Lopez": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Dallas Dexter Dowell": 2311,
+       "Robert J. Lopez": 1233
+      }
+     },
+     {
+      "contest": "14959",
+      "county": "Quay",
+      "masked": 0,
+      "party": {
+       "David Wallace Holman": "Libertarian",
+       "Jerri R. Rush": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "David Wallace Holman": 619,
+       "Jerri R. Rush": 2564
+      }
+     },
+     {
+      "contest": "14962",
+      "county": "San Miguel",
+      "masked": 1,
+      "party": {
+       "Bernadette C. Baca": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Bernadette C. Baca": 1785
+      }
+     },
+     {
+      "contest": "14963",
+      "county": "San Miguel",
+      "masked": 0,
+      "party": {
+       "Martin D. Sena": "Democratic"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Martin D. Sena": 1697
+      }
+     },
+     {
+      "contest": "14964",
+      "county": "San Miguel",
+      "masked": 0,
+      "party": {
+       "Kenneth C. Medina": "Democratic"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Kenneth C. Medina": 1390
+      }
+     },
+     {
+      "contest": "14966",
+      "county": "Luna",
+      "masked": 2,
+      "party": {
+       "Ariana Jaime Saludares": "Democratic",
+       "Christie Ann Harvey": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Ariana Jaime Saludares": 1059,
+       "Christie Ann Harvey": 1568
+      }
+     },
+     {
+      "contest": "14967",
+      "county": "Eddy",
+      "masked": 1,
+      "party": {
+       "Hayley Klein": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Hayley Klein": 4040
+      }
+     },
+     {
+      "contest": "14968",
+      "county": "Eddy",
+      "masked": 1,
+      "party": {
+       "Philip John Troost": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Philip John Troost": 4182
+      }
+     },
+     {
+      "contest": "14969",
+      "county": "Eddy",
+      "masked": 0,
+      "party": {
+       "Sarah Marie Cordova": "Democratic"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Sarah Marie Cordova": 2184
+      }
+     },
+     {
+      "contest": "14972",
+      "county": "Socorro",
+      "masked": 0,
+      "party": {
+       "Craig D. Secatero": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Craig D. Secatero": 775
+      }
+     },
+     {
+      "contest": "14973",
+      "county": "Socorro",
+      "masked": 2,
+      "party": {
+       "Daniel P. Monette": "Republican",
+       "Darryl D. Cases": "Democratic"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Daniel P. Monette": 855,
+       "Darryl D. Cases": 699
+      }
+     },
+     {
+      "contest": "14974",
+      "county": "Socorro",
+      "masked": 2,
+      "party": {
+       "Linda Louise Murillo": "Democratic",
+       "Phillip R. Montoya": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Linda Louise Murillo": 598,
+       "Phillip R. Montoya": 1088
+      }
+     },
+     {
+      "contest": "14975",
+      "county": "Catron",
+      "masked": 1,
+      "party": {
+       "Haydn R. Forward": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Haydn R. Forward": 1683
+      }
+     },
+     {
+      "contest": "14979",
+      "county": "Dona Ana",
+      "masked": 2,
+      "party": {
+       "Gloria Gameros": "Democratic",
+       "Lorraine Limon Mccullough": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Gloria Gameros": 6459,
+       "Lorraine Limon Mccullough": 4208
+      }
+     },
+     {
+      "contest": "14980",
+      "county": "Dona Ana",
+      "masked": 2,
+      "party": {
+       "Irma Susana Chaparro": "Democratic",
+       "Stacie M. Durham": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Irma Susana Chaparro": 10398,
+       "Stacie M. Durham": 9368
+      }
+     },
+     {
+      "contest": "14981",
+      "county": "Dona Ana",
+      "masked": 2,
+      "party": {
+       "Manuel A. Sanchez": "Democratic",
+       "Marcy Renee Teague": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Manuel A. Sanchez": 11505,
+       "Marcy Renee Teague": 1810
+      }
+     },
+     {
+      "contest": "14983",
+      "county": "Rio Arriba",
+      "masked": 0,
+      "party": {
+       "Moises A. Morales, Jr.": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Moises A. Morales, Jr.": 3666
+      }
+     },
+     {
+      "contest": "14984",
+      "county": "Roosevelt",
+      "masked": 2,
+      "party": {
+       "Fabian Elias Munoz": "Republican",
+       "Jake J. Lopez": "Democratic"
+      },
+      "seat": "District 1",
+      "seats": 1,
+      "votes": {
+       "Fabian Elias Munoz": 497,
+       "Jake J. Lopez": 378
+      }
+     },
+     {
+      "contest": "14985",
+      "county": "Roosevelt",
+      "masked": 0,
+      "party": {
+       "Malin K. Parker": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Malin K. Parker": 1309
+      }
+     },
+     {
+      "contest": "14986",
+      "county": "Torrance",
+      "masked": 1,
+      "party": {
+       "Linda Jaramillo": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Linda Jaramillo": 2030
+      }
+     },
+     {
+      "contest": "14987",
+      "county": "Sandoval",
+      "masked": 0,
+      "party": {
+       "Beau T. Sandoval": "Democratic",
+       "Jon Richard Herr": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Beau T. Sandoval": 6775,
+       "Jon Richard Herr": 7789
+      }
+     },
+     {
+      "contest": "14988",
+      "county": "Sandoval",
+      "masked": 0,
+      "party": {
+       "Jordan Conner Juarez": "Republican",
+       "Madigan Diana Ray": "Democratic"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Jordan Conner Juarez": 7332,
+       "Madigan Diana Ray": 5963
+      }
+     },
+     {
+      "contest": "14989",
+      "county": "Sandoval",
+      "masked": 0,
+      "party": {
+       "Joshua Antonio Jones": "Democratic",
+       "Justin L. Garcia": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Joshua Antonio Jones": 7389,
+       "Justin L. Garcia": 4879
+      }
+     },
+     {
+      "contest": "14990",
+      "county": "Mora",
+      "masked": 0,
+      "party": {
+       "Johnny Henry Trujillo": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Johnny Henry Trujillo": 1450
+      }
+     },
+     {
+      "contest": "14992",
+      "county": "Grant",
+      "masked": 0,
+      "party": {
+       "Nancy Lee Stephens": "Democratic"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Nancy Lee Stephens": 2104
+      }
+     },
+     {
+      "contest": "14993",
+      "county": "Grant",
+      "masked": 0,
+      "party": {
+       "Barbara Jean Bush": "Democratic",
+       "Eddie M. Flores": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Barbara Jean Bush": 1359,
+       "Eddie M. Flores": 1856
+      }
+     },
+     {
+      "contest": "14994",
+      "county": "Grant",
+      "masked": 0,
+      "party": {
+       "Phillip Williamson Schoenberg": "Democratic",
+       "Thomas L. Shelley": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Phillip Williamson Schoenberg": 1230,
+       "Thomas L. Shelley": 1302
+      }
+     },
+     {
+      "contest": "14996",
+      "county": "San Juan",
+      "masked": 1,
+      "party": {
+       "Sandra L. Lanier": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Sandra L. Lanier": 8945
+      }
+     },
+     {
+      "contest": "14997",
+      "county": "San Juan",
+      "masked": 0,
+      "party": {
+       "Terri D. Fortner": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Terri D. Fortner": 9495
+      }
+     },
+     {
+      "contest": "14998",
+      "county": "San Juan",
+      "masked": 0,
+      "party": {
+       "Sam Gonzales": "Republican"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Sam Gonzales": 8045
+      }
+     },
+     {
+      "contest": "14999",
+      "county": "Chaves",
+      "masked": 1,
+      "party": {
+       "R. Cliff Waide": "Republican"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "R. Cliff Waide": 3073
+      }
+     },
+     {
+      "contest": "15000",
+      "county": "Chaves",
+      "masked": 0,
+      "party": {
+       "Herbert Miller Corn": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Herbert Miller Corn": 4337
+      }
+     },
+     {
+      "contest": "15001",
+      "county": "Chaves",
+      "masked": 1,
+      "party": {
+       "Richard C. Taylor": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Richard C. Taylor": 3112
+      }
+     },
+     {
+      "contest": "15003",
+      "county": "Otero",
+      "masked": 1,
+      "party": {
+       "Vickie Pruiett Marquardt": "Republican"
+      },
+      "seat": "District 3",
+      "seats": 1,
+      "votes": {
+       "Vickie Pruiett Marquardt": 7051
+      }
+     },
+     {
+      "contest": "15004",
+      "county": "Cibola",
+      "masked": 2,
+      "party": {
+       "Fred E. Rodarte": "Republican",
+       "Ray D. Carpenter": "Democratic"
+      },
+      "seat": "District 2",
+      "seats": 1,
+      "votes": {
+       "Fred E. Rodarte": 702,
+       "Ray D. Carpenter": 854
+      }
+     },
+     {
+      "contest": "15005",
+      "county": "Cibola",
+      "masked": 2,
+      "party": {
+       "Charles A. Lundstrom": "Democratic",
+       "Joseph Tanner Windhorst": "Republican"
+      },
+      "seat": "District 4",
+      "seats": 1,
+      "votes": {
+       "Charles A. Lundstrom": 795,
+       "Joseph Tanner Windhorst": 956
+      }
+     },
+     {
+      "contest": "15006",
+      "county": "Cibola",
+      "masked": 0,
+      "party": {
+       "Georgia A. Routzen Sanchez": "Democratic"
+      },
+      "seat": "District 5",
+      "seats": 1,
+      "votes": {
+       "Georgia A. Routzen Sanchez": 1337
+      }
+     },
+     {
+      "contest": "15036",
+      "county": "Los Alamos",
+      "masked": 0,
+      "party": {
+       "Beverly Neal-Clinton": "Democratic",
+       "David W. Reagor": "Republican",
+       "Denise Derkacs": "Democratic",
+       "James Curtis Wernicke, Jr": "Libertarian",
+       "Ryn Herrmann": "Democratic"
+      },
+      "seat": "At large",
+      "seats": 3,
+      "votes": {
+       "Beverly Neal-Clinton": 5724,
+       "David W. Reagor": 5270,
+       "Denise Derkacs": 5075,
+       "James Curtis Wernicke, Jr": 4320,
+       "Ryn Herrmann": 6122
+      }
+     },
+     {
+      "contest": "15037",
+      "county": "Union",
+      "masked": 1,
+      "party": {
+       "Justin K. Bennett": "Republican"
+      },
+      "seat": "At large",
+      "seats": 1,
+      "votes": {
+       "Justin K. Bennett": 1341
+      }
+     },
+     {
+      "contest": "15038",
+      "county": "De Baca",
+      "masked": 0,
+      "party": {
+       "William W. West": "Republican"
+      },
+      "seat": "At large",
+      "seats": 1,
+      "votes": {
+       "William W. West": 692
+      }
+     },
+     {
+      "contest": "15039",
+      "county": "Harding",
+      "masked": 0,
+      "party": {
+       "Evangeline A. Garrison": "Republican"
+      },
+      "seat": "At large",
+      "seats": 1,
+      "votes": {
+       "Evangeline A. Garrison": 340
+      }
+     },
+     {
+      "contest": "15040",
+      "county": "Hidalgo",
+      "masked": 2,
+      "party": {
+       "Arthur G. Malott": "Republican",
+       "Ruben R. Gomez": "Democratic"
+      },
+      "seat": "At large",
+      "seats": 1,
+      "votes": {
+       "Arthur G. Malott": 1028,
+       "Ruben R. Gomez": 754
+      }
+     }
+    ],
+    "date": "2024-11-05",
+    "sha256": "4a2926b665e8dc24c7498ce33dd80c15f8f5114c0d6015dc9c3fd0af0c0252b9"
+   }
+  },
+  "read": "2026-11-30",
+  "witness": {
+   "eid": 2917,
+   "seats": {
+    "BERNALILLO": {
+     "District 1": 1,
+     "District 5": 1
+    },
+    "CATRON": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "CHAVES": {
+     "District 1": 1,
+     "District 5": 1
+    },
+    "CIBOLA": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "COLFAX": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "CURRY": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "DE BACA": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "DONA ANA": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "EDDY": {
+     "District 1": 1,
+     "District 4": 1
+    },
+    "GRANT": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "GUADALUPE": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "HARDING": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "HIDALGO": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "LEA": {
+     "District 2": 1,
+     "District 3": 1
+    },
+    "LINCOLN": {
+     "District 2": 1,
+     "District 4": 1,
+     "District 5": 1
+    },
+    "LOS ALAMOS": {
+     "At large": 4
+    },
+    "LUNA": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "MCKINLEY": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "MORA": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "OTERO": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "QUAY": {
+     "District 3": 1
+    },
+    "RIO ARRIBA": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "ROOSEVELT": {
+     "District 3": 1,
+     "District 4": 1,
+     "District 5": 1
+    },
+    "SAN JUAN": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "SAN MIGUEL": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "SANDOVAL": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "SANTA FE": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "SIERRA": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "SOCORRO": {
+     "District 1": 1,
+     "District 3": 1
+    },
+    "TAOS": {
+     "District 1": 1,
+     "District 2": 1,
+     "District 5": 1
+    },
+    "TORRANCE": {
+     "District 1": 1,
+     "District 2": 1
+    },
+    "UNION": {
+     "At large": 2
+    },
+    "VALENCIA": {
+     "District 1": 1,
+     "District 3": 1
+    }
+   },
+   "sha256": "ee526afd7ecf71123caf029358dc11dcec72090134a4c4338cc0cc194e0c4b41"
+  }
+ }
+}

@@ -1,0 +1,1305 @@
+{
+ "35001": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 5": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Bernalillo County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Barbara Christine Baca",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Frank A. Baca",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Adriann Barboa",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Walt Benson",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Eric Olivas",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35003": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Catron County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Haydn R. Forward",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Buster Floyd Green",
+    "party": "Republican",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Audrey H. McQueen",
+    "party": "Republican",
+    "seat": "At-large position 2"
+   }
+  ],
+  "size": 3
+ },
+ "35005": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 5": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Chaves County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Dara Dana",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "R. Cliff Waide",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Herbert Miller Corn",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Richard C. Taylor",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Michael Jack Perry",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35006": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Cibola County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Christine Theresa Lowery",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ray D. Carpenter",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ralph A. Lucero",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Joseph Tanner Windhorst",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Georgia A. Routzen Sanchez",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35007": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Colfax County",
+  "drawn": false,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Si S. Trujillo",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Mary Lou Kern",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Gary Todd Tatum",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35009": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Curry County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Fidel M. Madrid",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Brad D. Bender",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Dusty W. Leatherwood",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Seth H. Martin",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Derek Kyle Cain",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35011": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "De Baca County",
+  "drawn": false,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Becky S. Harris",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Marshall S. Stinnett",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "William W. West",
+    "party": "Republican",
+    "seat": "At large"
+   }
+  ],
+  "size": 3
+ },
+ "35013": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Doña Ana County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Christopher Schaljo-Hernandez",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Gloria Gameros",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Shannon Dale Reynolds",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Irma Susana Chaparro",
+    "party": "Democratic",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Manuel A. Sanchez",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35015": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 4": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Eddy County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ernest B. Carlson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Hayley Klein",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Philip John Troost",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "James William Bowen III",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Sarah Marie Cordova",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35017": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Grant County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Chris M. Ponce",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Eloy H. Medina",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Nancy Lee Stephens",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Eddie M. Flores",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Thomas L. Shelley",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35019": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Guadalupe County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ricky Alex Chavez",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Randal W. Brown",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Albert E. Campos, Jr.",
+    "party": "Democratic",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35021": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Harding County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Evangeline A. Garrison",
+    "party": "Republican",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Pablo Trujillo",
+    "party": "Democratic",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Michael E. Lewis",
+    "party": "Democratic",
+    "seat": "At-large position 2"
+   }
+  ],
+  "size": 3
+ },
+ "35023": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Hidalgo County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Arthur G. Malott",
+    "party": "Republican",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Joel A. Edwards",
+    "party": "Republican",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Kelly R. Peterson",
+    "party": "Republican",
+    "seat": "At-large position 2"
+   }
+  ],
+  "size": 3
+ },
+ "35025": {
+  "ballot2026": {
+   "District 2": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Lea County",
+  "drawn": true,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Dee Ann Kimbro",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Bradley D. Weber",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Gary G. Eidson",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Tyson Pierce",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Pat Sims",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35027": {
+  "ballot2026": {
+   "District 2": 1,
+   "District 4": 1,
+   "District 5": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Lincoln County",
+  "drawn": true,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Kendal D. Wilson",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Samantha J. Mendez",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Mp Chavez",
+    "party": "Independent",
+    "seat": "District 3"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2024-11-05",
+    "name": "Timothy Aaron Prather",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Mark G. Fischer",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35028": {
+  "ballot2026": {
+   "At large": 4
+  },
+  "body": "County Council",
+  "county": "Los Alamos County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Beverly Neal-Clinton",
+    "party": "Democratic",
+    "seat": "At large"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "David W. Reagor",
+    "party": "Republican",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Melanee M. Hand",
+    "party": "Democratic",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Randall T. Ryti",
+    "party": "Democratic",
+    "seat": "At large"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Ryn Herrmann",
+    "party": "Democratic",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Suzie Havemann",
+    "party": "Democratic",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Theresa A. Cull",
+    "party": "Democratic",
+    "seat": "At large"
+   }
+  ],
+  "size": 7
+ },
+ "35029": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Luna County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ray J. Trejo",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Colette M. Chandler",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Christie Ann Harvey",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35031": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "McKinley County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Danielle Notah",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Walt Eddy",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Robert B. Baca",
+    "party": "Democratic",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35033": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Mora County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Johnny Henry Trujillo",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Veronica Serna",
+    "party": "Democratic",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "George A. Trujillo",
+    "party": "Democratic",
+    "seat": "At-large position 2"
+   }
+  ],
+  "size": 3
+ },
+ "35035": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Otero County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Gerald R. Matherly",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Amy A. Barela",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Vickie Pruiett Marquardt",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35037": {
+  "ballot2026": {
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Quay County",
+  "drawn": true,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Dallas Dexter Dowell",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jerri R. Rush",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Brian Dale Fortner",
+    "party": "Republican",
+    "seat": "At-large position 3"
+   }
+  ],
+  "size": 3
+ },
+ "35039": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Rio Arriba County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Brandon M. Bustos",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Alex M. Naranjo",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Moises A. Morales, Jr.",
+    "party": "Democratic",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35041": {
+  "ballot2026": {
+   "District 3": 1,
+   "District 4": 1,
+   "District 5": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Roosevelt County",
+  "drawn": true,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Fabian Elias Munoz",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Malin K. Parker",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Roy L. Criswell",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Tina M. Dixon",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Paul E. Grider",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35043": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Sandoval County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Katherine A. Bruch",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jon Richard Herr",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Michael Meek",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jordan Conner Juarez",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Joshua Antonio Jones",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35045": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "San Juan County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Glojean B. Todacheene",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Gary M. McDaniel",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Sandra L. Lanier",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Terri D. Fortner",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Sam Gonzales",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35047": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "San Miguel County",
+  "drawn": false,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Harold Mark Garcia",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Bernadette C. Baca",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Max O. Trujillo Jr.",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Martin D. Sena",
+    "party": "Democratic",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Kenneth C. Medina",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35049": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Santa Fe County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Justin S. Greene",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Lisa Cacari-Stone",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Camilla M. Bustamante",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Adam Fulton Johnson",
+    "party": "Democratic",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Hank Hughes",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35051": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Sierra County",
+  "drawn": false,
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "William H. Hopkins",
+    "party": "Republican",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "James E. Paxon Jr.",
+    "party": "Republican",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Travis L. Day",
+    "party": "Republican",
+    "seat": "At-large position 2"
+   }
+  ],
+  "size": 3
+ },
+ "35053": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Socorro County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Joe R. Gonzales",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Craig D. Secatero",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "John J. Aguilar",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Daniel P. Monette",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Phillip R. Montoya",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35055": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1,
+   "District 5": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Taos County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "F R Bob Romero",
+    "party": "Democratic",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Miguel Alfonso Romero Jr.",
+    "party": "Democratic",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Darlene J. Vigil",
+    "party": "Democratic",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Anjanette K. Brush",
+    "party": "Democratic",
+    "seat": "District 4"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ronald J. Mascarenas",
+    "party": "Democratic",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "35057": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 2": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Torrance County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Kevin Neil McCall",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Ryan S. Schwebach",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Linda Jaramillo",
+    "party": "Republican",
+    "seat": "District 3"
+   }
+  ],
+  "size": 3
+ },
+ "35059": {
+  "ballot2026": {
+   "At large": 2
+  },
+  "body": "Board of County Commissioners",
+  "county": "Union County",
+  "drawn": false,
+  "note": "The 2022 and 2024 results name 4 commissioners elected at large, and the 2024 and 2026 ballots give this board 3 seats elected at large, so one of those elected in 2022 no longer holds a seat; the results do not say which.",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Justin K. Bennett",
+    "party": "Republican",
+    "seat": "At large"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Lloyd W. Miller",
+    "party": "Republican",
+    "seat": "At-large position 1"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Clayton F. Kiesling",
+    "party": "Republican",
+    "seat": "At-large position 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Weatherly Carr Vincent",
+    "party": "Republican",
+    "seat": "At-large position 3"
+   }
+  ],
+  "size": 3
+ },
+ "35061": {
+  "ballot2026": {
+   "District 1": 1,
+   "District 3": 1
+  },
+  "body": "Board of County Commissioners",
+  "county": "Valencia County",
+  "drawn": true,
+  "seats": [
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Gerard Saiz",
+    "party": "Republican",
+    "seat": "District 1"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Troy Dean Richardson",
+    "party": "Republican",
+    "seat": "District 2"
+   },
+   {
+    "changes": "2027-01-01",
+    "election": "2022-11-08",
+    "name": "Morris R. Sparkman",
+    "party": "Republican",
+    "seat": "District 3"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Joseph Aaron Bizzell",
+    "party": "Republican",
+    "seat": "District 4"
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Dante Estefan Berry",
+    "party": "Republican",
+    "seat": "District 5"
+   }
+  ],
+  "size": 5
+ },
+ "_source": {
+  "name": "New Mexico Secretary of State, Election Statistics Data Hub (general elections of 8 November 2022 and 5 November 2024), with the official results of the 3 November 2026 general for the seats that change on 1 January 2027",
+  "read": "2026-11-30",
+  "takesOffice": "2027-01-01",
+  "url": "https://electionstats.sos.nm.gov/",
+  "witnessUrl": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2917"
+ }
+}
