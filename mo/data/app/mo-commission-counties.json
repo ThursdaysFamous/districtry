@@ -373,6 +373,17 @@
   "spreadPct": 10.3,
   "unplaced2020": 4
  },
+ "29141": {
+  "county": "Morgan County",
+  "people2020": {
+   "Eastern District": 10441,
+   "Western District": 10565
+  },
+  "read": "2026-12-02",
+  "source": "townships",
+  "spreadPct": 1.2,
+  "unplaced2020": 0
+ },
  "29143": {
   "county": "New Madrid County",
   "people2020": {
@@ -437,6 +448,17 @@
   "read": "2026-10-26",
   "source": "viewer",
   "spreadPct": 7.8,
+  "unplaced2020": 0
+ },
+ "29163": {
+  "county": "Pike County",
+  "people2020": {
+   "Eastern District": 7202,
+   "Western District": 10385
+  },
+  "read": "2026-12-02",
+  "source": "townships",
+  "spreadPct": 36.2,
   "unplaced2020": 0
  },
  "29167": {
@@ -558,6 +580,17 @@
   "read": "2026-10-26",
   "source": "viewer",
   "spreadPct": 0.9,
+  "unplaced2020": 0
+ },
+ "29221": {
+  "county": "Washington County",
+  "people2020": {
+   "First District": 12323,
+   "Second District": 11191
+  },
+  "read": "2026-12-02",
+  "source": "arcgis",
+  "spreadPct": 9.6,
   "unplaced2020": 0
  },
  "29223": {

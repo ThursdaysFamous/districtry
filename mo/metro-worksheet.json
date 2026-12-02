@@ -279,9 +279,9 @@
       "label": "County Commission District",
       "group": "political",
       "area_rank": 6,
-      "rank_note": "Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 52 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them",
+      "rank_note": "Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 55 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them",
       "source": {
-        "answers": "The county commission district covering the point, and the district commissioner elected from it, in the 52 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.",
+        "answers": "The county commission district covering the point, and the district commissioner elected from it, in the 55 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.",
         "boundary": [
           {
             "label": "Integrity GIS county map viewers — the commission district layer each county's own public map viewer carries, for Barton, Bates, Buchanan, Camden, Chariton, Christian, Cooper, Dade, DeKalb, Lincoln, Maries, Marion, McDonald, Miller, Phelps, Polk, Pulaski, Ralls, Ray, Vernon and Warren counties, read 2026-10-23, and Lafayette County, read 2026-12-01, whose clerk pointed to it on 2026-11-30. Each answers exactly two districts, whose names match the seats the Secretary of State's Missouri Roster lists for that county. Clipped to the Census Bureau's county line, with the few slivers the viewer leaves between its two districts given to the district beside them. Whether each viewer's line is the one the county's elections use today is NOT established: no viewer gives a date for its lines, and Missouri law sets no date by which a county must redraw them.",
@@ -354,10 +354,14 @@
           {
             "label": "Scott County — the Commissioner District layer of the county's public map at SEMO GIS (service ScottCo_Districts), read anonymously and clipped to the county line in the same way. No county office pointed to it; it was found on 2026-10-24 by reading the map server's folders. Whether it is the line the county's elections use today is not established.",
             "url": "https://maps.semogis.com/server/rest/services/Scott_CO/ScottCo_Districts/MapServer"
+          },
+          {
+            "label": "Washington County — the Commissioner District layer (CommissDistrict, districts 1 and 2) of the county's Voting & Political District Map at SEMO GIS (service WashingtonCo_Districts), to which the county clerk's office pointed this project on 2 December 2026, read anonymously and clipped to the county line in the same way. The map service describes itself as a temporary service for approval; its copyright reads Washington County Clerk.",
+            "url": "https://maps.semogis.com/server/rest/services/Washington_CO/WashingtonCo_Districts/MapServer"
           }
         ],
         "people": "mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.",
-        "applies": "52 of Missouri's 114 counties; hidden in the other 62 and in the City of St. Louis, which the Data gaps panel lists and explains."
+        "applies": "55 of Missouri's 114 counties; hidden in the other 59 and in the City of St. Louis, which the Data gaps panel lists and explains."
       }
     },
     {
@@ -720,9 +724,9 @@
       },
       {
         "file": "mo-commission-districts.json",
-        "min_features": 104,
-        "max_features": 104,
-        "note": "The county commission districts of the 52 counties whose map viewer, download, posted township map, GIS office or clerk publishes or sends them (mo/scripts/build_mo_commission_districts.py), two per county, clipped to the Census Bureau's county lines."
+        "min_features": 110,
+        "max_features": 110,
+        "note": "The county commission districts of the 55 counties whose map viewer, download, posted township map, GIS office or clerk publishes or sends them (mo/scripts/build_mo_commission_districts.py), two per county, clipped to the Census Bureau's county lines."
       },
       {
         "file": "mo-judicial-districts.json",
@@ -771,8 +775,8 @@
       },
       {
         "file": "mo-commission-counties.json",
-        "min_keys": 52,
-        "note": "The 52 counties whose commission districts are drawn, by GEOID, with each district's 2020 census population, written by the same build as mo-commission-districts.json and held to it by its --check. The County Commission District layer's coverage test reads it beside state-counties.json, so a reader's first selection does not download the whole districts file."
+        "min_keys": 55,
+        "note": "The 55 counties whose commission districts are drawn, by GEOID, with each district's 2020 census population, written by the same build as mo-commission-districts.json and held to it by its --check. The County Commission District layer's coverage test reads it beside state-counties.json, so a reader's first selection does not download the whole districts file."
       },
       {
         "file": "coverage-gaps.json",
@@ -792,7 +796,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-mo-shell-v23",
+    "cache_name": "districtry-mo-shell-v24",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

@@ -1253,7 +1253,7 @@ table.matrix code {
               </tr>
               <tr id="layer-county-commissioner">
                 <th scope="row"><span class="layer-name">County Commission District</span><code>county-commissioner</code></th>
-                <td data-label="What it answers">The county commission district covering the point, and the district commissioner elected from it, in the 52 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.</td>
+                <td data-label="What it answers">The county commission district covering the point, and the district commissioner elected from it, in the 55 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner.</td>
                 <td data-label="Boundary source">
                   <ul class="src-list">
                     <li><a href="https://www.integritygis.com/" target="_blank" rel="noopener">Integrity GIS county map viewers — the commission district layer each county's own public map viewer carries, for Barton, Bates, Buchanan, Camden, Chariton, Christian, Cooper, Dade, DeKalb, Lincoln, Maries, Marion, McDonald, Miller, Phelps, Polk, Pulaski, Ralls, Ray, Vernon and Warren counties, read 2026-10-23, and Lafayette County, read 2026-12-01, whose clerk pointed to it on 2026-11-30. Each answers exactly two districts, whose names match the seats the Secretary of State's Missouri Roster lists for that county. Clipped to the Census Bureau's county line, with the few slivers the viewer leaves between its two districts given to the district beside them. Whether each viewer's line is the one the county's elections use today is NOT established: no viewer gives a date for its lines, and Missouri law sets no date by which a county must redraw them.</a></li>
@@ -1274,10 +1274,11 @@ table.matrix code {
                     <li><a href="https://maps.semogis.com/portal/apps/experiencebuilder/experience/?id=0284d33a4a7245f399afb97f84be4ab1" target="_blank" rel="noopener">Perry County — the Commissioner Districts layer of the county's public map at SEMO GIS (the Southeast Missouri Regional Planning Commission's map server, service PerryCo_PublicBase), read anonymously and clipped to the county line in the same way; the county clerk pointed to that map when asked on 2026-10-23. Whether it is the line the county's elections use today is not established either.</a></li>
                     <li><a href="https://maps.semogis.com/server/rest/services/Iron_CO/IronCo_Districts/MapServer" target="_blank" rel="noopener">Iron County — the Commissioner District layer of the county's public map at SEMO GIS (service IronCo_Districts), read anonymously and clipped to the county line in the same way. No county office pointed to it; it was found on 2026-10-24 by reading the map server's folders. Whether it is the line the county's elections use today is not established.</a></li>
                     <li><a href="https://maps.semogis.com/server/rest/services/Scott_CO/ScottCo_Districts/MapServer" target="_blank" rel="noopener">Scott County — the Commissioner District layer of the county's public map at SEMO GIS (service ScottCo_Districts), read anonymously and clipped to the county line in the same way. No county office pointed to it; it was found on 2026-10-24 by reading the map server's folders. Whether it is the line the county's elections use today is not established.</a></li>
+                    <li><a href="https://maps.semogis.com/server/rest/services/Washington_CO/WashingtonCo_Districts/MapServer" target="_blank" rel="noopener">Washington County — the Commissioner District layer (CommissDistrict, districts 1 and 2) of the county's Voting &amp; Political District Map at SEMO GIS (service WashingtonCo_Districts), to which the county clerk's office pointed this project on 2 December 2026, read anonymously and clipped to the county line in the same way. The map service describes itself as a temporary service for approval; its copyright reads Washington County Clerk.</a></li>
                   </ul>
                 </td>
                 <td data-label="Who it names">mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.</td>
-                <td data-label="Where it applies">52 of Missouri's 114 counties; hidden in the other 62 and in the City of St. Louis, which the Data gaps panel lists and explains.</td>
+                <td data-label="Where it applies">55 of Missouri's 114 counties; hidden in the other 59 and in the City of St. Louis, which the Data gaps panel lists and explains.</td>
               </tr>
               <tr id="layer-city-ward">
                 <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
@@ -1599,7 +1600,7 @@ table.matrix code {
       "@id": "https://districtry.com/mo/sources.html#dataset-county-commissioner",
       "identifier": "county-commissioner",
       "name": "County Commission District",
-      "description": "The county commission district covering the point, and the district commissioner elected from it, in the 52 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner. mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.",
+      "description": "The county commission district covering the point, and the district commissioner elected from it, in the 55 counties where this app draws the lines. The layer is hidden in the other counties, where the County card still names both district commissioners and the presiding commissioner. mo-county-officials.json, the roster the County card reads: each county's district commissioners from the Secretary of State's Missouri Roster, joined by seat name.",
       "url": "https://districtry.com/mo/sources.html#layer-county-commissioner",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/mo/sources.html#catalog"
@@ -1694,11 +1695,16 @@ table.matrix code {
           "@type": "CreativeWork",
           "name": "Scott County — the Commissioner District layer of the county's public map at SEMO GIS (service ScottCo_Districts), read anonymously and clipped to the county line in the same way. No county office pointed to it; it was found on 2026-10-24 by reading the map server's folders. Whether it is the line the county's elections use today is not established.",
           "url": "https://maps.semogis.com/server/rest/services/Scott_CO/ScottCo_Districts/MapServer"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washington County — the Commissioner District layer (CommissDistrict, districts 1 and 2) of the county's Voting & Political District Map at SEMO GIS (service WashingtonCo_Districts), to which the county clerk's office pointed this project on 2 December 2026, read anonymously and clipped to the county line in the same way. The map service describes itself as a temporary service for approval; its copyright reads Washington County Clerk.",
+          "url": "https://maps.semogis.com/server/rest/services/Washington_CO/WashingtonCo_Districts/MapServer"
         }
       ],
       "spatialCoverage": {
         "@type": "Place",
-        "name": "52 of Missouri's 114 counties; hidden in the other 62 and in the City of St. Louis, which the Data gaps panel lists and explains"
+        "name": "55 of Missouri's 114 counties; hidden in the other 59 and in the City of St. Louis, which the Data gaps panel lists and explains"
       }
     },
     {
