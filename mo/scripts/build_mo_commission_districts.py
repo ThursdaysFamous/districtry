@@ -80,8 +80,11 @@ And Callaway's clerk forwarded, the same day, a shapefile of each district
 from the county's GIS Specialist. And Pike's Elections Clerk e-mailed, on
 2026-12-02, a map of its districts whose line runs along township lines,
 drawn from TIGER's townships; and Washington's clerk's office pointed, the
-same day, to the Commissioner District layer of its map at SEMO GIS.
-Those 54 are SOURCES below. The other 60 counties and the City of St. Louis are not
+same day, to the Commissioner District layer of its map at SEMO GIS. And
+Morgan's Voter Registration/Elections office e-mailed, the same day, a
+scanned map whose line runs along township lines but through Osage
+township, where it follows the 2020 precinct line, drawn like Johnson's.
+Those 55 are SOURCES below. The other 59 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -518,6 +521,29 @@ SOURCES = {
             "field": "DistNumber",
             "names": {"1": "First District", "2": "Second District"},
             "clerk": "2026-12-02"},
+    # Morgan's Voter Registration/Elections office (Lynnda Meeker) e-mailed,
+    # on 2026-12-02 after the follow-up letter, one scanned page: a 2025
+    # Mapping Solutions township plat (that publisher's page, kept out of this
+    # repository; SHA-256 4abecc20a8d68950b91abd24cc99e10d5d16a545bd7e19c25d9b1e1efe45de3d)
+    # with a dashed red line between the WESTERN and EASTERN DISTRICT drawn on
+    # it, and pointed to the Assessor for a more detailed map. Lined up with
+    # TIGER's county outline (0.15% of the page's coloured county falls outside
+    # it, about 20 m to a pixel), the line runs along township lines but
+    # through Osage township: every Census 2020 block of Buffalo, Haw Creek and
+    # Richland lies west of it and every block of Mill Creek and Moreau east
+    # (one empty sliver block apart). In Osage it runs along the 2020 precinct
+    # line between Laurie (west) and Gravois Mills and Indian Creek (east):
+    # 454 of Osage's 460 blocks lie on their precinct's side of the red line,
+    # and the other 6 (36 people) are blocks the line crosses. So Osage is
+    # split by those precincts, which may have been redrawn since 2020. The
+    # roster prints Eastern and Western District.
+    "141": {"townships": {
+                "Eastern District": ["Mill Creek", "Moreau"],
+                "Western District": ["Buffalo", "Haw Creek", "Richland"]},
+            "precincts": {"Osage": {
+                "Eastern District": ["Gravois Mills", "Indian Creek"],
+                "Western District": ["Laurie"]}},
+            "sent": "2026-12-02"},
     "027": {"files": {"Eastern District": "callaway-commission-districts/eastern",
                       "Western District": "callaway-commission-districts/western"},
             "sha256": {
