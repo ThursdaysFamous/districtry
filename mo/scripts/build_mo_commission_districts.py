@@ -77,8 +77,11 @@ TIGER's townships; and Lafayette's clerk pointed, on 2026-11-30, to the
 Commissioner District layer of its own map viewer. And Pemiscot's clerk
 listed, on 2026-12-01, the precincts in each district, drawn like Newton's.
 And Callaway's clerk forwarded, the same day, a shapefile of each district
-from the county's GIS Specialist.
-Those 52 are SOURCES below. The other 62 counties and the City of St. Louis are not
+from the county's GIS Specialist. And Pike's Elections Clerk e-mailed, on
+2026-12-02, a map of its districts whose line runs along township lines,
+drawn from TIGER's townships; and Washington's clerk's office pointed, the
+same day, to the Commissioner District layer of its map at SEMO GIS.
+Those 54 are SOURCES below. The other 60 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -487,6 +490,34 @@ SOURCES = {
     # is the district's. The roster prints Eastern and Western District. The
     # .shp, .shx, .dbf and .prj are kept as sent, renamed eastern.* and
     # western.*, and held to their SHA-256 below.
+    # Pike's Elections Clerk (Stacey Johnson) e-mailed, on 2026-12-02, two
+    # scanned pages of the county's map (kept out of this repository, SHA-256
+    # cd65f938afff53e12ea17c1a0729c0f874f176e14141413aa074d25929de8f72): the
+    # first colours the Western District red and the Eastern District green,
+    # and the second lays the county's ten townships over it. The line runs
+    # along township lines only. Lined up with TIGER's county outline, 100.0%
+    # of the first page's coloured area falls in a township of the colour's
+    # side (99.9% to 100% per township). A precinct map sent with it (dated
+    # 2018, SHA-256 e0faa8693e29e88eda0645b3b2c4efafe96901797f4c0ab12598c23eb789daa7)
+    # letters the precincts inside the same ten townships. The roster prints
+    # Eastern and Western District.
+    "163": {"townships": {
+                "Eastern District": ["Buffalo", "Calumet", "Prairieville", "Salt River"],
+                "Western District": ["Ashley", "Cuivre", "Hartford", "Indian", "Peno",
+                                     "Spencer"]},
+            "sent": "2026-12-02"},
+    # Washington's county clerk's office (Courtney Robinson, election clerk)
+    # answered the follow-up letter on 2026-12-02 by pointing to the county's
+    # Voting & Political District Map at SEMO GIS, whose Commissioner District
+    # layer is this one (named CommissDistrict, DistNumber 1 and 2). The map
+    # service's copyright reads "Washington County Clerk" and its description
+    # "Temporary service for approval". The roster prints First and Second
+    # District.
+    "221": {"arcgis": ("https://maps.semogis.com/server/rest/services/Washington_CO/"
+                       "WashingtonCo_Districts/MapServer/4"),
+            "field": "DistNumber",
+            "names": {"1": "First District", "2": "Second District"},
+            "clerk": "2026-12-02"},
     "027": {"files": {"Eastern District": "callaway-commission-districts/eastern",
                       "Western District": "callaway-commission-districts/western"},
             "sha256": {
@@ -846,11 +877,12 @@ def fetch_viewer(spec):
 
 def fetch_arcgis(spec):
     """A county's own ArcGIS map service layer, queried anonymously. The
-    layer's own name must still be Commissioner Districts, so a renumbered
-    service is caught rather than read as commission districts."""
+    layer's own name must still be Commissioner Districts (or Washington's
+    CommissDistrict), so a renumbered service is caught rather than read as
+    commission districts."""
     url = spec["arcgis"]
     name = _get(url, {"f": "json"}).get("name")
-    if not name or not re.match(r"Commissioners? Districts?$", name):
+    if not name or not re.match(r"Commiss(ioners?)? ?Districts?$", name):
         raise RuntimeError("%s is %r, not the Commissioner Districts layer" % (url, name))
     data = _get(url + "/query", {
         "where": "1=1", "outFields": spec["field"], "returnGeometry": "true",
