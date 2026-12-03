@@ -11612,7 +11612,10 @@ function initArizonaExplorer() {
    * the last name; its final word may be the start of one, three letters or
    * more, for type-ahead. So "Ramirez", "Delia Ramirez" and "Ramirez Delia"
    * find her and "Delia" alone finds nobody: a first name names too many
-   * people (Adam: "First and last name").
+   * people (Adam: "First and last name"). A first name is also matched by
+   * its common short form and back (PERSON_SHORT): rosters print "Mike" and
+   * "Michael" about equally often (measured 2026-12-03, 29 and 27 of the
+   * fleet's first names), and a reader may type either.
    * A FULL NAME (the last name and at least one more word, all complete)
    * answers alone, like a complete district name, and nothing goes to the
    * geocoder; a last name alone or a name still being typed is listed above
@@ -11627,14 +11630,28 @@ function initArizonaExplorer() {
   var PERSON_TITLE = { senator: 1, sen: 1, representative: 1, rep: 1, congressman: 1, congresswoman: 1,
     governor: 1, gov: 1, alderman: 1, alderwoman: 1, alderperson: 1, ald: 1, dr: 1, mr: 1, mrs: 1, ms: 1,
     hon: 1 };
+  // a short first name -> the full one; both sides are read through it
+  var PERSON_SHORT = { mike: "michael", mick: "michael", dave: "david", jim: "james", jimmy: "james",
+    bill: "william", will: "william", billy: "william", bob: "robert", rob: "robert", bobby: "robert",
+    dick: "richard", rick: "richard", rich: "richard", tom: "thomas", tommy: "thomas", tim: "timothy",
+    dan: "daniel", danny: "daniel", joe: "joseph", joey: "joseph", steve: "steven", stephen: "steven",
+    chris: "christopher", matt: "matthew", jeff: "jeffrey", greg: "gregory", larry: "lawrence",
+    andy: "andrew", drew: "andrew", pat: "patrick", tony: "anthony", ed: "edward", eddie: "edward",
+    ted: "edward", chuck: "charles", charlie: "charles", ken: "kenneth", kenny: "kenneth", don: "donald",
+    ron: "ronald", jerry: "gerald", nick: "nicholas", ben: "benjamin", sam: "samuel", alex: "alexander",
+    fred: "frederick", phil: "philip", doug: "douglas", brad: "bradley", josh: "joshua", jon: "jonathan",
+    jack: "john", jenny: "jennifer", jen: "jennifer", liz: "elizabeth", beth: "elizabeth", betsy: "elizabeth",
+    kathy: "katherine", kate: "katherine", katie: "katherine", cathy: "catherine", deb: "deborah",
+    debbie: "deborah", sue: "susan", suzy: "susan", maggie: "margaret", peggy: "margaret", meg: "margaret",
+    pam: "pamela", becky: "rebecca", vicky: "victoria", terry: "terrence", gene: "eugene" };
   var fleetPeoplePromise = null;
   // a name's words, hyphenated ones kept whole: "Alexandria Ocasio-Cortez"
   // -> ["alexandria", "ocasio-cortez"]; "James (Jim) Smith" keeps "jim"
   function personWords(text) {
     var s = String(text || "");
-    if (s.normalize) s = s.normalize("NFD").replace(/[̀-ͯ]/g, "");
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
     var out = [];
-    s.toLowerCase().replace(/[.'’]/g, "").split(/[^a-z-]+/).forEach(function (w) {
+    s.toLowerCase().replace(/[.'\u2019]/g, "").split(/[^a-z-]+/).forEach(function (w) {
       w = w.replace(/^-+|-+$/g, "");
       if (w && !PERSON_DROP[w]) out.push(w);
     });
@@ -11648,6 +11665,8 @@ function initArizonaExplorer() {
     var run = words.length > 2 ? words[words.length - 2] + lw : lw;
     last[run.replace(/-/g, "")] = 1;
     for (var k in last) if (last.hasOwnProperty(k)) all[k] = 1;
+    // a first or middle name answers to its full form too ("Mike" to "michael")
+    words.slice(0, -1).forEach(function (w) { if (PERSON_SHORT[w]) all[PERSON_SHORT[w]] = 1; });
     var id = String(row[2] || ""), seat = office.seat || "District";
     var label = office.layer ? String(office.office) + ", " + (row[3] ? String(row[3]) :
       /^(\d+[A-Za-z]?|[A-Z])$/.test(id) ? seat + " " + id : id) : String(office.office);
@@ -11676,7 +11695,7 @@ function initArizonaExplorer() {
   function personScore(e, words) {
     var lastHit = false, whole = true;
     for (var i = 0; i < words.length; i++) {
-      var w = words[i], hit = e.all[w] ? w : null;
+      var w = words[i], hit = e.all[w] ? w : e.all[PERSON_SHORT[w]] ? PERSON_SHORT[w] : null;
       if (!hit && i === words.length - 1 && w.length >= 3) {
         for (var k = 0; k < e.words.length; k++) {
           if (e.words[k].indexOf(w) === 0 && (!hit || e.last[e.words[k]])) hit = e.words[k];
@@ -11812,7 +11831,7 @@ function initArizonaExplorer() {
   function personAwayRow(hit) {
     var metro = metroForTag(hit.app);
     if (!metro) return null;
-    var li = siblingRow(metro, hit.name + " · " + hit.label, function () {
+    var li = siblingRow(metro, hit.name + " \u00b7 " + hit.label, function () {
       trackEvent("metro-portal-go/" + metro.id, "officeholder-search");
       var url = metroPortalUrl(metro);
       window.location.href = url + (url.indexOf("#") < 0 ? "#" : "&") + "q=" + encodeURIComponent(hit.name);
