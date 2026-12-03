@@ -2,7 +2,7 @@
  "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
  "pages": {
   "https://parkcounty-wy.gov/county-commissioners/": {
-   "bytes": 123568,
+   "bytes": 123572,
    "client": "token",
    "emails": [
     "dossie.overfield@parkcounty-wy.gov",
@@ -27,7 +27,7 @@
     "3075875388"
    ],
    "read": "2026-12-03",
-   "sha256": "355e699508ad2a6abb6bf58a8327ac88d4c68f6abd86ad3344600404498f6dc8"
+   "sha256": "d6d40d856cde6191a90d7875dcdb64553b7707d40cae20a214d27302693f49c3"
   },
   "https://www.albanycountywy.gov/338/Commissioners": {
    "bytes": 98865,
@@ -39,10 +39,10 @@
     "Thad Hoff"
    ],
    "read": "2026-12-03",
-   "sha256": "1d688d62da29620f137615a0c5dc495877216cbf1692d453dd6d1b20a2100de3"
+   "sha256": "c02a92514f9a77544900bac342d0f21590a4d7b6f66796d8ee0791117c1101b6"
   },
   "https://www.bighorncountywy.gov/departments/commissioners": {
-   "bytes": 92280,
+   "bytes": 92270,
    "client": "token",
    "emails": [
     "bruce.jolley@bighorncountywy.gov",
@@ -60,7 +60,7 @@
     "3072725255"
    ],
    "read": "2026-12-03",
-   "sha256": "65968b07c21f10235461f92e7de97fac032637e7d91e4e202ed9e9078a04dcfb"
+   "sha256": "902ab38abb92c89e3f69baee29a6b2fbe47945411a155a078be0ff4c2afadf56"
   },
   "https://www.campbellcountywy.gov/165/County-Commissioners": {
    "bytes": 127812,
@@ -202,7 +202,7 @@
    "sha256": "f30002b57abd9d0027c3c370752b5ee39e0c7834795ccf5e6d970ce18d782bc8"
   },
   "https://www.hscounty.com/government/commissioners": {
-   "bytes": 55224,
+   "bytes": 55206,
    "client": "token",
    "final": "https://www.hscounty.com/government/commissioners",
    "names": [
@@ -216,7 +216,7 @@
     "3079211317"
    ],
    "read": "2026-12-03",
-   "sha256": "d72b77b78f29bd5393e3c791ab980cd7d4d3f28e77a28b419a3d7889802c8ab7"
+   "sha256": "d504e0887cb3dff4a30b03440f0252607d3c257e01b033298104fbab5eb10fa8"
   },
   "https://www.johnsoncowy.gov/departments/commission-members": {
    "bytes": 49607,
@@ -246,7 +246,7 @@
     "Ty Zwonitzer"
    ],
    "read": "2026-12-03",
-   "sha256": "8ff472b828e259bc331b28efca679e83664dd0e01d4444a25f618a5fd6217585"
+   "sha256": "8449dd0f4269250d8727f7255d529f6435c3befe451b7da4c9cf36e744c18d87"
   },
   "https://www.lincolncountywy.gov/government/county_commissioners/index.php": {
    "bytes": 79691,
@@ -336,7 +336,7 @@
     "3073313747"
    ],
    "read": "2026-12-03",
-   "sha256": "49aaf30aae931dc2a4c6548268172c760d0420f85db124cfd893bdbc3a873e35"
+   "sha256": "3c5eddea355be8bdf58941b5e46a6e2a01170d4bcf4b9cf75f38ec06dcf322e2"
   },
   "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php": {
    "bytes": 69750,
@@ -484,7 +484,7 @@
     "3074315234"
    ],
    "read": "2026-12-03",
-   "sha256": "eb0457de8bb576b7df0bf731211ca1a49c1ad9bfd9bdd478c41aeec0d1c194a2"
+   "sha256": "460e159138bdf0d14b94d6d31d92e13fe7bcea357ff28e74f83705065d13035d"
   },
   "https://www.westongov.com/county-commissioners/commissioners-emails/": {
    "bytes": 389799,
@@ -505,7 +505,7 @@
     "Vera Huber"
    ],
    "read": "2026-12-03",
-   "sha256": "09733883c717374f5316d5df1684be1831d4c50755e58a9f71e326312692c8bb"
+   "sha256": "5c9cccf1adf06b293202edb5defd79b986140ab1985d6d4f563d2f432649a1c9"
   }
  }
 }

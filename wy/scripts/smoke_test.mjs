@@ -1087,9 +1087,10 @@ try {
   //    counties whose own 2026 results or proclamation measure them at large
   //    (Laramie, Sweetwater) say so on every seat; Fremont's canvass measures
   //    it by district, but no map places a point in a district, so its seats
-  //    claim neither and its "how" says the districts are not drawn; Crook and
-  //    Natrona, not measured, still claim neither (their pages were read once
-  //    by hand and the card says so through its source).
+  //    claim neither and its "how" says the districts are not drawn. Crook
+  //    (its 2024 primary) and Natrona joined the at-large counties later that
+  //    day; their pages were read once by hand and the card says so through
+  //    its source.
   {
     const counties = shipped("state-counties.json");
     const roster = shipped("wy-county-commissioners.json");
@@ -1104,10 +1105,12 @@ try {
         want: [/Commissioner, District 1/, /Commissioner, District 5/, /Each district's own voters elect its commissioner/,
           /This app does not draw the five districts/, /cell \(307\) 349-2243/],
         unwanted: [unsaid, whole, /elected by District/] },
-      { name: "the County card in Casper names Natrona's commissioners from the page read by hand",
-        point: "42.86660,-106.31310", want: [/Commissioner/, unsaid, /307-262-4764/], unwanted: [whole, /elected by District/] },
-      { name: "the County card in Sundance names Crook's commissioners from the page read by hand",
-        point: "44.40640,-104.37580", want: [/Commissioner/, unsaid, /307-680-5665 · Email/], unwanted: [whole, /elected by District/] },
+      { name: "the County card in Casper names Natrona's commissioners from the page read by hand, each elected by the whole county",
+        point: "42.86660,-106.31310", want: [/Commissioner/, atLarge, /307-262-4764/], perSeat: true, unwanted: [unsaid, /elected by District/] },
+      { name: "the County card in Sundance names Crook's commissioners from the page read by hand, each elected by the whole county",
+        point: "44.40640,-104.37580",
+        want: [/Commissioner/, /Every commissioner is elected by the whole county: its Republican commissioner race in the 20 August 2024 primary/, /307-680-5665 · Email/],
+        perSeat: true, unwanted: [unsaid, /elected by District/] },
       { name: "the County card in Rock Springs names Sweetwater's commissioners with each desk line and cell number, each elected by the whole county",
         point: "41.58750,-109.20290", want: [/Commissioner/, atLarge, /cell \(307\) 371-1664/], perSeat: true, unwanted: [unsaid, /elected by District/] },
     ];

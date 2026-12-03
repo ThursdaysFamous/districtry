@@ -210,13 +210,12 @@
  },
  "56011": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its Republican commissioner race in the 20 August 2024 primary was on every Republican ballot cast in the county, as the county's official results show.",
   "name": "Crook County",
   "read": "2026-12-01",
   "readByHand": true,
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "fredd@crookcounty.wy.gov",
     "name": "Fred M. Devish",
@@ -226,7 +225,6 @@
     "sourceUrl": "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "bobl@crookcounty.wy.gov",
     "name": "Bob Latham",
@@ -236,7 +234,6 @@
     "sourceUrl": "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "johnd@crookcounty.wy.gov",
     "name": "John D. Davis",
@@ -485,13 +482,12 @@
  },
  "56025": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Natrona County",
   "read": "2026-12-01",
   "readByHand": true,
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jmilne@natronacounty-wy.gov",
     "name": "Jim Milne",
@@ -501,7 +497,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "ccoates@natronacounty-wy.gov",
     "name": "Casey Coates",
@@ -511,7 +506,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dlaird@natronacounty-wy.gov",
     "name": "Dallas Laird",
@@ -521,7 +515,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "pnicolaysen@natronacounty-wy.gov",
     "name": "Peter Nicolaysen",
@@ -531,7 +524,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dnorth@natronacounty-wy.gov",
     "name": "Dave North",
