@@ -581,13 +581,21 @@ def measure_address_list(src, name):
 # reminder) and the app, and never the election's place or the point. The same
 # notice on a results page, a candidates page and the front page counts
 # nothing, so the sentence about pages that are not apps stays true.
+# `officeholder-search/` joined on 2026-12-03 (engine `geocoder-search`
+# findPeople; Adam: "First and last name", across apps): a name typed into the
+# search box is matched in the browser against the deploy-built list of
+# officeholders, and picking one records `officeholder-search/<layer id>`, the
+# layer of the person's district, or `officeholder-search/statewide` for a
+# statewide official. Never the name, the district or the point: the
+# district-search/ rule. A pick that opens another state's app records the
+# `metro-portal-go/<app>` that every hand-off to another app records.
 EXPECTED_EVENTS = ["address-map/", "address-search", "app-install/", "app-launch/", "app-shortcut/", "boundary-streets/", "compare-stats-link/", "compare-stats-print/", "compare-stats-reopen/",
                    "compare-stats-row/", "compare-stats/", "compare-stop", "compare/",
                    "copy-coordinates", "district-search/", "embed-iframe", "feedback-link",
                    "feedback-open/button", "feedback-open/link", "feedback-send/email",
                    "feedback-send/github", "first-use/", "gaps-open",
                    "gaps-suggest/", "gaps-why/", "geolocate",
-                   "geolocate-success", "install-invite/", "layer/", "locate-fail/", "map-link-read/", "map-link/", "metro-portal-go/", "more-item/", "more-open", "next-election/", "osm-note", "select/",
+                   "geolocate-success", "install-invite/", "layer/", "locate-fail/", "map-link-read/", "map-link/", "metro-portal-go/", "more-item/", "more-open", "next-election/", "officeholder-search/", "osm-note", "select/",
                    "share-in/", "share-native", "share-open", "share-permalink", "share-qr",
                    "sponsor/", "statewide-officials/", "visit/", "zip-search/"]
 EXPECTED_COORD_EVENTS = ["geolocate-success", "select/"]

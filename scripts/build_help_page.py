@@ -210,10 +210,13 @@ def body():
       <li><strong>A link from Google Maps or Apple Maps</strong> can be pasted into the search
         box, and the map finds the place it points to.</li>
       <li>In Illinois you can also search by district name, such as "33rd ward" or
-        "State Senate District 7".</li>
+        "State Senate District 7", or by the name of the person elected from one, such as
+        "Delia Ramirez" or just "Ramirez".</li>
+      <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
+        senator, shows the whole state and opens the list of everyone the state elects.</li>
     </ul>
-    <p>If the place is in another state districtry covers, that state's map opens with the
-      place selected.</p>
+    <p>If the place or the person is in another state districtry covers, that state's map opens
+      and shows it there.</p>
   </section>
 
   <section id="choose">
