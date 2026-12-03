@@ -366,6 +366,25 @@ ACCEPTED_DROPS.update({
         "08109", "08115", "08117", "08121", "08125")
 })
 
+# Wyoming county commissioners, 2026-12-03: the same flag left the 18 counties
+# whose own 2026 results or election proclamation measure every commissioner
+# as elected by the whole county (wy/scripts/build_wy_county_commissioners.py,
+# HOW EACH COUNTY ELECTS). Fremont (by district, no published map), Crook,
+# Johnson, Natrona and Washakie keep it: 19 seats.
+WY_AT_LARGE = ("56001", "56003", "56005", "56007", "56009", "56015", "56017",
+               "56021", "56023", "56027", "56029", "56031", "56033", "56035",
+               "56037", "56039", "56041", "56045")
+ACCEPTED_DROPS["wy/data/app/wy-county-commissioners.json:byUnknown"] = (
+    19, "2026-12-03 -- 18 Wyoming counties measured as electing every commissioner "
+        "countywide (their own 2026 results or proclamations); Fremont, Crook, "
+        "Johnson, Natrona and Washakie still carry the flag")
+ACCEPTED_DROPS.update({
+    "wy/data/app/wy-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-03 -- measured as elected by the whole county (the county's own "
+        "2026 results or election proclamation)"
+    for geoid in WY_AT_LARGE
+})
+
 
 def records_in(payload):
     """Every dict that looks like a person/place record — one with a name.

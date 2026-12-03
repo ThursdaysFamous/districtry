@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">17 layers — 6 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1354,7 +1354,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">5 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1394,6 +1394,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Texas has no township governments, so outside a city, town or village the county governs. The card names the division and its county and says it governs nobody.</td>
                 <td data-label="Where it applies">Texas — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The voting precinct containing the point, numbered as the Texas Legislative Council's file writes it, and its county: where a reader votes and how their ballots are reported.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://data.capitol.texas.gov/dataset/precincts" target="_blank" rel="noopener">Texas Legislative Council, Capitol Data Portal: Precincts26P.zip, the 2026 primary election voting precincts shapefile, licence Creative Commons Attribution (the card names the Council); 9,614 precincts in all 254 counties, read 2026-12-03 (45,497,861 bytes, the files inside dated 15 July 2026), pre-built by tx/scripts/build_tx_precincts.py (Douglas-Peucker at 16 m) and drawn from a vector-tile archive built from that file.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody: it is an election-administration unit, not a district with a representative, so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Texas: statewide, all 254 counties.</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City, Town or Village</span><code>municipality</code></th>
@@ -1654,6 +1665,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Texas — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The voting precinct containing the point, numbered as the Texas Legislative Council's file writes it, and its county: where a reader votes and how their ballots are reported. NO OFFICEHOLDER, and none is missing. A precinct elects nobody: it is an election-administration unit, not a district with a representative, so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/tx/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Texas Legislative Council, Capitol Data Portal: Precincts26P.zip, the 2026 primary election voting precincts shapefile, licence Creative Commons Attribution (the card names the Council); 9,614 precincts in all 254 counties, read 2026-12-03 (45,497,861 bytes, the files inside dated 15 July 2026), pre-built by tx/scripts/build_tx_precincts.py (Douglas-Peucker at 16 m) and drawn from a vector-tile archive built from that file.",
+          "url": "https://data.capitol.texas.gov/dataset/precincts"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas: statewide, all 254 counties"
       }
     },
     {

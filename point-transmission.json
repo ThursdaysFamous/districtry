@@ -1595,6 +1595,7 @@
         "tx-house",
         "tx-senate",
         "us-house",
+        "voting-precinct",
         "zip-code"
       ]
     },
