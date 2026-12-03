@@ -120,6 +120,12 @@ PROVENANCE = [
         "note": "Every county's board of county commissioners except Butte-Silver Bow's, each member the winner of the seat's most recent general election, 2020, 2022 or 2024, from the Secretary of State's election results county by county (Treasure County's 2024 races from the state's 2024 precinct-by-precinct workbook, its county page answering with the site's error page), with the 3 November 2026 results marking the seats that change on 1 January 2027, read by mt/scripts/build_mt_county_commissioners.py (row in mt/WATCH.md for January 2027 and after each general election).",
     },
     {
+        "layer": "county-commissioner",
+        "app_file": "mt-commission-districts.json",
+        "source_url": "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/AdministrativeBoundaries/MontanaCountyCommissionerDistricts_shp.zip",
+        "note": "The commissioner districts of the six counties whose voters elect each commissioner by district (Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt, Rosebud), from the Montana State Library's shapefile of county commissioner districts, pre-built by mt/scripts/build_mt_commission_districts.py through scripts/published_district_layers.py, whose build checks the map against every district race on the 2024 and 2026 ballots precinct by precinct and whose --watch compares the file's districts with the fingerprint recorded at the build (quarterly row in mt/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",

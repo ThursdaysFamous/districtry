@@ -501,7 +501,7 @@ All 16 counties and every city, town, plantation and unorganized territory: unif
 
 All 56 counties: cities and towns, elementary, high school and unified school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Montana Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Montana district lookup](https://districtry.com/mt/): 18 layers, all 56 counties.
+- [Montana district lookup](https://districtry.com/mt/): 19 layers, all 56 counties.
 - [Who is my U.S. representative?](https://districtry.com/mt/congress.html)
 - [Who are my county commissioners?](https://districtry.com/mt/county-commissioner.html): links a page per county, 55 of them, each naming every member with the general election in the state's results that named each one, and no contact details yet.
 - [Sources & data layers](https://districtry.com/mt/sources.html)

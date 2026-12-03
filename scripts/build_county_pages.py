@@ -5384,9 +5384,8 @@ def mt_commissioners(inst):
             continue
         size = MT_NUMBER.get(len(seats), str(len(seats)))
         if rec.get("elected") == "byDistrict":
-            closing = ["Each commissioner is elected by the voters of one district. "
-                       "This site has no map of the districts; the county's "
-                       "election office can say which district an address is in."]
+            closing = ["Each commissioner is elected by the voters of one district, "
+                       "which the map's County Commissioner District layer draws."]
         elif rec.get("districts"):
             closing = ["A commissioner must live in the district the seat is named "
                        "for, but every commissioner is elected by the whole county, "
@@ -5440,6 +5439,13 @@ def mt_commissioners(inst):
                  "cta_note": ("Opens the map with the county layer on, whose "
                               "card lists this board from the same records."),
                  "source_html": source_html, "closing": closing}
+        if rec.get("elected") == "byDistrict":
+            # the six counties the County Commissioner District layer draws
+            # (mt/scripts/build_mt_commission_districts.py DRAWN)
+            entry["cta_layers"] = "county-commissioner,county"
+            entry["cta_note"] = ("Opens the map with the county and county commissioner "
+                                 "district layers on. The district's card names its "
+                                 "commissioner from the same records.")
         if rec.get("body") == "County Commissioners":
             # Anaconda-Deer Lodge, a consolidated city and county, by its own name
             entry["heading"] = "Anaconda-%s County Commissioners" % name

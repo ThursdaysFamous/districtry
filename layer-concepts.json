@@ -104,7 +104,7 @@
       "wi": "county-board", "ia": "county-supervisor", "mi": "county-commissioner", "mn": "county-commissioner",
       "ok": "county-commissioner", "in": "county-council", "sc": "county-council", "tn": "county-commissioner", "ar": "quorum-court",
       "ky": "fiscal-court", "ms": "county-supervisor", "la": "parish-district", "mo": "county-commissioner", "va": "supervisor-district", "ga": "county-commissioner", "nm": "county-commissioner",
-      "me": "county-commissioner"
+      "me": "county-commissioner", "mt": "county-commissioner"
     },
     "county-subdivision": {
       "il": "township", "ny": "municipality", "wi": "county-subdivision", "ia": "county-subdivision",

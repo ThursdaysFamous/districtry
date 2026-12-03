@@ -4995,15 +4995,25 @@ def _mt_county_maps_owed(B, records):
     """Montana counties whose commission is elected by district: the six whose
     seats each answer to one district's voters, and Chouteau, whose seat on the
     3 November 2026 ballot did (`elected` and `elected2026` in
-    mt-county-commissioners.json, mt/scripts/build_mt_county_commissioners.py).
-    No district is drawn (gap mt-commission-district-maps)."""
+    mt-county-commissioners.json, mt/scripts/build_mt_county_commissioners.py),
+    less the counties the County Commissioner District layer draws
+    (mt-commission-districts.json; Chouteau is gap mt-commission-district-maps)."""
     rel = "mt/data/app/mt-county-commissioners.json"
     with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
         boards = {re.sub(r" County$", "", (rec or {}).get("county") or ""): rec
                   for k, rec in json.load(fh).items() if not k.startswith("_")}
     by_district = {name for name, rec in boards.items()
                    if "byDistrict" in (rec.get("elected"), rec.get("elected2026"))}
-    return {B.slug_of(name) for name in records if name in by_district}
+    with open(os.path.join(REPO_ROOT, "mt/data/app/mt-commission-districts.json"),
+              encoding="utf-8") as fh:
+        drawn = {re.sub(r" County$", "", (f.get("properties") or {}).get("county") or "")
+                 for f in json.load(fh).get("features") or []}
+    # a county drawn although its seats are not all elected by district would
+    # be drawing what the County card says it does not need
+    if drawn - by_district:
+        fail("mt: mt-commission-districts.json draws %s, which the roster does not mark "
+             "byDistrict" % ", ".join(sorted(drawn - by_district)))
+    return {B.slug_of(name) for name in records if name in by_district and name not in drawn}
 
 
 def _council_maps_owed(tag):

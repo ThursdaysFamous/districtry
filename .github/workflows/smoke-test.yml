@@ -2022,7 +2022,11 @@ jobs:
           python3 me/scripts/build_me_county_commissioners.py --check
           python3 me/scripts/build_me_commission_districts.py --check
 
-      - name: MT county commissioners match their record
+      # Montana also draws the commissioner districts of the six counties that
+      # elect by district, from the State Library's map. Offline: the districts
+      # against their build record and the seats the names file lists, and the
+      # card's wording.
+      - name: MT county commissioners and commission districts match their records
         if: ${{ !cancelled() }}
         run: |
           # openpyxl is real for the build path, which reads Treasure County's
@@ -2031,6 +2035,7 @@ jobs:
           # imports as what running it needs (the Georgia county maps step's rule).
           pip install -c scripts/requirements.txt openpyxl
           python3 mt/scripts/build_mt_county_commissioners.py --check
+          python3 mt/scripts/build_mt_commission_districts.py --check
 
       # Georgia draws a county's commission or school board districts only
       # from a map office file the precinct check passed: each district
