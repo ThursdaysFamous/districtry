@@ -219,6 +219,17 @@
   "spreadPct": 15.7,
   "unplaced2020": 0
  },
+ "29077": {
+  "county": "Greene County",
+  "people2020": {
+   "First District": 149444,
+   "Second District": 149471
+  },
+  "read": "2026-12-03",
+  "source": "ballot",
+  "spreadPct": 0.0,
+  "unplaced2020": 0
+ },
  "29079": {
   "county": "Grundy County",
   "people2020": {
