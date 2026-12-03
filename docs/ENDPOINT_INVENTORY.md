@@ -184,7 +184,7 @@ prose.
 | oh | 0 | 12 |
 | wa | 0 | 15 |
 | ma | 0 | 13 |
-| co | 0 | 15 |
+| co | 0 | 16 |
 | md | 0 | 14 |
 | al | 0 | 16 |
 | or | 0 | 16 |
@@ -532,7 +532,7 @@ measured until the next run describes it.
 | oh | 18 | 14 | 0 |
 | wa | 26 | 17 | 0 |
 | ma | 18 | 12 | 0 |
-| co | 56 | 18 | 0 |
+| co | 59 | 19 | 0 |
 | md | 25 | 16 | 0 |
 | al | 49 | 20 | 0 |
 | or | 36 | 16 | 0 |
@@ -552,7 +552,7 @@ measured until the next run describes it.
 | ak | 18 | 16 | 0 |
 | vt | 21 | 15 | 0 |
 | wy | 31 | 18 | 0 |
-| **total** | **1621** | **1664** | **12** |
+| **total** | **1624** | **1665** | **12** |
 
 **368 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
