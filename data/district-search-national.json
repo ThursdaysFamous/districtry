@@ -27,5 +27,20 @@
     "wa": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "Washington's 49 legislative districts each elect one senator and two representatives."}},
     "wi": {"state-house": {"name": "State Assembly District"}},
     "wv": {"state-house": {"name": "House of Delegates District", "aliases": ["State House District", "Delegate District"]}}
+  },
+  "local_about": "City and county district layers whose loader is the app's own (registerCityWardLayer layers are found in index.html by the builder and need no entry). Per layer: the files its loader reads, the id (the file's own key, a template over each feature's properties) and the title a result shows (a template written to match the layer's hover name, with the county named where the hover leaves it to the county layer). `suffix` appends text when that property is true. Matched by name.",
+  "local": {
+    "ga": {"county-commissioner": {"files": ["ga-commission-districts.json"], "id": "{id}", "title": "{county} County {label}", "suffix": {"super": " (super district)"}}},
+    "ia": {"city-ward": {"files": ["ames-wards.json", "bettendorf-wards.json", "cedar-falls-wards.json", "cedar-rapids-wards.json", "davenport-wards.json", "dsm-wards.json", "dubuque-wards.json", "marion-wards.json", "marshalltown-wards.json", "mason-city-wards.json", "waterloo-wards.json", "west-des-moines-wards.json"], "id": "{city}-{ward}", "title": "{city} {label}"}},
+    "in": {"city-ward": {"files": ["in-city-wards.json"], "id": "{geoid}-{district}", "title": "{city} {seat}"}},
+    "la": {"city-ward": {"files": ["la-city-wards.json"], "id": "{geoid}-{district}", "title": "{city} {seat}"}},
+    "me": {"county-commissioner": {"files": ["me-commission-districts.json"], "id": "{key}", "title": "{label}"}},
+    "mn": {"city-ward": {"files": ["mn-city-wards.json"], "id": "{geoid}-{ward}", "title": "{city} {seat}"}},
+    "mo": {"county-commissioner": {"files": ["mo-commission-districts.json"], "id": "{countyfips}-{seat}", "title": "{county} {seat}"}},
+    "ms": {"city-ward": {"files": ["ms-city-wards.json"], "id": "{geoid}-{ward}", "title": "{city} {seat}"}},
+    "mt": {"county-commissioner": {"files": ["mt-commission-districts.json"], "id": "{key}", "title": "{label}"}},
+    "nm": {"county-commissioner": {"files": ["nm-commission-districts.json"], "id": "{key}", "title": "{label}"}},
+    "tn": {"county-commissioner": {"files": ["tn-commission-districts.json"], "id": "{countyfips}-{district}", "title": "{county} District {district}"}},
+    "wv": {"city-ward": {"files": ["wv-city-wards.json"], "id": "{geoid}-{ward}", "title": "{city} {seat}"}}
   }
 }
