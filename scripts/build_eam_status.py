@@ -5025,10 +5025,16 @@ def _council_maps_owed(tag):
 
 
 def _me_county_maps_owed(B, records):
-    """Every Maine county: each commissioner is elected by the voters of one
-    district (me/scripts/build_me_county_commissioners.py, WHICH SEAT IS
-    YOURS), and no district is drawn (gap me-commission-district-maps)."""
-    return {B.slug_of(name) for name in records}
+    """Maine counties whose districts the County Commissioner District layer
+    does not draw: each commissioner is elected by the voters of one district
+    (me/scripts/build_me_county_commissioners.py, WHICH SEAT IS YOURS), and the
+    layer draws every county's from the state's map (me-commission-districts.json),
+    so a county is owed only if that file stops carrying it."""
+    with open(os.path.join(REPO_ROOT, "me/data/app/me-commission-districts.json"),
+              encoding="utf-8") as fh:
+        drawn = {re.sub(r" County$", "", (f.get("properties") or {}).get("county") or "")
+                 for f in json.load(fh).get("features") or []}
+    return {B.slug_of(name) for name in records if name not in drawn}
 
 
 # A STATE WHOSE ENTRY DRAWS NO DISTRICT is wrapped in `_no_layer`,
