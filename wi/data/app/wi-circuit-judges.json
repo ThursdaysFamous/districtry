@@ -1605,14 +1605,12 @@
     "phone": "(608) 269-8700"
    },
    {
-    "branch": "2",
-    "name": "Mark L. Goodman",
-    "phone": "(608) 269-8926"
-   },
-   {
     "branch": "3",
     "name": "Richard Radcliffe",
     "phone": "(608) 269-8875"
+   },
+   {
+    "name": "Mark L. Goodman"
    }
   ],
   "sourceUrl": "http://www.co.monroe.wi.us/departments/clerk-of-courts/"
@@ -2372,14 +2370,6 @@
      "515 W Moreland Blvd",
      "Waukesha, WI 53188-2428"
     ]
-   },
-   {
-    "county": "Waukesha",
-    "lines": [
-     "Juvenile Center",
-     "521 Riverview Ave",
-     "Waukesha, WI 53188-2428"
-    ]
    }
   ],
   "judges": [
@@ -2392,6 +2382,11 @@
     "branch": "2",
     "name": "Jennifer Dorow",
     "phone": "(262) 548-7538"
+   },
+   {
+    "branch": "3",
+    "name": "Jeremy Guza",
+    "phone": "(262) 548-7543"
    },
    {
     "branch": "4",
@@ -2425,18 +2420,17 @@
     "role": "Chief Judge"
    },
    {
+    "branch": "11",
+    "name": "Michael Schindhelm",
+    "phone": "(262) 548-7540"
+   },
+   {
     "branch": "12",
     "name": "Jack Pitzo",
     "phone": "(262) 548-7503"
    },
    {
-    "name": "William Domina"
-   },
-   {
     "name": "J. Arthur Melvin III"
-   },
-   {
-    "name": "Ralph M. Ramirez"
    }
   ],
   "sourceUrl": "https://www.waukeshacounty.gov/coc"
