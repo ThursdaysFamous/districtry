@@ -9,7 +9,7 @@
   "jefferson-family-court-site": 10,
   "supreme-court-page": 7
  },
- "readOn": "2026-11-24",
+ "readOn": "2026-12-02",
  "rows": [
   {
    "court": "Supreme Court",
@@ -114,12 +114,11 @@
   {
    "court": "Court of Appeals",
    "division": 1,
-   "name": "Jeff S. Taylor",
-   "profileUrl": "https://www.kycourts.gov/Courts/Court-of-Appeals/Pages/2nd-Appellate-District-Division-1.aspx",
    "readFrom": "court-of-appeals-page",
    "role": "Judge",
    "tier": "appeals",
-   "unit": 2
+   "unit": 2,
+   "vacant": true
   },
   {
    "court": "Court of Appeals",
@@ -2542,11 +2541,12 @@
   {
    "court": "Circuit Court",
    "division": 1,
+   "name": "Wendell Lewis \"Skip\" Hammons Jr.",
+   "profileUrl": null,
    "readFrom": "Knox",
    "role": "Judge",
    "tier": "circuit",
-   "unit": 27,
-   "vacant": true
+   "unit": 27
   },
   {
    "court": "Circuit Court",
@@ -2581,12 +2581,11 @@
   {
    "court": "District Court",
    "division": 1,
-   "name": "Wendell Lewis \"Skip\" Hammons Jr.",
-   "profileUrl": null,
    "readFrom": "Knox",
    "role": "Judge",
    "tier": "district",
-   "unit": 27
+   "unit": 27,
+   "vacant": true
   },
   {
    "court": "District Court",
@@ -2631,11 +2630,12 @@
   {
    "court": "Circuit Court",
    "division": 1,
+   "name": "Wendell Lewis \"Skip\" Hammons Jr.",
+   "profileUrl": null,
    "readFrom": "Laurel",
    "role": "Judge",
    "tier": "circuit",
-   "unit": 27,
-   "vacant": true
+   "unit": 27
   },
   {
    "court": "Circuit Court",
@@ -2670,12 +2670,11 @@
   {
    "court": "District Court",
    "division": 1,
-   "name": "Wendell Lewis \"Skip\" Hammons Jr.",
-   "profileUrl": null,
    "readFrom": "Laurel",
    "role": "Judge",
    "tier": "district",
-   "unit": 27
+   "unit": 27,
+   "vacant": true
   },
   {
    "court": "District Court",
@@ -3280,12 +3279,11 @@
   {
    "court": "Circuit Court",
    "division": 1,
-   "name": "Daniel Ballou",
-   "profileUrl": null,
    "readFrom": "McCreary",
    "role": "Chief Circuit Judge",
    "tier": "circuit",
-   "unit": 34
+   "unit": 34,
+   "vacant": true
   },
   {
    "court": "Circuit Court",
@@ -4678,12 +4676,11 @@
   {
    "court": "Circuit Court",
    "division": 1,
-   "name": "Daniel Ballou",
-   "profileUrl": null,
    "readFrom": "Whitley",
    "role": "Chief Circuit Judge",
    "tier": "circuit",
-   "unit": 34
+   "unit": 34,
+   "vacant": true
   },
   {
    "court": "Circuit Court",
