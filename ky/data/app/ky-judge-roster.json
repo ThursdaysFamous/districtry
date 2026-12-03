@@ -1,6 +1,6 @@
 {
  "askedAbout": {},
- "readOn": "2026-11-24",
+ "readOn": "2026-12-02",
  "source": {
   "countyPages": "https://www.kycourts.gov/Courts/County-Information/Pages/<County>.aspx",
   "courtOfAppeals": "https://www.kycourts.gov/Courts/Court-of-Appeals/Pages/default.aspx",
@@ -38,9 +38,8 @@
      {
       "court": "Court of Appeals",
       "division": 1,
-      "name": "Jeff S. Taylor",
-      "profileUrl": "https://www.kycourts.gov/Courts/Court-of-Appeals/Pages/2nd-Appellate-District-Division-1.aspx",
-      "role": "Judge"
+      "role": "Judge",
+      "vacant": true
      },
      {
       "court": "Court of Appeals",
@@ -531,8 +530,8 @@
      {
       "court": "Circuit Court",
       "division": 1,
-      "role": "Judge",
-      "vacant": true
+      "name": "Wendell Lewis \"Skip\" Hammons Jr.",
+      "role": "Judge"
      },
      {
       "court": "Circuit Court",
@@ -801,8 +800,8 @@
      {
       "court": "Circuit Court",
       "division": 1,
-      "name": "Daniel Ballou",
-      "role": "Chief Circuit Judge"
+      "role": "Chief Circuit Judge",
+      "vacant": true
      },
      {
       "court": "Circuit Court",
@@ -1601,8 +1600,8 @@
      {
       "court": "District Court",
       "division": 1,
-      "name": "Wendell Lewis \"Skip\" Hammons Jr.",
-      "role": "Judge"
+      "role": "Judge",
+      "vacant": true
      },
      {
       "court": "District Court",
