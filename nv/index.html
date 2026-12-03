@@ -4674,20 +4674,20 @@ function initNevadaExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "nv-judicial-district": "nvj", "county": "co",
-    "school-district-unified": "su", "nv-senate": "nvs", "nv-assembly": "nva", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "school-district-unified": "su", "nv-senate": "nvs", "nv-assembly": "nva",
+    "county-commissioner": "cm", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["nv-senate"],
     "state-house": ["nv-assembly"], "trial-court-district": ["nv-judicial-district"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
@@ -4709,7 +4709,8 @@ function initNevadaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "nv-senate-districts.json", "nv-assembly-districts.json", "zip-index.json",
-    "tribal-areas.json", "nv-judicial-districts.json", "nv-city-wards.json", "nv-precincts.json" ];
+    "tribal-areas.json", "nv-judicial-districts.json", "nv-city-wards.json",
+    "nv-commission-districts.json", "nv-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11611,6 +11612,7 @@ function initNevadaExplorer() {
     "school-district-unified", // 17 school districts, as many as the state's 16 counties and Carson City, drawn from a tile archive mirrored from TIGERweb
     "nv-senate",         // 21 Senate districts — smaller on average than a county, each made of two Assembly districts
     "nv-assembly",       // 42 Assembly districts — two in each Senate district
+    "county-commissioner", // 7 county commission districts in Clark County, whose voters elect each commissioner by district, pre-built from the county's own map: 2,983 km2 mean area (median 2,086, smallest 127, largest 10,724), measured 2026-12-03 on the drawn file, smaller on average than an Assembly district (about 6,800 over the state) and larger than a ZIP Code Tabulation Area (about 1,570).
     "zip-code",          // 182 ZIP Code Tabulation Areas inside Nevada (439 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 71 census county divisions, about 4,008 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "voting-precinct",   // 1,855 precincts in all 16 counties and Carson City, pre-built from the Secretary of State's map of the precincts for 2026 — 154 km2 mean area (median 1.3), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its wards draw on top
@@ -17080,6 +17082,56 @@ function initNevadaExplorer() {
     }
   });
 
+  /* ---------- 1b. County Commission District ----------
+   * The districts county commissioners are elected from, in Clark County,
+   * whose seven commissioners are each elected by the voters of one district
+   * (NRS 244.016), from the county's own map, pre-built by
+   * nv/scripts/build_nv_commission_districts.py through
+   * scripts/city_ward_maps.py, which holds the map to the Census outline of
+   * the county and to the 2020 census (its districts hold nearly equal numbers
+   * of people, as a current map does), so a click is answered in the browser
+   * and no point is sent anywhere. Washoe County also elects by district, but
+   * its map is licensed for internal use only, so it is not drawn and its
+   * County card says so (gap nv-commission-district-maps).
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/nv-county-commissioners.json, the same loader): the
+   * commissioner the district's voters elect and whose map the line is drawn
+   * from. The layer hides in every other county (coverage), the same test as
+   * Colorado's and Alabama's.
+   * ---------- */
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), nvCommissions.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Commission District",
+    councils: nvCommissions,
+    file: "data/app/nv-commission-districts.json",
+    coverage: inDrawnCommissionCounty,
+    cardName: "County card",
+    clerk: "the county clerk",
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No commission district is drawn at this point. The County card names " +
+      "the county's commissioners.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+  });
+
   /* ---------- 2. U.S. House — boundary + roster join ----------
    * Pre-built TIGERweb Legislative geometry (data/app/congress-districts.json,
    * this state only) joined by district number to a same-origin roster
@@ -19824,6 +19876,9 @@ function initNevadaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "nv-senate", "nv-assembly", "nv-judicial-district",
+    // the county commission district follows the legislature and the courts,
+    // as Colorado's, Alabama's and Montana's do
+    "county-commissioner",
     "school-district-unified",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "tribal-government",
@@ -20353,11 +20408,12 @@ function initNevadaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same
