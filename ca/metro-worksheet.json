@@ -17,6 +17,9 @@
     "minLng": -124.74,
     "maxLng": -113.87
   },
+  "district_search": {
+    "file": "district-search.json"
+  },
   "zip_search": {
     "file": "zip-index.json",
     "layers": [
@@ -720,6 +723,12 @@
   },
   "data_files": {
     "geometry": [
+      {
+        "file": "district-search.json",
+        "min_features": 172,
+        "max_features": 172,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'California Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+      },
       {
         "file": "supervisor-districts.json",
         "min_features": 11,
