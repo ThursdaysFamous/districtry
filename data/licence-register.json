@@ -342,6 +342,17 @@
       "terms": "The item's licence field is a disclaimer that names no restriction (VCGI and the State of Vermont make no representations about the data), and its credit line is \"Vermont Municipalities\"; the card credits VCGI and the municipalities.",
       "recorded_in": "vt/scripts/build_vt_voting_districts.py",
       "quote": "its credit line is \"Vermont Municipalities\""
+    },
+    {
+      "class": "credit",
+      "files": [
+        "tx/data/app/tx-precincts.json",
+        "tx/data/app/tiles/voting-precinct.pmtiles"
+      ],
+      "publisher": "Texas Legislative Council",
+      "terms": "Creative Commons Attribution (CC-BY): credit the Texas Legislative Council.",
+      "recorded_in": "tx/scripts/build_tx_precincts.py",
+      "quote": "licence Creative Commons Attribution"
     }
   ]
 }

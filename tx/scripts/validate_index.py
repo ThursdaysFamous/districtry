@@ -96,9 +96,9 @@ MIN_REGISTER_LAYER = 10
 EXPECT_LAYER_IDS = [
     "tx-court-of-appeals", "tx-senate", "us-house", "tx-house", "county",
     "school-district-unified", "zip-code", "school-district-elementary",
-    "school-district-secondary", "county-subdivision", "municipality",
-    "city-ward", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "school-district-secondary", "county-subdivision", "voting-precinct",
+    "municipality", "city-ward", "tribal-government", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -112,6 +112,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (6, 6),  # Texas's tribal land (scripts/build_tribal_areas.py) — three reservations and three pieces of off-reservation trust land, held by three nations. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "tx-judicial-districts.json": (15, 15),  # The 15 pieces of the courts of appeals districts, each the counties the same courts share, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in tx/data/source/courts/tx-courts.txt.
     "tx-city-wards.json": (267, 267),  # The council districts of 45 cities (267 in all, Victoria's two super districts among them), pre-built by tx/scripts/build_tx_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "tx-precincts.json": (9614, 9614),  # Every Texas voting precinct, pre-built by tx/scripts/build_tx_precincts.py through scripts/statewide_precincts.py from the Texas Legislative Council's statewide precinct file for the 2026 primary election (Douglas-Peucker at 16 m, because none of 4, 8 and 12 m keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 99.93% with zero overlaps; an exact 9,614 count). 18.7 MB, 4.77 MB gzipped, so the map and the card read the vector-tile archive built from it, and the whole file is fetched only by the comparison tools or where the browser cannot draw tiles.
 }
 
 # file -> minimum key count (officeholder rosters).

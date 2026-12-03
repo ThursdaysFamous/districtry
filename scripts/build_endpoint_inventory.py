@@ -236,10 +236,19 @@ def check_against_privacy_page(hosts, tags):
                                          sorted(mine["geocoder"])))
 
 
+# data.* hosts measured NOT to be Socrata, each with what it is instead.
+NOT_SOCRATA = {
+    # the Texas Legislative Council's Capitol Data Portal: CKAN (its download
+    # URLs are /dataset/<id>/resource/<id>/download/<file>); the Texas app
+    # only links its precinct dataset page, measured 2026-12-03
+    "data.capitol.texas.gov": "CKAN",
+}
+
+
 def check_socrata_hosts(hosts):
     """A Socrata portal reached only by a built URL must be in SOCRATA_HOSTS."""
     for host, (kind, _tags) in hosts.items():
-        if kind != "Socrata" and re.match(r"^data\.[a-z0-9.\-]+$", host):
+        if kind != "Socrata" and host not in NOT_SOCRATA and re.match(r"^data\.[a-z0-9.\-]+$", host):
             fail("%s looks like an open-data portal and is classified %r. If it "
                  "serves Socrata datasets, add it to SOCRATA_HOSTS; if it does "
                  "not, this check needs narrowing." % (host, kind))

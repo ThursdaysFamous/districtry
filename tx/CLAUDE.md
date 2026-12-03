@@ -26,7 +26,9 @@ Code** — three nearest-N layers from the USGS National Map (**Police Station**
 EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's
 tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page)
 and **City Council District** (`city-ward`, 267 districts in 45 of the 119 cities, each from a
-map the city or its county publishes, joined to the City card's roster).
+map the city or its county publishes, joined to the City card's roster) and **Voting Precinct**
+(`voting-precinct`, all 9,614 precincts in 254 counties, from the Texas Legislative Council's
+statewide file for the 2026 primary election, drawn from a tile archive).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -245,7 +247,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Texas (`texas`) — https://districtry.com/tx/
 - Geocoders: address Photon (Texas-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Texas-bounded, serial >=1s queue)
 - Ground truth: 30.27467,-97.74035 (Texas State Capitol, 1100 Congress Avenue, Austin, Travis County) → county Travis County; us-house 37; tx-senate 14; tx-house 49; tx-court-of-appeals 3rd Court of Appeals District. Negative point 28.50000,-101.50000 (The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 16 registered (political 6, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
+- Layers: 17 registered (political 6, safety 2, schools 3, geography 6); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
 - Scheduled workflows: `update-tx-congress-roster.yml` (Mon 20:33 UTC); `update-tx-legislature-roster.yml` (Tue 20:33 UTC); `update-tx-county-officials.yml` (Wed 20:33 UTC); `update-tx-county-commissioners.yml` (Thu 20:33 UTC); `tx-validate-sources.yml` (1st of month 22:23 UTC).
 - Source registry: `tx/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -341,6 +343,13 @@ count-guarded, refreshed weekly by CI as reviewed PRs. `scripts/validate_chamber
 own pages and proved against them on every build; the weekly job re-reads the pages and reports a
 change rather than rebuilding. `tx-city-wards.json` (`tx/scripts/build_tx_city_wards.py`) is
 re-read quarterly by hand (`WATCH.md`).
+`tx-precincts.json` (`tx/scripts/build_tx_precincts.py`, since 2026-12-03) holds all 9,614 voting
+precincts from the Texas Legislative Council's statewide file for the 2026 primary election
+(Creative Commons Attribution; the card credits the Council). The builder stops when the dataset page
+lists a newer edition or the file's pinned SHA-256 changes, so a new file is read by a person before it
+ships. It is drawn to within 16 metres and still 4.7 MB gzipped, so the map and card read it from
+`data/app/tiles/voting-precinct.pmtiles`; rebuild the archive after every rebuild of the file
+(`python3 scripts/build_vector_tiles.py --only tx:voting-precinct --out DIR`).
 
 robots.txt is read before the first fetch through `scripts/robots_policy.py`, with the same client
 the fetches send, and a stated Crawl-delay is honoured.
