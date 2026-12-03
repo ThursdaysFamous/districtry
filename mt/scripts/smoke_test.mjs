@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "mt-senate", "mt-house", "mt-judicial-dis
 const EXPECT_DISTRICT = { "county": "Lewis and Clark County", "us-house": "2", "mt-senate": "41", "mt-house": "82", "mt-judicial-district": "1st Judicial District", "voting-precinct": "PRECINCT 13" };
 const NEGATIVE_POINT = "49.15000,-107.00000"; // Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Montana";
-const EXPECT_LAYERS = 18;
+const EXPECT_LAYERS = 19;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MontanaExplorer";
@@ -1164,6 +1164,51 @@ try {
           /Council of Commissioners/.test(text) && /City Council District card/.test(text) &&
           !/Where these names come from/.test(text) && !/No commissioner for this county/.test(text),
         `geoid=${at.GEOID} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER DISTRICT CARD names the district and the
+  //     commissioner the County card's file lists for that county and
+  //     district number, in the six counties elected by district. Two points:
+  //     Hardin (above, Big Horn County) and a point in Madison County
+  //     District 1 (45.12416,-112.11924, the district's shapely
+  //     representative point on the shipped file, about 11 km inside its edge
+  //     and inside Madison County on the shipped county file, measured
+  //     2026-12-03), whose card also says the county's voters chose a board of
+  //     five. The district and name are read from the shipped files, so the
+  //     fixture moves with a rebuild. At the Capitol, in a county elected
+  //     countywide, no district is drawn and the card says why.
+  {
+    const districts = shipped("mt-commission-districts.json");
+    const boards = shipped("mt-county-commissioners.json");
+    for (const [where, point, extra] of [["Hardin", "45.7319,-107.6123", null],
+      ["Madison County", "45.12416,-112.11924", /chose a board of five commissioners/]]) {
+      const at = propsAt(districts, point)[0] || {};
+      const board = Object.values(boards).find((b) => b && b.county === at.county) || { seats: [] };
+      const seat = board.seats.find((s) => s.seat === `District ${at.seat}`) || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const want = [/drawn here to within 4 metres/, /Montana State Library's map of county commissioner districts/,
+        /The voters of this district alone/, /Where this name comes from/].concat(extra ? [extra] : []);
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County Commissioner District card at ${where} names the district and its commissioner`,
+        !info.error && !!at.label && text.includes(at.label) && !!seat.name && text.includes(seat.name) &&
+          text.includes(at.county) && missing.length === 0,
+        `district=${at.label} name=${seat.name} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check("the County Commissioner District card at the Capitol, in a county elected countywide, draws no district and says why",
+        !info.error && propsAt(districts, POINT).length === 0 &&
+          /No county commissioner district is drawn at this point/.test(text),
+        `text=${text.slice(0, 200)}`);
       await context.close();
     }
   }

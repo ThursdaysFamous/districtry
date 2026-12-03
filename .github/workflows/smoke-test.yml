@@ -2006,10 +2006,12 @@ jobs:
 
       # Maine names every county's county commissioners from the Secretary
       # of State's 2022 and 2024 county commissioner tabulations, with four
-      # appointees named from the Governor's notices or the county's own page.
-      # Offline: the names against the saved results they were read from, the
-      # 2026 ballot against the state's cycle list, and the card's wording.
-      - name: ME county commissioners match their record
+      # appointees named from the Governor's notices or the county's own page,
+      # and draws their 60 districts from the state's own map. Offline: the
+      # names against the saved results they were read from, the 2026 ballot
+      # against the state's cycle list, the districts against their build
+      # record and the seats the names file lists, and both cards' wording.
+      - name: ME county commissioners and commission districts match their records
         if: ${{ !cancelled() }}
         run: |
           # openpyxl is real for the build path, which reads the Secretary of
@@ -2018,8 +2020,13 @@ jobs:
           # installed here (the Georgia county maps step's rule).
           pip install -c scripts/requirements.txt openpyxl
           python3 me/scripts/build_me_county_commissioners.py --check
+          python3 me/scripts/build_me_commission_districts.py --check
 
-      - name: MT county commissioners match their record
+      # Montana also draws the commissioner districts of the six counties that
+      # elect by district, from the State Library's map. Offline: the districts
+      # against their build record and the seats the names file lists, and the
+      # card's wording.
+      - name: MT county commissioners and commission districts match their records
         if: ${{ !cancelled() }}
         run: |
           # openpyxl is real for the build path, which reads Treasure County's
@@ -2028,6 +2035,7 @@ jobs:
           # imports as what running it needs (the Georgia county maps step's rule).
           pip install -c scripts/requirements.txt openpyxl
           python3 mt/scripts/build_mt_county_commissioners.py --check
+          python3 mt/scripts/build_mt_commission_districts.py --check
 
       # Georgia draws a county's commission or school board districts only
       # from a map office file the precinct check passed: each district
@@ -2152,8 +2160,11 @@ jobs:
       # Borough card's mayor and assembly in Alaska, written down from each
       # county's or borough's own pages. Offline: every county or borough the
       # layer draws, and every name a page read by hand holds in its kept
-      # excerpt.
-      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards and Alaska's borough officials match their pages
+      # excerpt. Alabama also draws the commission districts of six counties
+      # that elect by district, Colorado of the three that do, Nevada of Clark
+      # and Utah of Salt Lake and Grand; offline, the districts against their
+      # build record and the seats the names file lists, and the card's wording.
+      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL, CO, NV and UT commission districts and Alaska's borough officials match their records
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2165,6 +2176,10 @@ jobs:
           python3 wy/scripts/build_wy_county_commissioners.py --check
           python3 co/scripts/build_co_county_commissioners.py --check
           python3 al/scripts/build_al_county_commissioners.py --check
+          python3 al/scripts/build_al_commission_districts.py --check
+          python3 co/scripts/build_co_commission_districts.py --check
+          python3 nv/scripts/build_nv_commission_districts.py --check
+          python3 ut/scripts/build_ut_commission_districts.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

@@ -247,7 +247,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "The commission or council that governs each of the 29 counties, written down from each county's own page and proved against it by ut/scripts/build_ut_county_commissioners.py, which fails when a name is no longer on the page it cites (ut/data/app/ut-county-commissioners.json, 111 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each seat says who elects it: Grand's and Salt Lake's district members by one district's voters (their districts are not drawn, gap ut-commission-district-maps), the at-large members and every member in Daggett, Summit, Uintah and Weber by the whole county, and elsewhere the card says the county's page does not say. The counties' other elected officers, such as the sheriff, Salt Lake County's mayor and Cache County's executive, are not named (gap ut-county-officials).",
+        "people": "The commission or council that governs each of the 29 counties, written down from each county's own page and proved against it by ut/scripts/build_ut_county_commissioners.py, which fails when a name is no longer on the page it cites (ut/data/app/ut-county-commissioners.json, 111 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each seat says who elects it: Grand's and Salt Lake's district members by one district's voters (the County Commission District layer draws both counties' districts), the at-large members and every member in Daggett, Summit, Uintah and Weber by the whole county, and elsewhere the card says the county's page does not say. The counties' other elected officers, such as the sheriff, Salt Lake County's mayor and Cache County's executive, are not named (gap ut-county-officials).",
         "applies": "Utah — statewide, all 29 counties."
       }
     },
@@ -288,10 +288,32 @@
       }
     },
     {
+      "id": "county-commissioner",
+      "label": "County Commission District",
+      "group": "political",
+      "area_rank": 7,
+      "rank_note": "11 council and commission districts in Salt Lake County (6) and Grand County (5), whose voters elect a member by district, pre-built from each county's own map: 1,057 km2 mean area (median 207, smallest 3.0, largest 9,428), measured 2026-12-03 on the drawn file, smaller on average than a House district (the state's 219,885 km2 over 75 is about 2,932).",
+      "source": {
+        "answers": "The council or commission district covering the point in Salt Lake County or Grand County, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "Salt Lake County Clerk, Clerk_County_Council_Boundaries_2022to2032 layer 0 on ArcGIS Online: 6 districts numbered 1 to 6, read 2026-12-03. The item carries no licence text. The county's other council layers, which carry each member's name and e-mail, are not read.",
+            "url": "https://services1.arcgis.com/DJP723NX3ukQ2LtF/ArcGIS/rest/services/Clerk_County_Council_Boundaries_2022to2032/FeatureServer/0"
+          },
+          {
+            "label": "Grand County, Grand County Voting Districts 2022 (District_Modified_Dissolved) layer 0 on ArcGIS Online: 5 districts numbered 1 to 5, read 2026-12-03. The item carries no licence text. The county's 2022 precinct layer, merged by district, matches it exactly.",
+            "url": "https://services.arcgis.com/0E4njVXbuDRKPlUN/arcgis/rest/services/District_Modified_Dissolved/FeatureServer/0"
+          }
+        ],
+        "people": "ut-county-commissioners.json: every county's commission or council, from the county's own page (ut/scripts/build_ut_county_commissioners.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's page says one district's voters elect. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% (measured 2026-12-03: Salt Lake 1.02%, Grand 5.95%). Morgan, Tooele, Wasatch and Cache name districts or regions, but their pages do not say whether a district's own voters elect its member, so they are not drawn.",
+        "applies": "Utah: 6 districts in Salt Lake County and 5 in Grand County."
+      }
+    },
+    {
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "303 ZIP Code Tabulation Areas that reach into Utah (361 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -309,7 +331,7 @@
       "id": "county-subdivision",
       "label": "Census County Division",
       "group": "geography",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "93 census county divisions, about 2,300 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The census county division containing the point, and its county.",
@@ -327,7 +349,7 @@
       "id": "voting-precinct",
       "label": "Voting Precinct",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "3,331 ballot areas in 2,783 precincts tiling the state, pre-built from the state's voter database layer — 66.01 km2 mean area, land and water (median 1.02), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 2,300 km2 of land), and ranked above City, so a city and its council districts draw on top",
       "source": {
         "answers": "The voting precinct containing the point and, where the county splits it into subprecincts because a district line crosses it, the ballot area — the part of the precinct that gets one ballot.",
@@ -345,7 +367,7 @@
       "id": "municipality",
       "label": "City or Town",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "255 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city or town containing the point, or that the point is outside every one.",
@@ -363,7 +385,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "the council districts of seventeen cities and metro townships, ranked just after City, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The council district containing the point in Salt Lake City, West Jordan, Provo, Sandy, Ogden, South Jordan, Millcreek, Taylorsville, Herriman, Murray, Riverton, Kearns, Magna, Midvale, Cottonwood Heights, Holladay or South Salt Lake, and the member its voters elect.",
@@ -445,7 +467,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "Tribal land — Utah has 9 pieces, 7 reservations and 2 pieces of off-reservation trust land, held by 7 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Uintah and Ouray Reservation (17,671.4 km², mostly Duchesne and Uintah counties), the Navajo Nation Reservation (5,188.9 km² in Utah, 8.9% of it, San Juan County), the Goshute Reservation (202.5 km² in Utah, 41.6% of it, Juab County), the Paiute (UT) Reservation (131.2 km²) and the Skull Valley Reservation (72.9 km², Tooele County); the smallest is the Northwestern Shoshone Reservation (0.788 km², Box Elder County). Three pieces cross the state line and are drawn whole: the Navajo Nation, Goshute and Ute Mountain reservations. The Navajo Nation is seated in Arizona and the Ute Mountain Ute Tribe in Colorado. The Census draws tribal subdivisions on the Navajo Nation alone. Ranked after municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Utah has 9 such areas, held by 7 nations: five seated in Utah, the Navajo Nation in Arizona and the Ute Mountain Ute Tribe in Colorado.",
@@ -463,7 +485,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -481,7 +503,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -499,7 +521,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -612,6 +634,12 @@
         "note": "The council districts of seventeen cities and metro townships (80 in all), pre-built by ut/scripts/build_ut_city_wards.py through scripts/city_ward_maps.py from the map each one, or the district that runs its elections, publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       },
       {
+        "file": "ut-commission-districts.json",
+        "min_features": 11,
+        "max_features": 11,
+        "note": "The council and commission districts of Salt Lake County and Grand County, pre-built by ut/scripts/build_ut_commission_districts.py through scripts/city_ward_maps.py from each county's own map (Douglas-Peucker at 4 m; held to the Census outline of the county and to the 2020 census populations), fetched only when a reader switches the layer on."
+      },
+      {
         "file": "ut-precincts.json",
         "min_features": 3331,
         "max_features": 3331,
@@ -667,7 +695,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-ut-shell-v5",
+    "cache_name": "districtry-ut-shell-v6",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

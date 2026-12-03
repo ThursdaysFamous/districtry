@@ -95,9 +95,9 @@ MIN_REGISTER_LAYER = 10
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "al-senate", "al-judicial-circuit", "county", "al-house",
-    "school-district-unified", "zip-code", "county-subdivision",
-    "municipality", "voting-precinct", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "school-district-unified", "county-commissioner", "zip-code",
+    "county-subdivision", "municipality", "voting-precinct", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (3, 3),  # Alabama's tribal land (scripts/build_tribal_areas.py) — the Poarch Creek Reservation and Off-Reservation Trust Land and the MOWA Choctaw (state) Reservation, at the Census's own detail (13 KB). The trust land's sliver in Florida is drawn with it. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "al-judicial-districts.json": (41, 41),  # The 41 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in al/data/source/courts/al-courts.txt.
     "al-city-wards.json": (95, 95),  # The council districts and wards of fourteen cities (95 in all), pre-built by al/scripts/build_al_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "al-commission-districts.json": (28, 28),  # The county commission districts of Jefferson, Mobile, Madison, Lee, Elmore and Dale counties, pre-built by al/scripts/build_al_commission_districts.py through scripts/city_ward_maps.py from the map published for each county (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census populations), fetched only when a reader switches the layer on.
     "al-precincts.json": (442, 442),  # The precincts of 11 Alabama counties, pre-built by al/scripts/build_al_precincts.py through scripts/statewide_precincts.py's CountyLayers, six from a government office's layer and five from Keet Consulting Services' copies (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline; 175 overlaps inside a county resolved and 88 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 442 count). 2.6 MB, 0.68 MB gzipped, fetched only when a reader switches the layer on.
 }
 

@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **Voting District** (`voting-precinct`, the towns of the six counties the Census Bureau's 2020 voting districts cover and the wards of five places from their own maps), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or the Legislature's own pages: **County** (`county`, all 16, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Maine Senate** and **Maine House** (35 and 151 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member lists), **County Commissioner District** (`county-commissioner`, 60 districts in all 16 counties, from the state's own map), the TIGERweb fabric drawn from mirrored tile archives — **Town or City** (`municipality`, 529 county subdivisions, naming the mayor and council of the four cities of 25,000 people or more from each city's own pages), **Voting District** (`voting-precinct`, the towns of the six counties the Census Bureau's 2020 voting districts cover and the wards of five places from their own maps), **City Council District** (`city-ward`, Portland's 5 districts and Lewiston's 7 wards, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -116,11 +116,23 @@ the seat's most recent general election, 2022 or 2024, in the Secretary of State
 tabulations, except four seats whose winner left and whose appointee the Governor's notice or the
 county's own page names (Piscataquis 3, Somerset 2, Waldo 1, Washington 3), read by
 `me/scripts/build_me_county_commissioners.py`. The 28 seats on the 3 November 2026 ballot change on
-1 January 2027 and are marked; the card names their winners after that (`WATCH.md`). No commissioner
-district is drawn: each seat lists the towns tabulated in its district's latest race, and Lewiston,
-Auburn, Portland and Farmington are split. www.maine.gov refuses this project's token, so the builder
+1 January 2027 and are marked; the card names their winners after that (`WATCH.md`). Each seat lists
+the towns tabulated in its district's latest race (Lewiston, Auburn, Portland and Farmington are split),
+and the County Commissioner District layer draws the districts themselves. www.maine.gov refuses this project's token, so the builder
 sends the pinned Chrome headers there (measured 2026-11-30, `user-agent-measurements.json`). The
 county's other officers are gap `me-county-officials`.
+
+**THE COUNTY COMMISSIONER DISTRICT LAYER DRAWS ALL 60 DISTRICTS** (`me-commission-districts.json`, since
+2026-12-02, Adam's "Commission district maps"), from the two layers the Maine Office of GIS publishes for
+the Secretary of State: the districts set in 2021 after the 2020 census (58 records), and Franklin County's
+five districts in effect from 5 November 2024, which replace its three 2021 districts. Built by
+`me/scripts/build_me_commission_districts.py` through `scripts/published_district_layers.py`. The build
+refuses to write unless each county's districts on the map are the seats `me-county-commissioners.json`
+names, and unless every town the tabulations place in a district has at least 98% of its 2020 populated
+blocks' people inside that district on the map (a split city: some); it read 489 town mentions on
+2026-12-02 and every one passed. The check counts people, not outlines, because a coastal town's Census
+outline takes in water the districts leave out. `--check` is offline and in CI; the quarterly `--watch`
+is a row in `WATCH.md`.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF FOUR NATIONS AND NAMES NO COUNCIL YET** (`tribal-areas.json`,
 since 2026-11-13). The Census keeps four reservations and four trust lands in Maine, measured
@@ -166,7 +178,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Maine (`maine`) — https://districtry.com/me/
 - Geocoders: address Photon (Maine-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Maine-bounded, serial >=1s queue)
 - Ground truth: 44.30710,-69.78167 (Maine State House, 210 State Street, Augusta, Kennebec County) → county Kennebec County; us-house 2; me-senate 15; me-house 59. Negative point 43.50000,-69.40000 (the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 5, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
+- Layers: 16 registered (political 6, safety 2, schools 3, geography 5); `registerLayer(` floor 10. Debug namespace `window.MaineExplorer`.
 - Scheduled workflows: `update-me-congress-roster.yml` (Wed 22:37 UTC); `update-me-legislature-roster.yml` (Thu 22:37 UTC); `me-validate-sources.yml` (2nd of month 22:37 UTC).
 - Source registry: `me/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "me-senate", "me-house"];
 const EXPECT_DISTRICT = { "county": "Kennebec County", "us-house": "2", "me-senate": "15", "me-house": "59" };
 const NEGATIVE_POINT = "43.50000,-69.40000"; // the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maine";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MaineExplorer";
@@ -1078,6 +1078,38 @@ try {
           unnamed.length === 0 && marks === changing && changing > 0 &&
           appointed === appointees && shown === appointees && townless.length === 0 && missing.length === 0,
         `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} appointed=${shown}/${appointed}/${appointees} townless=${townless} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER DISTRICT CARD names the district and the
+  //     commissioner the County card's file lists for that county and
+  //     district number. Two points: the Capitol, on the 2021 districts, and
+  //     a point in Franklin County District 3 (45.12297,-70.60786, the
+  //     district's shapely representative point on the shipped file, about
+  //     9 km inside its edge and inside Franklin County on the shipped county
+  //     file, measured 2026-12-03), on the 2024 update. The district and the
+  //     name are read from the shipped files, so the fixture moves with a
+  //     rebuild; what is asserted is that the card agrees with them and says
+  //     how exact the line is and where it comes from.
+  {
+    const districts = shipped("me-commission-districts.json");
+    const boards = shipped("me-county-commissioners.json");
+    for (const [where, point] of [["the Capitol", POINT], ["Franklin County", "45.12297,-70.60786"]]) {
+      const at = propsAt(districts, point)[0] || {};
+      const board = Object.values(boards).find((b) => b && b.county === at.county) || { seats: [] };
+      const seat = board.seats.find((s) => s.seat === `District ${at.seat}`) || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const want = [/drawn here to within 4 metres/, /the state's map of county commissioner districts/,
+        /Towns counted in this district's latest election/, /Where this name comes from/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County Commissioner District card at ${where} names the district and its commissioner`,
+        !info.error && !!at.label && text.includes(at.label) && !!seat.name && text.includes(seat.name) &&
+          text.includes(at.county) && missing.length === 0,
+        `district=${at.label} name=${seat.name} missing=${missing} text=${text.slice(0, 160)}`);
       await context.close();
     }
   }

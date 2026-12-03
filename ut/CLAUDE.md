@@ -61,13 +61,25 @@ from each county's own page, and `ut/scripts/build_ut_county_commissioners.py`, 
 (`scripts/city_councils.py`, with its `units` and `unknown_by` options, as Nevada's), re-reads every page on
 each build and refuses to write unless every name is on its page. Cache's and Juab's sites moved
 (cachecounty.gov, juabcounty.gov; the builder's docstring). **WHO ELECTS EACH SEAT**: Grand's and Salt
-Lake's district members by one district's voters, not drawn (gap `ut-commission-district-maps`); the
+Lake's district members by one district's voters, drawn (below); the
 at-large members and every member in Daggett, Summit, Uintah and Weber by the whole county, as their pages
 say; elsewhere the page does not say, the seat carries `by: "unknown"`, and the card says so rather than
 "the whole county". No Utah statute was read for this. The winners of 3 November 2026 take office in
 January 2027 (a `WATCH.md` row), and the card says names change then. Salt Lake County's mayor, Cache
 County's executive and the counties' other elected officers are not named (gap `ut-county-officials`).
 Per-county pages: `county-government/`, with `county-government.html`.
+
+**THE COUNTY COMMISSION DISTRICT LAYER DRAWS SALT LAKE COUNTY'S SIX COUNCIL DISTRICTS AND GRAND COUNTY'S
+FIVE COMMISSION DISTRICTS** (`county-commissioner`, since 2026-12-03), from the Salt Lake County Clerk's
+layer and Grand County's own 2022 voting districts layer, both on ArcGIS Online with no licence text (the
+other Salt Lake council layers carry members' names and e-mail and are not read), built by
+`ut/scripts/build_ut_commission_districts.py` through `scripts/city_ward_maps.py` with the county outline
+and 2020 census checks Nevada's and Colorado's use (Salt Lake 1.02% apart, Grand 5.95%; Douglas-Peucker at
+4 m), cache-first as `ut-commission-districts.json` (11 districts). Grand's server copy of the same map
+(`gis.grandcountyutah.net:6443`) reset the connection on robots.txt, so the hosted copy is read, and the
+county's 2022 precinct layer merged by district matches it exactly. Morgan, Tooele, Wasatch and Cache name
+districts or regions, but their pages do not say whether a district's own voters elect its member, so
+they are not drawn. The quarterly re-read is a row in `WATCH.md`.
 
 **THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 38 CITIES AND METRO TOWNSHIPS OF 25,000 PEOPLE OR
 MORE, AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF SEVENTEEN** (since 2026-11-28). No
@@ -173,7 +185,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Utah (`utah`) — https://districtry.com/ut/
 - Geocoders: address Photon (Utah-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Utah-bounded, serial >=1s queue)
 - Ground truth: 40.77749,-111.88800 (Utah State Capitol, 350 State Street, Salt Lake City, Salt Lake County) → county Salt Lake County; us-house 1; ut-senate 8; ut-house 22; ut-judicial-district 3rd Judicial District; voting-precinct Precinct SLC008. Negative point 41.45000,-110.90000 (Uinta County, Wyoming, north of Evanston and about 12 km east of the Utah line — outside Utah and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Utah), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Utah and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.UtahExplorer`.
+- Layers: 16 registered (political 7, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.UtahExplorer`.
 - Scheduled workflows: `update-ut-congress-roster.yml` (Mon 23:19 UTC); `update-ut-legislature-roster.yml` (Tue 23:19 UTC); `ut-validate-sources.yml` (1st of month 23:49 UTC).
 - Source registry: `ut/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

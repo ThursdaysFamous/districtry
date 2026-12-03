@@ -4673,19 +4673,20 @@ function initMaineExplorer() {
   // The short code each layer is written as in a map link (`l=wd,cg`, `c=cg`),
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
-  var LAYER_CODES = { "us-house": "us", "county": "co", "me-senate": "mes", "me-house": "meh",
-    "school-district-unified": "su", "school-district-secondary": "sh", "zip-code": "zp",
-    "municipality": "mu", "voting-precinct": "vp", "city-ward": "cw",
-    "school-district-elementary": "se", "tribal-government": "tg", "police-station": "ps",
-    "fire-station": "fs", "post-office": "po" };
+  var LAYER_CODES = { "us-house": "us", "county": "co", "me-senate": "mes",
+    "county-commissioner": "cm", "me-house": "meh", "school-district-unified": "su",
+    "school-district-secondary": "sh", "zip-code": "zp", "municipality": "mu",
+    "voting-precinct": "vp", "city-ward": "cw", "school-district-elementary": "se",
+    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["me-senate"],
-    "state-house": ["me-house"], "county": ["county"], "municipality": ["municipality"],
-    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
-    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
+    "state-house": ["me-house"], "county": ["county"], "county-board": ["county-commissioner"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
+    "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
@@ -4708,8 +4709,8 @@ function initMaineExplorer() {
   // files host (ENGINE files-origin and fetch-retry); the deploy copies exactly
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
-    "me-senate-districts.json", "me-house-districts.json", "me-voting-districts.json",
-    "me-city-wards.json", "zip-index.json", "tribal-areas.json" ];
+    "me-senate-districts.json", "me-house-districts.json", "me-commission-districts.json",
+    "me-voting-districts.json", "me-city-wards.json", "zip-index.json", "tribal-areas.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11608,6 +11609,7 @@ function initMaineExplorer() {
     "us-house",          // 2 congressional districts — the largest districts Maine carries below the state itself
     "county",            // 16 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "me-senate",         // 35 Senate districts, each electing one senator
+    "county-commissioner", // 60 county commissioner districts in all 16 counties, pre-built from the state's map: 1,527 km2 mean area (median 752, smallest 7.8, largest 10,994), measured 2026-12-02 on the drawn file, smaller on average than a Senate district (2,618) and larger than a House district (607).
     "me-house",          // 151 House districts, each electing one representative
     "school-district-unified", // 187 unified districts, about 393 km2 of land on average, drawn from a mirrored tile archive; with the 74 elementary districts they cover the state's land
     "school-district-secondary", // 3 secondary districts, about 238 km2 of land on average, running the higher grades over part of the elementary districts' ground, drawn from a mirrored tile archive
@@ -17001,9 +17003,9 @@ function initMaineExplorer() {
    * sits today, so the card says that in words. The seats on the
    * 3 November 2026 ballot change on 1 January 2027; the card marks them and
    * does not yet name the 2026 winners. Each seat lists the towns tabulated
-   * in its district's latest race, which is how a reader finds their seat
-   * without a district map. The other county officers are not named: gap
-   * me-county-officials.
+   * in its district's latest race; the County Commissioner District layer
+   * (1b, below) draws the districts. The other county officers are not
+   * named: gap me-county-officials.
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
@@ -17114,9 +17116,9 @@ function initMaineExplorer() {
         }
         rows.push({
           label: "Which seat is yours",
-          value: "Each commissioner is elected by the voters of one district. Below are the " +
-            "towns the Secretary of State counted in each district's latest election; where a " +
-            "town is split between districts, the county can say which one an address is in."
+          value: "Each commissioner is elected by the voters of one district, which the County " +
+            "Commissioner District layer draws. Below are the towns the Secretary of State " +
+            "counted in each district's latest election."
         });
         board.seats.forEach(function (seat) {
           rows.push({ label: String(seat.seat), value: meTownList(seat) });
@@ -17135,6 +17137,127 @@ function initMaineExplorer() {
         value: "Each county also has officers such as a sheriff, a judge of probate, a " +
           "register of probate, a register of deeds and a treasurer, most of them elected. " +
           "None of them is named here yet, and this app does not guess in the meantime."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    }
+  });
+
+  /* ---------- 1b. County Commissioner District ----------
+   * The districts county commissioners are elected from, in all 16 counties:
+   * the state's map, which the Maine Office of GIS publishes for the
+   * Secretary of State (the districts set in 2021 after the 2020 census, and
+   * Franklin County's five districts in effect from 5 November 2024),
+   * pre-built by me/scripts/build_me_commission_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/me-commission-districts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere.
+   *
+   * The commissioner is the seat in the County card's file
+   * (data/app/me-county-commissioners.json, the same loader), matched by
+   * county and district number. The build checks that every town the
+   * tabulations count in a seat's race lies in the district of that number.
+   * ---------- */
+  var loadMeCommissionDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/me-commission-districts.json", {}, 2);
+  });
+  function meBoardFor(boards, county) {
+    for (var g in boards) {
+      if (Object.prototype.hasOwnProperty.call(boards, g) && g.charAt(0) !== "_" &&
+          boards[g] && boards[g].county === county) return boards[g];
+    }
+    return null;
+  }
+
+  registerLayer({
+    id: "county-commissioner",
+    group: "political",
+    label: "County Commissioner District",
+    // The districts tile each county, so this is reached only outside Maine
+    // or where the County layer's file and this one round differently.
+    emptyNote: "No county commissioner district is drawn at this point. The County card " +
+      "names the county's commissioners.",
+    overlay: {
+      load: loadMeCommissionDistricts,
+      // the fleet's county-board blue and width (root layer-concepts.json
+      // `colors` and `lines`)
+      style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMeCommissionDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        var result = {
+          seq: seq,
+          county: p.county != null ? String(p.county) : null,
+          seat: p.seat != null ? "District " + String(p.seat) : null,
+          label: p.label != null ? String(p.label) : null,
+          board: null,
+          rosterFailed: false
+        };
+        // the names' own failure is not this layer's failure: the district
+        // still answers the question, and the card says no one is named
+        return loadMeCountyCommissioners().then(function (boards) {
+          result.board = meBoardFor(boards || {}, result.county);
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    cardIdentifier: function (result) {
+      return result.seat || "Unknown district";
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({ title: result.label || "County Commissioner District" }));
+      var mine = null;
+      ((result.board && result.board.seats) || []).forEach(function (s) {
+        if (!mine && s.seat === result.seat) mine = s;
+      });
+      var rows = [];
+      if (mine) {
+        var row = meSeatRow(mine);
+        row.badge = "Commissioner, " + result.seat;
+        wrap.appendChild(renderPersonRows([row], { tinted: true }));
+      } else {
+        rows.push({
+          label: "Commissioner",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no one is named here. Try again."
+            : "No commissioner for this district is in the election results this app reads, " +
+              "so no one is named here. The county's own website is the current source."
+        });
+      }
+      if (mine && mine.changes) {
+        rows.push({
+          label: "From January 1, 2027",
+          value: "This seat was on the ballot on November 3, 2026, and the commissioner " +
+            "elected then takes office on January 1, 2027. They are not named here until then."
+        });
+      }
+      if (mine) {
+        rows.push({ label: "Towns counted in this district's latest election",
+          value: meTownList(mine) });
+      }
+      rows.push({
+        label: "County",
+        value: result.county || "Unknown county",
+        primary: true
+      });
+      if (mine) rows.push({ label: "Where this name comes from", value: ME_COMMISSIONERS_CREDIT });
+      rows.push({
+        label: "How exact this line is",
+        value: "The district's lines are drawn here to within 4 metres from the state's map " +
+          "of county commissioner districts, which the Maine Office of GIS publishes for the " +
+          "Secretary of State: the districts set in 2021 after the 2020 census, and Franklin " +
+          "County's five districts in effect from November 5, 2024. Near the line, the town " +
+          "clerk can say which district an address votes in."
       });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
@@ -19845,6 +19968,9 @@ function initMaineExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "me-senate", "me-house",
+    // the county commissioner district follows the legislature, as Missouri's
+    // and New Mexico's do
+    "county-commissioner",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
     "county", "municipality", "voting-precinct", "city-ward", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
@@ -20373,11 +20499,12 @@ function initMaineExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
-    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
-    "#A3341F": "#FE8269", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
+    "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "nv-senate", "nv-assembly", "nv-judicial-
 const EXPECT_DISTRICT = { "county": "Carson City", "us-house": "2", "nv-senate": "16", "nv-assembly": "40", "nv-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 401.1" };
 const NEGATIVE_POINT = "42.15000,-115.50000"; // Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Nevada";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NevadaExplorer";
@@ -1032,7 +1032,9 @@ try {
   //    THEM, AND CARSON CITY SAYS WHY ITS GOVERNMENT IS ONE. Every name is
   //    read from the shipped roster (nv-county-commissioners.json) for the
   //    county the shipped county file puts the point in, so the fixture moves
-  //    with a rebuild. Washoe elects by district, which is not drawn; Douglas
+  //    with a rebuild. Clark elects by district, and its card says the County
+  //    Commission District layer draws its districts; Washoe elects by
+  //    district, which is not drawn; Douglas
   //    elects every seat countywide; Elko's page does not say, and the card
   //    must then claim neither; Esmeralda's page was read by hand; Lincoln's
   //    page names no one for one seat. Carson City's card must not claim a
@@ -1049,6 +1051,10 @@ try {
         point: RENO,
         want: [/Commissioner, District 1/, /elected by District 1/, /does not draw Washoe County's districts/, /January 4, 2027/],
         reject: [/elected by the whole county/, /one government/] },
+      { name: "the County card in Las Vegas names Clark's seven commissioners, each elected by one district, and says the layer draws the districts",
+        point: "36.16760,-115.14650",
+        want: [/Commissioner, District A/, /elected by District A/, /The County Commission District layer draws Clark County's districts/],
+        reject: [/elected by the whole county/, /does not draw/] },
       { name: "the County card in Minden names Douglas's commissioners, each elected by the whole county",
         point: "38.95410,-119.76600",
         want: [/elected by the whole county/, /Commissioner, District 5/],
@@ -1091,6 +1097,57 @@ try {
       !info.error && /Washoe County/.test(text) && /did not load, so no name is shown/.test(text) && !/Commissioner, District/.test(text),
       `text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS CLARK COUNTY
+  //     (nv-commission-districts.json, since 2026-12-03). The district at each
+  //     point and the commissioner's name are read from the shipped files, so
+  //     the fixture moves with a rebuild.
+  //       - In downtown Las Vegas and at build_nv_commission_districts.py's own
+  //         `inside` point (District A, which its --check holds there) the
+  //         card names the district and its own commissioner alone, and whose
+  //         map the line is drawn from.
+  //       - At Reno City Hall, in Washoe County, whose map is not drawn, and at
+  //         the Capitol, in Carson City, the layer hides and stays on.
+  {
+    const districts = shipped("nv-commission-districts.json");
+    const roster = shipped("nv-county-commissioners.json");
+    for (const point of ["36.16760,-115.14650", "35.55871,-114.99640"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commission District card at ${point} names ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && unit.city === "Clark County" && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && /Clark County's own map of its commission districts/.test(text) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["at Reno City Hall, in Washoe County, whose map is not drawn", "39.52630,-119.81244"],
+                                  ["at the Capitol, in Carson City", POINT]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

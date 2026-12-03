@@ -173,12 +173,26 @@ class _Layer(object):
 
 
 class Spec(object):
+    """`outlines` is for a seats file whose bodies are not cities, such as
+    Alabama's county commissions (2026-12-03): outlines(spec) returns
+    {GEOID: shapely geometry} for every body drawn, in place of the Census
+    places fetch, and `outlines_from` names where they come from for the
+    record. `nouns` and `card_noun` are what to call one body and several,
+    and the card, in messages. `extra_check(spec, feats)` returns a list of
+    problems found in the districts as read, before they are simplified, for
+    a builder with a test of its own (Alabama's census populations)."""
+
     def __init__(self, tag, label, user_agent, seats_file, out_file, sources, undrawn,
-                 card_claims=(), inside=(), outside=(), interval="4", pace=1.0):
+                 card_claims=(), inside=(), outside=(), interval="4", pace=1.0,
+                 outlines=None, outlines_from=None, nouns=("city", "cities"),
+                 card_noun="city council district card", extra_check=None):
         self.tag = tag
         self.label = label
         self.user_agent = user_agent
         self.pace = pace
+        self.outlines = outlines
+        self.outlines_from = outlines_from or TIGER_PLACES
+        self.extra_check = extra_check
         self.undrawn = dict(undrawn)
         self.sources = {}
         for s in sources:
@@ -193,7 +207,7 @@ class Spec(object):
             user_agent=user_agent, out_fields="",
             expect=sum(len(c["wards"]) for c in self.cities.values()),
             expect_groups=len(self.cities), read=None, out_file=out_file, group="geoid",
-            group_nouns=("city", "cities"), card_noun="city council district card",
+            group_nouns=tuple(nouns), card_noun=card_noun,
             interval=interval, pace=pace, card_claims=card_claims, inside=inside,
             outside=outside, engine_block="city-council-cards")
 
@@ -438,6 +452,82 @@ def clip_to_places(spec, feats, places):
             f["geometry"] = json.loads(json.dumps(mapping(unary_union(polys))))
 
 
+def county_outlines(spec):
+    """For a county commission district layer (`outlines=county_outlines`): the
+    Census Bureau's outline of each drawn county, from the instance's own
+    data/app/state-counties.json (its County layer's file), so the test needs no
+    fetch. The county file's NAME must be the seats file's name."""
+    from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
+    drawn = {s.geoid for s in spec.sources.values()}
+    with open(os.path.join(REPO_ROOT, spec.tag, "data", "app", "state-counties.json"),
+              encoding="utf-8") as fh:
+        feats = json.load(fh)["features"]
+    out = {}
+    for f in feats:
+        p = f["properties"]
+        if p["GEOID"] in drawn:
+            if p["NAME"] != spec.cities[p["GEOID"]]["name"]:
+                fail(spec, "the county file names %s %r and the seats file %r"
+                     % (p["GEOID"], p["NAME"], spec.cities[p["GEOID"]]["name"]))
+            out[p["GEOID"]] = shape(f["geometry"]).buffer(0)
+    missing = sorted(drawn - set(out))
+    if missing:
+        fail(spec, "the county file has no outline for %s" % ", ".join(missing))
+    return out
+
+
+def census_check(max_range, nowhere_max=None):
+    """For a county commission district layer (`extra_check=census_check(...)`):
+    a county's districts are redrawn after each census to hold nearly equal
+    numbers of people, so a map in force holds nearly equal numbers of the 2020
+    census's people and a map from before 2021 does not. Every populated 2020
+    census block (<tag>/data/app/population/<geoid>.json, one point per block) is
+    placed in the district holding it; a county fails when its largest and
+    smallest districts differ by more than `max_range` percent of the even
+    share, or when anyone is in two districts, or in none beyond `nowhere_max`
+    ({geoid: people}, each a measured count at the county's edge)."""
+    nowhere_max = nowhere_max or {}
+
+    def check(spec, feats):
+        from shapely.geometry import Point, shape  # noqa: PLC0415  (build-time only)
+        from shapely.prepared import prep  # noqa: PLC0415
+        problems = []
+        for geoid in sorted({s.geoid for s in spec.sources.values()}):
+            shapes = [(f["properties"]["label"], prep(shape(f["geometry"]).buffer(0)))
+                      for f in feats if f["properties"]["geoid"] == geoid]
+            with open(os.path.join(REPO_ROOT, spec.tag, "data", "app", "population",
+                                   geoid + ".json"), encoding="utf-8") as fh:
+                pop = json.load(fh)
+            people = {label: 0 for label, _ in shapes}
+            nowhere = twice = 0
+            for x, y, n in pop["points"]:
+                pt = Point(x, y)
+                hits = [label for label, g in shapes if g.covers(pt)]
+                if not hits:
+                    nowhere += n
+                else:
+                    twice += n if len(hits) > 1 else 0
+                    people[hits[0]] += n
+            even = float(pop["population"]) / len(shapes)
+            spread = 100.0 * (max(people.values()) - min(people.values())) / even
+            name = spec.cities[geoid]["name"]
+            print("  %-20s 2020 census people per district differ by %.2f%% (%s); %d in no "
+                  "district" % (name, spread, ", ".join("%s %d" % (k, people[k])
+                                                          for k in sorted(people)), nowhere))
+            if spread > max_range:
+                problems.append("%s's districts hold from %d to %d of the 2020 census's "
+                                "people, %.2f%% of the even share apart, and the builder "
+                                "allows %.1f%%: is this the map in force?"
+                                % (name, min(people.values()), max(people.values()), spread,
+                                   max_range))
+            if twice or nowhere != nowhere_max.get(geoid, 0):
+                problems.append("%s: %d of the 2020 census's people are in no district (the "
+                                "builder records %d) and %d in two"
+                                % (name, nowhere, nowhere_max.get(geoid, 0), twice))
+        return problems
+    return check
+
+
 def fetch_places(spec):
     from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
 
@@ -496,7 +586,7 @@ def write_record(spec, metas, feats, measured, shipped_bytes):
             sources[key]["districts"] = list(src.wards)
     record = {
         "fetched": datetime.date.today().isoformat(),
-        "places_layer": TIGER_PLACES,
+        "places_layer": spec.outlines_from,
         "sources": sources,
         "fingerprint": psb.fingerprint(base, feats),
         psb.record_key(base): psb.per_group(base, feats),
@@ -573,9 +663,9 @@ def run_check(spec):
         for p in problems:
             print("%s --check: FAIL: %s" % (spec.label, p))
         raise SystemExit(1)
-    print("%s --check: OK — %d districts in %d cities, matching the record of %s and the "
+    print("%s --check: OK — %d districts in %d %s, matching the record of %s and the "
           "seats file; the card says %s"
-          % (spec.label, len(feats), len(spec.cities), record["fetched"],
+          % (spec.label, len(feats), len(spec.cities), base.group_nouns[1], record["fetched"],
              "; ".join(repr(c) for c in sp.card_claims(base))))
 
 
@@ -600,11 +690,11 @@ def run_watch(spec):
                      live["sha256"][:12]))
     if moved:
         print("%s --watch: rebuild the file, bump the service worker's cache name, and say "
-              "which cities moved: %s" % (spec.label, ", ".join(moved)))
+              "which %s moved: %s" % (spec.label, base.group_nouns[1], ", ".join(moved)))
         raise SystemExit(1)
-    print("%s --watch: every city's map unchanged since %s (%d districts in %d cities)"
-          % (spec.label, record["fetched"], record["fingerprint"]["districts"],
-             len(spec.sources)))
+    print("%s --watch: every %s's map unchanged since %s (%d districts in %d %s)"
+          % (spec.label, base.group_nouns[0], record["fetched"],
+             record["fingerprint"]["districts"], len(spec.sources), base.group_nouns[1]))
 
 
 def run_build(spec, source_path=None, save_source=None):
@@ -634,9 +724,11 @@ def run_build(spec, source_path=None, save_source=None):
         feats += found
         problems += why
         metas[key] = got["meta"]
-    places = fetch_places(spec)
+    places = spec.outlines(spec) if spec.outlines else fetch_places(spec)
     found, measured = coverage(spec, feats, places)
     problems += found
+    if spec.extra_check:
+        problems += spec.extra_check(spec, feats)
     # measured as published, then cut, so the test points see what ships
     clip_to_places(spec, feats, places)
     problems += psb.gate_counts(base, feats) + psb.check_points(base, feats)
@@ -669,9 +761,9 @@ def run_build(spec, source_path=None, save_source=None):
     with open(base.out_path, "wb") as fh:
         fh.write(data)
     write_record(spec, metas, feats, measured, data)
-    print("wrote %s: %d districts in %d cities, %d bytes (dp interval=%s m, 6dp)"
+    print("wrote %s: %d districts in %d %s, %d bytes (dp interval=%s m, 6dp)"
           % (os.path.relpath(base.out_path, REPO_ROOT), len(drawn["features"]),
-             len(spec.cities), len(data), base.interval))
+             len(spec.cities), base.group_nouns[1], len(data), base.interval))
 
 
 def main(spec, doc):

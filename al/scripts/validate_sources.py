@@ -230,6 +230,42 @@ PROVENANCE = [
         "note": "The circuit judges of each circuit, read from its counties' circuit court sites by scripts/build_state_courts.py --fetch al, which stops if a circuit's sites name more judges than Code of Alabama 12-17-20 sets. The monthly re-read is a row in al/WATCH.md.",
     },
     {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://jccgis.jccal.org/server/rest/services/Basemap/County_Commission_Districts/MapServer/0",
+        "note": "Jefferson County's 5 commission districts from the county's own map server, kept by its board of registrars, pre-built by al/scripts/build_al_commission_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from al/data/source/al-county-commission-seats.json and stops a county whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in al/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from al-county-commissioners.json.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/8",
+        "note": "Mobile County's 3 commission districts from the Mobile County Commission's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/Commission_2024/FeatureServer/0",
+        "note": "Madison County's 6 commission districts from Madison County Public Works' layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/ElectionDistricts_Public/FeatureServer/1",
+        "note": "Lee County's 5 commission districts from the Lee County Commission's layer on ArcGIS Online (the records for County Commissioner), pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Commission_District_Map_2022_WFL1/FeatureServer/1",
+        "note": "Elmore County's 5 commission districts from Elmore County GIS's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "al-commission-districts.json",
+        "source_url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/2",
+        "note": "Dale County's 4 commission districts from the copy Keet Consulting Services, the private firm that keeps the county's voter address files, publishes on ArcGIS Online (no county office publishes one), pre-built by the same builder into the same file.",
+    },
+    {
         "layer": "city-ward",
         "app_file": "al-city-wards.json",
         "source_url": "https://gisweb.birminghamal.gov/arcgis/rest/services/CityCouncil/CouncilDistricts/MapServer/0",

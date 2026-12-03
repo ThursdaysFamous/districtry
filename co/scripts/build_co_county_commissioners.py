@@ -43,10 +43,31 @@ that member's own page.
 
 HOW EACH COUNTY ELECTS. Where a county's page says its commissioners are
 elected at large, countywide or by the whole county's voters, the seat says
-`by: "city"`. Everywhere else the page does not say, no Colorado statute was
-read, and the seat says `by: "unknown"`: the card says the page does not say,
-never "the whole county". Weld's page says two of its five are elected at
-large and does not say how the other three are.
+`by: "city"` (25 counties). No Colorado statute was read. Weld's page says
+two of its five are elected at large and does not say how the other three
+are. Every other county's seats were settled by the audit files below, except
+San Juan's, which had no race in 2026 and whose seats say `by: "unknown"`: the
+card says the page does not say, never "the whole county".
+
+EL PASO, ARAPAHOE AND WELD ELECT BY DISTRICT (measured 2026-12-03). The
+Secretary of State's risk-limiting audit files for the 3 November 2026 general
+(tabulateCountyPlurality.csv and round1/contest.csv, kept as
+co/data/source/councils/co-2026-general-commissioner-races.txt) carry every
+county commissioner race with its votes. In El Paso (Districts 1 and 5),
+Arapahoe (Districts 2 and 4) and Weld (District 2) each district race drew 15%
+to 25% as many votes as the county's U.S. Senate race, and was on 9% to 40% of
+the county's ballot cards, so each district's own voters elect its
+commissioner: their district seats say `by: "ward"`, and the County
+Commission District layer draws them (co/scripts/build_co_commission_districts.py,
+held to these seats by `wards_file`). In every other county with a 2026 race
+the commissioner race was on exactly as many ballot cards as the county's race
+for sheriff (the record's last column, 1.000 in all 58), which every voter in
+the county had, and drew 60% or more of the Senate race's votes (an uncontested
+race draws fewer), so the whole county votes. In the 33 of those counties whose
+page does not say, the seats say `by: "city"` on that measurement, and the card
+says how it was measured. Only one or two seats per county were on the 2026
+ballot; the others are taken to be elected the same way as the county's
+measured seat, the same reading as El Paso's, Arapahoe's and Weld's.
 
 CONTACTS LEFT OFF where a page's link contradicts what it prints (the
 module's rule): Pitkin's Ted Mahon (his "Email" link sends to a staff
@@ -134,6 +155,7 @@ SPEC = cc.Spec(
     user_agent="districtry/1.0 (+https://districtry.com/co/)",
     seats_file="co-county-commission-seats.json",
     out_file="co-county-commissioners.json",
+    wards_file="co-commission-districts.json",
     seats=SEATS,
     units=COUNTIES,
     unknown_by=True,

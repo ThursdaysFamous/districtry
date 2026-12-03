@@ -4675,20 +4675,21 @@ function initMontanaExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "mt-judicial-district": "mtj", "mt-senate": "mts",
     "county": "co", "conservation-district": "cvd", "mt-house": "mth",
-    "school-district-secondary": "sh", "school-district-unified": "su",
-    "school-district-elementary": "se", "zip-code": "zp", "county-subdivision": "cs",
-    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-commissioner": "cm", "school-district-secondary": "sh",
+    "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["mt-senate"],
     "state-house": ["mt-house"], "trial-court-district": ["mt-judicial-district"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "conservation-district": ["conservation-district"], "police-station": ["police-station"],
@@ -4714,7 +4715,7 @@ function initMontanaExplorer() {
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "mt-senate-districts.json", "mt-house-districts.json", "zip-index.json",
     "tribal-areas.json", "mt-judicial-districts.json", "mt-city-wards.json",
-    "mt-conservation-districts.json", "mt-precincts.json" ];
+    "mt-commission-districts.json", "mt-conservation-districts.json", "mt-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11616,6 +11617,7 @@ function initMontanaExplorer() {
     "county",            // 56 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "conservation-district", // The 58 conservation districts on the Department of Natural Resources and Conservation's map, pre-built with the app: 6,488 km2 mean area (median 5,692, smallest 1,847, largest 14,667), measured 2026-11-30 on the drawn file, smaller on average than a county (6,801) and larger than a House district.
     "mt-house",          // 100 House districts, two in each Senate district
+    "county-commissioner", // 20 county commissioner districts in the six counties whose voters elect each commissioner by district, pre-built from the Montana State Library's map: 2,717 km2 mean area (median 2,252, smallest 1.2 in Anaconda, largest 9,666), measured 2026-12-03 on the drawn file, smaller on average than a House district (3,808) and larger than a secondary school district (about 2,561).
     "school-district-secondary", // 97 secondary districts, about 2,561 km2 of land on average, running the higher grades over the same ground as the elementary districts, drawn from a mirrored tile archive
     "school-district-unified", // 65 unified districts, about 1,978 km2 of land on average, drawn from a mirrored tile archive; with the 233 elementary districts they cover the state's land
     "school-district-elementary", // 233 elementary districts, about 1,066 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
@@ -17011,7 +17013,7 @@ function initMontanaExplorer() {
    * Commissioners are elected by the whole county unless the county's own
    * plan of government or a court order says otherwise (MCA 7-4-2104); the
    * builder measures which counties elect by district, and for those the
-   * card says no district map is drawn here (gap mt-commission-district-maps).
+   * card points at the County Commissioner District layer, which draws them.
    * Butte-Silver Bow's Council of Commissioners is named on the City Council
    * District layer instead. The other elected county officers are not named:
    * gap mt-county-officials.
@@ -17123,9 +17125,8 @@ function initMontanaExplorer() {
         }
         var all = board.seats.length === 3 ? "three" : String(board.seats.length);
         var yours = board.elected === "byDistrict"
-          ? "Each commissioner is elected by the voters of one district. This app has " +
-            "no map of the districts, so it cannot say which seat is this point's; the " +
-            "county's election office can."
+          ? "Each commissioner is elected by the voters of one district, which the County " +
+            "Commissioner District layer draws."
           : (board.districts
             ? "A commissioner must live in the district the seat is named for, but every " +
               "commissioner is elected by the whole county, so all " + all +
@@ -17152,6 +17153,131 @@ function initMontanaExplorer() {
         value: "Each county also elects officers such as a clerk and recorder, a treasurer, " +
           "a sheriff and a county attorney. None of them is named here yet, and this app " +
           "does not guess in the meantime."
+      });
+      wrap.appendChild(renderFieldStack(rows));
+      return wrap;
+    }
+  });
+
+  /* ---------- 1b. County Commissioner District ----------
+   * The districts county commissioners are elected from, in the six counties
+   * where each commissioner is elected by the voters of one district (Big
+   * Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt and Rosebud, as the
+   * County card's file measures from the Secretary of State's results): the
+   * Montana State Library's map of county commissioner districts, pre-built by
+   * mt/scripts/build_mt_commission_districts.py through
+   * scripts/published_district_layers.py (Douglas-Peucker at 4 m;
+   * data/app/mt-commission-districts.json, same-origin), so a click is
+   * answered in the browser and no point is sent anywhere. Everywhere else
+   * the whole county elects every commissioner, and the County card says all
+   * of them represent the point, so no district is drawn there.
+   *
+   * The commissioner is the seat in the County card's file
+   * (data/app/mt-county-commissioners.json, the same loader), matched by
+   * county and district number. The build checks the map against the 2024
+   * and 2026 precinct results of every district race in these counties.
+   * ---------- */
+  var loadMtCommissionDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/mt-commission-districts.json", {}, 2);
+  });
+  function mtBoardFor(boards, county) {
+    for (var g in boards) {
+      if (Object.prototype.hasOwnProperty.call(boards, g) && g.charAt(0) !== "_" &&
+          boards[g] && boards[g].county === county) return boards[g];
+    }
+    return null;
+  }
+
+  registerLayer({
+    id: "county-commissioner",
+    group: "political",
+    label: "County Commissioner District",
+    emptyNote: "No county commissioner district is drawn at this point. Districts are drawn " +
+      "only in the six counties whose voters elect each commissioner by district; elsewhere " +
+      "the whole county elects them all, and the County card names them.",
+    overlay: {
+      load: loadMtCommissionDistricts,
+      // the fleet's county-board blue and width (root layer-concepts.json
+      // `colors` and `lines`)
+      style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadMtCommissionDistricts, point).then(function (feature) {
+        if (!feature) return null;
+        var p = feature.properties || {};
+        var result = {
+          seq: seq,
+          county: p.county != null ? String(p.county) : null,
+          seat: p.seat != null ? "District " + String(p.seat) : null,
+          label: p.label != null ? String(p.label) : null,
+          note: p.note != null ? String(p.note) : null,
+          board: null,
+          rosterFailed: false
+        };
+        // the names' own failure is not this layer's failure: the district
+        // still answers the question, and the card says no one is named
+        return loadMtCountyCommissioners().then(function (boards) {
+          result.board = mtBoardFor(boards || {}, result.county);
+          return result;
+        }, function () {
+          result.rosterFailed = true;
+          return result;
+        });
+      });
+    },
+    cardIdentifier: function (result) {
+      return result.seat || "Unknown district";
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({ title: result.label || "County Commissioner District" }));
+      var mine = null;
+      ((result.board && result.board.seats) || []).forEach(function (s) {
+        if (!mine && s.seat === result.seat) mine = s;
+      });
+      var rows = [];
+      if (mine) {
+        var row = mtSeatRow(mine);
+        row.badge = "Commissioner, " + result.seat;
+        wrap.appendChild(renderPersonRows([row], { tinted: true }));
+      } else {
+        rows.push({
+          label: "Commissioner",
+          value: result.rosterFailed
+            ? "The list of commissioners did not load, so no one is named here. Try again."
+            : "No commissioner for this district is in the election results this app reads, " +
+              "so no one is named here. The county's own website is the current source."
+        });
+      }
+      if (mine && mine.changes) {
+        rows.push({
+          label: "From January 1, 2027",
+          value: "This seat was on the ballot on November 3, 2026, and the commissioner " +
+            "elected then takes office on January 1, 2027. They are not named here until then."
+        });
+      }
+      rows.push({
+        label: "Who elects this seat",
+        value: "The voters of this district alone, as each of the county's commissioners is " +
+          "elected by the voters of one district."
+      });
+      if (result.note) rows.push({ label: "The board's size", value: result.note });
+      rows.push({
+        label: "County",
+        value: result.county || "Unknown county",
+        primary: true
+      });
+      if (mine) rows.push({ label: "Where this name comes from", value: MT_COMMISSIONERS_CREDIT });
+      rows.push({
+        label: "How exact this line is",
+        value: "The district's lines are drawn here to within 4 metres from the Montana State " +
+          "Library's map of county commissioner districts, most of them from the county's own " +
+          "files. Near the line, the county election office can say which district an " +
+          "address votes in."
       });
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
@@ -20176,6 +20302,9 @@ function initMontanaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "mt-senate", "mt-house", "mt-judicial-district",
+    // the county commissioner district follows the legislature and the courts,
+    // as Missouri's, New Mexico's and Maine's do
+    "county-commissioner",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
     "county", "county-subdivision", "municipality", "city-ward",
     // The conservation district sits after the city, as Oklahoma's and
@@ -20708,13 +20837,13 @@ function initMontanaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#556E14": "#9BBE4E", "#5E3A8C": "#B283F4",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
-    "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568", "#A05F00": "#FBA23D",
-    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
-    "#D19133": "#FFD6A3"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#556E14": "#9BBE4E", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE",
+    "#9DB54A": "#D5F568", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
+    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

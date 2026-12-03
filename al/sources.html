@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 7 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,22 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">al-house-members.json, rebuilt weekly by CI from the Legislature's own member data (ALISON, alison.legislature.state.al.us): each sitting representative's name, party, Legislature e-mail address (103 of 105 on 2026-11-12) and State House suite and telephone. No other address is read.</td>
                 <td data-label="Where it applies">Alabama — statewide, all 105 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commission District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The county commission district covering the point in Jefferson, Mobile, Madison, Lee, Elmore or Dale County, and the commissioner its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://jccgis.jccal.org/server/rest/services/Basemap/County_Commission_Districts/MapServer/0" target="_blank" rel="noopener">Jefferson County, County_Commission_Districts layer 0 on the county's own map server, kept by the county's board of registrars, effective 4 November 2021: 5 districts, read 2026-12-03.</a></li>
+                    <li><a href="https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/8" target="_blank" rel="noopener">Mobile County Commission, Political_Boundaries_of_Mobile_County layer 8 (Mobile County Commission District) in the commission's ArcGIS Online organisation, edited 30 January 2025: 3 districts, read 2026-12-03. The county's newer elections service on its own server is not read: its robots.txt disallows /server/.</a></li>
+                    <li><a href="https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/Commission_2024/FeatureServer/0" target="_blank" rel="noopener">Madison County Public Works, Commission_2024 layer 0 in its ArcGIS Online organisation, edited 12 March 2025: 6 districts, read 2026-12-03.</a></li>
+                    <li><a href="https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/ElectionDistricts_Public/FeatureServer/1" target="_blank" rel="noopener">Lee County Commission GIS, ElectionDistricts_Public layer 1 (ElectionDistricts2022) in its ArcGIS Online organisation, the five records for County Commissioner: 5 districts, read 2026-12-03.</a></li>
+                    <li><a href="https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Commission_District_Map_2022_WFL1/FeatureServer/1" target="_blank" rel="noopener">Elmore County GIS, Elmore_County_Commission_District_Map_2022_WFL1 layer 1 in its ArcGIS Online organisation, edited 14 September 2022: 5 districts, read 2026-12-03.</a></li>
+                    <li><a href="https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/2" target="_blank" rel="noopener">Keet Consulting Services, the private firm that keeps Dale County's voter address files, AL26_VAM_Layers_gdb layer 2 (AL26_CountyCommission) in its ArcGIS Online organisation, edited 20 December 2022: 4 districts, read 2026-12-03. No county office publishes a map of Dale's districts, so the card names the firm. None of the six maps names a licence or a condition on copying.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">al-county-commissioners.json: every county's commission, from the county's own page or the Secretary of State's precinct results (al/scripts/build_al_county_commissioners.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's voters elect by district. Every build of the map places each populated 2020 census block in its district and stops if a county's largest and smallest districts differ by more than 10% (measured 2026-12-03: 0.13% in Mobile to 9.42% in Madison).</td>
+                <td data-label="Where it applies">Alabama: 28 districts in Jefferson, Mobile, Madison, Lee, Elmore and Dale counties. The other 50 counties whose commissioners are elected by district are not drawn (gap al-commission-district-maps).</td>
               </tr>
               <tr id="layer-city-ward">
                 <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
@@ -1357,7 +1373,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 67 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; no commission district is drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).</td>
+                <td data-label="Who it names">The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; the County Commission District layer draws the districts of six of the 56 counties that elect by district, and the other 50 are not drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).</td>
                 <td data-label="Where it applies">Alabama — statewide, all 67 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1515,7 +1531,7 @@ table.matrix code {
       "@id": "https://districtry.com/al/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; no commission district is drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).",
+      "description": "Which county contains the point. The county commission of each of the 67 counties, written down from each county's own page where one could be read (39 with this project's reader, 4 once by hand and kept as excerpts) and from the Secretary of State's precinct results everywhere else (24 counties) and for every seat a 3 November 2026 race replaced, every name proved against its source by al/scripts/build_al_county_commissioners.py, which fails when a name is no longer there (al/data/app/al-county-commissioners.json, 354 seats read 2026-12-01). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Who elects each seat, the whole county or a district's voters, was measured from the results; the County Commission District layer draws the districts of six of the 56 counties that elect by district, and the other 50 are not drawn (gap al-commission-district-maps). In 13 counties the probate judge chairs the commission. The counties' other elected officers, such as the sheriff, are not named (gap al-county-officials).",
       "url": "https://districtry.com/al/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/al/sources.html#catalog"
@@ -1574,6 +1590,53 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Alabama — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/al/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commission District",
+      "description": "The county commission district covering the point in Jefferson, Mobile, Madison, Lee, Elmore or Dale County, and the commissioner its voters elect. al-county-commissioners.json: every county's commission, from the county's own page or the Secretary of State's precinct results (al/scripts/build_al_county_commissioners.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's voters elect by district. Every build of the map places each populated 2020 census block in its district and stops if a county's largest and smallest districts differ by more than 10% (measured 2026-12-03: 0.13% in Mobile to 9.42% in Madison).",
+      "url": "https://districtry.com/al/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/al/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Jefferson County, County_Commission_Districts layer 0 on the county's own map server, kept by the county's board of registrars, effective 4 November 2021: 5 districts, read 2026-12-03.",
+          "url": "https://jccgis.jccal.org/server/rest/services/Basemap/County_Commission_Districts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Mobile County Commission, Political_Boundaries_of_Mobile_County layer 8 (Mobile County Commission District) in the commission's ArcGIS Online organisation, edited 30 January 2025: 3 districts, read 2026-12-03. The county's newer elections service on its own server is not read: its robots.txt disallows /server/.",
+          "url": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/8"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Madison County Public Works, Commission_2024 layer 0 in its ArcGIS Online organisation, edited 12 March 2025: 6 districts, read 2026-12-03.",
+          "url": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/Commission_2024/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Lee County Commission GIS, ElectionDistricts_Public layer 1 (ElectionDistricts2022) in its ArcGIS Online organisation, the five records for County Commissioner: 5 districts, read 2026-12-03.",
+          "url": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/ElectionDistricts_Public/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Elmore County GIS, Elmore_County_Commission_District_Map_2022_WFL1 layer 1 in its ArcGIS Online organisation, edited 14 September 2022: 5 districts, read 2026-12-03.",
+          "url": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Commission_District_Map_2022_WFL1/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Keet Consulting Services, the private firm that keeps Dale County's voter address files, AL26_VAM_Layers_gdb layer 2 (AL26_CountyCommission) in its ArcGIS Online organisation, edited 20 December 2022: 4 districts, read 2026-12-03. No county office publishes a map of Dale's districts, so the card names the firm. None of the six maps names a licence or a condition on copying.",
+          "url": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/2"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Alabama: 28 districts in Jefferson, Mobile, Madison, Lee, Elmore and Dale counties. The other 50 counties whose commissioners are elected by district are not drawn (gap al-commission-district-maps)"
       }
     },
     {

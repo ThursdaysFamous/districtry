@@ -15,7 +15,7 @@ of its batch in one go-live change on Adam's own "merge", which narrowed that ex
 states an app.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners but Butte-Silver Bow's from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), **Conservation District** (`conservation-district`, 58 districts from the Department of Natural Resources and Conservation's map, naming each board's supervisors from its directory), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
+or Open States' export, because the Legislature's own data cannot yet say who sits today: **County** (`county`, all 56, Census TIGERweb, the state outline the coverage wash covers, naming each board of county commissioners but Butte-Silver Bow's from the Secretary of State's results), **U.S. House** (2 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Montana Senate** and **Montana House** (50 and 100 districts, TIGERweb's 2026 state legislative districts joined to Open States' export of current legislators), **County Commissioner District** (`county-commissioner`, 20 districts in the six counties elected by district, from the State Library's map), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 127 incorporated places, naming the mayor and council of the six cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, Billings' 5 wards, Missoula's 6 and Butte-Silver Bow's 12 commissioner districts, from each city's own map), **School District (Unified)**, **(Elementary)** and **(Secondary)** and **ZIP Code** — **Voting Precinct** (`voting-precinct`, 728 precincts from the State Library's statewide layer), **Conservation District** (`conservation-district`, 58 districts from the Department of Natural Resources and Conservation's map, naming each board's supervisors from its directory), three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**) and **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -96,12 +96,26 @@ on the Secretary of State's results site, read by `mt/scripts/build_mt_county_co
 Butte-Silver Bow's Council of Commissioners stays on the City Council District card. The builder measures
 who votes for each seat against the county's largest federal or statewide race: most counties elect every
 commissioner countywide (MCA 7-4-2104); Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt and
-Rosebud elect by district, which is not drawn (gap `mt-commission-district-maps`, with the State Library's
-district file as the lead), and Chouteau's 2026 seat answers to one district from January 2027. Glacier,
+Rosebud elect by district, which the County Commissioner District layer draws, and Chouteau's 2026 seat
+answers to one district from January 2027, which is not drawn (gap `mt-commission-district-maps`). Glacier,
 Petroleum and Powder River's results name no lasting district, so their seats show as "Commissioner". The
 57 seats on the 3 November 2026 ballot for a full term change on 1 January 2027 and are marked; Meagher's
 and Roosevelt's 2026 results carry no county race. A winner who has left since, and an appointee, are not
 in any result: the card says so. The county's other officers are gap `mt-county-officials`.
+
+**THE COUNTY COMMISSIONER DISTRICT LAYER DRAWS THE SIX COUNTIES ELECTED BY DISTRICT**
+(`mt-commission-districts.json`, since 2026-12-03, Adam's "Commission district maps"): Big Horn, Blaine,
+Anaconda-Deer Lodge, Madison, Roosevelt and Rosebud, 20 districts, from the Montana State Library's shapefile
+of county commissioner districts (177 districts in 55 counties; the other counties' districts are where a
+commissioner must live, and the whole county elects them, so they are not drawn). Built by
+`mt/scripts/build_mt_commission_districts.py`, which reads the shapefile from ftpgeoinfo.msl.mt.gov (the same
+districts on gisservice.mt.gov are disallowed by its robots.txt and never read). The build refuses unless each
+county's districts are the seats `mt-county-commissioners.json` names and that file says `byDistrict`, and
+unless every district race on the 2024 and 2026 ballots in those counties agrees with the map precinct by
+precinct (16 races, 167 precinct readings on 2026-12-03). Chouteau's map does not show the district its 2026
+seat answers to, and Roosevelt's line between Districts 1 and 3 has had no race since the county's map was
+updated in July 2023 and disagrees with the 2020 and 2022 results in one precinct: both are in gap
+`mt-commission-district-maps`. Madison's voters chose a board of five in 2026; the card says so.
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF EIGHT NATIONS AND NAMES NO COUNCIL YET** (`tribal-areas.json`,
 since 2026-11-13). The Census keeps seven reservations and seven trust lands in Montana, measured
@@ -203,7 +217,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Montana (`montana`) — https://districtry.com/mt/
 - Geocoders: address Photon (Montana-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Montana-bounded, serial >=1s queue)
 - Ground truth: 46.58566,-112.01822 (Montana State Capitol, 1301 East 6th Avenue, Helena, Lewis and Clark County) → county Lewis and Clark County; us-house 2; mt-senate 41; mt-house 82; mt-judicial-district 1st Judicial District; voting-precinct PRECINCT 13. Negative point 49.15000,-107.00000 (Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 18 registered (political 6, safety 2, schools 3, geography 7); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
+- Layers: 19 registered (political 7, safety 2, schools 3, geography 7); `registerLayer(` floor 12. Debug namespace `window.MontanaExplorer`.
 - Scheduled workflows: `update-mt-congress-roster.yml` (Wed 22:45 UTC); `update-mt-legislature-roster.yml` (Thu 22:45 UTC); `mt-validate-sources.yml` (2nd of month 22:45 UTC).
 - Source registry: `mt/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

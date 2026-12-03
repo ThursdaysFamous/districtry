@@ -316,7 +316,55 @@ ACCEPTED_DROPS = {
     "ne/data/app/ne-city-councils.json:wardsDrawn":
         "2026-11-28 -- all six Nebraska cities that elect by ward have their wards "
         "drawn on the City Council District layer (ne/scripts/build_ne_city_wards.py)",
+    # County commission districts, Alabama, 2026-12-03: the same flag, written
+    # through scripts/city_councils.py by al/scripts/build_al_county_commissioners.py,
+    # left the six counties the County Commission District layer started drawing
+    # (al/scripts/build_al_commission_districts.py) and stays on the other 50
+    # whose commissioners are elected by district.
+    "al/data/app/al-county-commissioners.json:wardsDrawn": (
+        50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
+            "County Commission District layer (al/scripts/build_al_commission_districts.py); "
+            "50 counties still carry the flag"),
+    # Utah, 2026-12-03: the flag left both counties whose members are partly
+    # elected by district, Salt Lake and Grand, when the County Commission
+    # District layer started drawing them (ut/scripts/build_ut_commission_districts.py).
+    "ut/data/app/ut-county-commissioners.json:wardsDrawn":
+        "2026-12-03 -- Salt Lake County's and Grand County's districts, the only Utah "
+        "counties whose pages say a district's voters elect a member, are drawn on the "
+        "County Commission District layer (ut/scripts/build_ut_commission_districts.py)",
+    # Colorado county commissioners, 2026-12-03: `byUnknown` marks a seat whose
+    # county's page does not say who elects it. The Secretary of State's audit
+    # files of the 3 November 2026 general measured that El Paso's and
+    # Arapahoe's district seats and Weld's three are elected by their own
+    # districts' voters (co/scripts/build_co_county_commissioners.py, EL PASO,
+    # ARAPAHOE AND WELD ELECT BY DISTRICT), so those seats say `byWard` instead.
+    "co/data/app/co-county-commissioners.json:08041:byUnknown":
+        "2026-12-03 -- El Paso's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08005:byUnknown":
+        "2026-12-03 -- Arapahoe's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08123:byUnknown":
+        "2026-12-03 -- Weld's three district seats are measured as elected by "
+        "district (the Secretary of State's 2026 audit files)",
 }
+
+# The same flag left the 33 counties whose page does not say how their
+# commissioners are elected and whose 2026 commissioner race the same audit
+# files show on every ballot card the county's race for sheriff was on, so
+# their seats say the whole county elects them (San Juan, with no 2026 race,
+# keeps it).
+ACCEPTED_DROPS.update({
+    "co/data/app/co-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-03 -- measured as elected by the whole county (the Secretary of "
+        "State's 2026 audit files)"
+    for geoid in (
+        "08001", "08003", "08009", "08011", "08017", "08019", "08021",
+        "08023", "08025", "08027", "08035", "08039", "08043", "08045",
+        "08051", "08055", "08057", "08061", "08073", "08075", "08079",
+        "08089", "08091", "08099", "08101", "08103", "08105", "08107",
+        "08109", "08115", "08117", "08121", "08125")
+})
 
 
 def records_in(payload):

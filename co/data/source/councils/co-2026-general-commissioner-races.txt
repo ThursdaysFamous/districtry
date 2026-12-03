@@ -1,0 +1,72 @@
+Read 2026-12-03 with the districtry token (robots.txt first) from the Colorado Secretary of State's risk-limiting audit files for the 3 November 2026 general election:
+  https://www.coloradosos.gov/pubs/elections/RLA/2026/general/files/tabulateCountyPlurality.csv (votes per choice per county)
+  https://www.coloradosos.gov/pubs/elections/RLA/2026/general/files/round1/contest.csv (ballot_card_count, contest_ballot_card_count)
+Every county commissioner contest, its total votes, the county's U.S. Senate total votes, the share, and the share of the county's ballot cards that carried the contest (counties with two-card ballots show about 0.5 for a countywide contest). The last column divides the ballot cards that carried the contest by the ballot cards that carried the county's race for sheriff, which every voter in the county had: 1.000 means every ballot in the county carried the commissioner race.
+county | contest | votes | senate votes | votes share | ballot card share | cards / sheriff cards
+Adams | Adams County Commissioner - District 3 | 139853 | 198365 | 0.71 | 0.48 | 1.000
+Adams | Adams County Commissioner - District 4 | 190945 | 198365 | 0.96 | 0.48 | 1.000
+Alamosa | Alamosa County Commissioner - District 2 | 6086 | 6145 | 0.99 | 1.00 | 1.000
+Arapahoe | Arapahoe County Commissioner - District 2 | 62128 | 269322 | 0.23 | 0.12 | 0.239
+Arapahoe | Arapahoe County Commissioner - District 4 | 44143 | 269322 | 0.16 | 0.09 | 0.169
+Archuleta | Archuleta County Commissioner - District 3 | 4778 | 7560 | 0.63 | 0.98 | 1.000
+Baca | Baca County Commissioner - District 2 | 1377 | 1589 | 0.87 | 1.00 | 1.000
+Bent | Bent County Commissioner - District 2 | 1189 | 1664 | 0.71 | 1.00 | 1.000
+Boulder | Boulder County Commissioner - District 3 | 117805 | 173565 | 0.68 | 0.50 | 1.000
+Chaffee | Chaffee County Commissioner - District 3 | 12833 | 13005 | 0.99 | 1.00 | 1.000
+Cheyenne | Cheyenne County Commissioner - District 2 | 865 | 871 | 0.99 | 1.00 | 1.000
+Clear Creek | Clear Creek County Commissioner - District 1 | 4767 | 5116 | 0.93 | 0.99 | 1.000
+Conejos | Conejos County Commissioner District 2 | 3486 | 3495 | 1.00 | 1.00 | 1.000
+Costilla | Costilla County Commissioner District 2 | 1543 | 1881 | 0.82 | 0.75 | 1.000
+Crowley | Crowley County Commissioner - District 1 | 1038 | 1334 | 0.78 | 1.00 | 1.000
+Custer | Custer County Board of County Commissioners - District 1 | 2074 | 3198 | 0.65 | 0.96 | 1.000
+Delta | Delta County Commissioner - District 1 | 16121 | 16317 | 0.99 | 0.74 | 1.000
+Dolores | Dolores County Commissioner District 1 | 1208 | 1243 | 0.97 | 1.00 | 1.000
+Douglas | Douglas County Commissioner - District 1 | 200712 | 207527 | 0.97 | 0.96 | 1.000
+Eagle | Eagle County Commissioner - District 3 | 22800 | 23608 | 0.97 | 0.50 | 1.000
+El Paso | El Paso County Commissioner - District 1 | 74754 | 316495 | 0.24 | 0.24 | 0.243
+El Paso | El Paso County Commissioner - District 5 | 46514 | 316495 | 0.15 | 0.15 | 0.150
+Elbert | Elbert County Commissioner - District 2 | 15605 | 17361 | 0.90 | 1.00 | 1.000
+Fremont | Fremont County Board of County Commissioners - District 2 | 14797 | 20251 | 0.73 | 0.98 | 1.000
+Garfield | Garfield County Commissioner - District 1 | 25214 | 25563 | 0.99 | 0.50 | 1.000
+Gilpin | Gilpin County Commissioner - District 2 | 3398 | 3433 | 0.99 | 0.89 | 1.000
+Grand | Grand County Commissioner - District 3 | 8443 | 8826 | 0.96 | 0.79 | 1.000
+Gunnison | Gunnison County Commissioner District 3 | 6457 | 9463 | 0.68 | 1.00 | 1.000
+Hinsdale | Hinsdale County Commissioner District 2 | 298 | 500 | 0.60 | 1.00 | 1.000
+Huerfano | Huerfano County Commissioner - District 3 | 2440 | 3765 | 0.65 | 1.00 | 1.000
+Jackson | Jackson County Commissioner 1 | 518 | 646 | 0.80 | 1.00 | 1.000
+Jefferson | Jefferson County Commissioner - District 3 | 298217 | 310437 | 0.96 | 0.50 | 1.000
+Kiowa | Kiowa County Commissioner - District 2 | 523 | 702 | 0.75 | 1.00 | 1.000
+Kit Carson | Kit Carson County Commissioner - District 2 | 2461 | 2962 | 0.83 | 1.00 | 1.000
+La Plata | La Plata County Commissioner District 1 | 20145 | 30163 | 0.67 | 1.00 | 1.000
+Lake | Lake County Commissioner District 1 | 3324 | 3363 | 0.99 | 1.00 | 1.000
+Larimer | Larimer County Commissioner - District 1 | 188873 | 194425 | 0.97 | 0.50 | 1.000
+Las Animas | Las Animas County Commissioner District 3 | 6511 | 6578 | 0.99 | 1.00 | 1.000
+Lincoln | Lincoln County Commissioner - District 1 | 1609 | 1973 | 0.82 | 0.99 | 1.000
+Logan | Logan County Commissioner - District 3 | 6492 | 7864 | 0.83 | 1.00 | 1.000
+Mesa | Mesa County Commissioner - District 2 | 52745 | 76460 | 0.69 | 1.00 | 1.000
+Mineral | Mineral County Commissioner - District 1 | 512 | 645 | 0.79 | 1.00 | 1.000
+Moffat | Moffat County Commissioner District 3 | 4248 | 5331 | 0.80 | 1.00 | 1.000
+Montezuma | Montezuma County Commissioner District 1 | 12515 | 12634 | 0.99 | 1.00 | 1.000
+Montrose | Montrose County Commissioner - District 2 | 14623 | 21377 | 0.68 | 1.00 | 1.000
+Montrose | Montrose County Commissioner - District 3 | 14246 | 21377 | 0.67 | 1.00 | 1.000
+Morgan | Morgan County Commissioner District 2 | 7790 | 10292 | 0.76 | 0.50 | 1.000
+Otero | Otero County Commissioner District 2 | 5477 | 7124 | 0.77 | 1.00 | 1.000
+Ouray | Ouray County Commissioner - District 2 | 2251 | 3581 | 0.63 | 1.00 | 1.000
+Park | Park County Commissioner District 3 | 9602 | 9795 | 0.98 | 1.00 | 1.000
+Phillips | Phillips County Commissioner - District 1 | 1874 | 1931 | 0.97 | 1.00 | 1.000
+Pitkin | Pitkin County Commissioner - District 1 | 8472 | 9210 | 0.92 | 0.50 | 1.000
+Pitkin | Pitkin County Commissioner - District 2 | 8265 | 9210 | 0.90 | 0.50 | 1.000
+Prowers | Prowers County Commissioner - District 2 | 2956 | 4009 | 0.74 | 1.00 | 1.000
+Pueblo | Pueblo County Commissioner - District 3 | 67738 | 68698 | 0.99 | 0.50 | 1.000
+Rio Blanco | Rio Blanco County Commissioner District 1 | 2466 | 2954 | 0.83 | 1.00 | 1.000
+Rio Grande | Rio Grande County Commissioner District 2 | 3537 | 4883 | 0.72 | 1.00 | 1.000
+Routt | Routt County Commissioner - District 3 | 9192 | 13838 | 0.66 | 0.98 | 1.000
+Saguache | Saguache County Commissioner District 3 | 2793 | 2809 | 0.99 | 1.00 | 1.000
+San Miguel | San Miguel County Commissioner-District 2 | 3968 | 4126 | 0.96 | 1.00 | 1.000
+Sedgwick | Sedgwick County Commissioner - District 1 | 957 | 1078 | 0.89 | 1.00 | 1.000
+Summit | Summit County Commissioner - District 1 | 14223 | 14683 | 0.97 | 1.00 | 1.000
+Teller | Teller County Commissioner District 2 | 13581 | 13797 | 0.98 | 0.97 | 1.000
+Washington | Washington County Commissioner - District 1 | 1917 | 2276 | 0.84 | 0.95 | 1.000
+Weld | Weld County Commissioner - At-Large | 140708 | 149888 | 0.94 | 1.00 | 1.000
+Weld | Weld County Commissioner - District 2 | 37200 | 149888 | 0.25 | 0.40 | 0.401
+Yuma | Yuma County Commissioner - District 1 | 2864 | 3754 | 0.76 | 1.00 | 1.000

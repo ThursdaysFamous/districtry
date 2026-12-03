@@ -192,6 +192,18 @@ PROVENANCE = [
         "source_url": "https://www.maine.gov/sos/elections-voting/election-results-data/election-results-2024",
         "note": "Every county's board of county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's county commissioner tabulations (one spreadsheet per election, linked from each year's results page), with the 2026 tabulation marking the seats that change on 1 January 2027 and four appointees named from the Governor's notices of appointment or the county's own page, read by me/scripts/build_me_county_commissioners.py (row in me/WATCH.md for January 2027 and after each general election).",
     },
+    {
+        "layer": "county-commissioner",
+        "app_file": "me-commission-districts.json",
+        "source_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineVotingDistricts2021CountyCommissioners/FeatureServer/0",
+        "note": "The county commissioner districts set in 2021 after the 2020 census, 58 districts in all 16 counties, from the layer the Maine Office of GIS publishes for the Secretary of State, pre-built by me/scripts/build_me_commission_districts.py through scripts/published_district_layers.py, whose build checks every town the Secretary of State's tabulations place in a district against the map by population and whose --watch compares both layers' fingerprints recorded at the build (quarterly row in me/WATCH.md). Franklin County's three 2021 districts are not drawn from it (next row).",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "me-commission-districts.json",
+        "source_url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Voting_Districts_2024_County_Commissioners_Update/FeatureServer/19",
+        "note": "Franklin County's five commissioner districts in effect from 5 November 2024, from the same publisher's 2024 update layer, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Maine's envelope, as index.html writes it for the ZIP layer

@@ -14,7 +14,7 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places, naming the mayor and council of the 24 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts and wards of fourteen of those cities), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 442 precincts in 11 of the 67 counties).
+or the Legislature's own data: **County** (`county`, all 67, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (7 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Alabama Senate** and **Alabama House** (35 and 105 districts, TIGERweb's 2026 state legislative districts joined to the Legislature's own member data), **County Commission District** (`county-commissioner`, 28 districts in the six counties whose maps were found and pass the 2020 census check), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 465 incorporated places, naming the mayor and council of the 24 cities of 25,000 people or more from each city's own pages), **City Council District** (`city-ward`, the council districts and wards of fourteen of those cities), **School District** (141) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 442 precincts in 11 of the 67 counties).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting
 Precinct, which draws 11 of the 67, so
@@ -64,10 +64,24 @@ Adam's Chrome), and from the Secretary of State's precinct results, kept as text
 `data/source/councils/al-results-<year>-general.txt`, in the 24 counties with no readable page and
 for every seat a 3 November 2026 race replaced. `scripts/build_al_county_commissioners.py` proves
 every name against its source on every build; its docstring says which counties and why. Who elects
-each seat was measured from the results (no district is drawn: gap `al-commission-district-maps`);
+each seat was measured from the results (six counties' districts are drawn, below; the other 50 by-district counties are gap `al-commission-district-maps`);
 in 13 counties the probate judge chairs. **Alabama's commissioners take office on the second
 Wednesday after the general election** (11 November 2026), so the card never says January. The
 other county officers, such as the sheriff, are not named (gap `al-county-officials`).
+
+**THE COUNTY COMMISSION DISTRICT LAYER DRAWS SIX COUNTIES** (`county-commissioner`, since
+2026-12-03): Jefferson, Mobile, Madison, Lee and Elmore from each county office's own published layer,
+and Dale from the copy published by Keet Consulting Services, the firm that keeps its voter address
+files (no county office publishes one; Adam's 2026-11-29 rule on contractor copies, and the card names
+the firm). Built by `al/scripts/build_al_commission_districts.py` through `scripts/city_ward_maps.py`
+with the county outlines in place of city outlines (Douglas-Peucker at 4 m), cache-first as
+`al-commission-districts.json` (28 districts). **EVERY BUILD RUNS A CENSUS CHECK**: each populated
+2020 census block is placed in its district, and a county whose largest and smallest districts differ
+by more than 10% of the even share is refused, because a map that old is not the one in force
+(Shelby's 2012 layer, 28%; Keet's Russell and Houston copies, 64% and 16%). The card is the engine's
+`registerCityWardLayer` given the County card's roster; it hides in the 61 counties not drawn, and
+in the other 50 that elect by district the County card says the district is not drawn. The builder's
+docstring lists every map found and not drawn, and why. The quarterly re-read is a row in `WATCH.md`.
 
 **THE 24 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**:
 Huntsville, Birmingham, Montgomery, Mobile, Tuscaloosa, Hoover, Auburn, Dothan, Decatur, Madison,
@@ -193,7 +207,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Alabama (`alabama`) — https://districtry.com/al/
 - Geocoders: address Photon (Alabama-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alabama-bounded, serial >=1s queue)
 - Ground truth: 32.37771,-86.30091 (Alabama State Capitol, 600 Dexter Avenue, Montgomery, Montgomery County) → county Montgomery County; us-house 2; al-senate 26; al-house 77; al-judicial-circuit 15th Judicial Circuit. Negative point 29.95000,-88.00000 (The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
+- Layers: 16 registered (political 7, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.AlabamaExplorer`.
 - Scheduled workflows: `update-al-congress-roster.yml` (Mon 22:43 UTC); `update-al-legislature-roster.yml` (Tue 22:43 UTC); `al-validate-sources.yml` (1st of month 23:31 UTC).
 - Source registry: `al/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

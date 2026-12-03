@@ -277,6 +277,24 @@ PROVENANCE = [
         "note": "The district judges of each district (and Denver's juvenile and probate judges), read from the Judges and Staff page of each county's court by scripts/build_state_courts.py --fetch co. The monthly re-read is a row in co/WATCH.md.",
     },
     {
+        "layer": "county-commissioner",
+        "app_file": "co-commission-districts.json",
+        "source_url": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/12",
+        "note": "El Paso County's 5 commissioner districts from the county's Commissioner Districts Web Map on ArcGIS Online, one layer per district (12 to 16; this row names the first), pre-built by co/scripts/build_co_commission_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from co/data/source/co-county-commission-seats.json and stops a county whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in co/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from co-county-commissioners.json.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "co-commission-districts.json",
+        "source_url": "https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/County_Commissioners/FeatureServer/5",
+        "note": "Arapahoe County's 5 commissioner districts from Arapahoe County Online GIS's layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "co-commission-districts.json",
+        "source_url": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Commissioner_Districts_open_data/FeatureServer/0",
+        "note": "Weld County's 3 commissioner districts, in effect since 19 January 2022, from Weld County Government's open data layer on ArcGIS Online, pre-built by the same builder into the same file.",
+    },
+    {
         "layer": "city-ward",
         "app_file": "co-city-wards.json",
         "source_url": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3",

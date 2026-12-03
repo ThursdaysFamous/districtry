@@ -175,7 +175,7 @@ prose.
 | wv | 0 | 13 |
 | ga | 0 | 16 |
 | pa | 0 | 12 |
-| nv | 0 | 15 |
+| nv | 0 | 16 |
 | az | 0 | 16 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
@@ -184,19 +184,19 @@ prose.
 | oh | 0 | 12 |
 | wa | 0 | 15 |
 | ma | 0 | 13 |
-| co | 0 | 15 |
+| co | 0 | 16 |
 | md | 0 | 14 |
-| al | 0 | 15 |
+| al | 0 | 16 |
 | or | 0 | 16 |
 | ct | 0 | 13 |
-| ut | 0 | 15 |
+| ut | 0 | 16 |
 | ks | 0 | 14 |
 | nm | 0 | 18 |
 | ne | 0 | 13 |
 | id | 0 | 15 |
 | hi | 0 | 10 |
-| me | 0 | 15 |
-| mt | 0 | 18 |
+| me | 0 | 16 |
+| mt | 0 | 19 |
 | ri | 0 | 13 |
 | de | 0 | 11 |
 | sd | 0 | 14 |
@@ -523,7 +523,7 @@ measured until the next run describes it.
 | wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
 | pa | 41 | 16 | 0 |
-| nv | 24 | 19 | 0 |
+| nv | 25 | 20 | 0 |
 | az | 28 | 16 | 0 |
 | nj | 17 | 10 | 0 |
 | nh | 19 | 11 | 0 |
@@ -532,19 +532,19 @@ measured until the next run describes it.
 | oh | 18 | 14 | 0 |
 | wa | 26 | 17 | 0 |
 | ma | 18 | 12 | 0 |
-| co | 56 | 18 | 0 |
+| co | 59 | 19 | 0 |
 | md | 25 | 16 | 0 |
-| al | 43 | 19 | 0 |
+| al | 49 | 20 | 0 |
 | or | 36 | 16 | 0 |
 | ct | 18 | 12 | 0 |
-| ut | 36 | 19 | 0 |
+| ut | 38 | 20 | 0 |
 | ks | 25 | 17 | 0 |
 | nm | 33 | 24 | 0 |
 | ne | 21 | 15 | 0 |
 | id | 22 | 18 | 0 |
 | hi | 15 | 11 | 0 |
-| me | 25 | 16 | 0 |
-| mt | 27 | 20 | 0 |
+| me | 27 | 17 | 0 |
+| mt | 28 | 21 | 0 |
 | ri | 18 | 12 | 0 |
 | de | 16 | 11 | 0 |
 | sd | 20 | 17 | 0 |
@@ -552,9 +552,9 @@ measured until the next run describes it.
 | ak | 18 | 16 | 0 |
 | vt | 21 | 15 | 0 |
 | wy | 31 | 18 | 0 |
-| **total** | **1612** | **1661** | **12** |
+| **total** | **1627** | **1667** | **12** |
 
-**366 distinct source hosts** across the six manifests. Each instance's
+**368 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

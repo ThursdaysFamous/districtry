@@ -641,9 +641,9 @@ INSTANCES = [
     # seats held by appointees whom the Governor's notice or the county's own
     # page names; the seats on the 3 November 2026 ballot are marked as
     # changing on 1 January 2027 (Adam's "names now" of 2026-11-30). Each
-    # commissioner is elected by one district, which the app does not draw,
-    # so every page opens the County layer and lists the towns each district
-    # tabulated.
+    # commissioner is elected by one district, which the County Commissioner
+    # District layer draws in every county (since 2026-12-02), so every page
+    # opens that layer and lists the towns each district tabulated.
     dict(tag="me", state="Maine", concept="county-commissioner",
          index_page="county-commissioner.html",
          heading="%(county)s County Board of County Commissioners",
@@ -653,7 +653,6 @@ INSTANCES = [
          all_label="All Maine boards of county commissioners",
          app_name="districtry Maine", app_url="https://districtry.com/me/",
          district_word="", member_word="Commissioner",
-         cta_layers="county",
          adapters=("me_commissioners",),
          index_provenance="each name the winner of that seat's most recent "
                           "general election in the Maine Secretary of State's "
@@ -5269,7 +5268,8 @@ def me_commissioners(inst):
             nameless.add(name)
             continue
         changing = list(rec.get("ballot2026") or [])
-        closing = ["Each commissioner is elected by the voters of one district. "
+        closing = ["Each commissioner is elected by the voters of one district, "
+                   "which the map's County Commissioner District layer draws. "
                    "The towns the Secretary of State counted in each district's "
                    "latest election are below; where a town is split between "
                    "districts, the county can say which one an address is in."]
@@ -5298,8 +5298,9 @@ def me_commissioners(inst):
                      "source_file": path,
                      "lede": esc(ME_LEDE), "standfirst": ME_STANDFIRST,
                      "desc": ME_DESC, "disclaimer": ME_DISCLAIMER,
-                     "cta_note": ("Opens the map with the county layer on, whose "
-                                  "card lists this board from the same records."),
+                     "cta_note": ("Opens the map with the county and county "
+                                  "commissioner district layers on. The district's "
+                                  "card names its commissioner from the same records."),
                      "source_html": source_html, "closing": closing}
     note = ("%d of Maine's 16 counties, every seat named from the state's "
             "election results or a government source naming its appointee" % len(out))
@@ -5383,9 +5384,8 @@ def mt_commissioners(inst):
             continue
         size = MT_NUMBER.get(len(seats), str(len(seats)))
         if rec.get("elected") == "byDistrict":
-            closing = ["Each commissioner is elected by the voters of one district. "
-                       "This site has no map of the districts; the county's "
-                       "election office can say which district an address is in."]
+            closing = ["Each commissioner is elected by the voters of one district, "
+                       "which the map's County Commissioner District layer draws."]
         elif rec.get("districts"):
             closing = ["A commissioner must live in the district the seat is named "
                        "for, but every commissioner is elected by the whole county, "
@@ -5439,6 +5439,13 @@ def mt_commissioners(inst):
                  "cta_note": ("Opens the map with the county layer on, whose "
                               "card lists this board from the same records."),
                  "source_html": source_html, "closing": closing}
+        if rec.get("elected") == "byDistrict":
+            # the six counties the County Commissioner District layer draws
+            # (mt/scripts/build_mt_commission_districts.py DRAWN)
+            entry["cta_layers"] = "county-commissioner,county"
+            entry["cta_note"] = ("Opens the map with the county and county commissioner "
+                                 "district layers on. The district's card names its "
+                                 "commissioner from the same records.")
         if rec.get("body") == "County Commissioners":
             # Anaconda-Deer Lodge, a consolidated city and county, by its own name
             entry["heading"] = "Anaconda-%s County Commissioners" % name
@@ -5720,6 +5727,16 @@ def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note
                      "cta_note": ("Opens the map with the county layer on, whose card "
                                   "lists this board from the same file."),
                      "source_html": source_html, "closing": [c for c in closing if c]}
+        if rec.get("wardsDrawn") is not False and any(s.get("byWard") for s in seats):
+            # a county the County Commission District layer draws (Alabama's
+            # and Colorado's, <tag>/scripts/build_<tag>_commission_districts.py);
+            # an undrawn one carries `wardsDrawn: false` and the sentence above
+            out[name]["closing"].append("The map's County Commission District layer "
+                                        "draws the commission districts.")
+            out[name]["cta_layers"] = "county-commissioner,county"
+            out[name]["cta_note"] = ("Opens the map with the county and county commission "
+                                     "district layers on. The district's card names its "
+                                     "commissioner from the same file.")
         if titles:
             out[name]["page_title"] = "%s County %s" % (
                 name, "Council" if "Council" in body else "Commissioners")

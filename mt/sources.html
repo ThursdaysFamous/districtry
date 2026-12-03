@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">18 layers — 6 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">19 layers — 7 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">mt-house-members.json, rebuilt weekly by CI from Open States' export of current legislators, compiled from the Legislature's own pages, for the reason the Senate roster gives: each representative's name, party, e-mail address at legmt.gov and page on the Legislature's site, and nothing at any other domain.</td>
                 <td data-label="Where it applies">Montana — statewide, all 100 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commissioner District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The county commissioner district covering the point in Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt or Rosebud County, and the commissioner its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/AdministrativeBoundaries/MontanaCountyCommissionerDistricts_shp.zip" target="_blank" rel="noopener">Montana State Library, Montana County Commissioner Districts (shapefile, metadata published 2026-05-06), 177 districts in 55 counties, read 2026-12-03; the 20 districts of the six counties elected by district are drawn. Pre-built by mt/scripts/build_mt_commission_districts.py and shipped with the app. The same districts on the State Library's map service on gisservice.mt.gov are not read: its robots.txt disallows /arcgis/. Terms: for informational purposes only (a disclaimer, no copying ban, no credit condition).</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">mt-county-commissioners.json: every county's board of county commissioners, each member the winner of the seat's most recent general election, from the Secretary of State's results (mt/scripts/build_mt_county_commissioners.py). Matched to a district by county and number; the build checks the map against every district race on the 2024 and 2026 ballots in these counties, precinct by precinct (16 races, 167 precinct readings, measured 2026-12-03).</td>
+                <td data-label="Where it applies">Montana: 20 districts in Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt and Rosebud counties.</td>
               </tr>
               <tr id="layer-city-ward">
                 <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
@@ -1590,6 +1601,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Montana — statewide, all 100 districts"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/mt/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commissioner District",
+      "description": "The county commissioner district covering the point in Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt or Rosebud County, and the commissioner its voters elect. mt-county-commissioners.json: every county's board of county commissioners, each member the winner of the seat's most recent general election, from the Secretary of State's results (mt/scripts/build_mt_county_commissioners.py). Matched to a district by county and number; the build checks the map against every district race on the 2024 and 2026 ballots in these counties, precinct by precinct (16 races, 167 precinct readings, measured 2026-12-03).",
+      "url": "https://districtry.com/mt/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/mt/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Montana State Library, Montana County Commissioner Districts (shapefile, metadata published 2026-05-06), 177 districts in 55 counties, read 2026-12-03; the 20 districts of the six counties elected by district are drawn. Pre-built by mt/scripts/build_mt_commission_districts.py and shipped with the app. The same districts on the State Library's map service on gisservice.mt.gov are not read: its robots.txt disallows /arcgis/. Terms: for informational purposes only (a disclaimer, no copying ban, no credit condition).",
+          "url": "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/AdministrativeBoundaries/MontanaCountyCommissionerDistricts_shp.zip"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Montana: 20 districts in Big Horn, Blaine, Anaconda-Deer Lodge, Madison, Roosevelt and Rosebud counties"
       }
     },
     {

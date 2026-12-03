@@ -62,6 +62,7 @@
         "al-senate",
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",
@@ -216,6 +217,7 @@
         "co-judicial-district",
         "co-senate",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",
@@ -770,6 +772,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "fire-station",
         "me-house",
         "me-senate",
@@ -960,6 +963,7 @@
         "city-ward",
         "conservation-district",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "mt-house",
@@ -1201,6 +1205,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",
@@ -1612,6 +1617,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",

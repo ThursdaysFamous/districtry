@@ -40,7 +40,10 @@ Bureau publishes it, read on 2026-11-30 with the districtry token):
     voters, which Washoe's page also says. Clark's page says only "elected
     from geographic districts", the words Lyon's page uses for seats it then
     says the whole county elects, so Clark's card cites the statute alone.
-    Neither district map is drawn (gap nv-commission-district-maps).
+    Clark's districts are drawn from the county's own map
+    (nv/scripts/build_nv_commission_districts.py, held to these seats by
+    `wards_file`); Washoe's map is licensed for internal use only, so it is
+    not drawn (gap nv-commission-district-maps).
   * Douglas, Lyon and Storey: the county's page says every commissioner is
     elected by the whole county and lives in the district the seat is for.
     Eureka's says its members are elected at large.
@@ -94,6 +97,7 @@ SPEC = cc.Spec(
     user_agent="districtry/1.0 (+https://districtry.com/nv/)",
     seats_file="nv-county-commission-seats.json",
     out_file="nv-county-commissioners.json",
+    wards_file="nv-commission-districts.json",
     seats=SEATS,
     units=COUNTIES,
     unknown_by=True,
@@ -101,8 +105,9 @@ SPEC = cc.Spec(
     # these floors are about two thirds of each.
     min_emails=23,
     min_phones=25,
+    # Clark's districts are drawn (nv/scripts/build_nv_commission_districts.py);
+    # Washoe's map is licensed for internal use only
     undrawn={
-        "32003": "Clark County's commission districts are not drawn (gap nv-commission-district-maps)",
         "32031": "Washoe County's commission districts are not drawn (gap nv-commission-district-maps)",
     },
     excerpts={

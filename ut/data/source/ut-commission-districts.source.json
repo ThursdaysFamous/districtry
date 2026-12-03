@@ -1,0 +1,47 @@
+{
+ "districts_per_geoid": {
+  "49019": 5,
+  "49035": 6
+ },
+ "fetched": "2026-12-03",
+ "fingerprint": {
+  "districts": 11,
+  "sha256": "010cd8234a2473ef3b48a77cb0b36527a53d5e2f465c32a83031b12ed2397739"
+ },
+ "places_layer": "ut/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "6ea05fee2b663f947f60782f3fdfe0b968e4a720c1c9eab11bf24aa002c42965",
+ "sources": {
+  "49019": {
+   "city": "Grand County",
+   "covers_place_pct": 100.0,
+   "field": "districtr",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "e6929b7468d28e9fa3d11fcde9f0c47de3f405686179897ef635cb565a00d61b"
+   },
+   "item": "1f53dae3600645598d471d48d5c3f56d",
+   "layer": "https://services.arcgis.com/0E4njVXbuDRKPlUN/arcgis/rest/services/District_Modified_Dissolved/FeatureServer/0",
+   "layer_edited": "2021-12-14T16:51:19Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "49035": {
+   "city": "Salt Lake County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "59e86897a3b9ad197af1e22083468db1c7a8b6f37851fd189ea45692f4cf5c38"
+   },
+   "item": "f34b0e5ffb4c4a0889128eeef125ff46",
+   "layer": "https://services1.arcgis.com/DJP723NX3ukQ2LtF/ArcGIS/rest/services/Clerk_County_Council_Boundaries_2022to2032/FeatureServer/0",
+   "layer_edited": "2023-11-20T15:23:43Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  }
+ }
+}

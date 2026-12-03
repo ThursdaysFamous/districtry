@@ -4674,20 +4674,20 @@ function initAlabamaExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "al-senate": "als", "al-judicial-circuit": "alj",
-    "county": "co", "al-house": "alh", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "county": "co", "al-house": "alh", "school-district-unified": "su",
+    "county-commissioner": "cm", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["al-senate"],
     "state-house": ["al-house"], "trial-court-district": ["al-judicial-circuit"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
@@ -4709,7 +4709,8 @@ function initAlabamaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "al-senate-districts.json", "al-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "al-judicial-districts.json", "al-city-wards.json", "al-precincts.json" ];
+    "tribal-areas.json", "al-judicial-districts.json", "al-city-wards.json",
+    "al-commission-districts.json", "al-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11613,7 @@ function initAlabamaExplorer() {
     "county",            // 67 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "al-house",          // 105 House districts, each electing one representative
     "school-district-unified", // 141 school districts, drawn from a tile archive mirrored from TIGERweb
+    "county-commissioner", // 28 county commission districts in the six counties whose district maps were found and pass the 2020 census check (Jefferson, Mobile, Madison, Lee, Elmore, Dale), each pre-built from a map published for the county: 501 km2 mean area (median 313, smallest 81 in Elmore, largest 2,043 in Mobile), measured 2026-12-03 on the drawn file, smaller on average than a school district (141 over the state) and larger than a census county division (about 336 km2 of land).
     "zip-code",          // 658 ZIP Code Tabulation Areas that reach into Alabama (953 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 390 census county divisions, about 336 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "municipality",      // 465 incorporated cities and towns, drawn from a tile archive mirrored from TIGERweb
@@ -17188,6 +17190,57 @@ function initAlabamaExplorer() {
     }
   });
 
+  /* ---------- 1b. County Commission District ----------
+   * The districts county commissioners are elected from, in the six counties
+   * whose maps this app has read and checked: Jefferson, Mobile, Madison,
+   * Lee, Elmore and Dale. No state office publishes Alabama's commission
+   * districts, so each is read from a map published for its county (Dale's
+   * from the copy its voter-file contractor publishes, since no county office
+   * publishes one), pre-built by al/scripts/build_al_commission_districts.py
+   * through scripts/city_ward_maps.py, which holds each map to the Census
+   * outline of its county and to the 2020 census (each county's districts
+   * hold nearly equal numbers of people, as a current map does), so a click
+   * is answered in the browser and no point is sent anywhere.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/al-county-commissioners.json, the same loader): the
+   * commissioner the district's voters elect, the seats the whole county
+   * elects, and whose map the line is drawn from. The layer hides in the
+   * other 61 counties (coverage); in the 50 of them with seats elected by
+   * district, the County card says the districts are not drawn here.
+   * ---------- */
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), alCommissions.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Commission District",
+    councils: alCommissions,
+    file: "data/app/al-commission-districts.json",
+    coverage: inDrawnCommissionCounty,
+    cardName: "County card",
+    clerk: "the county's board of registrars",
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No commission district is drawn at this point. The County card names " +
+      "the county's commissioners.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+  });
+
   /* ---------- 2. U.S. House — boundary + roster join ----------
    * Pre-built TIGERweb Legislative geometry (data/app/congress-districts.json,
    * this state's 7 districts) joined by district number to a same-origin
@@ -19984,6 +20037,9 @@ function initAlabamaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "al-senate", "al-house", "al-judicial-circuit",
+    // the county commission district follows the legislature and the courts,
+    // as Montana's does
+    "county-commissioner",
     "school-district-unified",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
@@ -20512,11 +20568,12 @@ function initAlabamaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

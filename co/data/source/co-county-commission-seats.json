@@ -4,14 +4,14 @@
       "name": "Adams County",
       "census": "Adams County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its two commissioner races on the 3 November 2026 ballot were on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Julie Duran Mullica",
           "phone": "720.523.6865",
@@ -19,7 +19,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Kathy Henson",
           "phone": "720.523.6866",
@@ -27,7 +27,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Emma Pinter",
           "phone": "720.523.6867",
@@ -35,14 +35,14 @@
         },
         {
           "seat": "District 4",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Steve O'Dorisio",
           "email": "sodorisio@adamscountyco.gov"
         },
         {
           "seat": "District 5",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lynn Baca",
           "email": "lbaca@adamscountyco.gov"
@@ -61,14 +61,14 @@
       "name": "Alamosa County",
       "census": "Alamosa County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://alamosacounty.org/195/Board-of-County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lori Laske",
           "phone": "office 719-587-5174",
@@ -76,7 +76,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Arlan Van Ry",
           "phone": "office 719-587-5172",
@@ -84,7 +84,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Vern Heersink",
           "phone": "office 719-587-5173",
@@ -97,43 +97,49 @@
       "name": "Arapahoe County",
       "census": "Arapahoe County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Each district's own voters elect its commissioner: the races for Districts 2 and 4 on the 3 November 2026 ballot drew 23% and 16% as many votes as the county's U.S. Senate race, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "1",
           "from": "page",
           "name": "Carrie Warren-Gully"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "2",
           "from": "page",
           "name": "Jessica Campbell"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "3",
           "from": "page",
           "name": "Jeff Baker"
         },
         {
           "seat": "District 4",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "4",
           "from": "page",
           "name": "Leslie Summey"
         },
         {
           "seat": "District 5",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "5",
           "from": "page",
           "name": "Rhonda Fields"
         }
       ],
-      "member": "Commissioner"
+      "member": "Commissioner",
+      "wardWord": "District"
     },
     "08007": {
       "name": "Archuleta County",
@@ -169,14 +175,14 @@
       "name": "Baca County",
       "census": "Baca County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.bacacountyco.gov/government/county-commissioners/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Race Chenoweth",
           "phone": "719-342-3003",
@@ -184,7 +190,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Shiloh Freed",
           "phone": "719-563-1129",
@@ -192,7 +198,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Troy Bishop",
           "phone": "719-353-1789",
@@ -208,26 +214,26 @@
       "name": "Bent County",
       "census": "Bent County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://bentcounty.colorado.gov/government/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jennifer Scofield"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Alan Stump"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Phil Hemphill"
         }
@@ -298,26 +304,26 @@
       "name": "Cheyenne County",
       "census": "Cheyenne County",
       "body": "Board of County Commissioners",
-      "how": "The state's directory does not say whether the whole county or each district's own voters elect the county's commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf"
       },
       "seats": [
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "R.J. Jolly"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Rick Pelton"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ronald R. Smith"
         }
@@ -330,14 +336,14 @@
       "name": "Clear Creek County",
       "census": "Clear Creek County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.clearcreekcounty.us/321/Meet-the-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "George Marlin",
           "phone": "(303) 949-0980",
@@ -345,7 +351,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Rebecca Lloyd",
           "phone": "970-968-8429",
@@ -353,7 +359,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jodie Hartman-Ball",
           "phone": "970-968-8428",
@@ -366,28 +372,28 @@
       "name": "Conejos County",
       "census": "Conejos County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://conejoscounty.colorado.gov/contacts"
       },
       "seats": [
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mitchell Jarvies",
           "email": "mitchell@co.conejos.co.us"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Delfino Garcia",
           "email": "dgarcia@co.conejos.co.us"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Joseph Baroz",
           "email": "jbaroz@co.conejos.co.us"
@@ -402,26 +408,26 @@
       "name": "Costilla County",
       "census": "Costilla County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.costillacounty.gov/board-commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Robert Espinoza"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lorraine \"Lorrie\" Quintana"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Steven Romero"
         }
@@ -435,26 +441,26 @@
       "name": "Crowley County",
       "census": "Crowley County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://crowleycounty.colorado.gov/government-offices/administration"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Roy Elliott"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Vicki Powell"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Terry McMillian"
         }
@@ -468,14 +474,14 @@
       "name": "Custer County",
       "census": "Custer County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://custercounty-co.gov/government/board-of-commissioners/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Bill Canda",
           "phone": "719-967-0099",
@@ -483,7 +489,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Paul Vogelsong",
           "phone": "719-371-1699",
@@ -491,7 +497,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lucas Epp",
           "phone": "719-371-9267",
@@ -584,20 +590,20 @@
       "name": "Douglas County",
       "census": "Douglas County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Abe Laydon"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "George Teal",
           "phone": "cell 303-819-5936",
@@ -605,7 +611,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Kevin Van Winkle"
         }
@@ -664,28 +670,28 @@
       "name": "Elbert County",
       "census": "Elbert County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://elbertcounty-co.gov/256/Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mike Buck",
           "email": "mike.buck@elbertcounty-co.gov"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Dallas Schroeder",
           "email": "dallas.schroeder@elbertcounty-co.gov"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Byron McDaniel",
           "email": "byron.mcdaniel@elbertcounty-co.gov"
@@ -697,68 +703,74 @@
       "name": "El Paso County",
       "census": "El Paso County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Each district's own voters elect its commissioner: the races for Districts 1 and 5 on the 3 November 2026 ballot drew 24% and 15% as many votes as the county's U.S. Senate race, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.elpasoco.com/elected-officials/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "1",
           "from": "page",
           "name": "Holly Williams"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "2",
           "from": "page",
           "name": "Carrie Geitner"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "3",
           "from": "page",
           "name": "Bill Wysong"
         },
         {
           "seat": "District 4",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "4",
           "from": "page",
           "name": "Cory Applegate"
         },
         {
           "seat": "District 5",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "5",
           "from": "page",
           "name": "Lauren Nelson"
         }
       ],
-      "member": "Commissioner"
+      "member": "Commissioner",
+      "wardWord": "District"
     },
     "08043": {
       "name": "Fremont County",
       "census": "Fremont County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://fremontcountyco.gov/commissioners/board-county-commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Kevin Grantham"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Debbie Bell"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Dwayne McFall"
         }
@@ -769,26 +781,26 @@
       "name": "Garfield County",
       "census": "Garfield County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.garfieldcountyco.gov/board-commissioners"
       },
       "seats": [
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mike Samson"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tom Jankovsky"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Perry Will"
         }
@@ -868,14 +880,14 @@
       "name": "Gunnison County",
       "census": "Gunnison County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://gunnisoncounty.org/127/County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Liz Smith",
           "phone": "303-250-3954",
@@ -883,7 +895,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jonathan Houck",
           "phone": "970-275-9625",
@@ -891,7 +903,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Laura Puckett Daniels",
           "email": "ldaniels@gunnisoncounty.org"
@@ -945,28 +957,28 @@
       "name": "Huerfano County",
       "census": "Huerfano County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://huerfano.us/board-of-county-commissioners/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mitchell Wardell",
           "email": "mitch@huerfano.us"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jim Chamberlain",
           "email": "jim@huerfano.us"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Karl Sporleder",
           "email": "karl@huerfano.us"
@@ -984,28 +996,28 @@
       "name": "Jackson County",
       "census": "Jackson County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://jacksoncounty.colorado.gov/commissioners"
       },
       "seats": [
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Coby Corkle",
           "email": "ccorkle@jacksoncountyco.gov"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "David \"Ty\" Wattenberg",
           "email": "twattenberg@jacksoncountyco.gov"
         },
         {
           "seat": "Commissioner",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ronald F. Drinkwine",
           "email": "rdrinkwine@jacksoncountyco.gov"
@@ -1050,26 +1062,26 @@
       "name": "Kiowa County",
       "census": "Kiowa County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Michael Lening"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Howard \"Butch\" Robertson"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Donald Oswald"
         }
@@ -1261,14 +1273,14 @@
       "name": "Lincoln County",
       "census": "Lincoln County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://lincolncounty.colorado.gov/county-commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Wayne Ewing",
           "phone": "719-740-2032",
@@ -1276,7 +1288,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Terry Jaques",
           "phone": "719-301-8319",
@@ -1284,7 +1296,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Robert Safranek",
           "phone": "719-740-0615",
@@ -1300,26 +1312,26 @@
       "name": "Logan County",
       "census": "Logan County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.logancountyco.gov/180/Logan-County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mike Brownell"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jim Yahn"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jim Santomaso"
         }
@@ -1366,14 +1378,14 @@
       "name": "Mineral County",
       "census": "Mineral County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.mineralcountycolorado.com/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "R. Scott Lamb",
           "phone": "719-849-3542",
@@ -1381,7 +1393,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Zeke Ward",
           "phone": "719-849-5590",
@@ -1389,7 +1401,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ramona Weber",
           "phone": "719-588-9541"
@@ -1551,14 +1563,14 @@
       "name": "Otero County",
       "census": "Otero County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://oterocounty.colorado.gov/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Rob Oquist",
           "phone": "cell (719) 468-8044",
@@ -1566,7 +1578,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tim Knabenshue",
           "phone": "cell (719) 241-4331",
@@ -1574,7 +1586,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jim Baldwin",
           "phone": "cell (719) 468-1629",
@@ -1590,28 +1602,28 @@
       "name": "Ouray County",
       "census": "Ouray County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://ouraycountyco.gov/122/Board-of-County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lynn Padgett",
           "phone": "cell 970-318-9582"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Michelle Nauer",
           "phone": "cell 970-318-9208"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jake Niece",
           "phone": "cell 970-318-8204"
@@ -1752,14 +1764,14 @@
       "name": "Prowers County",
       "census": "Prowers County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.prowersco.gov/departments/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ty Harmon",
           "phone": "(719) 688-1446",
@@ -1767,7 +1779,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ron Cook",
           "phone": "(719) 688-2681",
@@ -1775,7 +1787,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Roger Stagner",
           "phone": "(719) 691-1704",
@@ -1788,7 +1800,7 @@
       "name": "Pueblo County",
       "census": "Pueblo County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "lucero": "https://county.pueblo.org/board-county-commissioners-office/miles-lucero",
         "mcpheeters": "https://county.pueblo.org/board-county-commissioners-office/paula-mcpheeters",
@@ -1797,19 +1809,19 @@
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "lucero",
           "name": "Miles Lucero"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "mcpheeters",
           "name": "Paula McPheeters"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "swearingen",
           "name": "Zach Swearingen",
           "phone": "719-583-6536"
@@ -1824,14 +1836,14 @@
       "name": "Rio Blanco County",
       "census": "Rio Blanco County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.rbc.us/government/county_commissioners/index.php"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Doug Overton",
           "phone": "(970) 878-9678",
@@ -1839,14 +1851,14 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Jennifer O'Hearon",
           "phone": "(970)878-9437"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Callie Scritchfield",
           "phone": "(970) 878-9433",
@@ -1866,26 +1878,26 @@
       "name": "Rio Grande County",
       "census": "Rio Grande County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://riograndecounty.colorado.gov/elected-officials/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Scott Deacon"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tyler Ratzlaff"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Gene Glover"
         }
@@ -1899,28 +1911,28 @@
       "name": "Routt County",
       "census": "Routt County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://co.routt.co.us/103/County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Angelica Salinas",
           "email": "asalinas@co.routt.co.us"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tim Redmond",
           "email": "tredmond@co.routt.co.us"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Sonja Macys",
           "email": "smacys@co.routt.co.us"
@@ -1938,14 +1950,14 @@
       "name": "Saguache County",
       "census": "Saguache County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://saguachecounty.colorado.gov/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tom McCracken",
           "phone": "(719)-221-1822",
@@ -1953,7 +1965,7 @@
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Lynne Thompson",
           "phone": "(719)-221-1881",
@@ -1961,7 +1973,7 @@
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Liza Marron",
           "phone": "(719)-937-8423",
@@ -2049,28 +2061,28 @@
       "name": "Sedgwick County",
       "census": "Sedgwick County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://sedgwickcounty.colorado.gov/elected-officials/commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Ronald Berges",
           "email": "rberges@sedgwickcountygov.net"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "John Fryar",
           "email": "jfryar@sedgwickcountygov.net"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Darrin Tobin",
           "email": "dtobin@sedgwickcountygov.net"
@@ -2085,26 +2097,26 @@
       "name": "Summit County",
       "census": "Summit County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://summitcountyco.gov/government/county_commissioners/index.php"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Eric Mamula"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Tamara Pogue"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Nina Waters"
         }
@@ -2148,28 +2160,28 @@
       "name": "Washington County",
       "census": "Washington County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://washingtoncounty.colorado.gov/washington-county-commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Gisele Jefferson",
           "email": "gjefferson@co.washington.co.us"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Brandy Ward",
           "email": "brandyward@co.washington.co.us"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Scott Ramey",
           "email": "sramey@co.washington.co.us"
@@ -2184,26 +2196,29 @@
       "name": "Weld County",
       "census": "Weld County",
       "body": "Board of County Commissioners",
-      "how": "Two commissioners are elected by the whole county, as the county's own page says; it does not say whether the whole county or each district's own voters elect the other three.",
+      "how": "Two commissioners are elected by the whole county, as the county's own page says, and each district's own voters elect its commissioner: the race for District 2 on the 3 November 2026 ballot drew 25% as many votes as the county's U.S. Senate race, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "1",
           "from": "page",
           "name": "Jason Maxey"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "2",
           "from": "page",
           "name": "Scott James"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "ward",
+          "ward": "3",
           "from": "page",
           "name": "Lynette Peppler"
         },
@@ -2221,6 +2236,7 @@
         }
       ],
       "member": "Commissioner",
+      "wardWord": "District",
       "officeLines": [
         "(970) 336-7204"
       ]
@@ -2229,26 +2245,26 @@
       "name": "Yuma County",
       "census": "Yuma County",
       "body": "Board of County Commissioners",
-      "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+      "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot card its race for sheriff was on, as the Secretary of State's audit files show.",
       "sources": {
         "page": "https://yumacounty.net/commissioners/"
       },
       "seats": [
         {
           "seat": "District 1",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Adam Gates"
         },
         {
           "seat": "District 2",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Scott Weaver"
         },
         {
           "seat": "District 3",
-          "by": "unknown",
+          "by": "city",
           "from": "page",
           "name": "Mike Leerar"
         }

@@ -95,9 +95,9 @@ MIN_REGISTER_LAYER = 10
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "ut-judicial-district", "ut-senate", "county",
-    "school-district-unified", "ut-house", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "school-district-unified", "ut-house", "county-commissioner", "zip-code",
+    "county-subdivision", "voting-precinct", "municipality", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (9, 9),  # Utah's tribal land (scripts/build_tribal_areas.py) — 7 reservations and 2 pieces of off-reservation trust land, held by 7 nations, three pieces drawn whole across the state line, simplified by one Douglas-Peucker run at 3 m because the Navajo Nation drawn whole made 2.17 MB (915 KB, 240 KB gzipped; worst stray from the Census's line 3.3 m against a 25 m ceiling). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "ut-judicial-districts.json": (8, 8),  # The 8 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in ut/data/source/courts/ut-courts.txt.
     "ut-city-wards.json": (80, 80),  # The council districts of seventeen cities and metro townships (80 in all), pre-built by ut/scripts/build_ut_city_wards.py through scripts/city_ward_maps.py from the map each one, or the district that runs its elections, publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "ut-commission-districts.json": (11, 11),  # The council and commission districts of Salt Lake County and Grand County, pre-built by ut/scripts/build_ut_commission_districts.py through scripts/city_ward_maps.py from each county's own map (Douglas-Peucker at 4 m; held to the Census outline of the county and to the 2020 census populations), fetched only when a reader switches the layer on.
     "ut-precincts.json": (3331, 3331),  # Every Utah ballot area, pre-built by ut/scripts/build_ut_precincts.py through scripts/statewide_precincts.py from the state's VistaBallotAreas layer (Douglas-Peucker at 4 m, the smallest of 4, 8 and 12 m that keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 3,331 count on the fetch and the drawn file). 7.7 MB, 1.88 MB gzipped, fetched only when a reader switches the layer on.
 }
 

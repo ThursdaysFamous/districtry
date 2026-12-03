@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 6 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 7 political and legislative, 2 public safety, 1 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,19 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">co-house-members.json, rebuilt weekly by CI from the General Assembly's own legislator list (leg.colorado.gov/legislators): each representative's name, party, Capitol office and telephone, General Assembly e-mail address and page.</td>
                 <td data-label="Where it applies">Colorado — statewide, all 65 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commission District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The county commission district covering the point in El Paso, Arapahoe or Weld County, and the commissioner its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer" target="_blank" rel="noopener">El Paso County, Commissioner_Districts_Web_Map layers 12 to 16 (one per district) in ArcGIS Online, credited to El Paso County, Colorado, edited August 2026: 5 districts, read 2026-12-03. Terms: for public informational and reference purposes (a disclaimer, no copying ban). The county's own server copy is not read: its terms forbid reproduction without the commissioners' written approval.</a></li>
+                    <li><a href="https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/County_Commissioners/FeatureServer/5" target="_blank" rel="noopener">Arapahoe County Online GIS, County_Commissioners layer 5 in its ArcGIS Online organisation, edited 21 May 2025: 5 districts, read 2026-12-03. The item names no licence.</a></li>
+                    <li><a href="https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Commissioner_Districts_open_data/FeatureServer/0" target="_blank" rel="noopener">Weld County Government, Commissioner_Districts_open_data layer 0 in its ArcGIS Online organisation, the districts in effect since 19 January 2022, edited 12 November 2025: 3 districts, read 2026-12-03. Terms: a disclaimer of accuracy, no copying ban.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">co-county-commissioners.json: every county's board, from the county's own page (co/scripts/build_co_county_commissioners.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's voters elect by district. Which counties elect by district was measured from the Secretary of State's audit files of the 3 November 2026 general: in these three each district race drew 15% to 25% as many votes as the county's U.S. Senate race; elsewhere the whole county votes. Every build of the map places each populated 2020 census block in its district and stops if a county's largest and smallest districts differ by more than 10% (measured 2026-12-03: 3.04% in Weld to 4.02% in El Paso).</td>
+                <td data-label="Where it applies">Colorado: 13 districts in El Paso, Arapahoe and Weld counties. Weld's two at-large seats are elected by the whole county.</td>
               </tr>
               <tr id="layer-city-ward">
                 <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
@@ -1362,7 +1375,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 64 features, measured 2026-11-12. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">The board of county commissioners of each of the 62 counties outside Denver and Broomfield, written down from each county's own commissioners page and proved against it by co/scripts/build_co_county_commissioners.py, which fails when a name is no longer on the page it cites (co/data/app/co-county-commissioners.json, 196 seats read 2026-11-30 and 2026-12-01; 26 pages read once by hand and kept as excerpts; Cheyenne County's names from the Secretary of State's 2024 Biennial Abstract, because no county website was found). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Where the page says the whole county elects its commissioners the seat says so, and elsewhere the card says the page does not say (gap co-commission-district-maps). Denver and Broomfield are each a city and a county in one government, whose councils the City card names. The counties' other elected officers, such as the clerk and recorder and the sheriff, are not named (gap co-county-officials).</td>
+                <td data-label="Who it names">The board of county commissioners of each of the 62 counties outside Denver and Broomfield, written down from each county's own commissioners page and proved against it by co/scripts/build_co_county_commissioners.py, which fails when a name is no longer on the page it cites (co/data/app/co-county-commissioners.json, 196 seats read 2026-11-30 and 2026-12-01; 26 pages read once by hand and kept as excerpts; Cheyenne County's names from the Secretary of State's 2024 Biennial Abstract, because no county website was found). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Where the page says the whole county elects its commissioners the seat says so, and elsewhere the card says the page does not say (gap co-commission-district-maps), except in El Paso, Arapahoe and Weld, whose district seats the Secretary of State's 2026 audit files show are elected by their districts' voters and whose districts the County Commission District layer draws. Denver and Broomfield are each a city and a county in one government, whose councils the City card names. The counties' other elected officers, such as the clerk and recorder and the sheriff, are not named (gap co-county-officials).</td>
                 <td data-label="Where it applies">Colorado — statewide, all 64 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1528,7 +1541,7 @@ table.matrix code {
       "@id": "https://districtry.com/co/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. The board of county commissioners of each of the 62 counties outside Denver and Broomfield, written down from each county's own commissioners page and proved against it by co/scripts/build_co_county_commissioners.py, which fails when a name is no longer on the page it cites (co/data/app/co-county-commissioners.json, 196 seats read 2026-11-30 and 2026-12-01; 26 pages read once by hand and kept as excerpts; Cheyenne County's names from the Secretary of State's 2024 Biennial Abstract, because no county website was found). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Where the page says the whole county elects its commissioners the seat says so, and elsewhere the card says the page does not say (gap co-commission-district-maps). Denver and Broomfield are each a city and a county in one government, whose councils the City card names. The counties' other elected officers, such as the clerk and recorder and the sheriff, are not named (gap co-county-officials).",
+      "description": "Which county contains the point. The board of county commissioners of each of the 62 counties outside Denver and Broomfield, written down from each county's own commissioners page and proved against it by co/scripts/build_co_county_commissioners.py, which fails when a name is no longer on the page it cites (co/data/app/co-county-commissioners.json, 196 seats read 2026-11-30 and 2026-12-01; 26 pages read once by hand and kept as excerpts; Cheyenne County's names from the Secretary of State's 2024 Biennial Abstract, because no county website was found). Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Where the page says the whole county elects its commissioners the seat says so, and elsewhere the card says the page does not say (gap co-commission-district-maps), except in El Paso, Arapahoe and Weld, whose district seats the Secretary of State's 2026 audit files show are elected by their districts' voters and whose districts the County Commission District layer draws. Denver and Broomfield are each a city and a county in one government, whose councils the City card names. The counties' other elected officers, such as the clerk and recorder and the sheriff, are not named (gap co-county-officials).",
       "url": "https://districtry.com/co/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/co/sources.html#catalog"
@@ -1587,6 +1600,38 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Colorado — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/co/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commission District",
+      "description": "The county commission district covering the point in El Paso, Arapahoe or Weld County, and the commissioner its voters elect. co-county-commissioners.json: every county's board, from the county's own page (co/scripts/build_co_county_commissioners.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's voters elect by district. Which counties elect by district was measured from the Secretary of State's audit files of the 3 November 2026 general: in these three each district race drew 15% to 25% as many votes as the county's U.S. Senate race; elsewhere the whole county votes. Every build of the map places each populated 2020 census block in its district and stops if a county's largest and smallest districts differ by more than 10% (measured 2026-12-03: 3.04% in Weld to 4.02% in El Paso).",
+      "url": "https://districtry.com/co/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/co/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "El Paso County, Commissioner_Districts_Web_Map layers 12 to 16 (one per district) in ArcGIS Online, credited to El Paso County, Colorado, edited August 2026: 5 districts, read 2026-12-03. Terms: for public informational and reference purposes (a disclaimer, no copying ban). The county's own server copy is not read: its terms forbid reproduction without the commissioners' written approval.",
+          "url": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Arapahoe County Online GIS, County_Commissioners layer 5 in its ArcGIS Online organisation, edited 21 May 2025: 5 districts, read 2026-12-03. The item names no licence.",
+          "url": "https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/County_Commissioners/FeatureServer/5"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Weld County Government, Commissioner_Districts_open_data layer 0 in its ArcGIS Online organisation, the districts in effect since 19 January 2022, edited 12 November 2025: 3 districts, read 2026-12-03. Terms: a disclaimer of accuracy, no copying ban.",
+          "url": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Commissioner_Districts_open_data/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Colorado: 13 districts in El Paso, Arapahoe and Weld counties. Weld's two at-large seats are elected by the whole county"
       }
     },
     {

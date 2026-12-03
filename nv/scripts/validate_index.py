@@ -95,9 +95,9 @@ MIN_REGISTER_LAYER = 10
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "nv-judicial-district", "county", "school-district-unified",
-    "nv-senate", "nv-assembly", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "nv-senate", "nv-assembly", "county-commissioner", "zip-code",
+    "county-subdivision", "voting-precinct", "municipality", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (35, 35),  # Nevada's tribal land (scripts/build_tribal_areas.py) — 27 reservations and 8 pieces of off-reservation trust land, held by 20 nations, six pieces drawn whole across the state line, at the Census's own detail (345 KB, under the size at which Arizona's and Oklahoma's are simplified). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "nv-judicial-districts.json": (11, 11),  # The 11 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in nv/data/source/courts/nv-courts.txt.
     "nv-city-wards.json": (25, 25),  # The council wards of Las Vegas (6), Henderson (4), Reno (6), North Las Vegas (4) and Sparks (5), pre-built by nv/scripts/build_nv_city_wards.py through scripts/city_ward_maps.py from the map each city publishes, or Clark County's for North Las Vegas (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "nv-commission-districts.json": (7, 7),  # The county commission districts of Clark County, pre-built by nv/scripts/build_nv_commission_districts.py through scripts/city_ward_maps.py from the county's own map (Douglas-Peucker at 4 m; held to the Census outline of the county and to the 2020 census populations), fetched only when a reader switches the layer on.
     "nv-precincts.json": (1855, 1855),  # Every Nevada precinct, pre-built by nv/scripts/build_nv_precincts.py through scripts/statewide_precincts.py from the Secretary of State's map of the precincts for 2026 (178 further pieces joined into their precincts; one overlap across a county line and four inside counties resolved, and six left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 1,855 count; Douglas County's cover floor lowered for its part of Lake Tahoe). 3.5 MB, 0.83 MB gzipped, fetched only when a reader switches the layer on.
 }
 

@@ -14,7 +14,7 @@ batch in one go-live change on Adam's own "merge", which narrowed that exclude, 
 `metros.json` entry and gave it a `layer-concepts.json` column.
 
 **The layers** draw their shapes from the Census Bureau and name people from a national roster
-or the General Assembly's own data: **County** (`county`, all 64, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Colorado Senate** and **Colorado House** (35 and 65 districts, TIGERweb's 2026 state legislative districts joined to the General Assembly's own legislator list), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 272 incorporated places and one inactive town, its card naming the mayor and council of the 28 of 25,000 people or more), **School District** (178) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **City Council District** (`city-ward`, 90 districts and wards in 19 of the 28 cities and towns of 25,000 or more, from each one's own map, joined to the City card's roster), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 2,222 precincts in 19 of the 64 counties, from each county's own map).
+or the General Assembly's own data: **County** (`county`, all 64, Census TIGERweb, the state outline the coverage wash covers), **U.S. House** (8 districts, TIGERweb geometry joined to the public-domain unitedstates/congress-legislators roster), **Colorado Senate** and **Colorado House** (35 and 65 districts, TIGERweb's 2026 state legislative districts joined to the General Assembly's own legislator list), **County Commission District** (`county-commissioner`, 13 districts in El Paso, Arapahoe and Weld, the three counties that elect commissioners by district), the TIGERweb fabric drawn from mirrored tile archives — **City or Town** (`municipality`, 272 incorporated places and one inactive town, its card naming the mayor and council of the 28 of 25,000 people or more), **School District** (178) and **ZIP Code** — three nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post Office**), **City Council District** (`city-ward`, 90 districts and wards in 19 of the 28 cities and towns of 25,000 or more, from each one's own map, joined to the City card's roster), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the government that holds it) and **Voting Precinct** (`voting-precinct`, 2,222 precincts in 19 of the 64 counties, from each county's own map).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting Precinct, which draws 19 of the 64, so
 `metro-outline.json` is the state outline and the wash has no lighter band (`coverage_key` with
@@ -66,11 +66,26 @@ hand in Adam's Chrome and are kept as excerpts in `co/data/source/councils/`. Ch
 website that was found, so its names come from the Secretary of State's 2024 Biennial Abstract (June
 2025); that directory was not used elsewhere because 7 of its seats in the first 29 counties checked
 had changed hands. Where a county's page says the whole county elects its commissioners (25 counties,
-and two of Weld's five) the seat says so; everywhere else the card says the page does not say (gap
-`co-commission-district-maps`). Denver and Broomfield have no board; the City card names their
+and two of Weld's five) the seat says so; in 33 more the state's audit files show it (below); only San
+Juan's card says the page does not say (gap `co-commission-district-maps`). Denver and Broomfield have no board; the City card names their
 councils. The winners of 3 November 2026 take office in January 2027, which the card says. The other
 county officers, such as the clerk and recorder and the sheriff, are not named (gap
 `co-county-officials`).
+
+**ONLY EL PASO, ARAPAHOE AND WELD ELECT COMMISSIONERS BY DISTRICT, AND THE COUNTY COMMISSION DISTRICT
+LAYER DRAWS THEM** (`county-commissioner`, since 2026-12-03). The Secretary of State's risk-limiting
+audit files of the 3 November 2026 general carry every county commissioner race with its votes (kept as
+`co/data/source/councils/co-2026-general-commissioner-races.txt`): in those three counties each district
+race drew 15% to 25% as many votes as the U.S. Senate race, and in every other county with a 2026 race
+the commissioner race was on exactly as many ballot cards as the race for sheriff, which every voter had
+(60% or more of the Senate votes; an uncontested race draws fewer), so the whole county votes, which the
+card now says in the 33 counties whose own page does not (only San Juan had no race). Each county's own map is
+drawn, built by `co/scripts/build_co_commission_districts.py` through `scripts/city_ward_maps.py` with
+the county outlines and the census check Alabama's uses (Douglas-Peucker at 4 m), cache-first as
+`co-commission-districts.json` (13 districts). **EL PASO'S MAP IS READ FROM ITS WEB MAP ON ARCGIS
+ONLINE, ONE LAYER PER DISTRICT**, because the copy on the county's own server forbids reproduction;
+Weld's two at-large seats are elected by the whole county. Whether to draw the districts that a whole
+county votes for is Adam's choice, pending on 2026-12-03. The quarterly re-read is a row in `WATCH.md`.
 
 **THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 28 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE, AND
 THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS AND WARDS OF NINETEEN** (since 2026-11-28). No
@@ -178,7 +193,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Colorado (`colorado`) — https://districtry.com/co/
 - Geocoders: address Photon (Colorado-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Colorado-bounded, serial >=1s queue)
 - Ground truth: 39.73924,-104.98480 (Colorado State Capitol, 200 East Colfax Avenue, Denver) → county Denver County; us-house 1; co-senate 31; co-house 6; co-judicial-district 2nd Judicial District; voting-precinct Precinct 604. Negative point 41.15000,-105.90000 (Albany County, Wyoming, about 17 km north of the Colorado line west of Laramie — outside Colorado and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Colorado), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Colorado and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.ColoradoExplorer`.
+- Layers: 16 registered (political 7, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.ColoradoExplorer`.
 - Scheduled workflows: `update-co-congress-roster.yml` (Mon 22:19 UTC); `update-co-legislature-roster.yml` (Tue 22:19 UTC); `co-validate-sources.yml` (1st of month 23:19 UTC).
 - Source registry: `co/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

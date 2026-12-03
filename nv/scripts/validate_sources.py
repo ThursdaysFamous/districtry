@@ -226,6 +226,12 @@ PROVENANCE = [
         "source_url": "https://gis.sparksnv.gov/server/rest/services/Accela/AccelaSparks/MapServer/4",
         "note": "Sparks' 5 wards from the city's own map server, pre-built by the same builder into the same file.",
     },
+    {
+        "layer": "county-commissioner",
+        "app_file": "nv-commission-districts.json",
+        "source_url": "https://maps.clarkcountynv.gov/arcgis/rest/services/AdminServ/CommissionerDistrict_p/FeatureServer/0",
+        "note": "Clark County's 7 commission districts from the county's own map server, pre-built by nv/scripts/build_nv_commission_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from nv/data/source/nv-county-commission-seats.json and stops a county whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in nv/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from nv-county-commissioners.json, and nv/scripts/build_nv_county_commissioners.py is what notices one of those changing.",
+    },
 ]
 
 # Nevada's envelope, as index.html writes it for the ZIP layer

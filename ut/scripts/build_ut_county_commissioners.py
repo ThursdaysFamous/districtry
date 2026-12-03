@@ -33,7 +33,9 @@ through a web search and read with the token.
 HOW EACH COUNTY ELECTS, from the county's own page where it says:
   * Salt Lake: three members at large and six each by one district's voters.
     Grand: each member's voting district, five districts and two "All".
-    Neither district map is drawn (gap ut-commission-district-maps).
+    Both district maps are drawn from the county's own map
+    (ut/scripts/build_ut_commission_districts.py, held to these seats by
+    `wards_file`).
   * Daggett, Summit, Uintah and Weber: every member by the whole county.
     Summit's page says a 2025 state law (H.B. 356) moves its council to
     districts.
@@ -87,6 +89,7 @@ SPEC = cc.Spec(
     user_agent="districtry/1.0 (+https://districtry.com/ut/)",
     seats_file="ut-county-commission-seats.json",
     out_file="ut-county-commissioners.json",
+    wards_file="ut-commission-districts.json",
     seats=SEATS,
     units=COUNTIES,
     unknown_by=True,
@@ -94,10 +97,9 @@ SPEC = cc.Spec(
     # these floors are about two thirds of each.
     min_emails=36,
     min_phones=26,
-    undrawn={
-        "49019": "Grand County's commission districts are not drawn (gap ut-commission-district-maps)",
-        "49035": "Salt Lake County's council districts are not drawn (gap ut-commission-district-maps)",
-    },
+    # Salt Lake's and Grand's districts are drawn
+    # (ut/scripts/build_ut_commission_districts.py)
+    undrawn={},
 )
 
 if __name__ == "__main__":

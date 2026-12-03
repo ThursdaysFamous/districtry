@@ -81,14 +81,23 @@ from each county's own page, and `nv/scripts/build_nv_county_commissioners.py`, 
 module (`scripts/city_councils.py`, with its `units` and `unknown_by` options), re-reads every page on each
 build and refuses to write unless every name is on its page. The Secretary of State's results sites answer
 this project's reader with an Incapsula challenge, so no statewide list was read. **WHO ELECTS EACH SEAT**:
-Clark's and Washoe's commissioners by one district's voters (NRS 244.016, 244.014), not drawn (gap
-`nv-commission-district-maps`); Douglas's, Eureka's, Lyon's and Storey's by the whole county, as their pages
+Clark's and Washoe's commissioners by one district's voters (NRS 244.016, 244.014), Clark's districts drawn
+(below) and Washoe's not (gap `nv-commission-district-maps`); Douglas's, Eureka's, Lyon's and Storey's by the whole county, as their pages
 say; in the other ten counties the page does not say (NRS 244.050 lets them choose), the seat carries
 `by: "unknown"`, and the card says the page does not say rather than "the whole county". **ESMERALDA'S SITE
 DISALLOWS EVERY PATH** in its robots.txt, so its page was read once by hand in Adam's Chrome
 (`data/source/councils/`). The winners of 3 November 2026 take office on 4 January 2027 (a `WATCH.md` row),
 and the card says names change then. The counties' other elected officers are not named (gap
 `nv-county-officials`). Per-county pages: `county-commissioner/`, with `county-commissioner.html`.
+
+**THE COUNTY COMMISSION DISTRICT LAYER DRAWS CLARK COUNTY'S SEVEN DISTRICTS** (`county-commissioner`,
+since 2026-12-03), from the county's own map server (`AdminServ/CommissionerDistrict_p`, free GIS data under
+a disclaimer only; its name field is not read), built by `nv/scripts/build_nv_commission_districts.py`
+through `scripts/city_ward_maps.py` with the county outline and 2020 census checks Colorado's and Alabama's
+use (3.99% apart; Douglas-Peucker at 4 m), cache-first as `nv-commission-districts.json` (7 districts).
+**WASHOE'S MAP IS NOT DRAWN**: its layer is issued under Washoe County's GIS data licence, which permits
+internal use and restricts mass distribution, so it is left out and recorded for a letter. The quarterly
+re-read is a row in `WATCH.md`.
 
 **THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Las Vegas,
 Henderson, Reno, North Las Vegas, Sparks and Carson City (35 seats). `data/source/nv-city-council-seats.json`
@@ -213,7 +222,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Nevada (`nevada`) — https://districtry.com/nv/
 - Geocoders: address Photon (Nevada-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Nevada-bounded, serial >=1s queue)
 - Ground truth: 39.16384,-119.76637 (Nevada State Capitol, 101 North Carson Street, Carson City) → county Carson City; us-house 2; nv-senate 16; nv-assembly 40; nv-judicial-district 1st Judicial District; voting-precinct Precinct 401.1. Negative point 42.15000,-115.50000 (Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
+- Layers: 16 registered (political 7, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.NevadaExplorer`.
 - Scheduled workflows: `update-nv-congress-roster.yml` (Mon 20:21 UTC); `update-nv-legislature-roster.yml` (Tue 20:21 UTC); `nv-validate-sources.yml` (1st of month 22:11 UTC).
 - Source registry: `nv/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
