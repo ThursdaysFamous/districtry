@@ -17,6 +17,23 @@
      apart from the address rows beneath it, then the layer it belongs to,
      muted and at regular weight */
   #geocode-results li.district-result button { font-weight: 600; }
+  /* "+ Add to map" beside a district's own row (chosen districts): the row
+     stays the wide target, the add button a small bordered one at its end */
+  #geocode-results li.district-result { display: flex; align-items: center; gap: 6px; }
+  #geocode-results li.district-result > button { flex: 1 1 auto; min-width: 0; }
+  .district-add-wrap { flex: none; padding-right: 6px; }
+  #geocode-results .district-add-wrap button.district-add {
+    width: auto;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-deep, #4b2a9c);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 9px;
+    min-height: 32px;
+  }
+  #geocode-results .district-add-wrap button.district-add:disabled { color: var(--muted, #6b7280); cursor: default; background: none; }
   .district-result-hint { display: block; font-size: 12px; font-weight: 400; color: var(--muted, #6b7280); margin-top: 1px; }
   /* "Lake County Board District …  Type its number: 1–19" — what to type
      next, before a number is typed. Not a button: it cannot be picked. */

@@ -479,15 +479,35 @@
       }
       if (!kind && !num) return;
       if (!place && !(num && !e.place.length)) return;
-      var p = e.f.properties, where = p.where || e.spec.where;
-      found.push({ layer: p.layer, label: where ? e.spec.label + " \u00b7 " + where : e.spec.label,
-        name: p.name, bbox: p.bbox, coords: e.f.geometry.coordinates, score: partial ? 1 : 2,
-        missed: e.place.length - place });
+      var h = districtHit(index, e.f);
+      h.score = partial ? 1 : 2;
+      h.missed = e.place.length - place;
+      found.push(h);
     });
     found.sort(function (a, b) {
       return b.score - a.score || a.missed - b.missed || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     return found.slice(0, 8);
+  }
+  // One district of the index as a search row and the district map read it:
+  // its layer, its id (and county, where the layer numbers per county) to
+  // name it in a link, the label under its name, and where it is. A named
+  // layer's district may carry its own place ("Oak Grove School District 68
+  // · Lake"); a numbered one is labelled by its layer's city, if any.
+  function districtHit(index, f) {
+    var p = f.properties || {}, spec = index.layers[p.layer] || {};
+    var where = spec.match === "name" ? p.where || spec.where : spec.where;
+    return { layer: p.layer, id: String(p.id), county: p.county || null,
+      label: where ? spec.label + " \u00b7 " + where : spec.label,
+      name: p.name, bbox: p.bbox, coords: f.geometry.coordinates };
+  }
+  // The district a map link names (`d=`, chosenFromLink), or null.
+  function findDistrictById(index, layer, id, county) {
+    for (var i = 0; i < index.features.length; i++) {
+      var p = index.features[i].properties || {};
+      if (p.layer === layer && String(p.id) === id && (p.county || null) === (county || null)) return districtHit(index, index.features[i]);
+    }
+    return null;
   }
   /* ---------- a district in ANOTHER state: "Texas Senate District 5", "TX-5" ----------
    * Every app ships an index of at least its U.S. House, state senate and
@@ -665,8 +685,9 @@
           index.features.forEach(function (f) {
             var p = f.properties || {};
             if (p.layer !== layerId) return;
-            hits.push({ layer: layerId, label: spec.label, name: p.name, bbox: p.bbox, coords: f.geometry.coordinates,
-              score: bestScore(words, spec.phrases) });
+            var hit = districtHit(index, f);
+            hit.score = bestScore(words, spec.phrases);
+            hits.push(hit);
             if (bestScore(words, spec.phrases) === 2) exact = true;
           });
           return;
@@ -711,7 +732,9 @@
           score = bestScore(words, spec.phrases);
         }
         if (!score) continue;
-        hits.push({ layer: layerId, label: spec.where ? spec.label + " \u00b7 " + spec.where : spec.label, name: props.name, bbox: props.bbox, coords: f.geometry.coordinates, score: score });
+        var hit = districtHit(index, f);
+        hit.score = score;
+        hits.push(hit);
         if (score === 2) exact = true;
         if (!spec.where_per_district && !byPair && !byPart) break; // one district per number in a single-numbering layer
       }
@@ -761,6 +784,14 @@
       showDistrictHit(hit);
     });
     li.appendChild(btn);
+    // "Add to map" (chosen districts, compare-stats block): wrapped so the
+    // row's own button stays the one `li > button` that counts and selects
+    if (hit.id) {
+      var wrap = document.createElement("span");
+      wrap.className = "district-add-wrap";
+      wrap.appendChild(chosenAddButton(hit));
+      li.appendChild(wrap);
+    }
     return li;
   }
   /* What picking a district does: its layer comes on, a spot inside it is
