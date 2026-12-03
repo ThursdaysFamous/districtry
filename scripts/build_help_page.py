@@ -14,9 +14,9 @@ reader, because a layer the app switched on would be counted as one a reader
 chose, so the page tells a reader to tick one and switches nothing on.
 
 ONE PAGE FOR EVERY STATE, at the root, because the map works the same way in
-all of them. Where an app differs (the Bulk Address Checker and the search by
-district name are Illinois's), the page says which app has it, and CHECK 2 below holds those
-sentences to the tree.
+all of them. Where an app differs (the Bulk Address Checker is Illinois's; the
+search by district name was until 2026-12-03, when every app gained it), the page
+says which app has it, and CHECK 2 below holds those sentences to the tree.
 
 NO PICTURES, DELIBERATELY. A screenshot of a card carries an officeholder's
 name, which goes out of date at the next election, and a picture of the map
@@ -96,7 +96,6 @@ LABELS = {
 # it, and the apps the page names.
 ONLY_IN = {
     "the Bulk Address Checker": ('id="batch-btn"', ["il"]),
-    "search by district name": ("DISTRICT_SEARCH_URL = \"", ["il"]),
 }
 
 
@@ -209,11 +208,17 @@ def body():
         <span class="ui">List them</span> to see them listed.</li>
       <li><strong>A link from Google Maps or Apple Maps</strong> can be pasted into the search
         box, and the map finds the place it points to.</li>
-      <li>In Illinois you can also search by district name, such as "33rd ward" or
-        "State Senate District 7".</li>
+      <li><strong>A district's name works too</strong>, such as "Congressional District 3" or
+        "State Senate District 7". Add a state's name to find its districts from any state's map,
+        such as "Texas Senate District 5" or "TX-5". In Illinois, wards, police districts, county
+        board districts and school districts can be found by name too, such as "33rd ward".</li>
+      <li><strong>The name of someone elected from a district</strong> works as well, such as
+        "Delia Ramirez" or just "Ramirez", and the map goes to their district.</li>
+      <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
+        senator, shows the whole state and opens the list of everyone the state elects.</li>
     </ul>
-    <p>If the place is in another state districtry covers, that state's map opens with the
-      place selected.</p>
+    <p>If the place or the person is in another state districtry covers, that state's map opens
+      and shows it there.</p>
   </section>
 
   <section id="choose">

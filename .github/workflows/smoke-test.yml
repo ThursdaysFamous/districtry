@@ -185,6 +185,16 @@ jobs:
           python3 scripts/build_downloads.py --selftest
           python3 scripts/build_downloads.py --check
 
+      # The officeholder name search (fleet-officeholders.json, built at
+      # deploy): every roster it reads must read, and a seat whose layer is in
+      # its app's district list must be in that list, or a reader searching
+      # that person's name would find nothing. Offline.
+      - name: Officeholder name list reads and joins
+        if: ${{ !cancelled() }}
+        run: |
+          python3 scripts/build_officeholder_search.py --selftest
+          python3 scripts/build_officeholder_search.py --check
+
       # The Statewide officials card in every live app: each shipped roster
       # must carry the offices its seed lists, the names the seed gives (or
       # none, for an office whose page could not be read), a date each name
@@ -2638,6 +2648,10 @@ jobs:
           # the stock server, run through runpy so its command line is
           # unchanged. The count of dropped connections is printed after the
           # gates, so a run shows whether this is still happening.
+          # The officeholder name list is built at deploy and never committed
+          # (scripts/build_officeholder_search.py); the apps fetch it from the
+          # root, so it is built into the served tree before the server starts.
+          python3 scripts/build_officeholder_search.py --tree .
           listen_overflows() { awk '/^TcpExt:/ { if (!h) { split($0, k); h = 1 } else { split($0, v); for (i in k) if (k[i] == "ListenOverflows") print v[i]; exit } }' /proc/net/netstat; }
           overflows_before=$(listen_overflows)
           python3 -c 'import runpy, socketserver, sys; socketserver.TCPServer.request_queue_size = 1024; sys.argv = ["http.server", "8000"]; runpy.run_module("http.server", run_name="__main__", alter_sys=True)' > /tmp/http-server.log 2>&1 &

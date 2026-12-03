@@ -102,6 +102,7 @@ EXPECT_LAYER_IDS = [
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (126, 126),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Vermont Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Vermont outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (14 counties).
     "state-counties.json": (14, 14),  # Vermont's 14 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (1, 1),  # The one U.S. House district, the whole state ("Congressional District (at Large)"), TIGERweb layer 0 (CD120), the same as layer 4 (CD119).
