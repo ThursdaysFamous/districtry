@@ -27,6 +27,14 @@
     "state house district",
     "montana house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -181,6 +189,29 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.05187,46.87146]},"properties":{"layer":"mt-house","id":"97","name":"State House District 97","bbox":[-114.15138,46.84865,-114.02623,46.90064]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.10777,46.91323]},"properties":{"layer":"mt-house","id":"98","name":"State House District 98","bbox":[-114.14573,46.87902,-114.01236,46.93588]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.13317,46.98429]},"properties":{"layer":"mt-house","id":"99","name":"State House District 99","bbox":[-114.27236,46.87237,-113.96585,47.05163]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00055,46.87587]},"properties":{"layer":"mt-house","id":"100","name":"State House District 100","bbox":[-114.03931,46.86663,-113.98381,46.8873]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00055,46.87587]},"properties":{"layer":"mt-house","id":"100","name":"State House District 100","bbox":[-114.03931,46.86663,-113.98381,46.8873]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.51171,45.78404]},"properties":{"layer":"city-ward","id":"3006550-1","name":"Billings Ward 1","bbox":[-108.58534,45.74721,-108.45821,45.82749]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.50854,45.83156]},"properties":{"layer":"city-ward","id":"3006550-2","name":"Billings Ward 2","bbox":[-108.52833,45.8128,-108.43603,45.85148]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.54606,45.77166]},"properties":{"layer":"city-ward","id":"3006550-3","name":"Billings Ward 3","bbox":[-108.58667,45.71088,-108.47405,45.79492]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.61589,45.79375]},"properties":{"layer":"city-ward","id":"3006550-4","name":"Billings Ward 4","bbox":[-108.70927,45.77682,-108.54279,45.8422]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.60129,45.76247]},"properties":{"layer":"city-ward","id":"3006550-5","name":"Billings Ward 5","bbox":[-108.63839,45.72835,-108.55899,45.7914]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.48215,45.96775]},"properties":{"layer":"city-ward","id":"3011397-1","name":"Butte-Silver Bow District 1","bbox":[-112.50815,45.96049,-112.47158,45.98423]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.53256,46.01025]},"properties":{"layer":"city-ward","id":"3011397-10","name":"Butte-Silver Bow District 10","bbox":[-112.57029,46.00392,-112.52035,46.01407]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.56174,46.02231]},"properties":{"layer":"city-ward","id":"3011397-11","name":"Butte-Silver Bow District 11","bbox":[-112.57057,46.01134,-112.52343,46.03324]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.79942,45.89986]},"properties":{"layer":"city-ward","id":"3011397-12","name":"Butte-Silver Bow District 12","bbox":[-113.08576,45.62505,-112.45942,46.1852]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.49502,45.98535]},"properties":{"layer":"city-ward","id":"3011397-2","name":"Butte-Silver Bow District 2","bbox":[-112.50816,45.9749,-112.46954,45.99037]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.48104,45.99307]},"properties":{"layer":"city-ward","id":"3011397-3","name":"Butte-Silver Bow District 3","bbox":[-112.51454,45.98134,-112.46905,45.99947]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.49632,46.0002]},"properties":{"layer":"city-ward","id":"3011397-4","name":"Butte-Silver Bow District 4","bbox":[-112.51254,45.9949,-112.48713,46.00503]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.49878,45.87509]},"properties":{"layer":"city-ward","id":"3011397-5","name":"Butte-Silver Bow District 5","bbox":[-112.67333,45.74259,-112.18996,46.03673]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.51662,45.96882]},"properties":{"layer":"city-ward","id":"3011397-6","name":"Butte-Silver Bow District 6","bbox":[-112.53156,45.94578,-112.48925,45.98504]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.52491,45.98975]},"properties":{"layer":"city-ward","id":"3011397-7","name":"Butte-Silver Bow District 7","bbox":[-112.53903,45.98257,-112.50814,45.99684]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.52235,46.00367]},"properties":{"layer":"city-ward","id":"3011397-8","name":"Butte-Silver Bow District 8","bbox":[-112.54579,45.99477,-112.50927,46.01186]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.55459,45.98674]},"properties":{"layer":"city-ward","id":"3011397-9","name":"Butte-Silver Bow District 9","bbox":[-112.57024,45.96024,-112.5241,46.01047]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-113.96892,46.89961]},"properties":{"layer":"city-ward","id":"3050200-1","name":"Missoula Ward 1","bbox":[-114.02376,46.86214,-113.91044,46.91761]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.09023,46.91143]},"properties":{"layer":"city-ward","id":"3050200-2","name":"Missoula Ward 2","bbox":[-114.12731,46.87473,-114.0047,46.94996]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00478,46.8616]},"properties":{"layer":"city-ward","id":"3050200-3","name":"Missoula Ward 3","bbox":[-114.02437,46.85155,-113.92982,46.87657]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00983,46.84087]},"properties":{"layer":"city-ward","id":"3050200-4","name":"Missoula Ward 4","bbox":[-114.0395,46.80902,-113.96029,46.8588]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.03682,46.82634]},"properties":{"layer":"city-ward","id":"3050200-5","name":"Missoula Ward 5","bbox":[-114.08664,46.79154,-114.01825,46.85241]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.03406,46.85747]},"properties":{"layer":"city-ward","id":"3050200-6","name":"Missoula Ward 6","bbox":[-114.07107,46.85155,-114.01848,46.89538]}}
  ]
 }

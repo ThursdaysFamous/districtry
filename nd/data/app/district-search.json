@@ -28,6 +28,14 @@
     "state house district",
     "north dakota house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -126,6 +134,13 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.78685,46.89052]},"properties":{"layer":"nd-house","id":"44","name":"State House District 44","bbox":[-96.81559,46.87381,-96.76446,46.9128]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.95209,47.09504]},"properties":{"layer":"nd-house","id":"45","name":"State House District 45","bbox":[-97.07036,46.87619,-96.75265,47.23886]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.81299,46.79062]},"properties":{"layer":"nd-house","id":"46","name":"State House District 46","bbox":[-96.82976,46.77426,-96.77465,46.84889]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-100.82976,46.84578]},"properties":{"layer":"nd-house","id":"47","name":"State House District 47","bbox":[-100.89066,46.82195,-100.77238,46.88899]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-100.82976,46.84578]},"properties":{"layer":"nd-house","id":"47","name":"State House District 47","bbox":[-100.89066,46.82195,-100.77238,46.88899]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.15004,47.96192]},"properties":{"layer":"city-ward","id":"3832060-1","name":"Grand Forks Ward 1","bbox":[-97.19615,47.86038,-97.06626,47.99131]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.0558,47.9312]},"properties":{"layer":"city-ward","id":"3832060-2","name":"Grand Forks Ward 2","bbox":[-97.09375,47.91849,-97.02875,47.96221]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.04802,47.91094]},"properties":{"layer":"city-ward","id":"3832060-3","name":"Grand Forks Ward 3","bbox":[-97.05599,47.89309,-97.02119,47.92728]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.03525,47.89317]},"properties":{"layer":"city-ward","id":"3832060-4","name":"Grand Forks Ward 4","bbox":[-97.04545,47.88085,-97.01516,47.92166]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.05545,47.87089]},"properties":{"layer":"city-ward","id":"3832060-5","name":"Grand Forks Ward 5","bbox":[-97.06698,47.85296,-97.00186,47.88945]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.07299,47.88794]},"properties":{"layer":"city-ward","id":"3832060-6","name":"Grand Forks Ward 6","bbox":[-97.09334,47.85989,-97.04531,47.90399]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.06708,47.90762]},"properties":{"layer":"city-ward","id":"3832060-7","name":"Grand Forks Ward 7","bbox":[-97.09337,47.89573,-97.05554,47.91859]}}
  ]
 }

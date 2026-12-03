@@ -555,6 +555,23 @@ try {
     check("a district name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
     await context.close();
   }
+  // ...and a city council district by its city and its own label, from the
+  // ward file the City Council District layer draws (since 2026-12-03)
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#q=${encodeURIComponent("Austin District 2")}`);
+    await page
+      .waitForFunction(() => /^Selected: /.test(document.getElementById("geo-status").textContent || ""), null, { timeout: QUERY_TIMEOUT })
+      .catch(() => {});
+    const found = await page.evaluate(() => ({
+      status: (document.getElementById("geo-status").textContent || "").trim(),
+      on: !!(document.getElementById("toggle-city-ward") || {}).checked,
+    }));
+    check("a city council district named by its city is selected and its layer turned on",
+      /^Selected: Austin District 2 \(City Council District\)/.test(found.status) && found.on,
+      `status=${found.status.slice(0, 70)} on=${found.on}`);
+    await context.close();
+  }
 
   // 2. The four same-origin anchors classify a known point against known
   //    ground truth, fetched from data/app/*.json. Two expected-value shapes:

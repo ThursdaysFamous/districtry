@@ -27,6 +27,14 @@
     "state house district",
     "alaska house district"
    ]
+  },
+  "city-ward": {
+   "name": "Anchorage Assembly District",
+   "label": "Anchorage Assembly District",
+   "phrases": [
+    "anchorage assembly district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -90,6 +98,12 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-156.24833,59.79317]},"properties":{"layer":"ak-house","id":"37","name":"State House District 37","bbox":[-179.23109,51.17509,-150.77907,62.29264]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-161.26777,60.37977]},"properties":{"layer":"ak-house","id":"38","name":"State House District 38","bbox":[-173.23683,59.24581,-158.89693,61.90342]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-165.22368,65.46753]},"properties":{"layer":"ak-house","id":"39","name":"State House District 39","bbox":[-171.96532,61.47322,-159.37736,66.62651]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-159.1551,68.50592]},"properties":{"layer":"ak-house","id":"40","name":"State House District 40","bbox":[-166.97211,65.43715,-141.00059,71.43979]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-159.1551,68.50592]},"properties":{"layer":"ak-house","id":"40","name":"State House District 40","bbox":[-166.97211,65.43715,-141.00059,71.43979]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.8845,61.21528]},"properties":{"layer":"city-ward","id":"0203000-1","name":"Anchorage Assembly District 1","bbox":[-149.93454,61.18808,-149.75594,61.24583]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.34518,61.28107]},"properties":{"layer":"city-ward","id":"0203000-2","name":"Anchorage Assembly District 2","bbox":[-149.8963,61.07077,-148.46245,61.48395]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.95423,61.16353]},"properties":{"layer":"city-ward","id":"0203000-3","name":"Anchorage Assembly District 3","bbox":[-150.07496,61.11375,-149.88553,61.20834]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.85139,61.17271]},"properties":{"layer":"city-ward","id":"0203000-4","name":"Anchorage Assembly District 4","bbox":[-149.91728,61.13751,-149.71463,61.20972]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.74207,61.19069]},"properties":{"layer":"city-ward","id":"0203000-5","name":"Anchorage Assembly District 5","bbox":[-149.82759,61.15196,-149.67171,61.23501]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-148.8616,60.92766]},"properties":{"layer":"city-ward","id":"0203000-6","name":"Anchorage Assembly District 6","bbox":[-149.93947,60.73299,-148.47211,61.16731]}}
  ]
 }

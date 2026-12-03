@@ -210,8 +210,11 @@ def body():
         box, and the map finds the place it points to.</li>
       <li><strong>A district's name works too</strong>, such as "Congressional District 3" or
         "State Senate District 7". Add a state's name to find its districts from any state's map,
-        such as "Texas Senate District 5" or "TX-5". In Illinois, wards, police districts, county
-        board districts and school districts can be found by name too, such as "33rd ward".</li>
+        such as "Texas Senate District 5" or "TX-5". In many states a city council district can be
+        found by its city and number, such as "Austin District 2", and in a few a county commission
+        district by its county, such as "Dale County District 4". In Illinois, wards, police
+        districts, county board districts and school districts can be found by name too, such as
+        "33rd ward".</li>
     </ul>
     <p>If the place is in another state districtry covers, that state's map opens with the
       place selected.</p>
