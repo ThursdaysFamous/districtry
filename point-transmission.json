@@ -770,6 +770,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "fire-station",
         "me-house",
         "me-senate",

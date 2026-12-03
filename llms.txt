@@ -490,7 +490,7 @@ All five counties: the statewide school district, ZIP codes, and the nearest pol
 
 All 16 counties and every city, town, plantation and unorganized territory: unified, elementary and secondary school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Maine Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, town and school board officials are not named yet; the Data gaps panel says why.
 
-- [Maine district lookup](https://districtry.com/me/): 15 layers, all 16 counties.
+- [Maine district lookup](https://districtry.com/me/): 16 layers, all 16 counties.
 - [Who is my U.S. representative?](https://districtry.com/me/congress.html)
 - [Who are my county commissioners?](https://districtry.com/me/county-commissioner.html): links a page per county, 16 of them, each naming every member with the general election in the state's results that named each one or the appointment that seated them, and no contact details yet.
 - [Sources & data layers](https://districtry.com/me/sources.html)

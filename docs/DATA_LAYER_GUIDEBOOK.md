@@ -92,7 +92,7 @@ in the researched-but-unbuilt backlog.
   "nebraska": ["us-house", "ne-judicial-district", "ne-legislature", "county", "school-district-unified", "zip-code", "county-subdivision", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "idaho": ["us-house", "id-judicial-district", "id-senate", "id-house", "county", "school-district-unified", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "hawaii": ["school-district-unified", "us-house", "county", "hi-senate", "hi-house", "zip-code", "county-subdivision", "police-station", "fire-station", "post-office"],
-  "maine": ["us-house", "county", "me-senate", "me-house", "school-district-unified", "school-district-secondary", "zip-code", "municipality", "voting-precinct", "city-ward", "school-district-elementary", "tribal-government", "police-station", "fire-station", "post-office"],
+  "maine": ["us-house", "county", "me-senate", "county-commissioner", "me-house", "school-district-unified", "school-district-secondary", "zip-code", "municipality", "voting-precinct", "city-ward", "school-district-elementary", "tribal-government", "police-station", "fire-station", "post-office"],
   "montana": ["us-house", "mt-judicial-district", "mt-senate", "county", "conservation-district", "mt-house", "school-district-secondary", "school-district-unified", "school-district-elementary", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "rhodeisland": ["us-house", "county", "school-district-secondary", "school-district-elementary", "ri-senate", "municipality", "school-district-unified", "ri-house", "zip-code", "tribal-government", "police-station", "fire-station", "post-office"],
   "delaware": ["us-house", "county", "school-district-unified", "de-senate", "de-house", "zip-code", "county-subdivision", "municipality", "police-station", "fire-station", "post-office"],
@@ -5336,19 +5336,6 @@ trusted.
             "blocker": "Recorded 2026-11-12 when the instance was built dark, on Adam's state-level launch plan (claude.ai artifact 9egihee5Xeqt1kxsB5FKqD), WITHOUT a source survey: no county roster was read for this record, county by county or statewide. What the card says is me/index.html's own County block: each county is governed by an elected board of county commissioners and elects officers such as a sheriff, a register of deeds and a judge of probate. The boundary is TIGERweb State_County for STATE='23', 16 features, shipped as me/data/app/state-counties.json. Commissioner districts are not drawn: TIGER carries no such layer. ROUTES NOT YET READ, government publishers first: each county's own website; the Secretary of State's election results, which name who won each county seat. A statewide association of counties is an association rather than a government, so it comes after any government list. NOT YET ASKED, and no ask is drafted. PARTLY CLOSED 2026-11-30 (Adam's \"County boards, names now\" of that day): the County card names every county's board of county commissioners, 60 members, each the winner of the seat's most recent general election, read by me/scripts/build_me_county_commissioners.py from the Secretary of State's county commissioner spreadsheets (GET https://www.maine.gov/sos/sites/maine.gov.sos/files/inline-files/County%20Commissioner.xlsx for 2022 and .../content/assets/County-20Commissioner-20FINAL.xlsx for 2024, stdlib client with the pinned Chrome 126 headers, 2026-11-30 -> 200; the districtry/1.0 token gets HTTP 403 from CloudFront on both the requests and stdlib clients the same day). Four seats are held by appointees: Piscataquis 3 and Waldo 1 from the Governor's notices of appointment (www.maine.gov/governor/mills/..., same client, 200), Somerset 2 and Washington 3 from the counties' own commissioner pages (districtry/1.0, 200). The leads to those four came from the Maine County Commissioners Association's March 2026 directory, which is not used as a source; it also swaps Knox Districts 2 and 3, which Knox County's own page numbers as the results do. The 28 seats on the 3 November 2026 ballot (the 2026 spreadsheet, equal to the Secretary of State's cycle list revised 27 February 2026) are marked as changing on 1 January 2027. What stays open is the other county officers; the commissioner districts are gap me-commission-district-maps."
       },
       {
-            "id": "me-commission-district-maps",
-            "concept": "County government",
-            "area": "Maine — all 16 counties",
-            "counties": [],
-            "everyCounty": true,
-            "kind": "no-source",
-            "layer": "county",
-            "summary": "The County card names every commissioner and the towns each district takes in, but draws no district, so where a city is split between districts, as Lewiston, Auburn, Portland and Farmington are, it cannot say whose seat an address is in.",
-            "why": "The only map of Maine's county commissioner districts found is the state's from 2013, and the districts have been redrawn since; state law describes them town by town and, inside a split city, street by street.",
-            "wanted": "A current map file of the county commissioner districts, from the Secretary of State, the state's mapping office or a county.",
-            "blocker": "MEASURED 2026-11-30 by the Maine county commissioner build. GET https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineSociety/FeatureServer?f=json, districtry/1.0 client (robots.txt on that host answers HTTP 403, read as no policy) -> 200, service copyright 'Maine Office of GIS, US Census Bureau', 18 layers, the only commissioner layer being 6 'County Commissioners 2013'. That vintage predates the districts in force: Title 30-A section 67 (read as the Secretary of State's county detail PDF, last modified 2021-11-18) was rewritten after the 2020 census, and the cycle list of 27 February 2026 records Franklin County redistricted into five districts from 1 January 2025. One web search for a newer layer found none. The card lists the towns each district's latest race tabulated instead (me/scripts/build_me_county_commissioners.py). NOT YET ASKED, and no ask is drafted."
-      },
-      {
             "id": "me-municipal-officeholders",
             "concept": "City government",
             "area": "Maine",
@@ -6364,6 +6351,33 @@ to both. The rest of Missouri's cities are in `mo-municipal-officeholders`.
 The record's blocker as it stood at retirement follows.
 
 > Measured 2026-10-21 in the Secretary of State's 2025-2026 Missouri Roster, read by mo/scripts/build_mo_county_officials.py: the City of St. Louis's entry names the mayor, the President of the Board of Aldermen and the city's other elected officers, and none of the fourteen ward aldermen, so the County card names those two and its note says the roster does not name the Board's ward members. The city is its own county (GEOID 29510) and its own county subdivision (FUNCSTAT F), so no county layer draws a ward. The city's own list of aldermen, its ward map and its hosts' robots.txt have not been read for this record. ROUTE: read the city's own list of aldermen by ward and its current ward map as their own change, the way the Mississippi and Arkansas instances read their largest cities' own pages and prove them on every build.
+
+## Closed record — Maine's county commissioner district maps (opened 2026-11-30, closed 2026-12-02)
+
+This was the `me-commission-district-maps` gap in the Maine block above. The
+County card named every commissioner and listed the towns each district's
+latest race was tabulated in, and drew no district, because the only map of
+the districts found was the state's from 2013.
+
+CLOSED 2026-12-02. The 2013 layer was the only commissioner layer in the one
+service measured (MaineSociety); listing every service the Maine Office of
+GIS publishes on services1.arcgis.com (1,125, read with the districtry token
+on 2026-12-02) found two more: "Maine Voting Districts 2021 County
+Commissioners", which its service calls the authoritative layer of the
+districts set in 2021 after the 2020 census (58 records, all 16 counties),
+and "Maine Voting Districts 2024 County Commissioners Update", Franklin
+County's five districts in effect from 5 November 2024. The County
+Commissioner District layer draws the 60 districts from the two
+(`me/scripts/build_me_commission_districts.py`; Douglas-Peucker at 4 m,
+100.00% point agreement) and names each district's commissioner from the
+County card's file. Every district count matches the seats the tabulations
+name, and every town the tabulations count in a seat's race has at least
+98% of its 2020 population inside that district on the map (489 town
+mentions; 45 township spellings not read by name). The lesson for the next
+record of this kind: list the publisher's services before concluding from
+one. The record's blocker as it stood at retirement follows.
+
+> MEASURED 2026-11-30 by the Maine county commissioner build. GET https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineSociety/FeatureServer?f=json, districtry/1.0 client (robots.txt on that host answers HTTP 403, read as no policy) -> 200, service copyright 'Maine Office of GIS, US Census Bureau', 18 layers, the only commissioner layer being 6 'County Commissioners 2013'. That vintage predates the districts in force: Title 30-A section 67 (read as the Secretary of State's county detail PDF, last modified 2021-11-18) was rewritten after the 2020 census, and the cycle list of 27 February 2026 records Franklin County redistricted into five districts from 1 January 2025. One web search for a newer layer found none. The card lists the towns each district's latest race tabulated instead (me/scripts/build_me_county_commissioners.py). NOT YET ASKED, and no ask is drafted.
 
 ## The ArcGIS GeoJSON export unnests interior rings (measured 2026-09-05)
 

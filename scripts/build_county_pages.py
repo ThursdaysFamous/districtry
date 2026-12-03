@@ -641,9 +641,9 @@ INSTANCES = [
     # seats held by appointees whom the Governor's notice or the county's own
     # page names; the seats on the 3 November 2026 ballot are marked as
     # changing on 1 January 2027 (Adam's "names now" of 2026-11-30). Each
-    # commissioner is elected by one district, which the app does not draw,
-    # so every page opens the County layer and lists the towns each district
-    # tabulated.
+    # commissioner is elected by one district, which the County Commissioner
+    # District layer draws in every county (since 2026-12-02), so every page
+    # opens that layer and lists the towns each district tabulated.
     dict(tag="me", state="Maine", concept="county-commissioner",
          index_page="county-commissioner.html",
          heading="%(county)s County Board of County Commissioners",
@@ -653,7 +653,6 @@ INSTANCES = [
          all_label="All Maine boards of county commissioners",
          app_name="districtry Maine", app_url="https://districtry.com/me/",
          district_word="", member_word="Commissioner",
-         cta_layers="county",
          adapters=("me_commissioners",),
          index_provenance="each name the winner of that seat's most recent "
                           "general election in the Maine Secretary of State's "
@@ -5269,7 +5268,8 @@ def me_commissioners(inst):
             nameless.add(name)
             continue
         changing = list(rec.get("ballot2026") or [])
-        closing = ["Each commissioner is elected by the voters of one district. "
+        closing = ["Each commissioner is elected by the voters of one district, "
+                   "which the map's County Commissioner District layer draws. "
                    "The towns the Secretary of State counted in each district's "
                    "latest election are below; where a town is split between "
                    "districts, the county can say which one an address is in."]
@@ -5298,8 +5298,9 @@ def me_commissioners(inst):
                      "source_file": path,
                      "lede": esc(ME_LEDE), "standfirst": ME_STANDFIRST,
                      "desc": ME_DESC, "disclaimer": ME_DISCLAIMER,
-                     "cta_note": ("Opens the map with the county layer on, whose "
-                                  "card lists this board from the same records."),
+                     "cta_note": ("Opens the map with the county and county "
+                                  "commissioner district layers on. The district's "
+                                  "card names its commissioner from the same records."),
                      "source_html": source_html, "closing": closing}
     note = ("%d of Maine's 16 counties, every seat named from the state's "
             "election results or a government source naming its appointee" % len(out))

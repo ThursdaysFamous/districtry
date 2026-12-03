@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">15 layers — 5 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">16 layers — 6 political and legislative, 2 public safety, 3 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1216,6 +1216,18 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">me-senate-members.json, rebuilt weekly by CI from the Senate's own page of senators and each senator's page (legislature.maine.gov): each senator's name, party, e-mail address and page.</td>
                 <td data-label="Where it applies">Maine — statewide, all 35 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commissioner District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The county commissioner district covering the point, and the commissioner its voters elected.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineVotingDistricts2021CountyCommissioners/FeatureServer/0" target="_blank" rel="noopener">Maine Office of GIS for the Secretary of State and the Legislature, Maine Voting Districts 2021 County Commissioners (the authoritative layer of the districts set in 2021 after the 2020 census), 58 records for 16 counties, read 2026-12-02; Franklin County's three are replaced by its five districts in effect from 5 November 2024. Pre-built by me/scripts/build_me_commission_districts.py and shipped with the app: 60 districts in 16 counties. Licence: access public, user assumes risk (no copying ban, no credit condition).</a></li>
+                    <li><a href="https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Voting_Districts_2024_County_Commissioners_Update/FeatureServer/19" target="_blank" rel="noopener">Maine Office of GIS for the Secretary of State, Maine Voting Districts 2024 County Commissioners Update: Franklin County's five districts, in effect from 5 November 2024, read 2026-12-02.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">me-county-commissioners.json: every county's board of county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's tabulations, except four seats whose appointee a government source names (me/scripts/build_me_county_commissioners.py). Matched to a district by county and number; the build checks that every town the tabulations count in a seat's race has at least 98% of its 2020 population in that district (489 town mentions, measured 2026-12-02).</td>
+                <td data-label="Where it applies">Maine: 60 districts in all 16 counties.</td>
               </tr>
               <tr id="layer-me-house">
                 <th scope="row"><span class="layer-name">Maine House District</span><code>me-house</code></th>
@@ -1491,6 +1503,33 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Maine — statewide, all 35 districts"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/me/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commissioner District",
+      "description": "The county commissioner district covering the point, and the commissioner its voters elected. me-county-commissioners.json: every county's board of county commissioners, each member the winner of the seat's most recent general election, 2022 or 2024, from the Secretary of State's tabulations, except four seats whose appointee a government source names (me/scripts/build_me_county_commissioners.py). Matched to a district by county and number; the build checks that every town the tabulations count in a seat's race has at least 98% of its 2020 population in that district (489 town mentions, measured 2026-12-02).",
+      "url": "https://districtry.com/me/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/me/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Maine Office of GIS for the Secretary of State and the Legislature, Maine Voting Districts 2021 County Commissioners (the authoritative layer of the districts set in 2021 after the 2020 census), 58 records for 16 counties, read 2026-12-02; Franklin County's three are replaced by its five districts in effect from 5 November 2024. Pre-built by me/scripts/build_me_commission_districts.py and shipped with the app: 60 districts in 16 counties. Licence: access public, user assumes risk (no copying ban, no credit condition).",
+          "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineVotingDistricts2021CountyCommissioners/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Maine Office of GIS for the Secretary of State, Maine Voting Districts 2024 County Commissioners Update: Franklin County's five districts, in effect from 5 November 2024, read 2026-12-02.",
+          "url": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/Maine_Voting_Districts_2024_County_Commissioners_Update/FeatureServer/19"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Maine: 60 districts in all 16 counties"
       }
     },
     {
