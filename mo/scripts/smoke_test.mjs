@@ -466,12 +466,15 @@ try {
         return wantGlow ? !!pane.querySelector("path.dst-glow") : true;
       }, needRegion, { timeout: QUERY_TIMEOUT }).then(() => true, () => false);
     }
-    // Springfield, Greene County: inside Missouri, and Greene's commission
-    // lines are not drawn (it is not in mo-commission-counties.json, which
-    // validate_index.py holds the coverage ring to).
-    const BAND_PROBE = { region: "Missouri", label: "Springfield, Greene County",
+    // Columbia, Boone County: inside Missouri, and Boone's commission lines
+    // are not drawn (it is not in mo-commission-counties.json, which
+    // validate_index.py holds the coverage ring to). TIGERweb names Boone
+    // County and Columbia township here (control: the State Capitol answers
+    // Cole County), measured 2026-12-03. It was Springfield, Greene County,
+    // until Greene's districts were drawn that day.
+    const BAND_PROBE = { region: "Missouri", label: "Columbia, Boone County",
                          label_says: "County commission districts not drawn yet",
-                         lat: 37.2090, lng: -93.2923 };
+                         lat: 38.9517, lng: -92.3341 };
     const ready = await washPainted(true);
     check(`the wash painted its region band, so the band wording can be read (${BAND_PROBE.region})`,
       ready, ready ? "scope-mask pane carries dst-glow" :
