@@ -325,6 +325,13 @@ ACCEPTED_DROPS = {
         50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
             "County Commission District layer (al/scripts/build_al_commission_districts.py); "
             "50 counties still carry the flag"),
+    # Utah, 2026-12-03: the flag left both counties whose members are partly
+    # elected by district, Salt Lake and Grand, when the County Commission
+    # District layer started drawing them (ut/scripts/build_ut_commission_districts.py).
+    "ut/data/app/ut-county-commissioners.json:wardsDrawn":
+        "2026-12-03 -- Salt Lake County's and Grand County's districts, the only Utah "
+        "counties whose pages say a district's voters elect a member, are drawn on the "
+        "County Commission District layer (ut/scripts/build_ut_commission_districts.py)",
     # Colorado county commissioners, 2026-12-03: `byUnknown` marks a seat whose
     # county's page does not say who elects it. The Secretary of State's audit
     # files of the 3 November 2026 general measured that El Paso's and
