@@ -90,10 +90,9 @@ shared council module (`wy/data/app/wy-county-commissioners.json`). Crook's site
 automated reader and Natrona's answers this project's reader with HTTP 403, so both pages were read once
 by hand in Adam's Chrome and are kept as excerpts in `wy/data/source/councils/`. No county's page says
 whether the whole county or a district's voters elect its commissioners; since 2026-12-03 the card's
-"How the seats are elected" line comes from the county's own 2026 results or election proclamation: 18
+"How the seats are elected" line comes from the county's own results or election proclamation: 20
 counties elect every commissioner countywide, Fremont's districts each elect one (its district map is not
-published, so it is not drawn), and for Crook, Johnson, Natrona and Washakie the card says the page does
-not say (gap `wy-commission-district-maps`; the builder's docstring lists each county's document). The winners of 3 November 2026 take office in January 2027,
+published, so it is not drawn), and for Johnson and Washakie the card says the page does not say (gap `wy-commission-district-maps`; the builder's docstring lists each county's document). The winners of 3 November 2026 take office in January 2027,
 which the card says. The other county officers, such as the clerk and the sheriff, are not named (gap
 `wy-county-officials`).
 
