@@ -27,6 +27,14 @@
     "state house district",
     "maine house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -217,6 +225,18 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-70.85079,43.31839]},"properties":{"layer":"me-house","id":"148","name":"State House District 148","bbox":[-70.92501,43.23774,-70.74626,43.41668]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-70.72669,43.25727]},"properties":{"layer":"me-house","id":"149","name":"State House District 149","bbox":[-70.81764,43.19723,-70.65291,43.3987]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-70.78791,43.15283]},"properties":{"layer":"me-house","id":"150","name":"State House District 150","bbox":[-70.83361,43.09283,-70.7332,43.23167]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.57658,43.0062]},"properties":{"layer":"me-house","id":"151","name":"State House District 151","bbox":[-70.76643,42.91713,-70.52888,43.14832]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.57658,43.0062]},"properties":{"layer":"me-house","id":"151","name":"State House District 151","bbox":[-70.76643,42.91713,-70.52888,43.14832]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.19175,44.1487]},"properties":{"layer":"city-ward","id":"2338740-1","name":"Lewiston Ward 1","bbox":[-70.22342,44.10143,-70.16546,44.16752]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.17429,44.12416]},"properties":{"layer":"city-ward","id":"2338740-2","name":"Lewiston Ward 2","bbox":[-70.20365,44.10091,-70.1402,44.15004]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.21786,44.09725]},"properties":{"layer":"city-ward","id":"2338740-3","name":"Lewiston Ward 3","bbox":[-70.22425,44.0894,-70.19708,44.1057]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.16422,44.10117]},"properties":{"layer":"city-ward","id":"2338740-4","name":"Lewiston Ward 4","bbox":[-70.19676,44.08753,-70.14633,44.12946]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.20332,44.09395]},"properties":{"layer":"city-ward","id":"2338740-5","name":"Lewiston Ward 5","bbox":[-70.21513,44.08779,-70.19231,44.1012]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.16117,44.05557]},"properties":{"layer":"city-ward","id":"2338740-6","name":"Lewiston Ward 6","bbox":[-70.20818,44.00536,-70.11525,44.13798]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.19361,44.08676]},"properties":{"layer":"city-ward","id":"2338740-7","name":"Lewiston Ward 7","bbox":[-70.22135,44.07547,-70.16416,44.09719]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.13004,43.64217]},"properties":{"layer":"city-ward","id":"2360545-1","name":"Portland District 1","bbox":[-70.27803,43.60636,-70.07694,43.71454]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.27323,43.65079]},"properties":{"layer":"city-ward","id":"2360545-2","name":"Portland District 2","bbox":[-70.29099,43.63907,-70.25456,43.66478]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.319,43.66286]},"properties":{"layer":"city-ward","id":"2360545-3","name":"Portland District 3","bbox":[-70.3473,43.64545,-70.27465,43.68647]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.27781,43.68668]},"properties":{"layer":"city-ward","id":"2360545-4","name":"Portland District 4","bbox":[-70.2953,43.66989,-70.2443,43.71089]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-70.3065,43.70223]},"properties":{"layer":"city-ward","id":"2360545-5","name":"Portland District 5","bbox":[-70.33626,43.66904,-70.27723,43.72753]}}
  ]
 }

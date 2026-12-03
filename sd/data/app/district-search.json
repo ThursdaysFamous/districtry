@@ -28,6 +28,14 @@
     "state house district",
     "south dakota house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -103,6 +111,15 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-103.22994,44.06735]},"properties":{"layer":"sd-house","id":"32","name":"State House District 32","bbox":[-103.25158,44.035,-103.17952,44.11259]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-103.44377,44.07932]},"properties":{"layer":"sd-house","id":"33","name":"State House District 33","bbox":[-103.6014,43.96734,-103.19165,44.18391]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-103.28731,44.07474]},"properties":{"layer":"sd-house","id":"34","name":"State House District 34","bbox":[-103.3828,44.01456,-103.2315,44.1335]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.12781,44.10319]},"properties":{"layer":"sd-house","id":"35","name":"State House District 35","bbox":[-103.22976,44.03115,-103.04794,44.14087]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.12781,44.10319]},"properties":{"layer":"sd-house","id":"35","name":"State House District 35","bbox":[-103.22976,44.03115,-103.04794,44.14087]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.46597,45.4791]},"properties":{"layer":"city-ward","id":"4600100-Northeast","name":"Aberdeen Northeast District","bbox":[-98.47975,45.45898,-98.41282,45.50122]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.4923,45.47207]},"properties":{"layer":"city-ward","id":"4600100-Northwest","name":"Aberdeen Northwest District","bbox":[-98.52635,45.45902,-98.47916,45.49585]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.46052,45.45139]},"properties":{"layer":"city-ward","id":"4600100-Southeast","name":"Aberdeen Southeast District","bbox":[-98.4822,45.42302,-98.39221,45.46627]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.48958,45.4516]},"properties":{"layer":"city-ward","id":"4600100-Southwest","name":"Aberdeen Southwest District","bbox":[-98.51856,45.43221,-98.4777,45.45952]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.73117,43.53862]},"properties":{"layer":"city-ward","id":"4659020-Central","name":"Sioux Falls Central District","bbox":[-96.78067,43.50814,-96.69617,43.57311]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.68985,43.5545]},"properties":{"layer":"city-ward","id":"4659020-Northeast","name":"Sioux Falls Northeast District","bbox":[-96.72993,43.51481,-96.5988,43.6202]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.77283,43.57002]},"properties":{"layer":"city-ward","id":"4659020-Northwest","name":"Sioux Falls Northwest District","bbox":[-96.87067,43.51477,-96.72803,43.64521]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.68757,43.50842]},"properties":{"layer":"city-ward","id":"4659020-Southeast","name":"Sioux Falls Southeast District","bbox":[-96.74854,43.4643,-96.60126,43.52938]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.76846,43.49493]},"properties":{"layer":"city-ward","id":"4659020-Southwest","name":"Sioux Falls Southwest District","bbox":[-96.84589,43.46431,-96.73121,43.5225]}}
  ]
 }

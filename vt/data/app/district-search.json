@@ -29,6 +29,14 @@
     "vermont house district"
    ],
    "match": "name"
+  },
+  "city-ward": {
+   "name": "Burlington Ward",
+   "label": "Burlington Ward",
+   "phrases": [
+    "burlington ward"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -157,6 +165,18 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-72.71684,43.83676]},"properties":{"layer":"vt-house","id":"Windsor-Addison","name":"Windsor-Addison State House District","bbox":[-73.00164,43.68422,-72.5736,43.9742]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-72.48752,43.89837]},"properties":{"layer":"vt-house","id":"Windsor-Orange-1","name":"Windsor-Orange-1 State House District","bbox":[-72.64469,43.75653,-72.3942,43.96619]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-72.3409,43.8101]},"properties":{"layer":"vt-house","id":"Windsor-Orange-2","name":"Windsor-Orange-2 State House District","bbox":[-72.52834,43.69233,-72.16788,43.92897]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.61618,43.26486]},"properties":{"layer":"vt-house","id":"Windsor-Windham","name":"Windsor-Windham State House District","bbox":[-72.77337,43.07088,-72.54545,43.35197]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-72.61618,43.26486]},"properties":{"layer":"vt-house","id":"Windsor-Windham","name":"Windsor-Windham State House District","bbox":[-72.77337,43.07088,-72.54545,43.35197]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.18826,44.48121]},"properties":{"layer":"city-ward","id":"5010675-1","name":"Burlington Ward 1","bbox":[-73.2061,44.47214,-73.17653,44.49118]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.21126,44.49582]},"properties":{"layer":"city-ward","id":"5010675-2","name":"Burlington Ward 2","bbox":[-73.2269,44.48313,-73.20202,44.50889]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.21663,44.4796]},"properties":{"layer":"city-ward","id":"5010675-3","name":"Burlington Ward 3","bbox":[-73.22516,44.47144,-73.20568,44.48486]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.26297,44.51128]},"properties":{"layer":"city-ward","id":"5010675-4","name":"Burlington Ward 4","bbox":[-73.27701,44.48799,-73.23231,44.52568]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.21653,44.45423]},"properties":{"layer":"city-ward","id":"5010675-5","name":"Burlington Ward 5","bbox":[-73.23256,44.44594,-73.20771,44.47478]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.19983,44.46279]},"properties":{"layer":"city-ward","id":"5010675-6","name":"Burlington Ward 6","bbox":[-73.21371,44.45415,-73.18998,44.4764]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.24659,44.51651]},"properties":{"layer":"city-ward","id":"5010675-7","name":"Burlington Ward 7","bbox":[-73.27386,44.4832,-73.21474,44.53949]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.20568,44.47724]},"properties":{"layer":"city-ward","id":"5010675-8","name":"Burlington Ward 8","bbox":[-73.21121,44.47092,-73.19265,44.48076]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.21126,44.49582]},"properties":{"layer":"city-ward","id":"5010675-Central","name":"Burlington Central District","bbox":[-73.2269,44.47144,-73.20202,44.50889]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.19154,44.48052]},"properties":{"layer":"city-ward","id":"5010675-East","name":"Burlington East District","bbox":[-73.21121,44.47092,-73.17653,44.49118]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.24904,44.51155]},"properties":{"layer":"city-ward","id":"5010675-North","name":"Burlington North District","bbox":[-73.27701,44.4832,-73.21474,44.53948]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-73.20145,44.46379]},"properties":{"layer":"city-ward","id":"5010675-South","name":"Burlington South District","bbox":[-73.23256,44.44594,-73.18998,44.4764]}}
  ]
 }

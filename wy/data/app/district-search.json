@@ -27,6 +27,14 @@
     "state house district",
     "wyoming house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -123,6 +131,12 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-106.38353,42.8428]},"properties":{"layer":"wy-house","id":"59","name":"State House District 59","bbox":[-106.42451,42.81789,-106.33701,42.86396]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-109.45925,41.50324]},"properties":{"layer":"wy-house","id":"60","name":"State House District 60","bbox":[-109.50245,41.47433,-109.42548,41.52024]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-104.75903,41.14751]},"properties":{"layer":"wy-house","id":"61","name":"State House District 61","bbox":[-104.77164,41.12867,-104.73237,41.16012]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.96422,42.8934]},"properties":{"layer":"wy-house","id":"62","name":"State House District 62","bbox":[-106.34318,42.43138,-105.5605,43.49583]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.96422,42.8934]},"properties":{"layer":"wy-house","id":"62","name":"State House District 62","bbox":[-106.34318,42.43138,-105.5605,43.49583]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.32196,42.84164]},"properties":{"layer":"city-ward","id":"5613150-1","name":"Casper Ward 1","bbox":[-106.34524,42.79141,-106.29751,42.86545]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.35032,42.82504]},"properties":{"layer":"city-ward","id":"5613150-2","name":"Casper Ward 2","bbox":[-106.43498,42.79138,-106.337,42.84153]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.28196,42.84247]},"properties":{"layer":"city-ward","id":"5613150-3","name":"Casper Ward 3","bbox":[-106.31225,42.81714,-106.21591,42.86082]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.8154,41.13999]},"properties":{"layer":"city-ward","id":"5613900-1","name":"Cheyenne Ward 1","bbox":[-104.91529,41.06261,-104.78535,41.16783]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.7802,41.17057]},"properties":{"layer":"city-ward","id":"5613900-2","name":"Cheyenne Ward 2","bbox":[-104.84776,41.15364,-104.72571,41.19303]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.76943,41.1449]},"properties":{"layer":"city-ward","id":"5613900-3","name":"Cheyenne Ward 3","bbox":[-104.79891,41.04443,-104.67494,41.16021]}}
  ]
 }

@@ -28,6 +28,22 @@
     "nevada assembly district",
     "state assembly district"
    ]
+  },
+  "county-commissioner": {
+   "name": "County Commission District",
+   "label": "County Commission District",
+   "phrases": [
+    "county commission district"
+   ],
+   "match": "name"
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -97,6 +113,38 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-119.59886,38.92194]},"properties":{"layer":"nv-assembly","id":"39","name":"Assembly District 39","bbox":[-120.00343,38.53596,-119.13476,39.40006]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-119.5516,39.42652]},"properties":{"layer":"nv-assembly","id":"40","name":"Assembly District 40","bbox":[-120.0043,39.08481,-119.2798,39.62889]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-115.15899,35.98518]},"properties":{"layer":"nv-assembly","id":"41","name":"Assembly District 41","bbox":[-115.18159,35.95984,-115.12077,36.05728]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.26058,36.09856]},"properties":{"layer":"nv-assembly","id":"42","name":"Assembly District 42","bbox":[-115.28838,36.06619,-115.20804,36.14089]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.26058,36.09856]},"properties":{"layer":"nv-assembly","id":"42","name":"Assembly District 42","bbox":[-115.28838,36.06619,-115.20804,36.14089]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.88657,35.47369]},"properties":{"layer":"county-commissioner","id":"32003-A","name":"Clark County District A","bbox":[-115.38671,35.00185,-114.56901,36.11551]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.72067,36.48716]},"properties":{"layer":"county-commissioner","id":"32003-B","name":"Clark County District B","bbox":[-115.89686,36.01284,-114.04278,36.85366]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.70728,36.39949]},"properties":{"layer":"county-commissioner","id":"32003-C","name":"Clark County District C","bbox":[-115.89572,36.12193,-115.19075,36.60028]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.14878,36.2164]},"properties":{"layer":"county-commissioner","id":"32003-D","name":"Clark County District D","bbox":[-115.22405,36.15883,-115.08,36.28421]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.96394,36.14623]},"properties":{"layer":"county-commissioner","id":"32003-E","name":"Clark County District E","bbox":[-115.20543,35.97631,-114.88418,36.21064]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.48435,35.9608]},"properties":{"layer":"county-commissioner","id":"32003-F","name":"Clark County District F","bbox":[-115.85134,35.59112,-115.0771,36.28094]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.88789,35.89709]},"properties":{"layer":"county-commissioner","id":"32003-G","name":"Clark County District G","bbox":[-115.18087,35.67699,-114.72211,36.13703]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.95246,36.01397]},"properties":{"layer":"city-ward","id":"3231900-1","name":"Henderson Ward 1","bbox":[-115.01841,35.92522,-114.90234,36.1303]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.10924,35.96132]},"properties":{"layer":"city-ward","id":"3231900-2","name":"Henderson Ward 2","bbox":[-115.21285,35.89679,-114.9882,36.02466]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.98354,36.06654]},"properties":{"layer":"city-ward","id":"3231900-3","name":"Henderson Ward 3","bbox":[-115.0871,36.02168,-114.95607,36.08758]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.07623,36.03182]},"properties":{"layer":"city-ward","id":"3231900-4","name":"Henderson Ward 4","bbox":[-115.12589,35.9914,-115.04626,36.07107]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.24262,36.16646]},"properties":{"layer":"city-ward","id":"3240000-1","name":"Las Vegas Ward 1","bbox":[-115.28034,36.14366,-115.15123,36.21825]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.37297,36.18312]},"properties":{"layer":"city-ward","id":"3240000-2","name":"Las Vegas Ward 2","bbox":[-115.40659,36.12956,-115.25983,36.21821]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.0798,36.17372]},"properties":{"layer":"city-ward","id":"3240000-3","name":"Las Vegas Ward 3","bbox":[-115.20813,36.12979,-115.06209,36.18881]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.28163,36.21809]},"properties":{"layer":"city-ward","id":"3240000-4","name":"Las Vegas Ward 4","bbox":[-115.3695,36.1913,-115.23996,36.30811]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.15862,36.1864]},"properties":{"layer":"city-ward","id":"3240000-5","name":"Las Vegas Ward 5","bbox":[-115.24706,36.16623,-115.12505,36.24786]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.29237,36.35773]},"properties":{"layer":"city-ward","id":"3240000-6","name":"Las Vegas Ward 6","bbox":[-115.40633,36.24639,-115.20649,36.4015]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.06116,36.2844]},"properties":{"layer":"city-ward","id":"3251800-1","name":"North Las Vegas Ward 1","bbox":[-115.13892,36.18482,-114.89303,36.43527]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.13253,36.23286]},"properties":{"layer":"city-ward","id":"3251800-2","name":"North Las Vegas Ward 2","bbox":[-115.2121,36.18842,-115.0986,36.28374]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.19048,36.26379]},"properties":{"layer":"city-ward","id":"3251800-3","name":"North Las Vegas Ward 3","bbox":[-115.20763,36.21728,-115.15672,36.33532]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-115.14011,36.30397]},"properties":{"layer":"city-ward","id":"3251800-4","name":"North Las Vegas Ward 4","bbox":[-115.18948,36.2284,-115.07983,36.33586]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.8013,39.5387]},"properties":{"layer":"city-ward","id":"3260600-1","name":"Reno Ward 1","bbox":[-119.86251,39.51268,-119.77608,39.5637]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.84954,39.49004]},"properties":{"layer":"city-ward","id":"3260600-2","name":"Reno Ward 2","bbox":[-119.91747,39.46162,-119.78252,39.52397]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.76898,39.49878]},"properties":{"layer":"city-ward","id":"3260600-3","name":"Reno Ward 3","bbox":[-119.81268,39.44055,-119.70501,39.53145]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.87996,39.66483]},"properties":{"layer":"city-ward","id":"3260600-4","name":"Reno Ward 4","bbox":[-120.00117,39.55275,-119.77868,39.72295]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.89767,39.53584]},"properties":{"layer":"city-ward","id":"3260600-5","name":"Reno Ward 5","bbox":[-120.00233,39.48008,-119.82471,39.55494]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.73551,39.43036]},"properties":{"layer":"city-ward","id":"3260600-6","name":"Reno Ward 6","bbox":[-119.79871,39.37948,-119.69114,39.47698]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.75433,39.53266]},"properties":{"layer":"city-ward","id":"3268400-1","name":"Sparks Ward 1","bbox":[-119.78079,39.51635,-119.72673,39.54932]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.74366,39.55584]},"properties":{"layer":"city-ward","id":"3268400-2","name":"Sparks Ward 2","bbox":[-119.78078,39.54716,-119.72638,39.58549]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.71121,39.53637]},"properties":{"layer":"city-ward","id":"3268400-3","name":"Sparks Ward 3","bbox":[-119.74094,39.51194,-119.6775,39.59256]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.6812,39.60752]},"properties":{"layer":"city-ward","id":"3268400-4","name":"Sparks Ward 4","bbox":[-119.72507,39.56425,-119.64971,39.63842]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.7218,39.60646]},"properties":{"layer":"city-ward","id":"3268400-5","name":"Sparks Ward 5","bbox":[-119.75687,39.54596,-119.69512,39.65056]}}
  ]
 }

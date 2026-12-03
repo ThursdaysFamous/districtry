@@ -28,6 +28,14 @@
     "state house district",
     "idaho house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -102,6 +110,24 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-112.20255,43.52575]},"properties":{"layer":"id-house","id":"32","name":"State House District 32","bbox":[-112.52008,43.36631,-111.94404,43.62662]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-112.01278,43.48979]},"properties":{"layer":"id-house","id":"33","name":"State House District 33","bbox":[-112.10289,43.46691,-111.98389,43.52571]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-111.53177,43.75421]},"properties":{"layer":"id-house","id":"34","name":"State House District 34","bbox":[-111.98353,43.62195,-111.39862,43.93014]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.40204,42.71463]},"properties":{"layer":"id-house","id":"35","name":"State House District 35","bbox":[-112.30176,41.99954,-111.04349,43.98431]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.40204,42.71463]},"properties":{"layer":"id-house","id":"35","name":"State House District 35","bbox":[-112.30176,41.99954,-111.04349,43.98431]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.33047,43.64738]},"properties":{"layer":"city-ward","id":"1608830-1","name":"Boise District 1","bbox":[-116.36568,43.5739,-116.30913,43.67423]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.29205,43.62716]},"properties":{"layer":"city-ward","id":"1608830-2","name":"Boise District 2","bbox":[-116.31436,43.60489,-116.23746,43.66002]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.26137,43.5937]},"properties":{"layer":"city-ward","id":"1608830-3","name":"Boise District 3","bbox":[-116.31427,43.56839,-116.20634,43.62063]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.19877,43.56089]},"properties":{"layer":"city-ward","id":"1608830-4","name":"Boise District 4","bbox":[-116.29601,43.50217,-116.09464,43.59806]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.17728,43.60364]},"properties":{"layer":"city-ward","id":"1608830-5","name":"Boise District 5","bbox":[-116.23066,43.54419,-116.09419,43.64415]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.22149,43.64562]},"properties":{"layer":"city-ward","id":"1608830-6","name":"Boise District 6","bbox":[-116.31403,43.62036,-116.16836,43.69206]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.44207,43.62579]},"properties":{"layer":"city-ward","id":"1652120-1","name":"Meridian District 1","bbox":[-116.48353,43.59494,-116.41373,43.67143]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.39545,43.65047]},"properties":{"layer":"city-ward","id":"1652120-2","name":"Meridian District 2","bbox":[-116.4253,43.63377,-116.37451,43.66291]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.39988,43.61868]},"properties":{"layer":"city-ward","id":"1652120-3","name":"Meridian District 3","bbox":[-116.4337,43.60863,-116.37453,43.63399]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.35319,43.61543]},"properties":{"layer":"city-ward","id":"1652120-4","name":"Meridian District 4","bbox":[-116.39373,43.59337,-116.33941,43.66295]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.35357,43.58344]},"properties":{"layer":"city-ward","id":"1652120-5","name":"Meridian District 5","bbox":[-116.39402,43.53186,-116.33438,43.59744]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.43755,43.60174]},"properties":{"layer":"city-ward","id":"1652120-6","name":"Meridian District 6","bbox":[-116.46361,43.54183,-116.37104,43.62399]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.56936,43.59838]},"properties":{"layer":"city-ward","id":"1656260-1","name":"Nampa District 1","bbox":[-116.61323,43.56223,-116.51315,43.65593]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.51941,43.61231]},"properties":{"layer":"city-ward","id":"1656260-2","name":"Nampa District 2","bbox":[-116.5532,43.51734,-116.47352,43.63418]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.58105,43.57721]},"properties":{"layer":"city-ward","id":"1656260-3","name":"Nampa District 3","bbox":[-116.5931,43.52354,-116.53276,43.5851]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.56448,43.56022]},"properties":{"layer":"city-ward","id":"1656260-4","name":"Nampa District 4","bbox":[-116.5928,43.53189,-116.55287,43.57114]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.57936,43.56244]},"properties":{"layer":"city-ward","id":"1656260-5","name":"Nampa District 5","bbox":[-116.64111,43.52559,-116.57256,43.59043]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-116.60495,43.60181]},"properties":{"layer":"city-ward","id":"1656260-6","name":"Nampa District 6","bbox":[-116.64418,43.56865,-116.58962,43.61952]}}
  ]
 }

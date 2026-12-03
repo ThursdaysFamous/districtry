@@ -82,6 +82,15 @@ lettered Senate "I", "0" for an at-large seat, and a named district's own
 name ("Third Middlesex", "Hillsborough 12"). --check re-derives every point,
 extent and name from the boundary files, as it does for Illinois's.
 
+CITY AND COUNTY DISTRICTS (--national, since 2026-12-03). Every layer an app
+draws with ENGINE city-council-cards' registerCityWardLayer (the city council
+districts of 26 states, and the county commission districts of Alabama,
+Colorado, Nevada and Utah) is indexed too, read from the file that call loads,
+so a new city in a ward file fails --check until the index is rebuilt. These
+are matched by name ("Austin District 2", "Dale County District 4": the city
+or county, then the district's own label, as the map's hover prints it), and
+each id is the ward's own key, which the City card's roster join uses.
+
 Usage:
   python3 scripts/build_district_search.py            # rebuild Illinois (network, shapely, playwright)
   python3 scripts/build_district_search.py --national [tx fl ...]   # rebuild the other states (offline, shapely)
@@ -839,6 +848,21 @@ def national_boundary_file(tag, lid, concept):
     return "%s-legislative-districts.json" % tag
 
 
+WARD_CALL = re.compile(r"\bregisterCityWardLayer\(\{(.*?)\n  \}\);", re.S)
+
+
+def ward_layers(tag):
+    """[(layer id, file)] for every registerCityWardLayer call in the app."""
+    html = open(os.path.join(ROOT, tag, "index.html"), encoding="utf-8").read()
+    out = []
+    for body in WARD_CALL.findall(html):
+        lid = re.search(r'\bid: *"([^"]+)"', body)
+        f = re.search(r'\bfile: *"data/app/([^"]+)"', body)
+        if lid and f:
+            out.append((lid.group(1), f.group(1)))
+    return out
+
+
 def national_layers(tag):
     """({layer id: spec}, {layer id: source}, problems) for one state."""
     src = load_json(NATIONAL)
@@ -870,6 +894,13 @@ def national_layers(tag):
             out[lid]["match"] = "name"
         sources[lid] = {"file": national_boundary_file(tag, lid, concept), "key": entry.get("key", "BASENAME"),
                         "named": entry.get("match") == "name"}
+    for lid, file in ward_layers(tag):
+        if lid not in labels:
+            problems.append("%s %s: not a layer %s/metro-worksheet.json registers" % (tag, lid, tag))
+            continue
+        out[lid] = {"name": labels[lid], "label": labels[lid], "phrases": [normalize_phrase(labels[lid])],
+                    "match": "name"}
+        sources[lid] = {"file": file, "key": "key", "ward": True}
     owner = {}
     for lid, spec in out.items():
         for p in spec["phrases"]:
@@ -902,7 +933,10 @@ def national_id(value, named):
 
 def national_title(spec, d, props):
     """The name a result shows: '<name> <id>' for a numbered district, the
-    at-large seat as such, and a named district's own NAME from the file."""
+    at-large seat as such, a named district's own NAME from the file, and a
+    city or county district as '<city> <label>' (its ward file's fields)."""
+    if "city" in props and "label" in props:
+        return "%s %s" % (" ".join(str(props["city"]).split()), " ".join(str(props["label"]).split()))
     if spec.get("match") == "name":
         return re.sub(r"\b0+(?=\d)", "", " ".join(str(props.get("NAME") or d).split()))
     if d == "0":
@@ -916,7 +950,10 @@ def national_groups(tag, lid, source):
     groups, props_of = {}, {}
     for f in feats:
         p = f.get("properties") or {}
-        d = national_id(p.get(source["key"]), source["named"])
+        if source.get("ward"):
+            d = str(p.get("key") or "") or None
+        else:
+            d = national_id(p.get(source["key"]), source["named"])
         if d is None:
             continue
         groups.setdefault(d, []).extend(rings_of(f.get("geometry")))
