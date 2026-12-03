@@ -11958,8 +11958,10 @@ function initKansasExplorer() {
   // A person elected from a district is that district's row (the pick,
   // the pin and the message are showDistrictHit's), counted as a name search
   function personRow(hit) {
+    // one call site, so the privacy page measures one event family
+    var count = function () { trackEvent("officeholder-search/" + (hit.layer || "statewide")); };
     if (hit.layer) {
-      hit.count = function () { trackEvent("officeholder-search/" + hit.layer); };
+      hit.count = count;
       var row = districtResultRow(hit);
       row.className += " person-result";
       return row;
@@ -11978,7 +11980,7 @@ function initKansasExplorer() {
       clearTimeout(debounceTimer);
       if (inFlightController) inFlightController.abort();
       districtSearchSeq++; // nothing still in flight may redraw the list now
-      trackEvent("officeholder-search/statewide");
+      count();
       map.fitBounds([[METRO_BBOX.minLat, METRO_BBOX.minLng], [METRO_BBOX.maxLat, METRO_BBOX.maxLng]]);
       openStatewideOfficials();
       geoResultsList.innerHTML = "";
