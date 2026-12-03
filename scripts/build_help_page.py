@@ -219,8 +219,8 @@ def body():
         "Delia Ramirez" or just "Ramirez", and the map goes to their district.</li>
       <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
         senator, shows the whole state and opens the list of everyone the state elects.</li>
-      <li>Press <span class="ui">Add to map</span> beside a district to draw it without
-        picking a spot. Add up to 10 to see who represents each one and how much they
+      <li>Press <span class="ui">Add to map</span> beside a district, or beside a person's name
+        to draw the district they were elected from, without picking a spot. Add up to 10 to see who represents each one and how much they
         overlap, and share a link that names the districts, not an address.</li>
     </ul>
     <p>If the place or the person is in another state districtry covers, that state's map opens
