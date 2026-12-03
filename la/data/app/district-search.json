@@ -27,6 +27,14 @@
     "state house district",
     "louisiana house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -179,6 +187,28 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-90.02386,29.93409]},"properties":{"layer":"la-house","id":"102","name":"State House District 102","bbox":[-90.05867,29.86666,-89.90236,29.95838]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-89.2046,29.91073]},"properties":{"layer":"la-house","id":"103","name":"State House District 103","bbox":[-90.0121,29.61755,-88.75839,30.21215]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-89.91596,30.33525]},"properties":{"layer":"la-house","id":"104","name":"State House District 104","bbox":[-90.08525,30.24601,-89.80106,30.45997]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.69801,29.43882]},"properties":{"layer":"la-house","id":"105","name":"State House District 105","bbox":[-90.07568,28.85513,-88.87923,29.9214]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.69801,29.43882]},"properties":{"layer":"la-house","id":"105","name":"State House District 105","bbox":[-90.07568,28.85513,-88.87923,29.9214]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.64927,32.44816]},"properties":{"layer":"city-ward","id":"2208920-1","name":"Bossier City District 1","bbox":[-93.69069,32.41975,-93.63025,32.48472]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.60156,32.51509]},"properties":{"layer":"city-ward","id":"2208920-2","name":"Bossier City District 2","bbox":[-93.73065,32.48464,-93.58433,32.54208]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.69928,32.51288]},"properties":{"layer":"city-ward","id":"2208920-3","name":"Bossier City District 3","bbox":[-93.7249,32.47198,-93.65654,32.52313]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.64607,32.54174]},"properties":{"layer":"city-ward","id":"2208920-4","name":"Bossier City District 4","bbox":[-93.70537,32.51659,-93.60959,32.5908]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.7159,32.5582]},"properties":{"layer":"city-ward","id":"2208920-5","name":"Bossier City District 5","bbox":[-93.74485,32.50826,-93.65699,32.5969]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.04154,30.52822]},"properties":{"layer":"city-ward","id":"2213960-1","name":"Central District 1","bbox":[-91.07445,30.46584,-90.97427,30.55428]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.00277,30.5156]},"properties":{"layer":"city-ward","id":"2213960-2","name":"Central District 2","bbox":[-91.03229,30.48032,-90.9679,30.54237]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.07218,30.54337]},"properties":{"layer":"city-ward","id":"2213960-3","name":"Central District 3","bbox":[-91.09617,30.51337,-91.02079,30.5876]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.002,30.55945]},"properties":{"layer":"city-ward","id":"2213960-4","name":"Central District 4","bbox":[-91.03689,30.53414,-90.97131,30.59087]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.06211,30.60565]},"properties":{"layer":"city-ward","id":"2213960-5","name":"Central District 5","bbox":[-91.10253,30.53091,-90.97941,30.64907]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.02642,30.24637]},"properties":{"layer":"city-ward","id":"2240735-1","name":"Lafayette District 1","bbox":[-92.07586,30.21053,-91.97134,30.29647]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.03775,30.21985]},"properties":{"layer":"city-ward","id":"2240735-2","name":"Lafayette District 2","bbox":[-92.10779,30.14245,-92.01901,30.23487]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.05253,30.17791]},"properties":{"layer":"city-ward","id":"2240735-3","name":"Lafayette District 3","bbox":[-92.10037,30.13794,-92.02363,30.21017]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.02742,30.16027]},"properties":{"layer":"city-ward","id":"2240735-4","name":"Lafayette District 4","bbox":[-92.07249,30.12181,-91.97341,30.21449]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.00371,30.22352]},"properties":{"layer":"city-ward","id":"2240735-5","name":"Lafayette District 5","bbox":[-92.03235,30.16552,-91.97642,30.27064]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.7785,30.26998]},"properties":{"layer":"city-ward","id":"2270805-A","name":"Slidell District A","bbox":[-89.79215,30.24097,-89.75282,30.27755]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.78566,30.24945]},"properties":{"layer":"city-ward","id":"2270805-B","name":"Slidell District B","bbox":[-89.79514,30.21718,-89.76043,30.26474]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.77245,30.28499]},"properties":{"layer":"city-ward","id":"2270805-C","name":"Slidell District C","bbox":[-89.7919,30.27728,-89.75826,30.3034]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.80894,30.32313]},"properties":{"layer":"city-ward","id":"2270805-D","name":"Slidell District D","bbox":[-89.83777,30.24544,-89.77991,30.35805]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.75446,30.28809]},"properties":{"layer":"city-ward","id":"2270805-E","name":"Slidell District E","bbox":[-89.76761,30.26893,-89.72333,30.29372]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.75695,30.29575]},"properties":{"layer":"city-ward","id":"2270805-F","name":"Slidell District F","bbox":[-89.77448,30.28988,-89.74711,30.30171]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.75967,30.30435]},"properties":{"layer":"city-ward","id":"2270805-G","name":"Slidell District G","bbox":[-89.77408,30.29208,-89.74335,30.31414]}}
  ]
 }

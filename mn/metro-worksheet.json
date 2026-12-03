@@ -575,8 +575,8 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 209,
-        "max_features": 209,
+        "min_features": 310,
+        "max_features": 310,
         "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Minnesota Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
@@ -738,7 +738,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-mn-shell-v16",
+    "cache_name": "districtry-mn-shell-v17",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

@@ -28,6 +28,14 @@
     "state house district",
     "delegate district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council Ward",
+   "label": "City Council Ward",
+   "phrases": [
+    "city council ward"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -149,6 +157,26 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-77.8735,39.43662]},"properties":{"layer":"wv-house","id":"97","name":"House of Delegates District 97","bbox":[-77.96772,39.35393,-77.76551,39.53257]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-77.96754,39.27637]},"properties":{"layer":"wv-house","id":"98","name":"House of Delegates District 98","bbox":[-78.03545,39.15343,-77.82692,39.3909]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84711,39.27307]},"properties":{"layer":"wv-house","id":"99","name":"House of Delegates District 99","bbox":[-77.92383,39.22576,-77.79067,39.35557]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.78537,39.37467]},"properties":{"layer":"wv-house","id":"100","name":"House of Delegates District 100","bbox":[-77.86089,39.13243,-77.71952,39.4505]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.78537,39.37467]},"properties":{"layer":"wv-house","id":"100","name":"House of Delegates District 100","bbox":[-77.86089,39.13243,-77.71952,39.4505]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.68755,38.38043]},"properties":{"layer":"city-ward","id":"5414600-1","name":"Charleston Ward 1","bbox":[-81.70715,38.36693,-81.64646,38.39646]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.60256,38.33976]},"properties":{"layer":"city-ward","id":"5414600-10","name":"Charleston Ward 10","bbox":[-81.62221,38.33266,-81.58367,38.35144]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.57737,38.35752]},"properties":{"layer":"city-ward","id":"5414600-11","name":"Charleston Ward 11","bbox":[-81.62201,38.33093,-81.56611,38.37772]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.66383,38.35511]},"properties":{"layer":"city-ward","id":"5414600-12","name":"Charleston Ward 12","bbox":[-81.67442,38.34241,-81.64669,38.36604]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.67143,38.33916]},"properties":{"layer":"city-ward","id":"5414600-13","name":"Charleston Ward 13","bbox":[-81.6787,38.3261,-81.65288,38.35157]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.64524,38.34609]},"properties":{"layer":"city-ward","id":"5414600-14","name":"Charleston Ward 14","bbox":[-81.66759,38.33459,-81.63543,38.35417]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.64713,38.32057]},"properties":{"layer":"city-ward","id":"5414600-15","name":"Charleston Ward 15","bbox":[-81.6697,38.3071,-81.63528,38.34044]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.63351,38.33166]},"properties":{"layer":"city-ward","id":"5414600-16","name":"Charleston Ward 16","bbox":[-81.6497,38.31644,-81.60741,38.34665]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.58,38.3246]},"properties":{"layer":"city-ward","id":"5414600-17","name":"Charleston Ward 17","bbox":[-81.60785,38.30924,-81.56041,38.33353]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.57296,38.31048]},"properties":{"layer":"city-ward","id":"5414600-18","name":"Charleston Ward 18","bbox":[-81.60136,38.29275,-81.55935,38.32842]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.68364,38.33629]},"properties":{"layer":"city-ward","id":"5414600-19","name":"Charleston Ward 19","bbox":[-81.7262,38.30569,-81.66882,38.34577]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.65773,38.3888]},"properties":{"layer":"city-ward","id":"5414600-2","name":"Charleston Ward 2","bbox":[-81.68098,38.3716,-81.62216,38.4042]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.59775,38.31535]},"properties":{"layer":"city-ward","id":"5414600-20","name":"Charleston Ward 20","bbox":[-81.64325,38.28314,-81.57811,38.33388]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.64961,38.37113]},"properties":{"layer":"city-ward","id":"5414600-3","name":"Charleston Ward 3","bbox":[-81.66011,38.36556,-81.64106,38.37842]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.66007,38.36684]},"properties":{"layer":"city-ward","id":"5414600-4","name":"Charleston Ward 4","bbox":[-81.66895,38.3593,-81.65054,38.37536]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.63469,38.36935]},"properties":{"layer":"city-ward","id":"5414600-5","name":"Charleston Ward 5","bbox":[-81.6468,38.36139,-81.62368,38.37826]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.64646,38.36001]},"properties":{"layer":"city-ward","id":"5414600-6","name":"Charleston Ward 6","bbox":[-81.65635,38.3537,-81.63554,38.36695]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.61825,38.36756]},"properties":{"layer":"city-ward","id":"5414600-7","name":"Charleston Ward 7","bbox":[-81.64697,38.35494,-81.61041,38.39319]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.62334,38.35147]},"properties":{"layer":"city-ward","id":"5414600-8","name":"Charleston Ward 8","bbox":[-81.63807,38.34186,-81.60388,38.3593]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.6368,38.35124]},"properties":{"layer":"city-ward","id":"5414600-9","name":"Charleston Ward 9","bbox":[-81.64595,38.33607,-81.61653,38.3581]}}
  ]
 }

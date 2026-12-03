@@ -35,6 +35,14 @@
     "city council district"
    ],
    "match": "name"
+  },
+  "county-commissioner": {
+   "name": "County Commissioner District",
+   "label": "County Commissioner District",
+   "phrases": [
+    "county commissioner district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -212,6 +220,26 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00478,46.8616]},"properties":{"layer":"city-ward","id":"3050200-3","name":"Missoula Ward 3","bbox":[-114.02437,46.85155,-113.92982,46.87657]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.00983,46.84087]},"properties":{"layer":"city-ward","id":"3050200-4","name":"Missoula Ward 4","bbox":[-114.0395,46.80902,-113.96029,46.8588]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-114.03682,46.82634]},"properties":{"layer":"city-ward","id":"3050200-5","name":"Missoula Ward 5","bbox":[-114.08664,46.79154,-114.01825,46.85241]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.03406,46.85747]},"properties":{"layer":"city-ward","id":"3050200-6","name":"Missoula Ward 6","bbox":[-114.07107,46.85155,-114.01848,46.89538]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-114.03406,46.85747]},"properties":{"layer":"city-ward","id":"3050200-6","name":"Missoula Ward 6","bbox":[-114.07107,46.85155,-114.01848,46.89538]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.76675,45.34825]},"properties":{"layer":"county-commissioner","id":"big-horn-1","name":"Big Horn County Commissioner District 1","bbox":[-108.69962,44.99387,-106.26367,46.0436]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.26747,45.60857]},"properties":{"layer":"county-commissioner","id":"big-horn-2","name":"Big Horn County Commissioner District 2","bbox":[-107.66823,45.35148,-106.72754,45.76832]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-107.50071,45.87741]},"properties":{"layer":"county-commissioner","id":"big-horn-3","name":"Big Horn County Commissioner District 3","bbox":[-107.66218,45.68392,-106.87712,46.04339]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.66793,48.20243]},"properties":{"layer":"county-commissioner","id":"blaine-1","name":"Blaine County Commissioner District 1","bbox":[-108.89096,47.92002,-108.41033,48.55949]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-109.21029,48.11794]},"properties":{"layer":"county-commissioner","id":"blaine-2","name":"Blaine County Commissioner District 2","bbox":[-109.55176,47.71994,-108.8854,48.59737]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-108.62241,48.73374]},"properties":{"layer":"county-commissioner","id":"blaine-3","name":"Blaine County Commissioner District 3","bbox":[-109.50569,48.41285,-108.23636,49.00043]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.98003,46.13201]},"properties":{"layer":"county-commissioner","id":"deer-lodge-1","name":"Deer Lodge County Commissioner District 1","bbox":[-112.98567,46.12556,-112.95694,46.13883]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.95235,46.12899]},"properties":{"layer":"county-commissioner","id":"deer-lodge-2","name":"Deer Lodge County Commissioner District 2","bbox":[-112.96251,46.12179,-112.94285,46.13514]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.94244,46.12601]},"properties":{"layer":"county-commissioner","id":"deer-lodge-3","name":"Deer Lodge County Commissioner District 3","bbox":[-112.94959,46.12031,-112.9222,46.13204]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-113.35868,45.90893]},"properties":{"layer":"county-commissioner","id":"deer-lodge-4","name":"Deer Lodge County Commissioner District 4","bbox":[-113.51753,45.75794,-112.5586,46.26686]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-113.13836,46.13482]},"properties":{"layer":"county-commissioner","id":"deer-lodge-5","name":"Deer Lodge County Commissioner District 5","bbox":[-113.28519,46.04633,-112.87476,46.22335]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.0321,45.1943]},"properties":{"layer":"county-commissioner","id":"madison-1","name":"Madison County Commissioner District 1","bbox":[-112.45773,44.78102,-111.67876,45.48062]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.98679,45.65509]},"properties":{"layer":"county-commissioner","id":"madison-2","name":"Madison County Commissioner District 2","bbox":[-112.70527,45.29021,-111.5262,45.85894]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.5765,44.95819]},"properties":{"layer":"county-commissioner","id":"madison-3","name":"Madison County Commissioner District 3","bbox":[-111.78144,44.70802,-111.35003,45.64234]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.89238,48.34101]},"properties":{"layer":"county-commissioner","id":"roosevelt-1","name":"Roosevelt County Commissioner District 1","bbox":[-105.22071,47.99605,-104.04395,48.56318]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.43416,48.16916]},"properties":{"layer":"county-commissioner","id":"roosevelt-2","name":"Roosevelt County Commissioner District 2","bbox":[-105.64696,48.06325,-105.1723,48.25903]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.62775,48.38636]},"properties":{"layer":"county-commissioner","id":"roosevelt-3","name":"Roosevelt County Commissioner District 3","bbox":[-105.84403,48.01031,-105.08329,48.56332]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.7761,46.553]},"properties":{"layer":"county-commissioner","id":"rosebud-1","name":"Rosebud County Commissioner District 1","bbox":[-107.89786,46.24967,-106.08633,46.85966]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.48129,45.97678]},"properties":{"layer":"county-commissioner","id":"rosebud-2","name":"Rosebud County Commissioner District 2","bbox":[-107.00753,45.63179,-106.15164,46.29057]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.49386,45.45008]},"properties":{"layer":"county-commissioner","id":"rosebud-3","name":"Rosebud County Commissioner District 3","bbox":[-106.76868,45.17727,-106.2334,45.68753]}}
  ]
 }

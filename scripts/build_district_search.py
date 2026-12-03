@@ -90,6 +90,10 @@ so a new city in a ward file fails --check until the index is rebuilt. These
 are matched by name ("Austin District 2", "Dale County District 4": the city
 or county, then the district's own label, as the map's hover prints it), and
 each id is the ward's own key, which the City card's roster join uses.
+A city or county layer with a loader of its own (Georgia's, Tennessee's and
+Missouri's county commissions, Iowa's per-city ward files, ...) is listed by
+hand in the phrase file's `local` table: the files it reads, an id template
+and a title template written to match its hover name.
 
 Usage:
   python3 scripts/build_district_search.py            # rebuild Illinois (network, shapely, playwright)
@@ -901,6 +905,14 @@ def national_layers(tag):
         out[lid] = {"name": labels[lid], "label": labels[lid], "phrases": [normalize_phrase(labels[lid])],
                     "match": "name"}
         sources[lid] = {"file": file, "key": "key", "ward": True}
+    for lid, entry in sorted((src.get("local") or {}).get(tag, {}).items()):
+        if lid not in labels or lid in out:
+            problems.append("%s %s: a local entry for a layer the worksheet does not register, or that is "
+                            "indexed already" % (tag, lid))
+            continue
+        out[lid] = {"name": labels[lid], "label": labels[lid], "phrases": [normalize_phrase(labels[lid])],
+                    "match": "name"}
+        sources[lid] = dict(entry, file=entry["files"][0], local=True)
     owner = {}
     for lid, spec in out.items():
         for p in spec["phrases"]:
@@ -935,6 +947,8 @@ def national_title(spec, d, props):
     """The name a result shows: '<name> <id>' for a numbered district, the
     at-large seat as such, a named district's own NAME from the file, and a
     city or county district as '<city> <label>' (its ward file's fields)."""
+    if "__title" in props:
+        return props["__title"]
     if "city" in props and "label" in props:
         return "%s %s" % (" ".join(str(props["city"]).split()), " ".join(str(props["label"]).split()))
     if spec.get("match") == "name":
@@ -944,8 +958,41 @@ def national_title(spec, d, props):
     return "%s %s" % (spec["name"], d)
 
 
+def add_rings(groups, d, rings):
+    """Append a district's rings, leaving out a ring it already has: McKinley
+    County's commission districts (nm) each repeat their polygon, which the app
+    reads as one (pointInGeometry tests each polygon) but an even-odd union
+    would cancel out."""
+    have = groups.setdefault(d, [])
+    seen = {tuple(map(tuple, r)) for r in have}
+    for r in rings:
+        k = tuple(map(tuple, r))
+        if k not in seen:
+            seen.add(k)
+            have.append(r)
+
+
+def local_fill(template, props, tag, lid):
+    try:
+        return " ".join(template.format_map({k: "" if v is None else str(v) for k, v in props.items()}).split())
+    except KeyError as e:
+        raise SystemExit("build-district-search: %s %s: a feature has no %s for the template %r"
+                         % (tag, lid, e, template))
+
+
 def national_groups(tag, lid, source):
     """({id: [rings]}, {id: title}) read from the shipped boundary file."""
+    if source.get("local"):
+        groups, props_of = {}, {}
+        for fn in source["files"]:
+            for f in load_json(os.path.join(ROOT, tag, "data", "app", fn))["features"]:
+                p = f.get("properties") or {}
+                d = local_fill(source["id"], p, tag, lid)
+                title = local_fill(source["title"], p, tag, lid) + "".join(
+                    text for prop, text in (source.get("suffix") or {}).items() if p.get(prop) is True)
+                add_rings(groups, d, rings_of(f.get("geometry")))
+                props_of.setdefault(d, {"__title": title})
+        return groups, props_of
     feats = load_json(os.path.join(ROOT, tag, "data", "app", source["file"]))["features"]
     groups, props_of = {}, {}
     for f in feats:
@@ -956,7 +1003,7 @@ def national_groups(tag, lid, source):
             d = national_id(p.get(source["key"]), source["named"])
         if d is None:
             continue
-        groups.setdefault(d, []).extend(rings_of(f.get("geometry")))
+        add_rings(groups, d, rings_of(f.get("geometry")))
         props_of.setdefault(d, p)
     return groups, props_of
 
@@ -1016,8 +1063,9 @@ def check_national(tag):
     checked = 0
     for lid, spec in layers.items():
         src = sources[lid]
-        if src["file"] not in index_html:
-            fails.append("%s %s: %s/index.html no longer loads %s" % (tag, lid, tag, src["file"]))
+        gone = [fn for fn in src.get("files") or [src["file"]] if fn not in index_html]
+        if gone:
+            fails.append("%s %s: %s/index.html no longer loads %s" % (tag, lid, tag, ", ".join(gone)))
             continue
         groups, props_of = national_groups(tag, lid, src)
         feats = by_layer.get(lid, [])
