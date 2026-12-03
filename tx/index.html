@@ -4676,8 +4676,9 @@ function initTexasExplorer() {
   var LAYER_CODES = { "tx-court-of-appeals": "txa", "tx-senate": "txs", "us-house": "us",
     "tx-house": "txh", "county": "co", "school-district-unified": "su", "zip-code": "zp",
     "county-subdivision": "cs", "school-district-elementary": "se",
-    "school-district-secondary": "sh", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "school-district-secondary": "sh", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4685,7 +4686,8 @@ function initTexasExplorer() {
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["tx-senate"],
     "state-house": ["tx-house"], "appellate-court-district": ["tx-court-of-appeals"],
     "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"], "zip-code": ["zip-code"],
+    "municipality": ["municipality"], "city-council": ["city-ward"],
+    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
     "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
@@ -4713,7 +4715,8 @@ function initTexasExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "tx-senate-districts.json", "tx-house-districts.json",
-    "zip-index.json", "tribal-areas.json", "tx-judicial-districts.json", "tx-city-wards.json" ];
+    "zip-index.json", "tribal-areas.json", "tx-judicial-districts.json", "tx-city-wards.json",
+    "tx-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11786,6 +11789,7 @@ function initTexasExplorer() {
     "school-district-elementary", // one elementary school district, Vysehrad's, over 81.5 km2 of Lavaca County
     "school-district-secondary", // one secondary school district, Hallettsville's grades 9 to 12, over the same 81.5 km2
     "county-subdivision", // 862 census county divisions, about 785 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
+    "voting-precinct",   // 9,614 precincts tiling the state, pre-built from the Texas Legislative Council's statewide precinct file for the 2026 primary election and drawn from a vector-tile archive built from it: 72.36 km2 mean area, land and water (median 4.34), measured 2026-12-03 on the drawn file, smaller on average than a census county division (about 785 km2 of land) and ranked just above City, Town or Village, so a city and its council districts draw on top
     "municipality",      // 1,230 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb
     "city-ward",         // the council districts of 45 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Texas has 6 pieces held by three nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines: the Alabama-Coushatta Reservation (18.521 km²) and the Alabama-Coushatta Off-Reservation Trust Land (18.307 km² in 8 parts), both in Polk County; the Kickapoo (TX) Reservation (1.557 km² in 2 parts) and Off-Reservation Trust Land (0.133 km²), both in Maverick County; and the Ysleta del Sur Pueblo (0.299 km² in 3 parts) and the Ysleta del Sur Off-Reservation Trust Land (12.760 km² in 17 parts), both in El Paso County. Ranked after municipalities and before the point layers, as Louisiana's and Mississippi's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
@@ -17437,6 +17441,93 @@ function initTexasExplorer() {
     }
   });
 
+  /* ---------- 1b. Voting Precinct — the Texas Legislative Council's statewide precinct file ----------
+   * Texas's 9,614 voting precincts in all 254 counties, from the precinct
+   * file the Texas Legislative Council publishes for the 2026 primary
+   * election (licence Creative Commons Attribution, so the card names the
+   * Council). Pre-built by tx/scripts/build_tx_precincts.py through
+   * scripts/statewide_precincts.py (Douglas-Peucker at 16 m;
+   * data/app/tx-precincts.json), and drawn and answered from a vector-tile
+   * archive built from that file (scripts/build_vector_tiles.py), so a click
+   * is answered in the browser, no point is sent anywhere, and a reader
+   * downloads only the tiles on screen.
+   *
+   * A PRECINCT ELECTS NO ONE TO PUBLIC OFFICE, so the card has no
+   * officeholder row to be missing and says why. Every precinct is named by
+   * a code the Council writes in four characters ("0402", "001A"), so the
+   * card titles each one "Precinct <code>" and names its county under it,
+   * since the same code is used in many counties. ---------- */
+  var loadTxPrecincts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/tx-precincts.json", {}, 2);
+  });
+
+  // A precinct elects no one to public office, so the card says so rather
+  // than leaving a reader to wonder which name is missing.
+  var PRECINCT_ELECTS = "No one to public office. A precinct is where you vote " +
+    "and how your ballots are reported, not a district with a representative of its own.";
+
+  function precinctTitle(props) {
+    var name = props.name != null ? String(props.name).trim() : "";
+    return name ? "Precinct " + name : null;
+  }
+
+  registerLayer({
+    id: "voting-precinct",
+    tiles: "data/app/tiles/voting-precinct.pmtiles", // vector tiles (engine tile-overlay block)
+    group: "geography",
+    label: "Voting Precinct",
+    // The file holds Texas's precincts only, as the other states' precinct
+    // layers hold their own, so outside the state this is the answer.
+    emptyNote: "No voting precinct here. This map holds Texas's precincts, so a point " +
+      "outside the state gets none.",
+    overlay: {
+      load: loadTxPrecincts,
+      // the voting-precinct concept's own colour and width (root
+      // layer-concepts.json): a light stroke, so the finest tiling on this
+      // map reads under the broader boundaries
+      style: { color: "#06375E", weight: 1, fillColor: "#2B8CC4", fillOpacity: 0.05 }
+    },
+    hoverName: function (feature) {
+      return precinctTitle(feature.properties || {});
+    },
+    query: function (point, seq) {
+      return queryFeatureAt(loadTxPrecincts, point).then(function (feature) {
+        if (!feature) return null;
+        var props = feature.properties || {};
+        return {
+          seq: seq,
+          title: precinctTitle(props),
+          county: props.county != null ? String(props.county) : null
+        };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        title: result.title || "Unknown precinct",
+        note: result.county
+      }));
+      wrap.appendChild(renderFieldStack([
+        { label: "Who it elects", value: PRECINCT_ELECTS },
+        {
+          label: "How exact this line is",
+          value: "The Texas Legislative Council collects every county's precincts into " +
+            "one statewide file, and this is its file for the 2026 primary election. " +
+            "Counties can change precincts before each election. The lines are drawn " +
+            "here to within 16 metres; for a definitive answer, ask your county's " +
+            "elections office."
+        }
+      ]));
+      return wrap;
+    },
+    primaryLink: function () {
+      return {
+        label: "The Council's precinct files",
+        url: "https://data.capitol.texas.gov/dataset/precincts"
+      };
+    }
+  });
+
   /* ---------- 2. U.S. House — boundary + roster join ----------
    * Pre-built TIGERweb Legislative geometry (data/app/congress-districts.json,
    * this state only) joined by district number to a same-origin roster
@@ -20198,7 +20289,8 @@ function initTexasExplorer() {
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "tx-senate", "tx-house", "tx-court-of-appeals",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
-    "county", "county-subdivision", "municipality", "city-ward", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
+    "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -20724,13 +20816,13 @@ function initTexasExplorer() {
      carries the method and the measurements behind it, and its --check fails
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
-  var DST_DARK_MAP_COLORS = { "#0B5394": "#4FA4FE", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
-    "#1F6F6B": "#5DC0BA", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#753B07": "#D7864B", "#7A5C3E": "#CFA57C",
-    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
-    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
-    "#D19133": "#FFD6A3"};
+  var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#753B07": "#D7864B", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
+    "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
+    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

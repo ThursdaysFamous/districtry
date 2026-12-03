@@ -229,6 +229,19 @@ PROVENANCE = [
             "recorded when the shipped file was built."
         ),
     },
+    {
+        "layer": "voting-precinct",
+        "app_file": "tx-precincts.json",
+        "source_url": "https://data.capitol.texas.gov/dataset/precincts",
+        "note": (
+            "The Texas Legislative Council's statewide precinct file for the "
+            "2026 primary election (Precincts26P.zip, Creative Commons "
+            "Attribution, credited on the card), listed on this dataset page "
+            "and read by tx/scripts/build_tx_precincts.py, which stops when "
+            "the page lists a newer edition or the file's SHA-256 changes; "
+            "the --watch row in tx/WATCH.md runs after each election."
+        ),
+    },
 ]
 
 # Texas's envelope, as index.html writes it for the ZIP layer

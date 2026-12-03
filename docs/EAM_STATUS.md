@@ -85,7 +85,7 @@ different thing from one it failed.
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
 | sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
 | tn | **EAM·** | 95 | 95/95 § | 605 | 1,065 | all | 25 | all | 10 of 14 levels |
-| tx | **EAM·** | 254 | 254/254 § | 948 | 947 | all | 21 | all | 9 of 14 levels |
+| tx | **EAM·** | 254 | 254/254 § | 948 | 947 | all | 22 | all | 9 of 14 levels |
 | ut | **EAM·** | 29 | 29/29 | 62 | 111 | all | 22 | all | 10 of 14 levels |
 | va | **EAM·** | 95 | 95/95 | 510 | 517 | all | 22 | all | 13 of 14 levels |
 | vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
@@ -655,7 +655,7 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `tx-county-officials` accounts for every county in the state, which is what Examined rests on here: 237 of 254 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `tx/data/app/tx-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `tx/data/app/population/`, `state-counties.json`, `tx-city-wards.json`, `tx-district-judges.json`, `tx-house-districts.json`, `tx-judicial-districts.json`, `tx-senate-districts.json`
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `tx/data/app/population/`, `state-counties.json`, `tx-city-wards.json`, `tx-district-judges.json`, `tx-house-districts.json`, `tx-judicial-districts.json`, `tx-precincts.json`, `tx-senate-districts.json`
 - **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 237 of 254 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 101 of 119 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 18 more name a body elected by ward or district whose wards are not drawn; unanswered: Alvin city, Big Spring city, Brownsville city, Cleburne city, Corsicana city, Del Rio city, Denton city, Huntsville city and 10 more
@@ -739,7 +739,7 @@ this instance is in maintenance.
 - **Watched, not rewritten:** `wy/data/app/wy-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `wy/data/app/population/`, `state-counties.json`, `wy-city-wards.json`, `wy-district-judges.json`, `wy-house-districts.json`, `wy-judicial-districts.json`, `wy-precincts.json`, `wy-senate-districts.json`
 - **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 23 counties name a governing body and draw it where it is elected by district; 23 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **4. The county governing body, in every county of the state** — open. 18 of 23 counties name a governing body and draw it where it is elected by district; 5 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 2 of 4 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Gillette city, Laramie city
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.

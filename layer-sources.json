@@ -1,5 +1,5 @@
 {
- "measured": "2026-10-11",
+ "measured": "2026-12-03",
  "apps": {
   "ca": {
    "points": [
@@ -5333,6 +5333,253 @@
       "Polygon"
      ],
      "source": "fetched"
+    },
+    "police-station": {
+     "files": [],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [
+      "carto.nationalmap.gov"
+     ],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Point"
+     ],
+     "source": "points"
+    },
+    "fire-station": {
+     "files": [],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [
+      "carto.nationalmap.gov"
+     ],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Point"
+     ],
+     "source": "points"
+    },
+    "post-office": {
+     "files": [],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [
+      "carto.nationalmap.gov"
+     ],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Point"
+     ],
+     "source": "points"
+    }
+   }
+  },
+  "tx": {
+   "points": [
+    {
+     "lat": 30.27467,
+     "lng": -97.74035
+    }
+   ],
+   "app_level": [],
+   "layers": {
+    "tx-court-of-appeals": {
+     "files": [
+      "/tx/data/app/tx-judicial-districts.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "tx-senate": {
+     "files": [
+      "/tx/data/app/tx-senate-districts.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "us-house": {
+     "files": [
+      "/tx/data/app/congress-districts.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "tx-house": {
+     "files": [
+      "/tx/data/app/tx-house-districts.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "county": {
+     "files": [
+      "/tx/data/app/state-counties.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "school-district-unified": {
+     "files": [],
+     "whole_set": [
+      "tigerweb.geo.census.gov"
+     ],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/school-district-unified.pmtiles",
+     "source": "fetched"
+    },
+    "zip-code": {
+     "files": [],
+     "whole_set": [],
+     "at_point": [
+      "tigerweb.geo.census.gov"
+     ],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/zip-code.pmtiles",
+     "source": "fetched"
+    },
+    "school-district-elementary": {
+     "files": [],
+     "whole_set": [
+      "tigerweb.geo.census.gov"
+     ],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/school-district-elementary.pmtiles",
+     "source": "fetched"
+    },
+    "school-district-secondary": {
+     "files": [],
+     "whole_set": [
+      "tigerweb.geo.census.gov"
+     ],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/school-district-secondary.pmtiles",
+     "source": "fetched"
+    },
+    "county-subdivision": {
+     "files": [],
+     "whole_set": [
+      "tigerweb.geo.census.gov"
+     ],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/county-subdivision.pmtiles",
+     "sub_of": "county",
+     "source": "fetched"
+    },
+    "voting-precinct": {
+     "files": [
+      "/tx/data/app/tx-precincts.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/voting-precinct.pmtiles",
+     "source": "shipped"
+    },
+    "municipality": {
+     "files": [],
+     "whole_set": [
+      "tigerweb.geo.census.gov"
+     ],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "tiles": "data/app/tiles/municipality.pmtiles",
+     "source": "fetched"
+    },
+    "city-ward": {
+     "files": [
+      "/tx/data/app/tx-city-wards.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "source": "shipped"
+    },
+    "tribal-government": {
+     "files": [
+      "/tx/data/app/tribal-areas.json"
+     ],
+     "whole_set": [],
+     "at_point": [],
+     "points_from": [],
+     "unanswered": [],
+     "loaded_geometry": [
+      "MultiPolygon",
+      "Polygon"
+     ],
+     "source": "shipped"
     },
     "police-station": {
      "files": [],
