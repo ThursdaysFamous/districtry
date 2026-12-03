@@ -835,6 +835,112 @@ try {
     await context.close();
   }
 
+  // 1d1. AN OFFICEHOLDER BY NAME (ENGINE geocoder-search findPeople; Adam,
+  //      2026-12-03: "First and last name", and across apps). The names are
+  //      read from the list the app reads, ../fleet-officeholders.json, which
+  //      the deploy builds from the rosters (scripts/build_officeholder_search.py
+  //      --tree; CI builds it into the served tree first), so the check follows
+  //      the weekly roster changes instead of naming anyone. Senate District 7
+  //      ships its boundary in data/app, so no live service is needed. Claims:
+  //      a full name in #q= selects the person's district, turns its layer on
+  //      and is never sent to the geocoder, and is counted once by layer; a
+  //      last name alone lists them; a first name alone lists nobody; a
+  //      statewide official frames the state and opens the statewide list
+  //      with no point selected; and a person in another state is a row that
+  //      opens that state's app.
+  {
+    const listFile = join(dirname(INSTANCE_DIR), "fleet-officeholders.json");
+    check("the officeholder name list is built (python3 scripts/build_officeholder_search.py --tree .)",
+      existsSync(listFile), listFile);
+    if (existsSync(listFile)) {
+      const list = JSON.parse(readFileSync(listFile, "utf8"));
+      const holder = (pred) => list.people.find((r) => pred(list.offices[r[1]], r));
+      const senator = holder((o, r) => o.app === "il" && o.layer === "il-senate" && r[2] === "7");
+      const governor = holder((o) => o.app === "il" && !o.layer && o.office === "Governor");
+      const away = holder((o) => o.app === "tx" && !o.layer);
+      check("the list holds Illinois Senate District 7's member, Illinois's governor and a Texas statewide official",
+        !!senator && !!governor && !!away, JSON.stringify({ senator, governor, away }));
+      if (senator && governor && away) {
+        const words = (n) => n.replace(/[.,]/g, " ").split(/\s+/).filter((w) => w && !/^(jr|sr|ii|iii|iv)$/i.test(w));
+        const sw = words(senator[0]);
+        const context = await browser.newContext({ serviceWorkers: "block" });
+        let geocoderCalls = 0;
+        const page = await booted(context, `${BASE}#q=${encodeURIComponent(sw[0] + " " + sw[sw.length - 1])}`, async (p) => {
+          await p.route("**/photon.komoot.io/**", (route) => {
+            geocoderCalls += 1;
+            route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
+          });
+          await p.route("**/gc.zgo.at/**", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+          await p.addInitScript(() => {
+            window.__gcEvents = [];
+            window.goatcounter = { count: (vars) => window.__gcEvents.push(vars) };
+          });
+        });
+        await page
+          .waitForFunction(() => [...document.querySelectorAll(".card-id-pill")].some((e) => /District 7\b/.test(e.textContent)),
+            null, { timeout: QUERY_TIMEOUT })
+          .catch(() => {});
+        const picked = await page.evaluate((ns) => ({
+          status: (document.getElementById("geo-status").textContent || "").trim(),
+          on: !!(document.getElementById("toggle-il-senate") || {}).checked,
+          pills: [...document.querySelectorAll(".card-id-pill")].map((e) => e.textContent).filter(Boolean),
+          point: window[ns].state.selectedPoint,
+          events: (window.__gcEvents || []).filter((v) => v && v.event).map((v) => v.path),
+        }), EXPORTS_NAME);
+        check("a state senator's first and last name selects their district and turns its layer on",
+          picked.status.indexOf("Selected: " + senator[0]) === 0 && picked.on && !!picked.point &&
+            picked.pills.some((t) => /District 7\b/.test(t)),
+          `status=${picked.status.slice(0, 80)} on=${picked.on} pills=${JSON.stringify(picked.pills)}`);
+        check("a full name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
+        check("picking an officeholder by name is counted in GoatCounter by layer, once",
+          picked.events.filter((e) => /^officeholder-search\//.test(e)).join() === "officeholder-search/il-senate",
+          JSON.stringify(picked.events));
+        const rowsFor = async (q) => {
+          await page.fill("#geocode-input", q);
+          await page.waitForTimeout(700);
+          return page.evaluate(() => [...document.querySelectorAll("#geocode-results li.person-result, #geocode-results li.person-away")]
+            .map((li) => ({ cls: li.className, text: li.textContent.replace(/\s+/g, " ").trim() })));
+        };
+        const byLast = await rowsFor(sw[sw.length - 1]);
+        check("a last name alone lists the officeholder",
+          byLast.some((r) => /person-result/.test(r.cls) && r.text.indexOf(senator[0]) === 0), JSON.stringify(byLast.slice(0, 4)));
+        const byFirst = await rowsFor(sw[0]);
+        check("a first name alone lists nobody by it",
+          !byFirst.some((r) => r.text.indexOf(senator[0]) === 0), JSON.stringify(byFirst.slice(0, 4)));
+        const aw = words(away[0]);
+        const byAway = await rowsFor(aw[0] + " " + aw[aw.length - 1]);
+        check("a person in another state is a row that opens that state's app",
+          byAway.some((r) => /person-away/.test(r.cls) && /^TX/.test(r.text) && r.text.indexOf(away[0]) >= 0 && /Texas/.test(r.text)),
+          JSON.stringify(byAway.slice(0, 4)));
+        await context.close();
+        // the governor, in a fresh page so no point is selected
+        const ctx2 = await browser.newContext({ serviceWorkers: "block" });
+        const gw = words(governor[0]);
+        const page2 = await booted(ctx2, `${BASE}#q=${encodeURIComponent(gw.join(" "))}`, async (p) => {
+          await p.route("**/photon.komoot.io/**", (route) => route.fulfill({ status: 200, contentType: "application/json",
+            body: JSON.stringify({ type: "FeatureCollection", features: [] }) }));
+        });
+        await page2.waitForFunction(() => { const s = document.getElementById("statewide-strip"); return s && !s.hidden; },
+          null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+        const gov = await page2.evaluate((ns) => {
+          const strip = document.getElementById("statewide-strip");
+          const toggle = strip && strip.querySelector(".statewide-strip-toggle");
+          return {
+            status: (document.getElementById("geo-status").textContent || "").trim(),
+            shown: !!strip && !strip.hidden,
+            open: !!toggle && toggle.getAttribute("aria-expanded") === "true",
+            point: window[ns].state.selectedPoint,
+            emptyHidden: document.getElementById("empty-state").hidden,
+          };
+        }, EXPORTS_NAME);
+        check("a statewide official's name opens the statewide list with no point selected",
+          gov.status.indexOf("Selected: " + governor[0]) === 0 && gov.shown && gov.open && !gov.point && gov.emptyHidden,
+          JSON.stringify(gov));
+        await ctx2.close();
+      }
+    }
+  }
+
   // 1d2. A PASTED GOOGLE MAPS LINK is read in the browser by the shared
   //      engine/shared/map-link.txt parser: the place it names becomes one
   //      row, #q= selects it as it would a single address match, it is

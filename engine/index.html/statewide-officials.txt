@@ -204,3 +204,24 @@
       if (sw.el) sw.el.hidden = true;
     });
   }
+
+  /* A statewide official's name picked in the search box (ENGINE
+   * geocoder-search, the officeholder search): the list opens with no point
+   * selected, because the answer is the same anywhere in the state and a
+   * point would make every card below describe one spot. The "No point
+   * selected" note steps aside for it; the next point chosen takes the list
+   * over as usual, still open. */
+  function openStatewideOfficials() {
+    var sw = statewideOfficials;
+    if (!sw) return;
+    sw.loadRoster().then(function (r) {
+      if (!r) return;
+      sw.open = true;
+      var el = statewideBuild(r);
+      statewidePlace(el);
+      el.hidden = false;
+      if (!state.selectedPoint) document.getElementById("empty-state").hidden = true;
+    }, function (err) {
+      console.error("[statewide-officials] could not load:", err);
+    });
+  }

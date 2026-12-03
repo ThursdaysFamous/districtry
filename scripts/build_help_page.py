@@ -215,9 +215,13 @@ def body():
         district by its county, such as "Dale County District 4". In Illinois, wards, police
         districts, county board districts and school districts can be found by name too, such as
         "33rd ward".</li>
+      <li><strong>The name of someone elected from a district</strong> works as well, such as
+        "Delia Ramirez" or just "Ramirez", and the map goes to their district.</li>
+      <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
+        senator, shows the whole state and opens the list of everyone the state elects.</li>
     </ul>
-    <p>If the place is in another state districtry covers, that state's map opens with the
-      place selected.</p>
+    <p>If the place or the person is in another state districtry covers, that state's map opens
+      and shows it there.</p>
   </section>
 
   <section id="choose">

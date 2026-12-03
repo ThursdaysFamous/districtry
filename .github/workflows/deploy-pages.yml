@@ -351,6 +351,13 @@ jobs:
       - name: Build the free per-state downloads
         run: python3 scripts/build_downloads.py --tree _site
 
+      # The officeholder name search's list, from the rosters and district
+      # lists being published, so it always matches them; never committed.
+      - name: Build the officeholder name list
+        run: |
+          python3 scripts/build_officeholder_search.py --tree _site
+          test -s _site/fleet-officeholders.json || { echo "::error::no fleet-officeholders.json — the search boxes could not find anyone by name"; exit 1; }
+
       - name: Copy tile archives, population files and boundary files to Cloudflare R2
         if: github.ref == 'refs/heads/main'
         timeout-minutes: 15

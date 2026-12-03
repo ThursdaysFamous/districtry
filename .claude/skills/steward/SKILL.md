@@ -114,6 +114,8 @@ python3 scripts/build_licence_register.py --selftest       # the register's chec
 python3 scripts/build_licence_register.py --check          # LICENSE-DATA.md's register of source terms vs data/licence-register.json and the tree
 python3 scripts/build_downloads.py --selftest                # the zips leave out a show-only file, credit the rest, and give the same bytes twice
 python3 scripts/build_downloads.py --check                   # no restricted file in any state's download; data.html's state list vs metros.json
+python3 scripts/build_officeholder_search.py --selftest     # the roster reader: one record, a member list, a vacant seat, a seat label
+python3 scripts/build_officeholder_search.py --check        # every roster reads; a seat whose layer is in its app's district list is in that list
 python3 scripts/build_brand_tokens.py --check
 python3 scripts/validate_contrast.py                     # text vs ground, both tiers
 python3 scripts/compose_app.py --check                   # engine/ vs every instance's fences
@@ -495,6 +497,7 @@ python3 wy/scripts/validate_index.py wy/index.html
 python3 de/scripts/validate_index.py de/index.html
 
 # --- browser gates: ONE server at the repo root, every instance
+python3 scripts/build_officeholder_search.py --tree .       # the name search's list, built at deploy and never committed, so built here first
 python3 -m http.server 8000 &
 BASE_URL=http://localhost:8000/il/ node scripts/smoke_test.mjs
 BASE_URL=http://localhost:8000/ca/ node ca/scripts/smoke_test.mjs
