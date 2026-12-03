@@ -1078,29 +1078,38 @@ try {
   }
 
   // 9. THE COUNTY CARD NAMES EACH COUNTY'S BOARD OF COMMISSIONERS AND SAYS
-  //    THE COUNTY'S PAGE DOES NOT SAY WHO ELECTS EACH SEAT. Every name is read
+  //    HOW ITS SEATS ARE ELECTED WHERE THAT WAS MEASURED. Every name is read
   //    from the shipped roster (wy-county-commissioners.json) for the county the
   //    shipped county file puts the point in, so the fixture moves with a
   //    rebuild; each point was measured inside its county in that file on
   //    2026-12-01. No county's page says whether the whole county or a
-  //    district's voters elect its commissioners, so the card must claim
-  //    neither. Fremont's page numbers its districts; Crook's and Natrona's
-  //    pages were read once by hand and the card says so through its source.
+  //    district's voters elect its commissioners. Since 2026-12-03 the 18
+  //    counties whose own 2026 results or proclamation measure them at large
+  //    (Laramie, Sweetwater) say so on every seat; Fremont's canvass measures
+  //    it by district, but no map places a point in a district, so its seats
+  //    claim neither and its "how" says the districts are not drawn; Crook and
+  //    Natrona, not measured, still claim neither (their pages were read once
+  //    by hand and the card says so through its source).
   {
     const counties = shipped("state-counties.json");
     const roster = shipped("wy-county-commissioners.json");
     const unsaid = /does not say whether the whole county or each district's own voters elect its commissioners/;
+    const whole = /elected by the whole county/g;
+    const atLarge = /Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county/;
     const cases = [
-      { name: "the County card at the Capitol names Laramie County's five commissioners and claims no way of electing them",
-        point: POINT, want: [/Commissioner/, unsaid, /January 2027/] },
-      { name: "the County card in Lander names Fremont's commissioners by district, with the numbers the page prints",
-        point: "42.83300,-108.73070", want: [/Commissioner, District 1/, /Commissioner, District 5/, unsaid, /cell \(307\) 349-2243/] },
+      { name: "the County card at the Capitol names Laramie County's five commissioners, each elected by the whole county",
+        point: POINT, want: [/Commissioner/, atLarge, /January 2027/], perSeat: true, unwanted: [unsaid, /elected by District/] },
+      { name: "the County card in Lander names Fremont's commissioners by district, says each district elects one and that the districts are not drawn",
+        point: "42.83300,-108.73070",
+        want: [/Commissioner, District 1/, /Commissioner, District 5/, /Each district's own voters elect its commissioner/,
+          /This app does not draw the five districts/, /cell \(307\) 349-2243/],
+        unwanted: [unsaid, whole, /elected by District/] },
       { name: "the County card in Casper names Natrona's commissioners from the page read by hand",
-        point: "42.86660,-106.31310", want: [/Commissioner/, unsaid, /307-262-4764/] },
+        point: "42.86660,-106.31310", want: [/Commissioner/, unsaid, /307-262-4764/], unwanted: [whole, /elected by District/] },
       { name: "the County card in Sundance names Crook's commissioners from the page read by hand",
-        point: "44.40640,-104.37580", want: [/Commissioner/, unsaid, /307-680-5665 · Email/] },
-      { name: "the County card in Rock Springs names Sweetwater's commissioners with each desk line and cell number",
-        point: "41.58750,-109.20290", want: [/Commissioner/, unsaid, /cell \(307\) 371-1664/] },
+        point: "44.40640,-104.37580", want: [/Commissioner/, unsaid, /307-680-5665 · Email/], unwanted: [whole, /elected by District/] },
+      { name: "the County card in Rock Springs names Sweetwater's commissioners with each desk line and cell number, each elected by the whole county",
+        point: "41.58750,-109.20290", want: [/Commissioner/, atLarge, /cell \(307\) 371-1664/], perSeat: true, unwanted: [unsaid, /elected by District/] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
@@ -1113,9 +1122,13 @@ try {
       // the card joins a number with non-breaking hyphens so it never wraps
       const flat = text.replace(/\u2011/g, "-");
       const missing = c.want.filter((re) => !re.test(flat)).concat(names.filter((n) => !text.includes(n)));
-      const present = [/elected by the whole county/, /elected by District/].filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      const present = c.unwanted.filter((re) => { re.lastIndex = 0; return re.test(text); });
+      // at large: one "elected by the whole county" per named seat
+      const seatsSaid = (text.replace(/Every commissioner is elected by the whole county/g, "").match(whole) || []).length;
+      const perSeatOk = !c.perSeat || seatsSaid === names.length;
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 &&
+        present.length === 0 && perSeatOk,
+        `file=${at.NAME} missing=${missing} unwanted=${present} wholeCountySeats=${seatsSaid}/${names.length} text=${text.slice(0, 160)}`);
       await context.close();
     }
     // a roster that fails to load leaves the card standing and says so

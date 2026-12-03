@@ -96,6 +96,7 @@ EXPECT_LAYER_IDS = [
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (239, 239),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'New York Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The dissolved outline of the five boroughs, the coverage wash's FULL band (ny/scripts/build_metro_outline.py, anchor-verified inside and outside). Three rings, not one: the borough cluster plus Liberty Island and Ellis Island, both New York County land detached by water.
     "ny-state-outline.json": (1, 1),  # New York State, the coverage wash's REGION band, marking where the three statewide legislative layers answer although the city layers do not. Same builder, same simplification tolerance as the coverage ring so the two do not open slivers where they trace the same line.
     "borough-boundaries.json": (5, 5),

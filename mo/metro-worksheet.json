@@ -23,6 +23,9 @@
     "minLng": -96.0,
     "maxLng": -88.9
   },
+  "district_search": {
+    "file": "district-search.json"
+  },
   "brand": {
     "app_name": "districtry Missouri",
     "product_name": "districtry",
@@ -684,6 +687,12 @@
   },
   "data_files": {
     "geometry": [
+      {
+        "file": "district-search.json",
+        "min_features": 205,
+        "max_features": 205,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Missouri Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+      },
       {
         "file": "metro-outline.json",
         "min_features": 1,

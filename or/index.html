@@ -4732,6 +4732,9 @@ function initOregonExplorer() {
   // clean the address is. Set from the worksheet's poi_geocode_bbox — widen
   // it there whenever a layer's cards start naming farther-away offices.
   var POI_GEOCODE_BBOX = { minLng: -124.96, minLat: 41.74, maxLng: -116.21, maxLat: 46.55 };
+  // District-name search index (scripts/build_district_search.py): lets the
+  // search box answer "33rd ward" from a same-origin file, no geocoder.
+  var DISTRICT_SEARCH_URL = "data/app/district-search.json";
   // ZIP code index (scripts/build_zip_index.mjs): a typed ZIP code selects a
   // spot inside it, and its ZIP layer is turned on and pinned for comparison.
   var ZIP_SEARCH_URL = "data/app/zip-index.json";
@@ -4742,9 +4745,9 @@ function initOregonExplorer() {
   // which sw.js lists as GEOMETRY_URLS). On the live site they are read from the
   // files host (ENGINE files-origin and fetch-retry); the deploy copies exactly
   // these there. Bare names, never paths: see render_boundary_files.
-  var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
-    "or-senate-districts.json", "or-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "or-judicial-districts.json", "or-precincts.json" ];
+  var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
+    "congress-districts.json", "or-senate-districts.json", "or-house-districts.json",
+    "zip-index.json", "tribal-areas.json", "or-judicial-districts.json", "or-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -9989,7 +9992,10 @@ function initOregonExplorer() {
   }
   function parseDistrictQuery(q) {
     var num = null, words = [];
-    var tokens = normalizeDistrictText(q).split(" ");
+    // "at large" is how a state with one congressional district names it:
+    // the words are dropped, and the layer whose one district is "0" answers
+    // its phrase with no number (findNumberedDistricts)
+    var tokens = normalizeDistrictText(q).replace(/\bat large\b/g, " ").trim().split(" ");
     for (var i = 0; i < tokens.length; i++) {
       var t = tokens[i];
       if (!t || t === "no" || t === "number") continue;
@@ -10098,15 +10104,24 @@ function initOregonExplorer() {
     csd: "consolidated school district",
     sd: "school district", d: "district", dist: "district", hs: "high school", es: "elementary school",
     ms: "middle school", elem: "elementary", twp: "township", comm: "community", cons: "consolidated",
-    sch: "school", schools: "school", unified: "unit"
+    sch: "school", schools: "school", unified: "unit",
+    // Massachusetts writes its Senate districts in words ("Third Middlesex")
+    // and its House districts in figures ("3rd Middlesex"), and readers write
+    // either, so both are read as the number
+    first: "1", second: "2", third: "3", fourth: "4", fifth: "5", sixth: "6", seventh: "7", eighth: "8",
+    ninth: "9", tenth: "10"
   };
   var NAMED_FILLER = { no: 1, number: 1, the: 1, of: 1, and: 1, public: 1 };
-  // words that say what kind of school, never which one
+  // words that say what kind of school or legislative district, never which one
   var NAMED_KIND = { school: 1, district: 1, high: 1, elementary: 1, middle: 1, unit: 1, community: 1,
-    consolidated: 1, township: 1, zone: 1, cps: 1, grade: 1, junior: 1, senior: 1, area: 1, county: 1, city: 1 };
+    consolidated: 1, township: 1, zone: 1, cps: 1, grade: 1, junior: 1, senior: 1, area: 1, county: 1, city: 1,
+    state: 1, senate: 1, senatorial: 1, house: 1, representative: 1, assembly: 1, legislative: 1 };
   function namedTokens(text) {
     var out = [];
-    normalizeDistrictText(text).replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2")
+    // "19th" is 19: the ending is dropped before a number is split from a
+    // letter stuck to it, so it never stands as a word of its own
+    normalizeDistrictText(text).replace(/(\d)(?:st|nd|rd|th)\b/g, "$1")
+      .replace(/(\d)([a-z])/g, "$1 $2").replace(/([a-z])(\d)/g, "$1 $2")
       .split(" ").forEach(function (t) {
         if (!t || NAMED_FILLER[t]) return;
         if (/^\d+$/.test(t)) { out.push(String(parseInt(t, 10))); return; }
@@ -10184,11 +10199,97 @@ function initOregonExplorer() {
     }
     return null;
   }
+  /* ---------- a district in ANOTHER state: "Texas Senate District 5", "TX-5" ----------
+   * Every app ships an index of at least its U.S. House, state senate and
+   * state house districts at the same path (scripts/build_district_search.py
+   * --national), so a query that names another live app's state is matched
+   * against THAT app's own index, read from this site, and each district it
+   * answers is a row that opens that app with the district's own name as
+   * #q=, which that app's index answers alone. The state is named in full
+   * anywhere in the query, the longest name winning ("West Virginia" over
+   * "Virginia"), or by its two-letter code in capitals at the start ("TX
+   * House District 5"). A query naming THIS app's state is matched here
+   * with the name taken out ("Texas Congressional District 5"), so the
+   * same words work in every app. "IL-3" (or "IL 3" in capitals) is how a
+   * congressional district is written, and is read as "Illinois
+   * Congressional District 3".
+   *
+   * Another app's index is fetched only when the rest of the query has a
+   * word districts are named by, so "Michigan Ave" typed in Chicago fetches
+   * nothing, and the query is matched here as well, so Illinois's
+   * "Washington County Board District 3" still answers. On the live site
+   * every app's boundary files, this index among them, are read from the
+   * files host (ENGINE files-origin), so another app's is asked for there. */
+  var DISTRICT_WORDS = /\b(?:district|districts|ward|congressional|congress|senate|senatorial|house|assembly|delegates|legislative)\b/;
+  function metroByCode(code) {
+    for (var i = 0; i < METRO_EXPLORERS.length; i++) {
+      if (metroCode(METRO_EXPLORERS[i]) === code.toUpperCase()) return METRO_EXPLORERS[i];
+    }
+    return null;
+  }
+  function congressShorthand(q) {
+    var m = /^\s*([A-Za-z]{2})\s*-\s*(\d{1,2})\s*$/.exec(q) || /^\s*([A-Z]{2})\s+(\d{1,2})\s*$/.exec(q);
+    var metro = m && metroByCode(m[1]);
+    return metro ? metro.label + " Congressional District " + m[2] : q;
+  }
+  // { metro, rest }: the live app whose state the query names and the query
+  // without the name, or null when it names none, or names one but has no
+  // word a district is named by
+  function districtQueryState(q) {
+    var text = " " + normalizeDistrictText(q) + " ", best = null;
+    METRO_EXPLORERS.forEach(function (metro) {
+      var name = normalizeDistrictText(metro.label);
+      var at = name ? text.indexOf(" " + name + " ") : -1;
+      if (at >= 0 && (!best || name.length > best.len)) {
+        best = { metro: metro, len: name.length, rest: (text.slice(0, at) + text.slice(at + name.length + 1)).trim() };
+      }
+    });
+    var code = !best && /^\s*([A-Z]{2})[\s-]/.exec(q);
+    var byCode = code && metroByCode(code[1]);
+    if (byCode) best = { metro: byCode, rest: text.slice(4).trim() };
+    return best && DISTRICT_WORDS.test(best.rest) ? best : null;
+  }
+  var awayDistrictIndexes = {};
+  function loadAwayDistrictIndex(metro) {
+    var tag = metroCode(metro).toLowerCase();
+    if (!tag) return Promise.resolve(null);
+    if (!awayDistrictIndexes[tag]) {
+      var url = "../" + tag + "/data/app/district-search.json";
+      if (FILES_ORIGIN && location.hostname === FILES_SITE_HOST) url = FILES_ORIGIN + new URL(url, location.href).pathname;
+      awayDistrictIndexes[tag] = fetchJSONWithRetry(url, {}, 1)["catch"](function (err) {
+        console.warn("the " + metro.label + " district index is unavailable:", err);
+        delete awayDistrictIndexes[tag]; // try again on the next search
+        return null;
+      });
+    }
+    return awayDistrictIndexes[tag];
+  }
   function findDistricts(q) {
+    q = congressShorthand(q);
+    var named = districtQueryState(q);
+    var own = named && named.metro.id === THIS_METRO ? named.rest : null;
+    var away = named && !own ? named : null;
+    return Promise.all([
+      findDistrictsIn(loadDistrictIndex, own || q),
+      away ? findDistrictsIn(function () { return loadAwayDistrictIndex(away.metro); }, away.rest) : null
+    ]).then(function (both) {
+      var here = both[0], there = both[1];
+      if (!there) return here;
+      there.hits.forEach(function (h) { h.away = away.metro; });
+      return {
+        hits: here.hits.concat(there.hits),
+        exact: here.exact || there.exact,
+        hints: here.hints.concat(there.hints.map(function (h) {
+          return { name: away.metro.label + " " + h.name, note: h.note, named: h.named };
+        }))
+      };
+    });
+  }
+  function findDistrictsIn(loadIndex, q) {
     var parsed = parseDistrictQuery(q);
     var none = { hits: [], exact: false, hints: [] };
     if (!parsed && !namedTokens(q).length) return Promise.resolve(none);
-    return loadDistrictIndex().then(function (index) {
+    return loadIndex().then(function (index) {
       if (!index || !index.layers || !index.features) return none;
       var found = parsed ? findNumberedDistricts(index, parsed) : none;
       var named = findNamedDistricts(index, q);
@@ -10267,6 +10368,20 @@ function initOregonExplorer() {
           }
         }
         if (spec.alt_title || !bestScore(words, spec.phrases)) return; // an internal number is never offered
+        // a state's one at-large seat ("0") has no number to type: the phrase
+        // alone names it ("Wyoming congressional district")
+        var only = sets[layerId + "|"] || [];
+        if (only.length === 1 && only[0] === "0") {
+          index.features.forEach(function (f) {
+            var p = f.properties || {};
+            if (p.layer !== layerId) return;
+            var hit = districtHit(index, f);
+            hit.score = bestScore(words, spec.phrases);
+            hits.push(hit);
+            if (bestScore(words, spec.phrases) === 2) exact = true;
+          });
+          return;
+        }
         hints.push({ name: spec.name, note: "Type its number: " + describeIds(sets[layerId + "|"] || []) +
           (spec.where ? " \u00b7 " + spec.where : "") });
       });
@@ -10285,7 +10400,12 @@ function initOregonExplorer() {
         // name is 4 and a letter, and the index's own 4 matches nothing
         var byPair = !!spec.alt_title && !byAlt && !!props.alt &&
           String(props.alt).replace(/[a-z]$/i, "") === parsed.num;
-        if (spec.alt_title ? !byAlt && !byPair : String(props.id) !== parsed.num && !byAlt) continue;
+        // "District 35" in a chamber drawn in lettered parts (Minnesota's
+        // House 35A and 35B, Maryland's delegate districts 38A to 38C) is
+        // every part of 35
+        var byPart = !spec.alt_title && !byAlt && /^\d+[A-Z]$/.test(String(props.id)) &&
+          String(props.id).slice(0, -1) === parsed.num;
+        if (spec.alt_title ? !byAlt && !byPair : String(props.id) !== parsed.num && !byAlt && !byPart) continue;
         var score;
         if (byAlt) {
           var altWords = spec.where ? (without(parsed.words, spec.where) || parsed.words) : parsed.words;
@@ -10306,7 +10426,7 @@ function initOregonExplorer() {
         hit.score = score;
         hits.push(hit);
         if (score === 2) exact = true;
-        if (!spec.where_per_district && !byPair) break; // one district per number in a single-numbering layer
+        if (!spec.where_per_district && !byPair && !byPart) break; // one district per number in a single-numbering layer
       }
     });
     hits.sort(function (a, b) { return b.score - a.score; });
@@ -10323,13 +10443,17 @@ function initOregonExplorer() {
   function clearResultRows(districtSection) {
     var rows = geoResultsList.querySelectorAll("li");
     for (var i = 0; i < rows.length; i++) {
-      var isDistrict = /\bdistrict-(result|hint)\b/.test(rows[i].className);
+      var isDistrict = /\bdistrict-(result|hint|away)\b/.test(rows[i].className);
       if (isDistrict === districtSection) rows[i].parentNode.removeChild(rows[i]);
     }
   }
   function districtResultRow(hit) {
     var li = document.createElement("li");
     li.className = "district-result";
+    // the one row whose name IS the query, which #q= and Enter pick when a
+    // name answers more than once ("Third Middlesex District" is a Senate
+    // district, and "3rd Middlesex District" a House one)
+    if (normalizeDistrictText(hit.name) === normalizeDistrictText(geocodeInputEl.value)) li.className += " district-exact";
     var btn = document.createElement("button");
     btn.type = "button";
     btn.appendChild(document.createTextNode(hit.name));
@@ -10338,26 +10462,16 @@ function initOregonExplorer() {
     hint.textContent = hit.label;
     btn.appendChild(hint);
     btn.addEventListener("click", function () {
-      clearTimeout(debounceTimer);
-      if (inFlightController) inFlightController.abort();
-      districtSearchSeq++; // nothing still in flight may redraw the list now
       // Counted in GoatCounter by LAYER ("district-search/ward"), the shape
       // layer/<id> and compare/<id> already use, so the traffic report can
       // say which layers people search by name. Never the district itself:
       // "Ward 33" says where a reader lives more precisely than the
-      // two-decimal rounding every point event is held to.
-      trackEvent("district-search/" + hit.layer);
-      var box = document.getElementById("toggle-" + hit.layer);
-      if (box && !box.checked) box.click(); // a real click, so the layer's handlers run
-      setSelectedPoint(hit.coords[1], hit.coords[0], { skipPan: true });
-      var b = hit.bbox;
-      if (b && b.length === 4) map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { padding: [24, 24] });
-      else map.setView([hit.coords[1], hit.coords[0]], Math.max(map.getZoom(), 13));
-      geoResultsList.innerHTML = "";
-      geoStatus.textContent = "Selected: " + hit.name + " (" + hit.label + ")";
-      geoStatus.className = "geo-status";
-      collapseAfterSelect = true;
-      refreshSearchShellExpanded();
+      // two-decimal rounding every point event is held to. A row another
+      // search adds (a person's name) brings its own count, written as its
+      // own call so the privacy page's measurement of the events sees it.
+      if (hit.count) hit.count(hit);
+      else trackEvent("district-search/" + hit.layer);
+      showDistrictHit(hit);
     });
     li.appendChild(btn);
     // "Add to map" (chosen districts, compare-stats block): wrapped so the
@@ -10368,6 +10482,54 @@ function initOregonExplorer() {
       wrap.appendChild(chosenAddButton(hit));
       li.appendChild(wrap);
     }
+    return li;
+  }
+  /* What picking a district does: its layer comes on, a spot inside it is
+   * selected (the point farthest from its edges, which the index carries),
+   * the map frames all of it, and the district is PINNED for comparison
+   * (ENGINE relationship-pinning), as a ZIP code is, so any other layer the
+   * reader turns on outlines each of its districts that lie inside this one
+   * or cross its edge. Until 2026-12-03 the search selected the spot and said
+   * only "Selected", so every other card described that one spot with
+   * nothing to say it was not the whole district; the message now says so.
+   * hit = { layer, label, name, bbox, coords }, the shape every district
+   * row carries; the officeholder search's rows call this too. */
+  function showDistrictHit(hit) {
+    clearTimeout(debounceTimer);
+    if (inFlightController) inFlightController.abort();
+    districtSearchSeq++; // nothing still in flight may redraw the list now
+    geoResultsList.innerHTML = "";
+    setSelectedPoint(hit.coords[1], hit.coords[0], { skipPan: true });
+    var box = document.getElementById("toggle-" + hit.layer);
+    if (box && !box.checked) box.click(); // a real click, so the layer's handlers run
+    // pinned without being counted as a reader's pin (compare/<id>)
+    if (pinnedParentId !== hit.layer) setPinnedParent(hit.layer, { quiet: true });
+    var b = hit.bbox;
+    // framed below the search panel, with room for the message's lines
+    if (b && b.length === 4) {
+      map.fitBounds([[b[1], b[0]], [b[3], b[2]]], { paddingTopLeft: [24, clearOfSearchPanel() + 36], paddingBottomRight: [24, 24] });
+    } else {
+      map.setView([hit.coords[1], hit.coords[0]], Math.max(map.getZoom(), 13));
+    }
+    zipMessage("Selected: " + hit.name + " (" + hit.label + "). The cards below are for a spot inside it, not an " +
+      "address. Turn on another layer to outline its districts that overlap this one.");
+  }
+  /* A row that opens another app with a query that app answers alone: a
+   * district in another state, by its own name (findDistricts), and the
+   * officeholder search's people in other states. Part of the district
+   * section of the list, and picked by #q= and Enter when it is the only
+   * row (selectClearMatch). */
+  function handOffQueryRow(metro, label, q) {
+    var li = siblingRow(metro, label, function () {
+      if (metroHandedOff) return;
+      metroHandedOff = true;
+      geoStatus.textContent = "Opening " + siblingDisplayName(metro) + "\u2026";
+      geoStatus.className = "geo-status";
+      trackEvent("metro-portal-go/" + metro.id, "district");
+      var url = metroPortalUrl(metro);
+      window.location.href = url + (url.indexOf("#") < 0 ? "#" : "&") + "q=" + encodeURIComponent(q);
+    });
+    li.className += " district-away";
     return li;
   }
   function districtHintRow(h) {
@@ -10386,7 +10548,14 @@ function initOregonExplorer() {
   function renderDistrictSection(found) {
     clearResultRows(true);
     var first = geoResultsList.firstChild;
-    found.hits.forEach(function (hit) { geoResultsList.insertBefore(districtResultRow(hit), first); });
+    found.hits.forEach(function (hit) {
+      // another state's row names its layer too: "Third Middlesex District"
+      // is a Senate district and "3rd Middlesex District" a House one. It
+      // hands over the district's own name, or the hit's q where another
+      // search's row needs other words for that app to answer alone
+      geoResultsList.insertBefore(hit.away ? handOffQueryRow(hit.away, hit.name + " \u00b7 " + hit.label, hit.q || hit.name)
+        : districtResultRow(hit), first);
+    });
     (found.hints || []).forEach(function (h) { geoResultsList.insertBefore(districtHintRow(h), first); });
     if (found.hits.length) syncResultCount();
   }
@@ -11590,8 +11759,10 @@ function initOregonExplorer() {
   function selectClearMatch() {
     var own = geoResultsList.querySelectorAll("li:not(.sibling-result):not(.name-result) > button");
     var place = geoResultsList.querySelectorAll("li.link-place > button");
-    var away = geoResultsList.querySelectorAll("li.map-link-away > button, li.zip-away > button");
+    var away = geoResultsList.querySelectorAll("li.map-link-away > button, li.zip-away > button, li.district-away > button");
+    var exact = geoResultsList.querySelectorAll("li.district-exact > button");
     if (own.length === 1) { if (!/\b(?:no-number|other-street|zip-answer)\b/.test(own[0].parentNode.className)) own[0].click(); }
+    else if (own.length > 1 && exact.length === 1) exact[0].click();
     else if (place.length === 1) place[0].click();
     else if (!own.length && away.length === 1) away[0].click();
   }
