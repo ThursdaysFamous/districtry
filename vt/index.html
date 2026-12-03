@@ -1272,6 +1272,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
      apart from the address rows beneath it, then the layer it belongs to,
      muted and at regular weight */
   #geocode-results li.district-result button { font-weight: 600; }
+  /* "+ Add to map" beside a district's own row (chosen districts): the row
+     stays the wide target, the add button a small bordered one at its end */
+  #geocode-results li.district-result { display: flex; align-items: center; gap: 6px; }
+  #geocode-results li.district-result > button { flex: 1 1 auto; min-width: 0; }
+  .district-add-wrap { flex: none; padding-right: 6px; }
+  #geocode-results .district-add-wrap button.district-add {
+    width: auto;
+    white-space: nowrap;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--accent-deep, #4b2a9c);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 6px 9px;
+    min-height: 32px;
+  }
+  #geocode-results .district-add-wrap button.district-add:disabled { color: var(--muted, #6b7280); cursor: default; background: none; }
   .district-result-hint { display: block; font-size: 12px; font-weight: 400; color: var(--muted, #6b7280); margin-top: 1px; }
   /* "Lake County Board District …  Type its number: 1–19" — what to type
      next, before a number is typed. Not a button: it cannot be picked. */
@@ -2282,6 +2299,23 @@ svg.leaflet-image-layer.leaflet-interactive path {
     cursor: pointer;
   }
   .stats-print-btn:disabled { opacity: 0.7; cursor: progress; }
+  /* ---- "Your districts": the districts a reader put on the map by name
+     (chosen districts, compare-stats block) ---- */
+  .group-chosen .dot { background: var(--accent, #6d3fd1); }
+  .group-chosen .chosen-intro { margin: -4px 0 10px; }
+  .chosen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px 6px 14px; }
+  .chosen-name { display: block; font-size: 15px; font-weight: 700; color: var(--card-ink); }
+  .chosen-layer { display: block; font-size: 12px; color: var(--card-muted); }
+  .chosen-remove {
+    flex: none; margin: 0; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--card-link); background: none; border: 1px solid var(--card-btn-border);
+    border-radius: 8px; padding: 4px 10px; min-height: 30px; cursor: pointer;
+  }
+  .chosen-card { padding-right: 12px; }
+  .chosen-overlaps .stats-group-title { margin-top: 6px; }
+  .chosen-pair { padding: 6px 0; border-bottom: 1px solid var(--card-border); }
+  .chosen-pair-name { display: block; }
+  .chosen-pair-name::before { content: none; }
   .stats-print-source { display: none; }
   /* PRINTING THE REPORT: only the stats dialog prints, at full length, with
      every row open (the button opens them before printing) and nothing a
@@ -7160,6 +7194,7 @@ function initVermontExplorer() {
       stats: pick("s", "stats"),
       zoom: pick("z", "zoom"),
       frame: pick("f", "frame"),
+      districts: params.d,
       q: params.q,
       all: params
     };
@@ -7238,6 +7273,12 @@ function initVermontExplorer() {
       var v = l.linkParam.get();
       if (v !== null && v !== undefined && v !== "") parts.push(l.linkParam.short + "=" + encodeURIComponent(String(v)));
     });
+    // The districts a reader put on the map by name (`d=`, chosen districts
+    // in the compare-stats block): the districts themselves, never a spot.
+    // A link's own `d=` is kept while its districts are still being read.
+    // (Guarded: a hash written during boot runs before that block's vars are set.)
+    if (chosenDistricts && chosenDistricts.length) parts.push("d=" + chosenLinkTokens());
+    else if (chosenPendingLink) parts.push("d=" + chosenPendingLink);
     // The area a link named (namedArea), while no point is selected; a link
     // with a point is not framed, so the area would say nothing.
     if (linkAreaName && !state.selectedPoint) parts.push("f=" + linkAreaName);
@@ -7369,6 +7410,9 @@ function initVermontExplorer() {
     // the pin because it is not a state parse — it starts a search from the
     // state the parses above have already applied.
     if (params.q && !params.point) prefillGeocodeSearch(params.q);
+    // `d=`: the districts a reader put on the map by name, framed unless the
+    // link opens on a point (chosen districts, compare-stats block)
+    if (params.districts) chosenFromLink(params.districts, !selected, zoom);
   }
 
   /* ---------- share controls — the point chip's single "Share" surface -----
@@ -7435,6 +7479,8 @@ function initVermontExplorer() {
     var id = null;
     if (pinnedParentId && state.layersOn[pinnedParentId]) {
       id = pinnedParentId;
+    } else if (chosenDistricts && chosenDistricts.length && !layers.some(function (l) { return state.layersOn[l.id]; })) {
+      id = chosenDistricts[0].layer; // a map of named districts and nothing else previews as the first one's layer
     } else {
       for (var i = LAYER_AREA_RANK.length - 1; i >= 0; i--) {
         if (state.layersOn[LAYER_AREA_RANK[i]]) { id = LAYER_AREA_RANK[i]; break; }
@@ -10122,15 +10168,35 @@ function initVermontExplorer() {
       }
       if (!kind && !num) return;
       if (!place && !(num && !e.place.length)) return;
-      var p = e.f.properties, where = p.where || e.spec.where;
-      found.push({ layer: p.layer, label: where ? e.spec.label + " \u00b7 " + where : e.spec.label,
-        name: p.name, bbox: p.bbox, coords: e.f.geometry.coordinates, score: partial ? 1 : 2,
-        missed: e.place.length - place });
+      var h = districtHit(index, e.f);
+      h.score = partial ? 1 : 2;
+      h.missed = e.place.length - place;
+      found.push(h);
     });
     found.sort(function (a, b) {
       return b.score - a.score || a.missed - b.missed || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
     });
     return found.slice(0, 8);
+  }
+  // One district of the index as a search row and the district map read it:
+  // its layer, its id (and county, where the layer numbers per county) to
+  // name it in a link, the label under its name, and where it is. A named
+  // layer's district may carry its own place ("Oak Grove School District 68
+  // · Lake"); a numbered one is labelled by its layer's city, if any.
+  function districtHit(index, f) {
+    var p = f.properties || {}, spec = index.layers[p.layer] || {};
+    var where = spec.match === "name" ? p.where || spec.where : spec.where;
+    return { layer: p.layer, id: String(p.id), county: p.county || null,
+      label: where ? spec.label + " \u00b7 " + where : spec.label,
+      name: p.name, bbox: p.bbox, coords: f.geometry.coordinates };
+  }
+  // The district a map link names (`d=`, chosenFromLink), or null.
+  function findDistrictById(index, layer, id, county) {
+    for (var i = 0; i < index.features.length; i++) {
+      var p = index.features[i].properties || {};
+      if (p.layer === layer && String(p.id) === id && (p.county || null) === (county || null)) return districtHit(index, index.features[i]);
+    }
+    return null;
   }
   /* ---------- a district in ANOTHER state: "Texas Senate District 5", "TX-5" ----------
    * Every app ships an index of at least its U.S. House, state senate and
@@ -10308,8 +10374,9 @@ function initVermontExplorer() {
           index.features.forEach(function (f) {
             var p = f.properties || {};
             if (p.layer !== layerId) return;
-            hits.push({ layer: layerId, label: spec.label, name: p.name, bbox: p.bbox, coords: f.geometry.coordinates,
-              score: bestScore(words, spec.phrases) });
+            var hit = districtHit(index, f);
+            hit.score = bestScore(words, spec.phrases);
+            hits.push(hit);
             if (bestScore(words, spec.phrases) === 2) exact = true;
           });
           return;
@@ -10354,7 +10421,9 @@ function initVermontExplorer() {
           score = bestScore(words, spec.phrases);
         }
         if (!score) continue;
-        hits.push({ layer: layerId, label: spec.where ? spec.label + " \u00b7 " + spec.where : spec.label, name: props.name, bbox: props.bbox, coords: f.geometry.coordinates, score: score });
+        var hit = districtHit(index, f);
+        hit.score = score;
+        hits.push(hit);
         if (score === 2) exact = true;
         if (!spec.where_per_district && !byPair && !byPart) break; // one district per number in a single-numbering layer
       }
@@ -10404,6 +10473,14 @@ function initVermontExplorer() {
       showDistrictHit(hit);
     });
     li.appendChild(btn);
+    // "Add to map" (chosen districts, compare-stats block): wrapped so the
+    // row's own button stays the one `li > button` that counts and selects
+    if (hit.id) {
+      var wrap = document.createElement("span");
+      wrap.className = "district-add-wrap";
+      wrap.appendChild(chosenAddButton(hit));
+      li.appendChild(wrap);
+    }
     return li;
   }
   /* What picking a district does: its layer comes on, a spot inside it is
@@ -20070,6 +20147,390 @@ function initVermontExplorer() {
         el.innerHTML = "";
         el.appendChild(cardEl("p", "stats-note", "This layer's data source didn't respond. It won't affect the other rows."));
       });
+  }
+
+  /* ---------- MAP THESE DISTRICTS (Adam, 2026-12-03) ----------
+   * A reader who already knows which districts they want — "Congressional
+   * District 3, Police District 25, Ward 45" — adds each one from the search
+   * box's district results ("Add to map") instead of hunting for a spot
+   * inside each. The map draws those districts, each in its layer's colour
+   * and named, beside whatever layers the reader has on; a "Your districts"
+   * section above the cards gives each district's own card (the layer's own
+   * query at the point inside it that the district index names, as a stats
+   * row's card is) and how much each pair overlaps, by people and by area,
+   * with the stats report's own measures. Adam asked for it for advocacy
+   * groups, to share and embed and to check an overlap, so THE LINK NAMES THE
+   * DISTRICTS (`d=`: layer code, the county where the layer numbers per
+   * county, and the index's district id), never a spot: a shared set of
+   * districts carries nobody's address. Only an app with a district index
+   * (DISTRICT_SEARCH_URL) offers it, since the index is where a district's
+   * name, id and inside point come from. At most CHOSEN_MAX districts (Adam:
+   * "agreed" to 10) so the map stays readable. Not counted yet: a new event
+   * name needs the privacy page regenerated beside it. */
+  var CHOSEN_MAX = 10;
+  var chosenDistricts = [];   // [{layer, id, county, name, label, point, bbox, feature, failed, drawn, chip, block}]
+  var chosenGroup = null;     // L.featureGroup of the drawn districts
+  var chosenSlot = null;      // the "Your districts" section
+  var chosenOverlapSeq = 0;   // the overlap list being written; an older run stops
+  var chosenPendingLink = null; // a link's `d=` until its districts are read
+
+  function chosenKey(c) { return c.layer + "|" + (c.county || "") + "|" + c.id; }
+  function chosenIndexOf(hit) {
+    var k = chosenKey(hit);
+    for (var i = 0; i < chosenDistricts.length; i++) if (chosenKey(chosenDistricts[i]) === k) return i;
+    return -1;
+  }
+  // `d=` in a map link: one token per district, layer code first, id last
+  // ("cg.3", "cb.lake.3"); index ids and county keys hold no "." or ",".
+  function chosenLinkTokens() {
+    return chosenDistricts.map(function (c) {
+      return [layerLinkCode(c.layer)].concat(c.county ? [c.county] : []).concat([c.id]).join(".");
+    }).join(",");
+  }
+
+  // The search row's "Add to map" button (geocoder-search districtResultRow).
+  function chosenAddButton(hit) {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "district-add";
+    var on = chosenIndexOf(hit) >= 0, full = chosenDistricts.length >= CHOSEN_MAX;
+    btn.textContent = on ? "✓ On the map" : "+ Add to map";
+    btn.disabled = on || full;
+    btn.setAttribute("aria-label", on ? hit.name + " is on the map" : "Add " + hit.name + " to the map");
+    if (full && !on) btn.title = "The map shows up to " + CHOSEN_MAX + " districts. Remove one to add another.";
+    btn.addEventListener("click", function () {
+      // as picking the row does: nothing still in flight may redraw the list
+      clearTimeout(debounceTimer);
+      if (inFlightController) inFlightController.abort();
+      districtSearchSeq++;
+      if (!chosenAdd(hit)) return;
+      geoResultsList.innerHTML = "";
+      geocodeInputEl.value = "";
+      geoStatus.textContent = "Added " + hit.name + " to the map (" + chosenDistricts.length + " of " + CHOSEN_MAX +
+        "). Search another district's name to add it too.";
+      geoStatus.className = "geo-status";
+      if (hoverCapable) geocodeInputEl.focus();
+      else { collapseAfterSelect = true; refreshSearchShellExpanded(); }
+    });
+    return btn;
+  }
+
+  function chosenAdd(hit, opts) {
+    opts = opts || {};
+    if (!getLayerById(hit.layer) || chosenIndexOf(hit) >= 0 || chosenDistricts.length >= CHOSEN_MAX) return false;
+    var c = { layer: hit.layer, id: String(hit.id), county: hit.county || null, name: hit.name, label: hit.label,
+      point: { lat: hit.coords[1], lng: hit.coords[0] }, bbox: hit.bbox,
+      feature: null, failed: false, drawn: null, block: null };
+    chosenDistricts.push(c);
+    chosenLoadFeature(c);
+    chosenRenderPanel();
+    if (!opts.fromLink) chosenFrame();
+    chosenOverlaps();
+    syncUrlHash();
+    return true;
+  }
+  function chosenRemove(c) {
+    var i = chosenDistricts.indexOf(c);
+    if (i < 0) return;
+    chosenDistricts.splice(i, 1);
+    if (c.drawn && chosenGroup) chosenGroup.removeLayer(c.drawn);
+    c.chip = null;
+    chosenLayoutLabels();
+    if (c.block && c.block.parentNode) c.block.parentNode.removeChild(c.block);
+    chosenRenderPanel();
+    chosenOverlaps();
+    syncUrlHash();
+  }
+  function chosenClear() {
+    chosenDistricts.slice().forEach(chosenRemove);
+  }
+
+  // The district's own boundary, from the file its layer draws: a county-
+  // dispatched layer loads only that county's file, any other its whole set
+  // (the loaders are cached, so turning the layer on later fetches nothing
+  // twice). The feature is the one holding the index's inside point.
+  function chosenLoadFeature(c) {
+    var mod = getLayerById(c.layer), rt = layerRuntime[c.layer];
+    var load;
+    if (mod.countyEntries) {
+      var entry = null;
+      mod.countyEntries.forEach(function (e) { if (e.key === c.county) entry = e; });
+      load = entry ? Promise.resolve().then(function () { return entry.loadGeometry(); })
+        : Promise.reject(new Error("no county " + c.county));
+    } else if (rt && rt.geojson) {
+      load = Promise.resolve(rt.geojson);
+    } else {
+      load = Promise.resolve().then(function () { return mod.overlay.load(); });
+    }
+    load.then(function (geojson) {
+      var f = findFeatureContaining(geojson, c.point);
+      if (!f) throw new Error("no district holds the index's point");
+      return f;
+    }).then(function (f) {
+      if (chosenDistricts.indexOf(c) < 0) return;
+      c.feature = f;
+      chosenDraw(c);
+      chosenOverlaps();
+    }, function (err) {
+      console.error("[" + c.layer + "] district for the map failed:", err);
+      if (chosenDistricts.indexOf(c) < 0) return;
+      c.failed = true;
+      if (c.block) c.block.insertBefore(cardEl("p", "stats-note", "The map could not load this district's boundary."),
+        c.block.lastChild);
+      chosenOverlaps();
+    });
+  }
+
+  // Filled in its layer's colour, outlined solid (a dash is the comparison's),
+  // named at the index's inside point in the comparison's own label chip.
+  function chosenDraw(c) {
+    if (!chosenGroup) {
+      chosenGroup = L.featureGroup().addTo(map);
+      ensureMapLabelPane();
+      map.on("zoomend", chosenLayoutLabels);
+    }
+    var mod = getLayerById(c.layer), fill = moduleColor(mod), line = darkenHexColor(fill, 0.15);
+    var shape = L.geoJSON(c.feature, {
+      style: { color: line, weight: 3, opacity: 0.95, fillColor: fill, fillOpacity: 0.18, className: "chosen-outline" },
+      interactive: false // a click still selects the spot under it
+    });
+    var el = document.createElement("span");
+    el.className = "rel-map-label chosen-map-label";
+    el.textContent = c.name;
+    el.style.borderColor = line;
+    el.style.setProperty("--rel-label-ink", hoverPillStyle(line).color);
+    var label = L.marker([c.point.lat, c.point.lng], {
+      icon: L.divIcon({ className: "rel-map-label-anchor", html: el, iconSize: null }),
+      pane: "rel-labels", interactive: false, keyboard: false
+    });
+    c.drawn = L.layerGroup([shape, label]).addTo(chosenGroup);
+    shape.bringToFront();
+    // the comparison's own spots and collision rule, so two districts whose
+    // middles are close (a House district inside its Senate district) do not
+    // stack one chip on the other: a chip that fits nowhere hides until zoomed
+    var spots = relLabelPoint(c.feature, c.feature, true);
+    if (!spots.length) spots = [{ lat: c.point.lat, lng: c.point.lng, clearance: 1 }];
+    c.chip = { marker: label, el: el, spots: spots, clearance: spots[0].clearance };
+    chosenLayoutLabels();
+  }
+  function chosenLayoutLabels() {
+    var list = chosenDistricts.filter(function (c) { return c.chip; }).map(function (c) { return c.chip; });
+    list.sort(function (a, b) { return b.clearance - a.clearance; }); // the widest district keeps its chip first
+    layoutMapLabels(list);
+  }
+
+  function chosenBounds() {
+    var b = null;
+    chosenDistricts.forEach(function (c) {
+      var x = c.bbox && c.bbox.length === 4 ? L.latLngBounds([c.bbox[1], c.bbox[0]], [c.bbox[3], c.bbox[2]])
+        : L.latLngBounds([c.point.lat, c.point.lng], [c.point.lat, c.point.lng]);
+      b = b ? b.extend(x) : x;
+    });
+    return b;
+  }
+  function chosenFrame(animate) {
+    var b = chosenBounds();
+    if (b) map.fitBounds(b, { padding: [40, 32], maxZoom: 15, animate: animate !== false }); // room for the name chips
+  }
+
+  function chosenRenderPanel() {
+    var root = document.getElementById("groups-root");
+    var empty = document.getElementById("empty-state");
+    if (!root) return;
+    if (!chosenDistricts.length) {
+      if (chosenSlot && chosenSlot.parentNode) chosenSlot.parentNode.removeChild(chosenSlot);
+      if (empty && !state.selectedPoint) empty.hidden = false;
+      return;
+    }
+    if (!chosenSlot) {
+      chosenSlot = document.createElement("section");
+      chosenSlot.className = "group-section group-chosen";
+      chosenSlot.setAttribute("aria-labelledby", "heading-chosen");
+      var heading = document.createElement("h2");
+      heading.className = "group-heading";
+      heading.id = "heading-chosen";
+      chosenSlot.appendChild(heading);
+      chosenSlot.appendChild(cardEl("p", "stats-note chosen-intro",
+        "Only these districts are drawn for you. To add another, search its name and choose Add to map."));
+      chosenSlot.appendChild(cardEl("div", "group-cards chosen-list"));
+      var overlaps = cardEl("div", "chosen-overlaps");
+      overlaps.setAttribute("aria-live", "polite");
+      chosenSlot.appendChild(overlaps);
+      var actions = cardEl("div", "stats-actions");
+      actions.appendChild(chosenLinkButton());
+      var clear = document.createElement("button");
+      clear.type = "button";
+      clear.className = "stats-link-btn chosen-clear";
+      clear.textContent = "Clear these districts";
+      clear.addEventListener("click", chosenClear);
+      actions.appendChild(clear);
+      chosenSlot.appendChild(actions);
+    }
+    var head = chosenSlot.querySelector("#heading-chosen");
+    head.innerHTML = '<span class="dot" aria-hidden="true"></span>';
+    head.appendChild(document.createTextNode("Your districts (" + chosenDistricts.length + " of " + CHOSEN_MAX + ")"));
+    // above the layer cards, and above the empty state's "No point selected",
+    // which says nothing true while districts are drawn
+    if (chosenSlot.parentNode !== root.parentNode || chosenSlot.nextSibling !== root) root.parentNode.insertBefore(chosenSlot, root);
+    if (empty) empty.hidden = true;
+    var list = chosenSlot.querySelector(".chosen-list");
+    chosenDistricts.forEach(function (c) {
+      if (!c.block) c.block = chosenBlock(c);
+      list.appendChild(c.block); // in the order they were added
+    });
+  }
+
+  function chosenBlock(c) {
+    var mod = getLayerById(c.layer);
+    var block = cardEl("div", "layer-block chosen-block");
+    block.style.setProperty("--layer-accent", moduleColor(mod));
+    block.setAttribute("data-layer", c.layer);
+    var head = cardEl("div", "chosen-head");
+    var title = cardEl("div", "chosen-title");
+    title.appendChild(cardEl("span", "chosen-name", c.name));
+    title.appendChild(cardEl("span", "chosen-layer", c.label));
+    head.appendChild(title);
+    var rm = document.createElement("button");
+    rm.type = "button";
+    rm.className = "chosen-remove";
+    rm.textContent = "Remove";
+    rm.setAttribute("aria-label", "Remove " + c.name + " from the map");
+    rm.addEventListener("click", function () { chosenRemove(c); });
+    head.appendChild(rm);
+    block.appendChild(head);
+    var card = cardEl("div", "stats-card chosen-card");
+    block.appendChild(card);
+    statsShowCard(mod, c.point, card, function () { return chosenDistricts.indexOf(c) >= 0; });
+    return block;
+  }
+
+  // "Copy link" (or the share sheet on a touch device), as the stats report's.
+  function chosenLinkButton() {
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "stats-link-btn chosen-link";
+    var native = !hoverCapable && !!navigator.share;
+    var label = native ? "Share link" : "Copy link";
+    btn.textContent = label;
+    btn.title = "A link that opens the map with these districts. It names the districts, not any address.";
+    btn.addEventListener("click", function () {
+      var url = shareLinkUrl();
+      if (native) {
+        navigator.share({ title: appDisplayName(), url: url })
+          .catch(function () { /* dismissed, or the platform refused — nothing to undo */ });
+        return;
+      }
+      copyTextToClipboard(url).then(function (ok) {
+        btn.textContent = ok ? "Copied!" : "Copy failed";
+        setTimeout(function () { btn.textContent = label; }, 1600);
+      });
+    });
+    return btn;
+  }
+
+  // How each pair overlaps: by area from the drawn boundaries, then by people
+  // where the app ships Census blocks. Rewritten whenever a district arrives,
+  // is added or removed; a run overtaken by a newer one writes nothing.
+  function chosenOverlaps() {
+    var box = chosenSlot && chosenSlot.querySelector(".chosen-overlaps");
+    if (!box) return;
+    var token = ++chosenOverlapSeq;
+    var live = function () { return token === chosenOverlapSeq; };
+    box.innerHTML = "";
+    if (chosenDistricts.length < 2) return;
+    box.appendChild(cardEl("h3", "stats-group-title", "How they overlap"));
+    if (chosenDistricts.some(function (c) { return !c.feature && !c.failed; })) {
+      box.appendChild(cardEl("p", "stats-note", "Loading the district boundaries…"));
+      return;
+    }
+    var ready = chosenDistricts.filter(function (c) { return c.feature; });
+    var pairs = [], apart = [];
+    for (var i = 0; i < ready.length; i++) {
+      for (var j = i + 1; j < ready.length; j++) {
+        var a = ready[i], b = ready[j];
+        if (!polygonsOverlap(a.feature, b.feature)) { apart.push(a.name + " and " + b.name); continue; }
+        var ov = measureOverlap(a.feature.geometry, b.feature.geometry);
+        var row = { a: a, b: b, shared: ov.overlap, aArea: ov.area, bArea: measureArea(b.feature.geometry) };
+        var el = cardEl("div", "chosen-pair");
+        el.appendChild(cardEl("span", "stats-row-name chosen-pair-name", a.name + " and " + b.name));
+        row.people = cardEl("span", "stats-line stats-people");
+        row.people.hidden = true;
+        el.appendChild(row.people);
+        el.appendChild(cardEl("span", "stats-line stats-area",
+          "Area: " + statsPct(row.shared, row.aArea) + " of " + a.name + " is in " + b.name + ", making up " +
+          statsPct(row.shared, row.bArea) + " of " + b.name + "."));
+        box.appendChild(el);
+        pairs.push(row);
+      }
+    }
+    if (apart.length) box.appendChild(cardEl("p", "stats-note", "Do not overlap: " + apart.join("; ") + "."));
+    var pending = typeof POPULATION_INDEX_URL !== "undefined" && pairs.length > 0;
+    var foot = cardEl("p", "stats-foot", pending
+      ? "People are Census 2020 counts by block. A block on a district's edge counts wholly on the side its centre falls in, so a district not drawn on block lines gets a close figure, not an exact one. Areas are measured from the map's simplified boundaries."
+      : "Areas are measured from the map's simplified boundaries.");
+    box.appendChild(foot);
+    if (!pending) return;
+    pairs.forEach(function (r) { r.people.textContent = "People: counting…"; r.people.hidden = false; });
+    var bbox = null;
+    ready.forEach(function (c) {
+      var x = featureBBox(c.feature);
+      bbox = bbox ? [Math.min(bbox[0], x[0]), Math.min(bbox[1], x[1]), Math.max(bbox[2], x[2]), Math.max(bbox[3], x[3])] : x.slice();
+    });
+    statsLoadPopulation(bbox).then(function (sets) {
+      if (!live()) return;
+      if (!sets) { pairs.forEach(function (r) { r.people.hidden = true; }); return; }
+      var inside = {}, pop = {};
+      ready.forEach(function (c) {
+        if (statsOutsideShare(c.feature.geometry) > STATS_OUTSIDE_LIMIT) return; // its people are not all in the files
+        inside[chosenKey(c)] = statsPointsIn(c.feature.geometry, sets);
+        pop[chosenKey(c)] = statsSetsWeight(inside[chosenKey(c)]);
+      });
+      pairs.forEach(function (r) {
+        var ka = chosenKey(r.a), kb = chosenKey(r.b);
+        if (!inside[ka] || !inside[kb]) {
+          r.people.textContent = "People: part of one of these lies outside " + appPlaceName() +
+            ", where this app has no population figures, so they are compared by area.";
+          return;
+        }
+        var shared = statsWeight(r.b.feature.geometry, inside[ka]);
+        r.people.textContent = "People: " + statsNum(shared) + " live in both, " + statsPct(shared, pop[ka]) + " of " +
+          r.a.name + "'s " + statsNum(pop[ka]) + " and " + statsPct(shared, pop[kb]) + " of " + r.b.name + "'s " +
+          statsNum(pop[kb]) + ".";
+      });
+    })["catch"](function (err) {
+      if (!live()) return;
+      console.warn("population files unavailable:", err);
+      pairs.forEach(function (r) { r.people.textContent = "People: the population files did not load."; });
+    });
+  }
+
+  // A link's `d=` (applyStateFromHash): read the index, add each district it
+  // names that the index still holds, then frame them all — or, when the link
+  // carries its own zoom, centre on them at that zoom. A link that also names
+  // a point opens on the point (`frame` false). A token the index no longer
+  // holds (a redrawn map, a link from another app) is dropped.
+  function chosenFromLink(tokens, frame, zoom) {
+    chosenPendingLink = tokens;
+    return loadDistrictIndex().then(function (index) {
+      chosenPendingLink = null;
+      if (!index) return;
+      tokens.split(",").forEach(function (t) {
+        var parts = t.split(".");
+        if (parts.length < 2 || parts.length > 3) return;
+        var hit = findDistrictById(index, layerFromLinkCode(parts[0]), parts[parts.length - 1],
+          parts.length === 3 ? parts[1] : null);
+        if (hit) chosenAdd(hit, { fromLink: true });
+      });
+      var b = chosenBounds();
+      if (!b || !frame) { syncUrlHash(); return; }
+      if (zoom !== null) {
+        map.setView(b.getCenter(), zoom, { animate: false });
+      } else {
+        chosenFrame(false);
+        bootZoom = map.getZoom(); // so the rewritten link carries no `z=`, as a framed area's does
+      }
+      syncUrlHash();
+    }, function () { chosenPendingLink = null; });
   }
   /* ==== ENGINE:END compare-stats ==== */
 

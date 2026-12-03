@@ -832,7 +832,53 @@ try {
       `${geocoderCalls - before} Photon request(s)`);
     const il3 = await byCounty("IL-3");
     check("IL-3 is Illinois's Congressional District 3", il3.join() === "Congressional District 3", JSON.stringify(il3));
+    // MAP THESE DISTRICTS (engine compare-stats, chosen districts): "Add to
+    // map" on a district row draws that district without selecting a spot,
+    // lists it with its card under "Your districts", and the link names the
+    // districts (d=), never a point. Two layers whose boundaries ship in
+    // data/app, so no live service: a congressional district and the Board of
+    // Review district holding the anchor point. A link carrying the same d=
+    // opens the same districts.
+    const addDistrict = async (q) => {
+      await page.fill("#geocode-input", q);
+      await page.waitForSelector("#geocode-results li.district-result .district-add", { timeout: 5000 }).catch(() => {});
+      await page.click("#geocode-results li.district-result .district-add").catch(() => {});
+      await page.waitForTimeout(400);
+    };
+    const pointBefore = await page.evaluate((ns) => window[ns].state.selectedPoint, EXPORTS_NAME);
+    await addDistrict("Congressional District 7");
+    await addDistrict("Board of Review District 3");
+    await page.waitForFunction(() => document.querySelectorAll("path.chosen-outline").length === 2 &&
+      /How they overlap/.test((document.querySelector(".chosen-overlaps") || {}).textContent || ""), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+    const chosen = await page.evaluate((ns) => ({
+      hash: location.hash,
+      names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+      outlines: document.querySelectorAll("path.chosen-outline").length,
+      overlaps: ((document.querySelector(".chosen-overlaps") || {}).textContent || "").replace(/\s+/g, " ").slice(0, 160),
+      point: window[ns].state.selectedPoint,
+    }), EXPORTS_NAME);
+    check("districts added to the map by name are drawn and listed, with how they overlap",
+      chosen.names.join() === "Congressional District 7,Board of Review District 3" && chosen.outlines === 2 &&
+      /Congressional District 7 and Board of Review District 3/.test(chosen.overlaps), JSON.stringify(chosen));
+    check("adding a district to the map selects no new point, and its link names the districts",
+      JSON.stringify(chosen.point) === JSON.stringify(pointBefore) && /[#&]d=cg\.7,br\.3(&|$)/.test(chosen.hash),
+      JSON.stringify({ hash: chosen.hash, before: pointBefore, after: chosen.point }));
     await context.close();
+    {
+      const ctx2 = await browser.newContext({ serviceWorkers: "block" });
+      const d = (chosen.hash.match(/[#&]d=([^&]+)/) || [])[1] || "";
+      const reopened = await booted(ctx2, `${BASE}#d=${d}`);
+      await reopened.waitForFunction(() => document.querySelectorAll("path.chosen-outline").length === 2, null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+      const back = await reopened.evaluate((ns) => ({
+        names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+        outlines: document.querySelectorAll("path.chosen-outline").length,
+        point: window[ns].state.selectedPoint,
+      }), EXPORTS_NAME);
+      check("a link naming districts (d=) opens with those districts drawn and no point selected",
+        back.names.join() === "Congressional District 7,Board of Review District 3" && back.outlines === 2 && !back.point,
+        JSON.stringify({ d, back }));
+      await ctx2.close();
+    }
   }
 
   // 1d1. AN OFFICEHOLDER BY NAME (ENGINE geocoder-search findPeople; Adam,
