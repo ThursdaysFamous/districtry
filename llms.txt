@@ -375,7 +375,7 @@ All 14 counties and 351 cities and towns: unified, elementary and secondary scho
 
 All 64 counties: cities and towns, school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Colorado Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Colorado district lookup](https://districtry.com/co/): 15 layers, all 64 counties.
+- [Colorado district lookup](https://districtry.com/co/): 16 layers, all 64 counties.
 - [Who is my U.S. representative?](https://districtry.com/co/congress.html)
 - [Who are my county commissioners?](https://districtry.com/co/county-commissioner.html): links a page per county, 62 of them, each naming every member with whatever contact details that county publishes.
 - [Sources & data layers](https://districtry.com/co/sources.html)
