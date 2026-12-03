@@ -67,8 +67,24 @@ BUILD vs --check.
       searchable); a county the app dispatches and the index lacks is PRINTED,
       not failed, because counties join weekly and a rebuild needs a browser.
 
+THE OTHER 49 STATES (--national). Every other app ships the same file for
+its U.S. House, state senate and state house districts, the layers every
+state has, so its search box answers "State Senate District 12" and another
+state's app can answer "Texas Senate District 12" by reading it (ENGINE
+geocoder-search, findDistrictsAway). The phrasing is data/district-search-
+national.json (one name per concept, a chamber's own name where it differs,
+and the named chambers of Massachusetts, Vermont and New Hampshire); the
+districts are read from each state's own shipped boundary files, so this
+build is offline and needs only shapely. A district's id is the key its
+roster uses (congress-roster.json, the chamber member files), so the
+officeholder search can join a person to a district: "3", "35A", Alaska's
+lettered Senate "I", "0" for an at-large seat, and a named district's own
+name ("Third Middlesex", "Hillsborough 12"). --check re-derives every point,
+extent and name from the boundary files, as it does for Illinois's.
+
 Usage:
-  python3 scripts/build_district_search.py            # rebuild (network, shapely, playwright)
+  python3 scripts/build_district_search.py            # rebuild Illinois (network, shapely, playwright)
+  python3 scripts/build_district_search.py --national [tx fl ...]   # rebuild the other states (offline, shapely)
   python3 scripts/build_district_search.py --county-dump dump.json   # reuse a dump
   python3 scripts/build_district_search.py --check    # CI gate (offline, stdlib)
 """
@@ -633,7 +649,7 @@ def build(county_dump=None):
     }
 
 
-def write(doc):
+def write(doc, out=None):
     """ONE DISTRICT PER LINE: compact on the wire (the app fetches this on a
     reader's first search) while a rebuild's diff still reads district by
     district. Everything but `features` is written indented."""
@@ -642,7 +658,7 @@ def write(doc):
     lines = [json.dumps(f, ensure_ascii=False, separators=(",", ":")) for f in doc["features"]]
     body = text[:-2] + ',\n "features": [\n' + ",\n".join(lines) + "\n ]\n}\n"
     json.loads(body)  # the splice above must still be JSON
-    with open(OUT, "w", encoding="utf-8") as fh:
+    with open(out or OUT, "w", encoding="utf-8") as fh:
         fh.write(body)
 
 
@@ -792,17 +808,244 @@ def check():
     return 0
 
 
+# ---------- the other 49 states: the national tier (offline) ----------
+NATIONAL = os.path.join(ROOT, "data", "district-search-national.json")
+LAYER_CONCEPTS = os.path.join(ROOT, "layer-concepts.json")
+NATIONAL_CONCEPTS = ("us-house", "state-senate", "state-house")
+INDEX_NAME = "district-search.json"
+
+
+def national_states():
+    """Every live app (its layer-concepts.json column) but those with a phrase
+    file of their own, which is Illinois's."""
+    tags = load_json(LAYER_CONCEPTS)["concepts"]["us-house"]
+    return sorted(t for t in tags
+                  if not os.path.exists(os.path.join(ROOT, t, "data", "source", "district-search-phrases.json")))
+
+
+def state_worksheet(tag):
+    path = os.path.join(ROOT, tag, "metro-worksheet.json")
+    return load_json(path if os.path.exists(path) else WORKSHEET)
+
+
+def national_boundary_file(tag, lid, concept):
+    """The file the layer's own loader reads: congress-districts.json, the
+    chamber's own file, or the one file a state's two chambers share."""
+    if concept == "us-house":
+        return "congress-districts.json"
+    own = "%s-districts.json" % lid
+    if os.path.exists(os.path.join(ROOT, tag, "data", "app", own)):
+        return own
+    return "%s-legislative-districts.json" % tag
+
+
+def national_layers(tag):
+    """({layer id: spec}, {layer id: source}, problems) for one state."""
+    src = load_json(NATIONAL)
+    concepts = load_json(LAYER_CONCEPTS)["concepts"]
+    labels = {l["id"]: l.get("label") or l["id"] for l in state_worksheet(tag)["layers"]}
+    out, sources, problems = {}, {}, []
+    for tag_ in src["states"]:
+        if tag_ not in concepts["us-house"]:
+            problems.append("%s: named in district-search-national.json but not a live app" % tag_)
+    for concept in NATIONAL_CONCEPTS:
+        lid = concepts[concept].get(tag)
+        if not lid:
+            continue
+        if lid not in labels:
+            problems.append("%s %s: not a layer %s/metro-worksheet.json registers" % (tag, lid, tag))
+            continue
+        entry = dict(src["concepts"][concept])
+        entry.update(src["states"].get(tag, {}).get(concept, {}))
+        if "aliases" in src["states"].get(tag, {}).get(concept, {}):
+            entry["aliases"] = src["states"][tag][concept]["aliases"]
+        name = entry["name"].strip()
+        phrases = []
+        for p in [name, labels[lid]] + list(entry.get("aliases") or []):
+            n = normalize_phrase(p)
+            if n and n not in phrases:
+                phrases.append(n)
+        out[lid] = {"name": name, "label": labels[lid], "phrases": phrases}
+        if entry.get("match") == "name":
+            out[lid]["match"] = "name"
+        sources[lid] = {"file": national_boundary_file(tag, lid, concept), "key": entry.get("key", "BASENAME"),
+                        "named": entry.get("match") == "name"}
+    owner = {}
+    for lid, spec in out.items():
+        for p in spec["phrases"]:
+            if p in owner and owner[p] != lid:
+                problems.append("%s: phrase %r is claimed by both %s and %s" % (tag, p, owner[p], lid))
+            owner[p] = lid
+    return out, sources, problems
+
+
+def national_id(value, named):
+    """A district's id as its roster keys it: '003' -> '3', '35a' -> '35A',
+    'I', '0' for TIGER's at-large seat, and a named district's own name with
+    TIGER's zero padding taken off ('Belknap 01' -> 'Belknap 1'). None for
+    TIGER's filler ('... not defined'). Anything else stops the build."""
+    v = " ".join(str(value if value is not None else "").split())
+    if not v or "not defined" in v.lower():
+        return None
+    if v.lower() == "congressional district (at large)":
+        return "0"
+    if named:
+        return re.sub(r"\b0+(?=\d)", "", v)
+    m = re.fullmatch(r"0*([1-9][0-9]*)([A-Za-z]?)", v)
+    if m:
+        return m.group(1) + m.group(2).upper()
+    if re.fullmatch(r"[A-Za-z]", v):
+        return v.upper()
+    raise SystemExit("build-district-search: district %r is neither numbered, lettered nor at large — "
+                     "mark its chamber `match: name` in district-search-national.json" % v)
+
+
+def national_title(spec, d, props):
+    """The name a result shows: '<name> <id>' for a numbered district, the
+    at-large seat as such, and a named district's own NAME from the file."""
+    if spec.get("match") == "name":
+        return re.sub(r"\b0+(?=\d)", "", " ".join(str(props.get("NAME") or d).split()))
+    if d == "0":
+        return "%s (at large)" % spec["name"]
+    return "%s %s" % (spec["name"], d)
+
+
+def national_groups(tag, lid, source):
+    """({id: [rings]}, {id: title}) read from the shipped boundary file."""
+    feats = load_json(os.path.join(ROOT, tag, "data", "app", source["file"]))["features"]
+    groups, props_of = {}, {}
+    for f in feats:
+        p = f.get("properties") or {}
+        d = national_id(p.get(source["key"]), source["named"])
+        if d is None:
+            continue
+        groups.setdefault(d, []).extend(rings_of(f.get("geometry")))
+        props_of.setdefault(d, p)
+    return groups, props_of
+
+
+def national_sort_key(d):
+    m = re.match(r"(\d+)(.*)", d)
+    return (0, int(m.group(1)), m.group(2)) if m else (1, 0, d.lower())
+
+
+def build_national(tag):
+    layers, sources, problems = national_layers(tag)
+    if problems:
+        raise SystemExit("build-district-search: " + "; ".join(problems))
+    features = []
+    for lid, spec in layers.items():
+        groups, props_of = national_groups(tag, lid, sources[lid])
+        if not groups:
+            raise SystemExit("build-district-search: %s %s has no districts in %s" % (tag, lid, sources[lid]["file"]))
+        titles = {d: national_title(spec, d, props_of[d]) for d in groups}
+        if len(set(titles.values())) != len(titles):
+            raise SystemExit("build-district-search: %s %s: two districts would show the same name" % (tag, lid))
+        for d in sorted(groups, key=national_sort_key):
+            rings = groups[d]
+            features.append({"type": "Feature",
+                             "geometry": {"type": "Point", "coordinates": interior_point(rings)},
+                             "properties": {"layer": lid, "id": d, "name": titles[d],
+                                            "bbox": [round(v, DIGITS) for v in bbox_of(rings)]}})
+    return {
+        "type": "FeatureCollection",
+        "_about": "GENERATED by scripts/build_district_search.py --national from data/district-search-national.json and this state's own boundary files. Never hand-edit; --check in CI fails on drift.",
+        "layers": layers,
+        "features": features,
+    }
+
+
+def check_national(tag):
+    """(fails, districts checked) for one state's index."""
+    fails = []
+    out = os.path.join(ROOT, tag, "data", "app", INDEX_NAME)
+    if not os.path.exists(out):
+        return ["%s: %s is missing; run the builder with --national %s" % (tag, os.path.relpath(out, ROOT), tag)], 0
+    if (state_worksheet(tag).get("district_search") or {}).get("file") != INDEX_NAME:
+        fails.append("%s: metro-worksheet.json has no district_search key naming %s, so the app never reads it"
+                     % (tag, INDEX_NAME))
+    doc = load_json(out)
+    layers, sources, problems = national_layers(tag)
+    fails += problems
+    if doc.get("layers") != layers:
+        fails.append("%s: the layers/phrases section is not what district-search-national.json and the "
+                     "worksheet give — rebuild" % tag)
+    index_html = open(os.path.join(ROOT, tag, "index.html"), encoding="utf-8").read()
+    by_layer = {}
+    for f in doc.get("features", []):
+        by_layer.setdefault((f.get("properties") or {}).get("layer"), []).append(f)
+    for lid in set(by_layer) - set(layers):
+        fails.append("%s %s: districts in the index for a layer it does not name" % (tag, lid))
+    checked = 0
+    for lid, spec in layers.items():
+        src = sources[lid]
+        if src["file"] not in index_html:
+            fails.append("%s %s: %s/index.html no longer loads %s" % (tag, lid, tag, src["file"]))
+            continue
+        groups, props_of = national_groups(tag, lid, src)
+        feats = by_layer.get(lid, [])
+        ids = [f["properties"]["id"] for f in feats]
+        if len(set(ids)) != len(ids):
+            fails.append("%s %s: a district is listed twice" % (tag, lid))
+        if set(ids) != set(groups):
+            fails.append("%s %s: index has %s, boundary file has %s — rebuild"
+                         % (tag, lid, sorted(set(ids) - set(groups)) or "no extras",
+                            sorted(set(groups) - set(ids)) or "nothing missing"))
+        for f in feats:
+            d = f["properties"]["id"]
+            if d not in groups:
+                continue
+            if f["properties"].get("name") != national_title(spec, d, props_of[d]):
+                fails.append("%s %s %s: name %r does not follow the phrase file" % (tag, lid, d, f["properties"].get("name")))
+            x, y = f["geometry"]["coordinates"]
+            if not point_in_rings(x, y, groups[d]):
+                fails.append("%s %s %s: its point %s is not inside the district it names" % (tag, lid, d, [x, y]))
+            want = bbox_of(groups[d])
+            got = f["properties"].get("bbox") or []
+            if len(got) != 4 or any(abs(a - b) > BBOX_TOLERANCE for a, b in zip(got, want)):
+                fails.append("%s %s %s: extent %s does not match its geometry" % (tag, lid, d, got))
+            checked += 1
+    return fails, checked
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--check", action="store_true", help="offline CI gate; never writes")
     ap.add_argument("--county-dump", help="a dump_layer_districts.mjs output to use instead of running it")
+    ap.add_argument("--national", nargs="*", metavar="TAG",
+                    help="rebuild the other states' indexes (all of them, or the tags named) instead of Illinois's")
     args = ap.parse_args()
     if args.check:
-        sys.exit(check())
+        sys.exit(check() | check_all_national())
+    if args.national is not None:
+        tags = args.national or national_states()
+        for tag in tags:
+            if tag not in national_states():
+                raise SystemExit("build-district-search: %r is not a state the national tier builds" % tag)
+            doc = build_national(tag)
+            write(doc, os.path.join(ROOT, tag, "data", "app", INDEX_NAME))
+            print("build-district-search: wrote %s/data/app/%s (%d districts)" % (tag, INDEX_NAME, len(doc["features"])))
+        sys.exit(check_all_national())
     doc = build(args.county_dump)
     write(doc)
     print("build-district-search: wrote %s (%d districts)" % (os.path.relpath(OUT, ROOT), len(doc["features"])))
     sys.exit(check())
+
+
+def check_all_national():
+    fails, checked, states = [], 0, national_states()
+    for tag in states:
+        f, n = check_national(tag)
+        fails += f
+        checked += n
+    if fails:
+        print("build-district-search: FAIL (national tier)")
+        for f in fails:
+            print("  - " + f)
+        return 1
+    print("build-district-search: OK — national tier: %d district(s) in %d state(s), each re-derived from "
+          "its boundary file (inside, extent and name verified)" % (checked, len(states)))
+    return 0
 
 
 if __name__ == "__main__":

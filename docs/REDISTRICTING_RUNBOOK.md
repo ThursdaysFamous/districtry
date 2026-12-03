@@ -470,6 +470,11 @@ represents them TODAY; showing not-yet-effective districts is a correctness bug,
      keeps the old geometry. Rebuilding this geometry also moves `il/data/app/district-search.json`,
      which stores each district's extent and an interior point — re-run
      `build_district_search.py` in the same change or its `--check` fails on the stale extents.
+     Every other state ships the same index for its U.S. House, Senate and House districts
+     (`<tag>/data/app/district-search.json`, since 2026-12-03): rebuilding any of those three
+     boundary files means `python3 scripts/build_district_search.py --national <tag>` in the same
+     change (offline, shapely only), and a changed district count means the worksheet's
+     `district-search.json` geometry entry changes with it.
      Because the geometry is now static, a redistricting that once "just worked" via live TIGERweb now
      **requires this manual rebuild** — otherwise the app ships the old maps. (The officeholder rosters
      are unaffected — still weekly.)

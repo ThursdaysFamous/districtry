@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "tx-senate", "tx-house", "tx-court-of-app
 const EXPECT_DISTRICT = { "county": "Travis County", "us-house": "37", "tx-senate": "14", "tx-house": "49", "tx-court-of-appeals": "3rd Court of Appeals District" };
 const NEGATIVE_POINT = "28.50000,-101.50000"; // The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Texas";
-const EXPECT_LAYERS = 16;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "TexasExplorer";
@@ -521,6 +521,38 @@ try {
       seen.filter((c) => c.bounded).length === 1,
       `bounded=${seen.filter((c) => c.bounded).length} total=${seen.length}`);
 
+    await context.close();
+  }
+
+  // 1c. A DISTRICT BY NAME, answered from this app's own index of its U.S.
+  //     House, Senate and House districts (scripts/build_district_search.py
+  //     --national), with the state named as a reader in another app would
+  //     name it, so the words every app hands over (#q=) resolve here alone.
+  //     The district is selected, its layer comes on and its card names it,
+  //     and the geocoder is never asked.
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    let geocoderCalls = 0;
+    const page = await booted(context, `${BASE}#q=${encodeURIComponent("Texas Senate District 14")}`, async (p) => {
+      await p.route("**/photon.komoot.io/**", (route) => {
+        geocoderCalls += 1;
+        route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
+      });
+    });
+    await page
+      .waitForFunction(() => [...document.querySelectorAll(".card-id-pill")].some((e) => /District 14\b/.test(e.textContent)),
+        null, { timeout: QUERY_TIMEOUT })
+      .catch(() => {});
+    const found = await page.evaluate(() => ({
+      status: (document.getElementById("geo-status").textContent || "").trim(),
+      on: !!(document.getElementById("toggle-tx-senate") || {}).checked,
+      pills: [...document.querySelectorAll(".card-id-pill")].map((e) => e.textContent).filter(Boolean),
+    }));
+    check("a Senate district named with its state is selected and its layer turned on",
+      /^Selected: State Senate District 14 \(/.test(found.status) && found.on, `status=${found.status.slice(0, 70)} on=${found.on}`);
+    check("the searched Senate district's card names that district", found.pills.some((t) => /District 14\b/.test(t)),
+      JSON.stringify(found.pills));
+    check("a district name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
     await context.close();
   }
 
@@ -1488,6 +1520,52 @@ try {
         (none.text || "").slice(0, 160));
       await context.close();
     }
+  }
+  // 13. EVERY VOTING PRECINCT IS DRAWN, FROM THE TEXAS LEGISLATIVE COUNCIL'S
+  //     STATEWIDE FILE (tx-precincts.json and its tile archive, since
+  //     2026-12-03). The precinct at each point is read from the shipped file,
+  //     so the fixture moves with a rebuild.
+  //       - At the State Capitol and in Houston the card names the precinct
+  //         and its county, says a precinct elects no one, names the Council's
+  //         file and how exact the line is, and links the Council's files.
+  //       - At the negative point, in Mexico, no precinct is drawn.
+  {
+    const precincts = shipped("tx-precincts.json");
+    for (const [where, point, county] of [
+      ["at the State Capitol", POINT, "Travis County"],
+      ["in Houston", "29.63765,-95.45922", "Harris County"]
+    ]) {
+      const hits = propsAt(precincts, point);
+      const unit = hits[0] || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=voting-precinct`);
+      const info = await cardText(page, "voting-precinct");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      // the footer link is a sibling of the card body, so cardText() never sees it
+      const link = await page.evaluate(() => {
+        const el = document.getElementById("card-voting-precinct");
+        const block = el && el.closest(".layer-block");
+        const a = block && block.querySelector(".card-footer-link");
+        return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+      });
+      check(`the Voting Precinct card ${where} names the precinct and county the shipped file puts there`,
+        !info.error && hits.length === 1 && unit.county === county &&
+          text.includes("Precinct " + unit.name) && text.includes(county) &&
+          /No one to public office/.test(text) &&
+          /its file for the 2026 primary election/.test(text) &&
+          /drawn here to within 16 metres/.test(text) &&
+          /The Council's precinct files/.test(link.text) && link.href.includes("data.capitol.texas.gov"),
+        `hits=${hits.length} unit=${unit.key} link=${link.text} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${NEGATIVE_POINT}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("at the negative point, in Mexico, no voting precinct is drawn",
+      propsAt(precincts, NEGATIVE_POINT).length === 0 && !none.error &&
+        /No voting precinct here/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

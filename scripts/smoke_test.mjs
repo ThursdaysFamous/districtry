@@ -736,6 +736,13 @@ try {
     check("picking a district by name is counted in GoatCounter by layer, once",
       found.events.filter((e) => /^district-search\//.test(e)).join() === "district-search/il-senate",
       JSON.stringify(found.events));
+    // The pick says the cards are for a spot inside the district, not an
+    // address, and PINS the district for comparison (the c= of the address),
+    // so another layer turned on outlines the districts that overlap it.
+    const pinned = await page.evaluate(() => ({ status: document.getElementById("geo-status").textContent || "", hash: location.hash }));
+    check("a district picked by name says the cards are for a spot inside it, and is pinned for comparison",
+      /a spot inside it, not an address/.test(pinned.status) && /[#&]c=/.test(pinned.hash),
+      JSON.stringify(pinned));
     // A COUNTY-dispatched layer needs the county in the query: every county
     // has a District 3. De Witt's lettered districts ship in data/app, so this
     // needs no county server; the bare phrase must match NO district row.
@@ -808,6 +815,23 @@ try {
     check("typing the school board's district before its number shows the range to type",
       subHint.length === 1 && /School Board District/.test(subHint[0]) && /1a\u201310b/.test(subHint[0]),
       JSON.stringify(subHint));
+    // ANOTHER STATE'S district, named with its state ("Texas Senate District
+    // 5"), is read from THAT app's own index on this site and listed as one
+    // row that opens that app; it never goes to this app's geocoder. "IL-3",
+    // the way a congressional district is written, names this state's.
+    const before = geocoderCalls;
+    await page.fill("#geocode-input", "Texas Senate District 5");
+    await page.waitForFunction(() => document.querySelector("#geocode-results li.district-away"), null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    const away = await page.evaluate(() => [...document.querySelectorAll("#geocode-results li")]
+      .map((li) => ({ away: /\bdistrict-away\b/.test(li.className), text: li.textContent.replace(/\s+/g, " ").trim() })));
+    check("another state's district named with its state is one row that opens that state's app",
+      away.length === 1 && away[0].away && /^TX ?State Senate District 5\b/.test(away[0].text) && /districtry Texas/.test(away[0].text),
+      JSON.stringify(away));
+    check("another state's district name is never sent to this app's geocoder", geocoderCalls === before,
+      `${geocoderCalls - before} Photon request(s)`);
+    const il3 = await byCounty("IL-3");
+    check("IL-3 is Illinois's Congressional District 3", il3.join() === "Congressional District 3", JSON.stringify(il3));
     await context.close();
   }
 
