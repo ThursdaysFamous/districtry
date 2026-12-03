@@ -11612,7 +11612,7 @@ function initMissouriExplorer() {
     "mo-judicial-circuit", // 46 judicial circuits of whole counties, 3,925 km2 mean area, measured 2026-11-28 on the drawn file — larger on average than a county, smaller than a Senate district
     "county",            // 115 counties (114 counties and the independent City of St. Louis), pre-built from TIGERweb; the instance's offline anchor layer
     "mo-house",          // 163 House districts — smaller on average than a county, larger than a school district
-    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 55 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
+    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 56 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
     "school-district-unified", // 445 unified districts, about 372 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; with the 71 elementary districts they cover the state exactly
     "school-district-elementary", // 71 elementary districts, about 177 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified tiling leaves
     "zip-code",          // 1,040 ZIP Code Tabulation Areas overlapping Missouri, of the 1,977 in the state's own bounding box, in a mirrored tile archive (measured 2026-10-26); about 163 km2 of land on average for the 1,977, and ranked by them, which are what the map draws where the archive is not used (on the raster basemap); the layer hides outside Missouri
@@ -17494,6 +17494,10 @@ function initMissouriExplorer() {
         "described them to this app on " + moDate(result.described) + ": the " +
         String(result.cityDistrict) + " is the City of " + String(result.city) +
         " and the other district is the rest of the county"
+      : result.source === "ballot"
+      ? String(result.county) + "'s commission districts as the county's own " +
+        "precinct layer records them, precinct by precinct: the layer the " +
+        "sample ballot map on its election website reads"
       : result.source === "arcgis"
       ? "The commissioner district layer of " + String(result.county) +
         "'s own map at SEMO GIS"
@@ -17518,7 +17522,9 @@ function initMissouriExplorer() {
         (result.source === "townships" && sent)) read = sent;
     if (result.source === "listed") read = listed;
     if (result.source === "city") read = "";
-    return where + (read ? (sent || listed ? " on " : ", read on ") + read : "") + "." + (clerk
+    // a ballot layer's sent date is the GIS office's map, said in its own sentence below
+    return where + (read ? ((sent && result.source !== "ballot") || listed ? " on " : ", read on ") +
+      read : "") + "." + (clerk
       ? " The county clerk pointed this app to that map on " + clerk + "."
       : "") + (result.precinctsOnly
       ? " Each district is drawn here from the Census Bureau's 2020 lines of " +
@@ -17542,6 +17548,10 @@ function initMissouriExplorer() {
         "on the wrong side."
       : result.source === "posted"
       ? " Each district is drawn here from the 2020 blocks the map puts in it."
+      : result.source === "ballot" && sent
+      ? " The county's GIS office sent this app a map of the two districts on " +
+        sent + ", and each precinct lies on the side of that map's line the " +
+        "layer records."
       : result.source === "city"
       ? " The city limits are drawn here from the county's own map at SEMO " +
         "GIS, read on " + moDate(result.read) + ". The line moves when the " +
@@ -17557,6 +17567,10 @@ function initMissouriExplorer() {
       ? "The precinct lines drawn here are the Census Bureau's of 2020 and " +
         "may be older than the county's own, so near the line, check with " +
         "the county clerk."
+      : result.source === "ballot"
+      ? "If the county redraws a precinct, this map shows the change only " +
+        "once it reads the layer again, so near the line, check with the " +
+        "county clerk."
       : "This app has not checked this line against the precinct records " +
         "the county's elections use, so near the line, check with the county " +
         "clerk.");
