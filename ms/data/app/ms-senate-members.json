@@ -367,15 +367,10 @@
     "url": "https://www.legislature.ms.gov/member/?fiscalyear=26&chamber=S&member=Hickman&district=%2032"
   },
   "33": {
-    "name": "Jeff Tate",
-    "party": "Republican",
-    "email": "JTate@senate.ms.gov",
-    "capitolOffice": [
-      "P. O. Box 1018",
-      "Jackson, MS 39215",
-      "(601) 359-2224"
-    ],
-    "url": "https://www.legislature.ms.gov/member/?fiscalyear=26&chamber=S&member=Tate&district=%2033"
+    "vacant": true,
+    "vacantWhy": "The Mississippi Legislature's member list shows this seat as vacant.",
+    "sourceUrl": "https://www.legislature.ms.gov/legislators/senators/",
+    "asOf": "2026-12-03"
   },
   "34": {
     "vacant": true,
