@@ -3453,6 +3453,15 @@ def mo_county_bodies(inst):
                             "the Census Bureau's 2020 precinct lines, which may be "
                             "older than the county's own, so near the line, check "
                             "with the county clerk.")
+            if any(p.get("source") == "ballot" for p in props):
+                # drawn from the county's own precinct layer, which records each
+                # precinct's district, so "not checked against the precinct
+                # records" would be false
+                cta_note = ("Opens the map with the county and commission district "
+                            "layers on. The district lines are the county's own "
+                            "precinct layer's record of the district each precinct "
+                            "votes in, as this app last read it, so near the line, "
+                            "check with the county clerk.")
             if any(p.get("approximate") for p in props):
                 # the county itself says its line differs from the precincts
                 cta_note = ("Opens the map with the county and commission district "

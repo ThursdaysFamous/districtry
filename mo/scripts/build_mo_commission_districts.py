@@ -84,7 +84,12 @@ same day, to the Commissioner District layer of its map at SEMO GIS. And
 Morgan's Voter Registration/Elections office e-mailed, the same day, a
 scanned map whose line runs along township lines but through Osage
 township, where it follows the 2020 precinct line, drawn like Johnson's.
-Those 55 are SOURCES below. The other 59 counties and the City of St. Louis are not
+And Greene's GIS office e-mailed, on 2026-12-03, a map whose line runs along
+precinct lines; the county's own precinct layer, the one the sample ballot
+map on its election website reads, records the commission district of each
+precinct, and every precinct is on the side of the map's line that the
+layer records, so each district is drawn as its precincts (BALLOT below).
+Those 56 are SOURCES below. The other 58 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -545,6 +550,24 @@ SOURCES = {
                 "Eastern District": ["Gravois Mills", "Indian Creek"],
                 "Western District": ["Laurie"]}},
             "sent": "2026-12-02"},
+    # Greene's GIS office (Anthony Gifford) e-mailed, on 2026-12-03 after the
+    # follow-up letter, a one-page map from ArcMap, "Commission District's in
+    # Greene County" (kept out of this repository; SHA-256 72e7fe9218ee1d2ad98b0f
+    # ca48057c793644cdf3e6b8ac7b17d346dfbcf52a0e): District 1 west and District 2
+    # east, a red line along precinct lines with each precinct named. The
+    # county's own precinct layer, the one the sample ballot map its election
+    # website links to reads (and mo-precincts.json draws), carries a
+    # commission field on each of its 464 records: 52 of its 118 precincts in
+    # 1 and 66 in 2, no precinct in both. Read off the PDF's own drawing (the
+    # red line and the blue precinct labels), every one of the 118 labels lies
+    # on the side of the line the field records. The roster prints First and
+    # Second District.
+    "077": {"ballot": ("https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/"
+                       "FebSampleBallot/FeatureServer/1"),
+            "layer": "Voter District Outlines",
+            "field": "commission",
+            "names": {"1": "First District", "2": "Second District"},
+            "sent": "2026-12-03"},
     "027": {"files": {"Eastern District": "callaway-commission-districts/eastern",
                       "Western District": "callaway-commission-districts/western"},
             "sha256": {
@@ -920,6 +943,33 @@ def fetch_arcgis(spec):
             for f in data.get("features") or []]
 
 
+def fetch_ballot(spec):
+    """A county's own precinct layer whose records each carry the commission
+    district they vote in (Greene's, behind its sample ballot map): each
+    district is the union of its records. The layer's own name must still be
+    the one SOURCES names, and every record must carry one of SOURCES's
+    district values, so a renamed layer or a new district value stops the
+    build rather than being drawn."""
+    from shapely.ops import unary_union  # noqa: PLC0415
+    url = spec["ballot"]
+    name = (_get(url, {"f": "json"}).get("name") or "").strip()
+    if name != spec["layer"]:
+        raise RuntimeError("%s is %r, not %r" % (url, name, spec["layer"]))
+    data = _get(url + "/query", {
+        "where": "1=1", "outFields": spec["field"], "returnGeometry": "true",
+        "outSR": "4326", "f": "json"})
+    if data.get("exceededTransferLimit"):
+        raise RuntimeError("%s: the precinct layer hit the transfer cap" % url)
+    parts = {}
+    for f in data.get("features") or []:
+        value = str(f["attributes"].get(spec["field"]))
+        if value not in spec["names"]:
+            raise RuntimeError("%s: a record's %s is %r, not one of %r"
+                               % (url, spec["field"], value, sorted(spec["names"])))
+        parts.setdefault(value, []).append(_esri_rings_to_shape(f["geometry"]["rings"]))
+    return [(value, unary_union(gs).buffer(0)) for value, gs in sorted(parts.items())]
+
+
 def fetch_city(spec, county):
     """A county whose clerk describes one district as a city and the other as
     the rest of the county: the city as the county's own city-limits layer
@@ -1045,6 +1095,7 @@ def _source_kind(spec):
     return ("cole" if "zip" in spec else "traced" if "traced" in spec
             else "posted" if "posted" in spec
             else "city" if "city" in spec
+            else "ballot" if "ballot" in spec
             else "arcgis" if "arcgis" in spec
             else "listed" if "listed" in spec
             else "townships" if "townships" in spec
@@ -1185,6 +1236,7 @@ def build_county(c3, spec, county_feature, roster, today):
         spec = dict(spec, names={seat: seat for seat, _ in got})
     else:
         got = (fetch_zip(spec) if "zip" in spec else read_sent(spec) if "file" in spec or "files" in spec
+               else fetch_ballot(spec) if "ballot" in spec
                else fetch_arcgis(spec) if "arcgis" in spec else fetch_viewer(spec))
     if len(got) != 2:
         raise RuntimeError("%s: the source answers %d districts, not 2" % (name, len(got)))
