@@ -5022,14 +5022,18 @@ def _council_maps_owed(tag):
     `byUnknown` in <tag>-county-commissioners.json, written through
     scripts/city_councils.py by <tag>/scripts/build_<tag>_county_commissioners.py):
     nothing shows those seats are elected countywide, and no district is drawn
-    (gaps nv-, ut-, wy-, co- and al-commission-district-maps)."""
+    (gaps nv-, ut-, wy-, co- and al-commission-district-maps). A county whose
+    record does not carry `wardsDrawn: false` has its districts drawn (Alabama's
+    six on the County Commission District layer, al-commission-districts.json,
+    which al/scripts/build_al_county_commissioners.py --check holds to the seats)."""
     def owed_maps(B, records):
         rel = "%s/data/app/%s-county-commissioners.json" % (tag, tag)
         with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:
             boards = {re.sub(r" County$", "", (rec or {}).get("name") or ""): rec
                       for rec in json.load(fh).values()}
         owed = {name for name, rec in boards.items()
-                if any(s.get("byWard") or s.get("byUnknown") for s in rec.get("seats") or [])}
+                if any(s.get("byUnknown") or (s.get("byWard") and rec.get("wardsDrawn") is False)
+                       for s in rec.get("seats") or [])}
         return {B.slug_of(name) for name in records if name in owed}
     return owed_maps
 

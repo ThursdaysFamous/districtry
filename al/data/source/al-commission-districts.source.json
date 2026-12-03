@@ -1,0 +1,115 @@
+{
+ "districts_per_geoid": {
+  "01045": 4,
+  "01051": 5,
+  "01073": 5,
+  "01081": 5,
+  "01089": 6,
+  "01097": 3
+ },
+ "fetched": "2026-12-03",
+ "fingerprint": {
+  "districts": 28,
+  "sha256": "4cf946f7316febef5f8a684aae4483ad7054f1ad5ae3f1704d76a423bd7568ce"
+ },
+ "places_layer": "al/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "e3135b2119daf6c65b908e299fd38d792f72328ed3ee1566f21ace0b3c67d4d4",
+ "sources": {
+  "01045": {
+   "city": "Dale County",
+   "covers_place_pct": 100.0,
+   "field": "CountyComm_Dist",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "4191054e10b17a3e4d3a11f0f0cb5c7fdc5c38746a95af5334d3559a0d84e0a7"
+   },
+   "item": "524dbf230c4b48c1b6b4b5918cfe8c02",
+   "layer": "https://services1.arcgis.com/zy9BjwmbzZfnd8kx/arcgis/rest/services/AL26_VAM_Layers_gdb/FeatureServer/2",
+   "layer_edited": "2022-12-20T17:24:40Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "01051": {
+   "city": "Elmore County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "681a8a2e42281aae891b52a9cf40079b5e456b05d961b99f37c61f240719d96e"
+   },
+   "item": "45ace065332a44068aa83234d4ac6f80",
+   "layer": "https://services9.arcgis.com/F8Xig6Pjld0x0gpn/arcgis/rest/services/Elmore_County_Commission_District_Map_2022_WFL1/FeatureServer/1",
+   "layer_edited": "2022-09-14T20:14:45Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "01073": {
+   "city": "Jefferson County",
+   "covers_place_pct": 100.0,
+   "field": "CommissionID",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "364c8dc3d00b313822042deb2f99ed87019a227989ce9dbfa56dd410d6a3bddf"
+   },
+   "item": "119da443daeb4434bd96e60eb63aac50",
+   "layer": "https://jccgis.jccal.org/server/rest/services/Basemap/County_Commission_Districts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "01081": {
+   "city": "Lee County",
+   "covers_place_pct": 100.0,
+   "field": "districtid",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "1f8d9fe94c2b0b7edb65f09a25b6ce5b68bd6e910647fed59da9bfb302c9e36f"
+   },
+   "item": "4e01c4d96dc0472dbfa62e757a3e1a9f",
+   "layer": "https://services5.arcgis.com/swomwLs3iGyK80EW/arcgis/rest/services/ElectionDistricts_Public/FeatureServer/1",
+   "layer_edited": "2026-08-26T19:20:54Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "electedoffice='County Commissioner'"
+  },
+  "01089": {
+   "city": "Madison County",
+   "covers_place_pct": 100.0,
+   "field": "district",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "46eab6d75d9fcf426a2980dcfc8965974186f7468d38d3d8195558d122929f52"
+   },
+   "item": "951053990eec4e479f4c46f4f327d520",
+   "layer": "https://services3.arcgis.com/x30BNDiAn8ea61Vv/arcgis/rest/services/Commission_2024/FeatureServer/0",
+   "layer_edited": "2025-03-12T18:26:24Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "01097": {
+   "city": "Mobile County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "c663038662d0f2dccb7bff6c7d23042a716dbd9c4a976d35aecfdd01aa511e5c"
+   },
+   "item": "e1a00a8acc534a05a2f4554ae31fd08a",
+   "layer": "https://services2.arcgis.com/dJHAcAx6kccDBtM6/arcgis/rest/services/Political_Boundaries_of_Mobile_County/FeatureServer/8",
+   "layer_edited": "2025-01-30T20:01:52Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  }
+ }
+}

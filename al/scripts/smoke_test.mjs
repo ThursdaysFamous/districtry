@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "al-senate", "al-house", "al-judicial-cir
 const EXPECT_DISTRICT = { "county": "Montgomery County", "us-house": "2", "al-senate": "26", "al-house": "77", "al-judicial-circuit": "15th Judicial Circuit" };
 const NEGATIVE_POINT = "29.95000,-88.00000"; // The Gulf about 25 km south of Dauphin Island — outside Alabama and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Alabama), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alabama";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlabamaExplorer";
@@ -1133,6 +1133,73 @@ try {
       !info.error && /Tuscaloosa County/.test(text) && /did not load, so no name is shown/.test(text) && tusc.seats.length > 0 && leaked.length === 0,
       `leaked=${leaked.map((s) => s.name)} text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS SIX COUNTIES
+  //     (al-commission-districts.json, since 2026-12-03). The district at each
+  //     point and the commissioner's name are read from the shipped files, so
+  //     the fixture moves with a rebuild; both points are build_al_commission_
+  //     districts.py's own `inside` points, which its --check holds inside the
+  //     named district.
+  //       - In Jefferson County the card names the district and its own
+  //         commissioner alone, and whose map the line is drawn from; the
+  //         County card there says the layer draws the county's districts.
+  //       - In Dale County the card also says the whole county elects the
+  //         chairman, and names the private firm whose copy is drawn.
+  //       - At the Capitol, in Montgomery County, whose map is not drawn, the
+  //         layer hides and stays on.
+  {
+    const districts = shipped("al-commission-districts.json");
+    const roster = shipped("al-county-commissioners.json");
+    const cases = [
+      { where: "Jefferson County", point: "33.56628,-86.90324", want: [/Jefferson County's own map of its commission districts/], whole: false },
+      { where: "Dale County", point: "31.53746,-85.70853", want: [/Keet Consulting Services/, /Elected by the whole county/], whole: true }
+    ];
+    for (const c of cases) {
+      const hits = propsAt(districts, c.point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text));
+      check(`the County Commission District card in ${c.where} names ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && unit.city === c.where && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && /drawn here to within 4 metres/.test(text) && missing.length === 0,
+        `unit=${unit.label} own=${own} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=33.56628,-86.90324&layers=county`);
+      const info = await cardText(page, "county");
+      check("the County card in Jefferson County says the County Commission District layer draws its districts",
+        !info.error && /The County Commission District layer draws Jefferson County's districts/.test(info.text || "") &&
+          !/does not draw/.test(info.text || ""),
+        (info.text || "").slice(0, 200));
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check("the County Commission District layer hides at the Capitol, in Montgomery County, whose map is not drawn",
+        hidden && stillOn && propsAt(districts, POINT).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

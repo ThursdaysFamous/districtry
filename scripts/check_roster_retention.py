@@ -316,6 +316,15 @@ ACCEPTED_DROPS = {
     "ne/data/app/ne-city-councils.json:wardsDrawn":
         "2026-11-28 -- all six Nebraska cities that elect by ward have their wards "
         "drawn on the City Council District layer (ne/scripts/build_ne_city_wards.py)",
+    # County commission districts, Alabama, 2026-12-03: the same flag, written
+    # through scripts/city_councils.py by al/scripts/build_al_county_commissioners.py,
+    # left the six counties the County Commission District layer started drawing
+    # (al/scripts/build_al_commission_districts.py) and stays on the other 50
+    # whose commissioners are elected by district.
+    "al/data/app/al-county-commissioners.json:wardsDrawn": (
+        50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
+            "County Commission District layer (al/scripts/build_al_commission_districts.py); "
+            "50 counties still carry the flag"),
 }
 
 

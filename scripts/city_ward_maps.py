@@ -173,12 +173,26 @@ class _Layer(object):
 
 
 class Spec(object):
+    """`outlines` is for a seats file whose bodies are not cities, such as
+    Alabama's county commissions (2026-12-03): outlines(spec) returns
+    {GEOID: shapely geometry} for every body drawn, in place of the Census
+    places fetch, and `outlines_from` names where they come from for the
+    record. `nouns` and `card_noun` are what to call one body and several,
+    and the card, in messages. `extra_check(spec, feats)` returns a list of
+    problems found in the districts as read, before they are simplified, for
+    a builder with a test of its own (Alabama's census populations)."""
+
     def __init__(self, tag, label, user_agent, seats_file, out_file, sources, undrawn,
-                 card_claims=(), inside=(), outside=(), interval="4", pace=1.0):
+                 card_claims=(), inside=(), outside=(), interval="4", pace=1.0,
+                 outlines=None, outlines_from=None, nouns=("city", "cities"),
+                 card_noun="city council district card", extra_check=None):
         self.tag = tag
         self.label = label
         self.user_agent = user_agent
         self.pace = pace
+        self.outlines = outlines
+        self.outlines_from = outlines_from or TIGER_PLACES
+        self.extra_check = extra_check
         self.undrawn = dict(undrawn)
         self.sources = {}
         for s in sources:
@@ -193,7 +207,7 @@ class Spec(object):
             user_agent=user_agent, out_fields="",
             expect=sum(len(c["wards"]) for c in self.cities.values()),
             expect_groups=len(self.cities), read=None, out_file=out_file, group="geoid",
-            group_nouns=("city", "cities"), card_noun="city council district card",
+            group_nouns=tuple(nouns), card_noun=card_noun,
             interval=interval, pace=pace, card_claims=card_claims, inside=inside,
             outside=outside, engine_block="city-council-cards")
 
@@ -496,7 +510,7 @@ def write_record(spec, metas, feats, measured, shipped_bytes):
             sources[key]["districts"] = list(src.wards)
     record = {
         "fetched": datetime.date.today().isoformat(),
-        "places_layer": TIGER_PLACES,
+        "places_layer": spec.outlines_from,
         "sources": sources,
         "fingerprint": psb.fingerprint(base, feats),
         psb.record_key(base): psb.per_group(base, feats),
@@ -573,9 +587,9 @@ def run_check(spec):
         for p in problems:
             print("%s --check: FAIL: %s" % (spec.label, p))
         raise SystemExit(1)
-    print("%s --check: OK — %d districts in %d cities, matching the record of %s and the "
+    print("%s --check: OK — %d districts in %d %s, matching the record of %s and the "
           "seats file; the card says %s"
-          % (spec.label, len(feats), len(spec.cities), record["fetched"],
+          % (spec.label, len(feats), len(spec.cities), base.group_nouns[1], record["fetched"],
              "; ".join(repr(c) for c in sp.card_claims(base))))
 
 
@@ -600,11 +614,11 @@ def run_watch(spec):
                      live["sha256"][:12]))
     if moved:
         print("%s --watch: rebuild the file, bump the service worker's cache name, and say "
-              "which cities moved: %s" % (spec.label, ", ".join(moved)))
+              "which %s moved: %s" % (spec.label, base.group_nouns[1], ", ".join(moved)))
         raise SystemExit(1)
-    print("%s --watch: every city's map unchanged since %s (%d districts in %d cities)"
-          % (spec.label, record["fetched"], record["fingerprint"]["districts"],
-             len(spec.sources)))
+    print("%s --watch: every %s's map unchanged since %s (%d districts in %d %s)"
+          % (spec.label, base.group_nouns[0], record["fetched"],
+             record["fingerprint"]["districts"], len(spec.sources), base.group_nouns[1]))
 
 
 def run_build(spec, source_path=None, save_source=None):
@@ -634,9 +648,11 @@ def run_build(spec, source_path=None, save_source=None):
         feats += found
         problems += why
         metas[key] = got["meta"]
-    places = fetch_places(spec)
+    places = spec.outlines(spec) if spec.outlines else fetch_places(spec)
     found, measured = coverage(spec, feats, places)
     problems += found
+    if spec.extra_check:
+        problems += spec.extra_check(spec, feats)
     # measured as published, then cut, so the test points see what ships
     clip_to_places(spec, feats, places)
     problems += psb.gate_counts(base, feats) + psb.check_points(base, feats)
@@ -669,9 +685,9 @@ def run_build(spec, source_path=None, save_source=None):
     with open(base.out_path, "wb") as fh:
         fh.write(data)
     write_record(spec, metas, feats, measured, data)
-    print("wrote %s: %d districts in %d cities, %d bytes (dp interval=%s m, 6dp)"
+    print("wrote %s: %d districts in %d %s, %d bytes (dp interval=%s m, 6dp)"
           % (os.path.relpath(base.out_path, REPO_ROOT), len(drawn["features"]),
-             len(spec.cities), len(data), base.interval))
+             len(spec.cities), base.group_nouns[1], len(data), base.interval))
 
 
 def main(spec, doc):

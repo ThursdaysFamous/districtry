@@ -191,13 +191,19 @@ EXCERPTS = {url: "councils/%s-county-2026-12-01.txt" % k for k, url in HAND_READ
 EXCERPTS.update({url: "councils/al-results-%s-general.txt" % y for y, url in RESULTS.items()})
 
 
-def undrawn():
-    """Every county with a seat its district's voters elect: no Alabama
-    commission district is drawn yet (gap al-commission-district-maps)."""
+def undrawn(drawn=None):
+    """Every county with a seat its district's voters elect whose districts
+    the County Commission District layer does not draw (gap
+    al-commission-district-maps). `drawn` is the counties
+    al/scripts/build_al_commission_districts.py reads a map for; called with
+    none, they are the counties its shipped file draws."""
+    if drawn is None:
+        import build_al_commission_districts as districts  # noqa: PLC0415  (a cycle at import)
+        drawn = districts.DRAWN
     seats = cc.load_seats(SPEC)
     return {g: "%s's commission districts are not drawn (gap al-commission-district-maps)"
             % c["name"] for g, c in seats.items()
-            if any(s.get("by") == "ward" for s in c.get("seats") or [])}
+            if any(s.get("by") == "ward" for s in c.get("seats") or []) and g not in drawn}
 
 
 SPEC = cc.Spec(
@@ -206,6 +212,7 @@ SPEC = cc.Spec(
     user_agent="districtry/1.0 (+https://districtry.com/al/)",
     seats_file="al-county-commission-seats.json",
     out_file="al-county-commissioners.json",
+    wards_file="al-commission-districts.json",
     seats=SEATS,
     units=COUNTIES,
     # 65 e-mail addresses and 39 numbers were written down on 2026-12-01;
