@@ -2,7 +2,7 @@
   "source": "Boone County Clerk & Recorder, Boone County Year Book",
   "sourceUrl": "https://www.boonecountyil.gov/Departments/Clerk-Recorder/BCC%202026%20Yearbook%20Final%207.7.26.pdf?t=202608040920000",
   "officialsPage": "https://www.boonecountyil.gov/government/departments/clerk___recorder/2019_boone_county_illinois_year_book.php",
-  "generated": "2026-11-12T02:44:26Z",
+  "generated": "2026-12-03T21:22:48Z",
   "districts": {
     "BELVIDERE PARK DISTRICT": {
       "kind": "park",
@@ -157,6 +157,10 @@
         {
           "name": "Chris Hvezda",
           "role": "Trustee"
+        },
+        {
+          "name": "Jeff Peters",
+          "role": "Trustee"
         }
       ],
       "boardSource": {
@@ -164,7 +168,7 @@
         "url": "https://idapubliclibrary.org/library-board/"
       },
       "seats": 9,
-      "vacancies": 2
+      "vacancies": 1
     },
     "CHERRY VALLEY DISTRICT LIBRARY": {
       "kind": "library",
