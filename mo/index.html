@@ -9699,7 +9699,7 @@ function initMissouriExplorer() {
     // renderDistrictSection and stays on top; only address rows are replaced
     clearResultRows(false);
     if (!results || results.length === 0) {
-      if (geoResultsList.querySelector("li.district-result")) { syncResultCount(); return; }
+      if (geoResultsList.querySelector("li.district-result, li.district-away")) { syncResultCount(); return; }
       // "keep typing" is wrong for words the reader did not type: a link that
       // names a place without saying where it is says so instead
       geoStatus.textContent = fromLink ? mapLinkTextMessage(fromLink) :
@@ -10578,9 +10578,10 @@ function initMissouriExplorer() {
         if (geocodeInputEl.value.trim() === q && found && (found.here || found.away)) renderZipRow(zip, found);
       });
     }
-    return findDistricts(q).then(function (found) {
+    return findDistricts(q).then(withPeople(q)).then(function (found) {
       if (geocodeInputEl.value.trim() !== q) return;
       renderDistrictSection(found);
+      renderPeopleRows(found);
       // a complete district name is never sent to the geocoder, so any
       // address rows on screen belong to earlier text: drop them now
       if (found.exact) { clearResultRows(false); syncResultCount(); }
@@ -11054,9 +11055,10 @@ function initMissouriExplorer() {
     // a ZIP code typed, or handed over as #q= (runZipSearch)
     var zip = fromLink ? "" : zipQuery(q);
     if (zip) return runZipSearch(zip, submitted);
-    return findDistricts(q).then(function (found) {
+    return findDistricts(q).then(withPeople(q)).then(function (found) {
       if (seq !== districtSearchSeq) return; // a newer search owns the list now
       renderDistrictSection(found);
+      renderPeopleRows(found);
       if (found.exact) {
         // a district name answers alone: nothing goes to the geocoder, the
         // stale address rows go, and an address lookup still in flight from
@@ -11827,6 +11829,257 @@ function initMissouriExplorer() {
       });
     }, 400); // debounced to stay a courteous client of the fork's geocoder while feeling type-ahead-responsive
   });
+
+  /* ---------- search by officeholder name: "Delia Ramirez", "Ramirez" ----------
+   * Adam, 2026-12-03 (thread "Search officeholders by name"): a name typed
+   * into the box finds the person who holds a seat, on the full name or the
+   * last name and never the first name alone, in this state and in every
+   * other. The list is ../fleet-officeholders.json, built at deploy time by
+   * scripts/build_officeholder_search.py from the rosters the cards show. It
+   * is matched here, like a district name, so a name typed is never sent
+   * anywhere to be looked up.
+   *
+   * WHERE A PICK GOES. A person whose seat has a district is taken to it as a
+   * district found by name is (districtResultRow): its layer turned on, a
+   * point inside it selected and the whole of it framed, so their card names
+   * them. A statewide official or a U.S. senator is the whole state's: the
+   * map frames the state and the statewide officials list opens with no point
+   * selected (ENGINE statewide-officials openStatewideOfficials), since a
+   * point would make every other card describe one spot. A person in another
+   * state is a row that opens that state's app with the name as #q=, where
+   * it is found as here and, being a full name, selected (selectClearMatch).
+   * The list holds only people their own app can take a reader to: a seat
+   * whose district is in that app's district list, or a statewide office.
+   *
+   * HOW A NAME MATCHES. Both sides are read the same way: accents and
+   * punctuation dropped, "J.B." read as "jb", Jr, Sr, II and III dropped,
+   * and from the query a title ("Senator", "Rep.", "Alderman"). The LAST
+   * NAME is the last word, either half of a hyphenated last word ("Ocasio"
+   * of Ocasio-Cortez), or the last two words run together ("LaSpata" for La
+   * Spata). A query matches when every word is a word of the name and one is
+   * the last name; its final word may be the start of one, three letters or
+   * more, for type-ahead. So "Ramirez", "Delia Ramirez" and "Ramirez Delia"
+   * find her and "Delia" alone finds nobody: a first name names too many
+   * people (Adam: "First and last name"). A first name is also matched by
+   * its common short form and back (PERSON_SHORT): rosters print "Mike" and
+   * "Michael" about equally often (measured 2026-12-03, 29 and 27 of the
+   * fleet's first names), and a reader may type either.
+   * A FULL NAME (the last name and at least one more word, all complete)
+   * answers alone, like a complete district name, and nothing goes to the
+   * geocoder; a last name alone or a name still being typed is listed above
+   * the address results, because "Jackson" is also a street. A query that
+   * holds a number is never a name ("Ward 45").
+   *
+   * Counted as officeholder-search/<layer>, or officeholder-search/statewide,
+   * by layer and never by name or district: the district-search/ rule. */
+  var FLEET_PEOPLE_URL = "../fleet-officeholders.json";
+  var PEOPLE_HERE_ROWS = 8, PEOPLE_AWAY_ROWS = 5;
+  var PERSON_DROP = { jr: 1, sr: 1, ii: 1, iii: 1, iv: 1 };
+  var PERSON_TITLE = { senator: 1, sen: 1, representative: 1, rep: 1, congressman: 1, congresswoman: 1,
+    governor: 1, gov: 1, alderman: 1, alderwoman: 1, alderperson: 1, ald: 1, dr: 1, mr: 1, mrs: 1, ms: 1,
+    hon: 1 };
+  // a short first name -> the full one; both sides are read through it
+  var PERSON_SHORT = { mike: "michael", mick: "michael", dave: "david", jim: "james", jimmy: "james",
+    bill: "william", will: "william", billy: "william", bob: "robert", rob: "robert", bobby: "robert",
+    dick: "richard", rick: "richard", rich: "richard", tom: "thomas", tommy: "thomas", tim: "timothy",
+    dan: "daniel", danny: "daniel", joe: "joseph", joey: "joseph", steve: "steven", stephen: "steven",
+    chris: "christopher", matt: "matthew", jeff: "jeffrey", greg: "gregory", larry: "lawrence",
+    andy: "andrew", drew: "andrew", pat: "patrick", tony: "anthony", ed: "edward", eddie: "edward",
+    ted: "edward", chuck: "charles", charlie: "charles", ken: "kenneth", kenny: "kenneth", don: "donald",
+    ron: "ronald", jerry: "gerald", nick: "nicholas", ben: "benjamin", sam: "samuel", alex: "alexander",
+    fred: "frederick", phil: "philip", doug: "douglas", brad: "bradley", josh: "joshua", jon: "jonathan",
+    jack: "john", jenny: "jennifer", jen: "jennifer", liz: "elizabeth", beth: "elizabeth", betsy: "elizabeth",
+    kathy: "katherine", kate: "katherine", katie: "katherine", cathy: "catherine", deb: "deborah",
+    debbie: "deborah", sue: "susan", suzy: "susan", maggie: "margaret", peggy: "margaret", meg: "margaret",
+    pam: "pamela", becky: "rebecca", vicky: "victoria", terry: "terrence", gene: "eugene" };
+  var fleetPeoplePromise = null;
+  // a name's words, hyphenated ones kept whole: "Alexandria Ocasio-Cortez"
+  // -> ["alexandria", "ocasio-cortez"]; "James (Jim) Smith" keeps "jim"
+  function personWords(text) {
+    var s = String(text || "");
+    if (s.normalize) s = s.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    var out = [];
+    s.toLowerCase().replace(/[.'\u2019]/g, "").split(/[^a-z-]+/).forEach(function (w) {
+      w = w.replace(/^-+|-+$/g, "");
+      if (w && !PERSON_DROP[w]) out.push(w);
+    });
+    return out;
+  }
+  function personEntry(row, office, rank) {
+    var words = personWords(row[0]), all = {}, last = {};
+    words.forEach(function (w) { w.split("-").forEach(function (p) { if (p) all[p] = 1; }); });
+    var lw = words.length ? words[words.length - 1] : "";
+    lw.split("-").forEach(function (p) { if (p) last[p] = 1; });
+    var run = words.length > 2 ? words[words.length - 2] + lw : lw;
+    last[run.replace(/-/g, "")] = 1;
+    for (var k in last) if (last.hasOwnProperty(k)) all[k] = 1;
+    // a first or middle name answers to its full form too ("Mike" to "michael")
+    words.slice(0, -1).forEach(function (w) { if (PERSON_SHORT[w]) all[PERSON_SHORT[w]] = 1; });
+    var id = String(row[2] || ""), seat = office.seat || "District";
+    var label = office.layer ? String(office.office) + ", " + (row[3] ? String(row[3]) :
+      /^(\d+[A-Za-z]?|[A-Z])$/.test(id) ? seat + " " + id : id) : String(office.office);
+    return { name: String(row[0]), app: String(office.app), layer: String(office.layer || ""),
+      where: String(office.where || ""), id: id, label: label, rank: rank,
+      all: all, last: last, words: Object.keys(all) };
+  }
+  function loadFleetPeople() {
+    if (!fleetPeoplePromise) {
+      fleetPeoplePromise = fetchJSONWithRetry(FLEET_PEOPLE_URL, {}, 1).then(function (data) {
+        var offices = (data && data.offices) || [], entries = [];
+        ((data && data.people) || []).forEach(function (row) {
+          var office = offices[row[1]];
+          if (office && typeof row[0] === "string") entries.push(personEntry(row, office, row[1]));
+        });
+        return entries;
+      })["catch"](function (err) {
+        console.warn("fleet-officeholders.json unavailable; names are not searched:", err);
+        fleetPeoplePromise = null;
+        return null;
+      });
+    }
+    return fleetPeoplePromise;
+  }
+  // 2 = a full name, 1 = a last name alone or a name being typed, 0 = no match
+  function personScore(e, words) {
+    var lastHit = false, whole = true;
+    for (var i = 0; i < words.length; i++) {
+      var w = words[i], hit = e.all[w] ? w : e.all[PERSON_SHORT[w]] ? PERSON_SHORT[w] : null;
+      if (!hit && i === words.length - 1 && w.length >= 3) {
+        for (var k = 0; k < e.words.length; k++) {
+          if (e.words[k].indexOf(w) === 0 && (!hit || e.last[e.words[k]])) hit = e.words[k];
+        }
+        if (hit) whole = false;
+      }
+      if (!hit) return 0;
+      if (e.last[hit]) lastHit = true;
+    }
+    if (!lastHit) return 0;
+    return whole && words.length > 1 ? 2 : 1;
+  }
+  // the district list's features by layer, id and (for a county-dispatched
+  // layer) county, once per load
+  function districtByKey(index) {
+    if (index.__byKey) return index.__byKey;
+    var by = {};
+    (index.features || []).forEach(function (f) {
+      var p = f.properties || {}, spec = (index.layers || {})[p.layer] || {};
+      by[p.layer + "|" + p.id + "|" + (spec.where_per_district ? (p.where || "") : "")] = f;
+    });
+    index.__byKey = by;
+    return by;
+  }
+  function findPeople(q) {
+    var none = { here: [], away: [], more: 0, exact: false };
+    if (/\d/.test(q)) return Promise.resolve(none);
+    var words = [];
+    personWords(q).forEach(function (w) {
+      if (!PERSON_TITLE[w]) w.split("-").forEach(function (p) { if (p) words.push(p); });
+    });
+    if (!words.length) return Promise.resolve(none);
+    return Promise.all([loadFleetPeople(), loadDistrictIndex()]).then(function (got) {
+      if (!got[0]) return none;
+      var by = got[1] ? districtByKey(got[1]) : {};
+      var here = [], away = [];
+      got[0].forEach(function (e) {
+        var score = personScore(e, words);
+        if (!score) return;
+        var hit = { name: e.name, label: e.label, app: e.app, layer: e.layer, rank: e.rank, score: score };
+        if (e.app !== METRO_BRAND.instanceTag) { away.push(hit); return; }
+        if (e.layer) {
+          var f = by[e.layer + "|" + e.id + "|" + e.where];
+          if (!f || !f.geometry) return; // the list and this app's district list disagree: never guess
+          hit.coords = f.geometry.coordinates;
+          hit.bbox = (f.properties || {}).bbox;
+        }
+        here.push(hit);
+      });
+      var order = function (a, b) {
+        return b.score - a.score || a.rank - b.rank || (a.name < b.name ? -1 : a.name > b.name ? 1 : 0);
+      };
+      here.sort(order);
+      away.sort(order);
+      here = here.slice(0, PEOPLE_HERE_ROWS);
+      var more = Math.max(0, away.length - PEOPLE_AWAY_ROWS);
+      away = away.slice(0, PEOPLE_AWAY_ROWS);
+      return { here: here, away: away, more: more,
+        exact: here.concat(away).some(function (h) { return h.score === 2; }) };
+    });
+  }
+  // findDistricts(q).then(withPeople(q)): the people a query names, beside
+  // the districts it names
+  function withPeople(q) {
+    return function (found) {
+      return findPeople(q).then(function (people) {
+        found.people = people;
+        if (people.exact) found.exact = true;
+        return found;
+      }, function () { return found; });
+    };
+  }
+  // Below the districts and their hints, above the address rows; cleared
+  // with the district section (clearResultRows(true)), whose class they carry
+  function renderPeopleRows(found) {
+    var p = found.people;
+    if (!p || (!p.here.length && !p.away.length)) return;
+    var rows = geoResultsList.querySelectorAll("li"), before = null;
+    for (var i = 0; i < rows.length && !before; i++) {
+      if (!/\bdistrict-(result|hint|away)\b/.test(rows[i].className)) before = rows[i];
+    }
+    p.here.forEach(function (hit) { geoResultsList.insertBefore(personRow(hit), before); });
+    p.away.forEach(function (hit) {
+      var li = personAwayRow(hit);
+      if (li) geoResultsList.insertBefore(li, before);
+    });
+    if (p.more) {
+      geoResultsList.insertBefore(districtHintRow({ name: p.more + " more in other states",
+        note: "Type more of the name" }), before);
+    }
+    syncResultCount();
+  }
+  // A person elected from a district is that district's row (the pick,
+  // the pin and the message are showDistrictHit's), counted as a name search
+  function personRow(hit) {
+    // one call site, so the privacy page measures one event family
+    var count = function () { trackEvent("officeholder-search/" + (hit.layer || "statewide")); };
+    if (hit.layer) {
+      hit.count = count;
+      var row = districtResultRow(hit);
+      row.className += " person-result";
+      return row;
+    }
+    var li = document.createElement("li");
+    li.className = "district-result person-result";
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.appendChild(document.createTextNode(hit.name)); // a roster's text, never markup
+    var hint = document.createElement("span");
+    hint.className = "district-result-hint";
+    hint.textContent = hit.label;
+    btn.appendChild(hint);
+    // statewide: the whole state framed and its list opened, no spot selected
+    btn.addEventListener("click", function () {
+      clearTimeout(debounceTimer);
+      if (inFlightController) inFlightController.abort();
+      districtSearchSeq++; // nothing still in flight may redraw the list now
+      count();
+      map.fitBounds([[METRO_BBOX.minLat, METRO_BBOX.minLng], [METRO_BBOX.maxLat, METRO_BBOX.maxLng]]);
+      openStatewideOfficials();
+      geoResultsList.innerHTML = "";
+      geoStatus.textContent = "Selected: " + hit.name + " (" + hit.label + ")";
+      geoStatus.className = "geo-status";
+      collapseAfterSelect = true;
+      refreshSearchShellExpanded();
+    });
+    li.appendChild(btn);
+    return li;
+  }
+  function personAwayRow(hit) {
+    var metro = metroForTag(hit.app);
+    if (!metro) return null;
+    var li = handOffQueryRow(metro, hit.name + " \u00b7 " + hit.label, hit.name);
+    li.className += " person-away";
+    return li;
+  }
   /* ==== ENGINE:END geocoder-search ==== */
 
   /* =========================================================================
@@ -16534,6 +16787,27 @@ function initMissouriExplorer() {
       if (seq !== state.sequence) return;
       console.error("[statewide-officials] could not load:", err);
       if (sw.el) sw.el.hidden = true;
+    });
+  }
+
+  /* A statewide official's name picked in the search box (ENGINE
+   * geocoder-search, the officeholder search): the list opens with no point
+   * selected, because the answer is the same anywhere in the state and a
+   * point would make every card below describe one spot. The "No point
+   * selected" note steps aside for it; the next point chosen takes the list
+   * over as usual, still open. */
+  function openStatewideOfficials() {
+    var sw = statewideOfficials;
+    if (!sw) return;
+    sw.loadRoster().then(function (r) {
+      if (!r) return;
+      sw.open = true;
+      var el = statewideBuild(r);
+      statewidePlace(el);
+      el.hidden = false;
+      if (!state.selectedPoint) document.getElementById("empty-state").hidden = true;
+    }, function (err) {
+      console.error("[statewide-officials] could not load:", err);
     });
   }
   /* ==== ENGINE:END statewide-officials ==== */

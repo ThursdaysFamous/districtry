@@ -212,12 +212,16 @@ def body():
         "State Senate District 7". Add a state's name to find its districts from any state's map,
         such as "Texas Senate District 5" or "TX-5". In Illinois, wards, police districts, county
         board districts and school districts can be found by name too, such as "33rd ward".</li>
+      <li><strong>The name of someone elected from a district</strong> works as well, such as
+        "Delia Ramirez" or just "Ramirez", and the map goes to their district.</li>
+      <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
+        senator, shows the whole state and opens the list of everyone the state elects.</li>
       <li>Press <span class="ui">Add to map</span> beside a district to draw it without
         picking a spot. Add up to 10 to see who represents each one and how much they
         overlap, and share a link that names the districts, not an address.</li>
     </ul>
-    <p>If the place is in another state districtry covers, that state's map opens with the
-      place selected.</p>
+    <p>If the place or the person is in another state districtry covers, that state's map opens
+      and shows it there.</p>
   </section>
 
   <section id="choose">
