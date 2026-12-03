@@ -1205,6 +1205,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",
@@ -1616,6 +1617,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",

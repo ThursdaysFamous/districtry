@@ -175,7 +175,7 @@ prose.
 | wv | 0 | 13 |
 | ga | 0 | 16 |
 | pa | 0 | 12 |
-| nv | 0 | 15 |
+| nv | 0 | 16 |
 | az | 0 | 16 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
@@ -189,7 +189,7 @@ prose.
 | al | 0 | 16 |
 | or | 0 | 16 |
 | ct | 0 | 13 |
-| ut | 0 | 15 |
+| ut | 0 | 16 |
 | ks | 0 | 14 |
 | nm | 0 | 18 |
 | ne | 0 | 13 |
@@ -523,7 +523,7 @@ measured until the next run describes it.
 | wv | 23 | 16 | 0 |
 | ga | 21 | 18 | 0 |
 | pa | 41 | 16 | 0 |
-| nv | 24 | 19 | 0 |
+| nv | 25 | 20 | 0 |
 | az | 28 | 16 | 0 |
 | nj | 17 | 10 | 0 |
 | nh | 19 | 11 | 0 |
@@ -537,7 +537,7 @@ measured until the next run describes it.
 | al | 49 | 20 | 0 |
 | or | 36 | 16 | 0 |
 | ct | 18 | 12 | 0 |
-| ut | 36 | 19 | 0 |
+| ut | 38 | 20 | 0 |
 | ks | 25 | 17 | 0 |
 | nm | 33 | 24 | 0 |
 | ne | 21 | 15 | 0 |
@@ -552,7 +552,7 @@ measured until the next run describes it.
 | ak | 18 | 16 | 0 |
 | vt | 21 | 15 | 0 |
 | wy | 31 | 18 | 0 |
-| **total** | **1624** | **1665** | **12** |
+| **total** | **1627** | **1667** | **12** |
 
 **368 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
