@@ -1,0 +1,31 @@
+{
+  "_about": "The hand-owned half of every state's data/app/district-search.json except Illinois's (which has its own, il/data/source/district-search-phrases.json): the official names of the U.S. House, state senate and state house districts, with the number taken out, so the search box answers 'Congressional District 5', 'State Senate District 12' or 'Assembly District 40', and another state's app can answer 'Texas Senate District 5' by reading that state's file. `concepts` gives the name every state shares; `states` gives a chamber's own name where it differs ('House of Delegates District' in Maryland, Virginia and West Virginia; 'Assembly District' in California, Nevada, New Jersey, New York and Wisconsin; 'Legislative District' where one district elects both chambers). Each layer's sidebar label (metro-worksheet.json) is added as a phrase by the builder, never retyped here, and `aliases` are further names a reader may type. A layer whose districts are NAMED rather than numbered (Massachusetts's 'Third Middlesex', Vermont's 'Orleans-3', New Hampshire's 'Hillsborough 12') carries `\"match\": \"name\"` and is found by each district's own name; `key` names the boundary property that holds the district's id where it is not BASENAME (New Hampshire's House file carries the card's own name in `district`). The DISTRICTS are never listed here: scripts/build_district_search.py --national reads them from each state's own boundary files, and its --check fails on drift.",
+  "concepts": {
+    "us-house": {"name": "Congressional District", "aliases": ["U.S. House District", "US House District"]},
+    "state-senate": {"name": "State Senate District"},
+    "state-house": {"name": "State House District"}
+  },
+  "states": {
+    "az": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "Arizona's 30 legislative districts each elect one senator and two representatives; 'Legislative District 5' turns on the Senate layer, 'House District 5' the House layer."}},
+    "ca": {"state-house": {"name": "State Assembly District"}},
+    "id": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "Idaho's 35 legislative districts each elect one senator and two representatives."}},
+    "ma": {"state-senate": {"match": "name", "why": "Massachusetts names every Senate district ('Third Middlesex') and numbers none."},
+           "state-house": {"match": "name", "why": "Massachusetts names every House district ('19th Suffolk')."}},
+    "md": {"state-senate": {"aliases": ["Legislative District"]},
+           "state-house": {"name": "House of Delegates District", "aliases": ["State House District", "Delegate District"], "why": "Delegates are elected from whole legislative districts or from their lettered parts (38C), as the boundary file draws them."}},
+    "nd": {"state-senate": {"aliases": ["Legislative District"]}},
+    "ne": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "Nebraska's one chamber, the Legislature, has 49 legislative districts."}},
+    "nh": {"state-house": {"match": "name", "key": "district", "why": "New Hampshire numbers House districts within each county ('Hillsborough 12'), so the county is part of the name. Floterial districts, which overlay others and have no boundary of their own in the file, are not indexed."}},
+    "nj": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "New Jersey's 40 legislative districts each elect one senator and two members of the Assembly."},
+           "state-house": {"name": "Assembly District", "aliases": ["State Assembly District"]}},
+    "nv": {"state-house": {"name": "Assembly District", "aliases": ["State Assembly District"]}},
+    "ny": {"state-house": {"name": "State Assembly District"}},
+    "sd": {"state-senate": {"aliases": ["Legislative District"]}},
+    "va": {"state-house": {"name": "House of Delegates District", "aliases": ["State House District", "Delegate District"]}},
+    "vt": {"state-senate": {"match": "name", "why": "Vermont names its Senate districts after counties ('Chittenden Central')."},
+           "state-house": {"match": "name", "why": "Vermont names its House districts after towns and counties ('Orleans-3', 'Rutland-Windsor')."}},
+    "wa": {"state-senate": {"name": "Legislative District", "aliases": ["State Senate District"], "why": "Washington's 49 legislative districts each elect one senator and two representatives."}},
+    "wi": {"state-house": {"name": "State Assembly District"}},
+    "wv": {"state-house": {"name": "House of Delegates District", "aliases": ["State House District", "Delegate District"]}}
+  }
+}

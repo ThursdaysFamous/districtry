@@ -97,6 +97,7 @@ EXPECT_LAYER_IDS = [
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (172, 172),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'California Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "supervisor-districts.json": (11, 11),
     "san-francisco-county-outline.json": (1, 1),  # San Francisco's outline (ca/scripts/build_sf_county_outline.py, the union of the eleven shipped supervisor districts). The coverage test of every layer built from the city's own data (inSanFrancisco), so those layers hide outside the city, and the Data gaps panel's test for which gaps apply where the reader clicked.
     "ca-state-outline.json": (1, 1),  # The state outline (ca/scripts/build_state_outline.py, the dissolve of the state's 58 counties): the lighter band of the coverage wash, the statewide officials line's ground, and the ZIP layer's coverage test.

@@ -524,6 +524,38 @@ try {
     await context.close();
   }
 
+  // 1c. A DISTRICT BY NAME, answered from this app's own index of its U.S.
+  //     House, Senate and House districts (scripts/build_district_search.py
+  //     --national), with the state named as a reader in another app would
+  //     name it, so the words every app hands over (#q=) resolve here alone.
+  //     The district is selected, its layer comes on and its card names it,
+  //     and the geocoder is never asked.
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    let geocoderCalls = 0;
+    const page = await booted(context, `${BASE}#q=${encodeURIComponent("Texas Senate District 14")}`, async (p) => {
+      await p.route("**/photon.komoot.io/**", (route) => {
+        geocoderCalls += 1;
+        route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
+      });
+    });
+    await page
+      .waitForFunction(() => [...document.querySelectorAll(".card-id-pill")].some((e) => /District 14\b/.test(e.textContent)),
+        null, { timeout: QUERY_TIMEOUT })
+      .catch(() => {});
+    const found = await page.evaluate(() => ({
+      status: (document.getElementById("geo-status").textContent || "").trim(),
+      on: !!(document.getElementById("toggle-tx-senate") || {}).checked,
+      pills: [...document.querySelectorAll(".card-id-pill")].map((e) => e.textContent).filter(Boolean),
+    }));
+    check("a Senate district named with its state is selected and its layer turned on",
+      /^Selected: State Senate District 14 \(/.test(found.status) && found.on, `status=${found.status.slice(0, 70)} on=${found.on}`);
+    check("the searched Senate district's card names that district", found.pills.some((t) => /District 14\b/.test(t)),
+      JSON.stringify(found.pills));
+    check("a district name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
+    await context.close();
+  }
+
   // 2. The four same-origin anchors classify a known point against known
   //    ground truth, fetched from data/app/*.json. Two expected-value shapes:
   //    a NUMERIC expectation asserts the card's own "District N" token exactly

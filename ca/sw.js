@@ -55,6 +55,7 @@ const SHELL_URLS = [
 // works offline once used) and refresh in the background. Cached the first
 // time a layer uses them, never at install (sw-handlers, PRECACHE_URLS).
 const GEOMETRY_URLS = [
+  "./data/app/district-search.json",
   "./data/app/supervisor-districts.json",
   "./data/app/san-francisco-county-outline.json",
   "./data/app/ca-state-outline.json",
