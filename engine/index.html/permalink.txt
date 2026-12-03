@@ -83,6 +83,7 @@
       stats: pick("s", "stats"),
       zoom: pick("z", "zoom"),
       frame: pick("f", "frame"),
+      districts: params.d,
       q: params.q,
       all: params
     };
@@ -161,6 +162,12 @@
       var v = l.linkParam.get();
       if (v !== null && v !== undefined && v !== "") parts.push(l.linkParam.short + "=" + encodeURIComponent(String(v)));
     });
+    // The districts a reader put on the map by name (`d=`, chosen districts
+    // in the compare-stats block): the districts themselves, never a spot.
+    // A link's own `d=` is kept while its districts are still being read.
+    // (Guarded: a hash written during boot runs before that block's vars are set.)
+    if (chosenDistricts && chosenDistricts.length) parts.push("d=" + chosenLinkTokens());
+    else if (chosenPendingLink) parts.push("d=" + chosenPendingLink);
     // The area a link named (namedArea), while no point is selected; a link
     // with a point is not framed, so the area would say nothing.
     if (linkAreaName && !state.selectedPoint) parts.push("f=" + linkAreaName);
@@ -292,6 +299,9 @@
     // the pin because it is not a state parse — it starts a search from the
     // state the parses above have already applied.
     if (params.q && !params.point) prefillGeocodeSearch(params.q);
+    // `d=`: the districts a reader put on the map by name, framed unless the
+    // link opens on a point (chosen districts, compare-stats block)
+    if (params.districts) chosenFromLink(params.districts, !selected, zoom);
   }
 
   /* ---------- share controls — the point chip's single "Share" surface -----
@@ -358,6 +368,8 @@
     var id = null;
     if (pinnedParentId && state.layersOn[pinnedParentId]) {
       id = pinnedParentId;
+    } else if (chosenDistricts && chosenDistricts.length && !layers.some(function (l) { return state.layersOn[l.id]; })) {
+      id = chosenDistricts[0].layer; // a map of named districts and nothing else previews as the first one's layer
     } else {
       for (var i = LAYER_AREA_RANK.length - 1; i >= 0; i--) {
         if (state.layersOn[LAYER_AREA_RANK[i]]) { id = LAYER_AREA_RANK[i]; break; }

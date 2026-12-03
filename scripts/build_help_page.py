@@ -210,7 +210,9 @@ def body():
       <li><strong>A link from Google Maps or Apple Maps</strong> can be pasted into the search
         box, and the map finds the place it points to.</li>
       <li>In Illinois you can also search by district name, such as "33rd ward" or
-        "State Senate District 7".</li>
+        "State Senate District 7". Press <span class="ui">Add to map</span> beside a district
+        to draw it without picking a spot. Add up to 10 to see who represents each one and how
+        much they overlap, and share a link that names the districts, not an address.</li>
     </ul>
     <p>If the place is in another state districtry covers, that state's map opens with the
       place selected.</p>
