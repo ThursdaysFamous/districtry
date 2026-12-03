@@ -4674,20 +4674,20 @@ function initUtahExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "ut-judicial-district": "utj", "ut-senate": "uts",
-    "county": "co", "school-district-unified": "su", "ut-house": "uth", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "county": "co", "school-district-unified": "su", "ut-house": "uth",
+    "county-commissioner": "cm", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["ut-senate"],
     "state-house": ["ut-house"], "trial-court-district": ["ut-judicial-district"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
@@ -4709,7 +4709,8 @@ function initUtahExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "metro-outline.json", "state-counties.json", "congress-districts.json",
     "ut-senate-districts.json", "ut-house-districts.json", "zip-index.json",
-    "tribal-areas.json", "ut-judicial-districts.json", "ut-city-wards.json", "ut-precincts.json" ];
+    "tribal-areas.json", "ut-judicial-districts.json", "ut-city-wards.json",
+    "ut-commission-districts.json", "ut-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -11612,6 +11613,7 @@ function initUtahExplorer() {
     "county",            // 29 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "school-district-unified", // 41 school districts, drawn from a tile archive mirrored from TIGERweb
     "ut-house",          // 75 House districts, each electing one representative
+    "county-commissioner", // 11 council and commission districts in Salt Lake County (6) and Grand County (5), whose voters elect a member by district, pre-built from each county's own map: 1,057 km2 mean area (median 207, smallest 3.0, largest 9,428), measured 2026-12-03 on the drawn file, smaller on average than a House district (the state's 219,885 km2 over 75 is about 2,932).
     "zip-code",          // 303 ZIP Code Tabulation Areas that reach into Utah (361 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 93 census county divisions, about 2,300 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "voting-precinct",   // 3,331 ballot areas in 2,783 precincts tiling the state, pre-built from the state's voter database layer — 66.01 km2 mean area, land and water (median 1.02), measured 2026-11-29 on the drawn file: smaller on average than a census county division (about 2,300 km2 of land), and ranked above City, so a city and its council districts draw on top
@@ -17070,6 +17072,57 @@ function initUtahExplorer() {
     }
   });
 
+  /* ---------- 1b. County Commission District ----------
+   * The districts county council and commission members are elected from, in
+   * Salt Lake County (six members each elected by one district's voters,
+   * beside three at large) and Grand County (five by district, two at large),
+   * as each county's own page says, from each county's own map, pre-built by
+   * ut/scripts/build_ut_commission_districts.py through
+   * scripts/city_ward_maps.py, which holds the map to the Census outline of
+   * the county and to the 2020 census (its districts hold nearly equal numbers
+   * of people, as a current map does), so a click is answered in the browser
+   * and no point is sent anywhere. Morgan, Tooele, Wasatch and Cache name
+   * districts or regions, but their pages do not say whether a district's own
+   * voters elect its member, so they are not drawn.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/ut-county-commissioners.json, the same loader): the
+   * member the district's voters elect and whose map the line is drawn from.
+   * The layer hides in every other county (coverage), the same test as
+   * Nevada's, Colorado's and Alabama's.
+   * ---------- */
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), utCommissions.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Commission District",
+    councils: utCommissions,
+    file: "data/app/ut-commission-districts.json",
+    coverage: inDrawnCommissionCounty,
+    cardName: "County card",
+    clerk: "the county clerk",
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No council or commission district is drawn at this point. The County card " +
+      "names the county's members.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+  });
+
   /* ---------- 2. U.S. House — boundary + roster join ----------
    * Pre-built TIGERweb Legislative geometry (data/app/congress-districts.json,
    * this state's 4 districts) joined by district number to a same-origin
@@ -19897,6 +19950,9 @@ function initUtahExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "ut-senate", "ut-house", "ut-judicial-district",
+    // the county commission district follows the legislature and the courts,
+    // as Nevada's, Colorado's and Alabama's do
+    "county-commissioner",
     "school-district-unified",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "tribal-government",

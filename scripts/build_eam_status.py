@@ -2828,9 +2828,10 @@ ANSWERS = {
         # Every county's board of county commissioners but Carson City's
         # (named on the City card) is named on the County card from the
         # county's own page (nv/scripts/build_nv_county_commissioners.py,
-        # since 2026-11-30). Clark and Washoe elect by district and ten
-        # counties' pages do not say how they elect; none is drawn
-        # (_council_maps_owed; gap nv-commission-district-maps).
+        # since 2026-11-30). Clark and Washoe elect by district, Clark's drawn
+        # on the County Commission District layer since 2026-12-03, and ten
+        # counties' pages do not say how they elect (_council_maps_owed; gap
+        # nv-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City,
@@ -3263,9 +3264,9 @@ ANSWERS = {
         # (each a city and county with a council the City card names) is named
         # on the County card from the county's own page, Cheyenne's from the
         # Secretary of State's directory (co/scripts/build_co_county_commissioners.py,
-        # since 2026-12-01). Twenty-five counties' pages say the whole county
-        # elects every seat; the rest do not say, Weld's for three of five, and
-        # none is drawn (_council_maps_owed; gap co-commission-district-maps).
+        # since 2026-12-01). El Paso, Arapahoe and Weld elect by district,
+        # drawn on the County Commission District layer since 2026-12-03
+        # (_council_maps_owed; gap co-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The twenty-eight cities and towns of 25,000 or more name their mayor
@@ -3376,8 +3377,9 @@ ANSWERS = {
         # State's precinct results elsewhere (al/scripts/build_al_county_commissioners.py,
         # since 2026-12-01). Who elects each seat was measured from the
         # results; ten counties elect every district seat countywide and
-        # Chilton all seven, and no district is drawn (_council_maps_owed;
-        # gap al-commission-district-maps).
+        # Chilton all seven; the six that elect by district are drawn on the
+        # County Commission District layer (_council_maps_owed; gap
+        # al-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The twenty-four cities of 25,000 or more name their mayor and
@@ -3516,9 +3518,10 @@ ANSWERS = {
         "county-boundaries": answers("county"),
         # Every county's commission or council is named on the County card
         # from the county's own page (ut/scripts/build_ut_county_commissioners.py,
-        # since 2026-12-01). Grand and Salt Lake elect some members by district
-        # and 23 counties' pages do not say how some or all members are elected;
-        # none is drawn (_council_maps_owed; gap ut-commission-district-maps).
+        # since 2026-12-01). Grand and Salt Lake elect some members by district,
+        # drawn on the County Commission District layer since 2026-12-03, and 23
+        # counties' pages do not say how some or all members are elected
+        # (_council_maps_owed; gap ut-commission-district-maps).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The thirty-eight cities and metro townships of 25,000 or more name
@@ -5023,9 +5026,10 @@ def _council_maps_owed(tag):
     scripts/city_councils.py by <tag>/scripts/build_<tag>_county_commissioners.py):
     nothing shows those seats are elected countywide, and no district is drawn
     (gaps nv-, ut-, wy-, co- and al-commission-district-maps). A county whose
-    record does not carry `wardsDrawn: false` has its districts drawn (Alabama's
-    six on the County Commission District layer, al-commission-districts.json,
-    which al/scripts/build_al_county_commissioners.py --check holds to the seats)."""
+    record does not carry `wardsDrawn: false` has its districts drawn on the
+    County Commission District layer (<tag>-commission-districts.json, which
+    the commissioners builder's --check holds to the seats): Alabama's six,
+    Colorado's three, Clark in Nevada, and Salt Lake and Grand in Utah."""
     def owed_maps(B, records):
         rel = "%s/data/app/%s-county-commissioners.json" % (tag, tag)
         with open(os.path.join(REPO_ROOT, rel), encoding="utf-8") as fh:

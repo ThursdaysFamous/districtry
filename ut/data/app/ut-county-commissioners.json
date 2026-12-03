@@ -418,8 +418,7 @@
     "sourceUrl": "https://www.grandcountyutah.net/134/County-Commission"
    }
   ],
-  "wardWord": "District",
-  "wardsDrawn": false
+  "wardWord": "District"
  },
  "49021": {
   "body": "County Commission",
@@ -775,8 +774,7 @@
     "ward": "6"
    }
   ],
-  "wardWord": "District",
-  "wardsDrawn": false
+  "wardWord": "District"
  },
  "49037": {
   "body": "Board of County Commissioners",

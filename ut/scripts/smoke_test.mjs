@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "ut-senate", "ut-house", "ut-judicial-dis
 const EXPECT_DISTRICT = { "county": "Salt Lake County", "us-house": "1", "ut-senate": "8", "ut-house": "22", "ut-judicial-district": "3rd Judicial District", "voting-precinct": "Precinct SLC008" };
 const NEGATIVE_POINT = "41.45000,-110.90000"; // Uinta County, Wyoming, north of Evanston and about 12 km east of the Utah line — outside Utah and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Utah), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Utah and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Utah";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "UtahExplorer";
@@ -1057,21 +1057,22 @@ try {
   //    (ut-county-commissioners.json) for the county the shipped county file
   //    puts the point in, so the fixture moves with a rebuild; each point was
   //    measured inside its county in that file on 2026-12-01. Salt Lake elects
-  //    three members countywide and six by district, which is not drawn; Weber
+  //    three members countywide and six by district, and its card says the County
+  //    Commission District layer draws the districts; Weber
   //    elects every seat countywide; Utah County's page does not say, and the
-  //    card must then claim neither; Grand elects five by district and two at
-  //    large; Summit's council is elected countywide and moving to districts;
+  //    card must then claim neither; Grand elects five by district, also drawn,
+  //    and two at large; Summit's council is elected countywide and moving to districts;
   //    Morgan's page names three districts and two at-large seats and does not
   //    say who votes for the district seats.
   {
     const counties = shipped("state-counties.json");
     const roster = shipped("ut-county-commissioners.json");
     const cases = [
-      { name: "the County card at the Capitol names Salt Lake's nine council members, says who elects each, and says the districts are not drawn",
+      { name: "the County card at the Capitol names Salt Lake's nine council members, says who elects each, and says the layer draws the districts",
         point: POINT,
         want: [/Council, At-Large A/, /Council, District 6/, /elected by District 1/, /elected by the whole county/,
-          /does not draw Salt Lake County's districts/, /January 2027/],
-        reject: [/does not say whether/] },
+          /The County Commission District layer draws Salt Lake County's districts/, /January 2027/],
+        reject: [/does not say whether/, /does not draw/] },
       { name: "the County card in Ogden names Weber's commissioners, each elected by the whole county",
         point: "41.22300,-111.97380",
         want: [/Commissioner/, /elected by the whole county/, /elected at large by the whole county/],
@@ -1083,8 +1084,8 @@ try {
       { name: "the County card in Moab names Grand's five district members and two at-large members",
         point: "38.57330,-109.54980",
         want: [/Commission member, District 1/, /elected by District 5/, /Commission member, At Large/,
-          /does not draw Grand County's districts/],
-        reject: [/does not say whether/] },
+          /The County Commission District layer draws Grand County's districts/],
+        reject: [/does not say whether/, /does not draw/] },
       { name: "the County card in Park City names Summit's council, elected by the whole county",
         point: "40.64610,-111.49800",
         want: [/Council member/, /elected by the whole county/, /moves the council to districts/],
@@ -1119,6 +1120,57 @@ try {
       !info.error && /Salt Lake County/.test(text) && /did not load, so no name is shown/.test(text) && !/Council, District/.test(text),
       `text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS SALT LAKE AND GRAND COUNTIES
+  //     (ut-commission-districts.json, since 2026-12-03). The district at each
+  //     point, whose map it is and the member's name are read from the shipped
+  //     files, so the fixture moves with a rebuild.
+  //       - At the Capitol and in Moab, and at build_ut_commission_districts.py's
+  //         own `inside` points (Salt Lake District 1 and Grand District 1,
+  //         which its --check holds there), the card names the district and
+  //         its own member alone, and whose map the line is drawn from.
+  //       - In Provo (Utah County) and Ogden (Weber County), whose commissions
+  //         are not drawn, the layer hides and stays on.
+  {
+    const districts = shipped("ut-commission-districts.json");
+    const roster = shipped("ut-county-commissioners.json");
+    for (const point of [POINT, "38.57330,-109.54980", "40.80176,-112.03593", "38.99910,-109.57451"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commission District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && /^(Salt Lake|Grand) County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Provo, in Utah County, whose commission is not drawn", "40.23380,-111.65850"],
+                                  ["in Ogden, in Weber County, which elects every seat countywide", "41.22300,-111.97380"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

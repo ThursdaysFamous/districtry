@@ -271,6 +271,18 @@ PROVENANCE = [
         "source_url": "https://services5.arcgis.com/3nLdZUaMqOeKxP26/arcgis/rest/services/Council_Districts/FeatureServer/2",
         "note": "South Salt Lake's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
+    {
+        "layer": "county-commissioner",
+        "app_file": "ut-commission-districts.json",
+        "source_url": "https://services1.arcgis.com/DJP723NX3ukQ2LtF/ArcGIS/rest/services/Clerk_County_Council_Boundaries_2022to2032/FeatureServer/0",
+        "note": "Salt Lake County's 6 council districts from the county clerk's layer on ArcGIS Online, pre-built by ut/scripts/build_ut_commission_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from ut/data/source/ut-county-commission-seats.json and stops a county whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in ut/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from ut-county-commissioners.json, and ut/scripts/build_ut_county_commissioners.py is what notices one of those changing.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "ut-commission-districts.json",
+        "source_url": "https://services.arcgis.com/0E4njVXbuDRKPlUN/arcgis/rest/services/District_Modified_Dissolved/FeatureServer/0",
+        "note": "Grand County's 5 commission districts from the county's own layer on ArcGIS Online (Grand County Voting Districts 2022), pre-built by the same builder into the same file.",
+    },
 ]
 
 # Utah's envelope, as index.html writes it for the ZIP layer
