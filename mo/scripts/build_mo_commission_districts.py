@@ -457,8 +457,9 @@ SOURCES = {
     # 16284b2eca1943135c9a962b51b16a31ee6ef30bbe7978033a76ee): blue Kidder,
     # Hamilton, Mirabile, Kingston and Rockford in the west, tan the other
     # seven in the east, and the split runs along township lines only. The
-    # roster prints Eastern and Western District, so the western half is the
-    # Western District. Lined up with TIGER's county outline, 98.6% of the
+    # roster prints Eastern and Western District, and the clerk wrote on
+    # 2026-12-03 that the blue western half is the Western District and the
+    # tan half the Eastern. Lined up with TIGER's county outline, 98.6% of the
     # coloured area falls in a township of the colour's side.
     "025": {"townships": {
                 "Eastern District": ["Breckenridge", "Davis", "Fairview", "Gomer", "Grant",
