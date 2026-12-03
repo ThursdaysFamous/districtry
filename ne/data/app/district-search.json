@@ -20,6 +20,14 @@
     "nebraska legislature district",
     "state senate district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -74,6 +82,36 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-96.65866,40.87378]},"properties":{"layer":"ne-legislature","id":"46","name":"Legislative District 46","bbox":[-96.72097,40.81576,-96.60289,40.89715]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-102.85379,41.51571]},"properties":{"layer":"ne-legislature","id":"47","name":"Legislative District 47","bbox":[-104.05315,41.00178,-101.24998,43.00171]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-103.70983,41.53214]},"properties":{"layer":"ne-legislature","id":"48","name":"Legislative District 48","bbox":[-104.05351,41.00141,-103.36153,42.00422]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.13899,41.16165]},"properties":{"layer":"ne-legislature","id":"49","name":"Legislative District 49","bbox":[-96.21577,41.13175,-96.06197,41.19081]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.13899,41.16165]},"properties":{"layer":"ne-legislature","id":"49","name":"Legislative District 49","bbox":[-96.21577,41.13175,-96.06197,41.19081]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.9363,41.10971]},"properties":{"layer":"city-ward","id":"3103950-1","name":"Bellevue Ward 1","bbox":[-95.9669,41.08192,-95.88101,41.14167]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.89303,41.14773]},"properties":{"layer":"city-ward","id":"3103950-2","name":"Bellevue Ward 2","bbox":[-95.91821,41.1258,-95.87062,41.1765]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.97454,41.13614]},"properties":{"layer":"city-ward","id":"3103950-3","name":"Bellevue Ward 3","bbox":[-95.99543,41.10366,-95.94727,41.14968]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.92535,41.16524]},"properties":{"layer":"city-ward","id":"3103950-4","name":"Bellevue Ward 4","bbox":[-95.94796,41.15124,-95.90632,41.19099]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.98134,41.18166]},"properties":{"layer":"city-ward","id":"3103950-5","name":"Bellevue Ward 5","bbox":[-96.00924,41.16181,-95.94777,41.19096]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.93078,41.14888]},"properties":{"layer":"city-ward","id":"3103950-6","name":"Bellevue Ward 6","bbox":[-95.97191,41.12777,-95.90947,41.17643]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.47971,41.44918]},"properties":{"layer":"city-ward","id":"3117670-1","name":"Fremont Ward 1","bbox":[-96.49264,41.43722,-96.43446,41.4632]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.50006,41.44738]},"properties":{"layer":"city-ward","id":"3117670-2","name":"Fremont Ward 2","bbox":[-96.52584,41.43619,-96.48767,41.46431]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.49779,41.43078]},"properties":{"layer":"city-ward","id":"3117670-3","name":"Fremont Ward 3","bbox":[-96.54092,41.41859,-96.48763,41.4613]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.46365,41.43118]},"properties":{"layer":"city-ward","id":"3117670-4","name":"Fremont Ward 4","bbox":[-96.49079,41.4164,-96.43941,41.44043]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.40054,40.94418]},"properties":{"layer":"city-ward","id":"3119595-1","name":"Grand Island Ward 1","bbox":[-98.42887,40.88323,-98.38328,40.9602]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.35491,40.8986]},"properties":{"layer":"city-ward","id":"3119595-2","name":"Grand Island Ward 2","bbox":[-98.41661,40.82906,-98.33503,40.92244]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.33252,40.91707]},"properties":{"layer":"city-ward","id":"3119595-3","name":"Grand Island Ward 3","bbox":[-98.35172,40.88715,-98.29554,40.94124]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.31102,40.96672]},"properties":{"layer":"city-ward","id":"3119595-4","name":"Grand Island Ward 4","bbox":[-98.38447,40.92244,-98.28964,40.98895]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.37098,40.92735]},"properties":{"layer":"city-ward","id":"3119595-5","name":"Grand Island Ward 5","bbox":[-98.38446,40.90238,-98.35172,40.95359]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.38172,40.57617]},"properties":{"layer":"city-ward","id":"3121415-1","name":"Hastings Ward 1","bbox":[-98.42084,40.56167,-98.29823,40.59716]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.4288,40.59341]},"properties":{"layer":"city-ward","id":"3121415-2","name":"Hastings Ward 2","bbox":[-98.46924,40.58248,-98.40158,40.6187]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.3934,40.61128]},"properties":{"layer":"city-ward","id":"3121415-3","name":"Hastings Ward 3","bbox":[-98.41147,40.58321,-98.38177,40.64661]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-98.37642,40.59469]},"properties":{"layer":"city-ward","id":"3121415-4","name":"Hastings Ward 4","bbox":[-98.38625,40.58502,-98.34806,40.64474]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.64274,40.84686]},"properties":{"layer":"city-ward","id":"3128000-1","name":"Lincoln District 1","bbox":[-96.69417,40.80213,-96.56746,40.91498]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.61985,40.75001]},"properties":{"layer":"city-ward","id":"3128000-2","name":"Lincoln District 2","bbox":[-96.70532,40.69374,-96.57738,40.81344]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.66825,40.77919]},"properties":{"layer":"city-ward","id":"3128000-3","name":"Lincoln District 3","bbox":[-96.80105,40.72793,-96.64414,40.81825]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.73042,40.8404]},"properties":{"layer":"city-ward","id":"3128000-4","name":"Lincoln District 4","bbox":[-96.80412,40.79895,-96.67864,40.8935]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.04036,41.2845]},"properties":{"layer":"city-ward","id":"3137000-1","name":"Omaha District 1","bbox":[-96.0762,41.2596,-95.93109,41.39319]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.96028,41.30343]},"properties":{"layer":"city-ward","id":"3137000-2","name":"Omaha District 2","bbox":[-96.02388,41.25648,-95.87115,41.33762]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.02751,41.24318]},"properties":{"layer":"city-ward","id":"3137000-3","name":"Omaha District 3","bbox":[-96.06234,41.22156,-95.91317,41.26805]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.95076,41.21471]},"properties":{"layer":"city-ward","id":"3137000-4","name":"Omaha District 4","bbox":[-96.06237,41.1907,-95.91071,41.24314]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.1837,41.21294]},"properties":{"layer":"city-ward","id":"3137000-5","name":"Omaha District 5","bbox":[-96.22028,41.19059,-96.06196,41.24851]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.08072,41.24163]},"properties":{"layer":"city-ward","id":"3137000-6","name":"Omaha District 6","bbox":[-96.26812,41.22137,-96.04295,41.29829]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-96.09079,41.29367]},"properties":{"layer":"city-ward","id":"3137000-7","name":"Omaha District 7","bbox":[-96.21581,41.25888,-96.03337,41.34528]}}
  ]
 }

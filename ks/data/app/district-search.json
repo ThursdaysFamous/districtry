@@ -27,6 +27,14 @@
     "state house district",
     "kansas house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -198,6 +206,47 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-101.15673,38.00037]},"properties":{"layer":"ks-house","id":"122","name":"State House District 122","bbox":[-101.54276,37.7361,-99.13173,38.2652]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-100.85185,37.981]},"properties":{"layer":"ks-house","id":"123","name":"State House District 123","bbox":[-100.89267,37.95563,-100.82894,38.00375]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-101.65902,37.37729]},"properties":{"layer":"ks-house","id":"124","name":"State House District 124","bbox":[-102.04483,36.99302,-100.65222,38.26321]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-100.8597,37.19319]},"properties":{"layer":"ks-house","id":"125","name":"State House District 125","bbox":[-101.06811,36.99792,-100.43378,37.38788]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-100.8597,37.19319]},"properties":{"layer":"ks-house","id":"125","name":"State House District 125","bbox":[-101.06811,36.99792,-100.43378,37.38788]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.26989,37.58045]},"properties":{"layer":"city-ward","id":"2017800-1","name":"Derby Ward 1","bbox":[-97.28118,37.56248,-97.22607,37.59907]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.25265,37.56327]},"properties":{"layer":"city-ward","id":"2017800-2","name":"Derby Ward 2","bbox":[-97.27134,37.54811,-97.22145,37.5709]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.26719,37.5552]},"properties":{"layer":"city-ward","id":"2017800-3","name":"Derby Ward 3","bbox":[-97.28115,37.52236,-97.24418,37.56609]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.25137,37.53334]},"properties":{"layer":"city-ward","id":"2017800-4","name":"Derby Ward 4","bbox":[-97.29748,37.51887,-97.20808,37.5482]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.88775,38.08411]},"properties":{"layer":"city-ward","id":"2033625-Northeast","name":"Hutchinson Northeast District","bbox":[-97.92411,38.05014,-97.84611,38.10837]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.93731,38.08434]},"properties":{"layer":"city-ward","id":"2033625-Northwest","name":"Hutchinson Northwest District","bbox":[-97.96594,38.06483,-97.92198,38.10078]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.90096,38.05698]},"properties":{"layer":"city-ward","id":"2033625-Southeast","name":"Hutchinson Southeast District","bbox":[-97.92247,38.01895,-97.86616,38.07235]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.93649,38.05693]},"properties":{"layer":"city-ward","id":"2033625-Southwest","name":"Hutchinson Southwest District","bbox":[-97.96566,38.0182,-97.91282,38.07194]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.68018,39.15315]},"properties":{"layer":"city-ward","id":"2036000-1","name":"Kansas City District 1","bbox":[-94.74289,39.11336,-94.58849,39.18395]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.6375,39.09071]},"properties":{"layer":"city-ward","id":"2036000-2","name":"Kansas City District 2","bbox":[-94.67986,39.07355,-94.60705,39.11659]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.62289,39.05969]},"properties":{"layer":"city-ward","id":"2036000-3","name":"Kansas City District 3","bbox":[-94.67944,39.04405,-94.60716,39.0901]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.66141,39.11684]},"properties":{"layer":"city-ward","id":"2036000-4","name":"Kansas City District 4","bbox":[-94.68654,39.10254,-94.61606,39.14009]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.86397,39.1655]},"properties":{"layer":"city-ward","id":"2036000-5","name":"Kansas City District 5","bbox":[-94.90143,39.11635,-94.74205,39.20296]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.7248,39.07077]},"properties":{"layer":"city-ward","id":"2036000-6","name":"Kansas City District 6","bbox":[-94.80071,39.04356,-94.64963,39.10642]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.83168,39.09394]},"properties":{"layer":"city-ward","id":"2036000-7","name":"Kansas City District 7","bbox":[-94.90884,38.9909,-94.74562,39.12868]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.73469,39.12421]},"properties":{"layer":"city-ward","id":"2036000-8","name":"Kansas City District 8","bbox":[-94.77168,39.09331,-94.67038,39.17005]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.81996,38.86132]},"properties":{"layer":"city-ward","id":"2052575-1","name":"Olathe Ward 1","bbox":[-94.89496,38.79286,-94.77864,38.88375]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.83209,38.91895]},"properties":{"layer":"city-ward","id":"2052575-2","name":"Olathe Ward 2","bbox":[-94.92732,38.88352,-94.79729,38.98907]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.7731,38.86562]},"properties":{"layer":"city-ward","id":"2052575-3","name":"Olathe Ward 3","bbox":[-94.79532,38.81108,-94.71439,38.88369]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.75999,38.90121]},"properties":{"layer":"city-ward","id":"2052575-4","name":"Olathe Ward 4","bbox":[-94.81614,38.86909,-94.74214,38.94188]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.67463,38.98537]},"properties":{"layer":"city-ward","id":"2053775-1","name":"Overland Park Ward 1","bbox":[-94.70971,38.964,-94.64901,39.04408]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.69137,38.95667]},"properties":{"layer":"city-ward","id":"2053775-2","name":"Overland Park Ward 2","bbox":[-94.72364,38.93182,-94.621,38.97149]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.68387,38.9241]},"properties":{"layer":"city-ward","id":"2053775-3","name":"Overland Park Ward 3","bbox":[-94.7424,38.90048,-94.63025,38.94211]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.72075,38.89124]},"properties":{"layer":"city-ward","id":"2053775-4","name":"Overland Park Ward 4","bbox":[-94.74241,38.85466,-94.68639,38.91291]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.66782,38.87471]},"properties":{"layer":"city-ward","id":"2053775-5","name":"Overland Park Ward 5","bbox":[-94.6865,38.82563,-94.60805,38.91294]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-94.70598,38.81818]},"properties":{"layer":"city-ward","id":"2053775-6","name":"Overland Park Ward 6","bbox":[-94.76107,38.75996,-94.60815,38.88375]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.68287,39.05387]},"properties":{"layer":"city-ward","id":"2071000-1","name":"Topeka District 1","bbox":[-95.73195,39.03681,-95.64952,39.07415]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.66495,39.08213]},"properties":{"layer":"city-ward","id":"2071000-2","name":"Topeka District 2","bbox":[-95.75264,39.04416,-95.60363,39.10937]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.63507,39.04222]},"properties":{"layer":"city-ward","id":"2071000-3","name":"Topeka District 3","bbox":[-95.70101,39.00406,-95.61348,39.05545]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.65229,39.01966]},"properties":{"layer":"city-ward","id":"2071000-4","name":"Topeka District 4","bbox":[-95.6705,38.98161,-95.60504,39.02983]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.69299,38.99708]},"properties":{"layer":"city-ward","id":"2071000-5","name":"Topeka District 5","bbox":[-95.72363,38.91719,-95.6417,39.02244]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.71113,39.03866]},"properties":{"layer":"city-ward","id":"2071000-6","name":"Topeka District 6","bbox":[-95.72603,39.01474,-95.69567,39.05866]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.74728,39.00512]},"properties":{"layer":"city-ward","id":"2071000-7","name":"Topeka District 7","bbox":[-95.77616,38.97103,-95.71146,39.01492]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.73226,39.02217]},"properties":{"layer":"city-ward","id":"2071000-8","name":"Topeka District 8","bbox":[-95.81665,39.01094,-95.72494,39.03261]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-95.74498,39.04953]},"properties":{"layer":"city-ward","id":"2071000-9","name":"Topeka District 9","bbox":[-95.78501,39.02135,-95.72454,39.07097]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.29184,37.70888]},"properties":{"layer":"city-ward","id":"2079000-1","name":"Wichita District 1","bbox":[-97.34351,37.67169,-97.24449,37.78126]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.22991,37.72639]},"properties":{"layer":"city-ward","id":"2079000-2","name":"Wichita District 2","bbox":[-97.26241,37.62102,-97.15293,37.78258]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.31812,37.64455]},"properties":{"layer":"city-ward","id":"2079000-3","name":"Wichita District 3","bbox":[-97.35261,37.55784,-97.24901,37.6794]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.37781,37.656]},"properties":{"layer":"city-ward","id":"2079000-4","name":"Wichita District 4","bbox":[-97.73426,37.48914,-97.334,37.68593]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.45161,37.70553]},"properties":{"layer":"city-ward","id":"2079000-5","name":"Wichita District 5","bbox":[-97.53947,37.67843,-97.38406,37.75947]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.3566,37.71411]},"properties":{"layer":"city-ward","id":"2079000-6","name":"Wichita District 6","bbox":[-97.43168,37.68371,-97.31671,37.80476]}}
  ]
 }
