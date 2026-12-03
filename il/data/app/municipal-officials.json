@@ -256,7 +256,7 @@
         "termExpires": "2029"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1701010": {
     "board": [
@@ -471,8 +471,8 @@
     },
     "name": "Village of Andover",
     "office": {
-      "address": "342 5th St, Andover IL 61233",
-      "phone": "309-521-8116"
+      "address": "342 5th St, PO Box 228, Andover IL 61233",
+      "phone": "309-271-8223"
     },
     "officers": [
       {
@@ -482,7 +482,7 @@
         "termExpires": "2029"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1701569": {
     "board": [
@@ -535,7 +535,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1701595": {
     "county": "Lake",
@@ -860,14 +860,14 @@
   "1702726": {
     "board": [
       {
-        "name": "Bobby Burton",
+        "name": "Bob Floming",
         "role": "Trustee",
         "termExpires": "2027"
       },
       {
-        "name": "Dawn Stage",
+        "name": "Bobby Burton",
         "role": "Trustee",
-        "termExpires": "2029"
+        "termExpires": "2027"
       },
       {
         "name": "Jeana Lea Jagers",
@@ -876,11 +876,6 @@
       },
       {
         "name": "Richard DeSmith",
-        "role": "Trustee",
-        "termExpires": "2027"
-      },
-      {
-        "name": "Robert Westfall",
         "role": "Trustee",
         "termExpires": "2027"
       },
@@ -909,7 +904,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1702752": {
     "board": [
@@ -2365,14 +2360,14 @@
   "1706171": {
     "board": [
       {
-        "name": "Amanda Laub",
-        "role": "Trustee",
-        "termExpires": "2027"
-      },
-      {
         "name": "Ben Strand",
         "role": "Trustee",
         "termExpires": "2029"
+      },
+      {
+        "name": "Carsen Meyer",
+        "role": "Trustee",
+        "termExpires": "2027"
       },
       {
         "name": "Jim Nolan",
@@ -2414,7 +2409,7 @@
         "termExpires": "2029"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1706587": {
     "county": "DuPage",
@@ -3914,7 +3909,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1710906": {
     "county": "Kane",
@@ -5582,7 +5577,7 @@
         "role": "Treasurer"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1715001": {
     "board": [
@@ -5871,7 +5866,7 @@
         "termExpires": "2029"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1716366": {
     "board": [
@@ -10392,7 +10387,7 @@
         "termExpires": "2027"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1728638": {
     "board": [
@@ -10449,19 +10444,13 @@
         "district": "Ward 1",
         "name": "Craig Arnold",
         "role": "Alderperson",
-        "termExpires": "2026"
+        "termExpires": "2028"
       },
       {
         "district": "Ward 1",
         "name": "Paula Simosky",
         "role": "Alderperson",
         "termExpires": "2027"
-      },
-      {
-        "district": "Ward 2",
-        "name": "James Roodhouse",
-        "role": "Alderperson",
-        "termExpires": "2026"
       },
       {
         "district": "Ward 2",
@@ -10473,7 +10462,7 @@
         "district": "Ward 3",
         "name": "Keith Kennett",
         "role": "Alderperson",
-        "termExpires": "2026"
+        "termExpires": "2028"
       },
       {
         "district": "Ward 3",
@@ -10485,7 +10474,7 @@
         "district": "Ward 4",
         "name": "Brett Barnhart",
         "role": "Alderperson",
-        "termExpires": "2026"
+        "termExpires": "2028"
       },
       {
         "district": "Ward 4",
@@ -10498,7 +10487,7 @@
     "head": {
       "name": "Sean Johnson",
       "role": "Mayor",
-      "termExpires": "2026"
+      "termExpires": "2028"
     },
     "name": "City of Geneseo",
     "office": {
@@ -10517,7 +10506,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1728872": {
     "county": "Kane",
@@ -13210,7 +13199,7 @@
         "termExpires": "2029"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1736126": {
     "board": [
@@ -14129,7 +14118,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1739857": {
     "board": [
@@ -21144,7 +21133,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1756627": {
     "board": [
@@ -30544,7 +30533,7 @@
         "role": "Clerk"
       }
     ],
-    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1102/THEHANDBOOK"
+    "sourceUrl": "https://www.henrycty.com/DocumentCenter/View/1242/THEHANDBOOK"
   },
   "1783245": {
     "board": [
