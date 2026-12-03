@@ -27,6 +27,14 @@
     "state house district",
     "new mexico house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -144,6 +152,50 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-103.61467,35.47539]},"properties":{"layer":"nm-house","id":"67","name":"State House District 67","bbox":[-104.49378,34.40458,-103.00204,37.00019]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-106.71084,35.19971]},"properties":{"layer":"nm-house","id":"68","name":"State House District 68","bbox":[-106.76306,35.17896,-106.67521,35.21799]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-107.4514,35.01065]},"properties":{"layer":"nm-house","id":"69","name":"State House District 69","bbox":[-108.3765,34.30326,-106.37838,36.21902]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.631,35.49988]},"properties":{"layer":"nm-house","id":"70","name":"State House District 70","bbox":[-106.13993,34.25977,-104.10668,35.87119]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.631,35.49988]},"properties":{"layer":"nm-house","id":"70","name":"State House District 70","bbox":[-106.13993,34.25977,-104.10668,35.87119]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.93034,32.91575]},"properties":{"layer":"city-ward","id":"3501780-1","name":"Alamogordo District 1","bbox":[-105.95243,32.90339,-105.9178,32.93364]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.95959,32.93385]},"properties":{"layer":"city-ward","id":"3501780-2","name":"Alamogordo District 2","bbox":[-105.9892,32.89977,-105.94418,32.94789]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.92514,32.89682]},"properties":{"layer":"city-ward","id":"3501780-3","name":"Alamogordo District 3","bbox":[-105.94438,32.879,-105.91779,32.90683]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.94688,32.90567]},"properties":{"layer":"city-ward","id":"3501780-4","name":"Alamogordo District 4","bbox":[-105.95308,32.89005,-105.93119,32.91518]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.99554,32.84488]},"properties":{"layer":"city-ward","id":"3501780-5","name":"Alamogordo District 5","bbox":[-106.01564,32.81876,-105.94631,32.91568]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.95456,32.86743]},"properties":{"layer":"city-ward","id":"3501780-6","name":"Alamogordo District 6","bbox":[-105.97076,32.84442,-105.92755,32.89039]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.81603,35.15239]},"properties":{"layer":"city-ward","id":"3502000-1","name":"Albuquerque District 1","bbox":[-106.87279,35.07068,-106.66087,35.18096]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.65502,35.10172]},"properties":{"layer":"city-ward","id":"3502000-2","name":"Albuquerque District 2","bbox":[-106.71083,35.02305,-106.60985,35.15206]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.73932,35.04769]},"properties":{"layer":"city-ward","id":"3502000-3","name":"Albuquerque District 3","bbox":[-106.76307,34.99689,-106.65924,35.08906]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.58754,35.15567]},"properties":{"layer":"city-ward","id":"3502000-4","name":"Albuquerque District 4","bbox":[-106.62714,35.13069,-106.52449,35.20537]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.73247,35.18119]},"properties":{"layer":"city-ward","id":"3502000-5","name":"Albuquerque District 5","bbox":[-106.78592,35.13236,-106.64262,35.21795]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.59996,34.97832]},"properties":{"layer":"city-ward","id":"3502000-6","name":"Albuquerque District 6","bbox":[-106.66637,34.94712,-106.53233,35.10121]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.58,35.1091]},"properties":{"layer":"city-ward","id":"3502000-7","name":"Albuquerque District 7","bbox":[-106.63201,35.08313,-106.53235,35.1328]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.5098,35.13423]},"properties":{"layer":"city-ward","id":"3502000-8","name":"Albuquerque District 8","bbox":[-106.55385,35.10804,-106.4737,35.16069]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.50864,35.08497]},"properties":{"layer":"city-ward","id":"3502000-9","name":"Albuquerque District 9","bbox":[-106.53312,35.04265,-106.47118,35.11297]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.25723,32.34791]},"properties":{"layer":"city-ward","id":"3512150-1","name":"Carlsbad District 1","bbox":[-104.28107,32.29829,-104.21188,32.41935]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.27418,32.44371]},"properties":{"layer":"city-ward","id":"3512150-2","name":"Carlsbad District 2","bbox":[-104.28963,32.40732,-104.22838,32.47654]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.2313,32.42932]},"properties":{"layer":"city-ward","id":"3512150-3","name":"Carlsbad District 3","bbox":[-104.25948,32.41437,-104.21851,32.44656]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.21805,32.37353]},"properties":{"layer":"city-ward","id":"3512150-4","name":"Carlsbad District 4","bbox":[-104.25865,32.36161,-104.13435,32.47322]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.1677,34.51841]},"properties":{"layer":"city-ward","id":"3516420-1","name":"Clovis District 1","bbox":[-103.19646,34.40487,-103.13464,34.53218]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.19,34.40713]},"properties":{"layer":"city-ward","id":"3516420-2","name":"Clovis District 2","bbox":[-103.2142,34.37578,-103.12976,34.41936]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.22727,34.41139]},"properties":{"layer":"city-ward","id":"3516420-3","name":"Clovis District 3","bbox":[-103.26257,34.3757,-103.19655,34.42696]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.2023,34.4278]},"properties":{"layer":"city-ward","id":"3516420-4","name":"Clovis District 4","bbox":[-103.23175,34.41926,-103.17848,34.4626]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.13652,32.72743]},"properties":{"layer":"city-ward","id":"3532520-1","name":"Hobbs District 1","bbox":[-103.15039,32.71499,-103.11048,32.74388]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.11376,32.72628]},"properties":{"layer":"city-ward","id":"3532520-2","name":"Hobbs District 2","bbox":[-103.12765,32.71119,-103.09327,32.74022]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.11904,32.70417]},"properties":{"layer":"city-ward","id":"3532520-3","name":"Hobbs District 3","bbox":[-103.13004,32.67839,-103.10165,32.71979]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.13632,32.69461]},"properties":{"layer":"city-ward","id":"3532520-4","name":"Hobbs District 4","bbox":[-103.21357,32.66758,-103.12755,32.71119]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.21094,32.76945]},"properties":{"layer":"city-ward","id":"3532520-5","name":"Hobbs District 5","bbox":[-103.23067,32.72952,-103.13632,32.7875]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-103.15902,32.71376]},"properties":{"layer":"city-ward","id":"3532520-6","name":"Hobbs District 6","bbox":[-103.21357,32.69659,-103.12762,32.74059]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.80427,35.20317]},"properties":{"layer":"city-ward","id":"3563460-1","name":"Rio Rancho District 1","bbox":[-106.86611,35.17984,-106.69632,35.28439]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.71114,35.29969]},"properties":{"layer":"city-ward","id":"3563460-2","name":"Rio Rancho District 2","bbox":[-106.74794,35.26777,-106.6571,35.33675]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.6467,35.33233]},"properties":{"layer":"city-ward","id":"3563460-3","name":"Rio Rancho District 3","bbox":[-106.7608,35.27731,-106.5664,35.39322]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.68493,35.25358]},"properties":{"layer":"city-ward","id":"3563460-4","name":"Rio Rancho District 4","bbox":[-106.69695,35.24119,-106.63144,35.27436]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.684,35.22978]},"properties":{"layer":"city-ward","id":"3563460-5","name":"Rio Rancho District 5","bbox":[-106.69696,35.2114,-106.63423,35.2497]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.61994,35.2842]},"properties":{"layer":"city-ward","id":"3563460-6","name":"Rio Rancho District 6","bbox":[-106.68345,35.25682,-106.56725,35.30716]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.52083,33.39772]},"properties":{"layer":"city-ward","id":"3564930-1","name":"Roswell Ward 1","bbox":[-104.54114,33.37958,-104.49789,33.41237]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.51338,33.42291]},"properties":{"layer":"city-ward","id":"3564930-2","name":"Roswell Ward 2","bbox":[-104.53674,33.4086,-104.47807,33.45978]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.55028,33.40475]},"properties":{"layer":"city-ward","id":"3564930-3","name":"Roswell Ward 3","bbox":[-104.58687,33.38679,-104.5228,33.43815]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.53783,33.37228]},"properties":{"layer":"city-ward","id":"3564930-4","name":"Roswell Ward 4","bbox":[-104.56534,33.3506,-104.52271,33.39062]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-104.52308,33.30433]},"properties":{"layer":"city-ward","id":"3564930-5","name":"Roswell Ward 5","bbox":[-104.57259,33.28043,-104.49684,33.38687]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.96117,35.7023]},"properties":{"layer":"city-ward","id":"3570500-1","name":"Santa Fe District 1","bbox":[-106.03405,35.65262,-105.895,35.75461]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-105.94614,35.65766]},"properties":{"layer":"city-ward","id":"3570500-2","name":"Santa Fe District 2","bbox":[-105.9917,35.62246,-105.89422,35.68628]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.05595,35.62004]},"properties":{"layer":"city-ward","id":"3570500-3","name":"Santa Fe District 3","bbox":[-106.1122,35.58805,-106.0242,35.66218]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-106.01111,35.63466]},"properties":{"layer":"city-ward","id":"3570500-4","name":"Santa Fe District 4","bbox":[-106.03668,35.59963,-105.97035,35.66266]}}
  ]
 }

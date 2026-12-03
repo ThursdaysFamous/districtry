@@ -28,6 +28,14 @@
     "state house district",
     "washington house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -138,6 +146,45 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-122.31167,47.70029]},"properties":{"layer":"wa-house","id":"46","name":"State House District 46","bbox":[-122.35147,47.65876,-122.22968,47.73414]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-122.14564,47.3729]},"properties":{"layer":"wa-house","id":"47","name":"State House District 47","bbox":[-122.27119,47.29937,-122.04587,47.44011]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-122.16429,47.64467]},"properties":{"layer":"wa-house","id":"48","name":"State House District 48","bbox":[-122.26365,47.59682,-122.07898,47.69691]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.60852,45.64495]},"properties":{"layer":"wa-house","id":"49","name":"State House District 49","bbox":[-122.77451,45.59718,-122.50592,45.75038]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.60852,45.64495]},"properties":{"layer":"wa-house","id":"49","name":"State House District 49","bbox":[-122.77451,45.59718,-122.50592,45.75038]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.6376,47.58802]},"properties":{"layer":"city-ward","id":"5307695-1","name":"Bremerton District 1","bbox":[-122.65937,47.57957,-122.62947,47.60302]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.62316,47.5823]},"properties":{"layer":"city-ward","id":"5307695-2","name":"Bremerton District 2","bbox":[-122.63734,47.57427,-122.61345,47.60687]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.61761,47.56635]},"properties":{"layer":"city-ward","id":"5307695-3","name":"Bremerton District 3","bbox":[-122.63295,47.55356,-122.59654,47.58391]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.63438,47.55842]},"properties":{"layer":"city-ward","id":"5307695-4","name":"Bremerton District 4","bbox":[-122.64968,47.54899,-122.61987,47.58372]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.65333,47.56287]},"properties":{"layer":"city-ward","id":"5307695-5","name":"Bremerton District 5","bbox":[-122.66614,47.54778,-122.63923,47.57103]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.67392,47.5705]},"properties":{"layer":"city-ward","id":"5307695-6","name":"Bremerton District 6","bbox":[-122.68862,47.54905,-122.64627,47.59768]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.76036,47.54445]},"properties":{"layer":"city-ward","id":"5307695-7","name":"Bremerton District 7","bbox":[-122.80543,47.46162,-122.67069,47.59678]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.19358,47.99903]},"properties":{"layer":"city-ward","id":"5322640-1","name":"Everett District 1","bbox":[-122.23123,47.91035,-121.79397,48.03564]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.19683,47.93566]},"properties":{"layer":"city-ward","id":"5322640-2","name":"Everett District 2","bbox":[-122.23075,47.91959,-122.17088,47.98354]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.23757,47.94318]},"properties":{"layer":"city-ward","id":"5322640-3","name":"Everett District 3","bbox":[-122.29325,47.92192,-122.21447,47.97049]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.25151,47.91162]},"properties":{"layer":"city-ward","id":"5322640-4","name":"Everett District 4","bbox":[-122.28231,47.88885,-122.22808,47.92425]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.21704,47.90525]},"properties":{"layer":"city-ward","id":"5322640-5","name":"Everett District 5","bbox":[-122.23585,47.87832,-122.18948,47.93626]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.08726,46.24293]},"properties":{"layer":"city-ward","id":"5353545-1","name":"Pasco District 1","bbox":[-119.15007,46.23217,-119.06245,46.25324]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.04879,46.21497]},"properties":{"layer":"city-ward","id":"5353545-2","name":"Pasco District 2","bbox":[-119.1909,46.19274,-119.02322,46.25064]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.09219,46.26687]},"properties":{"layer":"city-ward","id":"5353545-3","name":"Pasco District 3","bbox":[-119.18349,46.24087,-119.04456,46.30741]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.2055,46.29184]},"properties":{"layer":"city-ward","id":"5353545-4","name":"Pasco District 4","bbox":[-119.24178,46.26399,-119.15821,46.309]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.21345,46.26212]},"properties":{"layer":"city-ward","id":"5353545-5","name":"Pasco District 5","bbox":[-119.26639,46.23332,-119.15388,46.28584]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-119.10273,46.23585]},"properties":{"layer":"city-ward","id":"5353545-6","name":"Pasco District 6","bbox":[-119.149,46.22644,-119.06034,46.24332]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.18143,46.74913]},"properties":{"layer":"city-ward","id":"5356625-1","name":"Pullman Ward 1","bbox":[-117.22204,46.70454,-117.16832,46.76211]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.16225,46.7449]},"properties":{"layer":"city-ward","id":"5356625-2","name":"Pullman Ward 2","bbox":[-117.18567,46.73181,-117.13827,46.75338]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.1722,46.7217]},"properties":{"layer":"city-ward","id":"5356625-3","name":"Pullman Ward 3","bbox":[-117.18582,46.70822,-117.09289,46.75028]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.30277,47.20071]},"properties":{"layer":"city-ward","id":"5356695-1","name":"Puyallup District 1","bbox":[-122.33789,47.18435,-122.24727,47.2206]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.31229,47.17271]},"properties":{"layer":"city-ward","id":"5356695-2","name":"Puyallup District 2","bbox":[-122.33632,47.15861,-122.25276,47.19135]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.28732,47.16003]},"properties":{"layer":"city-ward","id":"5356695-3","name":"Puyallup District 3","bbox":[-122.31518,47.14731,-122.23481,47.18577]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.35835,47.55416]},"properties":{"layer":"city-ward","id":"5363000-1","name":"Seattle District 1","bbox":[-122.42543,47.49321,-122.29127,47.60432]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.27626,47.5536]},"properties":{"layer":"city-ward","id":"5363000-2","name":"Seattle District 2","bbox":[-122.32905,47.49551,-122.21982,47.60806]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.29115,47.61942]},"properties":{"layer":"city-ward","id":"5363000-3","name":"Seattle District 3","bbox":[-122.33844,47.5845,-122.25691,47.65303]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.29247,47.6717]},"properties":{"layer":"city-ward","id":"5363000-4","name":"Seattle District 4","bbox":[-122.34723,47.63952,-122.22968,47.69757]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.33541,47.71232]},"properties":{"layer":"city-ward","id":"5363000-5","name":"Seattle District 5","bbox":[-122.39283,47.68852,-122.24342,47.7343]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.3936,47.67501]},"properties":{"layer":"city-ward","id":"5363000-6","name":"Seattle District 6","bbox":[-122.44123,47.63244,-122.32065,47.70629]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.35495,47.6308]},"properties":{"layer":"city-ward","id":"5363000-7","name":"Seattle District 7","bbox":[-122.41047,47.60213,-122.32441,47.65935]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.38341,47.68975]},"properties":{"layer":"city-ward","id":"5367000-1","name":"Spokane District 1","bbox":[-117.44409,47.64975,-117.30395,47.75124]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.37511,47.63399]},"properties":{"layer":"city-ward","id":"5367000-2","name":"Spokane District 2","bbox":[-117.60405,47.58678,-117.33763,47.68188]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.45298,47.70793]},"properties":{"layer":"city-ward","id":"5367000-3","name":"Spokane District 3","bbox":[-117.52069,47.64888,-117.41116,47.75879]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.52082,47.27463]},"properties":{"layer":"city-ward","id":"5370000-1","name":"Tacoma District 1","bbox":[-122.56715,47.23534,-122.46183,47.33607]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.41002,47.27388]},"properties":{"layer":"city-ward","id":"5370000-2","name":"Tacoma District 2","bbox":[-122.48412,47.23161,-122.34838,47.31567]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.48379,47.23395]},"properties":{"layer":"city-ward","id":"5370000-3","name":"Tacoma District 3","bbox":[-122.5139,47.20621,-122.44012,47.25793]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.41193,47.22142]},"properties":{"layer":"city-ward","id":"5370000-4","name":"Tacoma District 4","bbox":[-122.46352,47.18957,-122.39427,47.24121]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.44308,47.1882]},"properties":{"layer":"city-ward","id":"5370000-5","name":"Tacoma District 5","bbox":[-122.52151,47.16682,-122.41977,47.2066]}}
  ]
 }

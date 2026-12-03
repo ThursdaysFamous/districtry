@@ -28,6 +28,14 @@
     "state house district",
     "arizona house district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -99,6 +107,44 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-112.19521,33.62597]},"properties":{"layer":"az-house","id":"27","name":"State House District 27","bbox":[-112.29427,33.53645,-112.09961,33.7011]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-112.24289,33.79318]},"properties":{"layer":"az-house","id":"28","name":"State House District 28","bbox":[-112.44712,33.5655,-112.11456,34.04817]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-112.55331,33.84235]},"properties":{"layer":"az-house","id":"29","name":"State House District 29","bbox":[-112.68549,33.46427,-112.28744,33.98519]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-113.93375,34.98179]},"properties":{"layer":"az-house","id":"30","name":"State House District 30","bbox":[-114.75468,33.02538,-112.59652,37.00053]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-113.93375,34.98179]},"properties":{"layer":"az-house","id":"30","name":"State House District 30","bbox":[-114.75468,33.02538,-112.59652,37.00053]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.73567,33.4183]},"properties":{"layer":"city-ward","id":"0407940-1","name":"Buckeye District 1","bbox":[-112.75552,33.36433,-112.55622,33.45636]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.55737,33.19077]},"properties":{"layer":"city-ward","id":"0407940-2","name":"Buckeye District 2","bbox":[-112.76373,33.13091,-112.45828,33.44639]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.56913,33.4272]},"properties":{"layer":"city-ward","id":"0407940-3","name":"Buckeye District 3","bbox":[-112.62615,33.40637,-112.53031,33.44515]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.77056,33.6728]},"properties":{"layer":"city-ward","id":"0407940-4","name":"Buckeye District 4","bbox":[-112.85911,33.42686,-112.53887,33.81121]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.50976,33.44755]},"properties":{"layer":"city-ward","id":"0407940-5","name":"Buckeye District 5","bbox":[-112.55648,33.43561,-112.46149,33.46469]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.51426,33.50097]},"properties":{"layer":"city-ward","id":"0407940-6","name":"Buckeye District 6","bbox":[-112.62032,33.45054,-112.46149,33.55187]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.18622,33.56752]},"properties":{"layer":"city-ward","id":"0427820-Barrel","name":"Glendale Barrel District","bbox":[-112.21165,33.5457,-112.16884,33.59638]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.16104,33.54781]},"properties":{"layer":"city-ward","id":"0427820-Cactus","name":"Glendale Cactus District","bbox":[-112.18636,33.50934,-112.15155,33.58192]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.19115,33.67607]},"properties":{"layer":"city-ward","id":"0427820-Cholla","name":"Glendale Cholla District","bbox":[-112.24006,33.63793,-112.16896,33.69792]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.2006,33.53584]},"properties":{"layer":"city-ward","id":"0427820-Ocotillo","name":"Glendale Ocotillo District","bbox":[-112.22133,33.50926,-112.16859,33.55279]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.18571,33.62153]},"properties":{"layer":"city-ward","id":"0427820-Sahuaro","name":"Glendale Sahuaro District","bbox":[-112.23124,33.58192,-112.15174,33.65434]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.24022,33.52411]},"properties":{"layer":"city-ward","id":"0427820-Yucca","name":"Glendale Yucca District","bbox":[-112.46155,33.50778,-112.2031,33.58066]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.77754,33.44425]},"properties":{"layer":"city-ward","id":"0446000-1","name":"Mesa District 1","bbox":[-111.83989,33.40812,-111.73566,33.48468]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.73512,33.40561]},"properties":{"layer":"city-ward","id":"0446000-2","name":"Mesa District 2","bbox":[-111.77983,33.37906,-111.6674,33.45186]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.86637,33.37506]},"properties":{"layer":"city-ward","id":"0446000-3","name":"Mesa District 3","bbox":[-111.89398,33.35686,-111.83977,33.45507]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.81948,33.40062]},"properties":{"layer":"city-ward","id":"0446000-4","name":"Mesa District 4","bbox":[-111.8567,33.37865,-111.77121,33.43557]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.69824,33.47103]},"properties":{"layer":"city-ward","id":"0446000-5","name":"Mesa District 5","bbox":[-111.73603,33.37877,-111.58084,33.5123]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.61442,33.34854]},"properties":{"layer":"city-ward","id":"0446000-6","name":"Mesa District 6","bbox":[-111.70647,33.27738,-111.58331,33.39398]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.2924,33.85757]},"properties":{"layer":"city-ward","id":"0454050-1","name":"Peoria District 1","bbox":[-112.44706,33.70399,-112.21746,33.95714]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.24917,33.66666]},"properties":{"layer":"city-ward","id":"0454050-2","name":"Peoria District 2","bbox":[-112.2899,33.63812,-112.22243,33.69622]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.24539,33.60734]},"properties":{"layer":"city-ward","id":"0454050-3","name":"Peoria District 3","bbox":[-112.26386,33.58852,-112.21379,33.65262]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.21919,33.71827]},"properties":{"layer":"city-ward","id":"0454050-4","name":"Peoria District 4","bbox":[-112.30301,33.65248,-112.20288,33.77223]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.22563,33.56771]},"properties":{"layer":"city-ward","id":"0454050-5","name":"Peoria District 5","bbox":[-112.26662,33.55149,-112.2027,33.61945]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.25793,33.57778]},"properties":{"layer":"city-ward","id":"0454050-6","name":"Peoria District 6","bbox":[-112.30692,33.55074,-112.22893,33.59567]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.17443,33.7889]},"properties":{"layer":"city-ward","id":"0455000-1","name":"Phoenix District 1","bbox":[-112.25268,33.5531,-112.0648,33.91834]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.98061,33.67451]},"properties":{"layer":"city-ward","id":"0455000-2","name":"Phoenix District 2","bbox":[-112.13881,33.57492,-111.92552,33.82768]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.07446,33.6063]},"properties":{"layer":"city-ward","id":"0455000-3","name":"Phoenix District 3","bbox":[-112.11734,33.55283,-111.96057,33.66927]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.09222,33.49127]},"properties":{"layer":"city-ward","id":"0455000-4","name":"Phoenix District 4","bbox":[-112.19173,33.45108,-112.01292,33.53864]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.25073,33.48698]},"properties":{"layer":"city-ward","id":"0455000-5","name":"Phoenix District 5","bbox":[-112.32402,33.46489,-112.09957,33.56043]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.01237,33.32928]},"properties":{"layer":"city-ward","id":"0455000-6","name":"Phoenix District 6","bbox":[-112.15173,33.29045,-111.93912,33.56415]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.13854,33.42875]},"properties":{"layer":"city-ward","id":"0455000-7","name":"Phoenix District 7","bbox":[-112.28958,33.34534,-112.06457,33.49481]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.02165,33.42246]},"properties":{"layer":"city-ward","id":"0455000-8","name":"Phoenix District 8","bbox":[-112.18631,33.31938,-111.97816,33.48787]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.55072,33.69235]},"properties":{"layer":"city-ward","id":"0471510-1","name":"Surprise District 1","bbox":[-112.60824,33.62411,-112.35139,33.82573]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.40767,33.6586]},"properties":{"layer":"city-ward","id":"0471510-2","name":"Surprise District 2","bbox":[-112.45541,33.62424,-112.36997,33.68587]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.41255,33.59951]},"properties":{"layer":"city-ward","id":"0471510-3","name":"Surprise District 3","bbox":[-112.47001,33.58047,-112.39369,33.62424]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.35027,33.62756]},"properties":{"layer":"city-ward","id":"0471510-4","name":"Surprise District 4","bbox":[-112.3768,33.60906,-112.29852,33.66771]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.38545,33.63386]},"properties":{"layer":"city-ward","id":"0471510-5","name":"Surprise District 5","bbox":[-112.41813,33.60918,-112.35919,33.65302]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.37917,33.59495]},"properties":{"layer":"city-ward","id":"0471510-6","name":"Surprise District 6","bbox":[-112.3939,33.58008,-112.34196,33.6241]}}
  ]
 }

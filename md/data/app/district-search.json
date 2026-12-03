@@ -30,6 +30,14 @@
     "state house district",
     "delegate district"
    ]
+  },
+  "city-ward": {
+   "name": "City Council District",
+   "label": "City Council District",
+   "phrases": [
+    "city council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -158,6 +166,43 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-76.5539,39.32375]},"properties":{"layer":"md-house","id":"45","name":"House of Delegates District 45","bbox":[-76.61779,39.29397,-76.52945,39.37221]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-76.57136,39.25331]},"properties":{"layer":"md-house","id":"46","name":"House of Delegates District 46","bbox":[-76.65986,39.19721,-76.52946,39.30255]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-76.91879,38.92233]},"properties":{"layer":"md-house","id":"47A","name":"House of Delegates District 47A","bbox":[-77.00244,38.89964,-76.8585,38.97946]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.96368,39.01382]},"properties":{"layer":"md-house","id":"47B","name":"House of Delegates District 47B","bbox":[-76.9911,38.96272,-76.9482,39.03159]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.96368,39.01382]},"properties":{"layer":"md-house","id":"47B","name":"House of Delegates District 47B","bbox":[-76.9911,38.96272,-76.9482,39.03159]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.49084,38.9775]},"properties":{"layer":"city-ward","id":"2401600-1","name":"Annapolis Ward 1","bbox":[-76.51648,38.96958,-76.47168,38.98916]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.50621,38.98669]},"properties":{"layer":"city-ward","id":"2401600-2","name":"Annapolis Ward 2","bbox":[-76.52639,38.97662,-76.48302,39.00292]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.52819,38.979]},"properties":{"layer":"city-ward","id":"2401600-3","name":"Annapolis Ward 3","bbox":[-76.53958,38.96764,-76.5118,38.98866]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.51859,38.96495]},"properties":{"layer":"city-ward","id":"2401600-4","name":"Annapolis Ward 4","bbox":[-76.53714,38.95402,-76.50783,38.97594]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.50778,38.94831]},"properties":{"layer":"city-ward","id":"2401600-5","name":"Annapolis Ward 5","bbox":[-76.51371,38.9425,-76.49901,38.97018]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.50133,38.95635]},"properties":{"layer":"city-ward","id":"2401600-6","name":"Annapolis Ward 6","bbox":[-76.51109,38.9501,-76.49232,38.97177]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.48671,38.95172]},"properties":{"layer":"city-ward","id":"2401600-7","name":"Annapolis Ward 7","bbox":[-76.50372,38.94533,-76.47219,38.96859]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.48659,38.96712]},"properties":{"layer":"city-ward","id":"2401600-8","name":"Annapolis Ward 8","bbox":[-76.49955,38.95518,-76.47119,38.97922]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.54453,39.27275]},"properties":{"layer":"city-ward","id":"2404000-1","name":"Baltimore District 1","bbox":[-76.59536,39.23924,-76.52946,39.29993]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.59344,39.23242]},"properties":{"layer":"city-ward","id":"2404000-10","name":"Baltimore District 10","bbox":[-76.66923,39.1972,-76.532,39.28627]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.6229,39.29392]},"properties":{"layer":"city-ward","id":"2404000-11","name":"Baltimore District 11","bbox":[-76.63448,39.25601,-76.57754,39.31004]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.60348,39.30718]},"properties":{"layer":"city-ward","id":"2404000-12","name":"Baltimore District 12","bbox":[-76.6281,39.27859,-76.57459,39.32803]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.5672,39.31144]},"properties":{"layer":"city-ward","id":"2404000-13","name":"Baltimore District 13","bbox":[-76.59441,39.28559,-76.54893,39.32641]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.59624,39.32934]},"properties":{"layer":"city-ward","id":"2404000-14","name":"Baltimore District 14","bbox":[-76.63954,39.31669,-76.57477,39.34535]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.5438,39.3294]},"properties":{"layer":"city-ward","id":"2404000-2","name":"Baltimore District 2","bbox":[-76.56754,39.28717,-76.52913,39.37221]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.56031,39.35929]},"properties":{"layer":"city-ward","id":"2404000-3","name":"Baltimore District 3","bbox":[-76.60021,39.32162,-76.53529,39.37221]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.60894,39.35709]},"properties":{"layer":"city-ward","id":"2404000-4","name":"Baltimore District 4","bbox":[-76.62623,39.33405,-76.57167,39.37221]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.69655,39.35734]},"properties":{"layer":"city-ward","id":"2404000-5","name":"Baltimore District 5","bbox":[-76.71152,39.33186,-76.62498,39.37221]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.64628,39.35037]},"properties":{"layer":"city-ward","id":"2404000-6","name":"Baltimore District 6","bbox":[-76.69709,39.31268,-76.62213,39.36244]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.64555,39.3174]},"properties":{"layer":"city-ward","id":"2404000-7","name":"Baltimore District 7","bbox":[-76.69029,39.30231,-76.6138,39.3411]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.69003,39.28816]},"properties":{"layer":"city-ward","id":"2404000-8","name":"Baltimore District 8","bbox":[-76.71149,39.2682,-76.67157,39.3364]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.65807,39.29056]},"properties":{"layer":"city-ward","id":"2404000-9","name":"Baltimore District 9","bbox":[-76.68862,39.25885,-76.62786,39.30721]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.74061,38.99766]},"properties":{"layer":"city-ward","id":"2408775-1","name":"Bowie District 1","bbox":[-76.79987,38.97903,-76.71596,39.01409]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73699,38.96616]},"properties":{"layer":"city-ward","id":"2408775-2","name":"Bowie District 2","bbox":[-76.77871,38.9531,-76.69419,38.98606]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73961,38.94289]},"properties":{"layer":"city-ward","id":"2408775-3","name":"Bowie District 3","bbox":[-76.77295,38.91899,-76.69153,38.96991]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.73243,38.91368]},"properties":{"layer":"city-ward","id":"2408775-4","name":"Bowie District 4","bbox":[-76.75886,38.8865,-76.71645,38.94068]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.91834,39.01301]},"properties":{"layer":"city-ward","id":"2418750-1","name":"College Park District 1","bbox":[-76.93284,39.00146,-76.90898,39.02487]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.92863,38.99132]},"properties":{"layer":"city-ward","id":"2418750-2","name":"College Park District 2","bbox":[-76.94875,38.98085,-76.91641,39.00678]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.93188,38.97756]},"properties":{"layer":"city-ward","id":"2418750-3","name":"College Park District 3","bbox":[-76.94997,38.97067,-76.90962,38.99139]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.95449,38.9986]},"properties":{"layer":"city-ward","id":"2418750-4","name":"College Park District 4","bbox":[-76.96591,38.98454,-76.92659,39.0191]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.83753,39.09003]},"properties":{"layer":"city-ward","id":"2445900-1","name":"Laurel Ward 1","bbox":[-76.89002,39.08295,-76.8272,39.11449]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.86887,39.08958]},"properties":{"layer":"city-ward","id":"2445900-2","name":"Laurel Ward 2","bbox":[-76.89356,39.07633,-76.8509,39.10244]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.58583,38.40051]},"properties":{"layer":"city-ward","id":"2469925-1","name":"Salisbury District 1","bbox":[-75.64292,38.35494,-75.5444,38.42711]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.58373,38.37855]},"properties":{"layer":"city-ward","id":"2469925-2","name":"Salisbury District 2","bbox":[-75.58959,38.3537,-75.50225,38.38956]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.61132,38.3543]},"properties":{"layer":"city-ward","id":"2469925-3","name":"Salisbury District 3","bbox":[-75.64063,38.32695,-75.58893,38.36451]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.59337,38.36127]},"properties":{"layer":"city-ward","id":"2469925-4","name":"Salisbury District 4","bbox":[-75.60568,38.34992,-75.57945,38.38404]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.5777,38.34156]},"properties":{"layer":"city-ward","id":"2469925-5","name":"Salisbury District 5","bbox":[-75.59987,38.33025,-75.55671,38.36336]}}
  ]
 }
