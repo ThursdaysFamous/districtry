@@ -57,7 +57,7 @@ robots.txt with HTTP 403, which RFC 9309 reads as no policy):
     elected by the whole county.
 None names a licence or a condition on copying.
 
-THE CENSUS CHECK, on every build. A county's commission districts are redrawn
+THE CENSUS CHECK, on every build (census_check in scripts/city_ward_maps.py). A county's commission districts are redrawn
 after each census to hold nearly equal numbers of people, so a map that is
 current holds nearly equal numbers of the 2020 census's people, and a map
 from before 2021 does not. Every populated 2020 census block
@@ -98,7 +98,6 @@ drawn from, to within 4 metres. Each county's districts are measured against
 the Census Bureau's outline of the county in data/app/state-counties.json.
 """
 
-import json
 import os
 import sys
 
@@ -109,7 +108,6 @@ sys.path.insert(0, HERE)
 import city_ward_maps as cwm  # noqa: E402
 import build_al_county_commissioners as commissioners  # noqa: E402
 
-APP = os.path.join(HERE, "..", "data", "app")
 AGO = "https://services%s.arcgis.com/%s/arcgis/rest/services/%s"
 # the most a county's largest and smallest districts may differ, as a share of
 # the even share of its 2020 census population (THE CENSUS CHECK above)
@@ -152,64 +150,6 @@ SOURCES = (
 DRAWN = {s.geoid for s in SOURCES}
 
 
-def county_outlines(spec):
-    """The Census Bureau's outline of each drawn county, from the County
-    layer's own file, so the test needs no fetch."""
-    from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
-    with open(os.path.join(APP, "state-counties.json"), encoding="utf-8") as fh:
-        feats = json.load(fh)["features"]
-    out = {}
-    for f in feats:
-        p = f["properties"]
-        if p["GEOID"] in DRAWN:
-            if p["NAME"] != spec.cities[p["GEOID"]]["name"]:
-                cwm.fail(spec, "the county file names %s %r and the seats file %r"
-                         % (p["GEOID"], p["NAME"], spec.cities[p["GEOID"]]["name"]))
-            out[p["GEOID"]] = shape(f["geometry"]).buffer(0)
-    missing = sorted(DRAWN - set(out))
-    if missing:
-        cwm.fail(spec, "the county file has no outline for %s" % ", ".join(missing))
-    return out
-
-
-def census_check(spec, feats):
-    """THE CENSUS CHECK: each county's 2020 census people, district by district."""
-    from shapely.geometry import Point, shape  # noqa: PLC0415  (build-time only)
-    from shapely.prepared import prep  # noqa: PLC0415
-    problems = []
-    for geoid in sorted(DRAWN):
-        mine = [f for f in feats if f["properties"]["geoid"] == geoid]
-        shapes = [(f["properties"]["label"], prep(shape(f["geometry"]).buffer(0)))
-                  for f in mine]
-        with open(os.path.join(APP, "population", geoid + ".json"), encoding="utf-8") as fh:
-            pop = json.load(fh)
-        people = {label: 0 for label, _ in shapes}
-        nowhere = twice = 0
-        for x, y, n in pop["points"]:
-            pt = Point(x, y)
-            hits = [label for label, g in shapes if g.covers(pt)]
-            if not hits:
-                nowhere += n
-            else:
-                twice += n if len(hits) > 1 else 0
-                people[hits[0]] += n
-        even = float(pop["population"]) / len(shapes)
-        spread = 100.0 * (max(people.values()) - min(people.values())) / even
-        name = spec.cities[geoid]["name"]
-        print("  %-20s 2020 census people per district differ by %.2f%% (%s)"
-              % (name, spread, ", ".join("%s %d" % (k, people[k]) for k in sorted(people))))
-        if spread > MAX_RANGE:
-            problems.append("%s's districts hold from %d to %d of the 2020 census's people, "
-                            "%.2f%% of the even share apart, and the builder allows %.1f%%: "
-                            "is this the map in force?" % (name, min(people.values()),
-                                                           max(people.values()), spread,
-                                                           MAX_RANGE))
-        if nowhere or twice:
-            problems.append("%s: %d of the 2020 census's people are in no district and %d in "
-                            "two" % (name, nowhere, twice))
-    return problems
-
-
 def undrawn():
     """Every county with a seat its district's voters elect that no source here draws."""
     return {g: why for g, why in commissioners.undrawn(drawn=DRAWN).items()}
@@ -223,11 +163,11 @@ SPEC = cwm.Spec(
     out_file="al-commission-districts.json",
     sources=SOURCES,
     undrawn=undrawn(),
-    outlines=county_outlines,
+    outlines=cwm.county_outlines,
     outlines_from="al/data/app/state-counties.json (the Census Bureau's county outlines)",
     nouns=("county", "counties"),
     card_noun="county commission district card",
-    extra_check=census_check,
+    extra_check=cwm.census_check(MAX_RANGE),
     # Each the point of District 1 furthest inside its largest part, 3.7 km or
     # more from every district line; the district given is the one the
     # county's own layer answered when asked about the point on 2026-12-03.

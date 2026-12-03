@@ -452,6 +452,82 @@ def clip_to_places(spec, feats, places):
             f["geometry"] = json.loads(json.dumps(mapping(unary_union(polys))))
 
 
+def county_outlines(spec):
+    """For a county commission district layer (`outlines=county_outlines`): the
+    Census Bureau's outline of each drawn county, from the instance's own
+    data/app/state-counties.json (its County layer's file), so the test needs no
+    fetch. The county file's NAME must be the seats file's name."""
+    from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
+    drawn = {s.geoid for s in spec.sources.values()}
+    with open(os.path.join(REPO_ROOT, spec.tag, "data", "app", "state-counties.json"),
+              encoding="utf-8") as fh:
+        feats = json.load(fh)["features"]
+    out = {}
+    for f in feats:
+        p = f["properties"]
+        if p["GEOID"] in drawn:
+            if p["NAME"] != spec.cities[p["GEOID"]]["name"]:
+                fail(spec, "the county file names %s %r and the seats file %r"
+                     % (p["GEOID"], p["NAME"], spec.cities[p["GEOID"]]["name"]))
+            out[p["GEOID"]] = shape(f["geometry"]).buffer(0)
+    missing = sorted(drawn - set(out))
+    if missing:
+        fail(spec, "the county file has no outline for %s" % ", ".join(missing))
+    return out
+
+
+def census_check(max_range, nowhere_max=None):
+    """For a county commission district layer (`extra_check=census_check(...)`):
+    a county's districts are redrawn after each census to hold nearly equal
+    numbers of people, so a map in force holds nearly equal numbers of the 2020
+    census's people and a map from before 2021 does not. Every populated 2020
+    census block (<tag>/data/app/population/<geoid>.json, one point per block) is
+    placed in the district holding it; a county fails when its largest and
+    smallest districts differ by more than `max_range` percent of the even
+    share, or when anyone is in two districts, or in none beyond `nowhere_max`
+    ({geoid: people}, each a measured count at the county's edge)."""
+    nowhere_max = nowhere_max or {}
+
+    def check(spec, feats):
+        from shapely.geometry import Point, shape  # noqa: PLC0415  (build-time only)
+        from shapely.prepared import prep  # noqa: PLC0415
+        problems = []
+        for geoid in sorted({s.geoid for s in spec.sources.values()}):
+            shapes = [(f["properties"]["label"], prep(shape(f["geometry"]).buffer(0)))
+                      for f in feats if f["properties"]["geoid"] == geoid]
+            with open(os.path.join(REPO_ROOT, spec.tag, "data", "app", "population",
+                                   geoid + ".json"), encoding="utf-8") as fh:
+                pop = json.load(fh)
+            people = {label: 0 for label, _ in shapes}
+            nowhere = twice = 0
+            for x, y, n in pop["points"]:
+                pt = Point(x, y)
+                hits = [label for label, g in shapes if g.covers(pt)]
+                if not hits:
+                    nowhere += n
+                else:
+                    twice += n if len(hits) > 1 else 0
+                    people[hits[0]] += n
+            even = float(pop["population"]) / len(shapes)
+            spread = 100.0 * (max(people.values()) - min(people.values())) / even
+            name = spec.cities[geoid]["name"]
+            print("  %-20s 2020 census people per district differ by %.2f%% (%s); %d in no "
+                  "district" % (name, spread, ", ".join("%s %d" % (k, people[k])
+                                                          for k in sorted(people)), nowhere))
+            if spread > max_range:
+                problems.append("%s's districts hold from %d to %d of the 2020 census's "
+                                "people, %.2f%% of the even share apart, and the builder "
+                                "allows %.1f%%: is this the map in force?"
+                                % (name, min(people.values()), max(people.values()), spread,
+                                   max_range))
+            if twice or nowhere != nowhere_max.get(geoid, 0):
+                problems.append("%s: %d of the 2020 census's people are in no district (the "
+                                "builder records %d) and %d in two"
+                                % (name, nowhere, nowhere_max.get(geoid, 0), twice))
+        return problems
+    return check
+
+
 def fetch_places(spec):
     from shapely.geometry import shape  # noqa: PLC0415  (build-time only)
 

@@ -2161,9 +2161,10 @@ jobs:
       # county's or borough's own pages. Offline: every county or borough the
       # layer draws, and every name a page read by hand holds in its kept
       # excerpt. Alabama also draws the commission districts of six counties
-      # that elect by district; offline, the districts against their build
-      # record and the seats the names file lists, and the card's wording.
-      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL commission districts and Alaska's borough officials match their records
+      # that elect by district, and Colorado of the three that do; offline,
+      # the districts against their build record and the seats the names file
+      # lists, and the card's wording.
+      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL and CO commission districts and Alaska's borough officials match their records
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2176,6 +2177,7 @@ jobs:
           python3 co/scripts/build_co_county_commissioners.py --check
           python3 al/scripts/build_al_county_commissioners.py --check
           python3 al/scripts/build_al_commission_districts.py --check
+          python3 co/scripts/build_co_commission_districts.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

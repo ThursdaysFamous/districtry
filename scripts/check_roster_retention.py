@@ -325,7 +325,39 @@ ACCEPTED_DROPS = {
         50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
             "County Commission District layer (al/scripts/build_al_commission_districts.py); "
             "50 counties still carry the flag"),
+    # Colorado county commissioners, 2026-12-03: `byUnknown` marks a seat whose
+    # county's page does not say who elects it. The Secretary of State's audit
+    # files of the 3 November 2026 general measured that El Paso's and
+    # Arapahoe's district seats and Weld's three are elected by their own
+    # districts' voters (co/scripts/build_co_county_commissioners.py, EL PASO,
+    # ARAPAHOE AND WELD ELECT BY DISTRICT), so those seats say `byWard` instead.
+    "co/data/app/co-county-commissioners.json:08041:byUnknown":
+        "2026-12-03 -- El Paso's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08005:byUnknown":
+        "2026-12-03 -- Arapahoe's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08123:byUnknown":
+        "2026-12-03 -- Weld's three district seats are measured as elected by "
+        "district (the Secretary of State's 2026 audit files)",
 }
+
+# The same flag left the 33 counties whose page does not say how their
+# commissioners are elected and whose 2026 commissioner race the same audit
+# files show on every ballot card the county's race for sheriff was on, so
+# their seats say the whole county elects them (San Juan, with no 2026 race,
+# keeps it).
+ACCEPTED_DROPS.update({
+    "co/data/app/co-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-03 -- measured as elected by the whole county (the Secretary of "
+        "State's 2026 audit files)"
+    for geoid in (
+        "08001", "08003", "08009", "08011", "08017", "08019", "08021",
+        "08023", "08025", "08027", "08035", "08039", "08043", "08045",
+        "08051", "08055", "08057", "08061", "08073", "08075", "08079",
+        "08089", "08091", "08099", "08101", "08103", "08105", "08107",
+        "08109", "08115", "08117", "08121", "08125")
+})
 
 
 def records_in(payload):

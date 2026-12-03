@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "co-senate", "co-house", "co-judicial-dis
 const EXPECT_DISTRICT = { "county": "Denver County", "us-house": "1", "co-senate": "31", "co-house": "6", "co-judicial-district": "2nd Judicial District", "voting-precinct": "Precinct 604" };
 const NEGATIVE_POINT = "41.15000,-105.90000"; // Albany County, Wyoming, about 17 km north of the Colorado line west of Laramie — outside Colorado and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Wyoming here (control: the State Capitol returns Colorado), and none of the state's shipped boundary files contains it. WYOMING'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED WYOMING (batch 4 of the state-level launch, written 2026-11-12), which found it inside Wyoming's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Colorado and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Wyoming routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Colorado";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ColoradoExplorer";
@@ -1076,8 +1076,15 @@ try {
   //    on 2026-12-01 (shapely, 11 km or more from its edge). Denver's card
   //    names no board: Denver is a city and a county in one government whose
   //    council the City card names. Larimer's page says the whole county
-  //    elects every commissioner and was read once by hand; El Paso's does
-  //    not say; Weld's says two of five; Cheyenne's names come from the
+  //    elects every commissioner and was read once by hand; El Paso's
+  //    commissioners are elected by district, as the Secretary of State's
+  //    audit files of the 2026 general election show, and its card says the
+  //    County Commission District layer draws them; Weld's page says two of
+  //    five are elected by the whole county and the same audit files show the
+  //    other three by district; Douglas's page does not say, and the same
+  //    audit files put its 2026 commissioner race on every ballot card its
+  //    race for sheriff was on (its point measured inside the county in that
+  //    file on 2026-12-03, shapely polylabel); Cheyenne's names come from the
   //    Secretary of State's directory, and its card sends a reader to the
   //    clerk and recorder, not to a website it does not have.
   {
@@ -1085,19 +1092,25 @@ try {
     const roster = shipped("co-county-commissioners.json");
     const unsaid = /does not say whether the whole county or each district's own voters elect/;
     const whole = /elected by the whole county/;
+    const byDistrict = /each district's own voters elect its commissioner/i;
     const cases = [
       { name: "the County card at the Capitol says Denver is a city and a county and names no board",
         point: POINT, want: [/Denver/, /a city and a county in one government/, /mayor and city council/],
         unwanted: [/Commissioner/], board: false },
-      { name: "the County card in Colorado Springs names El Paso's five commissioners by district and claims no way of electing them",
-        point: "38.83390,-104.82140", want: [/Commissioner, District 1/, /Commissioner, District 5/, unsaid, /January 2027/],
-        unwanted: [whole] },
+      { name: "the County card in Colorado Springs names El Paso's five commissioners and says each district's own voters elect them",
+        point: "38.83390,-104.82140", want: [/Commissioner, District 1/, /Commissioner, District 5/, byDistrict, /January 2027/,
+          /The County Commission District layer draws El Paso County's districts/],
+        unwanted: [unsaid, whole] },
       { name: "the County card in Fort Collins names Larimer's commissioners, elected by the whole county, from the page read by hand",
         point: "40.58530,-105.08440", want: [/Commissioner, District 3/, whole, /read once by hand/, /\(970\) 498-7001/],
         unwanted: [unsaid] },
-      { name: "the County card in Greeley names Weld's two at-large commissioners and says the page is silent on the other three",
-        point: "40.42330,-104.70910", want: [/Commissioner, At Large/, /Two commissioners are elected by the whole county/, /other three/],
-        unwanted: [] },
+      { name: "the County card in Greeley names Weld's two at-large commissioners and says each district's own voters elect the other three",
+        point: "40.42330,-104.70910", want: [/Commissioner, At Large/, /Two commissioners are elected by the whole county/, byDistrict,
+          /The County Commission District layer draws Weld County's districts/],
+        unwanted: [unsaid] },
+      { name: "the County card in Douglas County names its commissioners and says the whole county elects them, as the state's audit files show",
+        point: "39.34816,-104.92284", want: [whole, /race for sheriff/, /audit files/],
+        unwanted: [unsaid] },
       { name: "the County card in Cheyenne Wells names Cheyenne's commissioners from the state's directory and sends a reader to the clerk",
         point: "38.82110,-102.35320", want: [/2024 Biennial Abstract/, /clerk and recorder says who holds it now/],
         unwanted: [/Cheyenne County's own website or clerk/] },
@@ -1132,6 +1145,65 @@ try {
       !info.error && /El Paso County/.test(text) && /did not load, so no name is shown/.test(text) && springs.seats.length > 0 && leaked.length === 0,
       `leaked=${leaked.map((s) => s.name)} text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS THE THREE COUNTIES WHOSE
+  //     VOTERS ELECT COMMISSIONERS BY DISTRICT (co-commission-districts.json,
+  //     since 2026-12-03). The district at each point and the commissioner's
+  //     name are read from the shipped files, so the fixture moves with a
+  //     rebuild; both points are build_co_commission_districts.py's own
+  //     `inside` points, which its --check holds inside the named district.
+  //       - In El Paso County the card names the district and its own
+  //         commissioner alone, and whose map the line is drawn from.
+  //       - In Weld County the card also says the whole county elects two
+  //         commissioners and that the County card names them, and names
+  //         neither.
+  //       - At the Capitol, in Denver, which has no commissioners, the layer
+  //         hides and stays on.
+  {
+    const districts = shipped("co-commission-districts.json");
+    const roster = shipped("co-county-commissioners.json");
+    const cases = [
+      { where: "El Paso County", point: "39.01350,-104.73453", want: [/El Paso County's own map of its commissioner districts/], whole: false },
+      { where: "Weld County", point: "40.67541,-104.26199", want: [/Weld County's own map of its commissioner districts/, /Elected by the whole county\s*Two commissioners\. The County card names them\./], whole: true }
+    ];
+    for (const c of cases) {
+      const hits = propsAt(districts, c.point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const atLarge = board.seats.filter((s) => !s.byWard && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text));
+      check(`the County Commission District card in ${c.where} names ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && unit.city === c.where && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          (c.whole ? atLarge.length === 2 && !atLarge.some((n) => text.includes(n)) : atLarge.length === 0) &&
+          text.includes(unit.label) && /drawn here to within 4 metres/.test(text) && missing.length === 0,
+        `unit=${unit.label} own=${own} atLarge=${atLarge} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check("the County Commission District layer hides at the Capitol, in Denver, which has no commissioners",
+        hidden && stillOn && propsAt(districts, POINT).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are

@@ -5639,16 +5639,6 @@ def al_commissioners(inst):
         if not pages:
             # where the names come from, and that an appointee would not show
             rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
-        if (rec_in.get("wardsDrawn") is not False
-                and any(s.get("byWard") for s in rec_in.get("seats") or [])):
-            # the six counties the County Commission District layer draws
-            # (al/scripts/build_al_commission_districts.py DRAWN)
-            rec["closing"].append("The map's County Commission District layer draws "
-                                  "each commissioner's district.")
-            rec["cta_layers"] = "county-commissioner,county"
-            rec["cta_note"] = ("Opens the map with the county and county commission "
-                               "district layers on. The district's card names its "
-                               "commissioner from the same file.")
     return out, problems, nameless, paths, note
 
 
@@ -5737,6 +5727,16 @@ def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note
                      "cta_note": ("Opens the map with the county layer on, whose card "
                                   "lists this board from the same file."),
                      "source_html": source_html, "closing": [c for c in closing if c]}
+        if rec.get("wardsDrawn") is not False and any(s.get("byWard") for s in seats):
+            # a county the County Commission District layer draws (Alabama's
+            # and Colorado's, <tag>/scripts/build_<tag>_commission_districts.py);
+            # an undrawn one carries `wardsDrawn: false` and the sentence above
+            out[name]["closing"].append("The map's County Commission District layer "
+                                        "draws the commission districts.")
+            out[name]["cta_layers"] = "county-commissioner,county"
+            out[name]["cta_note"] = ("Opens the map with the county and county commission "
+                                     "district layers on. The district's card names its "
+                                     "commissioner from the same file.")
         if titles:
             out[name]["page_title"] = "%s County %s" % (
                 name, "Council" if "Council" in body else "Commissioners")
