@@ -958,6 +958,17 @@ try {
         check("a person in another state is a row that opens that state's app",
           byAway.some((r) => /person-away/.test(r.cls) && /^TX/.test(r.text) && r.text.indexOf(away[0]) >= 0 && /Texas/.test(r.text)),
           JSON.stringify(byAway.slice(0, 4)));
+        // "Add to map" beside a person adds the district they were elected
+        // from, named as a district (chosen districts, engine compare-stats)
+        await rowsFor(sw.join(" "));
+        const personAdd = page.locator("#geocode-results li.person-result .district-add").first();
+        const addLabel = await personAdd.getAttribute("aria-label", { timeout: 5000 }).catch(() => null);
+        await personAdd.click({ timeout: 5000 }).catch(() => {});
+        await page.waitForFunction(() => document.querySelector(".chosen-block .chosen-name"), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+        const added = await page.evaluate(() => [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent));
+        check("Add to map beside a state senator's name adds their district to the map",
+          addLabel === "Add State Senate District 7 to the map" && added.join() === "State Senate District 7",
+          JSON.stringify({ addLabel, added }));
         await context.close();
         // the governor, in a fresh page so no point is selected
         const ctx2 = await browser.newContext({ serviceWorkers: "block" });

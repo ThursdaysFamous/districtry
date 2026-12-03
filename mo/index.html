@@ -10476,11 +10476,13 @@ function initMissouriExplorer() {
     });
     li.appendChild(btn);
     // "Add to map" (chosen districts, compare-stats block): wrapped so the
-    // row's own button stays the one `li > button` that counts and selects
-    if (hit.id) {
+    // row's own button stays the one `li > button` that counts and selects.
+    // A person's row adds the district they were elected from.
+    var add = hit.district || (hit.id && hit);
+    if (add) {
       var wrap = document.createElement("span");
       wrap.className = "district-add-wrap";
-      wrap.appendChild(chosenAddButton(hit));
+      wrap.appendChild(chosenAddButton(add));
       li.appendChild(wrap);
     }
     return li;
@@ -11990,6 +11992,7 @@ function initMissouriExplorer() {
           if (!f || !f.geometry) return; // the list and this app's district list disagree: never guess
           hit.coords = f.geometry.coordinates;
           hit.bbox = (f.properties || {}).bbox;
+          hit.district = districtHit(got[1], f); // what "Add to map" adds: the district, named as a district
         }
         here.push(hit);
       });
