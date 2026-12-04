@@ -984,12 +984,22 @@ def national_groups(tag, lid, source):
     """({id: [rings]}, {id: title}) read from the shipped boundary file."""
     if source.get("local"):
         groups, props_of = {}, {}
+        matches = lambda p, when: all(str(p.get(k)) == str(v) for k, v in when.items())
         for fn in source["files"]:
+            fvars = (source.get("vars") or {}).get(fn, {})
             for f in load_json(os.path.join(ROOT, tag, "data", "app", fn))["features"]:
                 p = f.get("properties") or {}
+                if any(matches(p, w) for w in source.get("skip") or []):
+                    continue
+                p = dict(p, **{k: local_fill(v, p, tag, lid) for k, v in fvars.items()})
                 d = local_fill(source["id"], p, tag, lid)
-                title = local_fill(source["title"], p, tag, lid) + "".join(
+                template = next((t["title"] for t in source.get("titles") or [] if matches(p, t["when"])),
+                                source["title"])
+                title = local_fill(template, p, tag, lid) + "".join(
                     text for prop, text in (source.get("suffix") or {}).items() if p.get(prop) is True)
+                if props_of.get(d, {"__title": title})["__title"] != title:
+                    raise SystemExit("build-district-search: %s %s: id %r names two districts (%r, %r) — "
+                                     "fix the id template" % (tag, lid, d, props_of[d]["__title"], title))
                 add_rings(groups, d, rings_of(f.get("geometry")))
                 props_of.setdefault(d, {"__title": title})
         return groups, props_of

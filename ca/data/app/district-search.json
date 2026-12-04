@@ -26,6 +26,14 @@
     "state assembly district",
     "california state assembly district"
    ]
+  },
+  "supervisor-district": {
+   "name": "Supervisor District",
+   "label": "Supervisor District",
+   "phrases": [
+    "supervisor district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -200,6 +208,17 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-117.29238,33.06592]},"properties":{"layer":"ca-assembly","id":"77","name":"State Assembly District 77","bbox":[-117.41012,32.52951,-117.11488,33.18257]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-117.11858,32.82572]},"properties":{"layer":"ca-assembly","id":"78","name":"State Assembly District 78","bbox":[-117.23489,32.71162,-116.90924,32.94471]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-117.03847,32.72417]},"properties":{"layer":"ca-assembly","id":"79","name":"State Assembly District 79","bbox":[-117.12646,32.66242,-116.89574,32.8082]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.02712,32.60701]},"properties":{"layer":"ca-assembly","id":"80","name":"State Assembly District 80","bbox":[-117.17339,32.53427,-116.92565,32.71638]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-117.02712,32.60701]},"properties":{"layer":"ca-assembly","id":"80","name":"State Assembly District 80","bbox":[-117.17339,32.53427,-116.92565,32.71638]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.50204,37.77811]},"properties":{"layer":"supervisor-district","id":"1","name":"San Francisco District 1","bbox":[-122.51472,37.76668,-122.44647,37.79084]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.44977,37.79482]},"properties":{"layer":"supervisor-district","id":"2","name":"San Francisco District 2","bbox":[-122.48594,37.7758,-122.4198,37.81094]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.41057,37.79757]},"properties":{"layer":"supervisor-district","id":"3","name":"San Francisco District 3","bbox":[-122.42484,37.78343,-122.3912,37.81151]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.49328,37.75269]},"properties":{"layer":"supervisor-district","id":"4","name":"San Francisco District 4","bbox":[-122.51315,37.72702,-122.47486,37.77132]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.43297,37.77786]},"properties":{"layer":"supervisor-district","id":"5","name":"San Francisco District 5","bbox":[-122.4598,37.76587,-122.40867,37.78974]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.40063,37.77667]},"properties":{"layer":"supervisor-district","id":"6","name":"San Francisco District 6","bbox":[-122.42414,37.76408,-122.35858,37.83243]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.46243,37.73827]},"properties":{"layer":"supervisor-district","id":"7","name":"San Francisco District 7","bbox":[-122.50854,37.70809,-122.43499,37.77261]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.43418,37.7477]},"properties":{"layer":"supervisor-district","id":"8","name":"San Francisco District 8","bbox":[-122.45779,37.7315,-122.42028,37.77294]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.41531,37.75997]},"properties":{"layer":"supervisor-district","id":"9","name":"San Francisco District 9","bbox":[-122.42804,37.71805,-122.40078,37.77066]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.38974,37.73362]},"properties":{"layer":"supervisor-district","id":"10","name":"San Francisco District 10","bbox":[-122.42765,37.70809,-122.35697,37.76725]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-122.43743,37.71926]},"properties":{"layer":"supervisor-district","id":"11","name":"San Francisco District 11","bbox":[-122.47267,37.70787,-122.41648,37.73233]}}
  ]
 }
