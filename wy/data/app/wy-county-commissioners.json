@@ -1,12 +1,11 @@
 {
  "56001": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results of its recount show.",
   "name": "Albany County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Terri Jones",
     "role": "Commissioner",
@@ -14,7 +13,6 @@
     "sourceUrl": "https://www.albanycountywy.gov/338/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Pete Gosar",
     "role": "Commissioner",
@@ -22,7 +20,6 @@
     "sourceUrl": "https://www.albanycountywy.gov/338/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Thad Hoff",
     "role": "Commissioner",
@@ -33,12 +30,11 @@
  },
  "56003": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Big Horn County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "deb.craft@bighorncountywy.gov",
     "name": "Deb Craft",
@@ -48,7 +44,6 @@
     "sourceUrl": "https://www.bighorncountywy.gov/departments/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "bruce.jolley@bighorncountywy.gov",
     "name": "Bruce H. Jolley",
@@ -58,7 +53,6 @@
     "sourceUrl": "https://www.bighorncountywy.gov/departments/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Dave Neves",
     "phone": "307-272-1107",
@@ -70,12 +64,11 @@
  },
  "56005": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Campbell County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Bob Jordan",
     "phone": "307-689-7059",
@@ -84,7 +77,6 @@
     "sourceUrl": "https://www.campbellcountywy.gov/165/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Jerry Means",
     "phone": "307-680-6061",
@@ -93,7 +85,6 @@
     "sourceUrl": "https://www.campbellcountywy.gov/165/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jim.ford@campbellcountywy.gov",
     "name": "Jim Ford",
@@ -103,7 +94,6 @@
     "sourceUrl": "https://www.campbellcountywy.gov/165/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "kelley.mccreery@campbellcountywy.gov",
     "name": "Kelley McCreery",
@@ -113,7 +103,6 @@
     "sourceUrl": "https://www.campbellcountywy.gov/165/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Scott Clem",
     "phone": "307-363-0058",
@@ -125,12 +114,11 @@
  },
  "56007": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Carbon County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Gwynn G. Bartlett",
     "role": "Commissioner",
@@ -138,7 +126,6 @@
     "sourceUrl": "https://www.carboncountywy.gov/319/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "John Espy",
     "role": "Commissioner",
@@ -146,7 +133,6 @@
     "sourceUrl": "https://www.carboncountywy.gov/319/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "John Johnson",
     "role": "Commissioner",
@@ -154,7 +140,6 @@
     "sourceUrl": "https://www.carboncountywy.gov/319/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Sue Jones",
     "role": "Commissioner",
@@ -162,7 +147,6 @@
     "sourceUrl": "https://www.carboncountywy.gov/319/Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "R. Travis Moore",
     "role": "Commissioner",
@@ -173,12 +157,11 @@
  },
  "56009": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: the county's 2026 election proclamation lists its commissioner seats with no district.",
   "name": "Converse County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jim.willox@conversecountywy.gov",
     "name": "Jim Willox",
@@ -188,7 +171,6 @@
     "sourceUrl": "https://www.conversecountywy.gov/148/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "trent.kaufman@conversecountywy.gov",
     "name": "Trent Kaufman",
@@ -198,7 +180,6 @@
     "sourceUrl": "https://www.conversecountywy.gov/148/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "rick.grant@conversecountywy.gov",
     "name": "Rick Grant",
@@ -208,7 +189,6 @@
     "sourceUrl": "https://www.conversecountywy.gov/148/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "donald.blackburn@conversecountywy.gov",
     "name": "Donald J. Blackburn",
@@ -218,7 +198,6 @@
     "sourceUrl": "https://www.conversecountywy.gov/148/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "robert.short@conversecountywy.gov",
     "name": "Robert G. Short",
@@ -231,13 +210,12 @@
  },
  "56011": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its Republican commissioner race in the 20 August 2024 primary was on every Republican ballot cast in the county, as the county's official results show.",
   "name": "Crook County",
   "read": "2026-12-01",
   "readByHand": true,
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "fredd@crookcounty.wy.gov",
     "name": "Fred M. Devish",
@@ -247,7 +225,6 @@
     "sourceUrl": "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "bobl@crookcounty.wy.gov",
     "name": "Bob Latham",
@@ -257,7 +234,6 @@
     "sourceUrl": "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "johnd@crookcounty.wy.gov",
     "name": "John D. Davis",
@@ -270,9 +246,9 @@
  },
  "56013": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Each district's own voters elect its commissioner: the county's official precinct canvass of the 3 November 2026 general election counts each district's race only on that district's ballots. This app does not draw the five districts, so it cannot say which one this point is in.",
   "name": "Fremont County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
     "byUnknown": true,
@@ -327,12 +303,11 @@
  },
  "56015": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its Republican commissioner race in the 18 August 2026 primary was on every Republican ballot cast in the county, as the county's unofficial results show.",
   "name": "Goshen County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mmcnamee@goshencountywy.gov",
     "name": "Michael McNamee",
@@ -342,7 +317,6 @@
     "sourceUrl": "https://www.goshencountywy.gov/262/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jburkart@goshencountywy.gov",
     "name": "Justin Burkart",
@@ -352,7 +326,6 @@
     "sourceUrl": "https://www.goshencountywy.gov/262/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "awalsh@goshencountywy.gov",
     "name": "Aaron P. Walsh",
@@ -365,12 +338,11 @@
  },
  "56017": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Hot Springs County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Bob Aguiar",
     "phone": "cell 307-480-0019",
@@ -379,7 +351,6 @@
     "sourceUrl": "https://www.hscounty.com/government/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Paul Galovich",
     "phone": "cell 307-921-1317",
@@ -388,7 +359,6 @@
     "sourceUrl": "https://www.hscounty.com/government/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Tom Ryan",
     "phone": "cell 307-921-1212",
@@ -402,7 +372,7 @@
   "body": "Board of County Commissioners",
   "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
   "name": "Johnson County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
     "byUnknown": true,
@@ -434,12 +404,11 @@
  },
  "56021": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Laramie County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Gunnar Malm",
     "role": "Commissioner",
@@ -447,7 +416,6 @@
     "sourceUrl": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Troy Thompson",
     "role": "Commissioner",
@@ -455,7 +423,6 @@
     "sourceUrl": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Don Hollingshead",
     "role": "Commissioner",
@@ -463,7 +430,6 @@
     "sourceUrl": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Linda Heath",
     "role": "Commissioner",
@@ -471,7 +437,6 @@
     "sourceUrl": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Ty Zwonitzer",
     "role": "Commissioner",
@@ -482,12 +447,11 @@
  },
  "56023": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Lincoln County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "kent.connelly@lincolncountywy.gov",
     "name": "Kent Connelly",
@@ -497,7 +461,6 @@
     "sourceUrl": "https://www.lincolncountywy.gov/government/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mel.shumway@lincolncountywy.gov",
     "name": "Mel Shumway",
@@ -507,7 +470,6 @@
     "sourceUrl": "https://www.lincolncountywy.gov/government/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "teri.bowers@lincolncountywy.gov",
     "name": "Teri Bowers",
@@ -520,13 +482,12 @@
  },
  "56025": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Natrona County",
   "read": "2026-12-01",
   "readByHand": true,
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jmilne@natronacounty-wy.gov",
     "name": "Jim Milne",
@@ -536,7 +497,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "ccoates@natronacounty-wy.gov",
     "name": "Casey Coates",
@@ -546,7 +506,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dlaird@natronacounty-wy.gov",
     "name": "Dallas Laird",
@@ -556,7 +515,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "pnicolaysen@natronacounty-wy.gov",
     "name": "Peter Nicolaysen",
@@ -566,7 +524,6 @@
     "sourceUrl": "https://www.natronacounty-wy.gov/299/Members"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dnorth@natronacounty-wy.gov",
     "name": "Dave North",
@@ -579,12 +536,11 @@
  },
  "56027": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Niobrara County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "patwadecc@gmail.com",
     "name": "Patrick H. Wade",
@@ -593,7 +549,6 @@
     "sourceUrl": "https://www.niobraracounty.org/_departments/_commissioners/index.asp"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "elainegriffithcc@gmail.com",
     "name": "Elaine B. Griffith",
@@ -602,7 +557,6 @@
     "sourceUrl": "https://www.niobraracounty.org/_departments/_commissioners/index.asp"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jebhansoncc@gmail.com",
     "name": "Jeb Hanson",
@@ -614,12 +568,11 @@
  },
  "56029": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its Republican commissioner race in the 18 August 2026 primary was on every Republican ballot cast in the county, as the county's official results show.",
   "name": "Park County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "scott.mangold@parkcounty-wy.gov",
     "name": "Scott Mangold",
@@ -629,7 +582,6 @@
     "sourceUrl": "https://parkcounty-wy.gov/county-commissioners/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "kelly.simone@parkcounty-wy.gov",
     "name": "Kelly Simone",
@@ -639,7 +591,6 @@
     "sourceUrl": "https://parkcounty-wy.gov/county-commissioners/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dossie.overfield@parkcounty-wy.gov",
     "name": "Dossie Overfield",
@@ -649,7 +600,6 @@
     "sourceUrl": "https://parkcounty-wy.gov/county-commissioners/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "lloyd.thiel@parkcounty-wy.gov",
     "name": "Lloyd Thiel",
@@ -659,7 +609,6 @@
     "sourceUrl": "https://parkcounty-wy.gov/county-commissioners/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "scott.steward@parkcounty-wy.gov",
     "name": "Scott Steward",
@@ -672,12 +621,11 @@
  },
  "56031": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: the county's 2026 election proclamation lists its commissioner seats with no district.",
   "name": "Platte County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "sshockley@plattecountywyoming.com",
     "name": "Steve Shockley",
@@ -687,7 +635,6 @@
     "sourceUrl": "https://www.plattecountywyoming.com/directory/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "ijolovich@plattecountywyoming.com",
     "name": "Ian Jolovich",
@@ -697,7 +644,6 @@
     "sourceUrl": "https://www.plattecountywyoming.com/directory/commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jbaker@plattecountywyoming.com",
     "name": "Jeb Baker",
@@ -710,12 +656,11 @@
  },
  "56033": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: the county's 2026 election proclamation lists its commissioner seats with no district.",
   "name": "Sheridan County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Christi Haswell",
     "phone": "307-752-1660",
@@ -724,7 +669,6 @@
     "sourceUrl": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Lonnie Wright",
     "phone": "307-751-4864",
@@ -733,7 +677,6 @@
     "sourceUrl": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Nick Siddle",
     "phone": "307-751-1832",
@@ -742,7 +685,6 @@
     "sourceUrl": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Mike Arzy",
     "phone": "307-752-3226",
@@ -751,7 +693,6 @@
     "sourceUrl": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Holly Jennings",
     "phone": "307-752-1082",
@@ -763,12 +704,11 @@
  },
  "56035": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Sublette County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "doug.vickrey@sublettecountywy.gov",
     "name": "Doug Vickrey",
@@ -778,7 +718,6 @@
     "sourceUrl": "https://www.sublettecountywy.gov/231/Commissioner-Profiles"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mack.bradley@sublettecountywy.gov",
     "name": "Mack Bradley",
@@ -788,7 +727,6 @@
     "sourceUrl": "https://www.sublettecountywy.gov/231/Commissioner-Profiles"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "sam.white@sublettecountywy.gov",
     "name": "Sam White",
@@ -798,7 +736,6 @@
     "sourceUrl": "https://www.sublettecountywy.gov/231/Commissioner-Profiles"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "dave.stephens@sublettecountywy.gov",
     "name": "Dave Stephens",
@@ -808,7 +745,6 @@
     "sourceUrl": "https://www.sublettecountywy.gov/231/Commissioner-Profiles"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "lynn.bernard@sublettecountywy.gov",
     "name": "Lynn Bernard",
@@ -821,12 +757,11 @@
  },
  "56037": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Sweetwater County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "slaughterr@sweetwatercountywy.gov",
     "name": "Robb Slaughter",
@@ -839,7 +774,6 @@
     "sourceUrl": "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "jonest@sweetwatercountywy.gov",
     "name": "Taylor C. Jones",
@@ -852,7 +786,6 @@
     "sourceUrl": "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "richardsi@sweetwatercountywy.gov",
     "name": "Island Richards",
@@ -865,7 +798,6 @@
     "sourceUrl": "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "name": "Mary E. Thoman",
     "phone": "307-872-3899",
@@ -877,7 +809,6 @@
     "sourceUrl": "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "westk@sweetwatercountywy.gov",
     "name": "Keaton D. West",
@@ -893,12 +824,11 @@
  },
  "56039": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Teton County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "lpropst@tetoncountywy.gov",
     "name": "Luther Propst",
@@ -908,7 +838,6 @@
     "sourceUrl": "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "nmacker@tetoncountywy.gov",
     "name": "Natalia D. Macker",
@@ -918,7 +847,6 @@
     "sourceUrl": "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "lcarlman@tetoncountywy.gov",
     "name": "Len Carlman",
@@ -928,7 +856,6 @@
     "sourceUrl": "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mnewcomb@tetoncountywy.gov",
     "name": "Mark Newcomb",
@@ -938,7 +865,6 @@
     "sourceUrl": "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "wgardner@tetoncountywy.gov",
     "name": "Wes Gardner",
@@ -951,12 +877,11 @@
  },
  "56041": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Uinta County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mark.anderson@uintacountywy.gov",
     "name": "Mark Anderson",
@@ -965,7 +890,6 @@
     "sourceUrl": "https://www.uintacountywy.gov/15/county-commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "ersouth@uintacountywy.gov",
     "name": "Eric South",
@@ -974,7 +898,6 @@
     "sourceUrl": "https://www.uintacountywy.gov/15/county-commissioners"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "brent.hatch@uintacountywy.gov",
     "name": "Brent Hatch",
@@ -988,7 +911,7 @@
   "body": "Board of County Commissioners",
   "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
   "name": "Washakie County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
     "byUnknown": true,
@@ -1026,12 +949,11 @@
  },
  "56045": {
   "body": "Board of County Commissioners",
-  "how": "The county's own page does not say whether the whole county or each district's own voters elect its commissioners.",
+  "how": "Every commissioner is elected by the whole county: its commissioner race on the 3 November 2026 ballot was on every ballot cast in the county, as the county's official results show.",
   "name": "Weston County",
-  "read": "2026-12-01",
+  "read": "2026-12-03",
   "seats": [
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "ntodd@westongov.com",
     "name": "Nathan Todd",
@@ -1040,7 +962,6 @@
     "sourceUrl": "https://www.westongov.com/county-commissioners/commissioners-emails/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "vhuberwyo@gmail.com",
     "name": "Vera Huber",
@@ -1049,7 +970,6 @@
     "sourceUrl": "https://www.westongov.com/county-commissioners/commissioners-emails/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "mrmrsedwyo@hotmail.com",
     "name": "Ed Wagoner",
@@ -1058,7 +978,6 @@
     "sourceUrl": "https://www.westongov.com/county-commissioners/commissioners-emails/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "wyopitbull@gmail.com",
     "name": "Marty Ertman",
@@ -1067,7 +986,6 @@
     "sourceUrl": "https://www.westongov.com/county-commissioners/commissioners-emails/"
    },
    {
-    "byUnknown": true,
     "byWard": false,
     "email": "gborton@westongov.com",
     "name": "Garrett Borton",

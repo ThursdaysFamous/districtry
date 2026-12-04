@@ -29,10 +29,33 @@ with HTTP 403 on its home page (2026-11-30). Sublette's and Sweetwater's
 board pages name nobody, so each cites its commissioner profiles page.
 
 HOW EACH COUNTY ELECTS. No county's page says whether the whole county or a
-district's own voters elect its commissioners, and no Wyoming statute was
-read, so every seat says `by: "unknown"` and the card says the page does not
-say, never "the whole county". Fremont's page gives each member a district
-number, and the card shows it.
+district's own voters elect its commissioners, so `how` comes from elsewhere,
+read 2026-12-03. W.S. 18-3-501 (wyoleg.gov/statutes/compress/title18.pdf):
+a board has three members, a county may go to five by vote, and only a
+five-member county may district, by a second vote, or under a court order;
+otherwise "the commissioners shall represent the county on at-large basis".
+Twenty counties are measured at large and their seats say `by: "city"`:
+a single commissioner contest on every ballot, total votes = seats x ballots
+cast, in the county's official 3 November 2026 results (Albany: its recount;
+Big Horn, Campbell, Carbon, Hot Springs, Laramie, Lincoln, Natrona, Niobrara,
+Sublette, Sweetwater, Teton, Uinta, Weston; Natrona's summary, at
+natronacounty-wy.gov/DocumentCenter/View/14059, read once by hand in Adam's
+Chrome on 2026-12-03 because the site answers this project's reader with
+HTTP 403: 49,861 + 198 + 17,381 = 67,440 = 3 x 22,480), the Republican
+primary results (Park official and Goshen unofficial, 18 August 2026; Crook
+official, 20 August 2024, on the county's cms2.revize.com document store,
+whose robots.txt allows PDFs: 1,833 = 1,833 Republican ballots), or a 2026
+election proclamation that lists the seats with no district (Converse,
+Platte, Sheridan). Fremont elects by district: its official Gen26 precinct canvass
+counts each district's race only on that district's ballots (District 4:
+3,310 of 13,236). Its seats still say `by: "unknown"` with the district in
+the seat name, because a ward seat makes the card say a layer or the
+county's own map places the point, and neither is so: the county's website
+publishes no district map, the one copy found sits behind its Beacon parcel
+site, whose terms this project does not accept (letters list), and its `how`
+says the app does not draw them. Johnson and Washakie were not measured (no 2026 results read) and
+stay "unknown"; the card then says the page does not say, never "the whole
+county".
 
 SEATS NAMED "Commissioner". Every page but Fremont's gives no district or
 seat beside each member, so each seat is "Commissioner". Chair titles are

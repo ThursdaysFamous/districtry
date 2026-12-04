@@ -105,6 +105,7 @@ EXPECT_LAYER_IDS = [
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (221, 221),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Indiana Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Indiana-state outline for the coverage wash (loadMetroOutline), dissolved from all 92 counties' TIGERweb State_County layer-1 geometry by in/scripts/build_metro_outline.py (METRO_COUNTY_FIPS = every county; DISPATCH_COUNTY_FIPS empty — no layer is county-keyed yet). Indiana is 2-band coverage: every layer answers statewide, so there is no wider region band.
     "state-counties.json": (92, 92),  # Every county, pre-built from TIGERweb State_County layer 1.
     "congress-districts.json": (9, 9),  # U.S. House districts, pre-built from TIGERweb Legislative layer 0 (field CD120 — the 120th Congress).

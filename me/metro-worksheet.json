@@ -23,6 +23,9 @@
     "minLng": -71.35,
     "maxLng": -66.62
   },
+  "district_search": {
+    "file": "district-search.json"
+  },
   "brand": {
     "app_name": "districtry Maine",
     "product_name": "districtry",
@@ -532,6 +535,12 @@
   "data_files": {
     "geometry": [
       {
+        "file": "district-search.json",
+        "min_features": 260,
+        "max_features": 260,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Maine Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+      },
+      {
         "file": "metro-outline.json",
         "min_features": 1,
         "max_features": 1,
@@ -631,7 +640,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-me-shell-v5",
+    "cache_name": "districtry-me-shell-v7",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

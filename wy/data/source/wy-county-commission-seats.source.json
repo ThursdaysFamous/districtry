@@ -26,8 +26,8 @@
     "3072729372",
     "3075875388"
    ],
-   "read": "2026-12-01",
-   "sha256": "fc9bed2c2b497eeb4eb1ec7a1a6c6bc880875f141bda2d95398bb4d73c525427"
+   "read": "2026-12-03",
+   "sha256": "d6d40d856cde6191a90d7875dcdb64553b7707d40cae20a214d27302693f49c3"
   },
   "https://www.albanycountywy.gov/338/Commissioners": {
    "bytes": 98865,
@@ -38,8 +38,8 @@
     "Terri Jones",
     "Thad Hoff"
    ],
-   "read": "2026-12-01",
-   "sha256": "2ee74e488a70ffe817a58a4330cd3c062192e56a736f875cac46614cb98cd454"
+   "read": "2026-12-03",
+   "sha256": "c02a92514f9a77544900bac342d0f21590a4d7b6f66796d8ee0791117c1101b6"
   },
   "https://www.bighorncountywy.gov/departments/commissioners": {
    "bytes": 92270,
@@ -59,8 +59,8 @@
     "3072724152",
     "3072725255"
    ],
-   "read": "2026-12-01",
-   "sha256": "3f7bb308cf9f590f2a773854b619bded0940aa155d37efdd8de576461d8a83a5"
+   "read": "2026-12-03",
+   "sha256": "902ab38abb92c89e3f69baee29a6b2fbe47945411a155a078be0ff4c2afadf56"
   },
   "https://www.campbellcountywy.gov/165/County-Commissioners": {
    "bytes": 127812,
@@ -84,7 +84,7 @@
     "3076809859",
     "3076897059"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "ee242de09d3b15fc454a5da751a47d1cd2e1d0f8a2a52bac44ba02cfd5abfadb"
   },
   "https://www.carboncountywy.gov/319/Commissioners": {
@@ -98,7 +98,7 @@
     "R. Travis Moore",
     "Sue Jones"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "f07646b8ecfd13091793d02a0b765332df725ae6ebc3f9c452d8cf7c27d5b635"
   },
   "https://www.conversecountywy.gov/148/County-Commissioners": {
@@ -126,7 +126,7 @@
     "3073591168",
     "3073598200"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "042fa29fa050c87caa2b346dea72a05daf0f3a2ff0a2c3390e7617d8331f22e9"
   },
   "https://www.crookcounty.wy.gov/elected_officials/commissioners/index.php": {
@@ -176,7 +176,7 @@
     "3078762696",
     "9702978957"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "8461b45d6e17c4a6e24799e5bdbaddf50f29a420b94781998b69a1199db25da8"
   },
   "https://www.goshencountywy.gov/262/County-Commissioners": {
@@ -198,11 +198,11 @@
     "3073388965",
     "3073388970"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "f30002b57abd9d0027c3c370752b5ee39e0c7834795ccf5e6d970ce18d782bc8"
   },
   "https://www.hscounty.com/government/commissioners": {
-   "bytes": 55353,
+   "bytes": 55206,
    "client": "token",
    "final": "https://www.hscounty.com/government/commissioners",
    "names": [
@@ -215,8 +215,8 @@
     "3079211212",
     "3079211317"
    ],
-   "read": "2026-12-01",
-   "sha256": "d975004f86690eb596516e788792d19f19515db95a8ed8c0a9b2bd9334eb81a6"
+   "read": "2026-12-03",
+   "sha256": "d504e0887cb3dff4a30b03440f0252607d3c257e01b033298104fbab5eb10fa8"
   },
   "https://www.johnsoncowy.gov/departments/commission-members": {
    "bytes": 49607,
@@ -231,11 +231,11 @@
     "3072170100",
     "3073512442"
    ],
-   "read": "2026-12-01",
-   "sha256": "ef947ff1dd4cfbbcfa26b0d0608933bf63e7d966cb48c92768eefcb81b10c738"
+   "read": "2026-12-03",
+   "sha256": "8663c09c601d2616abd6b5528c9ed55447a9c94dc3752976e76d952107b66c09"
   },
   "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners": {
-   "bytes": 81150,
+   "bytes": 81148,
    "client": "token",
    "final": "https://www.laramiecountywy.gov/County-Government/Elected-Officials/County-Commissioners",
    "names": [
@@ -245,8 +245,8 @@
     "Troy Thompson",
     "Ty Zwonitzer"
    ],
-   "read": "2026-12-01",
-   "sha256": "a9788475ed081c07bfaa7ad26496dd8196014200912b98582777bf5d34d01f22"
+   "read": "2026-12-03",
+   "sha256": "8449dd0f4269250d8727f7255d529f6435c3befe451b7da4c9cf36e744c18d87"
   },
   "https://www.lincolncountywy.gov/government/county_commissioners/index.php": {
    "bytes": 79691,
@@ -267,7 +267,7 @@
     "3078772002",
     "3078772003"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "48f27f8985474840c1311b5babeb03f92bb5c1de57c9e8a2e8305b7a6ead423b"
   },
   "https://www.natronacounty-wy.gov/299/Members": {
@@ -300,7 +300,7 @@
    "sha256": "c7d3b73db6ee8e686592be98e6d651d5dd1d1907c21d96e77171a08de47c0d75"
   },
   "https://www.niobraracounty.org/_departments/_commissioners/index.asp": {
-   "bytes": 17998,
+   "bytes": 18000,
    "client": "token",
    "emails": [
     "elainegriffithcc@gmail.com",
@@ -313,11 +313,11 @@
     "Jeb Hanson",
     "Patrick H. Wade"
    ],
-   "read": "2026-12-01",
-   "sha256": "3d785dc72d8b6f41f4d749429209810b33d38061e5c1cc2ca2b0bd5da834ebf6"
+   "read": "2026-12-03",
+   "sha256": "5e72cfa3d49341d01ff0909bf28a2ea369fdbed91d94dd39187b92910cbe5b2b"
   },
   "https://www.plattecountywyoming.com/directory/commissioners": {
-   "bytes": 67491,
+   "bytes": 78846,
    "client": "token",
    "emails": [
     "ijolovich@plattecountywyoming.com",
@@ -335,11 +335,11 @@
     "3073313499",
     "3073313747"
    ],
-   "read": "2026-12-01",
-   "sha256": "608aab9a3da2576ecddb9253753b37c594d9bc7b545bdfc4626ae6765772d7a9"
+   "read": "2026-12-03",
+   "sha256": "3c5eddea355be8bdf58941b5e46a6e2a01170d4bcf4b9cf75f38ec06dcf322e2"
   },
   "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php": {
-   "bytes": 69739,
+   "bytes": 69750,
    "client": "token",
    "final": "https://www.sheridancountywy.gov/county_government/elected_offices/county_commissioners/index.php",
    "names": [
@@ -356,8 +356,8 @@
     "3077521660",
     "3077523226"
    ],
-   "read": "2026-12-01",
-   "sha256": "fad70fff401a3eec0691b1a7f080f690190e30004233618f900a47c7f8290bc2"
+   "read": "2026-12-03",
+   "sha256": "5676d92992dd472f7869802cfc501ede9e40a6060415890cfcdfc0a793851fd7"
   },
   "https://www.sublettecountywy.gov/231/Commissioner-Profiles": {
    "bytes": 110577,
@@ -384,7 +384,7 @@
     "3077490009",
     "3077495975"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "666c5e44d9a32536c8e43e7f7a0c2d699e02bc319d5594ff24aad6662d7c9528"
   },
   "https://www.sweetwatercountywy.gov/departments/board_of_county_commissioners/commissioner_profiles.php": {
@@ -416,11 +416,11 @@
     "3078723899",
     "3079222323"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "39ad18ee4a7538582bc47689b2c14a4487acd449c5c3f1f49cf299d23fc85470"
   },
   "https://www.tetoncountywy.gov/246/Board-of-County-Commissioners": {
-   "bytes": 129810,
+   "bytes": 129818,
    "client": "token",
    "emails": [
     "lcarlman@tetoncountywy.gov",
@@ -444,8 +444,8 @@
     "3077328406",
     "3077328407"
    ],
-   "read": "2026-12-01",
-   "sha256": "4617f187385f31bc68f173fb359c54929c73406f58651bc5be01ade316854563"
+   "read": "2026-12-03",
+   "sha256": "3de870f79f419c0d60aafdfef84bc8e604fbb5786390a208e8d90b54c0f64a88"
   },
   "https://www.uintacountywy.gov/15/county-commissioners": {
    "bytes": 113655,
@@ -461,7 +461,7 @@
     "Eric South",
     "Mark Anderson"
    ],
-   "read": "2026-12-01",
+   "read": "2026-12-03",
    "sha256": "2e56837b6fbc29d1abc3a68ddd1f196a9dead2b127ad6b10d353df76da740dc0"
   },
   "https://www.washakiecountywy.gov/169/Commissioners": {
@@ -483,8 +483,8 @@
     "3073884508",
     "3074315234"
    ],
-   "read": "2026-12-01",
-   "sha256": "e3a008c5ed6a8f004c87fcb4b2edeb66cba709cc3b93879fc1cff216f3346484"
+   "read": "2026-12-03",
+   "sha256": "460e159138bdf0d14b94d6d31d92e13fe7bcea357ff28e74f83705065d13035d"
   },
   "https://www.westongov.com/county-commissioners/commissioners-emails/": {
    "bytes": 389799,
@@ -504,8 +504,8 @@
     "Nathan Todd",
     "Vera Huber"
    ],
-   "read": "2026-12-01",
-   "sha256": "89fcb432e00a36a508920f6ac9efded548c24866cbac126af3ac82b703b31376"
+   "read": "2026-12-03",
+   "sha256": "5c9cccf1adf06b293202edb5defd79b986140ab1985d6d4f563d2f432649a1c9"
   }
  }
 }

@@ -234,7 +234,7 @@ Generated from `data/licence-register.json` by `scripts/build_licence_register.p
 | `pa/data/app/pa-precincts.json` | Chester County, Pennsylvania | Chester County's precincts only: Creative Commons Attribution-NonCommercial-ShareAlike (no version given): credit the county, no commercial use, and share copies under the same licence. | `pa/scripts/build_pa_precincts.py` |
 | `pa/data/app/pa-precincts.json` | Bucks County, Pennsylvania | Bucks County's precincts only: "Not for commercial use or resale". | `pa/scripts/build_pa_precincts.py` |
 
-**Pass on with the credit or notice** (94 files). These may be passed on, carrying the credit or notice their publisher asks for.
+**Pass on with the credit or notice** (96 files). These may be passed on, carrying the credit or notice their publisher asks for.
 
 | Files | Publisher | Terms | Recorded in |
 | --- | --- | --- | --- |
@@ -253,6 +253,7 @@ Generated from `data/licence-register.json` by `scripts/build_licence_register.p
 | `pa/data/app/pa-precincts.json` | Washington County, Pennsylvania | Washington County's precincts only: for information, and a user who passes the data to a third party indemnifies the county. | `pa/scripts/build_pa_precincts.py` |
 | `or/data/app/or-precincts.json` | Jackson County, Oregon | Jackson County's precincts only: credit "Jackson County Elections and Jackson County GIS" in any work derived from its data, which the card prints. | `or/scripts/build_or_precincts.py` |
 | `vt/data/app/vt-voting-districts.json` | Vermont Center for Geographic Information (VCGI) | The item's licence field is a disclaimer that names no restriction (VCGI and the State of Vermont make no representations about the data), and its credit line is "Vermont Municipalities"; the card credits VCGI and the municipalities. | `vt/scripts/build_vt_voting_districts.py` |
+| `tx/data/app/tx-precincts.json`, `tx/data/app/tiles/voting-precinct.pmtiles` | Texas Legislative Council | Creative Commons Attribution (CC-BY): credit the Texas Legislative Council. | `tx/scripts/build_tx_precincts.py` |
 
 <!-- ==== GENERATED:END licence-register ==== -->
 
