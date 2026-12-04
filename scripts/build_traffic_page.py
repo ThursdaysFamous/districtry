@@ -292,7 +292,11 @@ TUTORIAL_STEPS = [("got-it", "Got it"),
                   ("tour", "Took the tour"),
                   ("tour-done", "Finished it"),
                   ("tour-closed", "Left partway"),
-                  ("help", "Opened How to use")]
+                  ("help", "Opened How to use"),
+                  # The once-per-browser card naming a new feature (engine
+                  # first-use, 2026-12-03); Adam, 2026-12-04: "Column".
+                  ("news-got-it", "New feature: Got it"),
+                  ("news-tour", "New feature: Show me how")]
 TUTORIAL_FRONT_TAG = "front"
 # The front page counts visit/first/front and visit/return/front, "front"
 # where a map puts its tag (build_landing_page.py visit_count_script), since
