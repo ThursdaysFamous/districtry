@@ -890,7 +890,8 @@ try {
   //      ships its boundary in data/app, so no live service is needed. Claims:
   //      a full name in #q= selects the person's district, turns its layer on
   //      and is never sent to the geocoder, and is counted once by layer; a
-  //      last name alone lists them; a first name alone lists nobody; a
+  //      last name alone lists them; a first name alone lists them too, this
+  //      state's people above other states' (Adam, 2026-12-03); a
   //      statewide official frames the state and opens the statewide list
   //      with no point selected; and a person in another state is a row that
   //      opens that state's app.
@@ -950,9 +951,23 @@ try {
         const byLast = await rowsFor(sw[sw.length - 1]);
         check("a last name alone lists the officeholder",
           byLast.some((r) => /person-result/.test(r.cls) && r.text.indexOf(senator[0]) === 0), JSON.stringify(byLast.slice(0, 4)));
-        const byFirst = await rowsFor(sw[0]);
-        check("a first name alone lists nobody by it",
-          !byFirst.some((r) => r.text.indexOf(senator[0]) === 0), JSON.stringify(byFirst.slice(0, 4)));
+        // a first name no other Illinois officeholder's name shares, nor its
+        // first three letters (so no "Brad" for "Bradley"), so the eight rows
+        // this state gets are sure to hold the person
+        const ilWords = list.people.filter((r) => list.offices[r[1]].app === "il")
+          .map((r) => words(r[0]).map((w) => w.toLowerCase()));
+        const firstOf = list.people.find((r) => {
+          const o = list.offices[r[1]], f = words(r[0])[0].toLowerCase();
+          return o.app === "il" && o.layer && f.length >= 4 && /^[a-z]+$/.test(f) &&
+            ilWords.filter((ws) => ws.some((w) => w.slice(0, 3) === f.slice(0, 3))).length === 1;
+        });
+        const byFirst = firstOf ? await rowsFor(words(firstOf[0])[0]) : [];
+        const lastHere = byFirst.map((r) => /person-result/.test(r.cls)).lastIndexOf(true);
+        const firstAway = byFirst.findIndex((r) => /person-away/.test(r.cls));
+        check("a first name alone lists the officeholder, this state's people above other states'",
+          !!firstOf && byFirst.some((r) => /person-result/.test(r.cls) && r.text.indexOf(firstOf[0]) === 0) &&
+            (firstAway < 0 || lastHere < firstAway),
+          JSON.stringify({ name: firstOf && firstOf[0], rows: byFirst.slice(0, 6) }));
         const aw = words(away[0]);
         const byAway = await rowsFor(aw[0] + " " + aw[aw.length - 1]);
         check("a person in another state is a row that opens that state's app",

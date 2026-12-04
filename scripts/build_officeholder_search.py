@@ -4,7 +4,8 @@
 WHAT IT IS FOR. Adam, 2026-12-03 (thread "Search officeholders by name"): a
 reader who types "Delia Ramirez" or "Ramirez" into any state's search box is
 taken to that person's district, and "Pritzker" to the whole of Illinois. A
-name is matched on the full name or the last name, never the first name alone.
+name is matched on the full name, the last name or the first name, with
+the people of the state being looked at listed first.
 The search works across apps: typed in Wisconsin's app, an Illinois name is
 listed as a row that opens Illinois's app with the name as #q=, where it
 resolves locally.
