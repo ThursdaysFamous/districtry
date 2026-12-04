@@ -20491,24 +20491,40 @@ function initNevadaExplorer() {
   // dispatched layer loads only that county's file, any other its whole set
   // (the loaders are cached, so turning the layer on later fetches nothing
   // twice). The feature is the one holding the index's inside point.
+  // A county-dispatched layer's district: the named county's entry, or, for
+  // a district the index numbers once and names no county by (Chicago's
+  // wards, in a layer that also holds suburban wards), each entry whose
+  // coverage holds the index's point until one's boundary contains it.
+  function chosenCountyFeature(mod, c) {
+    var list = mod.countyEntries.filter(function (e) { return !c.county || e.key === c.county; });
+    if (!list.length) return Promise.reject(new Error("no county " + c.county));
+    var i = 0;
+    function next() {
+      if (i >= list.length) throw new Error("no district holds the index's point");
+      var e = list[i++];
+      return Promise.resolve().then(function () { return c.county || e.coverage(c.point); }).then(function (inside) {
+        if (!inside) return next();
+        return Promise.resolve().then(function () { return e.loadGeometry(); }).then(function (g) {
+          return findFeatureContaining(g, c.point) || next();
+        });
+      }, next);
+    }
+    return next();
+  }
   function chosenLoadFeature(c) {
     var mod = getLayerById(c.layer), rt = layerRuntime[c.layer];
-    var load;
+    var found;
     if (mod.countyEntries) {
-      var entry = null;
-      mod.countyEntries.forEach(function (e) { if (e.key === c.county) entry = e; });
-      load = entry ? Promise.resolve().then(function () { return entry.loadGeometry(); })
-        : Promise.reject(new Error("no county " + c.county));
-    } else if (rt && rt.geojson) {
-      load = Promise.resolve(rt.geojson);
+      found = chosenCountyFeature(mod, c);
     } else {
-      load = Promise.resolve().then(function () { return mod.overlay.load(); });
+      found = (rt && rt.geojson ? Promise.resolve(rt.geojson)
+        : Promise.resolve().then(function () { return mod.overlay.load(); })).then(function (geojson) {
+        var f = findFeatureContaining(geojson, c.point);
+        if (!f) throw new Error("no district holds the index's point");
+        return f;
+      });
     }
-    load.then(function (geojson) {
-      var f = findFeatureContaining(geojson, c.point);
-      if (!f) throw new Error("no district holds the index's point");
-      return f;
-    }).then(function (f) {
+    found.then(function (f) {
       if (chosenDistricts.indexOf(c) < 0) return;
       c.feature = f;
       chosenDraw(c);
