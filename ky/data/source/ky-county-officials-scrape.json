@@ -10973,6 +10973,13 @@
      "title": "County Coroner"
     },
     {
+     "email": "valoriehume@spencercountyky.gov",
+     "first": "Valorie",
+     "last": "Hume",
+     "phone": "(502) 477-3211",
+     "title": "County Treasurer"
+    },
+    {
      "email": "dannypharris@spencercountyky.gov",
      "first": "Dan",
      "last": "Pharris",
@@ -10992,13 +10999,6 @@
      "last": "Stump",
      "phone": "(502) 477-3207",
      "title": "County PVA"
-    },
-    {
-     "email": "katlyntaylor@spencercountyky.gov",
-     "first": "Katlyn",
-     "last": "Taylor",
-     "phone": "(502) 477-3211",
-     "title": "County Treasurer"
     },
     {
      "email": "coreythomas@spencercountyky.gov",
@@ -12304,7 +12304,7 @@
  },
  "source": {
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-11-26",
+  "read": "2026-12-04",
   "url": "https://kydlgweb.ky.gov/Counties/16_CountyHome.cfm"
  }
 }
