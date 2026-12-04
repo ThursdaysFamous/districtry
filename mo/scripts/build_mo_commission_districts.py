@@ -1062,7 +1062,6 @@ def split_by_line(c3, township, shapes, cut):
     edges that the township pairs in cut["along"] share, which must run
     north-south and lie within LINE_STRAIGHT_M of one straight line, and is
     carried on across the township; the part west of it is cut["west"]'s."""
-    import numpy as np  # noqa: PLC0415
     from pyproj import Transformer  # noqa: PLC0415
     from shapely.geometry import Polygon  # noqa: PLC0415
     from shapely.ops import transform as shp_transform  # noqa: PLC0415
@@ -1076,9 +1075,12 @@ def split_by_line(c3, township, shapes, cut):
         if len(got) < 2:
             raise RuntimeError("county %s: %s and %s share no edge" % (c3, a, b))
         pts += got
-    xs, ys = np.array([x for x, _ in pts]), np.array([y for _, y in pts])
-    slope, x0 = np.polyfit(ys, xs, 1)
-    stray = float(np.abs(xs - (x0 + slope * ys)).max())
+    # least squares x = x0 + slope * y
+    n = float(len(pts))
+    my, mx = sum(y for _, y in pts) / n, sum(x for x, _ in pts) / n
+    slope = (sum((y - my) * (x - mx) for x, y in pts) / sum((y - my) ** 2 for _, y in pts))
+    x0 = mx - slope * my
+    stray = max(abs(x - (x0 + slope * y)) for x, y in pts)
     if abs(slope) > 0.1 or stray > LINE_STRAIGHT_M:
         raise RuntimeError("county %s: the township line to carry on is not straight "
                            "(slope %.3f, a point %.1f m off)" % (c3, slope, stray))
