@@ -417,6 +417,17 @@
   "spreadPct": 6.9,
   "unplaced2020": 0
  },
+ "29151": {
+  "county": "Osage County",
+  "people2020": {
+   "Eastern District": 6530,
+   "Western District": 6744
+  },
+  "read": "2026-12-03",
+  "source": "townships",
+  "spreadPct": 3.2,
+  "unplaced2020": 0
+ },
  "29155": {
   "county": "Pemiscot County",
   "people2020": {
