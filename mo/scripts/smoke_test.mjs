@@ -215,6 +215,13 @@ const MORGAN_POINT = "38.22706,-92.7895";
 // 3rd Center, commission 1 (control: the State Capitol answers Jefferson
 // township, Cole, and no record of the county's layer).
 const GREENE_POINT = "37.2723,-93.45356";
+// The pole of inaccessibility of the part of Osage's Washington township east
+// of the straight line on its clerk's page, as the shipped file draws it
+// (shapely polylabel, 2026-12-03), 66 pixels east of that line on the scan:
+// the Eastern District. TIGERweb names Washington township, county 151, and
+// the 2020 Freeburg precinct there (control: the State Capitol answers
+// Jefferson township and JC-Ward 2 Precinct 1, Cole).
+const OSAGE_POINT = "38.34328,-91.8481";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -1370,7 +1377,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, CALLAWAY_POINT, PIKE_POINT, WASHINGTON_POINT, MORGAN_POINT, GREENE_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, CALLAWAY_POINT, PIKE_POINT, WASHINGTON_POINT, MORGAN_POINT, GREENE_POINT, OSAGE_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);
@@ -1379,14 +1386,15 @@ try {
       const info = await cardText(page, "county-commissioner");
       const text = info.text || "";
       const whereOk = p.source === "cole" ? text.includes("MidMO GIS")
+        : p.source === "townships" && (p.byPrecinct || p.byLine)
+          ? (p.sentOn ? text.includes(`a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`)
+            : text.includes(`clerk's own posted township map draws them, read on ${longDate(p.read)}`)) &&
+            text.includes(p.byLine ? "inside the township the map's line cuts through, along a straight line carried on from the township line the map's line follows"
+              : "inside a township the map splits, its 2020 voting precinct lines") &&
+            !text.includes("made of whole townships") && !text.includes("clerk pointed this app")
         : p.source === "townships" && p.sentOn
           ? text.includes("made of whole townships") &&
             text.includes(`map the county clerk's office sent to this app draws them, each made of whole townships, drawn here from the Census Bureau's township lines on ${longDate(p.sentOn)}`)
-        : p.source === "townships" && p.byPrecinct
-          ? (p.sentOn ? text.includes(`a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`)
-            : text.includes(`clerk's own posted township map draws them, read on ${longDate(p.read)}`)) &&
-            text.includes("inside a township the map splits, its 2020 voting precinct lines") &&
-            !text.includes("made of whole townships") && !text.includes("clerk pointed this app")
         : p.source === "townships"
           ? text.includes("made of whole townships") &&
             text.includes(`clerk pointed this app to that map on ${longDate(p.pointedOn)}`)

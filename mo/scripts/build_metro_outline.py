@@ -108,14 +108,14 @@ STATE_COUNTY_FIPS = (
 )
 # The COVERAGE ring: the counties whose commission or council district lines
 # the County Commission District layer draws, exactly the keys of
-# data/app/mo-commission-counties.json (56 on 2026-12-03).
+# data/app/mo-commission-counties.json (57 on 2026-12-04).
 METRO_COUNTY_FIPS = (
     "007", "011", "013", "017", "021", "025", "027", "029", "031", "037",
     "039", "041", "043", "051", "053", "057", "059", "063", "065", "067",
     "077", "079", "089", "093", "101", "107", "109", "111", "113", "115",
-    "117", "119", "125", "127", "131", "141", "143", "145", "155", "157",
-    "159", "161", "163", "167", "169", "173", "177", "185", "186", "195",
-    "201", "207", "217", "219", "221", "223",
+    "117", "119", "125", "127", "131", "141", "143", "145", "151", "155",
+    "157", "159", "161", "163", "167", "169", "173", "177", "185", "186",
+    "195", "201", "207", "217", "219", "221", "223",
 )
 STATE_FIPS = "29"
 # No dispatch entries: none of this instance's layers is county-dispatched
@@ -346,6 +346,7 @@ RING_COUNTIES = (
     "McDonald",
     "Miller",
     "Morgan",
+    "Osage",
     "New Madrid",
     "Newton",
     "Pemiscot",
