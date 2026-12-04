@@ -1326,10 +1326,13 @@ try {
   //         pole of inaccessibility, 13 km from its nearest edge (2026-10-16).
   //       - With the page's clock at 2 January 2027: both trial layers draw
   //         the 2027 maps and never fetch today's, so the Claiborne point is
-  //         in the district the 2027 file puts it in, and the cards name
-  //         nobody, because the lists of judges this app reads still describe
-  //         the earlier districts. The Supreme Court card still names its
-  //         justices, since that court is not redrawn.
+  //         in the district the 2027 file puts it in. The lists of judges
+  //         this app reads still describe the earlier districts, so the cards
+  //         name the people the Secretary of State certified as elected to
+  //         the 2027 district on 3 November 2026, each linked to the
+  //         certification, and nobody else from the earlier list; served a
+  //         roster without those results, they name nobody. The Supreme Court
+  //         card still names its justices, since that court is not redrawn.
   //       - The list of judges is refused: every card still names its
   //         district, says the names did not load, and names nobody.
   {
@@ -1477,7 +1480,7 @@ try {
       await context.close();
     }
 
-    {
+    for (const withElected of [true, false]) {
       const r27 = propsAt(maps.circuit2027, CLAIBORNE)[0] || {};
       const c27 = propsAt(maps.chancery2027, CLAIBORNE)[0] || {};
       const s = propsAt(maps.supreme, CLAIBORNE)[0] || {};
@@ -1486,6 +1489,11 @@ try {
       const page = await booted(context, `${BASE}#point=${CLAIBORNE}&layers=${ALL}`, async (pg) => {
         await pg.clock.setFixedTime(new Date("2027-01-02T12:00:00Z"));
         pg.on("request", (q) => asked.push(q.url()));
+        if (!withElected) {
+          const bare = JSON.parse(JSON.stringify({ courts: judges }));
+          for (const court of ["chancery", "circuit"]) delete bare.courts[court].elected2027;
+          await pg.route("**/data/app/ms-judge-roster.json", (q) => q.fulfill({ json: bare }));
+        }
       });
       const rInfo = await cardText(page, "ms-circuit-court");
       const cInfo = await cardText(page, "ms-chancery-court");
@@ -1495,14 +1503,35 @@ try {
       const today = fetched(/\/ms-(circuit|chancery)-court-districts\.json/);
       const later = fetched(/\/ms-circuit-court-districts-2027\.json/) && fetched(/\/ms-chancery-court-districts-2027\.json/);
       const redrawn = /These districts were redrawn on 1 January 2027/;
-      check("on 2 January 2027 the trial courts draw the 2027 maps, never fetch today's, and name nobody from lists of the earlier districts",
-        later && !today && !rInfo.error && !cInfo.error &&
-          rInfo.text.includes(`${ord(r27.unit)} Circuit District`) &&
-          cInfo.text.includes(`${ord(c27.unit)} Chancery District`) &&
-          redrawn.test(rInfo.text) && redrawn.test(cInfo.text) &&
-          nobody(rInfo, "circuit").length === 0 && nobody(cInfo, "chancery").length === 0 &&
-          !/from 1 january 2027/i.test(rInfo.text) && !rInfo.text.includes("3 November 2026"),
-        `2027 files=${later} today's files=${today} named=${nobody(rInfo, "circuit").slice(0, 2)} ${rInfo.text.slice(0, 160)}`);
+      const drawn = later && !today && !rInfo.error && !cInfo.error &&
+        rInfo.text.includes(`${ord(r27.unit)} Circuit District`) &&
+        cInfo.text.includes(`${ord(c27.unit)} Chancery District`) &&
+        !/from 1 january 2027/i.test(rInfo.text) && !rInfo.text.includes("are filled at the election");
+      if (!withElected) {
+        check("on 2 January 2027, served a roster without the elected judges, the trial courts draw the 2027 maps and name nobody from lists of the earlier districts",
+          drawn && redrawn.test(rInfo.text) && redrawn.test(cInfo.text) &&
+            nobody(rInfo, "circuit").length === 0 && nobody(cInfo, "chancery").length === 0,
+          `2027 files=${later} today's files=${today} named=${nobody(rInfo, "circuit").slice(0, 2)} ${rInfo.text.slice(0, 160)}`);
+        await context.close();
+        continue;
+      }
+      // The elected judges of the 2027 district at the point, and nobody the
+      // earlier list names whom the certification does not name for it.
+      const bad = [];
+      for (const [court, id, unit, info] of [["circuit", "ms-circuit-court", r27.unit, rInfo],
+        ["chancery", "ms-chancery-court", c27.unit, cInfo]]) {
+        const block = judges[court].elected2027 || { districts: {} };
+        const elected = ((block.districts[String(unit)] || {}).members || []).map((m) => m.name);
+        const links = await hrefs(page, id);
+        const others = nobody(info, court).filter((n) => !elected.includes(n));
+        if (!elected.length || !elected.every((n) => info.text.includes(n)) || others.length ||
+            !/elected on 3 november 2026 to the/i.test(info.text) || redrawn.test(info.text) ||
+            !/Secretary of State's certification/.test(info.text) || !links.includes(block.readFrom)) {
+          bad.push(`${court} ${unit}: elected=${elected.length} others=${others.slice(0, 2)} ${info.text.slice(0, 160)}`);
+        }
+      }
+      check("on 2 January 2027 the trial courts draw the 2027 maps, never fetch today's, and name the judges certified as elected to the 2027 district, linked to the certification",
+        drawn && bad.length === 0, `2027 files=${later} today's files=${today} ${bad.join(" | ")}`);
       const sNames = namesOf("supreme", s.unit);
       check("on 2 January 2027 the Supreme Court card still names its justices",
         !sInfo.error && sNames.length === 3 && sNames.every((n) => sInfo.text.includes(n)),
