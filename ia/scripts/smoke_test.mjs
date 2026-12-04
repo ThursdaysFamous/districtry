@@ -1106,6 +1106,25 @@ try {
           none.link === "Find your polling place now",
           JSON.stringify(none).slice(0, 300));
   }
+
+  // MAP THESE DISTRICTS (engine compare-stats): a link naming a city ward
+  // draws it. The ward layer is dispatched per city and the district index
+  // names no county for it, which until 2026-12-04 left every Iowa ward
+  // (and Chicago's) undrawn with "could not load this district's boundary".
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#d=cw.Ames-1`);
+    await page.waitForFunction(() => document.querySelector("path.chosen-outline") ||
+      /could not load/.test((document.querySelector(".chosen-block") || {}).textContent || ""), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+    const ward = await page.evaluate(() => ({
+      names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+      outlines: document.querySelectorAll("path.chosen-outline").length,
+      failed: /could not load/.test((document.querySelector(".chosen-block") || {}).textContent || ""),
+    }));
+    check("a link naming a city ward (d=) draws that ward",
+      ward.names.join() === "Ames Ward 1" && ward.outlines === 1 && !ward.failed, JSON.stringify(ward));
+    await context.close();
+  }
 } finally {
   await browser.close();
 }

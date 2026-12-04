@@ -2846,7 +2846,7 @@ try {
         // The first-visit tip (engine first-use) holds the invitation back
         // while it is open; 1n tests that. These checks are about the
         // invitation, so the tip has already been seen.
-        try { localStorage.setItem("districtry-first-use", "1"); } catch (e) { /* reported below */ }
+        try { localStorage.setItem("districtry-first-use", "2"); } catch (e) { /* reported below */ }
       });
     };
     const fireInstallEvent = (p) => p.evaluate(() => {
@@ -3319,7 +3319,7 @@ try {
   // 1n. THE FIRST VISIT (engine first-use, 2026-10-28, after two closed-test
   //     reviews asked for a tutorial). A first visit shows a short tip once,
   //     recorded under districtry-first-use, so a reload shows nothing; "Got
-  //     it" closes it and is counted; "Show me around" runs a four-step tour
+  //     it" closes it and is counted; "Show me around" runs a five-step tour
   //     whose steps ring something on screen, Back and Done work, and both are
   //     counted. While the tip is open the install invitation waits. A point
   //     selected with no layer on shows a "check a box" hint, which goes once a
@@ -3351,7 +3351,7 @@ try {
         layersOn: (function (st) { return Object.keys(st.layersOn).filter((k) => st.layersOn[k]).length; })(window[n].state),
       }), EXPORTS_NAME);
       check("a first visit shows the tip once, with three steps and the How to use link, and switches no layer on",
-        shown && state.stored === "1" && state.steps === 3 && state.help === "/help.html" && state.layersOn === 0,
+        shown && state.stored === "2" && state.steps === 3 && state.help === "/help.html" && state.layersOn === 0,
         JSON.stringify(state));
       await page.click(".first-use-ok");
       const gone = await page.evaluate(() => !document.querySelector(".first-use"));
@@ -3374,7 +3374,7 @@ try {
       await page.waitForSelector(".first-use .first-use-tour", { timeout: 10000 });
       await page.click(".first-use-tour");
       const seen = [];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         seen.push(await page.evaluate(() => ({
           title: (document.querySelector(".tour-title") || {}).textContent,
           ring: (function () { const r = document.querySelector(".tour-ring"); return !!r && !r.hidden && r.getBoundingClientRect().width > 0; })(),
@@ -3389,12 +3389,37 @@ try {
       }
       const left = await page.evaluate(() => !document.querySelector(".tour-card") && !document.querySelector(".tour-ring"));
       const titles = seen.filter((s) => s.title).map((s) => s.title);
-      check("the tour runs four steps, each ringing something on screen, and Back goes back",
-        titles.length === 4 && new Set(titles).size === 4 && seen.filter((s) => s.title).every((s) => s.ring) &&
+      check("the tour runs five steps, each ringing something on screen, and Back goes back",
+        titles.length === 5 && new Set(titles).size === 5 && titles.indexOf("Map the districts you name") === 1 && seen.filter((s) => s.title).every((s) => s.ring) &&
           seen.some((s) => s.back === titles[0]) && left,
         JSON.stringify(seen));
       check("the tour is counted when started and when finished, naming the map it was on",
         JSON.stringify(await firstUse(page)) === '["first-use/tour/il","first-use/tour-done/il"]', JSON.stringify(await firstUse(page)));
+      await context.close();
+    }
+    {
+      // A browser that saw the tip before "Map these districts" (the key's
+      // old "1") is shown the new-feature card once; "Show me how" starts
+      // the tour, and the card is counted apart from the tip.
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 800 } });
+      await context.addInitScript(() => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("districtry-first-use", "1"); sessionStorage.setItem("seeded", "1"); } } catch (e) { /* reported below */ } });
+      const page = await booted(context, BASE, stub);
+      const shown = await page.waitForSelector(".first-use-news .first-use-tour", { timeout: 10000 }).then(() => true, () => false);
+      const news = await page.evaluate(() => ({
+        title: (document.querySelector(".first-use-news .first-use-title") || {}).textContent,
+        stored: localStorage.getItem("districtry-first-use"),
+      }));
+      if (shown) await page.click(".first-use-news .first-use-tour");
+      const tour = await page.evaluate(() => (document.querySelector(".tour-count") || {}).textContent);
+      check("a browser that saw the old tip is shown the new-feature card once, and Show me how starts the tour",
+        shown && /^New: /.test(news.title || "") && news.stored === "2" && tour === "Step 1 of 5" &&
+          JSON.stringify(await firstUse(page)) === '["first-use/news-tour/il"]',
+        JSON.stringify({ shown, news, tour, counts: await firstUse(page) }));
+      await page.keyboard.press("Escape");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction((n) => !!window[n], EXPORTS_NAME, { timeout: BOOT_TIMEOUT });
+      await page.waitForTimeout(1500);
+      check("the new-feature card is not shown again", !(await page.$(".first-use")));
       await context.close();
     }
     {
@@ -3458,7 +3483,7 @@ try {
     }
     {
       const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 800 } });
-      await context.addInitScript(() => { try { localStorage.setItem("districtry-first-use", "1"); } catch (e) { /* reported below */ } });
+      await context.addInitScript(() => { try { localStorage.setItem("districtry-first-use", "2"); } catch (e) { /* reported below */ } });
       const page = await booted(context, `${BASE}#p=41.8825,-87.6285`, stub);
       const hinted = await page.waitForSelector("#no-layer-hint:not([hidden])", { timeout: 15000 }).then(() => true, () => false);
       await page.evaluate(() => {
