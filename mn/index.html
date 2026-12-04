@@ -1504,6 +1504,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color: var(--ink);
   }
   .first-use-steps { margin: 0 0 10px; padding-left: 1.3em; }
+  .first-use-text { margin: 0 0 10px; }
   .first-use-steps li + li { margin-top: 4px; }
   .first-use-actions, .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .tour-actions { justify-content: flex-end; }
@@ -24557,9 +24558,10 @@ function initMinnesotaExplorer() {
         the rule the install invitation follows. Never inside an iframe (an
         embedded map is someone else's page).
 
-     2. THE TOUR, four steps, each drawing a ring round one part of the page
-        (the search box, the results panel, the map, the How to use link) with
-        a card beside it. Back, Next and Close are buttons; Escape closes it.
+     2. THE TOUR, five steps, each drawing a ring round one part of the page
+        (the search box, the search box again for adding districts by name to
+        the map, the results panel, the map, the How to use link) with a card
+        beside it. Back, Next and Close are buttons; Escape closes it.
         A part that is not on screen (the How to use link folded into the More
         menu, say) is replaced by the next thing that is, and with nothing to
         ring the card sits in the middle of the screen.
@@ -24579,8 +24581,21 @@ function initMinnesotaExplorer() {
         split from the website, Adam answered "Yes" the same day). The
         traffic page counts them apart from reader actions, so a new feature's
         own buttons do not read as more use of the map. The privacy page names
-        the family and the key. */
+        the family and the key.
+
+     5. A NEW-FEATURE CARD, once per browser, for a reader who saw the tip
+        before the feature it names existed (Adam, 2026-12-04: "a new feature
+        announcement pop up that allows users to retake the tour with the new
+        functionality"). The same key holds which tip a browser has seen: the
+        tip writes DST_FIRST_USE_VERSION, and a browser holding an older value
+        (the tip's "1") is shown the card once, which writes the new value.
+        "Show me how" starts the tour, which includes the new step; "Got it"
+        closes it. Counted as first-use/news-tour and first-use/news-got-it.
+        No new storage key, so the privacy page's list of keys is unchanged.
+        A new feature later gets the next value and its own card text. */
   var DST_FIRST_USE_KEY = "districtry-first-use";
+  // "1": the tip; "2": the tip after "Map these districts" (2026-12-04)
+  var DST_FIRST_USE_VERSION = "2";
   var DST_HELP_URL = "/help.html";
   var DST_FIRST_USE_DELAY_MS = 900;
   var dstFirstUseBox = null;
@@ -24596,7 +24611,15 @@ function initMinnesotaExplorer() {
     try { return !!window.localStorage.getItem(DST_FIRST_USE_KEY); } catch (e) { return true; }
   }
   function dstMarkFirstUseSeen() {
-    try { window.localStorage.setItem(DST_FIRST_USE_KEY, "1"); } catch (e) { /* it may show again */ }
+    try { window.localStorage.setItem(DST_FIRST_USE_KEY, DST_FIRST_USE_VERSION); } catch (e) { /* it may show again */ }
+  }
+  // seen the tip, but before the newest feature: storage that cannot be read
+  // shows nothing, as for the tip
+  function dstNewsDue() {
+    try {
+      var v = window.localStorage.getItem(DST_FIRST_USE_KEY);
+      return !!v && v < DST_FIRST_USE_VERSION;
+    } catch (e) { return false; }
   }
   /* Read by the install invitation, so the two never sit on top of each
      other at the foot of a phone's screen. */
@@ -24608,6 +24631,45 @@ function initMinnesotaExplorer() {
     if (cls) el.className = cls;
     if (text) el.textContent = text;
     return el;
+  }
+  /* The new-feature card: the tip's box, with its own title, text and
+     counts, so the search box and Escape close it as they close the tip. */
+  function dstShowNews() {
+    if (dstFirstUseBox || dstTourState) return;
+    var host = document.querySelector(".map-col") || document.body;
+    var box = dstEl("aside", "first-use first-use-news");
+    box.setAttribute("aria-labelledby", "first-use-title");
+    box.dstNews = true;
+    var title = dstEl("h2", "first-use-title", "New: map the districts you name");
+    title.id = "first-use-title";
+    box.appendChild(title);
+    box.appendChild(dstEl("p", "first-use-text",
+      "Type a district's name, such as Ward 33, or the name of someone who represents one, and press " +
+      "Add to map. Add up to 10 to see them together, who represents each, and how much they overlap, " +
+      "without picking a spot. Then copy a link to share them."));
+    var actions = dstEl("div", "first-use-actions");
+    var tour = dstEl("button", "first-use-tour", "Show me how");
+    tour.type = "button";
+    tour.addEventListener("click", function () {
+      dstHideFirstUse();
+      dstFirstUseEvent("news-tour");
+      dstStartTour();
+    });
+    var ok = dstEl("button", "first-use-ok", "Got it");
+    ok.type = "button";
+    ok.addEventListener("click", function () {
+      dstHideFirstUse();
+      dstFirstUseEvent("news-got-it");
+    });
+    actions.appendChild(tour);
+    actions.appendChild(ok);
+    box.appendChild(actions);
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { dstHideFirstUse(); dstFirstUseEvent("news-got-it"); }
+    });
+    host.appendChild(box);
+    dstFirstUseBox = box;
+    dstMarkFirstUseSeen();
   }
   function dstHideFirstUse() {
     if (dstFirstUseBox && dstFirstUseBox.parentNode) dstFirstUseBox.parentNode.removeChild(dstFirstUseBox);
@@ -24670,6 +24732,9 @@ function initMinnesotaExplorer() {
       { find: function () { return document.getElementById("geocode-form"); },
         title: "Find your place",
         text: "Type your address here and press Search. You can also use your current location, or pick the spot on the map where you live." },
+      { find: function () { return document.getElementById("geocode-form"); },
+        title: "Map the districts you name",
+        text: "You can also type a district's name, such as Ward 33 or Congressional District 7, or the name of someone who represents one. Press Add to map beside it to draw that district without picking a spot. Add up to 10 to see who represents each and how much they overlap, then copy a link to share them." },
       { find: function () { return document.getElementById("results-col"); },
         title: "Choose what to see",
         text: "Once you have picked a place, a list of the kinds of district appears here. Check the ones you want, such as U.S. House District or State Senate District. Each one gets a card naming who represents you there." },
@@ -24833,17 +24898,22 @@ function initMinnesotaExplorer() {
      as tour-closed). Adam reported the tip covering the list, 2026-10-29. */
   function dstSearchStarted(e) {
     if (!e.target || e.target.id !== "geocode-input") return;
-    if (dstFirstUseBox) { dstHideFirstUse(); dstFirstUseEvent("got-it"); }
+    if (dstFirstUseBox) {
+      var news = dstFirstUseBox.dstNews;
+      dstHideFirstUse();
+      dstFirstUseEvent(news ? "news-got-it" : "got-it");
+    }
     if (dstTourState) dstEndTour(false);
   }
   document.addEventListener("focusin", dstSearchStarted);
   document.addEventListener("input", dstSearchStarted);
 
-  if (!dstFramed && !dstFirstUseSeen()) {
+  if (!dstFramed && (!dstFirstUseSeen() || dstNewsDue())) {
     dstFirstUsePending = true;
     setTimeout(function () {
       dstFirstUsePending = false;
       if (!dstFirstUseSeen()) dstShowFirstUse();
+      else if (dstNewsDue()) dstShowNews();
     }, DST_FIRST_USE_DELAY_MS);
   }
   /* ==== ENGINE:END first-use ==== */
