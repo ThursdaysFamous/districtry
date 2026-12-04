@@ -1504,6 +1504,7 @@ svg.leaflet-image-layer.leaflet-interactive path {
     color: var(--ink);
   }
   .first-use-steps { margin: 0 0 10px; padding-left: 1.3em; }
+  .first-use-text { margin: 0 0 10px; }
   .first-use-steps li + li { margin-top: 4px; }
   .first-use-actions, .tour-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .tour-actions { justify-content: flex-end; }
@@ -10476,11 +10477,13 @@ function initMissouriExplorer() {
     });
     li.appendChild(btn);
     // "Add to map" (chosen districts, compare-stats block): wrapped so the
-    // row's own button stays the one `li > button` that counts and selects
-    if (hit.id) {
+    // row's own button stays the one `li > button` that counts and selects.
+    // A person's row adds the district they were elected from.
+    var add = hit.district || (hit.id && hit);
+    if (add) {
       var wrap = document.createElement("span");
       wrap.className = "district-add-wrap";
-      wrap.appendChild(chosenAddButton(hit));
+      wrap.appendChild(chosenAddButton(add));
       li.appendChild(wrap);
     }
     return li;
@@ -11990,6 +11993,7 @@ function initMissouriExplorer() {
           if (!f || !f.geometry) return; // the list and this app's district list disagree: never guess
           hit.coords = f.geometry.coordinates;
           hit.bbox = (f.properties || {}).bbox;
+          hit.district = districtHit(got[1], f); // what "Add to map" adds: the district, named as a district
         }
         here.push(hit);
       });
@@ -12112,7 +12116,7 @@ function initMissouriExplorer() {
     "mo-judicial-circuit", // 46 judicial circuits of whole counties, 3,925 km2 mean area, measured 2026-11-28 on the drawn file — larger on average than a county, smaller than a Senate district
     "county",            // 115 counties (114 counties and the independent City of St. Louis), pre-built from TIGERweb; the instance's offline anchor layer
     "mo-house",          // 163 House districts — smaller on average than a county, larger than a school district
-    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 56 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
+    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 57 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
     "school-district-unified", // 445 unified districts, about 372 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; with the 71 elementary districts they cover the state exactly
     "school-district-elementary", // 71 elementary districts, about 177 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified tiling leaves
     "zip-code",          // 1,040 ZIP Code Tabulation Areas overlapping Missouri, of the 1,977 in the state's own bounding box, in a mirrored tile archive (measured 2026-10-26); about 163 km2 of land on average for the 1,977, and ranked by them, which are what the map draws where the archive is not used (on the raster basemap); the layer hides outside Missouri
@@ -17995,14 +17999,14 @@ function initMissouriExplorer() {
       : result.source === "posted"
       ? String(result.county) + "'s commission districts as the county's own " +
         "posted map of the Census Bureau's 2020 blocks draws them"
+      : result.source === "townships" && (result.byPrecinct || result.byLine)
+      ? String(result.county) + "'s commission districts as " + (result.sent
+        ? "a map the county clerk's office sent to this app draws them"
+        : "the county clerk's own posted township map draws them")
       : result.source === "townships" && result.sent
       ? String(result.county) + "'s commission districts as a map the county " +
         "clerk's office sent to this app draws them, each made of whole " +
         "townships, drawn here from the Census Bureau's township lines"
-      : result.source === "townships" && result.byPrecinct
-      ? String(result.county) + "'s commission districts as " + (result.sent
-        ? "a map the county clerk's office sent to this app draws them"
-        : "the county clerk's own posted township map draws them")
       : result.source === "townships"
       ? String(result.county) + "'s commission districts as the county's own " +
         "posted map draws them, each made of whole townships, drawn here from " +
@@ -18050,6 +18054,10 @@ function initMissouriExplorer() {
       : "") + (result.precinctsOnly
       ? " Each district is drawn here from the Census Bureau's 2020 lines of " +
         "the precincts the list puts in it."
+      : result.byLine
+      ? " They are drawn here from the Census Bureau's township lines and, " +
+        "inside the township the map's line cuts through, along a straight " +
+        "line carried on from the township line the map's line follows."
       : result.byPrecinct
       ? " They are drawn here from the Census Bureau's township lines and, " +
         "inside a township the " + (result.source === "listed" ? "list" : "map") +
@@ -18135,6 +18143,7 @@ function initMissouriExplorer() {
           byPrecinct: !!findPropCI(props, ["byprecinct"]),
           byStreet: !!findPropCI(props, ["bystreet"]),
           precinctsOnly: !!findPropCI(props, ["precinctsonly"]),
+          byLine: !!findPropCI(props, ["byline"]),
           approximate: !!findPropCI(props, ["approximate"]),
           sent: findPropCI(props, ["senton"]),
           described: findPropCI(props, ["describedon"]),
@@ -20981,24 +20990,40 @@ function initMissouriExplorer() {
   // dispatched layer loads only that county's file, any other its whole set
   // (the loaders are cached, so turning the layer on later fetches nothing
   // twice). The feature is the one holding the index's inside point.
+  // A county-dispatched layer's district: the named county's entry, or, for
+  // a district the index numbers once and names no county by (Chicago's
+  // wards, in a layer that also holds suburban wards), each entry whose
+  // coverage holds the index's point until one's boundary contains it.
+  function chosenCountyFeature(mod, c) {
+    var list = mod.countyEntries.filter(function (e) { return !c.county || e.key === c.county; });
+    if (!list.length) return Promise.reject(new Error("no county " + c.county));
+    var i = 0;
+    function next() {
+      if (i >= list.length) throw new Error("no district holds the index's point");
+      var e = list[i++];
+      return Promise.resolve().then(function () { return c.county || e.coverage(c.point); }).then(function (inside) {
+        if (!inside) return next();
+        return Promise.resolve().then(function () { return e.loadGeometry(); }).then(function (g) {
+          return findFeatureContaining(g, c.point) || next();
+        });
+      }, next);
+    }
+    return next();
+  }
   function chosenLoadFeature(c) {
     var mod = getLayerById(c.layer), rt = layerRuntime[c.layer];
-    var load;
+    var found;
     if (mod.countyEntries) {
-      var entry = null;
-      mod.countyEntries.forEach(function (e) { if (e.key === c.county) entry = e; });
-      load = entry ? Promise.resolve().then(function () { return entry.loadGeometry(); })
-        : Promise.reject(new Error("no county " + c.county));
-    } else if (rt && rt.geojson) {
-      load = Promise.resolve(rt.geojson);
+      found = chosenCountyFeature(mod, c);
     } else {
-      load = Promise.resolve().then(function () { return mod.overlay.load(); });
+      found = (rt && rt.geojson ? Promise.resolve(rt.geojson)
+        : Promise.resolve().then(function () { return mod.overlay.load(); })).then(function (geojson) {
+        var f = findFeatureContaining(geojson, c.point);
+        if (!f) throw new Error("no district holds the index's point");
+        return f;
+      });
     }
-    load.then(function (geojson) {
-      var f = findFeatureContaining(geojson, c.point);
-      if (!f) throw new Error("no district holds the index's point");
-      return f;
-    }).then(function (f) {
+    found.then(function (f) {
       if (chosenDistricts.indexOf(c) < 0) return;
       c.feature = f;
       chosenDraw(c);
@@ -22974,9 +22999,10 @@ function initMissouriExplorer() {
         the rule the install invitation follows. Never inside an iframe (an
         embedded map is someone else's page).
 
-     2. THE TOUR, four steps, each drawing a ring round one part of the page
-        (the search box, the results panel, the map, the How to use link) with
-        a card beside it. Back, Next and Close are buttons; Escape closes it.
+     2. THE TOUR, five steps, each drawing a ring round one part of the page
+        (the search box, the search box again for adding districts by name to
+        the map, the results panel, the map, the How to use link) with a card
+        beside it. Back, Next and Close are buttons; Escape closes it.
         A part that is not on screen (the How to use link folded into the More
         menu, say) is replaced by the next thing that is, and with nothing to
         ring the card sits in the middle of the screen.
@@ -22996,8 +23022,21 @@ function initMissouriExplorer() {
         split from the website, Adam answered "Yes" the same day). The
         traffic page counts them apart from reader actions, so a new feature's
         own buttons do not read as more use of the map. The privacy page names
-        the family and the key. */
+        the family and the key.
+
+     5. A NEW-FEATURE CARD, once per browser, for a reader who saw the tip
+        before the feature it names existed (Adam, 2026-12-04: "a new feature
+        announcement pop up that allows users to retake the tour with the new
+        functionality"). The same key holds which tip a browser has seen: the
+        tip writes DST_FIRST_USE_VERSION, and a browser holding an older value
+        (the tip's "1") is shown the card once, which writes the new value.
+        "Show me how" starts the tour, which includes the new step; "Got it"
+        closes it. Counted as first-use/news-tour and first-use/news-got-it.
+        No new storage key, so the privacy page's list of keys is unchanged.
+        A new feature later gets the next value and its own card text. */
   var DST_FIRST_USE_KEY = "districtry-first-use";
+  // "1": the tip; "2": the tip after "Map these districts" (2026-12-04)
+  var DST_FIRST_USE_VERSION = "2";
   var DST_HELP_URL = "/help.html";
   var DST_FIRST_USE_DELAY_MS = 900;
   var dstFirstUseBox = null;
@@ -23013,7 +23052,15 @@ function initMissouriExplorer() {
     try { return !!window.localStorage.getItem(DST_FIRST_USE_KEY); } catch (e) { return true; }
   }
   function dstMarkFirstUseSeen() {
-    try { window.localStorage.setItem(DST_FIRST_USE_KEY, "1"); } catch (e) { /* it may show again */ }
+    try { window.localStorage.setItem(DST_FIRST_USE_KEY, DST_FIRST_USE_VERSION); } catch (e) { /* it may show again */ }
+  }
+  // seen the tip, but before the newest feature: storage that cannot be read
+  // shows nothing, as for the tip
+  function dstNewsDue() {
+    try {
+      var v = window.localStorage.getItem(DST_FIRST_USE_KEY);
+      return !!v && v < DST_FIRST_USE_VERSION;
+    } catch (e) { return false; }
   }
   /* Read by the install invitation, so the two never sit on top of each
      other at the foot of a phone's screen. */
@@ -23025,6 +23072,45 @@ function initMissouriExplorer() {
     if (cls) el.className = cls;
     if (text) el.textContent = text;
     return el;
+  }
+  /* The new-feature card: the tip's box, with its own title, text and
+     counts, so the search box and Escape close it as they close the tip. */
+  function dstShowNews() {
+    if (dstFirstUseBox || dstTourState) return;
+    var host = document.querySelector(".map-col") || document.body;
+    var box = dstEl("aside", "first-use first-use-news");
+    box.setAttribute("aria-labelledby", "first-use-title");
+    box.dstNews = true;
+    var title = dstEl("h2", "first-use-title", "New: map the districts you name");
+    title.id = "first-use-title";
+    box.appendChild(title);
+    box.appendChild(dstEl("p", "first-use-text",
+      "Type a district's name, such as Ward 33, or the name of someone who represents one, and press " +
+      "Add to map. Add up to 10 to see them together, who represents each, and how much they overlap, " +
+      "without picking a spot. Then copy a link to share them."));
+    var actions = dstEl("div", "first-use-actions");
+    var tour = dstEl("button", "first-use-tour", "Show me how");
+    tour.type = "button";
+    tour.addEventListener("click", function () {
+      dstHideFirstUse();
+      dstFirstUseEvent("news-tour");
+      dstStartTour();
+    });
+    var ok = dstEl("button", "first-use-ok", "Got it");
+    ok.type = "button";
+    ok.addEventListener("click", function () {
+      dstHideFirstUse();
+      dstFirstUseEvent("news-got-it");
+    });
+    actions.appendChild(tour);
+    actions.appendChild(ok);
+    box.appendChild(actions);
+    box.addEventListener("keydown", function (e) {
+      if (e.key === "Escape") { dstHideFirstUse(); dstFirstUseEvent("news-got-it"); }
+    });
+    host.appendChild(box);
+    dstFirstUseBox = box;
+    dstMarkFirstUseSeen();
   }
   function dstHideFirstUse() {
     if (dstFirstUseBox && dstFirstUseBox.parentNode) dstFirstUseBox.parentNode.removeChild(dstFirstUseBox);
@@ -23087,6 +23173,9 @@ function initMissouriExplorer() {
       { find: function () { return document.getElementById("geocode-form"); },
         title: "Find your place",
         text: "Type your address here and press Search. You can also use your current location, or pick the spot on the map where you live." },
+      { find: function () { return document.getElementById("geocode-form"); },
+        title: "Map the districts you name",
+        text: "You can also type a district's name, such as Ward 33 or Congressional District 7, or the name of someone who represents one. Press Add to map beside it to draw that district without picking a spot. Add up to 10 to see who represents each and how much they overlap, then copy a link to share them." },
       { find: function () { return document.getElementById("results-col"); },
         title: "Choose what to see",
         text: "Once you have picked a place, a list of the kinds of district appears here. Check the ones you want, such as U.S. House District or State Senate District. Each one gets a card naming who represents you there." },
@@ -23250,17 +23339,22 @@ function initMissouriExplorer() {
      as tour-closed). Adam reported the tip covering the list, 2026-10-29. */
   function dstSearchStarted(e) {
     if (!e.target || e.target.id !== "geocode-input") return;
-    if (dstFirstUseBox) { dstHideFirstUse(); dstFirstUseEvent("got-it"); }
+    if (dstFirstUseBox) {
+      var news = dstFirstUseBox.dstNews;
+      dstHideFirstUse();
+      dstFirstUseEvent(news ? "news-got-it" : "got-it");
+    }
     if (dstTourState) dstEndTour(false);
   }
   document.addEventListener("focusin", dstSearchStarted);
   document.addEventListener("input", dstSearchStarted);
 
-  if (!dstFramed && !dstFirstUseSeen()) {
+  if (!dstFramed && (!dstFirstUseSeen() || dstNewsDue())) {
     dstFirstUsePending = true;
     setTimeout(function () {
       dstFirstUsePending = false;
       if (!dstFirstUseSeen()) dstShowFirstUse();
+      else if (dstNewsDue()) dstShowNews();
     }, DST_FIRST_USE_DELAY_MS);
   }
   /* ==== ENGINE:END first-use ==== */

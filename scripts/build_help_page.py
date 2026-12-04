@@ -219,8 +219,8 @@ def body():
         "Delia Ramirez" or just "Ramirez", and the map goes to their district.</li>
       <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
         senator, shows the whole state and opens the list of everyone the state elects.</li>
-      <li>Press <span class="ui">Add to map</span> beside a district to draw it without
-        picking a spot. Add up to 10 to see who represents each one and how much they
+      <li>Press <span class="ui">Add to map</span> beside a district, or beside a person's name
+        to draw the district they were elected from, without picking a spot. Add up to 10 to see who represents each one and how much they
         overlap, and share a link that names the districts, not an address.</li>
     </ul>
     <p>If the place or the person is in another state districtry covers, that state's map opens
@@ -257,6 +257,18 @@ def body():
       Press <span class="ui">Stats</span> on that card to list them, with how much of each lies
       inside, by people and by area.
       <span class="ui">Print or share</span> prints the list or saves it as a PDF.</p>
+    <p>To compare districts you already know by name, such as a ward and a police district,
+      you do not need an address:</p>
+    <ol>
+      <li>Type the first district's name in the search box, such as "Ward 33", or the name of
+        the person who represents it.</li>
+      <li>Press <span class="ui">Add to map</span> beside it. The map draws it, and its card
+        appears under "Your districts".</li>
+      <li>Add the next one the same way, up to 10. Under the cards, "How they overlap" says how
+        many people live in each pair and how much of each one's area the other covers.</li>
+      <li>Press <span class="ui">Copy link</span> to share the map with those districts on it.
+        The link names the districts, not an address.</li>
+    </ol>
   </section>
 
   <section id="share">
