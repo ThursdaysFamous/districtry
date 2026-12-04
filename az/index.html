@@ -11834,9 +11834,10 @@ function initArizonaExplorer() {
 
   /* ---------- search by officeholder name: "Delia Ramirez", "Ramirez" ----------
    * Adam, 2026-12-03 (thread "Search officeholders by name"): a name typed
-   * into the box finds the person who holds a seat, on the full name or the
-   * last name and never the first name alone, in this state and in every
-   * other. The list is ../fleet-officeholders.json, built at deploy time by
+   * into the box finds the person who holds a seat, on the full name, the
+   * last name or (Adam, 2026-12-03, "Searching by first name should
+   * prioritize in the state app the other apps") the first name, in this
+   * state and in every other. The list is ../fleet-officeholders.json, built at deploy time by
    * scripts/build_officeholder_search.py from the rosters the cards show. It
    * is matched here, like a district name, so a name typed is never sent
    * anywhere to be looked up.
@@ -11858,11 +11859,14 @@ function initArizonaExplorer() {
    * and from the query a title ("Senator", "Rep.", "Alderman"). The LAST
    * NAME is the last word, either half of a hyphenated last word ("Ocasio"
    * of Ocasio-Cortez), or the last two words run together ("LaSpata" for La
-   * Spata). A query matches when every word is a word of the name and one is
-   * the last name; its final word may be the start of one, three letters or
-   * more, for type-ahead. So "Ramirez", "Delia Ramirez" and "Ramirez Delia"
-   * find her and "Delia" alone finds nobody: a first name names too many
-   * people (Adam: "First and last name"). A first name is also matched by
+   * Spata). A query matches when every word is a word of the name; its final
+   * word may be the start of one, three letters or more, for type-ahead. So
+   * "Ramirez", "Delia Ramirez", "Ramirez Delia" and "Delia" all find her. A
+   * query with no last name in it ranks below one with, since a first name
+   * names many people: this state's people are listed first (at most
+   * PEOPLE_HERE_ROWS), then other states' (PEOPLE_AWAY_ROWS and a count of
+   * the rest). Until 2026-12-03 a first name alone found nobody (Adam's
+   * first rule, "First and last name"). A first name is also matched by
    * its common short form and back (PERSON_SHORT): rosters print "Mike" and
    * "Michael" about equally often (measured 2026-12-03, 29 and 27 of the
    * fleet's first names), and a reader may type either.
@@ -11941,7 +11945,8 @@ function initArizonaExplorer() {
     }
     return fleetPeoplePromise;
   }
-  // 2 = a full name, 1 = a last name alone or a name being typed, 0 = no match
+  // 2 = a full name, 1 = a last name alone or a name being typed,
+  // 0.5 = no last name in it (a first name alone), 0 = no match
   function personScore(e, words) {
     var lastHit = false, whole = true;
     for (var i = 0; i < words.length; i++) {
@@ -11955,7 +11960,7 @@ function initArizonaExplorer() {
       if (!hit) return 0;
       if (e.last[hit]) lastHit = true;
     }
-    if (!lastHit) return 0;
+    if (!lastHit) return 0.5;
     return whole && words.length > 1 ? 2 : 1;
   }
   // the district list's features by layer, id and (for a county-dispatched
@@ -11971,7 +11976,7 @@ function initArizonaExplorer() {
     return by;
   }
   function findPeople(q) {
-    var none = { here: [], away: [], more: 0, exact: false };
+    var none = { here: [], away: [], more: 0, moreHere: 0, exact: false };
     if (/\d/.test(q)) return Promise.resolve(none);
     var words = [];
     personWords(q).forEach(function (w) {
@@ -12001,10 +12006,11 @@ function initArizonaExplorer() {
       };
       here.sort(order);
       away.sort(order);
+      var moreHere = Math.max(0, here.length - PEOPLE_HERE_ROWS);
       here = here.slice(0, PEOPLE_HERE_ROWS);
       var more = Math.max(0, away.length - PEOPLE_AWAY_ROWS);
       away = away.slice(0, PEOPLE_AWAY_ROWS);
-      return { here: here, away: away, more: more,
+      return { here: here, away: away, more: more, moreHere: moreHere,
         exact: here.concat(away).some(function (h) { return h.score === 2; }) };
     });
   }
@@ -12029,6 +12035,11 @@ function initArizonaExplorer() {
       if (!/\bdistrict-(result|hint|away)\b/.test(rows[i].className)) before = rows[i];
     }
     p.here.forEach(function (hit) { geoResultsList.insertBefore(personRow(hit), before); });
+    // a first name can name dozens here, so the rows left out are counted
+    if (p.moreHere) {
+      geoResultsList.insertBefore(districtHintRow({ name: p.moreHere + " more in this state",
+        note: "Type more of the name" }), before);
+    }
     p.away.forEach(function (hit) {
       var li = personAwayRow(hit);
       if (li) geoResultsList.insertBefore(li, before);
