@@ -20,8 +20,8 @@ the City of St. Louis, Census TIGERweb, the state outline the lighter wash cover
 governing body and its other elected officers), **U.S. House** (8 districts, TIGERweb geometry
 joined to the public-domain unitedstates/congress-legislators roster), **Missouri Senate** and
 **Missouri House** (34 and 163 districts, the state's own maps of the 2022 plans joined to each
-chamber's own publications), **County Commission District** (`county-commissioner`, 112 districts
-in the 56 counties whose own published maps, files or clerks give the lines, joined to the County card's roster),
+chamber's own publications), **County Commission District** (`county-commissioner`, 114 districts
+in the 57 counties whose own published maps, files or clerks give the lines, joined to the County card's roster),
 **City Council District** (`city-ward`, 110 wards in 19 of the 27 cities of 25,000 or more, from each city's
 own map or St. Louis County's election board, joined to the City card's roster),
 the TIGERweb fabric, drawn and answered from tile files this site serves (`scripts/mirror_tiger_tiles.py`) — **Township** (`county-subdivision`, 1,394,
@@ -110,7 +110,7 @@ two commission districts are drawn by its commission "without dividing municipal
 (RSMo 49.010), and no statewide map of them was found. Townships are not a substitute: tested
 against three counties' own maps on 2026-10-21, Franklin's twelve townships fall whole inside its
 districts, while Buchanan splits 2 of 12 and Clay 2 of 7. Since 2026-10-23 the County Commission
-District layer draws 56 counties (`mo/scripts/build_mo_commission_districts.py`, `--check` in CI):
+District layer draws 57 counties (`mo/scripts/build_mo_commission_districts.py`, `--check` in CI):
 21 from the commissioner district layer of the county's own map viewer, Cole from MidMO GIS's
 download, Lawrence from its posted map, whose line runs along whole townships drawn from TIGER, and Cass
 from the shapefile its GIS office e-mailed on 2026-10-23 (kept as sent in `mo/data/source/raw/`, held
@@ -155,10 +155,14 @@ along township lines but through Osage township, where it follows the 2020 preci
 Gravois Mills and Indian Creek (east), drawn from TIGER's townships and those 2020 voting districts. Since 2026-12-03
 it also draws Greene, from the county's own precinct layer (the one its sample ballot map reads), whose records each
 carry the commission district the precinct votes in; its GIS office e-mailed a map of the line that day, and all 118
-precincts lie on the side of it the layer records, so its card and county page do not carry the unchecked-line sentence. **The card says the line is not checked against the
+precincts lie on the side of it the layer records, so its card and county page do not carry the unchecked-line sentence. Since 2026-12-04
+it also draws Osage, from the plat book page its clerk e-mailed on 2026-11-19, whose straight blue line (the clerk wrote on
+2026-12-02 that it marks the East and West districts) runs along the range line between Ranges 8 and 9 West: along the
+Linn-Benton and Linn-Crawford township lines, then straight on through Washington township, where neither the 2020 precincts
+nor the Census blocks follow it, so Washington is cut along that township line carried on (`split_by_line`). **The card says the line is not checked against the
 county's election records**, because no viewer dates its lines and Missouri sets no redistricting
 date; the Secretary of State's per-jurisdiction precinct reports (SUN0000590, not ordered) would be
-that check. The layer hides in the other 58 counties and the City of St. Louis, which stay in gap
+that check. The layer hides in the other 57 counties and the City of St. Louis, which stay in gap
 `mo-county-commission-district-lines`; a county joins when its own map proves the lines.
 
 **TWO SCHOOL LAYERS TILE THE STATE BETWEEN THEM.** TIGER holds 445 unified and 71 elementary

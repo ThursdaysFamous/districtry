@@ -89,7 +89,11 @@ precinct lines; the county's own precinct layer, the one the sample ballot
 map on its election website reads, records the commission district of each
 precinct, and every precinct is on the side of the map's line that the
 layer records, so each district is drawn as its precincts (BALLOT below).
-Those 56 are SOURCES below. The other 58 counties and the City of St. Louis are not
+And Osage's clerk e-mailed, on 2026-11-19, a township plat page whose
+straight line runs along township lines and on through Washington township,
+drawn from TIGER's townships and, in Washington, along that line carried on
+straight from the township line it follows (LINE below).
+Those 57 are SOURCES below. The other 57 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -550,6 +554,32 @@ SOURCES = {
                 "Eastern District": ["Gravois Mills", "Indian Creek"],
                 "Western District": ["Laurie"]}},
             "sent": "2026-12-02"},
+    # Osage's clerk (Brooke Dudenhoeffer) e-mailed, on 2026-11-19, one scanned
+    # page of a 2026 Mapping Solutions plat book, "Political Townships with
+    # Commissioners' Districts Map" (that publisher's page, kept out of this
+    # repository; SHA-256 f4fb0538ce2b3803e549d8963907fccbcced68defee4af26518594fc4937f848),
+    # and wrote on 2026-12-02 that its blue line down the middle of the county
+    # marks the districts, East and West; the page prints Commissioner District
+    # #2 under the west half and #1 under the east. Lined up with TIGER's
+    # county outline (1.2% of the page's coloured county falls outside it,
+    # about 22 m to a pixel), the line is straight and lies on the range line
+    # between Ranges 8 and 9 West that the page marks at its foot: within a
+    # pixel of TIGER's Linn-Benton and Linn-Crawford township lines, then on
+    # straight through Washington township to the south county line (the
+    # line's pixels there lie a median 2 to 26 m from the township line
+    # carried on). It splits Washington and two of its 2020 precincts
+    # (Rich Fountain and Freeburg), and the Census blocks there do not follow
+    # it (10 blocks lose more than a fifth of their area to the other side),
+    # so Washington is cut along the line itself, carried on from those two
+    # township lines (split_by_line). The roster prints Eastern and Western
+    # District.
+    "151": {"townships": {
+                "Eastern District": ["Benton", "Crawford", "Jefferson"],
+                "Western District": ["Jackson", "Linn"]},
+            "line": {"Washington": {
+                "along": [["Linn", "Benton"], ["Linn", "Crawford"]],
+                "west": "Western District", "east": "Eastern District"}},
+            "sent": "2026-11-19"},
     # Greene's GIS office (Anthony Gifford) e-mailed, on 2026-12-03 after the
     # follow-up letter, a one-page map from ArcMap, "Commission District's in
     # Greene County" (kept out of this repository; SHA-256 72e7fe9218ee1d2ad98b0f
@@ -840,6 +870,10 @@ MAX_GAP = 0.005
 MAX_OVERLAP = 0.0005
 SIMPLIFY_M = 5.0
 FIDELITY_MAX_M = 8.0
+# How far a township line carried on across a township (split_by_line) may
+# stray from straight: Osage's Linn-Benton and Linn-Crawford lines lie within
+# 25.3 m of one line (measured 2026-12-03), one pixel of the county's page.
+LINE_STRAIGHT_M = 40.0
 # A county line drawn by the County card and the line between the districts
 # meet; within this distance of a county line the witness does not count a
 # disagreement (the two files are rounded to 6 decimals on their own).
@@ -1021,6 +1055,45 @@ def fetch_split_township(c3, township, shape_, seats):
             for seat, ps in seats.items()}
 
 
+def split_by_line(c3, township, shapes, cut):
+    """A township a county's map cuts with a straight line that runs on from
+    a township line (Osage's Washington, cut along the range line between
+    Ranges 8 and 9 West), as {seat: part}. The line is fitted through the
+    edges that the township pairs in cut["along"] share, which must run
+    north-south and lie within LINE_STRAIGHT_M of one straight line, and is
+    carried on across the township; the part west of it is cut["west"]'s."""
+    from pyproj import Transformer  # noqa: PLC0415
+    from shapely.geometry import Polygon  # noqa: PLC0415
+    from shapely.ops import transform as shp_transform  # noqa: PLC0415
+    fwd = Transformer.from_crs("EPSG:4326", CRS_EQUAL_AREA, always_xy=True).transform
+    inv = Transformer.from_crs(CRS_EQUAL_AREA, "EPSG:4326", always_xy=True).transform
+    pts = []
+    for a, b in cut["along"]:
+        edge = shp_transform(fwd, shapes[a]).boundary.intersection(
+            shp_transform(fwd, shapes[b]).boundary)
+        got = [xy for g in getattr(edge, "geoms", [edge]) for xy in getattr(g, "coords", [])]
+        if len(got) < 2:
+            raise RuntimeError("county %s: %s and %s share no edge" % (c3, a, b))
+        pts += got
+    # least squares x = x0 + slope * y
+    n = float(len(pts))
+    my, mx = sum(y for _, y in pts) / n, sum(x for x, _ in pts) / n
+    slope = (sum((y - my) * (x - mx) for x, y in pts) / sum((y - my) ** 2 for _, y in pts))
+    x0 = mx - slope * my
+    stray = max(abs(x - (x0 + slope * y)) for x, y in pts)
+    if abs(slope) > 0.1 or stray > LINE_STRAIGHT_M:
+        raise RuntimeError("county %s: the township line to carry on is not straight "
+                           "(slope %.3f, a point %.1f m off)" % (c3, slope, stray))
+    part = shp_transform(fwd, shapes[township])
+    lo, hi = part.bounds[1] - 1000.0, part.bounds[3] + 1000.0
+    west_of = Polygon([(x0 + slope * lo, lo), (x0 + slope * hi, hi),
+                       (x0 + slope * hi - 1e5, hi), (x0 + slope * lo - 1e5, lo)]).segmentize(100.0)
+    west, east = part.intersection(west_of), part.difference(west_of)
+    if min(west.area, east.area) < 0.01 * part.area:
+        raise RuntimeError("county %s: the line does not cut %s" % (c3, township))
+    return {cut["west"]: shp_transform(inv, west), cut["east"]: shp_transform(inv, east)}
+
+
 def fetch_townships(c3, spec):
     """The county's districts as unions of whole TIGER townships, and of the
     parts of any township SOURCES splits by precinct. Every township the
@@ -1036,7 +1109,8 @@ def fetch_townships(c3, spec):
     for f in data.get("features") or []:
         shapes[f["attributes"]["BASENAME"]] = _esri_rings_to_shape(f["geometry"]["rings"])
     split = spec.get("precincts") or {}
-    named = [t for ts in spec["townships"].values() for t in ts] + list(split)
+    cut = spec.get("line") or {}
+    named = [t for ts in spec["townships"].values() for t in ts] + list(split) + list(cut)
     if sorted(named) != sorted(shapes) or len(set(named)) != len(named):
         raise RuntimeError("county %s: SOURCES names townships %r, the Census draws %r"
                            % (c3, sorted(named), sorted(shapes)))
@@ -1046,6 +1120,12 @@ def fetch_townships(c3, spec):
             raise RuntimeError("county %s %s: split among %r, not the districts %r"
                                % (c3, township, sorted(seats), sorted(parts)))
         for seat, part in fetch_split_township(c3, township, shapes[township], seats).items():
+            parts[seat].append(part)
+    for township, line in cut.items():
+        if sorted((line["west"], line["east"])) != sorted(parts):
+            raise RuntimeError("county %s %s: cut between %r, not the districts %r"
+                               % (c3, township, sorted((line["west"], line["east"])), sorted(parts)))
+        for seat, part in split_by_line(c3, township, shapes, line).items():
             parts[seat].append(part)
     return [(seat, unary_union(ps).buffer(0)) for seat, ps in sorted(parts.items())]
 
@@ -1333,6 +1413,8 @@ def build_county(c3, spec, county_feature, roster, today):
             feats[-1]["properties"]["byPrecinct"] = True
             if "townships" not in spec:
                 feats[-1]["properties"]["precinctsOnly"] = True
+        if spec.get("line"):
+            feats[-1]["properties"]["byLine"] = True
         if spec.get("approximate"):
             feats[-1]["properties"]["approximate"] = True
         if spec.get("listed"):
@@ -1525,6 +1607,8 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: byPrecinct %r" % (where, p.get("byPrecinct")))
         if bool(p.get("precinctsOnly")) != ("precincts" in spec and "townships" not in spec):
             problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
+        if bool(p.get("byLine")) != ("line" in spec):
+            problems.append("%s: byLine %r" % (where, p.get("byLine")))
         if bool(p.get("approximate")) != bool(spec.get("approximate")):
             problems.append("%s: approximate %r" % (where, p.get("approximate")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:
