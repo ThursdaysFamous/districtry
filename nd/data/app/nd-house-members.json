@@ -3,14 +3,11 @@
     "seats": 2,
     "members": [
       {
-        "name": "Patrick R. Hatlestad",
+        "name": "Laurie Garbel",
         "party": "Republican",
-        "email": "phatlestad@ndlegis.gov",
-        "phone": "home 701-577-6656",
-        "phonesExtra": [
-          "cell 701-770-8899"
-        ],
-        "url": "https://ndlegis.gov/biography/patrick-r-hatlestad"
+        "email": "lgarbel@ndlegis.gov",
+        "phone": "cell 701-570-8908",
+        "url": "https://ndlegis.gov/biography/laurie-garbel"
       },
       {
         "name": "David Richter",
@@ -51,17 +48,21 @@
     "seats": 2,
     "members": [
       {
-        "name": "Jeff Hoverson",
+        "name": "Blaine DesLauriers",
         "party": "Republican",
-        "email": "jahoverson@ndlegis.gov",
-        "phone": "cell 701-340-8237",
-        "url": "https://ndlegis.gov/biography/jeff-hoverson"
+        "email": "bdeslauriers@ndlegis.gov",
+        "phone": "cell 701-720-2400",
+        "url": "https://ndlegis.gov/biography/blaine-deslauriers"
       },
       {
-        "name": "Lori VanWinkle",
+        "name": "Timothy Mihalick",
         "party": "Republican",
-        "email": "lvanwinkle@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/lori-vanwinkle"
+        "email": "tmihalick@ndlegis.gov",
+        "phone": "work 701-857-7156",
+        "phonesExtra": [
+          "cell 701-240-6846"
+        ],
+        "url": "https://ndlegis.gov/biography/timothy-mihalick"
       }
     ]
   },
@@ -69,20 +70,19 @@
     "seats": 2,
     "members": [
       {
-        "name": "Jay Fisher",
+        "name": "Roger Brabandt",
         "party": "Republican",
-        "email": "jayfisher@ndlegis.gov",
-        "phone": "cell 701-500-5726",
-        "url": "https://ndlegis.gov/biography/jay-fisher"
+        "email": "rbrabandt@ndlegis.gov",
+        "phone": "home 701-839-6577",
+        "phonesExtra": [
+          "cell 701-720-3003"
+        ],
+        "url": "https://ndlegis.gov/biography/roger-brabandt"
       },
       {
         "name": "Scott Louser",
         "party": "Republican",
         "email": "slouser@ndlegis.gov",
-        "phone": "work 701-852-8151",
-        "phonesExtra": [
-          "cell 701-833-8489"
-        ],
         "url": "https://ndlegis.gov/biography/scott-louser"
       }
     ]
@@ -101,10 +101,10 @@
         "url": "https://ndlegis.gov/biography/dick-anderson"
       },
       {
-        "name": "Daniel R. Vollmer",
+        "name": "Dan Vollmer",
         "party": "Republican",
         "email": "dvollmer@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/daniel-r-vollmer"
+        "url": "https://ndlegis.gov/biography/dan-vollmer"
       }
     ]
   },
@@ -112,21 +112,18 @@
     "seats": 2,
     "members": [
       {
-        "name": "Jason Dockter",
+        "name": "Steve Sauter",
         "party": "Republican",
-        "email": "jddockter@ndlegis.gov",
-        "phone": "work 701-258-9848",
-        "phonesExtra": [
-          "cell 701-214-0486"
-        ],
-        "url": "https://ndlegis.gov/biography/jason-dockter"
+        "email": "ssauter@ndlegis.gov",
+        "phone": "cell 701-321-2452",
+        "url": "https://ndlegis.gov/biography/steve-sauter"
       },
       {
-        "name": "Matthew Heilman",
+        "name": "Greg Vetter",
         "party": "Republican",
-        "email": "mheilman@ndlegis.gov",
-        "phone": "cell 701-989-8268",
-        "url": "https://ndlegis.gov/biography/matthew-heilman"
+        "email": "gvetter@ndlegis.gov",
+        "phone": "cell 701-220-6281",
+        "url": "https://ndlegis.gov/biography/greg-vetter"
       }
     ]
   },
@@ -159,15 +156,14 @@
         "name": "Collette Brown",
         "party": "Democratic",
         "email": "cbrown@ndlegis.gov",
-        "phone": "cell 701-230-5723",
         "url": "https://ndlegis.gov/biography/collette-brown"
       },
       {
-        "name": "Jayme Davis",
+        "name": "Duane Poitra",
         "party": "Democratic",
-        "email": "jdavis@ndlegis.gov",
-        "phone": "cell 701-202-8700",
-        "url": "https://ndlegis.gov/biography/jayme-davis"
+        "email": "dpoitra@ndlegis.gov",
+        "phone": "cell 701-550-1588",
+        "url": "https://ndlegis.gov/biography/duane-poitra"
       }
     ]
   },
@@ -194,17 +190,18 @@
     "seats": 2,
     "members": [
       {
-        "name": "Gretchen Dobervich",
+        "name": "Anastassiya Andrianova",
         "party": "Democratic",
-        "email": "gdobervich@ndlegis.gov",
-        "phone": "cell 701-361-5627",
-        "url": "https://ndlegis.gov/biography/gretchen-dobervich"
+        "email": "aandrianova@ndlegis.gov",
+        "phone": "cell 701-353-5228",
+        "url": "https://ndlegis.gov/biography/anastassiya-andrianova"
       },
       {
-        "name": "Adam Goldwyn",
-        "party": "Democratic",
-        "email": "agoldwyn@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/adam-goldwyn"
+        "name": "Doug Sharbono",
+        "party": "Republican",
+        "email": "dsharbono@ndlegis.gov",
+        "phone": "cell 701-212-3944",
+        "url": "https://ndlegis.gov/biography/doug-sharbono"
       }
     ]
   },
@@ -221,7 +218,7 @@
         "name": "Bernie Satrom",
         "party": "Republican",
         "email": "blsatrom@ndlegis.gov",
-        "phone": "cell 701-320-7239",
+        "phone": "work 701-252-4058",
         "url": "https://ndlegis.gov/biography/bernie-satrom"
       }
     ]
@@ -233,6 +230,7 @@
         "name": "Jim Jonas",
         "party": "Republican",
         "email": "jjonas@ndlegis.gov",
+        "phone": "cell 701-388-8525",
         "url": "https://ndlegis.gov/biography/jim-jonas"
       },
       {
@@ -251,10 +249,6 @@
         "name": "Jon O. Nelson",
         "party": "Republican",
         "email": "jonelson@ndlegis.gov",
-        "phone": "home 701-776-6738",
-        "phonesExtra": [
-          "cell 701-771-2193"
-        ],
         "url": "https://ndlegis.gov/biography/jon-o-nelson"
       },
       {
@@ -280,14 +274,14 @@
         "url": "https://ndlegis.gov/biography/kathy-frelich"
       },
       {
-        "name": "Donna Henderson",
+        "name": "Corry G. Kenner",
         "party": "Republican",
-        "email": "dhenderson@ndlegis.gov",
-        "phone": "home 701-697-5104",
+        "email": "ckenner@ndlegis.gov",
+        "phone": "home 701-662-8289",
         "phonesExtra": [
-          "cell 701-370-3250"
+          "cell 701-351-3301"
         ],
-        "url": "https://ndlegis.gov/biography/donna-henderson"
+        "url": "https://ndlegis.gov/biography/corry-g-kenner"
       }
     ]
   },
@@ -313,11 +307,14 @@
     "seats": 2,
     "members": [
       {
-        "name": "Landon Bahl",
+        "name": "Reed M. Johnson",
         "party": "Republican",
-        "email": "lbahl@ndlegis.gov",
-        "phone": "cell 701-340-7732",
-        "url": "https://ndlegis.gov/biography/landon-bahl"
+        "email": "rjohnson@ndlegis.gov",
+        "phone": "work 701-787-8802",
+        "phonesExtra": [
+          "cell 701-590-0066"
+        ],
+        "url": "https://ndlegis.gov/biography/reed-m-johnson"
       },
       {
         "name": "Mark Sanford",
@@ -380,6 +377,7 @@
         "name": "Dave Rustebakke",
         "party": "Republican",
         "email": "drustebakke@ndlegis.gov",
+        "phone": "cell 701-741-8315",
         "url": "https://ndlegis.gov/biography/dave-rustebakke"
       }
     ]
@@ -388,24 +386,18 @@
     "seats": 2,
     "members": [
       {
+        "name": "Laura Dronen",
+        "party": "Democratic",
+        "email": "ldronen@ndlegis.gov",
+        "phone": "cell 701-238-6384",
+        "url": "https://ndlegis.gov/biography/laura-dronen"
+      },
+      {
         "name": "LaurieBeth Hager",
         "party": "Democratic",
         "email": "lbhager@ndlegis.gov",
-        "phone": "home and work 701-280-2535",
-        "phonesExtra": [
-          "cell 701-371-1407"
-        ],
+        "phone": "cell 701-371-1407",
         "url": "https://ndlegis.gov/biography/lauriebeth-hager"
-      },
-      {
-        "name": "Mary Schneider",
-        "party": "Democratic",
-        "email": "mschneider@ndlegis.gov",
-        "phone": "home 701-235-0316",
-        "phonesExtra": [
-          "work and cell 701-306-0860"
-        ],
-        "url": "https://ndlegis.gov/biography/mary-schneider"
       }
     ]
   },
@@ -432,20 +424,18 @@
     "seats": 2,
     "members": [
       {
+        "name": "Corey A. Johnson",
+        "party": "Republican",
+        "email": "cjohnson@ndlegis.gov",
+        "phone": "cell 701-428-2231",
+        "url": "https://ndlegis.gov/biography/corey-a-johnson"
+      },
+      {
         "name": "Dennis Nehring",
         "party": "Republican",
         "email": "denehring@ndlegis.gov",
-        "phone": "home 701-875-4257",
-        "phonesExtra": [
-          "cell 701-609-0869"
-        ],
+        "phone": "cell 701-609-0869",
         "url": "https://ndlegis.gov/biography/dennis-nehring"
-      },
-      {
-        "name": "Nico Rios",
-        "party": "Republican",
-        "email": "nrios@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/nico-rios"
       }
     ]
   },
@@ -462,7 +452,7 @@
         "name": "Dwight Kiefert",
         "party": "Republican",
         "email": "dhkiefert@ndlegis.gov",
-        "phone": "home and work 701-845-0760",
+        "phone": "home 701-845-0760",
         "phonesExtra": [
           "cell 701-490-0443"
         ],
@@ -474,17 +464,18 @@
     "seats": 2,
     "members": [
       {
+        "name": "Terry Goerger",
+        "party": "Republican",
+        "email": "tgoerger@ndlegis.gov",
+        "phone": "cell 701-640-0777",
+        "url": "https://ndlegis.gov/biography/terry-goerger"
+      },
+      {
         "name": "Alisa Mitskog",
         "party": "Democratic",
         "email": "amitskog@ndlegis.gov",
         "phone": "work 701-642-6444",
         "url": "https://ndlegis.gov/biography/alisa-mitskog"
-      },
-      {
-        "name": "Kathy Skroch",
-        "party": "Republican",
-        "email": "kskroch@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/kathy-skroch"
       }
     ]
   },
@@ -497,17 +488,16 @@
         "email": "rmaki@ndlegis.gov",
         "phone": "home 701-842-6454",
         "phonesExtra": [
-          "work 701-580-7547",
           "cell 701-300-1654"
         ],
         "url": "https://ndlegis.gov/biography/roger-a-maki"
       },
       {
-        "name": "Kelby Timmons",
+        "name": "Brent Schwan",
         "party": "Republican",
-        "email": "ktimmons@ndlegis.gov",
-        "phone": "cell 701-339-5471",
-        "url": "https://ndlegis.gov/biography/kelby-timmons"
+        "email": "bschwan@ndlegis.gov",
+        "phone": "cell 701-595-3361",
+        "url": "https://ndlegis.gov/biography/brent-schwan"
       }
     ]
   },
@@ -515,10 +505,11 @@
     "seats": 2,
     "members": [
       {
-        "name": "TJ Brown",
+        "name": "Shawn Kessel",
         "party": "Republican",
-        "email": "tbrown@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/tj-brown"
+        "email": "skessel@ndlegis.gov",
+        "phone": "cell 701-690-7776",
+        "url": "https://ndlegis.gov/biography/shawn-kessel"
       },
       {
         "name": "Gregory Stemen",
@@ -546,7 +537,6 @@
         "name": "Jim Grueneich",
         "party": "Republican",
         "email": "jgrueneich@ndlegis.gov",
-        "phone": "cell 701-535-0286",
         "url": "https://ndlegis.gov/biography/jim-grueneich"
       }
     ]
@@ -562,11 +552,14 @@
         "url": "https://ndlegis.gov/biography/craig-headland"
       },
       {
-        "name": "Don Vigesaa",
+        "name": "Kevin Wolsky",
         "party": "Republican",
-        "email": "dwvigesaa@ndlegis.gov",
-        "phone": "home 701-797-2448",
-        "url": "https://ndlegis.gov/biography/don-vigesaa"
+        "email": "kwolsky@ndlegis.gov",
+        "phone": "home 701-652-2800",
+        "phonesExtra": [
+          "cell 701-307-0510"
+        ],
+        "url": "https://ndlegis.gov/biography/kevin-wolsky"
       }
     ]
   },
@@ -577,7 +570,6 @@
         "name": "Glenn Bosch",
         "party": "Republican",
         "email": "gdbosch@ndlegis.gov",
-        "phone": "cell 701-226-1886",
         "url": "https://ndlegis.gov/biography/glenn-bosch"
       },
       {
@@ -614,10 +606,7 @@
         "name": "Pat D. Heinert",
         "party": "Republican",
         "email": "pdheinert@ndlegis.gov",
-        "phone": "home 701-222-1354",
-        "phonesExtra": [
-          "cell 701-595-2251"
-        ],
+        "phone": "cell 701-595-2251",
         "url": "https://ndlegis.gov/biography/pat-d-heinert"
       },
       {
@@ -636,6 +625,13 @@
     "seats": 2,
     "members": [
       {
+        "name": "Mike Heger",
+        "party": "Republican",
+        "email": "mheger@ndlegis.gov",
+        "phone": "cell 701-315-0459",
+        "url": "https://ndlegis.gov/biography/mike-heger"
+      },
+      {
         "name": "Anna S. Novak",
         "party": "Republican",
         "email": "anovak@ndlegis.gov",
@@ -644,16 +640,6 @@
           "cell 701-870-0288"
         ],
         "url": "https://ndlegis.gov/biography/anna-s-novak"
-      },
-      {
-        "name": "Bill Tveit",
-        "party": "Republican",
-        "email": "btveit@ndlegis.gov",
-        "phone": "home 701-748-2812",
-        "phonesExtra": [
-          "cell 701-870-4014"
-        ],
-        "url": "https://ndlegis.gov/biography/bill-tveit"
       }
     ]
   },
@@ -720,17 +706,16 @@
     "seats": 2,
     "members": [
       {
-        "name": "Mike Lefor",
+        "name": "Kylan Klauzer",
         "party": "Republican",
-        "email": "mlefor@ndlegis.gov",
-        "phone": "cell 701-290-0539",
-        "url": "https://ndlegis.gov/biography/mike-lefor"
+        "email": "kklauzer@ndlegis.gov",
+        "phone": "cell 701-260-2082",
+        "url": "https://ndlegis.gov/biography/kylan-klauzer"
       },
       {
         "name": "Vicky Steiner",
         "party": "Republican",
         "email": "vsteiner@ndlegis.gov",
-        "phone": "work 701-483-6789",
         "url": "https://ndlegis.gov/biography/vicky-steiner"
       }
     ]
@@ -761,17 +746,12 @@
         "name": "Keith Kempenich",
         "party": "Republican",
         "email": "kkempenich@ndlegis.gov",
-        "phone": "home and work 701-523-3858",
-        "phonesExtra": [
-          "cell 701-523-2273"
-        ],
         "url": "https://ndlegis.gov/biography/keith-kempenich"
       },
       {
         "name": "Mike Schatz",
         "party": "Republican",
         "email": "mischatz@ndlegis.gov",
-        "phone": "cell 701-333-8610",
         "url": "https://ndlegis.gov/biography/mike-schatz"
       }
     ]
@@ -790,7 +770,7 @@
         "name": "Matt Ruby",
         "party": "Republican",
         "email": "mruby@ndlegis.gov",
-        "phone": "cell 701-509-8149",
+        "phone": "home 701-509-8149",
         "url": "https://ndlegis.gov/biography/matt-ruby"
       }
     ]
@@ -799,18 +779,17 @@
     "seats": 2,
     "members": [
       {
-        "name": "Karen Grindberg",
-        "party": "Republican",
-        "email": "kgrindberg@ndlegis.gov",
-        "phone": "cell 701-371-4958",
-        "url": "https://ndlegis.gov/biography/karen-grindberg"
+        "name": "Stacy Heidenreich",
+        "party": "Democratic",
+        "email": "sheidenreich@ndlegis.gov",
+        "phone": "cell 701-866-7494",
+        "url": "https://ndlegis.gov/biography/stacy-heidenreich"
       },
       {
-        "name": "Jorin Johnson",
-        "party": "Republican",
-        "email": "jjohnson@ndlegis.gov",
-        "phone": "work 701-356-3233",
-        "url": "https://ndlegis.gov/biography/jorin-johnson"
+        "name": "Chris Tiongson",
+        "party": "Democratic",
+        "email": "ctiongson@ndlegis.gov",
+        "url": "https://ndlegis.gov/biography/chris-tiongson"
       }
     ]
   },
@@ -818,10 +797,11 @@
     "seats": 2,
     "members": [
       {
-        "name": "Dustin McNally",
-        "party": "Republican",
-        "email": "dmcnally@ndlegis.gov",
-        "url": "https://ndlegis.gov/biography/dustin-mcnally"
+        "name": "Nicole Derenne",
+        "party": "Democratic",
+        "email": "nderenne@ndlegis.gov",
+        "phone": "cell 701-739-1290",
+        "url": "https://ndlegis.gov/biography/nicole-derenne"
       },
       {
         "name": "Doug Osowski",
@@ -836,22 +816,17 @@
     "seats": 2,
     "members": [
       {
-        "name": "Zachary Ista",
+        "name": "Lukas Arthur Maughan",
         "party": "Democratic",
-        "email": "zmista@ndlegis.gov",
-        "phone": "cell 701-361-6671",
-        "url": "https://ndlegis.gov/biography/zachary-ista"
+        "email": "lmaughan@ndlegis.gov",
+        "url": "https://ndlegis.gov/biography/lukas-arthur-maughan"
       },
       {
-        "name": "Eric J. Murphy",
-        "party": "Republican",
-        "email": "emurphy@ndlegis.gov",
-        "phone": "home 701-792-0458",
-        "phonesExtra": [
-          "work 701-772-3430",
-          "cell 701-213-1834"
-        ],
-        "url": "https://ndlegis.gov/biography/eric-j-murphy"
+        "name": "Tyler York",
+        "party": "Democratic",
+        "email": "tyork@ndlegis.gov",
+        "phone": "cell 701-317-6648",
+        "url": "https://ndlegis.gov/biography/tyler-york"
       }
     ]
   },
@@ -918,14 +893,11 @@
     "seats": 2,
     "members": [
       {
-        "name": "Lawrence R. Klemin",
+        "name": "Jon Lee",
         "party": "Republican",
-        "email": "lklemin@ndlegis.gov",
-        "phone": "home 701-222-2577",
-        "phonesExtra": [
-          "cell 701-471-5802"
-        ],
-        "url": "https://ndlegis.gov/biography/lawrence-r-klemin"
+        "email": "jonlee@ndlegis.gov",
+        "phone": "cell 701-400-4445",
+        "url": "https://ndlegis.gov/biography/jon-lee"
       },
       {
         "name": "Michael Motschenbacher",
