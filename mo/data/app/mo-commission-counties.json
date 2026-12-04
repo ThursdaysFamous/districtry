@@ -384,6 +384,17 @@
   "spreadPct": 10.3,
   "unplaced2020": 4
  },
+ "29135": {
+  "county": "Moniteau County",
+  "people2020": {
+   "First District": 8517,
+   "Second District": 6956
+  },
+  "read": "2026-12-04",
+  "source": "townships",
+  "spreadPct": 20.2,
+  "unplaced2020": 0
+ },
  "29141": {
   "county": "Morgan County",
   "people2020": {

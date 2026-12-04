@@ -93,7 +93,10 @@ And Osage's clerk e-mailed, on 2026-11-19, a township plat page whose
 straight line runs along township lines and on through Washington township,
 drawn from TIGER's townships and, in Washington, along that line carried on
 straight from the township line it follows (LINE below).
-Those 57 are SOURCES below. The other 57 counties and the City of St. Louis are not
+And Moniteau's clerk e-mailed, on 2026-12-04, a two-colour map whose
+colours, she wrote, are the two districts, which fall along township lines,
+drawn from TIGER's townships.
+Those 58 are SOURCES below. The other 56 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -580,6 +583,29 @@ SOURCES = {
                 "along": [["Linn", "Benton"], ["Linn", "Crawford"]],
                 "west": "Western District", "east": "Eastern District"}},
             "sent": "2026-11-19"},
+    # Moniteau's clerk (Roberta Elliott) e-mailed, on 2026-12-04 after the
+    # follow-up letter, a screenshot of a county map titled "Road Districts"
+    # (kept out of this repository; SHA-256 e1154a6293cea9d2e6a798747c14379734e2f5dc50f6b165ee1efd92666fa72a)
+    # and wrote that its purple is the South or Second District and its green
+    # the North or First District; she pointed to the Assessor's office if
+    # that would not do. Lined up with TIGER's county outline (0.18% of the
+    # map's coloured county falls outside it, about 80 m to a pixel), the
+    # colours fall along township lines: Linn's coloured pixels are 100% green
+    # and Walker's 99.4%, and Burris Fork's, Harrison's, Moreau's, Pilot
+    # Grove's and Willow Fork's at least 98.5% purple. Of the 1,124 Census
+    # 2020 blocks with at least 10 coloured pixels, 1,114 lie on their
+    # township's side; the other 10 (1.41 km2, 12 people) lie along the
+    # creek that Walker's southern township line follows, where the map's
+    # colours follow property lines instead, most of them in one empty block
+    # of Pilot Grove (0.86 km2) south of the creek below California. The
+    # statute has a county draw its districts without dividing townships, so
+    # they are drawn from whole townships. The roster prints First and Second
+    # District.
+    "135": {"townships": {
+                "First District": ["Linn", "Walker"],
+                "Second District": ["Burris Fork", "Harrison", "Moreau", "Pilot Grove",
+                                    "Willow Fork"]},
+            "sent": "2026-12-04"},
     # Greene's GIS office (Anthony Gifford) e-mailed, on 2026-12-03 after the
     # follow-up letter, a one-page map from ArcMap, "Commission District's in
     # Greene County" (kept out of this repository; SHA-256 72e7fe9218ee1d2ad98b0f
