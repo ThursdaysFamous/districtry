@@ -27,11 +27,11 @@
     "url": "https://ndlegis.gov/biography/chuck-walen"
   },
   "5": {
-    "name": "Randy A. Burckhard",
+    "name": "Jay Fisher",
     "party": "Republican",
-    "email": "raburckhard@ndlegis.gov",
-    "phone": "home 701-838-1509",
-    "url": "https://ndlegis.gov/biography/randy-a-burckhard"
+    "email": "jayfisher@ndlegis.gov",
+    "phone": "cell 701-500-5726",
+    "url": "https://ndlegis.gov/biography/jay-fisher"
   },
   "6": {
     "name": "Paul J. Thomas",
@@ -51,18 +51,18 @@
     "name": "Jeffery J. Magrum",
     "party": "Republican",
     "email": "jmagrum@ndlegis.gov",
-    "phone": "cell 701-321-2224",
+    "phone": "home 701-782-4535",
+    "phonesExtra": [
+      "cell 701-321-2224"
+    ],
     "url": "https://ndlegis.gov/biography/jeffery-j-magrum"
   },
   "9": {
-    "name": "Richard Marcellais",
+    "name": "Jayme Davis",
     "party": "Democratic",
-    "email": "rmarcellais@ndlegis.gov",
-    "phone": "home 701-477-8985",
-    "phonesExtra": [
-      "cell 701-278-0632"
-    ],
-    "url": "https://ndlegis.gov/biography/richard-marcellais"
+    "email": "jdavis@ndlegis.gov",
+    "phone": "cell 701-202-8700",
+    "url": "https://ndlegis.gov/biography/jayme-davis"
   },
   "10": {
     "name": "Ryan Braunberger",
@@ -75,11 +75,7 @@
     "name": "Tim Mathern",
     "party": "Democratic",
     "email": "tmathern@ndlegis.gov",
-    "phone": "home 701-235-9817",
-    "phonesExtra": [
-      "work 701-476-7825",
-      "cell 701-893-5016"
-    ],
+    "phone": "cell 701-893-5016",
     "url": "https://ndlegis.gov/biography/tim-mathern"
   },
   "12": {
@@ -93,7 +89,6 @@
     "name": "Judy Lee",
     "party": "Republican",
     "email": "jlee@ndlegis.gov",
-    "phone": "home 701-282-6512",
     "url": "https://ndlegis.gov/biography/judy-lee"
   },
   "14": {
@@ -104,11 +99,10 @@
     "url": "https://ndlegis.gov/biography/jerry-klein"
   },
   "15": {
-    "name": "Kent Weston",
+    "name": "Kristin Kenner",
     "party": "Republican",
-    "email": "kweston@ndlegis.gov",
-    "phone": "cell 701-370-5100",
-    "url": "https://ndlegis.gov/biography/kent-weston"
+    "email": "kkenner@ndlegis.gov",
+    "url": "https://ndlegis.gov/biography/kristin-kenner"
   },
   "16": {
     "name": "David A. Clemens",
@@ -149,11 +143,11 @@
     "url": "https://ndlegis.gov/biography/randy-d-lemm"
   },
   "21": {
-    "name": "Kathy Hogan",
+    "name": "Mary Schneider",
     "party": "Democratic",
-    "email": "khogan@ndlegis.gov",
-    "phone": "cell 701-866-2007",
-    "url": "https://ndlegis.gov/biography/kathy-hogan"
+    "email": "mschneider@ndlegis.gov",
+    "phone": "cell 701-306-0860",
+    "url": "https://ndlegis.gov/biography/mary-schneider"
   },
   "22": {
     "name": "Mark Weber",
@@ -171,7 +165,6 @@
     "name": "Mike Wobbema",
     "party": "Republican",
     "email": "mwobbema@ndlegis.gov",
-    "phone": "cell 701-595-1579",
     "url": "https://ndlegis.gov/biography/mike-wobbema"
   },
   "25": {
@@ -223,7 +216,6 @@
     "name": "Donald Schaible",
     "party": "Republican",
     "email": "dgschaible@ndlegis.gov",
-    "phone": "home 701-824-3168",
     "url": "https://ndlegis.gov/biography/donald-schaible"
   },
   "32": {
@@ -294,7 +286,6 @@
     "name": "Kyle Davison",
     "party": "Republican",
     "email": "kdavison@ndlegis.gov",
-    "phone": "home and cell 701-261-8703",
     "url": "https://ndlegis.gov/biography/kyle-davison"
   },
   "42": {
@@ -304,11 +295,11 @@
     "url": "https://ndlegis.gov/biography/claire-cory"
   },
   "43": {
-    "name": "Jeff Barta",
-    "party": "Republican",
-    "email": "jbarta@ndlegis.gov",
-    "phone": "cell 701-787-1188",
-    "url": "https://ndlegis.gov/biography/jeff-barta"
+    "name": "Mary Adams",
+    "party": "Democratic",
+    "email": "madams@ndlegis.gov",
+    "phone": "cell 701-739-5520",
+    "url": "https://ndlegis.gov/biography/mary-adams"
   },
   "44": {
     "name": "Jamie Selzler",
