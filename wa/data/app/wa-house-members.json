@@ -368,9 +368,9 @@
         "capitolOffice": [
           "Washington House of Representatives",
           "228A Joel Pritchard Building",
-          "PO Box 40600",
+          "PO Box 40413",
           "Olympia, WA 98504",
-          "(360) 786-7808"
+          "(360) 786-7624"
         ],
         "url": "https://leg.wa.gov/legislators/member/alex-ybarra"
       }
@@ -448,10 +448,20 @@
           "(360) 786-7836"
         ],
         "url": "https://leg.wa.gov/legislators/member/mark-klicker"
+      },
+      {
+        "name": "Colin Hastings",
+        "party": "Republican",
+        "capitolOffice": [
+          "Washington House of Representatives",
+          "4FL John L. O'Brien Building",
+          "PO Box 40600",
+          "Olympia, WA 98504",
+          "(360) 786-7828"
+        ],
+        "url": "https://leg.wa.gov/legislators/member/colin-hastings"
       }
-    ],
-    "asOf": "2026-11-11",
-    "sourceUrl": "https://leg.wa.gov/legislators/"
+    ]
   },
   "17": {
     "seats": 2,
@@ -824,7 +834,7 @@
           "319 John L. O'Brien Building",
           "PO Box 40600",
           "Olympia, WA 98504",
-          "(360) 786-7996"
+          "(360) 786-7656"
         ],
         "url": "https://leg.wa.gov/legislators/member/sharlett-mena"
       }
@@ -1054,9 +1064,9 @@
         "capitolOffice": [
           "Washington House of Representatives",
           "310 John L. O'Brien Building",
-          "PO Box 40600",
+          "PO Box 40437",
           "Olympia, WA 98504",
-          "(360) 786-7838"
+          "(360) 786-7688"
         ],
         "url": "https://leg.wa.gov/legislators/member/chipalo-street"
       }

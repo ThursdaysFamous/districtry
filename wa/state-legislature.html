@@ -1075,7 +1075,7 @@ footer.site-footer a { color: var(--accent-deep); }
       <tr itemscope itemtype="https://schema.org/Person"><td>District 15</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 15"><span itemprop="name">Chris Corry</span></td><td itemprop="affiliation">Republican</td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 15</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 15"><span itemprop="name">Jeremie Dufault</span></td><td itemprop="affiliation">Republican</td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 16</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 16"><span itemprop="name">Mark Klicker</span></td><td itemprop="affiliation">Republican</td></tr>
-      <tr><td>District 16</td><td class="who">Not listed</td><td></td></tr>
+      <tr itemscope itemtype="https://schema.org/Person"><td>District 16</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 16"><span itemprop="name">Colin Hastings</span></td><td itemprop="affiliation">Republican</td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 17</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 17"><span itemprop="name">Kevin Waters</span></td><td itemprop="affiliation">Republican</td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 17</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 17"><span itemprop="name">David Stuebe</span></td><td itemprop="affiliation">Republican</td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 18</td><td class="who"><meta itemprop="jobTitle" content="Representative, District 18"><span itemprop="name">Stephanie McClintock</span></td><td itemprop="affiliation">Republican</td></tr>
@@ -2449,6 +2449,17 @@ footer.site-footer a { color: var(--accent-deep); }
         },
         {
           "@type": "OrganizationRole",
+          "@id": "https://districtry.com/wa/state-legislature.html#role-2-32-district-16",
+          "roleName": "Representative",
+          "namedPosition": "District 16",
+          "member": {
+            "@type": "Person",
+            "name": "Colin Hastings",
+            "affiliation": "Republican"
+          }
+        },
+        {
+          "@type": "OrganizationRole",
           "@id": "https://districtry.com/wa/state-legislature.html#role-2-33-district-17",
           "roleName": "Representative",
           "namedPosition": "District 17",
@@ -3436,7 +3447,10 @@ footer.site-footer a { color: var(--accent-deep); }
         {
           "@type": "ListItem",
           "position": 32,
-          "name": "District 16"
+          "name": "District 16",
+          "item": {
+            "@id": "https://districtry.com/wa/state-legislature.html#role-2-32-district-16"
+          }
         },
         {
           "@type": "ListItem",
