@@ -986,10 +986,12 @@ def national_groups(tag, lid, source):
         groups, props_of = {}, {}
         matches = lambda p, when: all(str(p.get(k)) == str(v) for k, v in when.items())
         for fn in source["files"]:
+            fvars = (source.get("vars") or {}).get(fn, {})
             for f in load_json(os.path.join(ROOT, tag, "data", "app", fn))["features"]:
                 p = f.get("properties") or {}
                 if any(matches(p, w) for w in source.get("skip") or []):
                     continue
+                p = dict(p, **{k: local_fill(v, p, tag, lid) for k, v in fvars.items()})
                 d = local_fill(source["id"], p, tag, lid)
                 template = next((t["title"] for t in source.get("titles") or [] if matches(p, t["when"])),
                                 source["title"])
