@@ -427,7 +427,6 @@
     "VERONA-KINSMAN FIRE": {
       "board": [
         {
-          "email": "b2bkrfarm@gmail.com",
           "name": "Brent Baker",
           "phone": "(815) 343-6497",
           "role": "President"
@@ -439,7 +438,7 @@
         }
       ],
       "comptrollerCode": "032/060/06",
-      "filedFor": "2024",
+      "filedFor": "2025",
       "kind": "fire",
       "office": {
         "address": "PO Box 132",
@@ -447,7 +446,7 @@
       }
     }
   },
-  "generated": "2026-11-28T03:49:48Z",
+  "generated": "2026-12-05T03:30:52Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
