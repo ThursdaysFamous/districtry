@@ -4709,16 +4709,17 @@ function initArizonaExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "county": "co", "az-senate": "azs", "az-house": "azh",
-    "school-district-secondary": "sh", "school-district-unified": "su",
-    "school-district-elementary": "se", "zip-code": "zp", "county-subdivision": "cs",
-    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
-    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "county-supervisor": "cv", "school-district-secondary": "sh",
+    "school-district-unified": "su", "school-district-elementary": "se", "zip-code": "zp",
+    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["az-senate"],
-    "state-house": ["az-house"], "county": ["county"],
+    "state-house": ["az-house"], "county": ["county"], "county-board": ["county-supervisor"],
     "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
     "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
     "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
@@ -4748,7 +4749,8 @@ function initArizonaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "az-legislative-districts.json", "zip-index.json",
-    "tribal-areas.json", "az-city-wards.json", "az-precincts.json" ];
+    "tribal-areas.json", "az-city-wards.json", "az-supervisor-districts.json",
+    "az-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12125,6 +12127,7 @@ function initArizonaExplorer() {
     "county",            // 15 counties, pre-built from TIGERweb; the instance's offline anchor layer
     "az-senate",         // 30 legislative districts, each electing one senator — smaller on average than a county
     "az-house",          // the same 30 legislative districts as the Senate, each electing two representatives
+    "county-supervisor", // 43 supervisor districts in the 9 counties that publish a map of them, pre-built from each county's own map: 5,164 km2 mean area (median 3,612, smallest 24.6, largest 21,801), measured 2026-12-06 on the drawn file, smaller on average than a legislative district (Arizona's 295,000 km2 over 30 is about 9,800).
     "school-district-secondary", // 15 union high school districts, about 2,756 km2 of land on average, running the high schools over the ground of the elementary districts, drawn from a mirrored tile archive
     "school-district-unified", // 97 unified districts, about 2,000 km2 of land on average, plus the Census's 15,670 km2 placeholder for land in no school district, from TIGERweb, drawn from a mirrored tile archive; with the 102 elementary districts they cover the state
     "school-district-elementary", // 102 elementary districts, about 830 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified districts leave
@@ -17646,75 +17649,26 @@ function initArizonaExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down. 15 features: Arizona's 15 counties.
    *
-   * THE CARD NAMES EACH COUNTY'S BOARD OF SUPERVISORS. Three or five
-   * supervisors, each elected by one supervisorial district's voters at the
-   * presidential general election for a four-year term that begins on
-   * 1 January (Arizona Revised Statutes 11-211 and 11-213). The names were
-   * written down from each county's own website and every build proves them
-   * against it (az/scripts/build_az_county_supervisors.py;
-   * data/app/az-county-supervisors.json, keyed by county GEOID). Seven pages
-   * were read by hand and the card says so. Greenlee and La Paz name nobody,
-   * each card saying why. No supervisorial district is drawn, so the card says
-   * it cannot tell which supervisor represents the point. The county's other
-   * elected officers are not named (gap az-county-officials).
+   * THE CARD NAMES EACH COUNTY'S BOARD OF SUPERVISORS, seat by seat, from
+   * data/app/az-county-supervisors.json (az/scripts/build_az_county_supervisors.py:
+   * each county's own website, every name proved against it on every build),
+   * through the shared council card (cityCouncils), which says beside each
+   * seat which district's voters elect it (Arizona Revised Statutes 11-213).
+   * Seven pages were read by hand and the card says so. Greenlee's page gives
+   * no districts, so its seats say none, and La Paz names nobody, its card
+   * saying why. The county's other elected officers are not named (gap
+   * az-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  var loadCountySupervisors = makeCached(function () {
-    return fetchJSONWithRetry("data/app/az-county-supervisors.json", {}, 2);
+  var azSupervisors = cityCouncils({
+    file: "data/app/az-county-supervisors.json",
+    memberWord: "supervisor",
+    place: "county",
+    // a seat its county's page names no district for shows the word alone
+    titleSeat: /^Supervisor$/
   });
-  var AZ_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  function azDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
-    if (!m) return null;
-    return Number(m[3]) + " " + AZ_MONTHS[Number(m[2]) - 1] + " " + m[1];
-  }
-  var AZ_OTHER_OFFICERS = "The county also elects officers such as a sheriff, a " +
-    "county attorney, a recorder, an assessor and a treasurer. They are not named " +
-    "here yet.";
-  var AZ_BOARD_LAW = "Each supervisor is elected by the voters of one supervisorial " +
-    "district: five in a county of 175,000 people or more, three in a smaller one " +
-    "unless its voters chose five. All are elected in presidential election years, " +
-    "take office on 1 January after the election and serve four years, so the next " +
-    "election is in November 2028 (Arizona Revised Statutes 11-211 and 11-213).";
-  function azCountyBoard(wrap, rec, failed) {
-    if (!rec) {
-      wrap.appendChild(renderFieldStack([{
-        label: "Board of Supervisors",
-        value: failed
-          ? "The list of county boards did not load, so no names are shown."
-          : "No board of supervisors is listed for this county."
-      }]));
-      return;
-    }
-    var names = rec.members || [];
-    if (!names.length) {
-      wrap.appendChild(renderFieldStack([
-        { label: "Board of Supervisors", value: "Not named here. " + String(rec.unnamed || "") },
-        { label: "Other county officers", value: AZ_OTHER_OFFICERS }
-      ]));
-      return;
-    }
-    wrap.appendChild(renderSectionLabel("Board of Supervisors"));
-    wrap.appendChild(renderPersonRows(names.map(function (n) {
-      return { name: String(n) };
-    })));
-    var read = azDate(rec.read);
-    wrap.appendChild(renderFieldStack([
-      { label: "How they are chosen", value: AZ_BOARD_LAW },
-      { label: "Your district's supervisor",
-        value: "Not shown: this map does not draw the county's supervisorial " +
-          "districts yet, so it cannot say which supervisor represents this point. " +
-          "The county's own website can (link below)." },
-      { label: "Where these names come from",
-        value: "The county's own website" +
-          (read ? ", read " + (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") +
-          "." },
-      { label: "Other county officers", value: AZ_OTHER_OFFICERS }
-    ]));
-  }
 
   registerLayer({
     id: "county",
@@ -17737,23 +17691,11 @@ function initArizonaExplorer() {
         var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
-        // the board list is same-origin; its failure shows in the card
-        // section only, never as a failed County card
-        return loadCountySupervisors().then(function (r) {
-          result.board = (r && r[String(result.geoid)]) || null;
-          return result;
-        }, function () {
-          result.boardFailed = true;
-          return result;
-        });
+        return azSupervisors.join(result, result.geoid);
       });
-    },
-    primaryLink: function (result) {
-      var rec = result && result.board;
-      if (!rec || !rec.sourceUrl) return null;
-      return { label: String(rec.county) + " supervisors", url: String(rec.sourceUrl) };
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -17761,9 +17703,83 @@ function initArizonaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      azCountyBoard(wrap, result.board, result.boardFailed);
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "Board of Supervisors",
+          value: result.rosterFailed
+            ? "The list of supervisors did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
+      }
+      azSupervisors.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "When they are elected",
+        value: "All supervisors are elected in presidential election years, take office " +
+          "on 1 January after the election and serve four years, so the next election " +
+          "is in November 2028 (Arizona Revised Statutes 11-211)."
+      }, {
+        label: "Other county officers",
+        value: "The county also elects officers such as a sheriff, a county attorney, " +
+          "a recorder, an assessor and a treasurer. They are not named here yet."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? azSupervisors.link(result.council) : null;
     }
+  });
+
+  /* ---------- 1b. County Supervisor District ----------
+   * The supervisorial districts each county's supervisors are elected from,
+   * in the nine counties that publish a map of them and whose own page says
+   * which district each supervisor holds: Cochise, Coconino, Maricopa, Mohave,
+   * Navajo, Pima, Pinal, Yavapai and Yuma. Pre-built by
+   * az/scripts/build_az_supervisor_districts.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its county and to the 2020 census (its districts hold nearly equal
+   * numbers of people, as a current map does), so a click is answered in the
+   * browser and no point is sent anywhere. Apache, Gila, Graham and Santa
+   * Cruz are not drawn (the County card's builder says why), and Greenlee's
+   * and La Paz's pages name no district.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/az-county-supervisors.json, the same loader): the
+   * supervisor the district's voters elect and whose map the line is drawn
+   * from. The layer hides in every other county (coverage), the same test as
+   * Utah's, Nevada's, Colorado's and Alabama's.
+   * ---------- */
+  function inDrawnSupervisorCounty(point) {
+    return Promise.all([loadStateCounties(), azSupervisors.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-supervisor",
+    label: "County Supervisor District",
+    councils: azSupervisors,
+    file: "data/app/az-supervisor-districts.json",
+    coverage: inDrawnSupervisorCounty,
+    cardName: "County card",
+    clerk: "the clerk of the board of supervisors",
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No supervisor district is drawn at this point. The County card " +
+      "names the county's supervisors.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
   });
 
   /* ---------- 2. U.S. House — boundary + roster join ----------
@@ -20900,6 +20916,9 @@ function initArizonaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "az-senate", "az-house",
+    // the county supervisor district follows the legislature, as Utah's,
+    // Nevada's, Colorado's and Alabama's commission districts do
+    "county-supervisor",
     "school-district-unified", "school-district-elementary",
     "school-district-secondary",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
@@ -21430,12 +21449,12 @@ function initArizonaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
-    "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
-    "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE",
+    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

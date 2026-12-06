@@ -17541,7 +17541,9 @@ function initNewMexicoExplorer() {
    * (nm/scripts/build_nm_county_commissioners.py;
    * data/app/nm-county-commissioners.json, keyed by county GEOID). A winner
    * is dated to the election that seated them and is not a claim about who
-   * sits today, so the card says that in words. The 2022 winners' terms end
+   * sits today, so the card says that in words, except the seats the
+   * Governor has filled since, which name the appointee from the Governor's
+   * notice and are marked appointed. The 2022 winners' terms end
    * on 31 December 2026, and the seats on the 3 November 2026 ballot change
    * hands on 1 January 2027 (Article XX, Section 3 of the constitution); the
    * card marks those seats and lists the ballot, and does not yet name the
@@ -17559,7 +17561,11 @@ function initNewMexicoExplorer() {
   function nmSeatRow(seat, badge) {
     var bits = [];
     if (seat.party) bits.push(String(seat.party));
-    if (seat.election) bits.push("elected " + statewideDate(seat.election));
+    if (seat.source) {
+      bits.push(seat.appointed ? "appointed " + statewideDate(seat.appointed) : "appointed");
+    } else if (seat.election) {
+      bits.push("elected " + statewideDate(seat.election));
+    }
     if (seat.changes) bits.push("term ends December 31, 2026");
     var row = {
       name: String(seat.name),
@@ -17584,9 +17590,11 @@ function initNewMexicoExplorer() {
   }
   var NM_COMMISSIONERS_CREDIT = "The winner of each seat's most recent general election, " +
     "in November 2022 or November 2024, from the Secretary of State's election records. " +
-    "They are not a list the county keeps up to date: a member who has resigned or died " +
-    "since the election, and anyone appointed in their place, is not in those " +
-    "results. The county's own website says who holds each seat today.";
+    "A seat marked appointed is held by the person the Governor appointed after the " +
+    "elected member left, named by the Governor's notice of appointment. The results are " +
+    "not a list the county keeps up to date: a member who has resigned or died since the " +
+    "election, and anyone appointed in their place, may not be shown here. The county's " +
+    "own website says who holds each seat today.";
 
   registerLayer({
     id: "county",

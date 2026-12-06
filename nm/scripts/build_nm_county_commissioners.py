@@ -7,6 +7,7 @@ State's own records.
 
     python3 nm/scripts/build_nm_county_commissioners.py          # fetch, check, write
     python3 nm/scripts/build_nm_county_commissioners.py --check  # offline
+    python3 nm/scripts/build_nm_county_commissioners.py --appointees  # re-read only APPOINTED's pages
 
 WHERE THE NAMES COME FROM. The Secretary of State's Election Statistics Data
 Hub (electionstats.sos.nm.gov, robots.txt read 2026-11-30: no rule matches)
@@ -54,10 +55,23 @@ no terms of use (read 2026-11-30); the About page says the database exists to
 give the general public "an easy way" to explore the state's electoral
 history. Names and party only are read; the hub's candidate ids are not kept.
 
-WHAT THIS IS NOT. A winner is dated to the election that seated them and is
-not a claim about who sits today: a commissioner who has resigned or died
-since, and anyone appointed in their place, is not in any result. The card
-says so in words.
+TWO SEATS ARE HELD BY APPOINTEES (APPOINTED). The Governor fills a county
+commission vacancy (NMSA 10-3-3, not read; each notice below says the Governor
+appointed). The Governor's newsroom (www.governor.state.nm.us/newsroom/, whose
+page carries the list of 1,723 releases since 2018 its own script draws from)
+was read on 2026-12-06 for every county commission appointment since the 2022
+general: Sandoval (January 2023), Lincoln District 4 (February 2023), Torrance
+District 3 (March 2023) and Valencia District 5 (July 2024) were each filled
+again at the 2024 general, which the results already carry; Sierra District 2
+(November 2025) and Doña Ana District 3 (February 2026) were not, and their
+appointees are named from the Governor's notice, which the build re-reads
+(scripts/county_appointees.py). Sierra's results file calls the seat
+"At Large, Position 2"; the notice and the 2026 results call it District 2.
+
+WHAT THIS IS NOT. Apart from the seats above, a winner is dated to the
+election that seated them and is not a claim about who sits today: a
+commissioner who has resigned or died since, and anyone appointed in their
+place, is not in any result. The card says so in words.
 """
 
 import argparse
@@ -77,6 +91,7 @@ REPO = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from scraper_common import require_robots_once  # noqa: E402
 import build_nm_conservation_supervisors as cs  # noqa: E402
+import county_appointees as ca  # noqa: E402
 
 LABEL = "build_nm_county_commissioners"
 USER_AGENT = cs.USER_AGENT
@@ -93,7 +108,25 @@ OUT = os.path.join(REPO, "nm", "data", "app", "nm-county-commissioners.json")
 SOURCE = os.path.join(REPO, "nm", "data", "source", "nm-county-commissioners.source.json")
 INDEX = os.path.join(REPO, "nm", "index.html")
 CARD_CLAIMS = ("the Secretary of State's election records",
-               "appointed in their place")
+               "appointed in their place",
+               "A seat marked appointed")
+NEWSROOM = "https://www.governor.state.nm.us/newsroom/"
+NOTICE = "the Governor's notice of appointment"
+# (county, seat) -> the appointee and the notice naming them (see the docstring)
+APPOINTED = {
+    ("Doña Ana County", "District 3"): {
+        "name": "Patricia S. (Susie) Kimble", "replaces": "Shannon Dale Reynolds",
+        "appointed": "2026-02-10", "source": NOTICE,
+        "url": NEWSROOM + "release-governor-appoints-patricia-s-kimble-to-do-a-ana-county-board-o-100002710/",
+        "expect": ("the appointment of Patricia S. (Susie) Kimble to the Doña Ana County Board of "
+                   "Commissioners, District 3", "Kimble will complete the term of Shannon Reynolds")},
+    ("Sierra County", "At-large position 2"): {
+        "name": "Sandy Ray Jones", "replaces": "Travis L. Day",
+        "appointed": "2025-11-14", "source": NOTICE,
+        "url": NEWSROOM + "release-acting-governor-morales-appoints-sandy-ray-jones-to-sierra-cou-100002427/",
+        "expect": ("the appointment of Sandy Ray Jones to the Sierra County Commission for "
+                   "District 2", "the remainder of the term previously held by Travis Day")},
+}
 COUNCIL = {"Los Alamos County"}
 # floors against a broken read, measured 2026-11-30: 33 counties, 135 seats
 MIN_COUNTIES = 33
@@ -102,6 +135,13 @@ MIN_MEMBERS = 130
 
 def fail(msg):
     raise SystemExit("%s: FAIL: %s" % (LABEL, msg))
+
+
+def get(url, timeout=120):
+    require_robots_once(url, USER_AGENT, label=LABEL)
+    req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
 
 
 def plain(text):
@@ -260,7 +300,7 @@ def build_from(source):
             if c["county"].upper() not in names:
                 fail("a %s contest names county %r" % (year, c["county"]))
             by_county[c["county"].upper()][year].append(c)
-    out = {}
+    out, applied = {}, set()
     for key, (county, geoid) in sorted(names.items()):
         years = by_county.get(key)
         if not years:
@@ -314,6 +354,8 @@ def build_from(source):
                     "those elected in 2022 no longer %s a seat; the results do not say which."
                     % (named_at_large, at_large, "one" if extra == 1 else str(extra),
                        "holds" if extra == 1 else "hold"))
+        seats = [ca.apply(APPOINTED, county, s, source.get("appointees", {}), fail) for s in seats]
+        applied.update((county, s["seat"]) for s in seats if "source" in s)
         seats.sort(key=lambda s: (not s["seat"].startswith("District"),
                                   int(re.sub(r"\D", "", s["seat"]) or 0), s["name"]))
         rec = {"county": county, "body": "County Council" if county in COUNCIL
@@ -324,6 +366,7 @@ def build_from(source):
         if note:
             rec["note"] = note
         out[geoid] = rec
+    ca.unused(APPOINTED, applied, fail)
     return out
 
 
@@ -353,6 +396,7 @@ def record_for(source, out, data):
             "generals": {y: {"contests": len(g["contests"]), "sha256": g["sha256"]}
                          for y, g in source["generals"].items()},
             "witness": {"eid": WITNESS["eid"], "sha256": source["witness"]["sha256"]},
+            "appointees": source.get("appointees", {}),
             "counties": len(out),
             "members": sum(len(r["seats"]) for r in out.values()),
             "changing": sum(1 for r in out.values() for s in r["seats"] if s.get("changes")),
@@ -377,6 +421,22 @@ def run_build(today):
     text = cs.fetch(WITNESS["eid"])
     source["witness"] = {"eid": WITNESS["eid"], "seats": witness_seats(text),
                          "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest()}
+    source["appointees"] = ca.read(APPOINTED, get, fail)
+    save(source)
+
+
+def run_appointees():
+    """Re-read only the appointees' pages and rebuild from the saved results."""
+    stale = check_card()
+    if stale:
+        fail("; ".join(stale) + " — change the card before building")
+    with open(SOURCE, encoding="utf-8") as fh:
+        source = json.load(fh)["source"]
+    source["appointees"] = ca.read(APPOINTED, get, fail)
+    save(source)
+
+
+def save(source):
     out, data = write(source)
     with open(OUT, "wb") as fh:
         fh.write(data)
@@ -411,8 +471,11 @@ if __name__ == "__main__":
     import datetime
     ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--appointees", action="store_true")
     args = ap.parse_args()
     if args.check:
         run_check()
+    elif args.appointees:
+        run_appointees()
     else:
         run_build(datetime.date.today().isoformat())

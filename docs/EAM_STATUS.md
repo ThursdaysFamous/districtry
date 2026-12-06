@@ -46,7 +46,7 @@ different thing from one it failed.
 | ak | **EAM·** | 30 | 30/30 § | 0 | 0 | by record | 18 | all | 10 of 14 levels |
 | al | **EAM·** | 67 | 67/67 | 348 | 354 | all | 22 | all | 10 of 14 levels |
 | ar | **EAM·** | 75 | 75/75 | 775 | 737 | all | 23 | all | 13 of 14 levels |
-| az | **EAM·** | 15 | 15/15 § | 0 | 0 | by record | 18 | all | 10 of 14 levels |
+| az | **EAM·** | 15 | 15/15 § | 56 | 58 | all | 19 | all | 10 of 14 levels |
 | ca | **--M·** | — | — | 296 | 296 | — | 24 | all | 9 of 14 levels |
 | co | **EAM·** | 64 | 64/64 § | 181 | 196 | all | 21 | all | 10 of 14 levels |
 | ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
@@ -145,13 +145,12 @@ per county, so each one is named under its state below.
 
 ### az — EAM·
 
-- **Examined by a statewide record:** `az-county-officials` accounts for every county in the state, which is what Examined rests on here: 13 of 15 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
+- **Examined by a statewide record:** `az-county-officials` accounts for every county in the state, which is what Examined rests on here: 14 of 15 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `az/data/app/az-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `az/data/app/az-county-supervisors.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (9):** re-checked on a stated cadence rather than by a job — `az-city-wards.json`, `az-legislative-districts.json`, `az-precincts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `az/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `az-city-wards.json`, `az-legislative-districts.json`, `az-precincts.json`, `az-supervisor-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `az/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 13 of 15 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 14 of 15 counties name a governing body
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)

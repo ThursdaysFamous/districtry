@@ -7,6 +7,7 @@ general election, from the Secretary of State's election results.
     python3 mt/scripts/build_mt_county_commissioners.py              # fetch, check, write
     python3 mt/scripts/build_mt_county_commissioners.py --pages DIR  # the same, from saved pages
     python3 mt/scripts/build_mt_county_commissioners.py --check      # offline
+    python3 mt/scripts/build_mt_county_commissioners.py --appointees # re-read only APPOINTED's pages
 
 WHERE THE NAMES COME FROM. The Secretary of State's election results site
 (electionresults.mt.gov; no robots.txt, HTTP 404, read 2026-11-30 with the
@@ -99,10 +100,30 @@ word. SPELLING also carries names the results run together: Big Horn
 County's page writes George Real Bird III and Lawrence Pete Big Hair, which
 the results print as REALBIRD and BIGHAIR.
 
-WHAT THIS IS NOT. A winner is dated to the election that seated them and is
-not a claim about who sits today: a commissioner who has resigned or died
-since, and anyone appointed in their place, is not in any result. The card
-says so in words.
+FIVE SEATS ARE HELD BY APPOINTEES (APPOINTED). No state office publishes a
+county commission appointment. Each county's own website, from the list the
+Montana Association of Counties links (www.mtcounties.org/counties/
+county-websites/), was read on 2026-12-06 with the districtry token, and its
+names compared with the results. Five pages name someone else in a seat whose
+winner is in the results, and say which seat: Yellowstone District 1,
+Daniels District 1, Lincoln District 2 and Anaconda-Deer Lodge District 4 by
+number, and Lake's by naming the commissioners of its other two districts,
+who are the results' District 1 and District 3. Those appointees are named
+from the county's page, which the build re-reads (scripts/county_appointees.py).
+NOT SETTLED, and left as the results give them: Golden Valley's page lists
+Russ Pearce and not Nora Isabel Melius, and gives Tony Schaff District One
+where the 2024 results give him District 3; Hill's page lists Douglas
+Kaercher and Perry Atchison, no district for either, and dates Sheri
+Williams's service 2023 to 2026. NOT READ: Chouteau and Prairie (a managed
+challenge), Dawson (its robots.txt disallows every path), Musselshell and
+Powell (HTTP 403), Toole (no connection), Phillips and Wibaux (no site in
+the list); Glacier, Madison, Sheridan, Sweet Grass and Teton's pages name no
+commissioner in their text.
+
+WHAT THIS IS NOT. Apart from the seats above, a winner is dated to the
+election that seated them and is not a claim about who sits today: a
+commissioner who has resigned or died since, and anyone appointed in their
+place, is not in any result. The card says so in words.
 """
 
 import argparse
@@ -119,6 +140,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from scraper_common import UA_HEADERS_ROSTER_BOT, UA_ROSTER_BOT, require_robots_once  # noqa: E402
+import county_appointees as ca  # noqa: E402
 
 LABEL = "build_mt_county_commissioners"
 PAGE = "https://electionresults.mt.gov/ResultsSW.aspx?type=CTYALL&cty=%02d%s&map=CTY"
@@ -135,7 +157,35 @@ SOURCE = os.path.join(REPO, "mt", "data", "source", "mt-county-commissioners.sou
 INDEX = os.path.join(REPO, "mt", "index.html")
 CARD_CLAIMS = ("the Secretary of State's election results",
                "appointed in their place",
-               "elected by the whole county")
+               "elected by the whole county",
+               "A seat marked appointed")
+# the client the county pages below were read with on 2026-12-06
+PAGE_UA = "districtry/1.0 (+https://districtry.com/mt/)"
+COUNTY_SITE = "the county's own website"
+# (county, seat) -> the appointee and the county page naming them (see the docstring)
+APPOINTED = {
+    ("Yellowstone", "District 1"): {
+        "name": "Chris White", "replaces": "John Ostlund", "appointed": None,
+        "source": COUNTY_SITE, "url": "https://www.yellowstonecountymt.gov/Commissioners/",
+        "expect": ("District No. 1 Chris White",)},
+    ("Daniels", "District 1"): {
+        "name": "Michel Thievin", "replaces": "L Lee Humbert", "appointed": None,
+        "source": COUNTY_SITE, "url": "https://www.danielscountymt.gov/commissioners",
+        "expect": ("District 1: Michel Thievin",)},
+    ("Lincoln", "District 2"): {
+        "name": "John Boyke", "replaces": "Jim C. Hammons", "appointed": None,
+        "source": COUNTY_SITE, "url": "https://lincolncountymt.us/commissioners-home/",
+        "expect": ("Dr. John Boyke, Ph. D. – Commissioner District 2",)},
+    ("Deer Lodge", "District 4"): {
+        "name": "Paul Smith", "replaces": "Tom Gallagher", "appointed": "2024-09-11",
+        "source": COUNTY_SITE, "url": "https://www.adlc.us/207/County-Commission",
+        "expect": ("Paul Smith, District 4 Commissioner September 11, 2024 - December 31, 2026",)},
+    ("Lake", "District 2"): {
+        "name": "Christopher Adler", "replaces": "Stephen Stanley", "appointed": None,
+        "source": COUNTY_SITE, "url": "https://www.lakemt.gov/188/Board-of-Lake-County-Commissioners",
+        "expect": ("Currently, Bill Barron represents the North District, Gale Decker the Middle "
+                   "District, and Christopher Adler the South District",)},
+}
 # the site's county numbers, as its own Results By County list names them (read 2026-11-30)
 COUNTY = ("Beaverhead", "Big Horn", "Blaine", "Broadwater", "Carbon", "Carter", "Cascade",
           "Chouteau", "Custer", "Daniels", "Dawson", "Deer Lodge", "Fallon", "Fergus",
@@ -203,6 +253,13 @@ def fail(msg):
 def get(url, timeout=120):
     require_robots_once(url, UA_ROSTER_BOT, headers=UA_HEADERS_ROSTER_BOT, label=LABEL)
     req = urllib.request.Request(url, headers=dict(UA_HEADERS_ROSTER_BOT))
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read()
+
+
+def get_page(url, timeout=60):
+    require_robots_once(url, PAGE_UA, label=LABEL)
+    req = urllib.request.Request(url, headers={"User-Agent": PAGE_UA})
     with urllib.request.urlopen(req, timeout=timeout) as r:
         return r.read()
 
@@ -446,7 +503,7 @@ def by_election(county, source):
 
 def build_from(source):
     geoids = county_geoids()
-    out, problems = {}, []
+    out, problems, applied = {}, [], set()
     for county in COUNTY:
         if county in LEFT_OUT:
             continue
@@ -502,6 +559,9 @@ def build_from(source):
                 seat["finished"] = True
             if b and not b["finish"]:
                 seat["changes"] = TAKES_OFFICE
+            seat = ca.apply(APPOINTED, county, seat, source.get("appointees", {}), fail)
+            if "source" in seat:
+                applied.add((county, label))
             seats.append(seat)
         if len({s["name"] for s in seats}) < len(seats):
             fail("%s County names one person in two seats: %r" % (county, [s["name"] for s in seats]))
@@ -516,6 +576,7 @@ def build_from(source):
     if problems:
         fail("surnames whose casing the results cannot show; add each name to SPELLING with "
              "the county page that writes it: %r" % sorted(set(problems)))
+    ca.unused(APPOINTED, applied, fail)
     return out
 
 
@@ -553,6 +614,7 @@ def record_for(source, out, data):
     return {"read": source["read"],
             "elections": {y: digest(p) for y, p in source["elections"].items()},
             "witness": digest(source["witness"]),
+            "appointees": source.get("appointees", {}),
             "counties": len(out),
             "members": sum(len(r["seats"]) for r in out.values()),
             "byDistrict": sorted(r["county"] for r in out.values() if r["elected"] == "byDistrict"),
@@ -587,6 +649,22 @@ def run_build(today, pages):
     for year, eid, iso, printed in SEATED_BY:
         source["elections"][year] = read_election(year, eid, iso, printed, pages)
     source["witness"] = read_election(WITNESS[0], WITNESS[1], WITNESS[2], WITNESS[3], pages)
+    source["appointees"] = ca.read(APPOINTED, get_page, fail)
+    save(source)
+
+
+def run_appointees():
+    """Re-read only the appointees' pages and rebuild from the saved results."""
+    stale = check_card()
+    if stale:
+        fail("; ".join(stale) + " — change the card before building")
+    with open(SOURCE, encoding="utf-8") as fh:
+        source = json.load(fh)["source"]
+    source["appointees"] = ca.read(APPOINTED, get_page, fail)
+    save(source)
+
+
+def save(source):
     out, data = write(source)
     with open(OUT, "wb") as fh:
         fh.write(data)
@@ -662,8 +740,11 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--pages", help="read saved pages DIR/<year>/NN.html instead of fetching")
+    ap.add_argument("--appointees", action="store_true")
     args = ap.parse_args()
     if args.check:
         run_check()
+    elif args.appointees:
+        run_appointees()
     else:
         run_build(datetime.date.today().isoformat(), args.pages)

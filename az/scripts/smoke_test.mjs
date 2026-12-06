@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "az-senate", "az-house", "voting-precinct
 const EXPECT_DISTRICT = { "county": "Maricopa County", "us-house": "3", "az-senate": "11", "az-house": "11", "voting-precinct": "Precinct 0572 Washington" };
 const NEGATIVE_POINT = "31.00000,-111.50000"; // Sonora, Mexico, about 37 km south of the Arizona line between Nogales and Sasabe — outside Arizona and outside every other instance in the fleet, and inside permalink_gate (minLat 30.90) so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer names no state here (controls: the State Capitol and Tucson's city hall return Arizona, and a point in the open Pacific returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. MEXICO BECAUSE NO INSTANCE WILL EVER SERVE IT: every U.S. neighbour of Arizona is in a later batch of the state-level launch, and a point on any of them would have to move the day that neighbour goes live.
 const APP_NAME = "districtry Arizona";
-const EXPECT_LAYERS = 16;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "ArizonaExplorer";
@@ -1149,46 +1149,132 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES THE COUNTY'S SUPERVISORS FROM THE SHIPPED FILE.
-  //    At the Capitol (Maricopa) and Tucson City Hall (Pima) the card must
-  //    name every supervisor, the statutes that say how they are chosen, and
-  //    that the supervisorial districts are not drawn. In Flagstaff (Coconino,
-  //    read by hand) it must say so; in Clifton (Greenlee) and Parker (La Paz)
-  //    it must name nobody and say why. Which county holds each point, and who
-  //    governs it, are read from the shipped files, so the fixture moves with
-  //    a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S SUPERVISORS SEAT BY SEAT FROM THE
+  //    SHIPPED FILE (az-county-supervisors.json, through the shared council
+  //    card since 2026-12-06). Every name is read from the shipped roster for
+  //    the county the shipped county file puts the point in, so the fixture
+  //    moves with a rebuild.
+  //      - At the Capitol (Maricopa) and Tucson City Hall (Pima): every
+  //        supervisor, each seat's district and who elects it, and that the
+  //        County Supervisor District layer draws the districts.
+  //      - In Flagstaff (Coconino), whose page was read by hand: that it was.
+  //      - In Nogales (Santa Cruz), whose districts are not drawn: that the
+  //        app does not draw them.
+  //      - In Clifton (Greenlee), whose page names no districts: the three
+  //        names and no district's voters.
+  //      - In Parker (La Paz): nobody, and why.
   {
     const counties = shipped("state-counties.json");
-    const boards = shipped("az-county-supervisors.json") || {};
+    const roster = shipped("az-county-supervisors.json") || {};
     const TUCSON = "32.22170,-110.92650"; // Tucson City Hall, 255 West Alameda Street
-    const named = [/Board of Supervisors/i, /11-211 and 11-213/, /does not draw the county's supervisorial/];
+    const drawn = [/Supervisor, District 1/, /elected by District 5/, /11-213/,
+      /The County Supervisor District layer draws/, /November 2028/];
     const cases = [
-      { name: "the County card at the Capitol names Maricopa County's supervisors from the shipped file",
-        point: POINT, count: 5, want: named.concat([/read on 28 November 2026/]), reject: [] },
-      { name: "the County card at Tucson City Hall names Pima County's supervisors from the shipped file",
-        point: TUCSON, count: 5, want: named, reject: [] },
-      { name: "Coconino County's card says its names were read by hand in a browser",
-        point: "35.19830,-111.65130", count: 5,
-        want: [/read by hand in a browser on 28 November 2026/], reject: [] },
-      { name: "Greenlee County's card names nobody and says why",
-        point: "33.05090,-109.29620", count: 0,
-        want: [/Not named here/, /certificate that has expired/], reject: [/How they are chosen/i] },
-      { name: "La Paz County's card names nobody and says why",
-        point: "34.15000,-114.28910", count: 0,
-        want: [/Not named here/, /offering the domain for sale/], reject: [/How they are chosen/i] },
+      { name: "the County card at the Capitol names Maricopa County's supervisors, each seat's district, and says the layer draws them",
+        point: POINT, want: drawn, reject: [/does not draw/] },
+      { name: "the County card at Tucson City Hall names Pima County's supervisors, each seat's district",
+        point: TUCSON, want: drawn, reject: [/does not draw/] },
+      { name: "Coconino County's card says its page was read once by hand",
+        point: "35.19830,-111.65130", want: drawn.concat([/read once by hand in a web browser/]), reject: [] },
+      { name: "Santa Cruz County's card says the app does not draw its districts",
+        point: "31.34040,-110.93430", want: [/Supervisor, District 1/, /does not draw Santa Cruz County's districts/],
+        reject: [/layer draws/] },
+      { name: "Greenlee County's card names its three supervisors and no district",
+        point: "33.05090,-109.29620", want: [/does not say which district each supervisor holds/],
+        reject: [/elected by District/, /District 1/] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
-      const people = ((boards[at.GEOID] || {}).members || []).filter(Boolean);
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length >= 3 &&
         missing.length === 0 && present.length === 0,
-        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+        `file=${at.NAME} people=${names.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const point = "34.15000,-114.28910"; // Parker, La Paz County
+      const at = propsAt(counties, point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("La Paz County's card names nobody and says why",
+        !info.error && at.NAME === "La Paz County" && text.includes(at.NAME) &&
+          board.seats.length > 0 && board.seats.every((s) => s.unnamed) &&
+          /offering the domain for sale/.test(text) && !/Supervisor, /.test(text),
+        `file=${at.NAME} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/az-county-supervisors.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
+    const info = await cardText(page, "county");
+    const text = info.text || "";
+    check("the County card still names the county, and names nobody, when the supervisors file fails",
+      !info.error && /Maricopa County/.test(text) && /did not load, so no name is shown/.test(text) && !/Supervisor, District/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 9b. THE COUNTY SUPERVISOR DISTRICT LAYER DRAWS NINE COUNTIES
+  //     (az-supervisor-districts.json, since 2026-12-06). The district at each
+  //     point, whose map it is and the supervisor's name are read from the
+  //     shipped files, so the fixture moves with a rebuild.
+  //       - At the Capitol, in Tucson and in Flagstaff, and at
+  //         build_az_supervisor_districts.py's own `inside` points for Navajo
+  //         (whose map's licence asks for credit) and Yavapai, the card names
+  //         the district and its own supervisor alone, and whose map the line
+  //         is drawn from.
+  //       - In Nogales (Santa Cruz) and St. Johns (Apache), whose districts are
+  //         not drawn, the layer hides and stays on.
+  {
+    const districts = shipped("az-supervisor-districts.json");
+    const roster = shipped("az-county-supervisors.json");
+    for (const point of [POINT, "32.22170,-110.92650", "35.19830,-111.65130", "35.98087,-110.64216",
+                         "34.32470,-112.85557"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-supervisor`);
+      const info = await cardText(page, "county-supervisor");
+      const text = info.text || "";
+      check(`the County Supervisor District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own supervisor alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Nogales, in Santa Cruz County, whose districts are not drawn", "31.34040,-110.93430"],
+                                  ["in St. Johns, in Apache County, whose districts are not drawn", "34.50580,-109.36090"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-supervisor`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-supervisor");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-supervisor"] === true, EXPORTS_NAME);
+      check(`the County Supervisor District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
       await context.close();
     }
   }

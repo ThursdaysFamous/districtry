@@ -1193,10 +1193,10 @@
    },
    {
     "changes": "2027-01",
-    "election": "2022-11-08",
-    "name": "William \"Bill\" Lasley",
-    "party": "Republican",
-    "seat": "District 2"
+    "name": "Kryst Krein",
+    "seat": "District 2",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.powercounty.gov/171/Commissioners"
    },
    {
     "election": "2024-11-05",
@@ -1255,10 +1255,10 @@
    },
    {
     "changes": "2027-01",
-    "election": "2022-11-08",
-    "name": "Mike Whitfield",
-    "party": "Democratic",
-    "seat": "District 2"
+    "name": "Dan Powers",
+    "seat": "District 2",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.tetoncountyidaho.gov/government/elected_officials/county_commissioners/index.php"
    },
    {
     "election": "2024-11-05",
@@ -1285,11 +1285,12 @@
     "seat": "District 1"
    },
    {
+    "appointed": "2025-12-23",
     "changes": "2027-01",
-    "election": "2022-11-08",
-    "name": "Don Hall",
-    "party": "Republican",
-    "seat": "District 2"
+    "name": "Suzanne Hawkins",
+    "seat": "District 2",
+    "source": "the Governor's notice of appointment",
+    "sourceUrl": "https://gov.idaho.gov/pressrelease/gov-little-announces-new-appointments-2/"
    },
    {
     "election": "2024-11-05",

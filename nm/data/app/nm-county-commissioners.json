@@ -294,11 +294,12 @@
     "seat": "District 2"
    },
    {
+    "appointed": "2026-02-10",
     "changes": "2027-01-01",
-    "election": "2022-11-08",
-    "name": "Shannon Dale Reynolds",
-    "party": "Democratic",
-    "seat": "District 3"
+    "name": "Patricia S. (Susie) Kimble",
+    "seat": "District 3",
+    "source": "the Governor's notice of appointment",
+    "sourceUrl": "https://www.governor.state.nm.us/newsroom/release-governor-appoints-patricia-s-kimble-to-do-a-ana-county-board-o-100002710/"
    },
    {
     "election": "2024-11-05",
@@ -1081,11 +1082,12 @@
     "seat": "At-large position 1"
    },
    {
+    "appointed": "2025-11-14",
     "changes": "2027-01-01",
-    "election": "2022-11-08",
-    "name": "Travis L. Day",
-    "party": "Republican",
-    "seat": "At-large position 2"
+    "name": "Sandy Ray Jones",
+    "seat": "At-large position 2",
+    "source": "the Governor's notice of appointment",
+    "sourceUrl": "https://www.governor.state.nm.us/newsroom/release-acting-governor-morales-appoints-sandy-ray-jones-to-sierra-cou-100002427/"
    }
   ],
   "size": 3

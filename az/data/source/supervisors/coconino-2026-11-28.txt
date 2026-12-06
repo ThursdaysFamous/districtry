@@ -1,4 +1,4 @@
-Read by hand in Adam's Chrome, 2026-11-28, one page (the home page opened once to find its link):
+Read once by hand in Adam's Chrome on 2026-11-28, one page (the home page opened once to find its link):
 https://www.coconino.az.gov/104/Board-of-Supervisors
 (the county's server answers this project's own reader with 403 Forbidden)
 

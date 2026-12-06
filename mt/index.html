@@ -17542,7 +17542,9 @@ function initMontanaExplorer() {
    * county by county (mt/scripts/build_mt_county_commissioners.py;
    * data/app/mt-county-commissioners.json, keyed by county GEOID). A winner
    * is dated to the election that seated them and is not a claim about who
-   * sits today, so the card says that in words. A seat on the 3 November
+   * sits today, so the card says that in words, except the seats a county's
+   * own website shows filled by appointment since, which name the appointee
+   * and are marked appointed. A seat on the 3 November
    * 2026 ballot for a full term changes hands on 1 January 2027 (MCA
    * 7-4-2105); the card marks it and does not yet name the 2026 winner. A
    * seat filled at that election to finish a term names its winner.
@@ -17571,7 +17573,9 @@ function initMontanaExplorer() {
   function mtSeatRow(seat) {
     var bits = [];
     if (seat.party) bits.push(String(seat.party));
-    if (seat.election) {
+    if (seat.source) {
+      bits.push(seat.appointed ? "appointed " + statewideDate(seat.appointed) : "appointed");
+    } else if (seat.election) {
       bits.push("elected " + statewideDate(seat.election) +
         (seat.finish || seat.finished ? ", to finish a term" : ""));
     }
@@ -17584,10 +17588,12 @@ function initMontanaExplorer() {
   }
   var MT_COMMISSIONERS_CREDIT = "The winner of each seat's most recent general election, " +
     "in November 2020, 2022 or 2024, from the Secretary of State's election results; a seat " +
-    "filled on November 3, 2026, to finish a term names the winner of that race. They are " +
-    "not a list the county keeps up to date: a commissioner who has resigned or died since " +
-    "the election, and anyone appointed in their place, is not in those results. The " +
-    "county's own website says who holds each seat today.";
+    "filled on November 3, 2026, to finish a term names the winner of that race. A seat " +
+    "marked appointed is held by someone who took it after the elected member left, as " +
+    "the county's own website names them. The results are not a list the county keeps up " +
+    "to date: a commissioner who has resigned or died since the election, and anyone " +
+    "appointed in their place, may not be shown here. The county's own website says who " +
+    "holds each seat today.";
 
   registerLayer({
     id: "county",

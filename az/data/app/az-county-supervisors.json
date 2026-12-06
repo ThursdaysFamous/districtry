@@ -1,167 +1,634 @@
 {
  "04001": {
-  "county": "Apache County",
-  "members": [
-   "Joe Shirley Jr.",
-   "Alton Joe Shepherd",
-   "Nelson Davis"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Apache County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.apachecountyaz.gov/"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Joe Shirley Jr.",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.apachecountyaz.gov/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Alton Joe Shepherd",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.apachecountyaz.gov/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Nelson Davis",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.apachecountyaz.gov/",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "04003": {
-  "county": "Cochise County",
-  "members": [
-   "Tom Crosby",
-   "Kathleen Gomez",
-   "Frank Antenori"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Cochise County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Tom Crosby",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cochise.az.gov/514/Board-of-Supervisors",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kathleen Gomez",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cochise.az.gov/514/Board-of-Supervisors",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Frank Antenori",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cochise.az.gov/514/Board-of-Supervisors",
+    "ward": "3"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.cochise.az.gov/514/Board-of-Supervisors"
+  "wardWord": "District"
  },
  "04005": {
-  "county": "Coconino County",
-  "members": [
-   "Patrice Horstman",
-   "Jeronimo Vasquez",
-   "Tammy Ontiveros",
-   "Judy Begay",
-   "Lena Fowler"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Coconino County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Patrice Horstman",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jeronimo Vasquez",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Tammy Ontiveros",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Judy Begay",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Lena Fowler",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "04007": {
-  "county": "Gila County",
-  "members": [
-   "Steve Christensen",
-   "Tim R. Humphrey",
-   "Woody Cline"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Gila County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Steve Christensen",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tim R. Humphrey",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Woody Cline",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php",
+    "ward": "3"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "04009": {
-  "county": "Graham County",
-  "members": [
-   "Paul David",
-   "John Howard",
-   "Clay Mack"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Graham County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.graham.az.gov/191/Board-of-Supervisors"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Paul David",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.graham.az.gov/191/Board-of-Supervisors",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "John Howard",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.graham.az.gov/191/Board-of-Supervisors",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Clay Mack",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.graham.az.gov/191/Board-of-Supervisors",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "04011": {
-  "county": "Greenlee County",
-  "members": [],
-  "read": "2026-11-28",
-  "unnamed": "The county's website presents a security certificate that has expired, so browsers warn before opening it and this app does not read past that warning."
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213). The county's own page does not say which district each supervisor holds.",
+  "name": "Greenlee County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "David Gomez",
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.greenlee.az.gov/board-of-supervisors/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ron S. Campbell",
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.greenlee.az.gov/board-of-supervisors/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "William Wearne",
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.greenlee.az.gov/board-of-supervisors/"
+   }
+  ]
  },
  "04012": {
-  "county": "La Paz County",
-  "members": [],
-  "read": "2026-11-28",
-  "unnamed": "The address the county's website used now shows a page offering the domain for sale, and no other website of the county's was found."
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "La Paz County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.lapazcountyaz.org/",
+    "unnamed": "The address the county's website used now shows a page offering the domain for sale, and no other website of the county's was found."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.lapazcountyaz.org/",
+    "unnamed": "The address the county's website used now shows a page offering the domain for sale, and no other website of the county's was found."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Supervisor",
+    "seat": "Supervisor",
+    "sourceUrl": "https://www.lapazcountyaz.org/",
+    "unnamed": "The address the county's website used now shows a page offering the domain for sale, and no other website of the county's was found."
+   }
+  ]
  },
  "04013": {
-  "county": "Maricopa County",
-  "members": [
-   "Mark Stewart",
-   "Thomas Galvin",
-   "Kate Brophy McGee",
-   "Debbie Lesko",
-   "Steve Gallardo"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Maricopa County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Mark Stewart",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Thomas Galvin",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Kate Brophy McGee",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Debbie Lesko",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Gallardo",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.maricopa.gov/224/Board-of-Supervisors"
+  "wardWord": "District"
  },
  "04015": {
-  "county": "Mohave County",
-  "members": [
-   "Travis Lingenfelter",
-   "Rich Lettman",
-   "Sonny Borrelli",
-   "Don Martin",
-   "Ron Gould"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Mohave County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Travis Lingenfelter",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rich Lettman",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Sonny Borrelli",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Don Martin",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Ron Gould",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.mohave.gov/departments/board-of-supervisors/"
+  "wardWord": "District"
  },
  "04017": {
-  "county": "Navajo County",
-  "members": [
-   "Fern Benally",
-   "Alberto L. Peshlakai",
-   "Jason E. Whiting",
-   "Daryl Seymore",
-   "Dawnafe Whitesinger"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Navajo County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Fern Benally",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Alberto L. Peshlakai",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jason E. Whiting",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Daryl Seymore",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Dawnafe Whitesinger",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.navajocountyaz.gov/493/Leadership",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "04019": {
-  "county": "Pima County",
-  "members": [
-   "Rex Scott",
-   "Matt Heinz",
-   "Jennifer Allen",
-   "Steve Christy",
-   "Andrés Cano"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Pima County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Rex Scott",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pima.gov/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Matt Heinz",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.pima.gov/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jennifer Allen",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pima.gov/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Christy",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pima.gov/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Andrés Cano",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pima.gov/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.pima.gov/"
+  "wardWord": "District"
  },
  "04021": {
-  "county": "Pinal County",
-  "members": [
-   "Rich Vitiello",
-   "Mike Goodman",
-   "Stephen Q. Miller",
-   "Jeffrey McClure",
-   "Jeff Serdy"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Pinal County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Rich Vitiello",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Goodman",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Stephen Q. Miller",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jeffrey McClure",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Serdy",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pinal.gov/374/Board-of-Supervisors",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "04023": {
-  "county": "Santa Cruz County",
-  "members": [
-   "Luis Carlos Davis",
-   "Rudy Molera",
-   "John Fanning"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Santa Cruz County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.santacruzcountyaz.gov/"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Luis Carlos Davis",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.santacruzcountyaz.gov/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rudy Molera",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.santacruzcountyaz.gov/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "John Fanning",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.santacruzcountyaz.gov/",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "04025": {
-  "county": "Yavapai County",
-  "members": [
-   "Brooks Compton",
-   "Dee Jenkins",
-   "Nikki Check",
-   "Chris Kuknyo",
-   "Mary Mallory"
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Yavapai County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Brooks Compton",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Dee Jenkins",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Nikki Check",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Kuknyo",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Mary Mallory",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings"
+  "wardWord": "District"
  },
  "04027": {
-  "county": "Yuma County",
-  "members": [
-   "Martin Porchas",
-   "Jonathan W. Lines",
-   "Darren Simmons",
-   "Marco A. \"Tony\" Reyes",
-   "Lynne Pancrazi"
-  ],
+  "body": "Board of Supervisors",
+  "how": "Each supervisor is elected by the voters of one supervisorial district (Arizona Revised Statutes 11-213).",
+  "name": "Yuma County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Martin Porchas",
+    "role": "Supervisor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jonathan W. Lines",
+    "role": "Supervisor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Darren Simmons",
+    "role": "Supervisor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Marco A. \"Tony\" Reyes",
+    "role": "Supervisor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Lynne Pancrazi",
+    "role": "Supervisor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  }
 }
