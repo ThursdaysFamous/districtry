@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "ak-senate", "ak-house", "voting-precinct
 const EXPECT_DISTRICT = { "county": "Juneau City and Borough", "us-house": "Congressional District (at Large)", "ak-senate": "B", "ak-house": "4", "voting-precinct": "Precinct 04-115 Juneau No. 2" };
 const NEGATIVE_POINT = "57.70000,-140.50000"; // the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Alaska";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "AlaskaExplorer";
@@ -1090,43 +1090,121 @@ try {
   }
 
   // 9. THE BOROUGH CARD NAMES EACH ORGANIZED BOROUGH'S MAYOR AND ASSEMBLY
-  //    (ak-borough-officials.json, since 2026-11-28) and a census area's card
-  //    looks nobody up. Which area holds each point is read from the shipped
-  //    county file and every name from the shipped officials file, so the
-  //    fixture moves with a rebuild; the points were measured inside their
-  //    areas with shapely on 2026-11-28 (7.6 km or more from an edge).
+  //    SEAT BY SEAT (ak-borough-officials.json, through the shared council
+  //    card since 2026-12-06; Anchorage's and Juneau's from the City card's
+  //    roster, ak-city-councils.json) and a census area's card looks nobody
+  //    up. Which area holds each point is read from the shipped county file
+  //    and every name from the shipped roster, so the fixture moves with a
+  //    rebuild; the points were measured inside their areas with shapely on
+  //    2026-11-28 (7.6 km or more from an edge), and the Kenai Peninsula,
+  //    Matanuska-Susitna and Denali points on 2026-12-06
+  //    (build_ak_assembly_districts.py's own control points).
   //      - The Capitol: Juneau, a city and a borough in one government, its
-  //        mayor and every assembly member, read on 28 November 2026.
+  //        mayor and every assembly member from the City card's roster, each
+  //        elected by the whole city and borough.
   //      - Kodiak: the vacant seat prints as vacant.
   //      - Utqiagvik: North Slope's mayor and five seats are not named, and
   //        the card says the page still shows terms that ended.
   //      - Yakutat: read by hand, and the card says so.
+  //      - Kenai and Wasilla: each seat's district, elected by its own
+  //        voters, and that the Borough Assembly District layer draws them.
+  //      - Denali: each seat elected by the whole borough.
   //      - Bethel: a census area, no officials, the Unorganized Borough note.
   {
     const counties = shipped("state-counties.json");
     const officials = shipped("ak-borough-officials.json");
+    const cityRoster = shipped("ak-city-councils.json");
+    const CITY_BOROUGHS = { "02020": "0203000", "02110": "0236400" };
+    const drawn = [/Assembly member, District 1/, /elected by District 2/, /The Borough Assembly District layer draws/];
     const cases = [
-      { name: "Juneau", pt: POINT, want: [/a city and a borough in one government/, /Mayor and Assembly/i, /read on 28 November 2026/] },
-      { name: "Kodiak", pt: "57.79000,-152.40720", want: [/Vacant/, /shows this seat vacant/] },
-      { name: "North Slope", pt: "71.29060,-156.78860", want: [/5 of 11 seats not named/, /terms ended at the October 2026 election/, /Mayor/] },
-      { name: "Yakutat", pt: "59.54690,-139.72720", want: [/read by hand in a browser on 28 November 2026/, /3 of 6 seats not named/] },
-      { name: "Bethel", pt: "60.79220,-161.75580", want: [/Unorganized Borough, which has no borough government/], refuse: [/Mayor and Assembly/i, /did not load/] }
+      { name: "Juneau", pt: POINT, want: [/a city and a borough in one government/, /elected by the whole city and borough/, /Read on November 28, 2026/] },
+      { name: "Kodiak", pt: "57.79000,-152.40720", want: [/Vacant/, /own page shows this seat as vacant/] },
+      { name: "North Slope", pt: "71.29060,-156.78860", want: [/Seats not named/, /That is 6 of the 12 seats/, /terms ended at the October 2026 election/] },
+      { name: "Yakutat", pt: "59.54690,-139.72720", want: [/read once by hand in a web browser/, /That is 4 of the 7 seats/] },
+      { name: "Kenai", pt: "60.51569,-151.11794", want: drawn },
+      { name: "Wasilla", pt: "61.75539,-149.08271", want: drawn },
+      { name: "Denali", pt: "63.51784,-149.93668", want: [/Assembly member, Seat B/, /elected by the whole borough/], refuse: [/elected by District/, /layer draws/] },
+      { name: "Bethel", pt: "60.79220,-161.75580", want: [/Unorganized Borough, which has no borough government/], refuse: [/Mayor and assembly/i, /did not load/], none: true }
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.pt)[0] || {};
-      const rec = officials[at.GEOID] || null;
+      const rec = CITY_BOROUGHS[at.GEOID] ? cityRoster[CITY_BOROUGHS[at.GEOID]] : officials[at.GEOID] || null;
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.pt}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const names = rec ? [rec.mayor].concat(rec.members || []).filter(Boolean) : [];
+      const names = rec ? rec.seats.filter((s) => s.name).map((s) => s.name) : [];
       const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
       const refused = (c.refuse || []).filter((re) => re.test(text));
-      const shape = c.refuse ? !rec : !!rec && names.length > 0;
+      const shape = c.none ? !rec : !!rec && names.length > 0;
       check(`the Borough or Census Area card at ${c.name} names ${at.NAME || "?"} and ` +
           (rec ? `its ${names.length} named officials as the shipped file lists them` : "looks nobody up"),
         !info.error && !!at.NAME && text.includes(at.NAME) && shape && missing.length === 0 && refused.length === 0,
         `file=${at.NAME} rec=${!!rec} missing=${missing} refused=${refused} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=57.79000,-152.40720&layers=county`, async (p) => {
+      await p.route("**/data/app/ak-borough-officials.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
+    const info = await cardText(page, "county");
+    const text = info.text || "";
+    check("the Borough card still names the borough, and names nobody, when the assembly file fails",
+      !info.error && /Kodiak Island Borough/.test(text) && /did not load, so no name is shown/.test(text) && !/Assembly member/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 9b. THE BOROUGH ASSEMBLY DISTRICT LAYER DRAWS KENAI PENINSULA AND
+  //     MATANUSKA-SUSITNA (ak-assembly-districts.json, since 2026-12-06). The
+  //     district at each point, whose map it is and the member's name are read
+  //     from the shipped files, so the fixture moves with a rebuild.
+  //       - At build_ak_assembly_districts.py's own `inside` points, one in
+  //         each borough, the card names the district and its own member
+  //         alone, and whose map the line is drawn from (Matanuska-Susitna's
+  //         with the citation its licence asks for).
+  //       - In the Denali Borough and in Fairbanks, where no district is
+  //         drawn, the layer hides and stays on.
+  {
+    const districts = shipped("ak-assembly-districts.json");
+    const roster = shipped("ak-borough-officials.json");
+    for (const point of ["60.51569,-151.11794", "61.75539,-149.08271"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=assembly-district`);
+      const info = await cardText(page, "assembly-district");
+      const text = info.text || "";
+      check(`the Borough Assembly District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && / Borough$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text) && /ask the borough clerk/.test(text) &&
+          // Matanuska-Susitna's pages do not say who elects its mayor
+          !/Elected by the whole borough\s*The mayor/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in the Denali Borough, whose seats the whole borough elects", "63.51784,-149.93668"],
+                                  ["in Fairbanks, whose borough elects every seat by the whole borough", "64.83856,-147.65148"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=assembly-district`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-assembly-district");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["assembly-district"] === true, EXPORTS_NAME);
+      check(`the Borough Assembly District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
       await context.close();
     }
   }

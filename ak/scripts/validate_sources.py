@@ -162,6 +162,18 @@ PROVENANCE = [
         "source_url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0",
         "note": "Anchorage's 6 assembly districts, from the Municipality of Anchorage GIS office's map in ArcGIS Online, pre-built by ak/scripts/build_ak_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from ak/data/source/ak-city-council-seats.json; the quarterly --watch row in ak/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and ak/scripts/build_ak_city_councils.py is what notices one of those changing.",
     },
+    {
+        "layer": "assembly-district",
+        "app_file": "ak-assembly-districts.json",
+        "source_url": "https://services.arcgis.com/ba4DH9pIcqkXJVfl/arcgis/rest/services/Assembly_Districts_view/FeatureServer/0",
+        "note": "The Kenai Peninsula Borough's 9 assembly districts from the borough's own map in ArcGIS Online, pre-built by ak/scripts/build_ak_assembly_districts.py through scripts/city_ward_maps.py, which takes the boroughs to draw from ak/data/source/ak-borough-assembly-seats.json and stops a borough whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in ak/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from ak-borough-officials.json, and ak/scripts/build_ak_borough_officials.py is what notices one of those changing.",
+    },
+    {
+        "layer": "assembly-district",
+        "app_file": "ak-assembly-districts.json",
+        "source_url": "https://maps.matsugov.us/map/rest/services/OpenData/Administrative_AssemblyDistricts/FeatureServer/0",
+        "note": "The Matanuska-Susitna Borough's 7 assembly districts from the borough's own map on its own server, whose licence asks for the citation the card prints, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Alaska's envelope, as index.html writes it for the ZIP layer

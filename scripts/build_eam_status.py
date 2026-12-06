@@ -488,8 +488,6 @@ ROLE_NAME_KEYS = (
     ("president", "il/data/app/school-board-members.json",
      "the Chicago Board of Education's president, found by the sweep below on "
      "its first run"),
-    ("mayor", "ak/data/app/ak-borough-officials.json",
-     "the borough mayor, beside the assembly members the same record lists"),
 )
 NAME_KEYS = ("name",) + tuple(k for k, _, _ in ROLE_NAME_KEYS)
 
@@ -4269,10 +4267,14 @@ ANSWERS = {
         "state-legislature": answers("ak-senate", "ak-house"),
         "county-boundaries": answers("county"),
         # Since 2026-11-28 the Borough card names the mayor and assembly of
-        # each of the 19 organized boroughs from its own website
-        # (ak-borough-officials.json): 15 mayors and 129 of 142 seats, the rest
-        # unnamed with the reason. No assembly district is drawn, so the level
-        # stays open (gap ak-county-officials). The eleven census areas of the
+        # each of the 19 organized boroughs from its own website: 15 mayors
+        # and 129 of 142 seats, the rest unnamed with the reason, seat by seat
+        # since 2026-12-06 (ak-borough-officials.json, and Anchorage's and
+        # Juneau's from ak-city-councils.json). The Borough Assembly District
+        # layer draws the districts of Kenai Peninsula and Matanuska-Susitna,
+        # the two boroughs whose districts elect their own members, since
+        # 2026-12-06. Seats left unnamed after the 2026 elections keep the
+        # level open (gap ak-county-officials). The eleven census areas of the
         # Unorganized Borough have no government of their own.
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
