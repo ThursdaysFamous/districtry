@@ -1703,11 +1703,12 @@ jobs:
           python3 ky/scripts/build_ky_school_board_divisions.py --selftest
           python3 ky/scripts/build_ky_school_board_divisions.py --check
       # Special districts. Arkansas's fire districts, Indiana's conservancy
-      # districts and Oklahoma's, Montana's and New Mexico's conservation
-      # districts are read from published maps
+      # districts and Oklahoma's, Montana's, New Mexico's and Oregon's
+      # conservation districts are read from published maps
       # (scripts/published_district_layers.py) and --check holds each to its
-      # record. Indiana's directors, Oklahoma's district offices and Montana's
-      # supervisors come from each state's directory, New Mexico's supervisors
+      # record. Indiana's directors, Oklahoma's district offices, Montana's
+      # supervisors and Oregon's directors come from each state's directory,
+      # New Mexico's supervisors
       # and its other special district boards from the Secretary of State's
       # election results, and --check holds those files to the districts the
       # map draws and to their own rules.
@@ -1726,6 +1727,8 @@ jobs:
           python3 nm/scripts/build_nm_conservation_supervisors.py --check
           python3 nm/scripts/build_nm_special_districts.py --check
           python3 nm/scripts/build_nm_special_district_boards.py --check
+          python3 or/scripts/build_or_conservation_districts.py --check
+          python3 or/scripts/build_or_conservation_directors.py --check
       # City council wards. Arkansas's come from the GIS Office's statewide map
       # of municipal wards (scripts/published_district_layers.py), and every
       # other state's here from each city's own map (scripts/city_ward_maps.py).
