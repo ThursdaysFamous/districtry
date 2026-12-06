@@ -201,7 +201,7 @@ prose.
 | de | 0 | 11 |
 | sd | 0 | 14 |
 | nd | 0 | 15 |
-| ak | 0 | 14 |
+| ak | 0 | 15 |
 | vt | 0 | 14 |
 | wy | 0 | 16 |
 
@@ -561,12 +561,12 @@ measured until the next run describes it.
 | de | 16 | 12 | 0 |
 | sd | 20 | 18 | 0 |
 | nd | 20 | 17 | 0 |
-| ak | 18 | 17 | 0 |
+| ak | 20 | 18 | 0 |
 | vt | 21 | 16 | 0 |
 | wy | 31 | 19 | 0 |
-| **total** | **1639** | **1720** | **12** |
+| **total** | **1641** | **1721** | **12** |
 
-**373 distinct source hosts** across the six manifests. Each instance's
+**374 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

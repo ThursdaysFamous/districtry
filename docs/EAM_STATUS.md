@@ -43,7 +43,7 @@ different thing from one it failed.
 
 | state | E.A.M.C. | counties | examined | districts | named | answered | files | maintained | covered |
 |---|---|---|---|---|---|---|---|---|---|
-| ak | **EAM·** | 30 | 30/30 § | 0 | 0 | by record | 18 | all | 10 of 14 levels |
+| ak | **EAM·** | 30 | 30/30 § | 0 | 0 | by record | 19 | all | 10 of 14 levels |
 | al | **EAM·** | 67 | 67/67 | 348 | 354 | all | 22 | all | 10 of 14 levels |
 | ar | **EAM·** | 75 | 75/75 | 775 | 737 | all | 23 | all | 13 of 14 levels |
 | az | **EAM·** | 15 | 15/15 § | 56 | 58 | all | 19 | all | 10 of 14 levels |
@@ -110,7 +110,7 @@ per county, so each one is named under its state below.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `ak/data/app/ak-borough-officials.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `ak/data/app/ak-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `ak-city-wards.json`, `ak-house-districts.json`, `ak-precincts.json`, `ak-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ak/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `ak-assembly-districts.json`, `ak-city-wards.json`, `ak-house-districts.json`, `ak-precincts.json`, `ak-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ak/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 30 counties name a governing body
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)

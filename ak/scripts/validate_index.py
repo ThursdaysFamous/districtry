@@ -95,14 +95,14 @@ MIN_REGISTER_LAYER = 9
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "ak-senate", "county", "county-subdivision", "ak-house",
-    "school-district-unified", "zip-code", "voting-precinct", "municipality",
-    "city-ward", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "school-district-unified", "assembly-district", "zip-code",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
-    "district-search.json": (67, 67),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Alaska Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
+    "district-search.json": (83, 83),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, Anchorage assembly district and borough assembly district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Alaska Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Alaska outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (19 organized boroughs and 11 census areas, Alaska's county equivalents).
     "state-counties.json": (30, 30),  # Alaska's 19 organized boroughs and 11 census areas, Alaska's county equivalents — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (1, 1),  # The one U.S. House district, the whole state ("Congressional District (at Large)"), TIGERweb layer 0 (CD120), the same as layer 4 (CD119).
@@ -111,6 +111,7 @@ GEOMETRY_FILES = {
     "zip-index.json": (244, 244),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (1, 1),  # Alaska's tribal land (scripts/build_tribal_areas.py) — the Annette Island Reserve, at the Census's own detail (18 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "ak-city-wards.json": (6, 6),  # The 6 assembly districts of the Municipality of Anchorage, the one Alaska city of 25,000 people or more whose districts elect their own members, pre-built by ak/scripts/build_ak_city_wards.py through scripts/city_ward_maps.py from the map the Municipality publishes (Douglas-Peucker at 4 m; an agreement gate, with no overlap; the map held to the city's Census outline). Fetched only when a reader switches the layer on.
+    "ak-assembly-districts.json": (16, 16),  # The assembly districts of the Kenai Peninsula (9) and Matanuska-Susitna (7) Boroughs, pre-built by ak/scripts/build_ak_assembly_districts.py through scripts/city_ward_maps.py from each borough's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its borough and to the 2020 census populations, measured 2026-12-06). 375 KB, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the two maps draw 16 districts.
     "ak-precincts.json": (402, 402),  # Every Alaska precinct, pre-built by ak/scripts/build_ak_precincts.py through scripts/statewide_precincts.py from the Division of Elections' precinct file for the 2023 final redistricting plan (Douglas-Peucker at 16 m, past the fleet's 4, 8 and 12 m because the lines follow the coastline, 12 m measuring 2.86 MB gzipped; eight precincts the file winds backwards read through mapshaper's rewind; six small overlaps resolved; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 402 count, grouped by House district). 8.0 MB, 2.44 MB gzipped, fetched only when a reader switches the layer on.
 }
 
@@ -120,7 +121,7 @@ ROSTER_FILES = {
     "ak-senate-members.json": 20,  # Alaska Senate roster, one record per district, refreshed weekly by update-ak-legislature-roster.yml.
     "ak-house-members.json": 40,  # Alaska House roster, one record per district, refreshed weekly by update-ak-legislature-roster.yml.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
-    "ak-borough-officials.json": 19,  # Each organized borough's mayor and assembly, keyed by GEOID: 15 mayors and 129 assembly members, the reason any seat is not named, and Kodiak Island's vacant seat, written down from each borough's own website on 2026-11-28 (three sites read by hand) into ak/data/source/ak-borough-officials.json and built by ak/scripts/build_ak_borough_officials.py, which re-reads every page and refuses to write unless every name is on one; its --check holds this file to the seats file. Census areas have no entry. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "ak-borough-officials.json": 17,  # Each organized borough's mayor and assembly, keyed by GEOID, seat by seat with who elects each seat where the borough says: 17 boroughs (Anchorage and Juneau are in ak-city-councils.json), 13 mayors and 109 assembly members, the reason any seat is not named, and Kodiak Island's vacant seat, written down from each borough's own website on 2026-11-28 and 2026-12-06 (three sites read by hand) into ak/data/source/ak-borough-assembly-seats.json and proved against them by ak/scripts/build_ak_borough_officials.py through scripts/city_councils.py, whose --check runs in CI and holds the drawn assembly districts to the seats; re-read weekly by watch-city-council-pages.yml, the hand-read pages by ak/WATCH.md. Census areas have no entry. Network-first: a corrected list must reach a returning visitor at once.
     "ak-city-councils.json": 3,  # The mayor and assembly or council of each of the 3 cities of 25,000 people or more (Anchorage, Fairbanks and Juneau), keyed by Census place id, written down from each city's own pages and proved against them by ak/scripts/build_ak_city_councils.py, whose --check holds the file to its seats file and its record of every page read. Every page it cites is re-read weekly (watch-city-council-pages.yml, listed in the North Carolina worksheet because one root workflow belongs to one instance), which opens a tracking issue when a name or a contact has gone from its page and never edits the file. Network-first: a new member must reach a returning visitor at once.
     "statewide-officials.json": 5,  # The officers Alaska elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from ak/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
 }
@@ -733,13 +734,17 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     with every gate in the repo green; Iowa carried the identical hole.
 
     TWO COMPARANDS. state-counties.json draws Alaska's 30 boroughs and census
-    areas, and since 2026-11-28 ak-borough-officials.json carries a record for
-    each of the 19 organized boroughs (its mayor and assembly, or why a seat
-    is not named) and none for the 11 census areas, which have no borough
-    government. The ring and the geometry must name the same counties: the
-    wash may not grey out a county whose card answers, and may not promise
-    one the app cannot draw; and the roster must hold exactly the drawn areas
-    that are not census areas, so no borough card finds no record.
+    areas, and since 2026-11-28 the Borough card names each of the 19
+    organized boroughs' mayor and assembly (or why a seat is not named) and
+    nobody for the 11 census areas, which have no borough government. Since
+    2026-12-06 ak-borough-officials.json carries 17 of them, and Anchorage and
+    Juneau, each a city and a borough in one government, are read from the
+    City card's roster (ak-city-councils.json, by Census place id;
+    AK_CITY_BOROUGHS in the app). The ring and the geometry must name the same
+    counties: the wash may not grey out a county whose card answers, and may
+    not promise one the app cannot draw; and the two rosters together must
+    hold exactly the drawn areas that are not census areas, so no borough
+    card finds no record.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
@@ -792,7 +797,20 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
         fail("ak-borough-officials.json not found — the Borough card reads it")
         return 0
     with open(roster_path, encoding="utf-8") as f:
-        roster = set(json.load(f))
+        own = set(json.load(f))
+    # borough GEOID -> Census place id of the city and borough in one
+    # government whose mayor and assembly the City card's roster names
+    city_boroughs = {"02020": "0203000", "02110": "0236400"}
+    with open(os.path.join(app_dir, "ak-city-councils.json"), encoding="utf-8") as f:
+        cities = json.load(f)
+    for geoid, place in sorted(city_boroughs.items()):
+        if place not in cities:
+            fail("ak-city-councils.json has no record %s, which the Borough card reads for %s"
+                 % (place, geoid))
+        if geoid in own:
+            fail("ak-borough-officials.json has a record for %s, which the Borough card "
+                 "reads from ak-city-councils.json instead" % geoid)
+    roster = own | set(city_boroughs)
     if roster != boroughs or len(boroughs) != 19:
         fail("ak-borough-officials.json and the organized boroughs in state-counties.json "
              "differ: no record for %s, a record for no drawn borough %s"

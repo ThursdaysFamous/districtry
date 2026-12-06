@@ -419,6 +419,7 @@ python3 co/scripts/build_co_commission_districts.py --check     # Colorado's com
 python3 nv/scripts/build_nv_commission_districts.py --check     # Nevada's commission districts against their record: Clark County's 7, the seats the County card's file names; Washoe's declared undrawn
 python3 ut/scripts/build_ut_commission_districts.py --check     # Utah's commission and council districts against their record: Salt Lake County's 6 and Grand County's 5, the seats the County card's file names
 python3 az/scripts/build_az_supervisor_districts.py --check     # Arizona's supervisor districts against their record: 43 in nine counties, each county's districts the seats the County card's file names; Apache, Gila, Graham and Santa Cruz declared undrawn
+python3 ak/scripts/build_ak_assembly_districts.py --check       # Alaska's borough assembly districts against their record: Kenai Peninsula's 9 and Matanuska-Susitna's 7, the seats the Borough card's file names
 python3 pa/scripts/build_pa_municipal_officials.py --check      # Pennsylvania's municipal officials on the City, Borough or Township card: the file's shape, floors and name rules
 python3 ms/scripts/build_ms_supervisor_districts.py --check      # Mississippi's supervisor districts against their build record, the directory's seats, the Census edition the card names, and the County layer
 python3 ms/scripts/build_ms_court_districts.py --check           # Mississippi's six court maps against the court's own county lists and the laws that redraw them in 2027 and 2031, every saved copy re-hashed

@@ -4710,14 +4710,15 @@ function initAlaskaExplorer() {
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "ak-senate": "aks", "county": "co",
     "county-subdivision": "cs", "ak-house": "akh", "school-district-unified": "su",
-    "zip-code": "zp", "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "assembly-district": "ba", "zip-code": "zp", "voting-precinct": "vp", "municipality": "mu",
+    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
+    "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["ak-senate"],
-    "state-house": ["ak-house"], "county": ["county"],
+    "state-house": ["ak-house"], "county": ["county"], "county-board": ["assembly-district"],
     "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
     "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
     "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
@@ -4745,7 +4746,8 @@ function initAlaskaExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "ak-senate-districts.json", "ak-house-districts.json",
-    "zip-index.json", "tribal-areas.json", "ak-city-wards.json", "ak-precincts.json" ];
+    "zip-index.json", "tribal-areas.json", "ak-city-wards.json", "ak-assembly-districts.json",
+    "ak-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12124,6 +12126,7 @@ function initAlaskaExplorer() {
     "county-subdivision", // 37 census subareas, about 39,998 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive; they nest inside the boroughs and census areas
     "ak-house",          // 40 House districts, two in each Senate district
     "school-district-unified", // 52 school districts, drawn from a tile archive mirrored from TIGERweb
+    "assembly-district", // 16 assembly districts in the 2 boroughs whose districts elect their own members, pre-built from each borough's own map: 7,141 km2 mean area (median 1,609, smallest 63.5, largest 61,669), measured 2026-12-06 on the drawn file, ranked after the school districts, which in both boroughs are the whole borough
     "zip-code",          // 245 ZIP Code Tabulation Areas that reach into Alaska (245 in the app's bounding box), about 6,041 km2 of land on average, drawn from a tile archive of the ones inside the state; the layer hides outside it
     "voting-precinct",   // 402 precincts in all 40 House districts, pre-built from the Division of Elections' precinct file — 4,289 km2 mean area (median 248), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its assembly districts draw on top
     "municipality",      // 149 incorporated cities, drawn from a tile archive mirrored from TIGERweb
@@ -17532,13 +17535,19 @@ function initAlaskaExplorer() {
    * government: its census areas are drawn for statistics, and the state
    * provides the services a borough would.
    *
-   * THE MAYOR AND ASSEMBLY OF EACH ORGANIZED BOROUGH come from
-   * data/app/ak-borough-officials.json, written down by hand from each
-   * borough's own website and proved against it on every build
-   * (ak/scripts/build_ak_borough_officials.py, whose docstring says which
-   * seats are left unnamed after the October 2026 elections and why). Three
-   * sites refuse this project's reader and were read once by hand. Census
-   * areas have no entry. Recorded as gap ak-county-officials.
+   * THE MAYOR AND ASSEMBLY OF EACH ORGANIZED BOROUGH, seat by seat, through
+   * the shared council card (cityCouncils), from
+   * data/app/ak-borough-officials.json (ak/scripts/build_ak_borough_officials.py:
+   * each borough's own website, every name proved against it on every build;
+   * its docstring says which seats are left unnamed after the October 2026
+   * elections and why). Each seat says who elects it where the borough's own
+   * page or charter says so, and nothing where it does not. Three sites refuse
+   * this project's reader and were read once by hand, and the card says so.
+   * Anchorage and Juneau, each a city and a borough in one government, are on
+   * the City card's roster (data/app/ak-city-councils.json), which this card
+   * reads for them. Kenai Peninsula's and Matanuska-Susitna's districts each
+   * elect one member, and the Borough Assembly District layer (1b) draws them.
+   * Census areas have no borough government and no entry.
    *
    * THE NEAR ISLANDS PAST THE 180TH MERIDIAN ARE LEFT OFF every map in this
    * app, because a web map draws them on the far side of the world
@@ -17547,65 +17556,21 @@ function initAlaskaExplorer() {
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  var loadBoroughOfficials = makeCached(function () {
-    return fetchJSONWithRetry("data/app/ak-borough-officials.json", {}, 2);
+  // The mayor and assembly of each organized borough, keyed by its Census id.
+  var akBoroughs = cityCouncils({
+    file: "data/app/ak-borough-officials.json",
+    memberWord: "assembly member",
+    place: "borough",
+    // a seat its borough's page gives no label shows the word alone
+    titleSeat: /^Assembly member$/
   });
-  var AK_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  function akDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
-    if (!m) return null;
-    return Number(m[3]) + " " + AK_MONTHS[Number(m[2]) - 1] + " " + m[1];
-  }
-  // The mayor and assembly, as the borough's own website lists them; a seat
-  // the page has not brought up to date since the 2026 election says so.
-  function akBoroughBoard(wrap, rec, failed) {
-    if (!rec) {
-      wrap.appendChild(renderFieldStack([{
-        label: "Borough officials",
-        value: failed
-          ? "The list of borough officials did not load, so no names are shown."
-          : "No mayor or assembly is listed for this borough."
-      }]));
-      return;
-    }
-    var rows = [];
-    if (rec.mayor) rows.push({ name: String(rec.mayor), badge: "Mayor" });
-    wrap.appendChild(renderSectionLabel("Mayor and Assembly"));
-    if (rows.length) wrap.appendChild(renderPersonRows(rows));
-    var members = (rec.members || []).map(function (n) { return { name: String(n) }; });
-    for (var v = 0; v < Number(rec.vacant || 0); v++) {
-      members.push({ name: "Vacant", note: "the borough's page shows this seat vacant" });
-    }
-    if (members.length) wrap.appendChild(renderPersonRows(members));
-    var fields = [];
-    if (!rec.mayor && rec.mayorNote) {
-      fields.push({ label: "Mayor", value: "Not named here. " + String(rec.mayorNote) });
-    }
-    var named = (rec.members || []).length + Number(rec.vacant || 0);
-    var seats = Number(rec.seats || 0);
-    if (seats > named && rec.unnamedNote) {
-      var gap = seats - named;
-      fields.push({
-        label: gap === 1 ? "One seat not named" : gap + " of " + seats + " seats not named",
-        value: String(rec.unnamedNote)
-      });
-    }
-    if (rec.fromResults) fields.push({ label: "From the election results", value: String(rec.fromResults) });
-    fields.push({
-      label: "Your assembly member",
-      value: "Not shown: this map does not draw assembly districts, so where a borough " +
-        "elects its assembly by district it cannot say which member represents this point. " +
-        "The borough's own website can (link below)."
-    });
-    var read = akDate(rec.read);
-    fields.push({
-      label: "Where these names come from",
-      value: "The borough's own website" +
-        (read ? ", read " + (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") + "."
-    });
-    wrap.appendChild(renderFieldStack(fields));
-  }
+  // A borough that is also a city whose mayor and assembly the City card's
+  // roster names (akCouncils, below), by GEOID: the city's Census id and who
+  // elects the seats the whole of it elects.
+  var AK_CITY_BOROUGHS = {
+    "02020": { place: "0203000", atLarge: "elected by the whole municipality" },
+    "02110": { place: "0236400", atLarge: "elected by the whole city and borough" }
+  };
   // A county whose government differs from the state's usual form, by GEOID,
   // with the sentence its card prints instead of the general one.
   var AK_COUNTY_NOTES = {
@@ -17651,21 +17616,16 @@ function initAlaskaExplorer() {
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"])
         };
-        // the officials list is same-origin; its failure shows in the card
-        // section only, never as a failed Borough card
-        return loadBoroughOfficials().then(function (r) {
-          result.board = (r && r[String(result.geoid)]) || null;
-          return result;
-        }, function () {
-          result.boardFailed = true;
-          return result;
-        });
+        // the roster is same-origin; its failure shows in the card section
+        // only, never as a failed Borough card
+        var city = AK_CITY_BOROUGHS[String(result.geoid)];
+        result.roster = city ? akCouncils : akBoroughs;
+        result.atLarge = city ? city.atLarge : null;
+        return result.roster.join(result, city ? city.place : result.geoid);
       });
     },
     primaryLink: function (result) {
-      var rec = result && result.board;
-      if (!rec || !rec.sourceUrl) return null;
-      return { label: String(rec.borough) + " assembly", url: String(rec.sourceUrl) };
+      return result && result.council ? result.roster.link(result.council) : null;
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -17677,12 +17637,72 @@ function initAlaskaExplorer() {
       if (AK_COUNTY_NOTES.hasOwnProperty(geoid)) {
         wrap.appendChild(renderFieldStack([{ label: "Local government", value: AK_COUNTY_NOTES[geoid] }]));
       }
-      // a census area has no borough government, so no officials are looked up
-      if (result.board || result.boardFailed || !/Census Area$/.test(String(result.name || ""))) {
-        akBoroughBoard(wrap, result.board, result.boardFailed);
+      // a census area has no borough government, so has no roster entry
+      if (result.council) {
+        result.roster.addTo(wrap, result.council, result.atLarge);
+      } else if (result.rosterFailed || !/Census Area$/.test(String(result.name || ""))) {
+        wrap.appendChild(renderFieldStack([{
+          label: "Mayor and assembly",
+          value: result.rosterFailed
+            ? "The list of mayors and assembly members did not load, so no name is shown. The borough's own website names them."
+            : "Not named here. The borough's own website is the current source."
+        }]));
       }
       return wrap;
     }
+  });
+
+  /* ---------- 1b. Borough Assembly District ----------
+   * The assembly districts of the two boroughs whose districts each elect
+   * their own member, Kenai Peninsula (nine) and Matanuska-Susitna (seven),
+   * each from the map the borough publishes. Pre-built by
+   * ak/scripts/build_ak_assembly_districts.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its borough and to the 2020 census (its districts hold nearly equal
+   * numbers of people, as a current map does), so a click is answered in the
+   * browser and no point is sent anywhere. Anchorage's districts are on the
+   * Anchorage Assembly District layer (5c). Denali and Juneau tie seats to
+   * districts and every voter votes for every seat, so neither is drawn; the
+   * other boroughs' pages do not say how their seats are elected.
+   *
+   * The card is the engine's council ward card, given the Borough card's
+   * roster (data/app/ak-borough-officials.json, the same loader): the member
+   * the district's voters elect and whose map the line is drawn from. The
+   * layer hides in every other borough (coverage), the same test as Arizona's.
+   * ---------- */
+  function inDrawnAssemblyBorough(point) {
+    return Promise.all([loadStateCounties(), akBoroughs.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "assembly-district",
+    label: "Borough Assembly District",
+    councils: akBoroughs,
+    file: "data/app/ak-assembly-districts.json",
+    coverage: inDrawnAssemblyBorough,
+    cardName: "Borough card",
+    clerk: "the borough clerk",
+    // Inside a drawn borough the districts tile it, so this is reached only
+    // where the Borough layer's file and this one round differently.
+    emptyNote: "No assembly district is drawn at this point. The Borough card " +
+      "names the borough's mayor and assembly.",
+    // Matanuska-Susitna's own pages do not say who elects its mayor, so the
+    // mayor is not listed as elected by the whole borough
+    notes: { "02170": { wholeLabel: "Also elected" } },
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
   });
 
   /* ---------- 2. U.S. House — boundary + roster join ----------
@@ -20754,6 +20774,9 @@ function initAlaskaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "ak-senate", "ak-house",
+    // the borough assembly district follows the legislature, as Arizona's
+    // supervisor districts and Utah's commission districts do
+    "assembly-district",
     "school-district-unified", "county", "county-subdivision", "municipality",
     "city-ward", "voting-precinct", "zip-code", "tribal-government", "police-station", "fire-station",
     "post-office"];
@@ -21282,11 +21305,11 @@ function initAlaskaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
-    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same
