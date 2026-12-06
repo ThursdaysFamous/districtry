@@ -934,10 +934,11 @@ HELD_INSTANCES = [
          adapters=("fl_commissioners",),
          index_provenance="each name as the county's own website lists it"),
     # ARIZONA'S SUPERVISORS ARE EACH ELECTED BY ONE DISTRICT'S VOTERS (Arizona
-    # Revised Statutes 11-213), and the map draws no supervisorial district, so
-    # a page lists the members without naming their districts. The names are
-    # each county's own website, written down on 2026-11-28 and proved against
-    # it, the file the app's County card reads. HELD 2026-11-28, the order Ohio,
+    # Revised Statutes 11-213), and since 2026-12-06 each seat names its
+    # district where the county's page does, so a page lists the members seat
+    # by seat. The names are each county's own website, written down on
+    # 2026-11-28 and 2026-12-06 and proved against it, the file the app's
+    # County card reads. HELD 2026-11-28, the order Ohio,
     # Pennsylvania and Florida took: the names reach the County card first.
     # Moving this entry into INSTANCES needs az/board-of-supervisors.html
     # written first and NAMES_NOBODY entries for Greenlee and La Paz (each
@@ -4578,34 +4579,24 @@ def pa_commissioners(inst):
     return out, problems, nameless, [path], note
 
 
-AZ_LEDE = ("These are the members of %%(county)s County's board of supervisors that "
-           "the county's own website lists, read %(how)son %(date)s. Each supervisor "
-           "is elected by the voters of one supervisorial district (Arizona Revised "
-           "Statutes 11-213).")
-AZ_DESC = "%d members of the county's board of supervisors"
-AZ_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
-               "The map does not draw supervisorial districts yet, so it cannot show "
-               "which supervisor's district an address is in.")
+AZ_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Each supervisor is elected by the voters of one "
+           "supervisorial district (Arizona Revised Statutes 11-213).")
+AZ_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+AZ_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat's district.")
 
 
 def az_supervisors(inst):
-    """Arizona: ONE file keyed by county GEOID ("04001"), each record one
-    county's board of supervisors as its own website names it
-    (az/scripts/build_az_county_supervisors.py), the file the app's County
-    card reads. Every supervisor is elected by one district (11-213), but the
-    record does not say which, so the page lists the members and claims no
-    district: `at_large` True is the plain-list shape, which reads no district
-    list, and `claims_at_large` False keeps the page from saying the whole
-    county elects them (Florida's shape)."""
-    out, problems, nameless, path = _hand_read_boards(
-        inst, "az-county-supervisors.json", "Arizona", 15, "Member",
-        lambda rec, how, date: {
-            "at_large": True, "claims_at_large": False,
-            "lede": AZ_LEDE % {"how": how, "date": date}, "desc": AZ_DESC,
-            "cta_note": AZ_CTA_NOTE})
-    note = ("%d of Arizona's 15 counties, every name from the county's own "
-            "website" % len(out))
-    return out, problems, nameless, [path], note
+    """Arizona: the board of supervisors of each of the 15 counties, seat by
+    seat, in the shape nv_commissioners reads, from
+    az/scripts/build_az_county_supervisors.py (since 2026-12-06, through
+    scripts/city_councils.py). Every supervisor is elected by one district
+    (11-213), and each seat names its district where the county's page does;
+    Greenlee's page names none and La Paz names nobody."""
+    return _council_file_bodies(
+        inst, "az-county-supervisors.json", AZ_LEDE, AZ_STANDFIRST, AZ_DESC, "page",
+        "%d of Arizona's 15 counties, every name from the county's own website")
 
 
 FL_LEDE = ("These are the members of %%(county)s County's governing board that "
@@ -7572,7 +7563,12 @@ def main():
         read_by_instance[inst_key(inst)] = {os.path.basename(p) for p in paths}
     problems += check_workflows(read_by_instance)
     problems += check_dial_rule()
-    reg_problems, candidates = check_registration(all_paths)
+    # A HELD INSTANCE'S ROSTER IS READ BY ITS ADAPTER TOO, though nothing
+    # renders it: since Arizona's moved to the shared council shape
+    # (2026-12-06), its records name people the way a rendered roster's do,
+    # and without its adapter's paths here it read as a roster nothing reads.
+    held_paths = [p for inst in HELD_INSTANCES for p in load_instance(inst)[3]]
+    reg_problems, candidates = check_registration(all_paths + held_paths)
     problems += reg_problems
     for key, rec in sorted(NAMES_NOBODY.items()):
         if key not in nameless_keys:

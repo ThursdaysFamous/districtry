@@ -213,7 +213,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "The county's board of supervisors, from the county's own website: three or five supervisors, each elected by one supervisorial district's voters at the presidential general election for a four-year term beginning 1 January (Arizona Revised Statutes 11-211 and 11-213). 13 of 15 counties are named, written down on 2026-11-28 and proved against each page on every build by az/scripts/build_az_county_supervisors.py; seven pages were read by hand in a browser and the card says so. Greenlee and La Paz name nobody, each card saying why. No supervisorial district is drawn, so the card does not say which supervisor represents the point. The county's other elected officers are not named (gap az-county-officials).",
+        "people": "The county's board of supervisors, seat by seat, from the county's own website: three or five supervisors, each elected by one supervisorial district's voters at the presidential general election for a four-year term beginning 1 January (Arizona Revised Statutes 11-211 and 11-213). 14 of 15 counties are named, written down on 2026-11-28 (Greenlee on 2026-12-06) and proved against each page on every build by az/scripts/build_az_county_supervisors.py (az/data/app/az-county-supervisors.json, 61 seats); seven pages were read by hand in a browser and the card says so. Each seat names its district, except Greenlee's, whose page names none. La Paz names nobody, its card saying why. The County Supervisor District layer draws the districts of 9 counties. The county's other elected officers are not named (gap az-county-officials).",
         "applies": "Arizona — statewide, all 15 counties."
       }
     },
@@ -254,10 +254,60 @@
       }
     },
     {
+      "id": "county-supervisor",
+      "label": "County Supervisor District",
+      "group": "political",
+      "area_rank": 5,
+      "rank_note": "43 supervisor districts in the 9 counties that publish a map of them, pre-built from each county's own map: 5,164 km2 mean area (median 3,612, smallest 24.6, largest 21,801), measured 2026-12-06 on the drawn file, smaller on average than a legislative district (Arizona's 295,000 km2 over 30 is about 9,800).",
+      "source": {
+        "answers": "The supervisor district covering the point in Cochise, Coconino, Maricopa, Mohave, Navajo, Pima, Pinal, Yavapai or Yuma County, and the supervisor its voters elect.",
+        "boundary": [
+          {
+            "label": "Cochise County GIS, BOS_CochiseCo_2022 layer 0 on ArcGIS Online: 3 districts in `bos`, read 2026-12-06. No licence text.",
+            "url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/BOS_CochiseCo_2022/FeatureServer/0"
+          },
+          {
+            "label": "Coconino County GIS, Adopted_Districts layer 0 (County Supervisor Districts 2025) on ArcGIS Online: 5 districts, read 2026-12-06. A disclaimer, no licence.",
+            "url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Adopted_Districts/FeatureServer/0"
+          },
+          {
+            "label": "Maricopa County Elections Department, Maricopa_County_Supervisor_Districts_(2024-) layer 0 on ArcGIS Online: 5 districts, read 2026-12-06. A disclaimer only.",
+            "url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer/0"
+          },
+          {
+            "label": "Mohave County AZ GIS, BOS_Districts_Outline layer 0 on ArcGIS Online: 5 districts, read 2026-12-06. No licence text.",
+            "url": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_Districts_Outline/FeatureServer/0"
+          },
+          {
+            "label": "Navajo County, SupervisorDistricts layer 9 on ArcGIS Online: 5 districts, read 2026-12-06. Creative Commons Attribution 4.0; the card credits the county.",
+            "url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/SupervisorDistricts/FeatureServer/9"
+          },
+          {
+            "label": "Pima County open data, GISOpenData/Boundaries MapServer layer 5: 5 districts, read 2026-12-06. The terms allow a download for use in an application and not the service itself inside another public application, so the app ships its own copy.",
+            "url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/5"
+          },
+          {
+            "label": "Pinal County, Supervisor_Dist MapServer layer 0: 5 districts, read 2026-12-06. Marked available for distribution.",
+            "url": "https://gis.pinal.gov/mapping/rest/services/Supervisor_Dist/MapServer/0"
+          },
+          {
+            "label": "Yavapai County, Supervisor_Districts_for_Yavapai_County layer 8 on ArcGIS Online: 5 districts, read 2026-12-06. Its item describes the 2012 districts; all 57 of the county's precincts in effect from 2024 lie wholly inside one of them.",
+            "url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Supervisor_Districts_for_Yavapai_County/FeatureServer/8"
+          },
+          {
+            "label": "Yuma County, Elections MapServer layer 10 on the county's own server: 5 districts, read 2026-12-06. No licence text.",
+            "url": "https://arcgis.yumacountyaz.gov/webgis/rest/services/Elections/MapServer/10"
+          }
+        ],
+        "people": "az-county-supervisors.json: every county's board of supervisors, seat by seat, from the county's own website (az/scripts/build_az_county_supervisors.py). Matched to a district by county and number; that build's --check holds the drawn districts to the seats each county's page names. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% (measured 2026-12-06: from Pima 1.88% to Mohave 9.22%). Apache, Gila, Graham and Santa Cruz are not drawn (no county map found, an empty layer, a licence that sells the data, and a map of five districts for a board of three), and Greenlee's and La Paz's pages name no district.",
+        "applies": "Arizona: 43 districts in 9 of the 15 counties."
+      }
+    },
+    {
       "id": "school-district-secondary",
       "label": "School District (Secondary)",
       "group": "schools",
-      "area_rank": 5,
+      "area_rank": 6,
       "rank_note": "15 union high school districts, about 2,756 km2 of land on average, running the high schools over the ground of the elementary districts, drawn from a mirrored tile archive",
       "source": {
         "answers": "The union high school district covering the point, where the point's elementary district does not run the high school.",
@@ -275,7 +325,7 @@
       "id": "school-district-unified",
       "label": "School District (Unified)",
       "group": "schools",
-      "area_rank": 6,
+      "area_rank": 7,
       "rank_note": "97 unified districts, about 2,000 km2 of land on average, plus the Census's 15,670 km2 placeholder for land in no school district, from TIGERweb, drawn from a mirrored tile archive; with the 102 elementary districts they cover the state",
       "source": {
         "answers": "The unified school district covering the point, which runs every grade there.",
@@ -293,7 +343,7 @@
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "102 elementary districts, about 830 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified districts leave",
       "source": {
         "answers": "The elementary school district covering the point, where no unified district does.",
@@ -311,7 +361,7 @@
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "420 ZIP Code Tabulation Areas inside Arizona (467 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -329,7 +379,7 @@
       "id": "county-subdivision",
       "label": "Census County Division",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "80 census county divisions, about 3,680 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The census county division containing the point, and its county.",
@@ -347,7 +397,7 @@
       "id": "voting-precinct",
       "label": "Voting Precinct",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "1,508 precincts and precinct parts in 10 of the 15 counties, pre-built from each county's own precinct layer — 148 km2 mean area (median 3.9), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its council districts draw on top",
       "source": {
         "answers": "The election precinct containing the point, as its county numbers and names it, in the 10 counties that publish a precinct map (Maricopa, Pima, Yavapai, Mohave, Coconino, Cochise, Navajo, Gila, Graham and Greenlee); in Pinal, Yuma, Apache, Santa Cruz and La Paz the card says no map was found.",
@@ -401,7 +451,7 @@
       "id": "municipality",
       "label": "City or Town",
       "group": "geography",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "92 incorporated places, 46 cities and 46 towns, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city or town containing the point, or that the point is outside every city and town.",
@@ -419,7 +469,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "the council districts of six cities, ranked just after City or Town, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The council district containing the point in Phoenix, Mesa, Glendale, Peoria, Surprise or Buckeye, and the member its voters elect.",
@@ -437,7 +487,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "Tribal land — Arizona has 28 pieces, 21 reservations and 7 pieces of off-reservation trust land, held by 21 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines. The largest are the Navajo Nation Reservation (41,853.0 km² in Arizona, 71.6% of it, across Apache, Coconino and Navajo counties), the Tohono O'odham Nation Reservation (11,535.8 km², 10,069.2 km² of it in Pima County), the San Carlos Reservation (7,579.3 km², Graham, Gila and Pinal counties), the Fort Apache Reservation (6,815.0 km², Navajo, Gila and Apache counties) and the Hopi Reservation (6,560.0 km², Navajo and Coconino counties); the smallest is the Pascua Pueblo Yaqui Off-Reservation Trust Land (0.142 km², Pima County). Five reservations cross the state line and are drawn whole: the Navajo Nation's, the Colorado River Indian Reservation (83.8% in Arizona), the Fort Mojave Reservation (70.0%), the Fort Yuma Indian Reservation (4.6%) and the Zuni Reservation (3.1%); the Fort Mojave Indian Tribe and the Quechan Tribe are seated in California and the Zuni Tribe in New Mexico. The Census draws tribal districts on the land of the Gila River, Hopi, Navajo, Salt River and Tohono O'odham nations. Ranked after municipalities and before the point layers, as Washington's and Texas's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on most of this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Arizona has 28 such areas, held by 21 nations, 18 of them seated in Arizona, two (the Fort Mojave Indian Tribe and the Quechan Tribe) in California and one (the Zuni Tribe) in New Mexico.",
@@ -455,7 +505,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -473,7 +523,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -491,7 +541,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 16,
+      "area_rank": 17,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -547,9 +597,9 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 107,
-        "max_features": 107,
-        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Arizona Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+        "min_features": 150,
+        "max_features": 150,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county supervisor district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Arizona Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
         "file": "metro-outline.json",
@@ -594,6 +644,12 @@
         "note": "The council districts of six cities (38 in all), pre-built by az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py from Maricopa County Elections' map of city council districts (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       },
       {
+        "file": "az-supervisor-districts.json",
+        "min_features": 43,
+        "max_features": 43,
+        "note": "The supervisor districts of 9 counties (43 in all), pre-built by az/scripts/build_az_supervisor_districts.py through scripts/city_ward_maps.py from each county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census populations, measured 2026-12-06). 1.6 MB, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the nine maps draw 43 districts."
+      },
+      {
         "file": "az-precincts.json",
         "min_features": 1508,
         "max_features": 1508,
@@ -634,7 +690,7 @@
       {
         "file": "az-county-supervisors.json",
         "min_keys": 15,
-        "note": "Each county's board of supervisors, keyed by county GEOID: the supervisors of 13 counties and why Greenlee and La Paz name nobody, written down from each county's own website on 2026-11-28 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and built by az/scripts/build_az_county_supervisors.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once."
+        "note": "Each county's board of supervisors, keyed by county GEOID, seat by seat with each seat's district: the supervisors of 14 counties and why La Paz names nobody, written down from each county's own website on 2026-11-28 and 2026-12-06 (seven pages read by hand) into az/data/source/az-county-supervisor-seats.json and proved against them by az/scripts/build_az_county_supervisors.py through scripts/city_councils.py, whose --check runs in CI and holds the drawn supervisor districts to the seats; re-read weekly by watch-city-council-pages.yml, the hand-read pages by az/WATCH.md. Network-first: a corrected list must reach a returning visitor at once."
       },
       {
         "file": "az-city-councils.json",
@@ -644,7 +700,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-az-shell-v9",
+    "cache_name": "districtry-az-shell-v10",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

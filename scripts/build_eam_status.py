@@ -2882,12 +2882,15 @@ ANSWERS = {
         "us-house": answers("us-house"),
         "state-legislature": answers("az-senate", "az-house"),
         "county-boundaries": answers("county"),
-        # Since 2026-11-28 the County card names the board of supervisors of
-        # 13 counties from each county's own website, counted through
-        # build_county_pages' az_supervisors adapter. Greenlee and La Paz name
-        # nobody. Every supervisor is elected by one district (Arizona Revised
-        # Statutes 11-213) and no supervisorial district is drawn, so the level
-        # stays open (gap az-county-officials).
+        # Since 2026-11-28 the County card names the board of supervisors
+        # from each county's own website, counted through build_county_pages'
+        # az_supervisors adapter: 14 counties since 2026-12-06 (Greenlee's site
+        # answers again), seat by seat. La Paz names nobody, so the level stays
+        # open (gap az-county-officials). Every supervisor is elected by one
+        # district (Arizona Revised Statutes 11-213), drawn on the County
+        # Supervisor District layer in nine counties since 2026-12-06
+        # (az/scripts/build_az_supervisor_districts.py says why the others are
+        # not).
         "county-government": depth(),
         "municipal-boundaries": answers("municipality"),
         # The thirty-one cities and towns of 25,000 or more name their mayor

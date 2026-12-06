@@ -135,6 +135,7 @@
         "city-ward",
         "county",
         "county-subdivision",
+        "county-supervisor",
         "fire-station",
         "municipality",
         "police-station",

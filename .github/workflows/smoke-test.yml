@@ -2177,7 +2177,7 @@ jobs:
       # that elect by district, Colorado of the three that do, Nevada of Clark
       # and Utah of Salt Lake and Grand; offline, the districts against their
       # build record and the seats the names file lists, and the card's wording.
-      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL, CO, NV and UT commission districts and Alaska's borough officials match their records
+      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL, CO, NV and UT commission districts, AZ supervisor districts and Alaska's borough officials match their records
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2193,6 +2193,7 @@ jobs:
           python3 co/scripts/build_co_commission_districts.py --check
           python3 nv/scripts/build_nv_commission_districts.py --check
           python3 ut/scripts/build_ut_commission_districts.py --check
+          python3 az/scripts/build_az_supervisor_districts.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

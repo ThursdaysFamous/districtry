@@ -1,4 +1,4 @@
-Read by hand in Adam's Chrome, 2026-11-28, two pages (the home page and its Government page opened once to find their links):
+Read once by hand in Adam's Chrome on 2026-11-28, two pages (the home page and its Government page opened once to find their links):
 https://www.yumacountyaz.gov/government/board-of-supervisors/board-members
 https://www.yumacountyaz.gov/government/board-of-supervisors
 (the county's server answers this project's own reader with 403 Forbidden)
