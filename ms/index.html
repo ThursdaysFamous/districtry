@@ -18690,6 +18690,15 @@ function initMississippiExplorer() {
    * card names judges only when that is the map it draws, so after 1 January
    * 2027 a list still describing the old districts is not read against the new
    * ones.
+   *
+   * WHILE THE LIST IS OF THE OLD DISTRICTS, THE NEW ONES NAME WHO WAS ELECTED
+   * TO THEM. The terms that begin on 1 January 2027 were filled at the election
+   * of 3 November 2026, in the districts as drawn from that day. The builder
+   * carries the Secretary of State's certified results beside each list that
+   * is still until-2027 (elected2027), and from the redraw the card names
+   * those people, each with the certification as its link, and says the
+   * Judiciary's list has not caught up. A list that describes the 2027
+   * districts is read instead, as before.
    * ---------- */
   var MS_COURT_REDRAW = Date.UTC(2027, 0, 1, 6, 0, 0);
   var MS_COURTS_REDRAWN = Date.now() >= MS_COURT_REDRAW;
@@ -18724,12 +18733,14 @@ function initMississippiExplorer() {
   function msBench(court, unit) {
     return loadMsJudgeRoster().then(function (roster) {
       var c = ((roster || {}).courts || {})[court] || {};
-      var d = (c.districts || {})[String(unit)] || {};
+      var e = MS_COURTS_REDRAWN && c.structure !== MS_COURT_MAP && c.elected2027;
+      var d = ((e || c).districts || {})[String(unit)] || {};
       return {
         members: d.members || [],
         notes: d.notes || [],
-        structure: c.structure || null,
+        structure: e ? MS_COURT_MAP : c.structure || null,
         listUpdated: c.listUpdated || null,
+        elected: e ? { certified: e.certified || null } : null,
         failed: false
       };
     }, function () {
@@ -19021,14 +19032,16 @@ function initMississippiExplorer() {
       } else {
         if (bench.members.length) {
           named = true;
-          wrap.appendChild(renderSectionLabel(opts.people + " of the " + name));
+          wrap.appendChild(renderSectionLabel(bench.elected
+            ? "Elected on 3 November 2026 to the " + name
+            : opts.people + " of the " + name));
           wrap.appendChild(renderPersonRows(bench.members.map(msJudgeRow)));
           changed = bench.members.some(function (m) { return !!m.source; });
         }
         bench.notes.forEach(function (n) {
           changed = true;
           wrap.appendChild(renderLinkRow({
-            title: "Vacancy",
+            title: String(n.title || "Vacancy"),
             note: String(n.text),
             links: n.url ? [{ label: String(n.label || "Source"), url: String(n.url) }] : []
           }));
@@ -19070,8 +19083,16 @@ function initMississippiExplorer() {
           " This app draws the district along those counties' lines."
       });
       if (named) {
-        var dated = msDate(bench.listUpdated);
-        rows.push({
+        var dated = msDate(bench.elected ? bench.elected.certified : bench.listUpdated);
+        rows.push(bench.elected ? {
+          label: "Where these names come from",
+          value: "The Secretary of State's certification of the election of 3 November " +
+            "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name. " +
+            "The State of Mississippi Judiciary's " + opts.list + " still describes the " +
+            "districts as they were before 1 January 2027, so it is not read here; " +
+            "this app checks it every week and names judges from it once it describes " +
+            "these districts."
+        } : {
           label: "Where these names come from",
           value: "The State of Mississippi Judiciary's " + opts.list +
             (dated ? ", dated " + dated : "") + ", which this app checks every week." +
