@@ -295,7 +295,7 @@
       "label": "County Commission District",
       "group": "political",
       "area_rank": 7,
-      "rank_note": "46 commission districts in the 8 counties whose districts elect their own commissioners and publish a map, pre-built from each county's own map: 393 km2 mean area (median 244, smallest 33.7, largest 2,423), measured 2026-12-06 on the drawn file, ranked after the Florida House districts, which are larger on average",
+      "rank_note": "46 commission districts in the 8 counties whose districts elect their own commissioners and publish a map, pre-built from each county's own map: 467 km2 mean area (median 277, smallest 33.8, largest 2,429), measured 2026-12-06 on the drawn file, ranked after the Florida House districts, which are larger on average",
       "source": {
         "answers": "The commission district covering the point in the eight Florida counties whose districts elect their own commissioners and publish a map of them, and the commissioner its voters elect.",
         "boundary": [
