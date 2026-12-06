@@ -84,6 +84,17 @@ and circuit judges on a 2027 district only from a `from-2027` list, because a
 judge elected from today's 3rd Chancery District is not thereby the judge of the
 2027 one.
 
+THE JUDGES ELECTED TO THE 2027 DISTRICTS RIDE BESIDE THE LIST UNTIL IT CATCHES UP.
+The terms that begin on 1 January 2027 were filled at the election of 3 November
+2026, in the districts as drawn from that day, and the Secretary of State
+certified the results on 30 November 2026 in two scanned documents, one per court
+(ELECTED_2027 below, read by eye on 2026-12-04; neither has a text layer). While a
+court's list is still `until-2027` the roster carries those results as
+`elected2027`, seat by seat with the certification as each name's source, and the
+app reads that block from 1 January 2027 instead of naming nobody. It carries no
+telephone: the certification prints none. Once the list is `from-2027` the block
+is no longer written and --check says the table can be deleted.
+
 THE APPELLATE COUNTS ARE EXACT AND THE TRIAL COUNTS ARE FLOORS. The constitution
 fixes nine justices and the Court of Appeals statute ten judges, each seat
 printed once; how many chancellors and circuit judges a district elects is set
@@ -212,6 +223,132 @@ CHANGES = (
                        "treadway-circuit-judge-for-the-21st-circuit-court-district-"
                        "and-reopens-qualifying/"}},
 )
+
+# The chancellors and circuit judges elected on 3 November 2026 to the districts
+# as drawn from 1 January 2027, from the Secretary of State's certifications of
+# 30 November 2026: two scans with no text layer (11 and 12 pages), read by eye on
+# 2026-12-04 and each name then found, with its vote total, in the text of the
+# Secretary's Statewide Recapitulation Report. `seats` rows are (district, seat
+# as the certification names it, who). `who` is the person the certification
+# gives a majority; or the two candidates with the most votes where nobody had
+# one, which the runoff of 1 December 2026 decides (the Secretary had published
+# no runoff result by 2026-12-04); or a note where the certified name cannot be
+# printed as a judge. Names are as the certification prints them.
+SOS_CERTIFIED = "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/"
+ELECTED_2027 = {
+    "chancery": {
+        "url": SOS_CERTIFIED + "Chancery%20Court%20Judges.pdf",
+        "sha256": "58a68e7e0343fd67bd1a37968a17529ab591e48c5720b2155cc16ae82d8c4329",
+        "certified": "2026-11-30",
+        "seats": (
+            (1, "Place 1", "Brad Tennison"), (1, "Place 2", "Michael Malski"),
+            (1, "Place 3", "Jacqueline Mask"), (1, "Place 4", "Stephen T. Bailey"),
+            (2, "Place 1", "Roy Noble Lee Jr."), (2, "Place 2", "Gerald M. Martin"),
+            (2, "Place 3", "David Shoemake"),
+            (3, "Place 1", "Ginger M. Miller"), (3, "Place 2", "Sabrina D. Howell"),
+            (3, "Place 3", "Mitchell M. Lundy Jr."),
+            (4, "Place 1", "E. Vincent Davis"), (4, "Place 2", "Wayne Smith"),
+            (4, "Place 3", "Debbra K. Halford"),
+            # The certification gives District 5-1 to its only candidate, J.
+            # Dewayne Thomas. CHANGES above records, from the Judiciary's news,
+            # that Chancellor Dewayne Thomas of this district died seven weeks
+            # before the election, so the seat names nobody and says both.
+            (5, "District 5-1", {
+                "title": "District 5-1",
+                "text": "The certified result of 3 November 2026 names J. Dewayne "
+                        "Thomas, the only candidate on the ballot for District 5-1. "
+                        "The Judiciary reported that Chancellor Dewayne Thomas died "
+                        "on 16 September 2026, and that it expects the Governor to "
+                        "fill the seat by appointment until a special election, "
+                        "expected on 2 November 2027.",
+                "label": "Mississippi Judiciary news",
+                "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"}),
+            (5, "District 5-2", "Crystal Wise Martin"),
+            (5, "District 5-3", "Tametrice E. Hodges"),
+            (5, "District 5-4", "Tiffany Grove"),
+            (6, "Place 1", "Doug S. Crosby"), (6, "Place 2", "Kiley Catledge Kirk"),
+            (7, "District 7-1", "Catherine Farris-Carter"),
+            (7, "District 7-2", "Willie J. Perkins Sr."),
+            (8, "Place 1", "Jim Persons"), (8, "Place 2", "Jennifer T. Schloegel"),
+            (8, "Place 3", "Margaret Alfonso"), (8, "Place 4", "Haley Necaise Broom"),
+            (9, "District 9-1", "Bennie L. Richard"),
+            (9, "District 9-2", "Penny B. Lawson"),
+            (10, "Place 1", "Renee McBride Porter"), (10, "Place 2", "Rhea Hudson Sheldon"),
+            (10, "Place 3", "Tara Kellar"), (10, "Place 4", "Chad Smith"),
+            (11, "District 11-1", "Robert G. Clark III"),
+            (11, "District 11-2", "Cynthia Lee Brewer"),
+            (11, "Place 3", ("Gene D. Berry", "David Bridges")),
+            (12, "Place 1", "Austin C. Terry"), (12, "Place 2", "Amanda Trawick Rainey"),
+            (13, "Place 1", "Sheila Havard Smallwood"),
+            (13, "Place 2", ("George Schmidt", "John D. Smallwood")),
+            (14, "District 14-1", "Rodney P. Faver"),
+            (14, "District 14-2", "Joseph N. 'Joe' Studdard"),
+            (14, "District 14-3", "Paula Drungole-Ellis"),
+            (15, "Place 1", "Joseph Durr"), (15, "Place 2", "Price Henley"),
+            (16, "Place 1", ("D. Neil Harris Sr.", "Jennifer Sekul Harris")),
+            (16, "Place 2", "Ashlee Cole"), (16, "Place 3", "Mark Maples"),
+            (16, "Place 4", "Kaleigh Nelson"),
+            (17, "Place 1", "Vicki Daniels"), (17, "Place 2", "William 'Ty' Scott"),
+            (17, "District 17-1, Place 3", "Gwen Baptist"),
+            (18, "Place 1", ("Michael Watts", "Jenessa Carter Hicks")),
+            (18, "Place 2", "Bob Whitwell"),
+            (19, "Place 1", "Jerry D. Sharp"), (19, "Place 2", "Kathryn Dickerson Clay"),
+            (20, "Place 1", ("Bo Agnew", "Keri H. Carroll")),
+            (20, "Place 2", "Troy Farrell Odom"), (20, "Place 3", "Haydn J. Roberts"),
+        ),
+    },
+    "circuit": {
+        "url": SOS_CERTIFIED + "Circuit%20Court%20Judges.pdf",
+        "sha256": "9cacf6c82e315231428c1b769d1efbc3607b40323fa0e15bec32ea2aeb09c02b",
+        "certified": "2026-11-30",
+        "seats": (
+            (1, "Place 1", "John R. White"), (1, "Place 2", "Josh Wise"),
+            (1, "Place 3", "Kelly L. Mims"), (1, "Place 4", "Michael P. 'Chip' Mills Jr."),
+            (2, "Place 1", "Lisa P. Dodson"), (2, "Place 2", "Chris Schmidt"),
+            (2, "Place 3", "Larry Bourgeois"), (2, "Place 4", "Randi Peresich Mueller"),
+            (3, "Place 1", "Gray Tollison"),
+            (3, "Place 2", ("Bart M. Adams", "Shirley C. Byers")),
+            (3, "Place 3", "Kent E. Smith"),
+            (4, "District 4-1", "Richard A. Smith"),
+            (4, "District 4-2", "Margaret Carey-McCray"),
+            (4, "District 4-3", "Carol White Richard"),
+            (4, "District 4-4", "Ashley Hines"),
+            (5, "Place 1", "Joseph H. 'Joey' Loper Jr."),
+            (5, "Place 2", "Alan D. 'Devo' Lancaster"),
+            (6, "District 6-1", "Carmen Brooks Drake"),
+            (6, "District 6-2", "Debra W. Blackwell"),
+            (6, "District 6-3", "David H. Strong Jr."),
+            (7, "District 7-1", "Adrienne Wooten"), (7, "District 7-2", "Debra Gibbs"),
+            (7, "District 7-3", "Winston Lee Kidd"), (7, "District 7-4", "Faye Peterson"),
+            (7, "District 7-5", "Tomika T. Harris-Irving"),
+            (7, "District 7-6", "Damon R. Stevenson"),
+            (8, "Place 1", "Caleb E. May"), (8, "Place 2", "Christopher Morgan Posey"),
+            (9, "District 9-1", "Toni Walker Terrett"),
+            (9, "District 9-2", "M. James 'Jim' Chaney Jr."),
+            (10, "Place 1", "Charles W. Wright Jr."), (10, "Place 2", "Robert T. 'Bo' Bailey"),
+            (11, "District 11-1", "W. Hunter Nowell"),
+            (11, "District 11-2", "Stephanie 'Nikki' Morris-Harris"),
+            (11, "District 11-3", "Charles E. Webster"),
+            (12, "Place 1", "T. Michael Reed"), (12, "Place 2", "Wes Curry"),
+            (13, "Place 1", "Matthew G. Sullivan"), (13, "Place 2", "Stanley Sorey"),
+            (14, "Place 1", "Mike Taylor"), (14, "Place 2", "Matt Kitchens"),
+            (15, "Place 1", "Brad A. Touchstone"), (15, "Place 2", "Ryan Bruhl"),
+            (15, "Place 3", "Richelle Lumpkin"),
+            (16, "Place 1", "James 'Jim' Thomas Kitchens Jr."),
+            (16, "Place 2", "Lee J. 'Jay' Howard"), (16, "Place 3", "Michelle Easterling"),
+            (17, "Place 1", "Smith Murphey V"), (17, "Place 2", "James 'Jimmy' McClure"),
+            (18, "Place 1", "Brad R. Thompson"), (18, "Place 2", "Darryl A. Hurt Jr."),
+            (19, "Place 1", "Matthew Lachaussee"), (19, "Place 2", "Kathy King Jackson"),
+            (19, "Place 3", "Calvin Taylor"), (19, "Place 4", "George Huffman"),
+            (20, "Place 1", ("Sarah Butler", "Scott Gilbert")),
+            (20, "Place 2", "Steve S. Ratcliff"), (20, "Place 3", "Dewey Arthur"),
+            (21, "Place 1", "Joseph 'Jody' Neyman"), (21, "Place 2", "Craig Treadway"),
+            (21, "Place 3", "W. Douglas Hollowell III"),
+            (21, "District 21-1, Place 4", "John Hughes"),
+            (22, "District 22", "Tim Howard"),
+        ),
+    },
+}
 
 MONTHS = {m: i for i, m in enumerate(
     ("January February March April May June July August September October "
@@ -561,7 +698,48 @@ def apply_changes(court, updated, districts, changes=CHANGES):
     return notes
 
 
-def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES):
+def elected_block(court, units, elected=None):
+    """What the roster carries for `court` on the districts drawn from 1 January
+    2027 (`units`) while its list still describes the earlier ones: ELECTED_2027
+    as the app reads it. A table that does not fit the map stops the build."""
+    spec = (ELECTED_2027 if elected is None else elected)[court]
+    source = {"label": "Certified result", "url": spec["url"]}
+    districts = {d: {"members": [], "notes": []} for d in sorted(units)}
+    seats, people = set(), {}
+    for d, seat, who in spec["seats"]:
+        if d not in districts or (d, seat) in seats:
+            fail("ELECTED_2027 %s: district %d %s is not on the 2027 map, or is "
+                 "listed twice" % (court, d, seat))
+        seats.add((d, seat))
+        if isinstance(who, dict):
+            districts[d]["notes"].append(dict(who))
+            continue
+        for n in [who] if isinstance(who, str) else who:
+            if not NAME_RE.match(n) or NOT_A_NAME.search(n) or people.get(n, d) != d:
+                fail("ELECTED_2027 %s district %d %s: %r is not a name, or is in "
+                     "another district too" % (court, d, seat, n))
+            people[n] = d
+        if isinstance(who, str):
+            districts[d]["members"].append({"name": who, "seat": seat, "source": source})
+        else:
+            districts[d]["notes"].append({
+                "title": "Runoff",
+                "text": "%s was not decided on 3 November 2026: no candidate had a "
+                        "majority. The runoff of 1 December 2026 between %s and %s, "
+                        "the two with the most votes, decides it. The Secretary of "
+                        "State had published no result of that runoff by 4 December "
+                        "2026." % (seat, who[0], who[1]),
+                "label": source["label"], "url": source["url"]})
+    empty = [d for d, v in districts.items() if not v["members"] and not v["notes"]]
+    if empty:
+        fail("ELECTED_2027 %s names nobody for district(s) %s of the 2027 map"
+             % (court, empty))
+    return {"readFrom": spec["url"], "certified": spec["certified"],
+            "districts": {str(d): {k: v for k, v in rec.items() if v}
+                          for d, rec in districts.items()}}
+
+
+def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES, elected=None):
     """The roster. `appellate` is {court: rows}, `trial` is {court: (updated,
     districts)}, `maps` is {court: {structure: {unit: counties}}}, and
     `appellate_maps` is {court: set of units}."""
@@ -635,6 +813,9 @@ def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES):
                              for j in v["judges"]]},
                 **({"notes": notes[d]} if d in notes else {}))
                 for d, v in sorted(districts.items())}}
+        if structure == "until-2027":
+            courts[court]["elected2027"] = elected_block(
+                court, set(maps[court]["from-2027"]), elected)
     return {"courts": courts}
 
 
@@ -667,7 +848,7 @@ def summary(payload):
 
 # ---------------------------------------------------------------- check
 
-def check(payload, maps, appellate_maps, changes=CHANGES):
+def check(payload, maps, appellate_maps, changes=CHANGES, elected=None):
     """Problems with a shipped roster, offline. Empty when it is sound."""
     problems = []
     courts = payload.get("courts") or {}
@@ -705,6 +886,13 @@ def check(payload, maps, appellate_maps, changes=CHANGES):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v.get("listUpdated") or ""):
             problems.append("%s listUpdated is %r" % (court, v.get("listUpdated")))
             continue
+        # Exactly what the table says while the list is of the earlier districts,
+        # and nothing once the list describes the 2027 ones.
+        want = (elected_block(court, set(maps[court]["from-2027"]), elected)
+                if structure == "until-2027" else None)
+        if v.get("elected2027") != want:
+            problems.append("%s elected2027 is not what ELECTED_2027 builds for a "
+                            "list that is %s" % (court, structure))
         units = set(maps[court][structure])
         if {int(d) for d in v["districts"]} != units:
             problems.append("%s districts do not match the %s map" % (court, structure))
@@ -882,15 +1070,47 @@ def selftest():
     expect_fail("a table naming a judge the lines do not", attach_phones, "circuit",
                 benchful("Circuit", {}), {"Somebody Else": "(555)000-0000"})
     all_maps = {"chancery": maps, "circuit": maps}
-    payload = assemble(appellate, trial, all_maps, appellate_maps, [swap, died])
+    # The judges elected to the 2027 districts: one elected, one seat for the
+    # runoff, one note. Invented names.
+    cert = {"url": "https://example.test/cert.pdf", "certified": "2026-11-30", "seats": (
+        (1, "Place 1", "Elected Person"), (1, "Place 2", ("First Runner", "Second Runner")),
+        (2, "Place 1", {"title": "t", "text": "x", "label": "l", "url": "https://example.test/n"}))}
+    elect = {"chancery": cert, "circuit": cert}
+    block = elected_block("chancery", {1, 2}, elect)
+    assert block["districts"]["1"]["members"] == [
+        {"name": "Elected Person", "seat": "Place 1",
+         "source": {"label": "Certified result", "url": cert["url"]}}], block
+    note = block["districts"]["1"]["notes"][0]
+    assert note["title"] == "Runoff" and "Place 2 was not decided" in note["text"] \
+        and "between First Runner and Second Runner" in note["text"], note
+    assert block["districts"]["2"] == {"notes": [cert["seats"][2][2]]}, block
+    for label, seats in (
+            ("a district the 2027 map does not carry", cert["seats"] + ((3, "Place 1", "A B"),)),
+            ("a seat listed twice", cert["seats"] + ((1, "Place 1", "A B"),)),
+            ("an address where a name belongs", cert["seats"] + ((2, "Place 2", "P.O. Box 1"),)),
+            ("one person in two districts", cert["seats"] + ((2, "Place 2", "Elected Person"),)),
+            ("a 2027 district naming nobody", cert["seats"][:2])):
+        expect_fail("ELECTED_2027 with %s" % label, elected_block, "chancery", {1, 2},
+                    {"chancery": dict(cert, seats=seats)})
+    payload = assemble(appellate, trial, all_maps, appellate_maps, [swap, died], elect)
     assert payload["courts"]["chancery"]["structure"] == "until-2027"
+    assert payload["courts"]["chancery"]["elected2027"] == block
     assert payload["courts"]["chancery"]["districts"]["1"]["notes"][0]["text"] == "died"
-    assert not check(payload, all_maps, appellate_maps, changes=[swap, died]), \
-        check(payload, all_maps, appellate_maps, changes=[swap, died])
+    assert not check(payload, all_maps, appellate_maps, changes=[swap, died], elected=elect), \
+        check(payload, all_maps, appellate_maps, changes=[swap, died], elected=elect)
     # check() notices a hand edit that undoes a change.
     edited = json.loads(json.dumps(payload))
     edited["courts"]["chancery"]["districts"]["1"]["members"][0] = {"name": "Jacqueline Mask"}
-    assert check(edited, all_maps, appellate_maps, changes=[swap, died])
+    assert check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
+    # ...a hand edit to an elected name, and a list of the 2027 districts that
+    # still carries the block.
+    edited = json.loads(json.dumps(payload))
+    edited["courts"]["chancery"]["elected2027"]["districts"]["1"]["members"][0]["name"] = "X Y"
+    assert check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
+    edited = json.loads(json.dumps(payload))
+    edited["courts"]["chancery"]["structure"] = "from-2027"
+    assert any("elected2027" in f for f in
+               check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect))
     # ...one number on two judges, and a telephone that is an address, whose
     # value the message never prints.
     for bad in ("shared", "street"):
@@ -898,19 +1118,19 @@ def selftest():
         members = [m for m in edited["courts"]["circuit"]["districts"]["2"]["members"]
                    if m.get("phone")]
         members[0]["phone"] = members[1]["phone"] if bad == "shared" else "100 Example Street"
-        found = check(edited, all_maps, appellate_maps, changes=[swap, died])
+        found = check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
         assert found and not any("Example" in f for f in found), (bad, found)
     # A trial judge who also sits on an appellate court stops the build.
     moved = benchful("Circuit", {1: [appellate["supreme"][0]["name"]]})
     expect_fail("a trial judge who sits on an appellate court", assemble, appellate,
                 dict(trial, circuit=("2026-02-04", moved)), all_maps, appellate_maps,
-                [swap, died])
+                [swap, died], elect)
     short = dict(appellate, supreme=appellate["supreme"][:-1])
     expect_fail("an appellate page one seat short", assemble, short, trial, all_maps,
-                appellate_maps, [swap, died])
+                appellate_maps, [swap, died], elect)
     print("%s: selftest OK — appellate cells, the list's two lines per judge, an "
           "address refused as a name, map detection, every way a change goes stale, "
-          "the overlap and seat gates, a judge's own telephone and the shared one "
+          "the overlap and seat gates, the judges elected to the 2027 districts and every way that table goes wrong, a judge's own telephone and the shared one "
           "carried on nobody, and check() catching a hand edit" % LABEL)
 
 
@@ -941,8 +1161,13 @@ def main():
         for court in ("chancery", "circuit"):
             if payload["courts"][court]["structure"] == "until-2027" and today >= "2027-01-01":
                 print("%s --check: NOTE — the %s list still describes the districts "
-                      "before 1 January 2027, so the app names no %s judge on the new "
-                      "map; ms/WATCH.md says what to do" % (LABEL, court, court))
+                      "before 1 January 2027, so the app names the %s judges elected "
+                      "on 3 November 2026 from ELECTED_2027, without telephones"
+                      % (LABEL, court, court))
+            elif payload["courts"][court]["structure"] == "from-2027" and court in ELECTED_2027:
+                print("%s --check: NOTE — the %s list describes the 2027 districts, "
+                      "so ELECTED_2027's %s table is no longer read; delete it"
+                      % (LABEL, court, court))
         print("%s --check: OK — %s" % (LABEL, summary(payload)))
         return
     if args.offline:
