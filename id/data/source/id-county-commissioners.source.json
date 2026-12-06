@@ -4,6 +4,11 @@
    "contests": 2,
    "sha256": "0520235cea86019b424094430c082a674dd150cfb7c6aa17270de555bc25cbc5"
   },
+  "appointees": {
+   "Power|District 2": "d86bebb04791ad736c35d958b4b54447738c44d77b6a4a8a1f473d965ec78388",
+   "Teton|District 2": "82309289b476c2ec6f3faf12e5f4bfb6f13752e7e2e0a3453e8d96ac56a05f18",
+   "Twin Falls|District 2": "178ecf8c8c3c99aff8223a77156a8a319557ac1b4c62825164dc1eabac81fa7f"
+  },
   "changing": 88,
   "counties": 44,
   "generals": {
@@ -18,7 +23,7 @@
   },
   "members": 132,
   "read": "2026-11-30",
-  "shipped_sha256": "2d0532fd5aec5aad7fdd4f75ea58d122b641d2bcb3c1efae92f58831cca62592",
+  "shipped_sha256": "619dedfcd58d574fdd58c845ec6f42c45622a7513d101bc7f0ae7e067bb08cca",
   "witness": {
    "election": "nov2026",
    "lowestShare": [
@@ -59,6 +64,11 @@
     }
    ],
    "sha256": "0520235cea86019b424094430c082a674dd150cfb7c6aa17270de555bc25cbc5"
+  },
+  "appointees": {
+   "Power|District 2": "d86bebb04791ad736c35d958b4b54447738c44d77b6a4a8a1f473d965ec78388",
+   "Teton|District 2": "82309289b476c2ec6f3faf12e5f4bfb6f13752e7e2e0a3453e8d96ac56a05f18",
+   "Twin Falls|District 2": "178ecf8c8c3c99aff8223a77156a8a319557ac1b4c62825164dc1eabac81fa7f"
   },
   "generals": {
    "2022": {

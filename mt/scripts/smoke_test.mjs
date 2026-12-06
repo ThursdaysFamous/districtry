@@ -113,6 +113,27 @@ function propsAt(fc, point) {
     return polys.some((rings) => rings.reduce((acc, ring) => acc !== inRing(lng, lat, ring), false));
   }).map((f) => f.properties);
 }
+// A point inside a feature: of a 19 x 19 grid over its box, the point nearest
+// the box's middle that propsAt places in it (a county's middle can fall
+// outside its own outline).
+function pointIn(feature) {
+  const fc = { features: [feature] };
+  const g = feature.geometry;
+  const coords = g.coordinates.flat(g.type === "Polygon" ? 1 : 2);
+  const box = coords.reduce(([x0, x1, y0, y1], [x, y]) =>
+    [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)],
+  [Infinity, -Infinity, Infinity, -Infinity]);
+  let best = null, bestD = Infinity;
+  for (let i = 1; i < 20; i++) {
+    for (let j = 1; j < 20; j++) {
+      const p = `${(box[2] + (box[3] - box[2]) * j / 20).toFixed(5)},` +
+        `${(box[0] + (box[1] - box[0]) * i / 20).toFixed(5)}`;
+      const d = (i - 10) ** 2 + (j - 10) ** 2;
+      if (d < bestD && propsAt(fc, p).length) { best = p; bestD = d; }
+    }
+  }
+  return best;
+}
 function shipped(name) {
   return JSON.parse(readFileSync(join(INSTANCE_DIR, "data", "app", name), "utf8"));
 }
@@ -1164,6 +1185,35 @@ try {
           /Council of Commissioners/.test(text) && /City Council District card/.test(text) &&
           !/Where these names come from/.test(text) && !/No commissioner for this county/.test(text),
         `geoid=${at.GEOID} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+  }
+
+  // 9c. A SEAT HELD BY AN APPOINTEE. The first seat the shipped file marks
+  //     appointed (scripts/county_appointees.py) is opened at a point inside
+  //     its county, and the County card must name the appointee and mark the
+  //     seat appointed, with the date where the file carries one. Read from
+  //     the file, so the fixture moves with a rebuild; a file with no
+  //     appointee has nothing to show here.
+  {
+    const counties = shipped("state-counties.json");
+    const boards = shipped("mt-county-commissioners.json");
+    const [geoid, seat] = Object.entries(boards).filter(([g]) => !g.startsWith("_"))
+      .flatMap(([g, b]) => (b.seats || []).filter((s) => s.source).map((s) => [g, s]))[0] || [];
+    if (!seat) {
+      check("no seat in the shipped file is held by an appointee, so no card shows one", true, "");
+    } else {
+      const feature = counties.features.find((f) => f.properties.GEOID === geoid);
+      const point = feature && pointIn(feature);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = plain(info.text);
+      const mark = seat.appointed ? `appointed ${longDate(seat.appointed)}` : "appointed";
+      check(`the County card in ${boards[geoid].county} names ${seat.name}, appointed to ${seat.seat}, and marks the seat appointed`,
+        !info.error && !!point && text.includes(seat.name) && text.includes(mark) &&
+          /A seat marked appointed/.test(text),
+        `point=${point} mark=${mark} text=${text.slice(0, 200)}`);
       await context.close();
     }
   }

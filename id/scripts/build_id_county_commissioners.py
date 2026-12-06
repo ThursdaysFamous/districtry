@@ -6,6 +6,7 @@ general election, from the state's and Ada County's own election records.
 
     python3 id/scripts/build_id_county_commissioners.py          # fetch, check, write
     python3 id/scripts/build_id_county_commissioners.py --check  # offline
+    python3 id/scripts/build_id_county_commissioners.py --appointees  # re-read only APPOINTED's pages
 
 WHERE THE NAMES COME FROM. The Secretary of State's Elections Database
 (canvass.sos.idaho.gov, robots.txt read 2026-11-30: its `User-agent: *` group
@@ -59,10 +60,28 @@ county; no district map is needed to say which seat is yours.
 THE TERMS. The database, the results site and Ada County's page state no
 licence and no terms of use (read 2026-11-30). Names and party only are read.
 
-WHAT THIS IS NOT. A winner is dated to the election that seated them and is
-not a claim about who sits today: a commissioner who has resigned or died
-since, and anyone appointed in their place, is not in any result. The card
-says so in words.
+THREE SEATS ARE HELD BY APPOINTEES (APPOINTED). The Governor fills a
+commissioner vacancy from three people the county central committee of the
+departing member's party names (Idaho Code 59-906A, as the Governor's notice
+below describes it; not read). The Governor's press releases
+(gov.idaho.gov, all 819 in its sitemap; the earlier news list at
+admws.idaho.gov ends in June 2023) were read on 2026-12-06: one county
+commission appointment since the 2022 general, Twin Falls's, whose notice
+names the commissioner it replaces. Each county's own website, from the list
+the Idaho Association of Counties links, was read the same day with this
+file's client and its names compared with the results: Teton's and Power's
+pages name a District 2 commissioner other than the 2022 winner, and the
+appointees are named from those pages, which the build re-reads
+(scripts/county_appointees.py). Unchecked: the sites of Ada, Bingham,
+Blaine, Boise, Bonneville, Camas, Custer, Fremont, Lincoln and Oneida did not
+serve this client (a refusal, a challenge, a TLS or connection failure), the
+pages read for Bonner, Cassia, Gooding and Valley name no commissioner in
+their text, and Benewah's site is not in the list.
+
+WHAT THIS IS NOT. Apart from the seats above, a winner is dated to the
+election that seated them and is not a claim about who sits today: a
+commissioner who has resigned or died since, and anyone appointed in their
+place, is not in any result. The card says so in words.
 """
 
 import argparse
@@ -83,6 +102,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.join(HERE, "..", "..")
 sys.path.insert(0, os.path.join(REPO, "scripts"))
 from scraper_common import require_robots_once  # noqa: E402
+import county_appointees as ca  # noqa: E402
 
 LABEL = "build_id_county_commissioners"
 USER_AGENT = "districtry/1.0 (+https://districtry.com/id/)"
@@ -104,7 +124,28 @@ SOURCE = os.path.join(REPO, "id", "data", "source", "id-county-commissioners.sou
 INDEX = os.path.join(REPO, "id", "index.html")
 CARD_CLAIMS = ("the Secretary of State's election records",
                "appointed in their place",
-               "elected by the whole county")
+               "elected by the whole county",
+               "A seat marked appointed")
+COUNTY_SITE = "the county's own website"
+# (county, seat) -> the appointee and the page naming them (see the docstring)
+APPOINTED = {
+    ("Twin Falls", "District 2"): {
+        "name": "Suzanne Hawkins", "replaces": "Don Hall", "appointed": "2025-12-23",
+        "source": "the Governor's notice of appointment",
+        "url": "https://gov.idaho.gov/pressrelease/gov-little-announces-new-appointments-2/",
+        "expect": ("Suzanne Hawkins as Twin Falls County Commissioner",
+                   "Hawkins replaces Don Hall who was appointed to the Idaho State Legislature")},
+    ("Teton", "District 2"): {
+        "name": "Dan Powers", "replaces": "Mike Whitfield", "appointed": None,
+        "source": COUNTY_SITE,
+        "url": "https://www.tetoncountyidaho.gov/government/elected_officials/county_commissioners/index.php",
+        "expect": ("Dan Powers Commissioner, District 2",)},
+    ("Power", "District 2"): {
+        "name": "Kryst Krein", "replaces": 'William "Bill" Lasley', "appointed": None,
+        "source": COUNTY_SITE,
+        "url": "https://www.powercounty.gov/171/Commissioners",
+        "expect": ("Kryst Krein, Commissioner, District 2",)},
+}
 SEATS = ("District 1", "District 2", "District 3")
 # general contests that hold two districts' candidates (see ADAMS COUNTY above)
 SPLIT_BY_PRIMARY = {("2022", "Adams 2")}
@@ -303,7 +344,7 @@ def build_from(source):
             if c["seat"] not in SEATS:
                 fail("%s County names a %s, and its board has three districts" % (c["county"], c["seat"]))
             by_county[c["county"]][c["seat"]] = (date, c)
-    out = {}
+    out, applied = {}, set()
     for county, geoid in sorted(names.items()):
         w26 = source["witness"]["seats"].get(county)
         if w26 is None:
@@ -319,11 +360,15 @@ def build_from(source):
                 seat["party"] = c["party"][name]
             if label in w26:
                 seat["changes"] = WITNESS["takesOffice"]
+            seat = ca.apply(APPOINTED, county, seat, source.get("appointees", {}), fail)
+            if "source" in seat:
+                applied.add((county, label))
             seats.append(seat)
         if len({s["name"] for s in seats}) < len(seats):
             fail("%s County names one person in two seats: %r" % (county, [s["name"] for s in seats]))
         out[geoid] = {"county": county + " County", "body": "Board of County Commissioners",
                       "size": len(SEATS), "seats": seats, "ballot2026": w26}
+    ca.unused(APPOINTED, applied, fail)
     return out
 
 
@@ -358,6 +403,7 @@ def record_for(source, out, data):
                         "sha256": source["ada2024"]["sha256"]},
             "witness": {"election": WITNESS["election"], "sha256": source["witness"]["sha256"],
                         "lowestShare": source["witness"]["lowestShare"]},
+            "appointees": source.get("appointees", {}),
             "counties": len(out),
             "members": sum(len(r["seats"]) for r in out.values()),
             "changing": sum(1 for r in out.values() for s in r["seats"] if s.get("changes")),
@@ -383,6 +429,22 @@ def run_build(today):
     seats, digest, lowest = witness()
     source["witness"] = {"seats": seats, "sha256": digest,
                          "lowestShare": [round(lowest[0], 3), lowest[1]]}
+    source["appointees"] = ca.read(APPOINTED, get, fail)
+    save(source)
+
+
+def run_appointees():
+    """Re-read only the appointees' pages and rebuild from the saved results."""
+    stale = check_card()
+    if stale:
+        fail("; ".join(stale) + " — change the card before building")
+    with open(SOURCE, encoding="utf-8") as fh:
+        source = json.load(fh)["source"]
+    source["appointees"] = ca.read(APPOINTED, get, fail)
+    save(source)
+
+
+def save(source):
     out, data = write(source)
     with open(OUT, "wb") as fh:
         fh.write(data)
@@ -417,8 +479,11 @@ if __name__ == "__main__":
     import datetime
     ap = argparse.ArgumentParser(description=__doc__.strip().split("\n")[0])
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--appointees", action="store_true")
     args = ap.parse_args()
     if args.check:
         run_check()
+    elif args.appointees:
+        run_appointees()
     else:
         run_build(datetime.date.today().isoformat())

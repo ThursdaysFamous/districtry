@@ -1,5 +1,12 @@
 {
  "record": {
+  "appointees": {
+   "Daniels|District 1": "bb14ed100909aa0cd0502022943d1d6e813fb92e723f93166a69d59b478e726a",
+   "Deer Lodge|District 4": "5062be9f11a90ca8213cd1b09fb3063f61090138b9064f90a05f927325b86171",
+   "Lake|District 2": "4b3062a771da2497b8a8b7683388b16c9e99e768cbbb336c90961f8acc7dccb9",
+   "Lincoln|District 2": "69a6a7662a642a52b341e2392bac87f2e4cb64663ef7f750d9bc4af73cc0c3b7",
+   "Yellowstone|District 1": "2a69812f366d6515e3d7fd8cd5ab46c7c9ab20885885246c15758b71fafc4c34"
+  },
   "byDistrict": [
    "Big Horn County",
    "Blaine County",
@@ -18,10 +25,17 @@
   "finishing": 5,
   "members": 167,
   "read": "2026-11-30",
-  "shipped_sha256": "76345b9a970de45f1d1a51a3d639547247bce6c55a65b2ff27581f355ae20434",
+  "shipped_sha256": "b671e96dc5815e3e7216a33595e930b55fedde83300db3a1174c3da193d571d4",
   "witness": "464a6efe0ead4479b21b254004e49a4ec2ddf8c08ed6aba8d68c6bbf6dd97dea"
  },
  "source": {
+  "appointees": {
+   "Daniels|District 1": "bb14ed100909aa0cd0502022943d1d6e813fb92e723f93166a69d59b478e726a",
+   "Deer Lodge|District 4": "5062be9f11a90ca8213cd1b09fb3063f61090138b9064f90a05f927325b86171",
+   "Lake|District 2": "4b3062a771da2497b8a8b7683388b16c9e99e768cbbb336c90961f8acc7dccb9",
+   "Lincoln|District 2": "69a6a7662a642a52b341e2392bac87f2e4cb64663ef7f750d9bc4af73cc0c3b7",
+   "Yellowstone|District 1": "2a69812f366d6515e3d7fd8cd5ab46c7c9ab20885885246c15758b71fafc4c34"
+  },
   "elections": {
    "2020": {
     "Beaverhead": {

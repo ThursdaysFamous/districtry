@@ -4942,22 +4942,42 @@ def tx_commissioners_courts(inst):
     return out, problems, nameless, [path, judges_path], note
 
 
+def _appointee_note(seat):
+    """The date line for a seat a government source names as held by an
+    appointee (Maine's APPOINTED table; scripts/county_appointees.py for New
+    Mexico, Idaho and Montana): the seat carries `source`, `sourceUrl` and
+    perhaps `appointed` in place of an election."""
+    when = _mn_date(seat.get("appointed")) if seat.get("appointed") else ""
+    return ("Appointed %s, after the elected member left (%s)."
+            % ("on " + when if when else "to the seat", seat["source"]))
+
+
+def _appointee_sources(appointed):
+    """One sentence per appointed seat for the page's source line."""
+    return "".join(' %s\'s appointee is named by <a href="%s" rel="noopener" '
+                   'target="_blank">%s</a>.'
+                   % (esc(seat["seat"]), esc(seat["sourceUrl"]), esc(seat["source"]))
+                   for seat in appointed)
+
+
 NM_LEDE = ("These are the people who won each seat on the %(heading)s at its "
            "most recent general election, in November 2022 or November 2024, in "
            "the New Mexico Secretary of State's election records, each dated to "
-           "that election. They are election winners, not a list the county keeps "
-           "up to date: a member who has resigned or died since, and anyone "
-           "appointed in their place, is not in those results.")
+           "that election, except a seat marked appointed, held by the person the "
+           "Governor appointed after the elected member left. Election winners are "
+           "not a list the county keeps up to date: a member who has left since, "
+           "and anyone appointed in their place, may not be shown.")
 NM_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
                  "general election, from the New Mexico Secretary of State's "
-                 "election records.")
+                 "election records, or, for an appointed member, the Governor's "
+                 "notice of appointment.")
 NM_DESC = ("Who won each seat on the %(heading)s at its most recent general "
            "election, from New Mexico's election records.")
 NM_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
                  "It never guesses at who holds a seat: every name above won an "
-                 "election in the New Mexico Secretary of State's records,\nand "
-                 "this page dates each name to that election rather than "
-                 "claiming the seat is still held.")
+                 "election in the New Mexico Secretary of State's records or was "
+                 "named by the Governor's notice as appointed,\nand this page "
+                 "dates each name rather than claiming the seat is still held.")
 NM_RECORDS_URL = "https://electionstats.sos.nm.gov/"
 _NM_NUM = ("no", "one", "two", "three", "four", "five", "six", "seven")
 
@@ -5010,16 +5030,20 @@ def nm_commissioners(inst):
         groups = {}
         for seat in seats:
             groups.setdefault(seat.get("seat") or "Board seat", []).append(seat)
-        districts = []
+        districts, appointed = [], []
         for label, group in groups.items():
             members = []
             for seat in group:
                 when = _mn_date(seat.get("election"))
-                if not (seat.get("name") or "").strip() or not when:
+                if not (seat.get("name") or "").strip() or not (when or seat.get("source")):
                     problems.append("nm %s County %r names %r with no election "
                                     "date" % (name, label, seat.get("name")))
                     continue
-                note = "Elected %s." % when
+                if seat.get("source"):
+                    note = _appointee_note(seat)
+                    appointed.append(seat)
+                else:
+                    note = "Elected %s." % when
                 if seat.get("changes"):
                     note += " Term ends December 31, 2026."
                 if seat.get("note"):
@@ -5065,6 +5089,7 @@ def nm_commissioners(inst):
                        "New Mexico Secretary of State's Election Statistics Data "
                        "Hub</a>, read on %s, with each member's own election "
                        "dated beside their name." % (esc(NM_RECORDS_URL), esc(asof)))
+        source_html += _appointee_sources(appointed)
         # Doña Ana's page is dona-ana.html: no other path in the repo is
         # outside ASCII, and a URL with an n-tilde is percent-encoded anyway
         ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
@@ -5083,7 +5108,8 @@ def nm_commissioners(inst):
             entry["cta_layers"] = cta_layers
         out[name] = entry
     note = ("%d of New Mexico's 33 counties, every seat named from the Secretary "
-            "of State's election records, %d with commission districts drawn"
+            "of State's election records or the Governor's notice of an appointee, "
+            "%d with commission districts drawn"
             % (len(out), sum(1 for r in out.values() if not r.get("cta_layers"))))
     return out, problems, nameless, [path], note
 
@@ -5092,19 +5118,21 @@ ID_LEDE = ("These are the people who won each seat on the %(heading)s at its "
            "most recent general election, in November 2022 or November 2024, in "
            "the Idaho Secretary of State's election records (Ada County's 2024 "
            "races from the county's own official results), each dated to that "
-           "election. They are election winners, not a list the county keeps up "
-           "to date: a commissioner who has resigned or died since, and anyone "
-           "appointed in their place, is not in those results.")
+           "election, except a seat marked appointed, held by someone who took it "
+           "after the elected member left. Election winners are not a list the "
+           "county keeps up to date: a commissioner who has left since, and anyone "
+           "appointed in their place, may not be shown.")
 ID_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
                  "general election, from the Idaho Secretary of State's "
-                 "election records.")
+                 "election records, or, for an appointed member, the Governor's "
+                 "notice or the county's own website.")
 ID_DESC = ("Who won each seat on the %(heading)s at its most recent general "
            "election, from Idaho's election records.")
 ID_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
                  "It never guesses at who holds a seat: every name above won an "
-                 "election in Idaho's official results,\nand this page dates "
-                 "each name to that election rather than claiming the seat is "
-                 "still held.")
+                 "election in Idaho's official results or was named by a "
+                 "government source as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
 ID_RECORDS_URL = "https://canvass.sos.idaho.gov/"
 
 
@@ -5133,14 +5161,18 @@ def id_commissioners(inst):
             problems.append("id-county-commissioners.json %r carries no county "
                             "or no seats" % geoid)
             continue
-        districts = []
+        districts, appointed = [], []
         for seat in seats:
             when = _mn_date(seat.get("election"))
-            if not (seat.get("name") or "").strip() or not when:
+            if not (seat.get("name") or "").strip() or not (when or seat.get("source")):
                 problems.append("id %s County %r names %r with no election date"
                                 % (name, seat.get("seat"), seat.get("name")))
                 continue
-            note = "Elected %s." % when
+            if seat.get("source"):
+                note = _appointee_note(seat)
+                appointed.append(seat)
+            else:
+                note = "Elected %s." % when
             if seat.get("changes"):
                 note += " Term ends January 2027."
             member = {"name": seat["name"].strip(), "elected": note}
@@ -5171,6 +5203,7 @@ def id_commissioners(inst):
         if name == "Ada":
             source_html += (" Ada County's 2024 races, which that database does "
                             "not carry, are from the county's own official results.")
+        source_html += _appointee_sources(appointed)
         out[name] = {"districts": districts, "extras": [], "skipped": [],
                      "slug": county_slug(name), "at_large": False,
                      "source_file": path,
@@ -5180,7 +5213,7 @@ def id_commissioners(inst):
                                   "card lists this board from the same records."),
                      "source_html": source_html, "closing": closing}
     note = ("%d of Idaho's 44 counties, every seat named from the state's "
-            "election records" % len(out))
+            "election records or a government source naming its appointee" % len(out))
     return out, problems, nameless, [path], note
 
 
@@ -5242,9 +5275,7 @@ def me_commissioners(inst):
         districts, appointed = [], []
         for seat in seats:
             if seat.get("source"):
-                when = _mn_date(seat.get("appointed")) if seat.get("appointed") else ""
-                note = ("Appointed %s, after the elected member left (%s)."
-                        % ("on " + when if when else "to the seat", seat["source"]))
+                note = _appointee_note(seat)
                 appointed.append(seat)
             else:
                 when = _mn_date(seat.get("election"))
@@ -5289,10 +5320,7 @@ def me_commissioners(inst):
                        "Maine Secretary of State's election results</a>, read on "
                        "%s, with each member's own election dated beside their "
                        "name." % (esc(ME_RECORDS_URL), esc(asof)))
-        for seat in appointed:
-            source_html += (' %s\'s appointee is named by <a href="%s" rel="noopener" '
-                            'target="_blank">%s</a>.'
-                            % (esc(seat["seat"]), esc(seat["sourceUrl"]), esc(seat["source"])))
+        source_html += _appointee_sources(appointed)
         out[name] = {"districts": districts, "extras": [], "skipped": [],
                      "slug": county_slug(name), "at_large": False,
                      "source_file": path,
@@ -5311,18 +5339,20 @@ MT_LEDE = ("These are the people who won each seat on the %(heading)s at its "
            "most recent general election, in November 2020, 2022 or 2024, in the "
            "Montana Secretary of State's election results, each dated to that "
            "election; a seat filled on November 3, 2026, to finish a term names "
-           "the winner of that race. Election winners are not a list the county "
-           "keeps up to date: a commissioner who has left since, and anyone "
-           "appointed in their place, may not be shown.")
+           "the winner of that race, and a seat marked appointed is held by someone "
+           "who took it after the elected member left. Election winners are not a "
+           "list the county keeps up to date: a commissioner who has left since, "
+           "and anyone appointed in their place, may not be shown.")
 MT_STANDFIRST = ("Who won each seat on the %(heading)s, from the Montana "
-                 "Secretary of State's election results.")
+                 "Secretary of State's election results, or, for an appointed "
+                 "member, the county's own website.")
 MT_DESC = ("Who won each seat on the %(heading)s at its most recent general "
            "election, from Montana's election results.")
 MT_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
                  "It never guesses at who holds a seat: every name above won an "
-                 "election in Montana's official results,\nand this page dates "
-                 "each name to that election rather than claiming the seat is "
-                 "still held.")
+                 "election in Montana's official results or was named by the "
+                 "county's own website as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
 MT_RECORDS_URL = "https://electionresults.mt.gov/ResultsList.aspx"
 MT_NUMBER = {3: "three", 5: "five"}
 
@@ -5355,15 +5385,19 @@ def mt_commissioners(inst):
             problems.append("mt-county-commissioners.json %r carries no county "
                             "or no seats" % geoid)
             continue
-        districts = []
+        districts, appointed = [], []
         for seat in seats:
             when = _mn_date(seat.get("election"))
-            if not when or not (seat.get("name") or "").strip():
+            if not (when or seat.get("source")) or not (seat.get("name") or "").strip():
                 problems.append("mt %s County %r names %r with no election date"
                                 % (name, seat.get("seat"), seat.get("name")))
                 continue
-            note = "Elected %s%s." % (when, ", to finish a term"
-                                      if seat.get("finish") or seat.get("finished") else "")
+            if seat.get("source"):
+                note = _appointee_note(seat)
+                appointed.append(seat)
+            else:
+                note = "Elected %s%s." % (when, ", to finish a term"
+                                          if seat.get("finish") or seat.get("finished") else "")
             if seat.get("changes"):
                 note += " Term ends December 31, 2026."
             member = {"name": seat["name"].strip(), "elected": note}
@@ -5431,6 +5465,7 @@ def mt_commissioners(inst):
                             'rel="noopener" target="_blank">its commissioners\' page</a>.'
                             % (esc(" and ".join([", ".join(spelled[:-1]), spelled[-1]])
                                    if len(spelled) > 1 else spelled[0]), esc(url)))
+        source_html += _appointee_sources(appointed)
         entry = {"districts": districts, "extras": [], "skipped": [],
                  "slug": county_slug(name), "at_large": False,
                  "source_file": path,
@@ -5453,7 +5488,8 @@ def mt_commissioners(inst):
             entry["page_title"] = "Anaconda-%s Commissioners" % name
         out[name] = entry
     note = ("%d of Montana's 56 counties, every seat named from the state's "
-            "election results (Butte-Silver Bow's council is on the city card)" % len(out))
+            "election results or the county's own website naming its appointee "
+            "(Butte-Silver Bow's council is on the city card)" % len(out))
     return out, problems, nameless, [path], note
 
 

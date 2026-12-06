@@ -1,5 +1,9 @@
 {
  "record": {
+  "appointees": {
+   "Doña Ana County|District 3": "f13263ee7f06bf073d23c29c6ac73cfc8f9ca267513712074d22b4b0bbb67b13",
+   "Sierra County|At-large position 2": "bc4d99c171ec014b92c77587611ecec2e83b7cf22e122c94de5f47ceb544dcae"
+  },
   "changing": 71,
   "counties": 33,
   "generals": {
@@ -14,13 +18,17 @@
   },
   "members": 138,
   "read": "2026-11-30",
-  "shipped_sha256": "72fe90d4bed39e919cf3bc51f6bc1057cad78f65f504d4e198dab2b7b38382a4",
+  "shipped_sha256": "88e8d762cfaa137eeeef750caf8b6a6b8be9e209a42143d07677166376d1fdb4",
   "witness": {
    "eid": 2917,
    "sha256": "ee526afd7ecf71123caf029358dc11dcec72090134a4c4338cc0cc194e0c4b41"
   }
  },
  "source": {
+  "appointees": {
+   "Doña Ana County|District 3": "f13263ee7f06bf073d23c29c6ac73cfc8f9ca267513712074d22b4b0bbb67b13",
+   "Sierra County|At-large position 2": "bc4d99c171ec014b92c77587611ecec2e83b7cf22e122c94de5f47ceb544dcae"
+  },
   "generals": {
    "2022": {
     "contests": [

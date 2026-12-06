@@ -269,10 +269,10 @@
   "seats": [
    {
     "changes": "2027-01-01",
-    "election": "2020-11-03",
-    "name": "L Lee Humbert",
-    "party": "Republican",
-    "seat": "District 1"
+    "name": "Michel Thievin",
+    "seat": "District 1",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.danielscountymt.gov/commissioners"
    },
    {
     "election": "2022-11-08",
@@ -343,10 +343,12 @@
     "seat": "District 3"
    },
    {
+    "appointed": "2024-09-11",
     "changes": "2027-01-01",
-    "election": "2022-11-08",
-    "name": "Tom Gallagher",
-    "seat": "District 4"
+    "name": "Paul Smith",
+    "seat": "District 4",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.adlc.us/207/County-Commission"
    },
    {
     "changes": "2027-01-01",
@@ -694,10 +696,10 @@
     "seat": "District 1"
    },
    {
-    "election": "2022-11-08",
-    "name": "Stephen Stanley",
-    "party": "Republican",
-    "seat": "District 2"
+    "name": "Christopher Adler",
+    "seat": "District 2",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.lakemt.gov/188/Board-of-Lake-County-Commissioners"
    },
    {
     "election": "2024-11-05",
@@ -783,10 +785,10 @@
     "seat": "District 1"
    },
    {
-    "election": "2022-11-08",
-    "name": "Jim C. Hammons",
-    "party": "Republican",
-    "seat": "District 2"
+    "name": "John Boyke",
+    "seat": "District 2",
+    "source": "the county's own website",
+    "sourceUrl": "https://lincolncountymt.us/commissioners-home/"
    },
    {
     "election": "2024-11-05",
@@ -1599,10 +1601,10 @@
   "seats": [
    {
     "changes": "2027-01-01",
-    "election": "2020-11-03",
-    "name": "John Ostlund",
-    "party": "Republican",
-    "seat": "District 1"
+    "name": "Chris White",
+    "seat": "District 1",
+    "source": "the county's own website",
+    "sourceUrl": "https://www.yellowstonecountymt.gov/Commissioners/"
    },
    {
     "election": "2022-11-08",

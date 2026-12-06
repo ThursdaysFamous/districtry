@@ -246,12 +246,21 @@ ALWAYS_AVAILABLE = {"setuptools", "pip", "pkg_resources"}
 # per state, which is this list's test. (ut/scripts/sandy_council_feed.py reads
 # a CivicPlus page of another shape.) Stdlib-only at module scope apart from
 # `scraper_common`, which is on this list.
+#
+# `county_appointees` (2026-12-06) is the eighteenth, written when New
+# Mexico's, Idaho's and Montana's county commissioner builders, which name
+# election winners, began naming the people appointed since to a seat the
+# Governor's notice or the county's own page shows filled. What proves such an
+# entry (the results still give the seat to the winner it replaces, and the
+# page still carries the sentence the name was read from) must not be answered
+# differently per state, which is this list's test. Stdlib-only: hashlib, html
+# and re.
 FLEET_SHARED = {"undeliverable", "robots_policy", "arcgis_error", "scraper_common",
                 "workflow_run_evidence", "validate_officeholder_names", "aia_bundle",
                 "city_councils", "statewide_precincts", "published_district_layers",
                 "whole_county_courts", "city_ward_maps", "conservation_boards",
                 "boundary_fidelity", "build_landing_page", "election_results_common",
-                "civicplus_staff_feed"}
+                "civicplus_staff_feed", "county_appointees"}
 ROOT_SCRIPTS = os.path.join(REPO_ROOT, "scripts")
 
 PIP_RE = re.compile(r"pip3?\s+install\s+([^\n]*)")
