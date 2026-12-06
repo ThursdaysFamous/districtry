@@ -18017,9 +18017,7 @@ function initTexasExplorer() {
     id: "county-commissioner",
     label: "County Commissioner Precinct",
     councils: txCommissionersCourts,
-    // the literal, not TX_PRECINCT_FILE: scripts/build_district_search.py
-    // reads it from this call to index the precincts by name
-    file: "data/app/tx-commissioner-precincts.json",
+    file: TX_PRECINCT_FILE,
     coverage: inDrawnPrecinctCounty,
     cardName: "County card",
     clerk: "the county's elections office",
