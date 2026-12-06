@@ -4709,10 +4709,11 @@ function initOregonExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "us-house": "us", "school-district-secondary": "sh",
-    "or-judicial-district": "orj", "or-senate": "ors", "county": "co", "or-house": "orh",
-    "school-district-elementary": "se", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "tribal-government": "tg", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "or-judicial-district": "orj", "or-senate": "ors", "county": "co",
+    "conservation-district": "cvd", "or-house": "orh", "school-district-elementary": "se",
+    "school-district-unified": "su", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
@@ -4724,8 +4725,9 @@ function initOregonExplorer() {
     "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
-    "police-station": ["police-station"], "fire-station": ["fire-station"],
-    "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
+    "conservation-district": ["conservation-district"], "police-station": ["police-station"],
+    "fire-station": ["fire-station"], "post-office": ["post-office"],
+    "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
   // reach of the fork's WIDEST layer, not the metro: a card that can name an
   // address outside METRO_BBOX needs that address to be geocodable, and a
@@ -4748,7 +4750,8 @@ function initOregonExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "or-senate-districts.json", "or-house-districts.json",
-    "zip-index.json", "tribal-areas.json", "or-judicial-districts.json", "or-precincts.json" ];
+    "zip-index.json", "tribal-areas.json", "or-judicial-districts.json", "or-precincts.json",
+    "or-conservation-districts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12126,6 +12129,7 @@ function initOregonExplorer() {
     "or-judicial-district", // 27 judicial districts of whole counties, 9,437 km2 mean area, measured 2026-11-27 on the drawn file — larger on average than a Senate district, smaller than a congressional district
     "or-senate",         // 30 Senate districts, each exactly two House districts — larger on average than a county
     "county",            // 36 counties, pre-built from TIGERweb; the instance's offline anchor layer
+    "conservation-district", // The 45 soil and water conservation districts on the Oregon Department of Agriculture's map, pre-built with the app: 5,564 km2 mean area (median 3,451, smallest 316, largest 26,490), measured 2026-12-06 on the drawn file, smaller on average than a county and larger than a House district. Each district is drawn as its zones (185, 1,353 km2 mean).
     "or-house",          // 60 House districts, two in each Senate district
     "school-district-elementary", // 9 elementary districts, about 2,747 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave
     "school-district-unified", // 187 unified districts, about 1,197 km2 of land on average, plus the Census's placeholder for water in no school district, drawn from a mirrored tile archive; with the 9 elementary districts they cover the state's land
@@ -18274,6 +18278,155 @@ function initOregonExplorer() {
     primaryLink: function () { return OR_COURT.link; }
   });
 
+  /* ---------- 7c. Conservation District — the department's map of zones and its directory ----------
+   * Oregon's 45 soil and water conservation districts (ORS chapter 568).
+   * This is the "special districts the state's own law creates" level of the
+   * fleet's done standard (docs/DONE_STANDARD.md, entry 12).
+   *
+   * THE MAP is the Department of Agriculture's map of each district's zones
+   * (its Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones),
+   * pre-built by or/scripts/build_or_conservation_districts.py through
+   * scripts/published_district_layers.py (data/app/or-conservation-districts.json,
+   * same-origin), so a click is answered in the browser and no point is sent
+   * anywhere. Each feature is one zone of one district: district (the key the
+   * directors are filed under), districtName, zone and label.
+   *
+   * THE BOARD is read from the department's SWCD Directory
+   * (or/scripts/build_or_conservation_directors.py;
+   * data/app/or-conservation-directors.json), keyed by the district's key on
+   * the map: each seat (Zone 1 to 5, At Large 1 and 2), the director's name as
+   * printed or a vacancy, the year the term ends, the board office where the
+   * page names one, and the page's note that the board appointed the director
+   * until the next general election or will fill the seat by appointment. The
+   * card marks the seat for the zone the point is in. The directory was
+   * updated on 30 November 2026 and its cover says the results of the 2026
+   * election will be shown in its January 2027 update, so the card says which
+   * seats that election decided (Adam, 2026-11-30: "Name them now, with a
+   * note"; or/WATCH.md holds the January re-read).
+   * ---------- */
+  var loadOrConservationDistricts = makeCached(function () {
+    return fetchJSONWithRetry("data/app/or-conservation-districts.json", {}, 2);
+  });
+  var loadOrConservationDirectors = makeCached(function () {
+    return fetchJSONWithRetry("data/app/or-conservation-directors.json", {}, 2);
+  });
+  var OR_CONSERVATION_DIRECTORY = "https://www.oregon.gov/oda/Documents/Publications/" +
+    "NaturalResources/SWCDDirectory.pdf";
+
+  function orConservationPerson(m, zone) {
+    var seat = String(m.seat);
+    var badge = seat;
+    if (zone != null && seat === "Zone " + zone) badge += ", this point's zone";
+    if (m.role) badge += ", " + String(m.role);
+    var note = "Term ends " + String(m.termEnds);
+    if (m.appointed) note += "; appointed by the board until the next general election";
+    if (m.toBeAppointed) note += "; the board is to appoint a director";
+    return { name: m.vacant ? "Vacant" : String(m.name), badge: badge, note: note };
+  }
+
+  registerLayer({
+    id: "conservation-district",
+    group: "geography",
+    label: "Conservation District",
+    coverage: inOregon,
+    emptyNote: "No soil and water conservation district covers this point on the Oregon " +
+      "Department of Agriculture's map of districts and zones. The map leaves some places " +
+      "out of every district: an area in Linn County and one in Marion County, which it " +
+      "marks as excluded, and a few parts of Portland and Gresham. The conservation " +
+      "district office for your county can say whether this point is in one.",
+    overlay: {
+      load: loadOrConservationDistricts,
+      style: { color: "#556E14", weight: 1.5, fillColor: "#9DB54A", fillOpacity: 0.06 }
+    },
+    hoverName: function (feature) {
+      var p = feature.properties || {};
+      return p.label != null ? String(p.label) : null;
+    },
+    query: function (point, seq) {
+      return featureSetAt(loadOrConservationDistricts, point).then(function (geo) {
+        var feats = (geo && geo.features) ? geo.features : [];
+        var hits = [];
+        for (var i = 0; i < feats.length; i++) {
+          if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+            hits.push(feats[i].properties || {});
+          }
+        }
+        if (!hits.length) return null;
+        // The directors are a separate file: if it cannot be read, the
+        // district still shows and the card says the board did not load.
+        var result = { seq: seq, districts: hits, boards: null };
+        return loadOrConservationDirectors().then(function (boards) {
+          result.boards = boards || {};
+          return result;
+        }, function () { return result; });
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      var boards = result.boards;
+      result.districts.forEach(function (p) {
+        var key = p.district != null ? String(p.district) : null;
+        var zone = p.zone != null ? parseInt(p.zone, 10) : null;
+        var board = boards && key && Object.prototype.hasOwnProperty.call(boards, key) ? boards[key] : null;
+        wrap.appendChild(renderBodyIntro({
+          title: p.districtName != null ? String(p.districtName) : "Soil and Water Conservation District",
+          note: zone != null ? "This point is in zone " + zone + "." : null
+        }));
+        var rows = [];
+        if (board && board.members && board.members.length) {
+          wrap.appendChild(renderSectionLabel("Board of directors"));
+          wrap.appendChild(renderPersonRows(board.members.map(function (m) {
+            return orConservationPerson(m, zone);
+          })));
+          rows.push({
+            label: "Where these names come from",
+            value: "The Oregon Department of Agriculture's SWCD Directory, updated " +
+              statewideDate(board.dated) + ", read " + statewideDate(board.read) +
+              ". The names are shown as it prints them."
+          });
+          rows.push({
+            label: "The 2026 election",
+            value: "The directory says the results of the general election of November " +
+              "2026 will be shown in its January 2027 update. " +
+              "The seats whose terms end in 2026, and the seats the board filled by " +
+              "appointment, were on that ballot. A term ends on the January 1 after the " +
+              "election (Oregon Revised Statutes 568.560), so from January 1, 2027 some " +
+              "of these names may change."
+          });
+        } else if (!boards) {
+          rows.push({
+            label: "Board",
+            value: "The list of directors did not load, so no one is named here. Try again."
+          });
+        } else {
+          rows.push({
+            label: "Board",
+            value: "Not named here. The department's SWCD Directory gives no board for this district."
+          });
+        }
+        rows.push({
+          label: "How the board is chosen",
+          value: "Five or seven directors with four-year terms: one for each zone of the " +
+            "district, who must live in the zone, and two at large. The zone seats are " +
+            "voted on by all electors within the district, not only the zone's. When a " +
+            "seat falls vacant the other directors appoint someone, who serves until the " +
+            "January after the next general election (Oregon Revised Statutes 568.560)."
+        });
+        rows.push({
+          label: "How exact this line is",
+          value: "The district's lines and zones are drawn here to within 4 metres from " +
+            "the Oregon Department of Agriculture's map of districts and zones. The " +
+            "department says its map is a drawing of the zones and not their legal description."
+        });
+        wrap.appendChild(renderFieldStack(rows));
+      });
+      return wrap;
+    },
+    primaryLink: function () {
+      return { label: "SWCD Directory", url: OR_CONSERVATION_DIRECTORY };
+    }
+  });
+
   /* ---------- 8. Post Offices (nearest 3) — USGS National Map ----------
    * structures layer 38, the fleet's shared post-office source: country-wide,
    * public domain ("USGS The National Map"), CORS-open, and f=geojson serves
@@ -20568,7 +20721,10 @@ function initOregonExplorer() {
   var LAYER_SIDEBAR_RANK = ["us-house", "or-senate", "or-house", "or-judicial-district",
     "school-district-unified", "school-district-elementary",
     "school-district-secondary",
-    "county", "county-subdivision", "municipality", "voting-precinct", "zip-code", "tribal-government",
+    "county", "county-subdivision", "municipality",
+    // The conservation district sits after the city, as Montana's and
+    // Oklahoma's do: a district on top of the governments a reader lives in.
+    "conservation-district", "voting-precinct", "zip-code", "tribal-government",
     "police-station", "fire-station", "post-office"];
   (function applySidebarRank() {
     var pos = {};
@@ -21097,10 +21253,10 @@ function initOregonExplorer() {
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#14181C": "#696F76", "#1B4F8C": "#5CA0F5",
     "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B", "#3E9A95": "#6BE3DC",
     "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1",
-    "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE",
-    "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+    "#4C8F59": "#82DB92", "#556E14": "#9BBE4E", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
+    "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#9DB54A": "#D5F568", "#A05F00": "#FBA23D", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

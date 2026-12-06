@@ -87,7 +87,7 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 12
+MIN_REGISTER_LAYER = 13
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
@@ -95,10 +95,10 @@ MIN_REGISTER_LAYER = 12
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "school-district-secondary", "or-judicial-district",
-    "or-senate", "county", "or-house", "school-district-elementary",
-    "school-district-unified", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "or-senate", "county", "conservation-district", "or-house",
+    "school-district-elementary", "school-district-unified", "zip-code",
+    "county-subdivision", "voting-precinct", "municipality",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
@@ -113,6 +113,7 @@ GEOMETRY_FILES = {
     "tribal-areas.json": (18, 18),  # Oregon's tribal land (scripts/build_tribal_areas.py) — 10 reservations and 8 pieces of off-reservation trust land, held by 11 nations, two pieces drawn whole across the state line, at the Census's own detail (469 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "or-judicial-districts.json": (27, 27),  # The 27 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in or/data/source/courts/or-courts.txt.
     "or-precincts.json": (874, 874),  # The precincts of 16 Oregon counties, pre-built by or/scripts/build_or_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline, 17.2 km2 of it Klamath's; 335 overlaps inside a county resolved and 190 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 874 count). 4.1 MB, 0.98 MB gzipped, fetched only when a reader switches the layer on.
+    "or-conservation-districts.json": (185, 185),  # The zones of Oregon's 45 soil and water conservation districts, pre-built by or/scripts/build_or_conservation_districts.py through scripts/published_district_layers.py from the Oregon Department of Agriculture's map (Douglas-Peucker at 4 m; an 18,000-point agreement gate, one group per district, and a check that places every 2020 census block, all measured 2026-12-06; the two excluded areas left out). 2.6 MB, 730 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the map draws 185 zones.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -124,6 +125,7 @@ ROSTER_FILES = {
     "tribal-councils.json": 1,  # The council of the Confederated Tribes of the Umatilla Indian Reservation (its Board of Trustees), from its own page, the same council Washington's card names, keyed by the Census AIANNH code of each piece of land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "statewide-officials.json": 5,  # The officers Oregon elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from or/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "or-district-judges.json": 27,  # The judges of each of the 27 court districts, keyed by district, 186 seats read 2026-11-27 from the state's own court website into or/data/source/courts/or-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "or-conservation-directors.json": 45,  # The directors of each of Oregon's 45 soil and water conservation districts, keyed by the district's key on the map, read from the Oregon Department of Agriculture's SWCD Directory by or/scripts/build_or_conservation_directors.py, whose --check holds this file to the record of the PDF it was read from: 275 seats, read 2026-12-06 from the directory updated 2026-11-30. No staff, no addresses, telephone numbers or e-mail addresses. Rebuilt by hand when the department posts its January 2027 update (or/WATCH.md). Network-first: a new director must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "or-senate", "or-house", "or-judicial-dis
 const EXPECT_DISTRICT = { "county": "Marion County", "us-house": "6", "or-senate": "11", "or-house": "21", "or-judicial-district": "3rd Judicial District", "voting-precinct": "Precinct 310" };
 const NEGATIVE_POINT = "44.95000,-124.40000"; // The Pacific about 30 km off Lincoln City — outside Oregon and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Oregon), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Oregon";
-const EXPECT_LAYERS = 16;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "OregonExplorer";
@@ -87,10 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// Voting Precinct's coverage is inOregon, so it hides on the Pacific; the
-// anchors declare no coverage() test and take the honest "no district here"
-// branch instead.
-const NEGATIVE_HIDDEN = ["voting-precinct"];
+// Voting Precinct's and Conservation District's coverage is inOregon, so they
+// hide on the Pacific; the anchors declare no coverage() test and take the
+// honest "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct", "conservation-district"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -1268,6 +1268,47 @@ try {
       propsAt(precincts, CORVALLIS).length === 0 && !none.error &&
         /in no precinct this map draws/.test(none.text || "") &&
         /16 of Oregon's 36 counties/.test(none.text || "") && /county clerk/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
+  }
+  // 12. CONSERVATION DISTRICT, THE DEPARTMENT OF AGRICULTURE'S MAP OF ZONES
+  //     AND ITS DIRECTORY (or-conservation-districts.json and
+  //     or-conservation-directors.json, since 2026-12-06):
+  //       - At Portland City Hall the card names the district and zone the
+  //         shipped map puts there, the director of that zone as the
+  //         directory prints the name, the directory, the note that the 2026
+  //         election's results come in its January 2027 update, and the
+  //         department's word that the map is not the zones' legal description.
+  //       - At a point in Portland that the map leaves in no district (the
+  //         builder's own `outside` point) the card says so and names the places
+  //         the map leaves out.
+  {
+    const zones = shipped("or-conservation-districts.json");
+    const boards = shipped("or-conservation-directors.json");
+    const CITY_HALL = "45.51500,-122.67900";
+    const NOWHERE = "45.61430,-122.68370";
+    const hits = propsAt(zones, CITY_HALL);
+    const zone = hits[0] || {};
+    const board = boards[zone.district] || { members: [] };
+    const seat = board.members.find((m) => m.seat === "Zone " + zone.zone) || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CITY_HALL}&layers=conservation-district`);
+    const info = await cardText(page, "conservation-district");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    check("the Conservation District card at Portland City Hall names the district, the zone and that zone's director",
+      !info.error && hits.length === 1 && !!zone.districtName && !!seat.name &&
+        text.includes(zone.districtName) && text.includes("This point is in zone " + zone.zone + ".") &&
+        text.includes(seat.name) && /this point's zone/.test(text) && /SWCD Directory/.test(text) &&
+        /January 2027 update/.test(text) && /not their legal description/.test(text),
+      `zone=${zone.key} seat=${seat.name} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${NOWHERE}&layers=conservation-district`);
+    const none = await cardText(page, "conservation-district");
+    check("a point in Portland the map leaves out is in no district, and the card names the places left out",
+      propsAt(zones, NOWHERE).length === 0 && !none.error &&
+        /No soil and water conservation district covers this point/.test(none.text || "") &&
+        /a few parts of Portland and Gresham/.test(none.text || ""),
       (none.text || "").slice(0, 160));
     await context.close();
   }

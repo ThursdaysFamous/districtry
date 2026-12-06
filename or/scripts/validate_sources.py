@@ -96,6 +96,18 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "conservation-district",
+        "app_file": "or-conservation-districts.json",
+        "source_url": "https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0",
+        "note": "The zones of Oregon's 45 soil and water conservation districts from the Oregon Department of Agriculture's map (188 records; two areas the map excludes from the Linn and Marion districts are left out), pre-built by or/scripts/build_or_conservation_districts.py through scripts/published_district_layers.py, whose --watch compares the live layer with the fingerprint recorded when the shipped file was built (quarterly row in or/WATCH.md). Two names are misspelled on the map (Clastop, Fork Rock); the builder corrects them.",
+    },
+    {
+        "layer": "conservation-district",
+        "app_file": "or-conservation-directors.json",
+        "source_url": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf",
+        "note": "Each district's directors from the department's SWCD Directory (a PDF updated 2026-11-30), read by or/scripts/build_or_conservation_directors.py, whose --watch reads the live PDF the way the build does and names each board whose seats changed (row in or/WATCH.md for the January 2027 update, which the directory says will carry the November 2026 election's results).",
+    },
+    {
         "layer": "voting-precinct",
         "app_file": "or-precincts.json",
         "source_url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0",

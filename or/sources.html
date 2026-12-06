@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">16 layers — 5 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">17 layers — 5 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1339,7 +1339,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1357,6 +1357,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER YET. No list of Oregon's county officers was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap or-county-officials.</td>
                 <td data-label="Where it applies">Oregon — statewide, all 36 counties.</td>
+              </tr>
+              <tr id="layer-conservation-district">
+                <th scope="row"><span class="layer-name">Conservation District</span><code>conservation-district</code></th>
+                <td data-label="What it answers">The soil and water conservation district and zone covering the point, and the directors on its board.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0" target="_blank" rel="noopener">Oregon Department of Agriculture: Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones, layer 0 (Soil Water Conservation District Zones), 188 records read 2026-12-06: 185 zones of 45 districts (Clatsop's zone 2 in two records) and two areas the map excludes from the Linn and Marion districts, which are left out. Pre-built by or/scripts/build_or_conservation_districts.py and shipped with the app. Licence &quot;Public&quot;; the department says the map is a drawing of the zones and not their legal description. 4,214,908 of Oregon's 4,237,256 people (2020 census) are in a zone.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">or-conservation-directors.json: each district's directors, seat by seat (Zone 1 to 5, At Large 1 and 2), with the year each term ends, each officer's office and whether the board appointed the director until the next election, read from the department's SWCD Directory (a PDF updated 30 November 2026, read 2026-12-06) by or/scripts/build_or_conservation_directors.py: 45 boards, 275 seats, 19 vacant. The directory says the results of the November 2026 election will be shown in its January 2027 update, and the card says so. The directory also prints offices, staff, telephone numbers and e-mail addresses; the card carries none of them and links the directory.</td>
+                <td data-label="Where it applies">Oregon: statewide, all 45 districts.</td>
               </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
@@ -1555,6 +1566,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Oregon — statewide, all 36 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-conservation-district",
+      "identifier": "conservation-district",
+      "name": "Conservation District",
+      "description": "The soil and water conservation district and zone covering the point, and the directors on its board. or-conservation-directors.json: each district's directors, seat by seat (Zone 1 to 5, At Large 1 and 2), with the year each term ends, each officer's office and whether the board appointed the director until the next election, read from the department's SWCD Directory (a PDF updated 30 November 2026, read 2026-12-06) by or/scripts/build_or_conservation_directors.py: 45 boards, 275 seats, 19 vacant. The directory says the results of the November 2026 election will be shown in its January 2027 update, and the card says so. The directory also prints offices, staff, telephone numbers and e-mail addresses; the card carries none of them and links the directory.",
+      "url": "https://districtry.com/or/sources.html#layer-conservation-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Oregon Department of Agriculture: Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones, layer 0 (Soil Water Conservation District Zones), 188 records read 2026-12-06: 185 zones of 45 districts (Clatsop's zone 2 in two records) and two areas the map excludes from the Linn and Marion districts, which are left out. Pre-built by or/scripts/build_or_conservation_districts.py and shipped with the app. Licence \"Public\"; the department says the map is a drawing of the zones and not their legal description. 4,214,908 of Oregon's 4,237,256 people (2020 census) are in a zone.",
+          "url": "https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon: statewide, all 45 districts"
       }
     },
     {

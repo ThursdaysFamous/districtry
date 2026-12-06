@@ -181,7 +181,7 @@
     "police-beat": { "il": "police-beat", "ny": "police-sector", "wi": "mpd-squad-area" },
     "fire-district": { "il": "fire-district", "ny": "fire-district", "wi": "fire-service", "ar": "fire-district" },
     "library-district": { "il": "library-district", "ny": "library-district" },
-    "conservation-district": { "ok": "conservation-district", "mn": "conservation-district", "mt": "conservation-district", "nm": "conservation-district" },
+    "conservation-district": { "ok": "conservation-district", "mn": "conservation-district", "mt": "conservation-district", "nm": "conservation-district", "or": "conservation-district" },
     "police-station": {
       "il": "police-station", "ny": "police-station", "ca": "police-station", "wi": "police-station",
       "ia": "police-station", "mi": "police-station", "mn": "police-station", "in": "police-station",
