@@ -51,7 +51,7 @@ different thing from one it failed.
 | co | **EAM·** | 64 | 64/64 § | 181 | 196 | all | 21 | all | 10 of 14 levels |
 | ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 13 | all | 9 of 14 levels |
-| fl | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 21 | all | 10 of 14 levels |
+| fl | **EAM·** | 67 | 67/67 § | 326 | 330 | all | 22 | all | 10 of 14 levels |
 | ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 20 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 59 | all | 13 of 14 levels |
@@ -75,7 +75,7 @@ different thing from one it failed.
 | nh | **EAM·** | 10 | 10/10 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
 | nj | **EAM·** | 21 | 21/21 § | 0 | 0 | by record | 12 | all | 8 of 14 levels |
 | nm | **EAM·** | 33 | 33/33 | 132 | 138 | all | 26 | all | 10 of 14 levels |
-| nv | **E·M·** | 17 | 17/17 § | 60 | 69 | 1 short | 22 | all | 11 of 14 levels |
+| nv | **EAM·** | 17 | 17/17 § | 60 | 69 | all | 22 | all | 11 of 14 levels |
 | ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 40 | all | 10 of 14 levels |
 | oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 16 | all | 8 of 14 levels |
 | ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 23 | all | 10 of 14 levels |
@@ -224,14 +224,13 @@ per county, so each one is named under its state below.
 
 ### fl — EAM·
 
-- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 62 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
+- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 63 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `fl/data/app/fl-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `fl/data/app/fl-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `fl-city-wards.json`, `fl-district-judges.json`, `fl-house-districts.json`, `fl-judicial-districts.json`, `fl-precincts.json`, `fl-senate-districts.json`, `metro-outline.json`, `fl/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `fl-city-wards.json`, `fl-commission-districts.json`, `fl-district-judges.json`, `fl-house-districts.json`, `fl-judicial-districts.json`, `fl-precincts.json`, `fl-senate-districts.json`, `metro-outline.json`, `fl/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 62 of 67 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 96 of 103 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 7 more name a body elected by ward or district whose wards are not drawn; unanswered: Bonita Springs city, Jacksonville city, North Lauderdale city, Pensacola city, Tamarac city, Tampa city, Winter Garden city
+  - **4. The county governing body, in every county of the state** — open. 63 of 67 counties name a governing body
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 97 of 103 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 6 more name a body elected by ward or district whose wards are not drawn; unanswered: Bonita Springs city, North Lauderdale city, Pensacola city, Tamarac city, Tampa city, Winter Garden city
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -517,10 +516,9 @@ this instance is in maintenance.
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — New Mexico has no sub-county general-purpose government — outside a city or town the county governs. The 130 sub-county units the Census publishes for New Mexico are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
-### nv — E·M·
+### nv — EAM·
 
 - **Examined by a statewide record:** `nv-county-officials` accounts for every county in the state, which is what Examined rests on here: 16 of 17 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered: no.** 1 district(s) name nobody, are not marked vacant and carry no note: Lincoln district District A
 - **Watched, not rewritten:** `nv/data/app/nv-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `nv/data/app/nv-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nv-assembly-districts.json`, `nv-city-wards.json`, `nv-commission-districts.json`, `nv-district-judges.json`, `nv-judicial-districts.json`, `nv-precincts.json`, `nv-senate-districts.json`, `nv/data/app/population/`, `state-counties.json`

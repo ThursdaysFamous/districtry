@@ -5584,23 +5584,24 @@ WARD_MAPS = {
         at_large={"0477000": "Tucson's city clerk's elections page says each ward nominates "
                              "its member in the primary and the whole city elects in the "
                              "general election"}),
-    # Twenty-four of the thirty-one Florida cities at the floor whose seats a
+    # Twenty-five of the thirty-one Florida cities at the floor whose seats a
     # district's own voters elect are drawn from the map each city, or its
-    # county, publishes (fl/scripts/build_fl_city_wards.py, 2026-11-29); the
-    # other seven publish none this project can read (UNDRAWN in
+    # county, publishes (fl/scripts/build_fl_city_wards.py, 2026-11-29;
+    # Jacksonville's 2026-12-06); the other six publish none this project can read (UNDRAWN in
     # fl/scripts/build_fl_city_councils.py). Eighteen more tie seats to
     # districts that the whole city elects, each in its page's or charter's
     # words, kept in the seats file's `how`.
     "fl": dict(
         drawn={"1207875", "1216475", "1216525", "1216725", "1217200", "1224000",
-               "1224125", "1224300", "1225175", "1232000", "1236550", "1239081",
-               "1239875", "1245000", "1245060", "1249450", "1251075", "1253000",
-               "1253150", "1254700", "1255775", "1258050", "1263650", "1264175"},
+               "1224125", "1224300", "1225175", "1232000", "1235000", "1236550",
+               "1239081", "1239875", "1245000", "1245060", "1249450", "1251075",
+               "1253000", "1253150", "1254700", "1255775", "1258050", "1263650",
+               "1264175"},
         drawn_file=("fl/data/app/fl-city-wards.json", "geoid"),
         # Miami Gardens labels its district seats "Residential Area Seat 1" to
         # "Seat 4", so the sweep cannot find it and it is declared.
         declared={"1245060"},
-        owed={"1235000": "Jacksonville", "1271000": "Tampa", "1255925": "Pensacola",
+        owed={"1271000": "Tampa", "1255925": "Pensacola",
               "1270675": "Tamarac", "1249425": "North Lauderdale",
               "1278250": "Winter Garden", "1207525": "Bonita Springs"},
         at_large={

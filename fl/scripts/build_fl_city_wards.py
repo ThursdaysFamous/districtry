@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Build fl/data/app/fl-city-wards.json: the council and commission districts of
-24 of Florida's cities of 25,000 or more, each read from a map the city or
+25 of Florida's cities of 25,000 or more, each read from a map the city or
 its county publishes.
 
     python3 fl/scripts/build_fl_city_wards.py            # fetch, check, write
@@ -11,10 +11,10 @@ its county publishes.
 The work is scripts/city_ward_maps.py; this file says where each map is and
 how to read it. WHICH cities are drawn is read from the seats file the council
 roster is built from (fl/data/source/fl-city-council-seats.json): every city
-with a seat its own district's voters elect, 31 in all, less the seven that
+with a seat its own district's voters elect, 31 in all, less the six that
 fl/scripts/build_fl_city_councils.py's UNDRAWN table names with the reason
-(Jacksonville, Tampa, Pensacola, Tamarac, North Lauderdale, Winter Garden and
-Bonita Springs). Cities that tie each seat to a district and elect it
+(Tampa, Pensacola, Tamarac, North Lauderdale, Winter Garden and Bonita
+Springs). Cities that tie each seat to a district and elect it
 citywide (St. Petersburg, Port St. Lucie, Lakeland and others) are not drawn,
 because where a reader lives does not change who represents them.
 
@@ -89,6 +89,15 @@ THE MAPS, each found on ArcGIS Online or the city's own map server and read on
     (maps.ocoee.org), 108 records carrying a DISTRICT, merged by district
     (`dissolve`). The service's name calls it a test; its layer 4 names each
     district's present commissioner over the same ground.
+  * Jacksonville (read 2026-12-06): "Council District" layer 7 of the City of
+    Jacksonville's own map server (maps.coj.net, PlanItGeoTrees/MapServer),
+    14 records with a DISTRICT; only that field is read, never the fields
+    beside it that name each district's member and their contacts. No
+    licence text. Jacksonville is consolidated with Duval County, so the map
+    covers the whole county, the four other cities in it included, and the
+    County card names this council for Duval (fl/index.html). Its districts
+    hold 67,585 to 74,659 of the 2020 census's people, 9.95% of the even share
+    apart (measured on the county's blocks, 2026-12-06).
 
 IS EACH THE MAP IN FORCE. Measured 2026-11-29 against the Census Bureau's 2020
 blocks (each populated block's internal point inside the Census outline of the
@@ -117,7 +126,7 @@ Leesburg has annexed land since 2022. A point there answers no district.
 
 PUBLISHING GAPS, recorded as evidence for the state-publishing ask (gap
 fl-municipal-officeholders): no state office publishes a map of any Florida
-city's council districts, and seven of the 31 cities whose districts elect
+city's council districts, and six of the 31 cities whose districts elect
 members publish none this project can read.
 """
 
@@ -238,6 +247,10 @@ SOURCES = (
                "https://services3.arcgis.com/AWDwYUpli8WqpWxQ/arcgis/rest/services/CommissionDistricts/FeatureServer/0",
                "Commission_District", r"([1-3])", records=3, covers=73.5, outside=5.1,
                drawn_from=_own("Sarasota")),
+    cwm.Source("1235000",  # Jacksonville: covers 95.2%, 2.0% outside (2026-12-06)
+               "https://maps.coj.net/coj/rest/services/PlanItGeoTrees/PlanItGeoTrees/MapServer/7",
+               "DISTRICT", r"([1-9]|1[0-4])", records=14, covers=90.2, outside=7.0,
+               drawn_from="the City of Jacksonville's own map of its council districts"),
     cwm.Source("1251075",  # Ocoee: covers 98.3%, 0.5% outside; 108 records for 4 districts
                "https://maps.ocoee.org/arcgis/rest/services/Electedofficialstest_MIL1/MapServer/5",
                "DISTRICT", r"([1-4])", records=108, parts=104, dissolve=True, covers=93.3, outside=5.5,
@@ -283,6 +296,7 @@ SPEC = cwm.Spec(
         (-81.32567, 28.79175, "1263650-4", "a point in Sanford"),
         (-82.51354, 27.33383, "1264175-3", "a point in Sarasota"),
         (-81.52370, 28.61461, "1251075-4", "a point in Ocoee"),
+        (-81.58464, 30.35554, "1235000-1", "a point in Jacksonville"),
     ),
     # The Census's internal point of each place (TIGERweb, read 2026-11-29).
     outside=(

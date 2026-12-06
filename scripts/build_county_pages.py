@@ -910,18 +910,18 @@ HELD_INSTANCES = [
          adapters=("pa_commissioners",),
          index_provenance="each name as the county's own website lists it"),
     # FLORIDA'S BOARDS ARE ELECTED BY THE WHOLE COUNTY IN SOME COUNTIES AND BY
-    # DISTRICT IN OTHERS (Florida Statutes, section 124.011), and the map draws
-    # no commission district, so a page lists the members without claiming
-    # either. The names are each county's own website (Brevard's and
-    # Seminole's from their supervisor of elections), written down on
-    # 2026-11-28 and proved against it, the file the app's County card reads.
-    # HELD 2026-11-28, the order Ohio and Pennsylvania took: the names reach the
-    # County card first. Moving this entry into INSTANCES needs
-    # fl/county-commissioner.html written first, a heading_for entry for the
-    # boards with another name (Volusia's County Council, Jacksonville's City
-    # Council) and NAMES_NOBODY entries for the five counties the adapter
-    # leaves nameless (Orange, Baker, Broward, Dixie and Union; each reason is
-    # in fl/data/source/fl-county-commissioner-seats.json).
+    # DISTRICT IN OTHERS (Florida Statutes, section 124.011), and since
+    # 2026-12-06 each seat says which only where a page read says so, so a page
+    # lists the members seat by seat. The names are each county's own website
+    # (Brevard's, Broward's, Seminole's and Union's from their supervisor of
+    # elections), written down on 2026-11-28 and 2026-12-06 and proved against
+    # it, the file the app's County card reads. HELD 2026-11-28, the order Ohio
+    # and Pennsylvania took: the names reach the County card first. Moving this
+    # entry into INSTANCES needs fl/county-commissioner.html written first, a
+    # heading_for entry for the boards with another name (Volusia's County
+    # Council, Jacksonville's City Council) and NAMES_NOBODY entries for the
+    # three counties the adapter leaves nameless (Orange, Baker and Dixie; each
+    # reason is in fl/data/source/fl-county-commissioner-seats.json).
     dict(tag="fl", state="Florida", concept="county-commissioner",
          index_page="county-commissioner.html",
          heading="%(county)s County Board of County Commissioners",
@@ -4599,43 +4599,29 @@ def az_supervisors(inst):
         "%d of Arizona's 15 counties, every name from the county's own website")
 
 
-FL_LEDE = ("These are the members of %%(county)s County's governing board that "
-           "%(source)s lists, read %(how)son %(date)s. Depending on "
-           "the county, its commissioners are elected by the whole county or by "
-           "their district's voters (Florida Statutes, section 124.011).")
-FL_DESC = "%d members of the county's governing board"
-FL_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board. "
-               "The map does not draw commission districts yet, so it cannot show "
-               "which member's district an address is in.")
+FL_LEDE = ("These are the members of the %%(heading)s that the county's own website, "
+           "or its supervisor of elections', lists, read %(how)son %(date)s. Each seat "
+           "says who elects it where a page read says so: depending on the county, the "
+           "whole county or a district's own voters (Florida Statutes, section 124.011).")
+FL_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+FL_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat's district.")
 
 
 def fl_commissioners(inst):
-    """Florida: ONE file keyed by county GEOID ("12001"), each record one
-    county's governing board as its own website names it
-    (fl/scripts/build_fl_county_commissioners.py), the file the app's County
-    card reads. A record carries a body (the Board of County Commissioners,
-    Volusia's County Council, Jacksonville's City Council for Duval), its
-    members, and an executive where the county elects one (Miami-Dade's mayor,
-    Volusia's county chair, Jacksonville's mayor), who is not listed as a
-    member.
-
-    NOT CLAIMED AT LARGE. Some counties elect every commissioner countywide and
-    others by district (section 124.011), and the record does not say which, so
-    the page lists the members and claims neither. A board whose page prints
-    fewer members than its seats ships what it prints, and the seat count is
-    the members named."""
-    out, problems, nameless, path = _hand_read_boards(
-        inst, "fl-county-commissioners.json", "Florida", 67, "Member",
-        lambda rec, how, date: {
-            "at_large": True, "claims_at_large": False,
-            "lede": FL_LEDE % {"how": how, "date": date, "source":
-                               "the county supervisor of elections' list"
-                               if rec.get("publisher") == "elections"
-                               else "the county's own website"},
-            "desc": FL_DESC, "cta_note": FL_CTA_NOTE})
-    note = ("%d of Florida's 67 counties, every name from the county's own "
-            "website or its supervisor of elections" % len(out))
-    return out, problems, nameless, [path], note
+    """Florida: the governing board of each of the 67 counties, seat by seat,
+    in the shape nv_commissioners reads, from
+    fl/scripts/build_fl_county_commissioners.py (since 2026-12-06, through
+    scripts/city_councils.py), the file the app's County card reads. A board
+    is the Board of County Commissioners, Volusia's County Council or, for
+    Duval, Jacksonville's mayor and City Council. Each seat says who elects it
+    only where a page read says so; Baker and Dixie name nobody, and Orange's
+    seats name nobody until its page shows the board sworn in on 8 December
+    2026."""
+    return _council_file_bodies(
+        inst, "fl-county-commissioners.json", FL_LEDE, FL_STANDFIRST, FL_DESC, "page",
+        "%d of Florida's 67 counties, every name from the county's own website or its "
+        "supervisor of elections")
 
 
 CA_SOURCE_LABEL = "the California Secretary of State's California Roster"
@@ -5727,7 +5713,9 @@ def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note
                 same[0]["members"].append(member)
                 same[0]["label"] = _seats_label(label)
             else:
-                districts.append(district(label, [member] if member else []))
+                # a seat no page names carries the reason the card gives
+                districts.append(district(label, [member] if member else [],
+                                          note=None if member else seat.get("unnamed")))
         if not _count_named(districts, []):
             problems.append("%s %s County names nobody" % (inst["tag"], name))
             nameless.add(name)

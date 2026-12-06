@@ -1,905 +1,3636 @@
 {
  "12001": {
   "body": "Board of County Commissioners",
-  "county": "Alachua County",
-  "members": [
-   "Mary Alford",
-   "Tina Certain",
-   "Anna Prizzia",
-   "Ken Cornell",
-   "Charles \"Chuck\" Chestnut, IV"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Alachua County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mary Alford",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://alachuacounty.us/Depts/BOCC",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tina Certain",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://alachuacounty.us/Depts/BOCC",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Anna Prizzia",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://alachuacounty.us/Depts/BOCC",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ken Cornell",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://alachuacounty.us/Depts/BOCC",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Charles \"Chuck\" Chestnut, IV",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://alachuacounty.us/Depts/BOCC",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://alachuacounty.us/Depts/BOCC"
+  "wardWord": "District"
  },
  "12003": {
   "body": "Board of County Commissioners",
-  "county": "Baker County",
-  "members": [],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.bakercountyfl.org/commissioners.php",
-  "unnamed": "The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks."
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Baker County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://votebakerfl.gov",
+    "unnamed": "Not named here. The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks; the county Supervisor of Elections' site, read instead, does not list the commissioners."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://votebakerfl.gov",
+    "unnamed": "Not named here. The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks; the county Supervisor of Elections' site, read instead, does not list the commissioners."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://votebakerfl.gov",
+    "unnamed": "Not named here. The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks; the county Supervisor of Elections' site, read instead, does not list the commissioners."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://votebakerfl.gov",
+    "unnamed": "Not named here. The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks; the county Supervisor of Elections' site, read instead, does not list the commissioners."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://votebakerfl.gov",
+    "unnamed": "Not named here. The county's page asks every visitor to tick a \"verify you are human\" box before it shows anything, and this app does not answer those checks; the county Supervisor of Elections' site, read instead, does not list the commissioners."
+   }
+  ]
  },
  "12005": {
   "body": "Board of County Commissioners",
-  "county": "Bay County",
-  "members": [
-   "Daniel Raffield",
-   "Robert Carroll",
-   "Doug Crosby",
-   "Scott Duvall",
-   "Clair Pease"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Bay County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Daniel Raffield",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Carroll",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Doug Crosby",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Scott Duvall",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Clair Pease",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.baycountyfl.gov/305/County-Commissioners"
+  "wardWord": "District"
  },
  "12007": {
   "body": "Board of County Commissioners",
-  "county": "Bradford County",
-  "members": [
-   "Carolyn Spooner",
-   "Jason Bennett",
-   "Chris Dougherty",
-   "Tom Germano",
-   "Diane Andrews"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Bradford County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Carolyn Spooner",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jason Bennett",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Dougherty",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tom Germano",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Diane Andrews",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://bradfordcountyfl.gov/county-commisisoners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12009": {
   "body": "Board of County Commissioners",
-  "county": "Brevard County",
-  "members": [
-   "Micah Loyd",
-   "Tyler Sirois",
-   "Kim Adkinson",
-   "Rob Feltner",
-   "Thad Altman"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county Supervisor of Elections' list says.",
+  "name": "Brevard County",
+  "note": "Brevard County's own website refuses this app's reader, so these names come from the county Supervisor of Elections' list of county officials.",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Micah Loyd",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Tyler Sirois",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Kim Adkinson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Rob Feltner",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Thad Altman",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+    "ward": "5"
+   }
   ],
-  "publisher": "elections",
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials"
+  "wardWord": "District"
  },
  "12011": {
   "body": "Board of County Commissioners",
-  "county": "Broward County",
-  "members": [],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.broward.org/Commission",
-  "unnamed": "The county's commission page lists its nine districts without printing the commissioners' names."
+  "how": "Nine commissioners, one for each of the county's nine districts.",
+  "name": "Broward County",
+  "note": "Broward County's own website refuses this app's reader, so these names come from the county Supervisor of Elections' list of elected officials.",
+  "page": "https://www.broward.org/Commission",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Nan H. Rich",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "unnamed": "The county Supervisor of Elections' list still shows this seat's next election as November 2026, the election it was on, so the list does not show who holds it now.",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael I. Udine",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "unnamed": "The county Supervisor of Elections' list still shows this seat's next election as November 2026, the election it was on, so the list does not show who holds it now.",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Steven Anthony Geller",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "ward": "5"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "unnamed": "The county Supervisor of Elections' list still shows this seat's next election as November 2026, the election it was on, so the list does not show who holds it now.",
+    "ward": "6"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Alexandra P. Davis",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "ward": "7"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 8",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "unnamed": "The county Supervisor of Elections' list still shows this seat's next election as November 2026, the election it was on, so the list does not show who holds it now.",
+    "ward": "8"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Hazelle Rogers",
+    "role": "Commissioner",
+    "seat": "District 9",
+    "sourceUrl": "https://www.browardvotes.gov/candidates/elected-officials",
+    "ward": "9"
+   }
+  ],
+  "wardWord": "District"
  },
  "12013": {
   "body": "Board of County Commissioners",
-  "county": "Calhoun County",
-  "members": [
-   "Ben Hall",
-   "Lance Clemons",
-   "Darryl O'Bryan",
-   "Scott Monlyn",
-   "Chad Bailey"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Calhoun County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ben Hall",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.calhouncountyfl.gov/government/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lance Clemons",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.calhouncountyfl.gov/government/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Darryl O'Bryan",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.calhouncountyfl.gov/government/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Scott Monlyn",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.calhouncountyfl.gov/government/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Chad Bailey",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.calhouncountyfl.gov/government/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.calhouncountyfl.gov/government/"
+  "wardWord": "District"
  },
  "12015": {
   "body": "Board of County Commissioners",
-  "county": "Charlotte County",
-  "members": [
-   "Ken Doherty",
-   "John M. Fleming",
-   "Bill Truex",
-   "Kim Amontree",
-   "Joe Tiseo"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Charlotte County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ken Doherty",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://charlottecountyfl.gov/commission-office/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "John M. Fleming",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://charlottecountyfl.gov/commission-office/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Bill Truex",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://charlottecountyfl.gov/commission-office/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kim Amontree",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://charlottecountyfl.gov/commission-office/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joe Tiseo",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://charlottecountyfl.gov/commission-office/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://charlottecountyfl.gov/commission-office/"
+  "wardWord": "District"
  },
  "12017": {
   "body": "Board of County Commissioners",
-  "county": "Citrus County",
-  "members": [
-   "Janet Barek",
-   "Holly L. Davis",
-   "Holli Herndon",
-   "Jeff Kinnard"
-  ],
-  "missing": "The county's page names four of its five commissioners.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Citrus County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Janet Barek",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Holly L. Davis",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Holli Herndon",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jeff Kinnard",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Stacey Worthington",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.citruscounty.gov/government/county_commissioners/index.php"
+   }
+  ]
  },
  "12019": {
   "body": "Board of County Commissioners",
-  "county": "Clay County",
-  "members": [
-   "John Sgromolo",
-   "Leroy Edwards",
-   "Jim Renninger",
-   "Betsy Condon",
-   "Kristen Burke"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Clay County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners"
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "John Sgromolo",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leroy Edwards",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Renninger",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Betsy Condon",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kristen Burke",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.claycountygov.com/government/board-of-county-commissioners",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12021": {
   "body": "Board of County Commissioners",
-  "county": "Collier County",
-  "members": [
-   "Rick LoCastro",
-   "Chris Hall",
-   "Burt L. Saunders",
-   "Dan Kowal",
-   "William L. McDaniel, Jr."
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Collier County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Rick LoCastro",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Chris Hall",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Burt L. Saunders",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Dan Kowal",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "William L. McDaniel, Jr.",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners"
+  "wardWord": "District"
  },
  "12023": {
   "body": "Board of County Commissioners",
-  "county": "Columbia County",
-  "members": [
-   "Kevin Parnell",
-   "Clint Pittman",
-   "Robbie Hollingsworth",
-   "Chris Dicks",
-   "Tim Murphy"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Columbia County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kevin Parnell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Clint Pittman",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Robbie Hollingsworth",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Chris Dicks",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tim Murphy",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.columbiacountyfla.com/CountyCommissioners.aspx"
+  "wardWord": "District"
  },
  "12027": {
   "body": "Board of County Commissioners",
-  "county": "DeSoto County",
-  "members": [
-   "Jerod Gross",
-   "Judy Schaefer",
-   "Elton Langford",
-   "Steve Hickox"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "DeSoto County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jerod Gross",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://desotobocc.com/315/Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://desotobocc.com/315/Commissioners",
+    "unnamed": "The county's page names no one for District 2.",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Judy Schaefer",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://desotobocc.com/315/Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Elton Langford",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://desotobocc.com/315/Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Steve Hickox",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://desotobocc.com/315/Commissioners",
+    "ward": "5"
+   }
   ],
-  "missing": "The county's page names no one for District 2.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://desotobocc.com/315/Commissioners"
+  "wardWord": "District"
  },
  "12029": {
   "body": "Board of County Commissioners",
-  "county": "Dixie County",
-  "members": [],
-  "read": "2026-11-28",
-  "unnamed": "The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning."
- },
- "12031": {
-  "body": "Jacksonville City Council",
-  "county": "Duval County",
-  "executive": "Donna Deegan",
-  "executiveTitle": "Mayor of Jacksonville",
-  "executiveUrl": "https://www.jacksonville.gov/mayor",
-  "how": "Nineteen council members serving four-year terms, 14 elected from districts and 5 at large, and an elected mayor.",
-  "members": [
-   "Ken Amaro",
-   "Mike Gay",
-   "Will Lahnen",
-   "Kevin Carrico",
-   "Joe Carlucci",
-   "Michael Boylan",
-   "Jimmy Peluso",
-   "Reggie Gaffney, Jr.",
-   "Tyrona Clark-Murray",
-   "Ju'Coby Pittman",
-   "Raul Arias",
-   "Randy White",
-   "Rory Diamond",
-   "Rahman Johnson",
-   "Moné Holder",
-   "Ronald B. Salem",
-   "Nick Howland",
-   "Matt Carlucci",
-   "Chris Miller"
-  ],
-  "note": "Duval County's government is consolidated with the City of Jacksonville's, so the city's mayor and City Council govern the county.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.jacksonville.gov/city-council"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Dixie County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dixievotes.gov/about-us/your-elected-officials/",
+    "unnamed": "Not named here. The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning; the list of officials on the county Supervisor of Elections' site, read instead, still names statewide officers who left office in 2025, so it is not taken as current."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dixievotes.gov/about-us/your-elected-officials/",
+    "unnamed": "Not named here. The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning; the list of officials on the county Supervisor of Elections' site, read instead, still names statewide officers who left office in 2025, so it is not taken as current."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dixievotes.gov/about-us/your-elected-officials/",
+    "unnamed": "Not named here. The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning; the list of officials on the county Supervisor of Elections' site, read instead, still names statewide officers who left office in 2025, so it is not taken as current."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dixievotes.gov/about-us/your-elected-officials/",
+    "unnamed": "Not named here. The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning; the list of officials on the county Supervisor of Elections' site, read instead, still names statewide officers who left office in 2025, so it is not taken as current."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://dixievotes.gov/about-us/your-elected-officials/",
+    "unnamed": "Not named here. The county's website presents a security certificate that does not match its address, so browsers warn before opening it and this app does not read past that warning; the list of officials on the county Supervisor of Elections' site, read instead, still names statewide officers who left office in 2025, so it is not taken as current."
+   }
+  ]
  },
  "12033": {
   "body": "Board of County Commissioners",
-  "county": "Escambia County",
-  "members": [
-   "Steve Stroberger",
-   "Mike Kohler",
-   "Lumon May",
-   "Joe Vinson",
-   "Steven Barry"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Escambia County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Steve Stroberger",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://myescambia.com/elected-officials/commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Kohler",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://myescambia.com/elected-officials/commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Lumon May",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://myescambia.com/elected-officials/commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Joe Vinson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://myescambia.com/elected-officials/commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Steven Barry",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://myescambia.com/elected-officials/commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://myescambia.com/elected-officials/commissioners"
+  "wardWord": "District"
  },
  "12035": {
   "body": "Board of County Commissioners",
-  "county": "Flagler County",
-  "members": [
-   "Kim Carney",
-   "Pam Richardson",
-   "Andy Dance",
-   "Theresa Pontieri",
-   "Leann Pennington"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Flagler County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Andy Dance",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Theresa Pontieri",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kim Carney",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leann Pennington",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Pam Richardson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners"
+  "wardWord": "District"
  },
  "12037": {
   "body": "Board of County Commissioners",
-  "county": "Franklin County",
-  "members": [
-   "Ricky Jones",
-   "Cheryl K. Sanders",
-   "Anthony Croom, Jr.",
-   "Ottice D. Amison",
-   "Jessica Varnes Ward"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Franklin County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Ricky Jones",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Cheryl K. Sanders",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Anthony Croom, Jr.",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ottice D. Amison",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jessica Varnes Ward",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12039": {
   "body": "Board of County Commissioners",
-  "county": "Gadsden County",
-  "members": [
-   "Eric Hinson",
-   "Alonzetta Simpkins",
-   "Shawn Wood",
-   "Michael Brown",
-   "Ronterious \"Ron\" Green"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Gadsden County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners"
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eric Hinson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Alonzetta Simpkins",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Shawn Wood",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Brown",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ronterious \"Ron\" Green",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12041": {
   "body": "Board of County Commissioners",
-  "county": "Gilchrist County",
-  "members": [
-   "Sharon A Langford",
-   "William Bill Martin",
-   "Darrell Smith",
-   "Tommy Langford",
-   "Kenrick Thomas"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Gilchrist County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Sharon A Langford",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Cody NesSmith",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Darrell Smith",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tommy Langford",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kenrick Thomas",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://gilchrist.fl.us/board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12043": {
   "body": "Board of County Commissioners",
-  "county": "Glades County",
-  "members": [
-   "Jeffrey Patterson",
-   "Jefferson Barnes",
-   "Jerry Sapp",
-   "Hattie Taylor",
-   "Tim Stanley"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Glades County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.myglades.com/commissioners/index.php"
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jeffrey Patterson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.myglades.com/commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Jefferson Barnes",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.myglades.com/commissioners/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Jerry Sapp",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.myglades.com/commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Hattie Taylor",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.myglades.com/commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Tim Stanley",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.myglades.com/commissioners/index.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12045": {
   "body": "Board of County Commissioners",
-  "county": "Gulf County",
-  "members": [
-   "Spike McLemore",
-   "Jack Husband",
-   "Randy Pridgeon",
-   "Sandy Quinn",
-   "Phillip McCroan"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Gulf County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Spike McLemore",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jack Husband",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Randy Pridgeon",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Sandy Quinn",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Phillip McCroan",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners"
+  "wardWord": "District"
  },
  "12047": {
   "body": "Board of County Commissioners",
-  "county": "Hamilton County",
-  "members": [
-   "Jimmy Murphy",
-   "Josh Altman",
-   "James Howell",
-   "Travis Erixton",
-   "Richie McCoy"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Hamilton County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Jimmy Murphy",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Josh Altman",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "James Howell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Travis Erixton",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Richie McCoy",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://hamiltoncountyfl.com/board-of-county-commissioners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12049": {
   "body": "Board of County Commissioners",
-  "county": "Hardee County",
-  "members": [
-   "Tim Wells",
-   "Noey Flores",
-   "Donald Chancey",
-   "Russell Melendy",
-   "Kenny Miller"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Hardee County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tim Wells",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Noey Flores",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Donald Chancey",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Russell Melendy",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kenny Miller",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.hardeecountyfl.gov/government/district-commissioners/"
+  "wardWord": "District"
  },
  "12051": {
   "body": "Board of County Commissioners",
-  "county": "Hendry County",
-  "members": [
-   "Emma Byrd",
-   "Emory \"Rowdy\" Howard",
-   "Mitchell Wills",
-   "Ramon Iglesias",
-   "Michael Atkinson"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Hendry County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Emma Byrd",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Emory \"Rowdy\" Howard",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mitchell Wills",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ramon Iglesias",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Atkinson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.hendryfla.net/government/county_commission/index.php"
+  "wardWord": "District"
  },
  "12053": {
   "body": "Board of County Commissioners",
-  "county": "Hernando County",
-  "members": [
-   "Ryan Amsler",
-   "Kathryn Birren",
-   "John Allocco",
-   "Jeff Holcomb",
-   "Steve Champion"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Hernando County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ryan Amsler",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Kathryn Birren",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "John Allocco",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Holcomb",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Steve Champion",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12055": {
   "body": "Board of County Commissioners",
-  "county": "Highlands County",
-  "members": [
-   "Kevin Roberts",
-   "Don Elwell",
-   "Scott Kirouac",
-   "Frank Youngman",
-   "Chris Campbell"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Highlands County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kevin Roberts",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Don Elwell",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Scott Kirouac",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Frank Youngman",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Campbell",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://highlandsfl.gov/county_commissioners/index.php"
+  "wardWord": "District"
  },
  "12057": {
   "body": "Board of County Commissioners",
-  "county": "Hillsborough County",
-  "members": [
-   "Harry Cohen",
-   "Ken Hagan",
-   "Gwen Myers",
-   "Christine Miller",
-   "Neil Manimala",
-   "Chris Boles",
-   "Aileen Rodriguez"
+  "how": "Seven commissioners serving staggered four-year terms: four elected by the voters of one district each (Districts 1 to 4) and three elected by the whole county (Districts 5 to 7), as the county's charter page says.",
+  "name": "Hillsborough County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Harry Cohen",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Ken Hagan",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Gwen Myers",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Christine Miller",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Neil Manimala",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Boles",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Aileen Rodriguez",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://hcfl.gov/government/board-of-county-commissioners"
+  "wardWord": "District"
  },
  "12059": {
   "body": "Board of County Commissioners",
-  "county": "Holmes County",
-  "members": [
-   "Wilmer Stafford",
-   "Mitch Johnson",
-   "Earl Stafford",
-   "Clint Erickson"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Holmes County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Wilmer Stafford",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/",
+    "unnamed": "The county's page names no one for District 2.",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mitch Johnson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Earl Stafford",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Clint Erickson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "missing": "The county's page names no one for District 2.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://holmescountyfla.com/board-of-county-commissioners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12061": {
   "body": "Board of County Commissioners",
-  "county": "Indian River County",
-  "members": [
-   "Susan Adams",
-   "Jennifer Pippin",
-   "Joe Earman",
-   "Deryl Loar",
-   "Laura Moss"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Indian River County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Susan Adams",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jennifer Pippin",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joe Earman",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Deryl Loar",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Laura Moss",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://indianriver.gov/government/board_of_county_commissioners/index.php"
+  "wardWord": "District"
  },
  "12063": {
   "body": "Board of County Commissioners",
-  "county": "Jackson County",
-  "members": [
-   "Willie Spires",
-   "Peter Sonny Fortunato",
-   "Paul Donofro Jr.",
-   "Donnie Branch",
-   "Jamey Westbrook"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Jackson County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Willie Spires",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Peter Sonny Fortunato",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paul Donofro Jr.",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Donnie Branch",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jamey Westbrook",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://jacksoncountyfl.gov/jackson-county-commissioners/"
+  "wardWord": "District"
  },
  "12065": {
   "body": "Board of County Commissioners",
-  "county": "Jefferson County",
-  "members": [
-   "Jessica Gramling",
-   "Gene Hall",
-   "J.T. Surles",
-   "Austin Hosford",
-   "Ben White"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Jefferson County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jessica Gramling",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Gene Hall",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "J.T. Surles",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Austin Hosford",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ben White",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://jeffersoncountyfl.gov/board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12067": {
   "body": "Board of County Commissioners",
-  "county": "Lafayette County",
-  "members": [
-   "Lance Lamb",
-   "Mason Byrd",
-   "Lisa Walker",
-   "Anthony Adams",
-   "Andrew Branche"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Lafayette County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Lance Lamb",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mason Byrd",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Lisa Walker",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Anthony Adams",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Andrew Branche",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12069": {
   "body": "Board of County Commissioners",
-  "county": "Lake County",
-  "members": [
-   "Anthony Sabatini",
-   "Sean M. Parks",
-   "Kirby Smith",
-   "Leslie Campione",
-   "Timothy Morris"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Lake County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners"
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anthony Sabatini",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Sean M. Parks",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Kirby Smith",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Leslie Campione",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Timothy Morris",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12071": {
   "body": "Board of County Commissioners",
-  "county": "Lee County",
-  "members": [
-   "Kevin Ruane",
-   "Cecil Pendergrass",
-   "David Mulicka",
-   "Brian Hamman",
-   "Amanda Cochran"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Lee County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.leefl.gov/bocc"
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kevin Ruane",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.leefl.gov/bocc",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Cecil Pendergrass",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.leefl.gov/bocc",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "David Mulicka",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.leefl.gov/bocc",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Brian Hamman",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.leefl.gov/bocc",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Amanda Cochran",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.leefl.gov/bocc",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12073": {
   "body": "Board of County Commissioners",
-  "county": "Leon County",
-  "members": [
-   "Christian Caban",
-   "David T. O'Keefe",
-   "Bill Proctor",
-   "Rick Minor",
-   "Brian Welch",
-   "Carolyn D. Cummings",
-   "Nick Maddox"
+  "how": "Seven commissioners serving staggered four-year terms: five elected by the voters of one district each and two elected by the whole county, as the county Supervisor of Elections says.",
+  "name": "Leon County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Bill Proctor",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Christian Caban",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Minor",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Brian Welch",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "David T. O'Keefe",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Carolyn D. Cummings",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Nick Maddox",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners"
+  "wardWord": "District"
  },
  "12075": {
   "body": "Board of County Commissioners",
-  "county": "Levy County",
-  "members": [
-   "Charlie Kennedy",
-   "Matt Lemery",
-   "Desiree Mills",
-   "Tim Hodge",
-   "Johnny Hiers"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Levy County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Charlie Kennedy",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Matt Lemery",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Desiree Mills",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners",
+    "unnamed": "The county's page still shows this seat's term as ending in 2026. The seat was on the November 2026 ballot, and the page has not yet been brought up to date to show who holds it now.",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Johnny Hiers",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://levycounty.org/212/Board-of-County-Commissioners"
+  "wardWord": "District"
  },
  "12077": {
   "body": "Board of County Commissioners",
-  "county": "Liberty County",
-  "members": [
-   "Dewayne Branch",
-   "Hannah Casseaux",
-   "Jim Johnson",
-   "Doyle Brown",
-   "Derrick Arnold"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Liberty County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Dewayne Branch",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://libertycountyfl.org/county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Hannah Casseaux",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://libertycountyfl.org/county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Johnson",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://libertycountyfl.org/county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Doyle Brown",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://libertycountyfl.org/county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Derrick Arnold",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://libertycountyfl.org/county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://libertycountyfl.org/county-commissioners/"
+  "wardWord": "District"
  },
  "12079": {
   "body": "Board of County Commissioners",
-  "county": "Madison County",
-  "members": [
-   "Donnie Waldrep",
-   "Ronnie Moore",
-   "Alfred Martin",
-   "Rick Davis"
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Madison County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/",
+    "unnamed": "The county's page names no one for District 1.",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Donnie Waldrep",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ronnie Moore",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Alfred Martin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Davis",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/",
+    "ward": "5"
+   }
   ],
-  "missing": "The county's page names no one for District 1.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://madisoncountyfl.com/meet-your-commissioners/"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12081": {
   "body": "Board of County Commissioners",
-  "county": "Manatee County",
-  "members": [
-   "Elizabeth Arnold",
-   "Amanda Ballard",
-   "Tal Siddique",
-   "Mike Rahn",
-   "Bob McCann",
-   "Tara Poulton",
-   "George Kruse"
+  "how": "Seven commissioners serving staggered four-year terms: five elected by the voters of one district each and two elected by the whole county, as the county's own page says.",
+  "name": "Manatee County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Elizabeth Arnold",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Amanda Ballard",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Tal Siddique",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Rahn",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Bob McCann",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Tara Poulton",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "George Kruse",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12083": {
   "body": "Board of County Commissioners",
-  "county": "Marion County",
-  "members": [
-   "Craig Curry",
-   "Mike Crimi",
-   "Matt McClain",
-   "Jeff Bairstow",
-   "Michelle Stone"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Marion County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.marionfl.org/my-commissioners"
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Craig Curry",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.marionfl.org/my-commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Crimi",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.marionfl.org/my-commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Matt McClain",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.marionfl.org/my-commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Bairstow",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.marionfl.org/my-commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Michelle Stone",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.marionfl.org/my-commissioners",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12085": {
   "body": "Board of County Commissioners",
-  "county": "Martin County",
-  "members": [
-   "Eileen Vargas",
-   "Christopher Collins",
-   "J. Blake Capps",
-   "Sarah Heard",
-   "Edward V. Ciampi"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Martin County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eileen Vargas",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.martin.fl.us/Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Christopher Collins",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.martin.fl.us/Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "J. Blake Capps",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.martin.fl.us/Commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Sarah Heard",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.martin.fl.us/Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Edward V. Ciampi",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.martin.fl.us/Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.martin.fl.us/Commissioners"
+  "wardWord": "District"
  },
  "12086": {
   "body": "Board of County Commissioners",
-  "county": "Miami-Dade County",
-  "executive": "Daniella Levine Cava",
-  "executiveTitle": "Mayor",
-  "executiveUrl": "https://www.miamidade.gov/global/government/mayor/home.page",
-  "how": "Thirteen commissioners, each elected from a district, and a mayor elected by the whole county.",
-  "members": [
-   "Oliver G. Gilbert, III",
-   "Marleine Bastien",
-   "Keon Hardemon",
-   "Micky Steinberg",
-   "Vicki L. Lopez",
-   "Natalie Milian Orbis",
-   "Raquel A. Regalado",
-   "Danielle Cohen Higgins",
-   "Kionne L. McGhee",
-   "Anthony Rodriguez",
-   "Roberto J. Gonzalez",
-   "Juan Carlos \"JC\" Bermudez",
-   "René Garcia"
-  ],
+  "how": "Thirteen commissioners, each elected in one of the county's 13 districts, and a mayor.",
+  "name": "Miami-Dade County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page"
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Daniella Levine Cava",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.miamidade.gov/global/government/mayor/home.page"
+   },
+   {
+    "byWard": true,
+    "name": "Oliver G. Gilbert, III",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Marleine Bastien",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Keon Hardemon",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Micky Steinberg",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Vicki L. Lopez",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Natalie Milian Orbis",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Raquel A. Regalado",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "name": "Danielle Cohen Higgins",
+    "role": "Commissioner",
+    "seat": "District 8",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "name": "Kionne L. McGhee",
+    "role": "Commissioner",
+    "seat": "District 9",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "9"
+   },
+   {
+    "byWard": true,
+    "name": "Anthony Rodriguez",
+    "role": "Commissioner",
+    "seat": "District 10",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "10"
+   },
+   {
+    "byWard": true,
+    "name": "Roberto J. Gonzalez",
+    "role": "Commissioner",
+    "seat": "District 11",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "11"
+   },
+   {
+    "byWard": true,
+    "name": "Juan Carlos \"JC\" Bermudez",
+    "role": "Commissioner",
+    "seat": "District 12",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "12"
+   },
+   {
+    "byWard": true,
+    "name": "René Garcia",
+    "role": "Commissioner",
+    "seat": "District 13",
+    "sourceUrl": "https://www.miamidade.gov/global/government/commission/home.page",
+    "ward": "13"
+   }
+  ],
+  "wardWord": "District"
  },
  "12087": {
   "body": "Board of County Commissioners",
-  "county": "Monroe County",
-  "members": [
-   "David Rice",
-   "Craig Cates",
-   "Holly Merrill Raschein",
-   "Jim Scholl",
-   "Michelle Lincoln"
-  ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://monroecounty-fl.gov/"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Monroe County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "David Rice",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://monroecounty-fl.gov/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Craig Cates",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://monroecounty-fl.gov/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Holly Merrill Raschein",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://monroecounty-fl.gov/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Scholl",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://monroecounty-fl.gov/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michelle Lincoln",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://monroecounty-fl.gov/"
+   }
+  ]
  },
  "12089": {
   "body": "Board of County Commissioners",
-  "county": "Nassau County",
-  "members": [
-   "John F. Martin",
-   "A.M. \"Hupp\" Huppmann",
-   "Jeff Gray",
-   "Alyson R. McCullough",
-   "Klynt A. Farmer"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Nassau County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "John F. Martin",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "A.M. \"Hupp\" Huppmann",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jeff Gray",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Alyson R. McCullough",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Klynt A. Farmer",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners"
+  "wardWord": "District"
  },
  "12091": {
   "body": "Board of County Commissioners",
-  "county": "Okaloosa County",
-  "members": [
-   "Paul Mixon",
-   "Carolyn Ketchel",
-   "Sherri Cox",
-   "Trey Goodwin",
-   "Drew Palmer"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Okaloosa County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paul Mixon",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://myokaloosa.com/board-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Carolyn Ketchel",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://myokaloosa.com/board-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Sherri Cox",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://myokaloosa.com/board-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Trey Goodwin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://myokaloosa.com/board-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Drew Palmer",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://myokaloosa.com/board-county-commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://myokaloosa.com/board-county-commissioners"
+  "wardWord": "District"
  },
  "12093": {
   "body": "Board of County Commissioners",
-  "county": "Okeechobee County",
-  "members": [
-   "Michael Sumner",
-   "Frank DeCarlo",
-   "David Hazellief",
-   "Terry Burroughs",
-   "Bradley Goodbread"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Okeechobee County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Michael Sumner",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Frank DeCarlo",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "David Hazellief",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Terry Burroughs",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Bradley Goodbread",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners"
+   }
+  ]
  },
  "12095": {
   "body": "Board of County Commissioners",
-  "county": "Orange County",
-  "members": [],
-  "read": "2026-11-28",
-  "sourceUrl": "https://ocfl.net/BoardofCommissioners.aspx",
-  "withheld": "Not named here yet. The mayor and the commissioners for districts 2, 4 and 6 were elected in November 2026. In 2024 the county's newly elected commissioners took office on 3 December, so this card waits until the county's page shows the board that serves after this year's new members take office."
+  "how": "A mayor elected by the whole county and commissioners for six districts, eight from 8 December 2026, when two new districts' first commissioners take office.",
+  "name": "Orange County",
+  "page": "https://ocfl.net/BoardofCommissioners.aspx",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "5"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "6"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "7"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 8",
+    "sourceUrl": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx",
+    "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day.",
+    "ward": "8"
+   }
+  ],
+  "wardWord": "District"
  },
  "12097": {
   "body": "Board of County Commissioners",
-  "county": "Osceola County",
-  "members": [
-   "Peggy Choudhry",
-   "Viviana Janer",
-   "Brandon Arrington",
-   "Mary Downey",
-   "Ricky Booth"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Osceola County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Peggy Choudhry",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Viviana Janer",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Brandon Arrington",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mary Downey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ricky Booth",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.osceola.org/Government/Board-of-County-Commissioners"
+  "wardWord": "District"
  },
  "12099": {
   "body": "Board of County Commissioners",
-  "county": "Palm Beach County",
-  "members": [
-   "Marci Woodward",
-   "Joel G. Flores",
-   "Maria G. Marino",
-   "Erica Whitfield",
-   "Maria Sachs",
-   "Katherine M. Waldron",
-   "Bobby Powell Jr."
+  "how": "Seven commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Palm Beach County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Maria G. Marino",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Erica Whitfield",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Joel G. Flores",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Marci Woodward",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Maria Sachs",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Katherine M. Waldron",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Bobby Powell Jr.",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+    "ward": "7"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx"
+  "wardWord": "District",
+  "wardsDrawn": false
  },
  "12101": {
   "body": "Board of County Commissioners",
-  "county": "Pasco County",
-  "members": [
-   "Ron Oakley",
-   "Seth Weightman",
-   "Kathryn Starkey",
-   "Lisa Yeager",
-   "Jack Mariano"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Pasco County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ron Oakley",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Seth Weightman",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Kathryn Starkey",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Lisa Yeager",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Jack Mariano",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.pascocountyfl.gov/government/county_commissioners/index.php"
+  "wardWord": "District"
  },
  "12103": {
   "body": "Board of County Commissioners",
-  "county": "Pinellas County",
-  "members": [
-   "Chris Scherer",
-   "Tim Hughes",
-   "Vince Nowicki",
-   "Dave Eggers",
-   "Chris Latvala",
-   "Kathleen Peters",
-   "René Flowers"
+  "how": "Seven commissioners serving staggered four-year terms: four elected by the voters of one district each (Districts 4 to 7), and three who each live in one of three at-large districts and are elected by the whole county (Districts 1 to 3), as the county's own page says.",
+  "name": "Pinellas County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chris Scherer",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "Tim Hughes",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "name": "Vince Nowicki",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/"
+   },
+   {
+    "byWard": true,
+    "name": "Dave Eggers",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Latvala",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Kathleen Peters",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "René Flowers",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/",
+    "ward": "7"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12105": {
   "body": "Board of County Commissioners",
-  "county": "Polk County",
-  "members": [
-   "Becky Troutman",
-   "Rick Wilson",
-   "Bill Braswell",
-   "Omar Arroyo",
-   "Michael Scott"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Polk County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Becky Troutman",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Rick Wilson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Bill Braswell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Omar Arroyo",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Scott",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.polkfl.gov/about/board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12107": {
   "body": "Board of County Commissioners",
-  "county": "Putnam County",
-  "members": [
-   "JR Newbold",
-   "Leota Wilkinson",
-   "Josh Alexander",
-   "Larry Harvey",
-   "Walton Pellicer"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Putnam County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "JR Newbold",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.putnam-fl.gov/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leota Wilkinson",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.putnam-fl.gov/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Josh Alexander",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.putnam-fl.gov/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Larry Harvey",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.putnam-fl.gov/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Walton Pellicer",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.putnam-fl.gov/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.putnam-fl.gov/"
+  "wardWord": "District"
  },
  "12109": {
   "body": "Board of County Commissioners",
-  "county": "St. Johns County",
-  "members": [
-   "Christian Whitehurst",
-   "Martin Pyszczymuka",
-   "Clay Murphy",
-   "Krista Joseph",
-   "Ann Taylor"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "St. Johns County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Christian Whitehurst",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Martin Pyszczymuka",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Clay Murphy",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Krista Joseph",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ann Taylor",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.sjcfl.us/departments/board-of-county-commissioners/"
+  "wardWord": "District"
  },
  "12111": {
   "body": "Board of County Commissioners",
-  "county": "St. Lucie County",
-  "members": [
-   "James Clasby",
-   "Larry Leet",
-   "Erin Lowry",
-   "Jean Eddy Leroy",
-   "Cathy Townsend"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "St. Lucie County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners"
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "James Clasby",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Larry Leet",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Erin Lowry",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jean Eddy Leroy",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Cathy Townsend",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12113": {
   "body": "Board of County Commissioners",
-  "county": "Santa Rosa County",
-  "members": [
-   "Bobby Burkett",
-   "Jeff Ates",
-   "Rhett Rowell",
-   "Dean Light",
-   "Colten Wright"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Santa Rosa County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bobby Burkett",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Ates",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Rhett Rowell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Dean Light",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Colten Wright",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners"
+  "wardWord": "District"
  },
  "12115": {
   "body": "Board of County Commissioners",
-  "county": "Sarasota County",
-  "members": [
-   "Teresa Mast",
-   "Mark Smith",
-   "Tom Knight",
-   "Jim DeNiro",
-   "Ron Cutsinger"
-  ],
+  "how": "Five commissioners serving staggered four-year terms, each elected by the voters of one district, as the county's own page says.",
+  "name": "Sarasota County",
   "read": "2026-11-28",
   "readByHand": true,
-  "sourceUrl": "https://www.scgov.net/government/county-commission-bcc"
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Teresa Mast",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.scgov.net/government/county-commission-bcc",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Mark Smith",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.scgov.net/government/county-commission-bcc",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Tom Knight",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.scgov.net/government/county-commission-bcc",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jim DeNiro",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.scgov.net/government/county-commission-bcc",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Ron Cutsinger",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.scgov.net/government/county-commission-bcc",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12117": {
   "body": "Board of County Commissioners",
-  "county": "Seminole County",
-  "members": [
-   "Bob Dallari",
-   "Jay Zembower",
-   "Lee Constantine",
-   "Charline Lorraine Santos",
-   "Andria Herr"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Seminole County",
+  "note": "Seminole County's own website refuses this app's reader, so these names come from the county Supervisor of Elections' list of county officials.",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Bob Dallari",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://voteseminole.gov/elections/elected-officials/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jay Zembower",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://voteseminole.gov/elections/elected-officials/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Lee Constantine",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://voteseminole.gov/elections/elected-officials/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Charline Lorraine Santos",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://voteseminole.gov/elections/elected-officials/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Andria Herr",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://voteseminole.gov/elections/elected-officials/",
+    "ward": "5"
+   }
   ],
-  "publisher": "elections",
-  "read": "2026-11-28",
-  "sourceUrl": "https://voteseminole.gov/elections/elected-officials/"
+  "wardWord": "District"
  },
  "12119": {
   "body": "Board of County Commissioners",
-  "county": "Sumter County",
-  "members": [
-   "Debora K. Butterfield",
-   "Andrew Bilardello",
-   "Todd Coon",
-   "Jeffrey A. Bogue",
-   "Don Wiley"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Sumter County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Debora K. Butterfield",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Andrew Bilardello",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Todd Coon",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Jeffrey A. Bogue",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Don Wiley",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.sumtercountyfl.gov/67/About-the-Commissioners"
+  "wardWord": "District"
  },
  "12121": {
   "body": "Board of County Commissioners",
-  "county": "Suwannee County",
-  "members": [
-   "Don Hale",
-   "Shea DeLoach",
-   "Travis Land",
-   "Leo Mobley",
-   "Franklin White"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Suwannee County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Don Hale",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Shea DeLoach",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Travis Land",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leo Mobley",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Franklin White",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://suwanneecountyfl.gov/county-commissioners/"
+  "wardWord": "District"
  },
  "12123": {
   "body": "Board of County Commissioners",
-  "county": "Taylor County",
-  "members": [
-   "Jamie English",
-   "Jim Moody",
-   "Michael Newman",
-   "Wendy Slaughter",
-   "Thomas Demps"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Taylor County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jamie English",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php",
+    "unnamed": "The county's page still shows this seat's term as ending in 2026. The seat was on the November 2026 ballot, and the page has not yet been brought up to date to show who holds it now.",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Newman",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Wendy Slaughter",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Thomas Demps",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://taylorcountygov.com/government/county_commissioners/index.php"
+  "wardWord": "District"
  },
  "12125": {
   "body": "Board of County Commissioners",
-  "county": "Union County",
-  "members": [],
-  "read": "2026-11-28",
-  "sourceUrl": "https://unioncounty-fl.gov/",
-  "unnamed": "The county's website does not print its commissioners' names on the pages read."
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Union County",
+  "note": "Union County's own website does not print its commissioners' names, so these names come from the county Supervisor of Elections' page of county commissioners.",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Donna Jackson",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://unionflvotes.com/resources/union-county-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Channing Dobbs",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://unionflvotes.com/resources/union-county-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Melissa McNeal",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://unionflvotes.com/resources/union-county-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mac Johns",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://unionflvotes.com/resources/union-county-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Willie Croft",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://unionflvotes.com/resources/union-county-commissioners/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
  },
  "12127": {
   "body": "County Council",
-  "county": "Volusia County",
-  "executive": "Jeff Brower",
-  "executiveTitle": "County Chair",
-  "executiveUrl": "https://www.volusia.org/government/county-council/",
-  "how": "A County Council of seven members serving four-year terms: the county chair, who leads it, and one other member elected by the whole county, and five elected from districts.",
-  "members": [
-   "Jake Johansson",
-   "Don Dempsey",
-   "Matt Reinhart",
-   "Danny Robins",
-   "Troy Kent",
-   "David Santiago"
+  "how": "A County Council of seven members serving four-year terms: the county chair, who leads it, and one other member elected by the whole county, and five elected by the voters of one district each.",
+  "name": "Volusia County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jeff Brower",
+    "role": "Council member",
+    "seat": "County Chair",
+    "sourceUrl": "https://www.volusia.org/government/county-council/"
+   },
+   {
+    "byWard": true,
+    "name": "Don Dempsey",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.volusia.org/government/county-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Matt Reinhart",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.volusia.org/government/county-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Danny Robins",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.volusia.org/government/county-council/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Troy Kent",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.volusia.org/government/county-council/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "David Santiago",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.volusia.org/government/county-council/",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Jake Johansson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.volusia.org/government/county-council/"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.volusia.org/government/county-council/"
+  "wardWord": "District"
  },
  "12129": {
   "body": "Board of County Commissioners",
-  "county": "Wakulla County",
-  "members": [
-   "Ralph Thomas",
-   "Fred Nichols",
-   "Valerie Russell",
-   "Carrie Hughes",
-   "Josh Lawhon"
+  "how": "Five commissioners serving staggered four-year terms, each living in one district and elected by the whole county, as the county's own page says.",
+  "name": "Wakulla County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ralph Thomas",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Fred Nichols",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Valerie Russell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Carrie Hughes",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Josh Lawhon",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.mywakulla.com/meet_your_commissioners/index.php"
+  "wardWord": "District"
  },
  "12131": {
   "body": "Board of County Commissioners",
-  "county": "Walton County",
-  "members": [
-   "Dan Curry",
-   "Warren Whitaker",
-   "Jim Bagby",
-   "Tony Anderson"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Walton County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Dan Curry",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Warren Whitaker",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners",
+    "unnamed": "The county's page names no one for District 3.",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jim Bagby",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tony Anderson",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners",
+    "ward": "5"
+   }
   ],
-  "missing": "The county's page names no one for District 3.",
-  "read": "2026-11-28",
-  "sourceUrl": "https://www.mywaltonfl.gov/112/Commissioners"
+  "wardWord": "District"
  },
  "12133": {
   "body": "Board of County Commissioners",
-  "county": "Washington County",
-  "members": [
-   "Ashlynn Marquez",
-   "Leigh (Lee) Cope",
-   "Joey Brock",
-   "Wesley Griffin",
-   "David Corbin"
+  "how": "Five commissioners serving staggered four-year terms, each living in one of the county's five districts. The county's own page does not say whether the whole county or only each district's own voters elect them; Florida law allows either.",
+  "name": "Washington County",
+  "read": "2026-12-06",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ashlynn Marquez",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/",
+    "ward": "1"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Leigh (Lee) Cope",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/",
+    "ward": "2"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joey Brock",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/",
+    "ward": "3"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Wesley Griffin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/",
+    "ward": "4"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "David Corbin",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/",
+    "ward": "5"
+   }
   ],
-  "read": "2026-11-28",
-  "sourceUrl": "https://washingtonfl.com/our-county/board-of-commissioners/"
+  "wardWord": "District"
  }
 }
