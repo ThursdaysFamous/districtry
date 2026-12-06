@@ -273,10 +273,28 @@
       }
     },
     {
+      "id": "conservation-district",
+      "label": "Conservation District",
+      "group": "geography",
+      "area_rank": 6,
+      "rank_note": "The 45 soil and water conservation districts on the Oregon Department of Agriculture's map, pre-built with the app: 5,564 km2 mean area (median 3,451, smallest 316, largest 26,490), measured 2026-12-06 on the drawn file, smaller on average than a county and larger than a House district. Each district is drawn as its zones (185, 1,353 km2 mean).",
+      "source": {
+        "answers": "The soil and water conservation district and zone covering the point, and the directors on its board.",
+        "boundary": [
+          {
+            "label": "Oregon Department of Agriculture: Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones, layer 0 (Soil Water Conservation District Zones), 188 records read 2026-12-06: 185 zones of 45 districts (Clatsop's zone 2 in two records) and two areas the map excludes from the Linn and Marion districts, which are left out. Pre-built by or/scripts/build_or_conservation_districts.py and shipped with the app. Licence \"Public\"; the department says the map is a drawing of the zones and not their legal description. 4,214,908 of Oregon's 4,237,256 people (2020 census) are in a zone.",
+            "url": "https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0"
+          }
+        ],
+        "people": "or-conservation-directors.json: each district's directors, seat by seat (Zone 1 to 5, At Large 1 and 2), with the year each term ends, each officer's office and whether the board appointed the director until the next election, read from the department's SWCD Directory (a PDF updated 30 November 2026, read 2026-12-06) by or/scripts/build_or_conservation_directors.py: 45 boards, 275 seats, 19 vacant. The directory says the results of the November 2026 election will be shown in its January 2027 update, and the card says so. The directory also prints offices, staff, telephone numbers and e-mail addresses; the card carries none of them and links the directory.",
+        "applies": "Oregon: statewide, all 45 districts."
+      }
+    },
+    {
       "id": "or-house",
       "label": "Oregon House District",
       "group": "political",
-      "area_rank": 6,
+      "area_rank": 7,
       "rank_note": "60 House districts, two in each Senate district",
       "source": {
         "answers": "The House district covering the point, and the representative it elects.",
@@ -294,7 +312,7 @@
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "9 elementary districts, about 2,747 km2 of land on average, drawn from a mirrored tile archive; the ground the unified districts leave",
       "source": {
         "answers": "The elementary school district covering the point, where no unified district does.",
@@ -312,7 +330,7 @@
       "id": "school-district-unified",
       "label": "School District (Unified)",
       "group": "schools",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "187 unified districts, about 1,197 km2 of land on average, plus the Census's placeholder for water in no school district, drawn from a mirrored tile archive; with the 9 elementary districts they cover the state's land",
       "source": {
         "answers": "The unified school district covering the point, which runs every grade for it.",
@@ -330,7 +348,7 @@
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "430 ZIP Code Tabulation Areas that reach into Oregon (575 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -348,7 +366,7 @@
       "id": "county-subdivision",
       "label": "Census County Division",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "212 census county divisions, about 1,173 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The census county division containing the point, and its county.",
@@ -366,7 +384,7 @@
       "id": "voting-precinct",
       "label": "Voting Precinct",
       "group": "geography",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "874 precincts in 16 of the 36 counties, pre-built from each county's own precinct layer — 102.78 km2 mean area (median 4.83), measured 2026-11-29 on the drawn file, and ranked above Municipality, so a city draws on top",
       "source": {
         "answers": "The election precinct containing the point, as its county numbers or names it, in the 16 counties whose own precinct map was found (Multnomah, Washington, Clackamas, Lane, Marion, Jackson, Deschutes, Douglas, Yamhill, Polk, Klamath, Clatsop, Tillamook, Union, Crook and Hood River); in the other 20 counties the card says which counties the map draws.",
@@ -444,7 +462,7 @@
       "id": "municipality",
       "label": "City or Town",
       "group": "geography",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "241 incorporated cities, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city containing the point, or that the point is outside every one.",
@@ -462,7 +480,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "Tribal land — Oregon has 18 pieces, 10 reservations and 8 pieces of off-reservation trust land, held by 11 nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-13, with the counties measured against this app's own county outlines. The largest are the Warm Springs Reservation (2,627.7 km², Wasco and Jefferson counties), the Umatilla Reservation (701.5 km², Umatilla County), the Cow Creek Reservation (92.5 km², Douglas County), the Fort McDermitt Indian Reservation (73.3 km² in Oregon, 52% of it, Malheur County) and the Coos, Lower Umpqua, and Siuslaw Reservation (59.7 km², Douglas, Lane and Coos counties); the smallest is Celilo Village (0.461 km², Wasco County), which the Warm Springs, Umatilla and Yakama nations administer jointly. Two pieces cross the state line and are drawn whole: the Fort McDermitt Reservation, whose tribes are seated in Nevada, and the Umatilla Off-Reservation Trust Land (28.6% in Oregon), which reaches into Washington. The Census draws no tribal district on any of it. Ranked after ZIP codes and municipalities and before the point layers, as Nevada's and Arizona's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Oregon has 18 such areas, held by 11 nations: nine seated in Oregon, the Fort McDermitt Paiute and Shoshone Tribes in Nevada, and the Yakama Nation in Washington, which shares Celilo Village with the Warm Springs and Umatilla nations.",
@@ -480,7 +498,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -498,7 +516,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -516,7 +534,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 16,
+      "area_rank": 17,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -531,7 +549,7 @@
       }
     }
   ],
-  "min_register_layer": 12,
+  "min_register_layer": 13,
   "anchor_point": {
     "lat": 44.93809,
     "lng": -123.03013,
@@ -633,6 +651,12 @@
         "min_features": 874,
         "max_features": 874,
         "note": "The precincts of 16 Oregon counties, pre-built by or/scripts/build_or_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct's parts unioned, each repaired first; each precinct cut to its county's Census outline, 17.2 km2 of it Klamath's; 335 overlaps inside a county resolved and 190 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 874 count). 4.1 MB, 0.98 MB gzipped, fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "or-conservation-districts.json",
+        "min_features": 185,
+        "max_features": 185,
+        "note": "The zones of Oregon's 45 soil and water conservation districts, pre-built by or/scripts/build_or_conservation_districts.py through scripts/published_district_layers.py from the Oregon Department of Agriculture's map (Douglas-Peucker at 4 m; an 18,000-point agreement gate, one group per district, and a check that places every 2020 census block, all measured 2026-12-06; the two excluded areas left out). 2.6 MB, 730 KB gzipped, fetched only when a reader switches the layer on. The floor and the ceiling are equal because the map draws 185 zones."
       }
     ],
     "rosters": [
@@ -670,11 +694,16 @@
         "file": "or-district-judges.json",
         "min_keys": 27,
         "note": "The judges of each of the 27 court districts, keyed by district, 186 seats read 2026-11-27 from the state's own court website into or/data/source/courts/or-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
+        "file": "or-conservation-directors.json",
+        "min_keys": 45,
+        "note": "The directors of each of Oregon's 45 soil and water conservation districts, keyed by the district's key on the map, read from the Oregon Department of Agriculture's SWCD Directory by or/scripts/build_or_conservation_directors.py, whose --check holds this file to the record of the PDF it was read from: 275 seats, read 2026-12-06 from the directory updated 2026-11-30. No staff, no addresses, telephone numbers or e-mail addresses. Rebuilt by hand when the department posts its January 2027 update (or/WATCH.md). Network-first: a new director must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-or-shell-v4",
+    "cache_name": "districtry-or-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

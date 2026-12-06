@@ -3466,7 +3466,15 @@ ANSWERS = {
         # from each county's own layer (or/scripts/build_or_precincts.py, since
         # 2026-11-29); the other 20 publish none found (gap or-precincts).
         "precincts": answers("voting-precinct"),
-        "special-districts": OPEN,
+        # The Conservation District layer draws the 45 soil and water
+        # conservation districts by zone from the Department of Agriculture's
+        # map and names every board's directors from its SWCD Directory
+        # (or/scripts/build_or_conservation_districts.py and
+        # build_or_conservation_directors.py, since 2026-12-06). The level
+        # stays open because Oregon's other kinds of special district are not
+        # surveyed here. The layer is named here so the unclaimed-layer print
+        # does not list it.
+        "special-districts": Entry("open", ("conservation-district",)),
         # Measured 2026-11-12 with scripts/tribal_areas.py --report Oregon: the Census keeps 10 reservations and
         # 8 off-reservation trust lands in Oregon,
         # drawn since 2026-11-13, held by 11 nations, Celilo Village named with

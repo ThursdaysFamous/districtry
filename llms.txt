@@ -407,7 +407,7 @@ All 67 counties: cities and towns, school districts, ZIP codes, and the nearest 
 
 All 36 counties: cities and towns, unified, elementary and high school districts, ZIP codes, and the nearest police station, fire station and post office — plus the Oregon Senate, House and U.S. House districts, with who holds each seat. Tribal lands are not drawn yet, and county, city and school board officials are not named yet; the Data gaps panel says why.
 
-- [Oregon district lookup](https://districtry.com/or/): 16 layers, all 36 counties.
+- [Oregon district lookup](https://districtry.com/or/): 17 layers, all 36 counties.
 - [Who is my U.S. representative?](https://districtry.com/or/congress.html)
 - [Sources & data layers](https://districtry.com/or/sources.html)
 - [Who is my Oregon legislator?](https://districtry.com/or/state-legislature.html)

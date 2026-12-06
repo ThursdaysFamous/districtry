@@ -79,7 +79,7 @@ different thing from one it failed.
 | ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 40 | all | 10 of 14 levels |
 | oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 16 | all | 8 of 14 levels |
 | ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 23 | all | 10 of 14 levels |
-| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 18 | all | 10 of 14 levels |
+| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 20 | all | 10 of 14 levels |
 | pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 18 | all | 11 of 14 levels |
 | ri | **--M·** | — | — | 0 | 0 | — | 14 | all | 9 of 14 levels |
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
@@ -398,7 +398,7 @@ per county, so each one is named under its state below.
 - **Watched, not rewritten:** `mo/data/app/mo-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `mo-city-wards.json`, `mo-commission-counties.json`, `mo-commission-districts.json`, `mo-district-judges.json`, `mo-house-districts.json`, `mo-judicial-districts.json`, `mo-precincts.json`, `mo-senate-districts.json`, `mo-state-outline.json`, `mo/data/app/population/`, `state-counties.json`
 - **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 57 of 114 counties name a governing body and draw it where it is elected by district; 57 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **4. The county governing body, in every county of the state** — open. 58 of 114 counties name a governing body and draw it where it is elected by district; 56 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 22 of 27 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 5 more name a body elected by ward or district whose wards are not drawn; unanswered: Blue Springs city, Grandview city, Jefferson City city, O'Fallon city, St. Peters city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — open (required only where the state has the level)
@@ -574,7 +574,7 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `or-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 36 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `or-district-judges.json`, `or-house-districts.json`, `or-judicial-districts.json`, `or-precincts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `or-conservation-directors.json`, `or-conservation-districts.json`, `or-district-judges.json`, `or-house-districts.json`, `or-judicial-districts.json`, `or-precincts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 36 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 24 units at 25,000+ name a governing body; unanswered: Albany city, Beaverton city, Bend city, Corvallis city, Eugene city, Forest Grove city, Grants Pass city, Gresham city and 16 more

@@ -335,6 +335,8 @@ python3 nm/scripts/build_nm_conservation_districts.py --check        # New Mexic
 python3 nm/scripts/build_nm_conservation_supervisors.py --check      # New Mexico's elected supervisors against the election results they were read from: names the results settle, no one else
 python3 nm/scripts/build_nm_special_districts.py --check          # New Mexico's other elected special districts against their record: 31 districts, the four boards elected by district with every district once
 python3 nm/scripts/build_nm_special_district_boards.py --check    # their board members against the election results and the 2025 proclamation: only names the two settle, every special district race listed or refused
+python3 or/scripts/build_or_conservation_districts.py --check        # Oregon's conservation district zones against their record, and every 2020 census block in a zone except the counts the builder records
+python3 or/scripts/build_or_conservation_directors.py --check        # Oregon's district boards against the directory PDF they were read from: 45 boards, every zone the map draws a seat, no contact detail
 python3 ar/scripts/build_ar_city_wards.py --check                    # Arkansas's city wards against their record and the card's stated wording
 python3 nc/scripts/build_nc_city_wards.py --check                    # a city ward layer from each city's own map: hash against the record, every map read from where the builder now reads it
 python3 ok/scripts/build_ok_city_wards.py --check                    # the same for Oklahoma
