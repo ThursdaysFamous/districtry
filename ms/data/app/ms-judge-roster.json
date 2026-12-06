@@ -447,6 +447,548 @@
       }
      ]
     }
+   },
+   "elected2027": {
+    "readFrom": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf",
+    "certified": "2026-11-30",
+    "districts": {
+     "1": {
+      "members": [
+       {
+        "name": "Brad Tennison",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Michael Malski",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Jacqueline Mask",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Stephen T. Bailey",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "2": {
+      "members": [
+       {
+        "name": "Roy Noble Lee Jr.",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Gerald M. Martin",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "David Shoemake",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "3": {
+      "members": [
+       {
+        "name": "Ginger M. Miller",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Sabrina D. Howell",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Mitchell M. Lundy Jr.",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "4": {
+      "members": [
+       {
+        "name": "E. Vincent Davis",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Wayne Smith",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Debbra K. Halford",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "5": {
+      "members": [
+       {
+        "name": "Crystal Wise Martin",
+        "seat": "District 5-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Tametrice E. Hodges",
+        "seat": "District 5-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Tiffany Grove",
+        "seat": "District 5-4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "District 5-1",
+        "text": "The certified result of 3 November 2026 names J. Dewayne Thomas, the only candidate on the ballot for District 5-1. The Judiciary reported that Chancellor Dewayne Thomas died on 16 September 2026, and that it expects the Governor to fill the seat by appointment until a special election, expected on 2 November 2027.",
+        "label": "Mississippi Judiciary news",
+        "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"
+       }
+      ]
+     },
+     "6": {
+      "members": [
+       {
+        "name": "Doug S. Crosby",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kiley Catledge Kirk",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "7": {
+      "members": [
+       {
+        "name": "Catherine Farris-Carter",
+        "seat": "District 7-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Willie J. Perkins Sr.",
+        "seat": "District 7-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "8": {
+      "members": [
+       {
+        "name": "Jim Persons",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Jennifer T. Schloegel",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Margaret Alfonso",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Haley Necaise Broom",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "9": {
+      "members": [
+       {
+        "name": "Bennie L. Richard",
+        "seat": "District 9-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Penny B. Lawson",
+        "seat": "District 9-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "10": {
+      "members": [
+       {
+        "name": "Renee McBride Porter",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Rhea Hudson Sheldon",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Tara Kellar",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Chad Smith",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "11": {
+      "members": [
+       {
+        "name": "Robert G. Clark III",
+        "seat": "District 11-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Cynthia Lee Brewer",
+        "seat": "District 11-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 3 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Gene D. Berry and David Bridges, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "12": {
+      "members": [
+       {
+        "name": "Austin C. Terry",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Amanda Trawick Rainey",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "13": {
+      "members": [
+       {
+        "name": "Sheila Havard Smallwood",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 2 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between George Schmidt and John D. Smallwood, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "14": {
+      "members": [
+       {
+        "name": "Rodney P. Faver",
+        "seat": "District 14-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Joseph N. 'Joe' Studdard",
+        "seat": "District 14-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Paula Drungole-Ellis",
+        "seat": "District 14-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "15": {
+      "members": [
+       {
+        "name": "Joseph Durr",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Price Henley",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "16": {
+      "members": [
+       {
+        "name": "Ashlee Cole",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Mark Maples",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kaleigh Nelson",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between D. Neil Harris Sr. and Jennifer Sekul Harris, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "17": {
+      "members": [
+       {
+        "name": "Vicki Daniels",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "William 'Ty' Scott",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Gwen Baptist",
+        "seat": "District 17-1, Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "18": {
+      "members": [
+       {
+        "name": "Bob Whitwell",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Michael Watts and Jenessa Carter Hicks, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "19": {
+      "members": [
+       {
+        "name": "Jerry D. Sharp",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kathryn Dickerson Clay",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "20": {
+      "members": [
+       {
+        "name": "Troy Farrell Odom",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Haydn J. Roberts",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Bo Agnew and Keri H. Carroll, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+       }
+      ]
+     }
+    }
    }
   },
   "circuit": {
@@ -781,6 +1323,604 @@
        "phone": "(601)786-9600"
       }
      ]
+    }
+   },
+   "elected2027": {
+    "readFrom": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf",
+    "certified": "2026-11-30",
+    "districts": {
+     "1": {
+      "members": [
+       {
+        "name": "John R. White",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Josh Wise",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kelly L. Mims",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Michael P. 'Chip' Mills Jr.",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "2": {
+      "members": [
+       {
+        "name": "Lisa P. Dodson",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Chris Schmidt",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Larry Bourgeois",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Randi Peresich Mueller",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "3": {
+      "members": [
+       {
+        "name": "Gray Tollison",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kent E. Smith",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 2 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Bart M. Adams and Shirley C. Byers, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "4": {
+      "members": [
+       {
+        "name": "Richard A. Smith",
+        "seat": "District 4-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Margaret Carey-McCray",
+        "seat": "District 4-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Carol White Richard",
+        "seat": "District 4-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Ashley Hines",
+        "seat": "District 4-4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "5": {
+      "members": [
+       {
+        "name": "Joseph H. 'Joey' Loper Jr.",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Alan D. 'Devo' Lancaster",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "6": {
+      "members": [
+       {
+        "name": "Carmen Brooks Drake",
+        "seat": "District 6-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Debra W. Blackwell",
+        "seat": "District 6-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "David H. Strong Jr.",
+        "seat": "District 6-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "7": {
+      "members": [
+       {
+        "name": "Adrienne Wooten",
+        "seat": "District 7-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Debra Gibbs",
+        "seat": "District 7-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Winston Lee Kidd",
+        "seat": "District 7-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Faye Peterson",
+        "seat": "District 7-4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Tomika T. Harris-Irving",
+        "seat": "District 7-5",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Damon R. Stevenson",
+        "seat": "District 7-6",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "8": {
+      "members": [
+       {
+        "name": "Caleb E. May",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Christopher Morgan Posey",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "9": {
+      "members": [
+       {
+        "name": "Toni Walker Terrett",
+        "seat": "District 9-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "M. James 'Jim' Chaney Jr.",
+        "seat": "District 9-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "10": {
+      "members": [
+       {
+        "name": "Charles W. Wright Jr.",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Robert T. 'Bo' Bailey",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "11": {
+      "members": [
+       {
+        "name": "W. Hunter Nowell",
+        "seat": "District 11-1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Stephanie 'Nikki' Morris-Harris",
+        "seat": "District 11-2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Charles E. Webster",
+        "seat": "District 11-3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "12": {
+      "members": [
+       {
+        "name": "T. Michael Reed",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Wes Curry",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "13": {
+      "members": [
+       {
+        "name": "Matthew G. Sullivan",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Stanley Sorey",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "14": {
+      "members": [
+       {
+        "name": "Mike Taylor",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Matt Kitchens",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "15": {
+      "members": [
+       {
+        "name": "Brad A. Touchstone",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Ryan Bruhl",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Richelle Lumpkin",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "16": {
+      "members": [
+       {
+        "name": "James 'Jim' Thomas Kitchens Jr.",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Lee J. 'Jay' Howard",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Michelle Easterling",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "17": {
+      "members": [
+       {
+        "name": "Smith Murphey V",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "James 'Jimmy' McClure",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "18": {
+      "members": [
+       {
+        "name": "Brad R. Thompson",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Darryl A. Hurt Jr.",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "19": {
+      "members": [
+       {
+        "name": "Matthew Lachaussee",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Kathy King Jackson",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Calvin Taylor",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "George Huffman",
+        "seat": "Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "20": {
+      "members": [
+       {
+        "name": "Steve S. Ratcliff",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Dewey Arthur",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ],
+      "notes": [
+       {
+        "title": "Runoff",
+        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Sarah Butler and Scott Gilbert, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
+        "label": "Certified result",
+        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+       }
+      ]
+     },
+     "21": {
+      "members": [
+       {
+        "name": "Joseph 'Jody' Neyman",
+        "seat": "Place 1",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "Craig Treadway",
+        "seat": "Place 2",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "W. Douglas Hollowell III",
+        "seat": "Place 3",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       },
+       {
+        "name": "John Hughes",
+        "seat": "District 21-1, Place 4",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     },
+     "22": {
+      "members": [
+       {
+        "name": "Tim Howard",
+        "seat": "District 22",
+        "source": {
+         "label": "Certified result",
+         "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
+        }
+       }
+      ]
+     }
     }
    }
   }

@@ -283,9 +283,15 @@ rides none of them. Nothing of the staff's is read, the judges' own addresses ar
 neither PDF is ever written into the repository. A
 trial list's district headings name their counties, so the builder records which map the list
 describes, and a card names chancellors or circuit judges only from a list describing the map it
-draws. **SO FROM 1 JANUARY 2027 THE CHANCERY AND CIRCUIT CARDS NAME NOBODY** until a list describing
-the 2027 districts appears, which the lists' lag makes likely to be months; `ms/WATCH.md` says how to
-close that before the day.
+draws. **FROM 1 JANUARY 2027, WHILE A LIST STILL DESCRIBES THE EARLIER DISTRICTS, THE CARD NAMES WHO
+WAS ELECTED TO THE NEW ONES** on 3 November 2026: `ELECTED_2027` in the builder, read by eye on
+2026-12-04 from the Secretary of State's two scanned certifications of 30 November 2026 and each name
+and vote total then found in the text of the Secretary's Statewide Recapitulation Report. The roster
+carries it as `elected2027` beside each `until-2027` list, every name with the certification as its
+source and no telephone; `--check` holds the block to the table, and drops it once the list is
+`from-2027`. Seven seats went to the runoff of 1 December 2026 and say so; Chancery District 5-1 names
+nobody, because the certification names its only candidate and the Judiciary had reported that
+chancellor's death before the election. `ms/WATCH.md` carries what is still owed.
 
 **THE ZIP LAYER HIDES OUTSIDE MISSISSIPPI.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP (the Alabama negative point gives 36925,
