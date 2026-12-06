@@ -16832,6 +16832,9 @@ function initNebraskaExplorer() {
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
+   *   opts.load       in place of opts.file, a function returning a promise of
+   *                   the roster in this shape, for a state whose roster file
+   *                   has another (Texas's county commissioners)
    *   opts.titleSeat  a RegExp for seat labels that are titles the council
    *                   gives one of its members ("Mayor Pro Tem", "Council
    *                   President"); a matching seat shows its label as its badge
@@ -16849,7 +16852,7 @@ function initNebraskaExplorer() {
     var memberWord = opts.memberWord || "council member";
     // "member", "councilor"
     var noun = memberWord.split(" ").pop();
-    var load = makeCached(function () {
+    var load = makeCached(opts.load || function () {
       return fetchJSONWithRetry(opts.file, {}, 2);
     });
     // "town" for a council its own name calls a town's ("Town Council"),

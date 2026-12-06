@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">17 layers — 6 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">18 layers — 7 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">6 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">tx-house-members.json, rebuilt weekly by CI from the House's own site (house.texas.gov): the member's name from the House's member list and the member's own page, and the Capitol office, mailing address and telephone as printed there. Neither the House's site nor Texas Legislature Online prints a member's party or e-mail address, so neither is shown. A seat the House lists as inactive is shown as vacant.</td>
                 <td data-label="Where it applies">Texas — statewide, all 150 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commissioner Precinct</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The commissioner precinct covering the point in the nine Texas counties whose own precinct maps are drawn, and the commissioner its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0" target="_blank" rel="noopener">Each county's own map of its commissioner precincts, read 2026-12-06, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays; tx/scripts/build_tx_commissioner_precincts.py names each layer. None carries a licence beyond a disclaimer. The link is Harris County's.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for eight of the nine and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-06: from Tarrant 0.03% to Travis 8.65%; 412 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend and Williamson counties fall just outside the maps' lines).</td>
+                <td data-label="Where it applies">Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays counties. Galveston, Hidalgo, Bell, Brazos, Collin, Brazoria, Montgomery, Denton, El Paso, Lubbock, Webb, McLennan, Jefferson, Ellis and Nueces are not drawn: Galveston's 2026 map was not used for the 2026 election, Hidalgo's, Bell's, Brazos's and Collin's published maps predate the 2021 redistricting, Montgomery's may be subject to restrictions on redistribution, Denton's gives the precinct only beside its commissioners' details, and no published map was found for the rest. No other county's map has been read.</td>
               </tr>
               <tr id="layer-city-ward">
                 <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
@@ -1370,7 +1381,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 254 features, measured 2026-11-11, more counties than any other state has. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. The app draws no commissioner precincts, so the card never says which commissioner represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.</td>
+                <td data-label="Who it names">tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. In the nine counties the County Commissioner Precinct layer draws, that layer names the commissioner for the point's precinct; elsewhere the card lists all four and does not say which one represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.</td>
                 <td data-label="Where it applies">Texas — statewide, all 254 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1540,7 +1551,7 @@ table.matrix code {
       "@id": "https://districtry.com/tx/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point, who its county judge is and, in the largest counties, who its four commissioners are. tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. The app draws no commissioner precincts, so the card never says which commissioner represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.",
+      "description": "Which county contains the point, who its county judge is and, in the largest counties, who its four commissioners are. tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. In the nine counties the County Commissioner Precinct layer draws, that layer names the commissioner for the point's precinct; elsewhere the card lists all four and does not say which one represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.",
       "url": "https://districtry.com/tx/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/tx/sources.html#catalog"
@@ -1555,6 +1566,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Texas — statewide, all 254 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commissioner Precinct",
+      "description": "The commissioner precinct covering the point in the nine Texas counties whose own precinct maps are drawn, and the commissioner its voters elect. The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for eight of the nine and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-06: from Tarrant 0.03% to Travis 8.65%; 412 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend and Williamson counties fall just outside the maps' lines).",
+      "url": "https://districtry.com/tx/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Each county's own map of its commissioner precincts, read 2026-12-06, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays; tx/scripts/build_tx_commissioner_precincts.py names each layer. None carries a licence beyond a disclaimer. The link is Harris County's.",
+          "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays counties. Galveston, Hidalgo, Bell, Brazos, Collin, Brazoria, Montgomery, Denton, El Paso, Lubbock, Webb, McLennan, Jefferson, Ellis and Nueces are not drawn: Galveston's 2026 map was not used for the 2026 election, Hidalgo's, Bell's, Brazos's and Collin's published maps predate the 2021 redistricting, Montgomery's may be subject to restrictions on redistribution, Denton's gives the precinct only beside its commissioners' details, and no published map was found for the rest. No other county's map has been read"
       }
     },
     {

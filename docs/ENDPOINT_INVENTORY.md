@@ -179,7 +179,7 @@ prose.
 | az | 0 | 17 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
-| tx | 0 | 17 |
+| tx | 0 | 18 |
 | fl | 0 | 16 |
 | oh | 0 | 12 |
 | wa | 0 | 15 |
@@ -448,7 +448,7 @@ measured until the next run describes it.
 
 #### nh — not measured
 
-#### tx — 6 of 17 layers fetch their shapes
+#### tx — 6 of 18 layers fetch their shapes
 
 | layer | whole set from | at the selected point from |
 |---|---|---|
@@ -461,6 +461,7 @@ measured until the next run describes it.
 
 - Drawn from this site's own files: `tx-court-of-appeals`, `tx-senate`, `us-house`, `tx-house`, `county`, `voting-precinct`, `city-ward`, `tribal-government`.
 - Point layers (locations, not shapes): `police-station`, `fire-station`, `post-office`.
+- **Not measured** — declared since the probe ran: `county-commissioner`.
 
 #### fl — not measured
 
@@ -539,7 +540,7 @@ measured until the next run describes it.
 | az | 37 | 18 | 0 |
 | nj | 17 | 11 | 0 |
 | nh | 19 | 12 | 0 |
-| tx | 22 | 21 | 0 |
+| tx | 23 | 22 | 0 |
 | fl | 35 | 21 | 0 |
 | oh | 18 | 15 | 0 |
 | wa | 26 | 18 | 0 |
@@ -564,7 +565,7 @@ measured until the next run describes it.
 | ak | 20 | 18 | 0 |
 | vt | 21 | 16 | 0 |
 | wy | 31 | 19 | 0 |
-| **total** | **1642** | **1722** | **12** |
+| **total** | **1643** | **1723** | **12** |
 
 **375 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and

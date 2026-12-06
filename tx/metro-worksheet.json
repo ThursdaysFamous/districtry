@@ -268,15 +268,33 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. The app draws no commissioner precincts, so the card never says which commissioner represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.",
+        "people": "tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. In the nine counties the County Commissioner Precinct layer draws, that layer names the commissioner for the point's precinct; elsewhere the card lists all four and does not say which one represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.",
         "applies": "Texas — statewide, all 254 counties."
+      }
+    },
+    {
+      "id": "county-commissioner",
+      "label": "County Commissioner Precinct",
+      "group": "political",
+      "area_rank": 6,
+      "rank_note": "36 commissioner precincts in the 9 counties whose own maps were read and pass the 2020 census check, pre-built from each county's own map: 700 km2 mean area, land and water (median 646, smallest 91.5, largest 1,607), measured 2026-12-06 on the drawn file, ranked just after County, which each precinct divides, so a precinct draws on top of its county",
+      "source": {
+        "answers": "The commissioner precinct covering the point in the nine Texas counties whose own precinct maps are drawn, and the commissioner its voters elect.",
+        "boundary": [
+          {
+            "label": "Each county's own map of its commissioner precincts, read 2026-12-06, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays; tx/scripts/build_tx_commissioner_precincts.py names each layer. None carries a licence beyond a disclaimer. The link is Harris County's.",
+            "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0"
+          }
+        ],
+        "people": "The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for eight of the nine and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-06: from Tarrant 0.03% to Travis 8.65%; 412 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend and Williamson counties fall just outside the maps' lines).",
+        "applies": "Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron and Hays counties. Galveston, Hidalgo, Bell, Brazos, Collin, Brazoria, Montgomery, Denton, El Paso, Lubbock, Webb, McLennan, Jefferson, Ellis and Nueces are not drawn: Galveston's 2026 map was not used for the 2026 election, Hidalgo's, Bell's, Brazos's and Collin's published maps predate the 2021 redistricting, Montgomery's may be subject to restrictions on redistribution, Denton's gives the precinct only beside its commissioners' details, and no published map was found for the rest. No other county's map has been read."
       }
     },
     {
       "id": "school-district-unified",
       "label": "School District",
       "group": "schools",
-      "area_rank": 6,
+      "area_rank": 7,
       "rank_note": "1,016 independent school districts, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The public school district covering the point.",
@@ -294,7 +312,7 @@
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "1,992 ZIP Code Tabulation Areas inside Texas (3,091 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -312,7 +330,7 @@
       "id": "county-subdivision",
       "label": "Census County Division",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "862 census county divisions, about 785 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The census county division containing the point, and its county.",
@@ -330,7 +348,7 @@
       "id": "school-district-elementary",
       "label": "School District (Elementary)",
       "group": "schools",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "one elementary school district, Vysehrad's, over 81.5 km2 of Lavaca County",
       "source": {
         "answers": "The elementary school district covering the point, where the Census records one.",
@@ -348,7 +366,7 @@
       "id": "school-district-secondary",
       "label": "School District (Secondary)",
       "group": "schools",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "one secondary school district, Hallettsville's grades 9 to 12, over the same 81.5 km2",
       "source": {
         "answers": "The secondary school district covering the point, where the Census records one.",
@@ -366,7 +384,7 @@
       "id": "voting-precinct",
       "label": "Voting Precinct",
       "group": "geography",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "9,614 precincts tiling the state, pre-built from the Texas Legislative Council's statewide precinct file for the 2026 primary election and drawn from a vector-tile archive built from it: 72.36 km2 mean area, land and water (median 4.34), measured 2026-12-03 on the drawn file, smaller on average than a census county division (about 785 km2 of land) and ranked just above City, Town or Village, so a city and its council districts draw on top",
       "source": {
         "answers": "The voting precinct containing the point, numbered as the Texas Legislative Council's file writes it, and its county: where a reader votes and how their ballots are reported.",
@@ -384,7 +402,7 @@
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "1,230 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city, town or village containing the point, or that the point is outside every one.",
@@ -402,7 +420,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "the council districts of 45 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.",
@@ -420,7 +438,7 @@
       "id": "tribal-government",
       "label": "Tribal Government",
       "group": "political",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "Tribal land — Texas has 6 pieces held by three nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines: the Alabama-Coushatta Reservation (18.521 km²) and the Alabama-Coushatta Off-Reservation Trust Land (18.307 km² in 8 parts), both in Polk County; the Kickapoo (TX) Reservation (1.557 km² in 2 parts) and Off-Reservation Trust Land (0.133 km²), both in Maverick County; and the Ysleta del Sur Pueblo (0.299 km² in 3 parts) and the Ysleta del Sur Off-Reservation Trust Land (12.760 km² in 17 parts), both in El Paso County. Ranked after municipalities and before the point layers, as Louisiana's and Mississippi's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.",
       "source": {
         "answers": "Whether this address is on tribal land, and which nation's government answers for it — Texas has 6 such areas, held by the Alabama-Coushatta Tribe of Texas, the Kickapoo Traditional Tribe of Texas and the Ysleta del Sur Pueblo.",
@@ -438,7 +456,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 15,
+      "area_rank": 16,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -456,7 +474,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 16,
+      "area_rank": 17,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -474,7 +492,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 17,
+      "area_rank": 18,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -530,9 +548,9 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 486,
-        "max_features": 486,
-        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Texas Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+        "min_features": 522,
+        "max_features": 522,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county commissioner precinct at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Texas Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
         "file": "metro-outline.json",
@@ -587,6 +605,12 @@
         "min_features": 267,
         "max_features": 267,
         "note": "The council districts of 45 cities (267 in all, Victoria's two super districts among them), pre-built by tx/scripts/build_tx_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
+      },
+      {
+        "file": "tx-commissioner-precincts.json",
+        "min_features": 36,
+        "max_features": 36,
+        "note": "The commissioner precincts of the 9 counties whose own maps were read and pass the 2020 census check (36 in all), pre-built by tx/scripts/build_tx_commissioner_precincts.py through scripts/city_ward_maps.py from each county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census), fetched only when a reader switches the layer on."
       },
       {
         "file": "tx-precincts.json",
@@ -649,7 +673,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-tx-shell-v7",
+    "cache_name": "districtry-tx-shell-v8",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

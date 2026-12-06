@@ -2165,9 +2165,15 @@ jobs:
       # County layer draws and the builder reads, four seats numbered 1 to 4
       # with four different names that pass the fleet's name test, and the
       # county's own page and a read date on each.
-      - name: TX county commissioners keep their shape, four per county read
+      # Then the commissioner precincts of the nine counties whose own maps
+      # are drawn, offline: the precincts against their build record, every
+      # county the commissioners file names drawn or named with a reason, and
+      # the card's wording.
+      - name: TX county commissioners keep their shape, four per county read, and the drawn commissioner precincts match their record
         if: ${{ !cancelled() }}
-        run: python3 tx/scripts/build_tx_county_commissioners.py --check
+        run: |
+          python3 tx/scripts/build_tx_county_commissioners.py --check
+          python3 tx/scripts/build_tx_commissioner_precincts.py --check
 
       # The County card's board in Pennsylvania, Florida and Arizona, and the
       # Borough card's mayor and assembly in Alaska, written down from each

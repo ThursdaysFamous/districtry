@@ -1,0 +1,166 @@
+{
+ "districts_per_geoid": {
+  "48029": 4,
+  "48061": 4,
+  "48113": 4,
+  "48157": 4,
+  "48201": 4,
+  "48209": 4,
+  "48439": 4,
+  "48453": 4,
+  "48491": 4
+ },
+ "fetched": "2026-12-06",
+ "fingerprint": {
+  "districts": 36,
+  "sha256": "324bd308c652f289edb55c8369b8091f15189ae1419b30ca12e2df44dd2f3d07"
+ },
+ "places_layer": "tx/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "a862e9ca9fda1811dc5707dea3b5d65a1b92fd80ee2c37626022356172c3d01e",
+ "sources": {
+  "48029": {
+   "city": "Bexar County",
+   "covers_place_pct": 100.0,
+   "field": "Comm",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "00251c3deb8e450434fbe686af8be0aac50246ae824777a9e47db3236a1c6964"
+   },
+   "item": null,
+   "layer": "https://maps.bexar.org/arcgis/rest/services/CommissionerPrecincts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48061": {
+   "city": "Cameron County",
+   "covers_place_pct": 91.1,
+   "field": "COMM_PCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "d86b4d3a8599b20640828ab1c8bcc8dd6c3d1f8242a777fa9f59b3a57263bfd2"
+   },
+   "item": "cba9d768c2d646d3acd4d9eb414e3c24",
+   "layer": "https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/CC_CommPcts_2022_/FeatureServer/0",
+   "layer_edited": "2024-10-30T15:31:13Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48113": {
+   "city": "Dallas County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "49f3694322fe10083f77bed8df7a9326c10e058548e3cb24e47c3e0caef802ad"
+   },
+   "item": "5dc2b5d5d0d447ef8e859e60346b5a71",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/DC_CCs_Adopted_2021_Rev1/FeatureServer/0",
+   "layer_edited": "2023-01-24T03:11:20Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48157": {
+   "city": "Fort Bend County",
+   "covers_place_pct": 99.9,
+   "field": "COMM_PRECI",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "14f62a46294aa78582c8eb2a7fcd904cf28664af7fd10cc7c5daceb8f56d2113"
+   },
+   "item": "f531215059ab471eb761eedfe7ca412e",
+   "layer": "https://services.arcgis.com/HfQs2ClqmipKpmFK/arcgis/rest/services/Commissioner_Precincts_2022/FeatureServer/0",
+   "layer_edited": "2025-08-13T16:50:00Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48201": {
+   "city": "Harris County",
+   "covers_place_pct": 100.0,
+   "field": "PCT_NO",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "56f6f353e6bc96dd57e042fff027d31b84398fc74d1994390c0cc720c087a8df"
+   },
+   "item": "a51b563da9ad479786a05f5c9f946e4c",
+   "layer": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": "2026-10-27T17:14:17Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48209": {
+   "city": "Hays County",
+   "covers_place_pct": 99.9,
+   "field": "CommPrcnt",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "873ab272661f12e6cbbfdcbc6a7dd8ac72ce74d71c9386600fd4ffbfac42fffd"
+   },
+   "item": "1ceb340a376f42d49e1352112843f9db",
+   "layer": "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/HaysCountyCommissionerPrecincts/FeatureServer/0",
+   "layer_edited": "2026-02-06T00:36:24Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48439": {
+   "city": "Tarrant County",
+   "covers_place_pct": 99.9,
+   "field": "District_N",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f4a25f884f54ba0b54acd2cf6ae8bd2e9d26f181fa4dd07727c93482d68ca290"
+   },
+   "item": null,
+   "layer": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/CommissionerPrecinct/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48453": {
+   "city": "Travis County",
+   "covers_place_pct": 99.8,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "31f2a4328cc98ef60b11b8075ba25f7e8e79098cae8a326c1af4f7437f478bac"
+   },
+   "item": "8fef8a0a70a04b1aa04308e593df6671",
+   "layer": "https://gis.traviscountytx.gov/server1/rest/services/Boundaries_and_Jurisdictions/Travis_County_Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48491": {
+   "city": "Williamson County",
+   "covers_place_pct": 99.9,
+   "field": "PCT_NUMBER",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f6f5f72937fff50310e8174b499298175ee14569424ef4daaaa7f2f98847e59c"
+   },
+   "item": "f6d981e2ff7b4e3f99c3b3b3cbfd5934",
+   "layer": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/county_administrative_boundaries_view/FeatureServer/0",
+   "layer_edited": "2026-08-03T18:36:49Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}
