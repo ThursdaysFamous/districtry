@@ -56,7 +56,7 @@ different thing from one it failed.
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 59 | all | 13 of 14 levels |
 | id | **EAM·** | 44 | 44/44 | 132 | 132 | all | 20 | all | 12 of 14 levels |
-| il | **EAM·** | 102 | 102/102 | 660 | 1,160 | all | 433 | all | 12 of 14 levels |
+| il | **EAM·** | 102 | 102/102 | 660 | 1,173 | all | 433 | all | 12 of 14 levels |
 | in | **EAM·** | 92 | 92/92 | 298 | 298 | all | 26 | all | 11 of 14 levels |
 | ks | **EAM·** | 105 | 105/105 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
 | ky | **EAM·** | 120 | 120/120 | 0 | 0 | by record | 23 | all | 12 of 14 levels |
