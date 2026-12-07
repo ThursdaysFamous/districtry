@@ -25,8 +25,10 @@ member pages), the TIGERweb fabric drawn from mirrored tile archives — **City,
 nearest-N layers from the USGS National Map (**Police Station**, **Fire & EMS Station**, **Post
 Office**), **Tribal Government** (`tribal-government`, the Census's tribal land, joined to the
 Bureau of Indian Affairs' list and to each nation's own council page), **City Council
-District** (`city-ward`, 108 districts in 24 of the 103 cities, each from a map the city or its
-county publishes, joined to the City card's roster) and **Voting Precinct** (`voting-precinct`, 3,653 precincts and
+District** (`city-ward`, 122 districts in 25 of the 103 cities, each from a map the city or its
+county publishes, joined to the City card's roster), **County Commission District**
+(`county-commissioner`, 46 districts in 8 of the 67 counties, each from the county's own map, joined
+to the County card's roster) and **Voting Precinct** (`voting-precinct`, 3,653 precincts and
 precinct parts in 15 of the 67 counties, from each county's own map).
 
 **COVERAGE IS ONE TIER, THE WHOLE STATE.** Every county is answered by every layer but Voting Precinct, which draws 15 of the 67, so
@@ -78,33 +80,44 @@ and TIGER holds 67 unified districts for Florida and nothing on its elementary o
 (measured 2026-11-11), so those two layers are not drawn. No school board member is named yet
 (gap `fl-school-board-members`).
 
-**THE COUNTY CARD NAMES EACH COUNTY'S GOVERNMENT SINCE 2026-11-28, FROM THE COUNTY'S OWN
-WEBSITE.** No state office lists them, so `fl/data/source/fl-county-commissioner-seats.json` writes
-each county's names down by hand from its own page, and `fl/scripts/build_fl_county_commissioners.py`
-re-reads every page and refuses to write unless every name is on it (the proof
-`scripts/city_councils.py` uses). The Florida Association of Counties' directory was used only to
-find the websites. A board has five or seven commissioners on staggered four-year terms (Florida
-Constitution, Article VIII, section 1(e)); half are elected every two years, and a term begins the
-second Tuesday after the general election (Florida Statutes 100.041) unless a charter sets a later
-date. Miami-Dade has 13 commissioners and an elected mayor, Volusia a seven-member County Council
-whose chair is elected countywide, and Duval is governed by Jacksonville's mayor and 19-member City
-Council; each card says so with a sentence proved on the county's own page. Orange is withheld until
-its page shows the board serving after the November 2026 winners take office (in 2024 they took
-office on 3 December), and Volusia's council is sworn in each January (`WATCH.md`). Brevard's and
-Seminole's own servers refuse this project's reader, so their names come from the county Supervisor
-of Elections' list of officials, and the card says so. Clay, Gadsden, Lake, Lee, Marion, Miami-Dade,
-Okeechobee, Sarasota and St. Lucie answer with HTTP 403 and Glades's robots.txt disallows every
-reader, so those ten were read once by hand in Adam's Chrome and are proved against the dated
-excerpts in `fl/data/source/commissioners/`; their cards say so. DeSoto, Holmes, Madison, Walton and
-Citrus print fewer names than seats, and the card says which seat is not listed. Baker (a "verify you
-are human" box), Dixie (a certificate for another address), Broward (districts without names) and
-Union (no names printed) name nobody, and their cards say why. No commission district is drawn, so
-the card cannot say which member represents the point. `build_county_pages.py` reads the file for
-the status report and writes no Florida county pages yet (`HELD_INSTANCES`). The county's other
-elected officers are still not named (gap `fl-county-officials`).
+**THE COUNTY CARD NAMES EACH COUNTY'S GOVERNMENT SINCE 2026-11-28, SEAT BY SEAT SINCE 2026-12-06,
+FROM THE COUNTY'S OWN WEBSITE.** No state office lists them, so `fl/data/source/fl-county-commissioner-seats.json`
+writes each county's seats down by hand from its own page (66 counties, 359 seats), and
+`fl/scripts/build_fl_county_commissioners.py` re-reads every page and refuses to write unless every
+name is on it (the proof `scripts/city_councils.py` uses). A seat says whether its district's own
+voters or the whole county elect it only where a page read says so, in a sentence kept in
+`fl/data/source/fl-county-commissioner-proofs.json` and proved on every build; elsewhere it says
+"unknown". The Florida Association of Counties' directory was used only to find the websites. A
+board has five or seven commissioners on staggered four-year terms (Florida Constitution, Article
+VIII, section 1(e)); half are elected every two years, and a term begins the second Tuesday after
+the general election (Florida Statutes 100.041) unless a charter sets a later date. Miami-Dade has
+13 commissioners and an elected mayor, and Volusia a seven-member County Council whose chair is
+elected countywide; each card says so with a sentence proved on the county's own page. Duval is
+consolidated with Jacksonville, so its County card reads Jacksonville's mayor and council from the
+City card's roster (`FL_CITY_COUNTIES` in `index.html`, `CITY_COUNTIES` in the builder) and they are
+written down once. Orange is withheld until its page shows the board sworn in on 8 December 2026,
+and Volusia's council is sworn in each January (`WATCH.md`). Brevard's and Seminole's own servers
+refuse this project's reader, so their names come from the county Supervisor of Elections' list of
+officials, and the card says so; Broward's answers 403 and Union's prints no names, so theirs come
+from their Supervisors of Elections too (Broward's names five of nine). Clay, Gadsden, Lake, Lee,
+Marion, Miami-Dade, Okeechobee, Sarasota and St. Lucie answer with HTTP 403 and Glades's robots.txt
+disallows every reader, so those ten were read once by hand in Adam's Chrome and are proved against
+the dated excerpts in `fl/data/source/commissioners/`; their cards say so. A seat whose page names
+nobody, or still prints a term ending in 2026, says so (DeSoto, Holmes, Madison, Walton, Levy,
+Taylor, Broward). Baker (a "verify you are human" box) and Dixie (a certificate for another address)
+name nobody, and their cards say why. **THE COUNTY COMMISSION DISTRICT LAYER** (`county-commissioner`)
+draws the districts whose own voters elect a seat, in the eight counties that publish a map this
+project may use: Brevard, Escambia, Hillsborough (Districts 1 to 4), Leon, Miami-Dade, Pinellas
+(Districts 4 to 7), Sarasota and Volusia, through `fl/scripts/build_fl_commission_districts.py` and
+`scripts/city_ward_maps.py`, each held to the 2020 census blocks (largest and smallest within 10% of
+the even share). Manatee's and Palm Beach's licences and six counties with no published map leave
+eight more undrawn (`UNDRAWN` in the commissioners builder); counties the whole electorate elects
+are not drawn. `build_county_pages.py` reads the file for the status report and writes no Florida
+county pages yet (`HELD_INSTANCES`). The county's other elected officers are still not named (gap
+`fl-county-officials`).
 
 **THE CITY CARD NAMES THE MAYOR AND COUNCIL OF THE 103 CITIES, TOWNS AND VILLAGES OF 25,000 PEOPLE OR
-MORE, AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF 24** (since 2026-11-29). No state
+MORE, AND THE CITY COUNCIL DISTRICT LAYER DRAWS THE DISTRICTS OF 25** (since 2026-11-29; Jacksonville since 2026-12-06). No state
 office lists any city's officials, so each city's own pages are written down in
 `fl/data/source/fl-city-council-seats.json` and proved against those pages on every build by
 `fl/scripts/build_fl_city_councils.py` through `scripts/city_councils.py`: 598 seats, shipped
@@ -120,9 +133,10 @@ their pages were read once by hand in Adam's Chrome and are kept as dated excerp
 from, and Estero's with the intermediate certificate its server leaves out pinned in
 `scripts/aia_bundle.py`. Three printed addresses (Aventura's mayor and Seat 6, Doral's Peter Espinosa)
 are left off because each mail link sends somewhere else. `fl/scripts/build_fl_city_wards.py`
-through `scripts/city_ward_maps.py` builds `fl-city-wards.json` (108 districts in 24 cities), each
+through `scripts/city_ward_maps.py` builds `fl-city-wards.json` (122 districts in 25 cities), each
 from the city's own map or its county's, checked against the Census outline of the city and the
-2020 blocks (the builder's docstring records each map's spread). Jacksonville, Tampa, Pensacola,
+2020 blocks (the builder's docstring records each map's spread). Jacksonville's 14 council
+districts are drawn from the city's own map and stand for Duval County too. Tampa, Pensacola,
 Tamarac, North Lauderdale, Winter Garden and Bonita Springs elect by district and publish no map
 this project can read, so they are not drawn (`UNDRAWN` in the council builder) and their cards say
 so. `watch-city-council-pages.yml` re-reads the pages weekly; `WATCH.md` carries the hand-read pages,
@@ -230,7 +244,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Florida (`florida`) — https://districtry.com/fl/
 - Geocoders: address Photon (Florida-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Florida-bounded, serial >=1s queue)
 - Ground truth: 30.43817,-84.28164 (Florida State Capitol, 400 South Monroe Street, Tallahassee, Leon County) → county Leon County; us-house 2; fl-senate 3; fl-house 9; fl-judicial-circuit 2nd Judicial Circuit; voting-precinct Precinct 5103. Negative point 27.00000,-85.50000 (Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
+- Layers: 16 registered (political 7, safety 2, schools 1, geography 6); `registerLayer(` floor 8. Debug namespace `window.FloridaExplorer`.
 - Scheduled workflows: `update-fl-congress-roster.yml` (Mon 20:47 UTC); `update-fl-legislature-roster.yml` (Wed 20:47 UTC); `fl-validate-sources.yml` (1st of month 22:53 UTC).
 - Source registry: `fl/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

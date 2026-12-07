@@ -10,6 +10,7 @@
   "1224300": 2,
   "1225175": 4,
   "1232000": 6,
+  "1235000": 14,
   "1236550": 6,
   "1239081": 4,
   "1239875": 5,
@@ -25,13 +26,13 @@
   "1263650": 4,
   "1264175": 3
  },
- "fetched": "2026-11-29",
+ "fetched": "2026-12-06",
  "fingerprint": {
-  "districts": 108,
-  "sha256": "bcb9d3ae719d2bcc8e87853603445f57a69e0e60b7ba72012507dad50eeb7dd0"
+  "districts": 122,
+  "sha256": "a22b2cddf5b22508b3a5a30c0f8d037bd0b3dad73069c9044c3fb09703ca1a51"
  },
  "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
- "shipped_sha256": "8a693a56e1d213058a71a8467770b24e68fd45689131bbd31bca38a924209172",
+ "shipped_sha256": "65b1dc869cd64474a2569d42c80a7b132c20211f992763e97dda879df11894e6",
  "sources": {
   "1207875": {
    "city": "Boynton Beach",
@@ -139,7 +140,7 @@
    },
    "item": "e6fb3487dfc34156800afa66378a28b7",
    "layer": "https://services1.arcgis.com/T37xMyv8DRNzouiI/arcgis/rest/services/Wards1/FeatureServer/0",
-   "layer_edited": "2026-11-28T08:02:13Z",
+   "layer_edited": "2026-12-05T08:01:59Z",
    "outside_place_pct": 0.2,
    "part_records_joined": 0,
    "records": 6,
@@ -191,6 +192,22 @@
    "outside_place_pct": 0.4,
    "part_records_joined": 0,
    "records": 6,
+   "where": "1=1"
+  },
+  "1235000": {
+   "city": "Jacksonville",
+   "covers_place_pct": 95.2,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 14,
+    "sha256": "127132895dac6375c5a3c9fc27f9aa26b2af2cd9ac30878cbb8326034b0a6c1c"
+   },
+   "item": null,
+   "layer": "https://maps.coj.net/coj/rest/services/PlanItGeoTrees/PlanItGeoTrees/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 2.0,
+   "part_records_joined": 0,
+   "records": 14,
    "where": "1=1"
   },
   "1236550": {
@@ -315,7 +332,7 @@
    },
    "item": "4840957fb5124a96804b7a9ccbd68cbf",
    "layer": "https://services5.arcgis.com/mMuoPCaIYD4wEgDl/arcgis/rest/services/OrlandoPoliticalCommDist/FeatureServer/0",
-   "layer_edited": "2026-11-22T03:37:23Z",
+   "layer_edited": "2026-12-06T03:36:58Z",
    "outside_place_pct": 0.9,
    "part_records_joined": 0,
    "records": 6,
@@ -331,7 +348,7 @@
    },
    "item": "057c69d9bfec4a0dbf9c878d4b69c96e",
    "layer": "https://services5.arcgis.com/tHety5Dlgpjia0CW/arcgis/rest/services/City_Commission_Zones/FeatureServer/0",
-   "layer_edited": "2026-11-20T14:17:56Z",
+   "layer_edited": "2026-11-30T20:21:53Z",
    "outside_place_pct": 2.5,
    "part_records_joined": 0,
    "records": 4,

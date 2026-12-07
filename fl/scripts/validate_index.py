@@ -95,14 +95,14 @@ MIN_REGISTER_LAYER = 8
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "fl-judicial-circuit", "us-house", "fl-senate", "county",
-    "school-district-unified", "fl-house", "zip-code", "county-subdivision",
-    "voting-precinct", "municipality", "city-ward", "tribal-government",
-    "police-station", "fire-station", "post-office",
+    "school-district-unified", "fl-house", "county-commissioner", "zip-code",
+    "county-subdivision", "voting-precinct", "municipality", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
-    "district-search.json": (296, 296),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Florida Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
+    "district-search.json": (356, 356),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county commission district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Florida Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Florida outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (67 counties).
     "state-counties.json": (67, 67),  # The 67 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (28, 28),  # The 28 U.S. House districts, TIGERweb layer 4 (CD119), the map the sitting members were elected from in 2024, drawn until 3 January 2027.
@@ -111,7 +111,8 @@ GEOMETRY_FILES = {
     "zip-index.json": (1007, 1007),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (11, 11),  # Florida's tribal land (scripts/build_tribal_areas.py) — seven reservations and four pieces of off-reservation trust land, held by three nations, one of them the Florida sliver of a trust land whose nation is seated in Alabama. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
     "fl-judicial-districts.json": (20, 20),  # The 20 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in fl/data/source/courts/fl-courts.txt.
-    "fl-city-wards.json": (108, 108),  # The council and commission districts of 24 cities (108 in all), pre-built by fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "fl-city-wards.json": (122, 122),  # The council and commission districts of 25 cities (122 in all), pre-built by fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "fl-commission-districts.json": (46, 46),  # The commission districts of the 8 counties whose districts elect their own commissioners and publish a map (46 in all), pre-built by fl/scripts/build_fl_commission_districts.py through scripts/city_ward_maps.py from each county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census), fetched only when a reader switches the layer on.
     "fl-precincts.json": (3653, 3653),  # The precincts of 15 Florida counties, pre-built by fl/scripts/build_fl_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 137 km2 in all, most of it Miami-Dade's map reaching over the Atlantic; one Leon precinct drawn inside another cut out of it; 635 overlaps inside a county resolved and 337 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 99.98% with zero overlaps; an exact 3,653 count; seven counties' cover floors lowered for water and, in Broward and Palm Beach, the Everglades, which their maps leave out of every precinct). 5.4 MB, 1.16 MB gzipped, fetched only when a reader switches the layer on.
 }
 
@@ -124,7 +125,7 @@ ROSTER_FILES = {
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "statewide-officials.json": 5,  # The officers Florida elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from fl/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "fl-district-judges.json": 20,  # The judges of each of the 20 court districts, keyed by district, 491 seats read 2026-11-27 from the state's own court website into fl/data/source/courts/fl-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
-    "fl-county-commissioners.json": 67,  # Each county's governing board, keyed by county GEOID: the commissioners of 62 counties (Miami-Dade's with its mayor, Volusia's County Council with its chair, and Duval's as Jacksonville's mayor and City Council), Orange's withheld until its December 2026 members show on its page, and why four counties name nobody, written down from each county's own website on 2026-11-28 (Brevard's and Seminole's from their supervisor of elections; ten pages read by hand) into fl/data/source/fl-county-commissioner-seats.json and built by fl/scripts/build_fl_county_commissioners.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "fl-county-commissioners.json": 66,  # Each county's governing board, seat by seat, keyed by county GEOID: 359 seats in 66 counties (Duval's government is Jacksonville's, named by fl-city-councils.json), written down from each county's own website on 2026-11-28 and 2026-12-06 (Brevard's, Broward's, Seminole's and Union's from their supervisor of elections; ten pages read by hand) into fl/data/source/fl-county-commissioner-seats.json and built by fl/scripts/build_fl_county_commissioners.py through scripts/city_councils.py, which re-reads every page and refuses to write unless every name is on it; its --check holds this file to the seats file and the drawn districts. No weekly job. Network-first: a corrected list must reach a returning visitor at once.
     "fl-city-councils.json": 103,  # The mayor and council or commission of each of Florida's 103 cities, towns and villages of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by fl/scripts/build_fl_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the eleven hand-read cities by fl/WATCH.md. Network-first: a new member must reach a returning visitor at once.
 }
 
@@ -737,10 +738,13 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
 
     TWO COMPARANDS. state-counties.json draws the 67 counties, and since
     2026-11-28 fl-county-commissioners.json carries a record for each one (its
-    board, or why it names nobody). The ring, the geometry and the roster must
-    name the same counties: the wash may not grey out a county whose card
-    answers, may not promise one the app cannot draw, and no county card may
-    find no record, the way Iowa, West Virginia, Ohio and Pennsylvania are held.
+    board, or why it names nobody), except, since 2026-12-06, Duval, whose
+    government is Jacksonville's and whose card reads Jacksonville's record in
+    fl-city-councils.json (FL_CITY_COUNTIES in index.html). The ring, the
+    geometry and the rosters must name the same counties: the wash may not grey
+    out a county whose card answers, may not promise one the app cannot draw,
+    and no county card may find no record, the way Iowa, West Virginia, Ohio
+    and Pennsylvania are held.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
@@ -792,6 +796,24 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
         return 0
     with open(roster_path, encoding="utf-8") as f:
         roster = {k[-3:] for k in json.load(f) if len(k) == 5 and k.startswith("12")}
+    # a county the City card's roster answers for, by its city's Census id
+    city_counties = {"031": "1235000"}
+    with open(os.path.join(app_dir, "fl-city-councils.json"), encoding="utf-8") as f:
+        cities = json.load(f)
+    for county, place in sorted(city_counties.items()):
+        if place not in cities:
+            fail("fl-city-councils.json has no record %s, which the County card reads for "
+                 "county %s" % (place, county))
+        if county in roster:
+            fail("county %s has a record in fl-county-commissioners.json and is read from "
+                 "fl-city-councils.json too" % county)
+        roster.add(county)
+    with open(os.path.join(os.path.dirname(os.path.dirname(app_dir)), "index.html"),
+              encoding="utf-8") as f:
+        html = f.read()
+    if 'var FL_CITY_COUNTIES = { "12031": "1235000" };' not in html:
+        fail("index.html's FL_CITY_COUNTIES no longer reads county 12031 from city 1235000, "
+             "which this check assumes")
     if roster != drawn:
         fail("fl-county-commissioners.json and state-counties.json name different "
              "counties: no record for %s, a record for no drawn county %s"

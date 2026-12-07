@@ -1,11 +1,19 @@
 #!/usr/bin/env python3
 """
 Build fl/data/app/fl-county-commissioners.json: who governs each of Florida's
-67 counties, written down by hand from each county's own website and proved
-against it on every build.
+67 counties, seat by seat, written down by hand from each county's own
+website and proved against it on every build.
 
-    python3 fl/scripts/build_fl_county_commissioners.py          # read every page, prove every name, write
-    python3 fl/scripts/build_fl_county_commissioners.py --check  # offline, writes nothing
+    python3 fl/scripts/build_fl_county_commissioners.py            # read every page, prove every name, write
+    python3 fl/scripts/build_fl_county_commissioners.py --check    # offline
+    python3 fl/scripts/build_fl_county_commissioners.py --watch    # is every name still on its page?
+
+The work is scripts/city_councils.py, the same module the City card's
+councils and Arizona's, Alaska's, Nevada's and Utah's county boards use, which
+says what the proof is and what it cannot prove. This file says which
+counties, how many seats each has, and why, and proves the sentences each
+county's card says about how its seats are elected (THE QUOTES, below). The
+seats are in fl/data/source/fl-county-commissioner-seats.json, kept by hand.
 
 WHO GOVERNS A FLORIDA COUNTY. Unless a county charter sets another form, a
 board of five or seven commissioners serving staggered four-year terms, one
@@ -20,71 +28,92 @@ charter county may set a later date by ordinance and referendum
 district's own voters instead of the whole county, with five district seats
 or five district seats and two at large.
 
-Three charter counties have a form of their own, and each card says so with a
-sentence proved on the county's own page (`proofs`):
-  Miami-Dade  13 commissioners from districts and an elected mayor
-  Volusia     a seven-member County Council: the county chair and one member
-              countywide, five from districts
-  Duval       consolidated with the City of Jacksonville: the mayor and the 19
-              members of the City Council, 14 from districts and 5 at large
-Orange County's mayor and its commissioners for districts 2, 4 and 6 were on
-the November 2026 ballot, and the county's own news page shows its newly
-elected commissioners taking office on 3 December in 2024, so its board is
-WITHHELD until its page is read after this year's new members take office
-(fl/WATCH.md). Volusia's council members elected in November take office in
-January (the 2025 swearing-in was reported on 9 January 2025); its card names
-the members serving now, and fl/WATCH.md re-reads it in January.
+HOW EACH SEAT IS ELECTED. Each seat says `by` only where a page read says so,
+in a sentence kept in fl/data/source/fl-county-commissioner-proofs.json and
+proved on that page on every build, and "unknown" elsewhere (read 2026-12-06):
+  * by district ("ward"): Bradford, Brevard (its Supervisor of Elections'
+    list: "Elected: From District 1"), Escambia, Franklin, Hamilton, Holmes,
+    Lafayette, Madison, Miami-Dade, Palm Beach and Sarasota; Districts 1 to 4
+    of Hillsborough (its charter page), 4 to 7 of Pinellas, 1 to 5 of Leon
+    (its Supervisor of Elections), Manatee and Volusia.
+  * by the whole county ("city"): Bay, DeSoto, Glades, Hernando, Highlands,
+    Lake, Lee, Levy, Marion, Okeechobee, Pasco, Santa Rosa, Sumter and
+    Wakulla; Hillsborough's Districts 5 to 7, Pinellas's 1 to 3, the two at
+    large in Leon and Manatee, Volusia's county chair and its member at large,
+    and Orange's mayor. A seat a residence district goes with, which the whole
+    county elects, carries the district only where no seat is elected by a
+    district's own voters (Pinellas's at-large districts and Hillsborough's
+    Districts 5 to 7 carry none, so the drawn districts are the ones that
+    elect).
+  * "unknown": every other seat, including the Miami-Dade mayor.
+A seat says which district it is only where the county's page prints the
+district beside the name; Citrus, Monroe and Okeechobee print none.
 
-WHERE THE NAMES COME FROM. Each county's own website, except Brevard and
-Seminole, whose own servers refuse this project's reader (a 403 and a
-robots.txt disallow), and whose names come from the county Supervisor of
-Elections' list of officials (`publisher: elections`); the card says so. The
-Florida Association of Counties' directory is an association's publication,
-used only to find each county's website, never as a source of a name. The
-seats file, fl/data/source/fl-county-commissioner-seats.json, holds each
-county's page and the names it prints, and this build re-reads every page and
-refuses to write unless every name is on it, with the proof
-scripts/city_councils.py uses (a name's words whole and in order in the page's
-text, both normalised alike). A page that lists a name surname first
-("Brown, Michael", Gadsden's directory) proves the name in that order too.
+WHERE THE NAMES COME FROM. Each county's own website, read on 2026-11-28 and
+re-read for seats on 2026-12-06, except Brevard and Seminole, whose own servers
+refuse this project's reader (a 403 and a robots.txt disallow), and whose
+names come from the county Supervisor of Elections' list of officials, and
+Broward and Union (below); the card says so. The Florida Association of Counties' directory is an
+association's publication, used only to find each county's website, never as
+a source of a name. Re-read on 2026-12-06: Gilchrist's page names Cody
+NesSmith for District 2 and Citrus's a fifth commissioner, Stacey
+Worthington.
 
-A PAGE THAT NAMES FEWER COMMISSIONERS THAN THE BOARD HAS SEATS (DeSoto,
-Holmes, Madison, Walton and Citrus) ships the names it does print, and the
-card carries the seats file's `missing` sentence saying which seat its page
-leaves out. Nothing is filled in from anywhere else.
+A SEAT NAMES NOBODY, with the reason on the card, where the county's page
+names no one for it (DeSoto's and Holmes's District 2, Madison's District 1,
+Walton's District 3), and where the page still prints the seat's term as
+ending in 2026, a seat on the November 2026 ballot, so the page does not show
+who holds it now (Levy's District 4 and Taylor's District 2). Orange County
+swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8
+on 8 December 2026 (its Oath of Office page), two of them in districts new
+this year, so its seats name nobody until its page shows that board
+(fl/WATCH.md).
+
+FOUR COUNTIES' OWN SITES NAME NOBODY THIS PROJECT CAN READ (measured
+2026-12-06), so each card says where its names come from or why it names none:
+  * Broward: www.broward.org/Commission answers this project's reader with HTTP
+    403, so the names come from the Supervisor of Elections' list of elected
+    officials (browardvotes.gov), which names five of the nine commissioners;
+    for Districts 2, 4, 6 and 8 it still gives the next election as November
+    2026, the election those seats were on, so those seats name nobody.
+  * Union: the county's home and contact pages print no commissioner's name,
+    so the names come from the Supervisor of Elections' page of county
+    commissioners (unionflvotes.com).
+  * Baker: the county's page asks every visitor to tick a "verify you are
+    human" box (stopped there), and the Supervisor of Elections' site
+    (votebakerfl.gov) lists no commissioners, so the card names nobody.
+  * Dixie: dixie.fl.gov presents a certificate for another address (stopped at
+    the warning), and the Supervisor of Elections' list of officials
+    (dixievotes.gov) still names statewide officers who left office in 2025,
+    so it is not taken as current and the card names nobody.
+Baker and Dixie are on the letters list.
 
 TEN PAGES WERE READ BY HAND IN ADAM'S CHROME (Adam, 2026-11-25: one-off reads
 of a public page that refuses automated readers): Clay, Gadsden, Lake, Lee,
 Marion, Miami-Dade (commission and mayor), Okeechobee, Sarasota and St. Lucie
 answer this project's reader with HTTP 403, and Glades's robots.txt disallows
-it. Each read is kept as a dated excerpt in fl/data/source/commissioners/, the
-build proves those names against the excerpt and does not fetch the page, and
-the card says the page was read by hand on that date. Never a weekly source.
+it. Each read is kept as a dated excerpt in fl/data/source/commissioners/,
+which the build proves the names and quotes against in place of the page, and
+the card says the page was read by hand. Never a weekly source.
 
-FOUR COUNTIES NAME NOBODY, each card saying why: Baker's page asks every
-visitor to tick a "verify you are human" box (stopped there); Dixie's site
-presents a certificate for another address (stopped at the browser's warning);
-Broward's commission page lists nine districts without names, and the district
-links did not open a page; Union's home and contact pages print no
-commissioner's name. All four are on the letters list.
+THE QUOTES. A county whose seats say who elects them, or whose card says
+something of its own about its government, proves a sentence of it on a page:
+the seats file cannot carry the quote, so the proofs file does, and this
+build reads each quoted page (or excerpt) and refuses to write unless every
+quote is on it, with the same proof as a name. --check holds the proofs file
+to the seats file offline and proves the quotes in the excerpts.
 
-WHAT IS NOT CARRIED. Contacts, roles, seats and terms: the card names the
-members and links the county's page. No commission district is drawn, so the
-card says it cannot tell which commissioner represents the point. The county's
-other elected officers are not named (gap fl-county-officials).
+WHAT IS NOT CARRIED. Contacts and board roles. The county's other elected
+officers are not named (gap fl-county-officials).
 
-A PAGE THAT CANNOT BE READ STOPS THE BUILD, and the file already shipped stays
-as it is (Adam, 2026-09-19: a refusal never unpublishes what we have).
-
-shortcut: no per-county carry-forward or --watch mode; add them when this gets
-a scheduled re-read (the monthly re-read is a row in fl/WATCH.md).
+THE DISTRICTS of the counties whose districts elect seats are drawn by
+fl/scripts/build_fl_commission_districts.py, held to these seats by
+`wards_file`; UNDRAWN names the counties whose districts elect seats and are
+not drawn, and why.
 """
 
-import argparse
-import html
 import json
 import os
-import re
 import sys
 import time
 
@@ -92,207 +121,121 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 INSTANCE = os.path.dirname(HERE)
 REPO = os.path.dirname(INSTANCE)
 sys.path.insert(0, os.path.join(REPO, "scripts"))
+
 import city_councils as cc  # noqa: E402
-import scraper_common as sc  # noqa: E402
 
-LABEL = "build-fl-county-commissioners"
-SEATS = os.path.join(INSTANCE, "data", "source", "fl-county-commissioner-seats.json")
-SOURCE_DIR = os.path.join(INSTANCE, "data", "source")
-COUNTIES = os.path.join(INSTANCE, "data", "app", "state-counties.json")
-OUT = os.path.join(INSTANCE, "data", "app", "fl-county-commissioners.json")
-HEADERS = dict(sc.UA_HEADERS_ROSTER_BOT)
+SOURCE = os.path.join(INSTANCE, "data", "source")
+PROOFS = os.path.join(SOURCE, "fl-county-commissioner-proofs.json")
 
-MIN_NAMED = 62  # measured 2026-11-28: 62 boards named, Orange withheld, 4 unnamed
-MAX_SEATS = 19  # Duval's City Council; every other board has 5, 7, 9 or 13
-ALT_RE = re.compile(r"""(?is)\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""")
-KEYS = {"page", "names", "as", "missing", "excerpt", "readBy", "why", "publisher",
-        "unnamed", "withheld", "body", "executive", "executiveTitle", "executivePage",
-        "executiveExcerpt", "how", "note", "proofs"}
-DEFAULT_BODY = "Board of County Commissioners"
+# Duval (12031) is consolidated with the City of Jacksonville, whose mayor and
+# City Council govern it: the City card's roster names them
+# (fl/scripts/build_fl_city_councils.py), the County card reads them from it
+# (fl/index.html), and the City Council District layer draws the council's
+# districts, so they are not written down twice.
+CITY_COUNTIES = {"12031": "1235000"}
+COUNTIES = {f["properties"]["GEOID"]: f["properties"]["NAME"] for f in json.load(
+    open(os.path.join(INSTANCE, "data", "app", "state-counties.json"), encoding="utf-8"))["features"]
+    if f["properties"]["GEOID"] not in CITY_COUNTIES}
 
+# Seats per board, the mayor or county chair included, as each county's page
+# gives them (Orange's from 8 December 2026): read the page, then change the
+# number deliberately.
+SEATS = {g: 5 for g in COUNTIES}
+SEATS.update({"12011": 9, "12057": 7, "12073": 7, "12081": 7, "12086": 14,
+              "12095": 9, "12099": 7, "12103": 7, "12127": 7})
 
-class Spec(object):
-    label = LABEL
+# Pages read once by hand in Adam's Chrome, each kept as a dated excerpt.
+EXCERPTS = {
+    "https://www.claycountygov.com/government/board-of-county-commissioners": "commissioners/clay-2026-11-28.txt",
+    "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners": "commissioners/gadsden-2026-11-28.txt",
+    "https://www.myglades.com/commissioners/index.php": "commissioners/glades-2026-11-28.txt",
+    "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners": "commissioners/lake-2026-11-28.txt",
+    "https://www.leefl.gov/bocc": "commissioners/lee-2026-11-28.txt",
+    "https://www.marionfl.org/my-commissioners": "commissioners/marion-2026-11-28.txt",
+    "https://www.miamidade.gov/global/government/commission/home.page": "commissioners/miami-dade-2026-11-28.txt",
+    "https://www.miamidade.gov/global/government/mayor/home.page": "commissioners/miami-dade-mayor-2026-11-28.txt",
+    "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners": "commissioners/okeechobee-2026-11-28.txt",
+    "https://www.scgov.net/government/county-commission-bcc": "commissioners/sarasota-2026-11-28.txt",
+    "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners": "commissioners/st-lucie-2026-11-28.txt",
+}
+
+# Counties whose districts' own voters elect seats and whose districts are
+# not drawn, each with the reason (measured 2026-12-06; the district builder's
+# docstring gives each measurement). Each is on the letters list.
+UNDRAWN = {
+    "12007": "no map of Bradford County's commission districts published by the county was found",
+    "12037": "no map of Franklin County's commission districts published by the county was found",
+    "12047": "no map of Hamilton County's commission districts published by the county was found",
+    "12059": "no map of Holmes County's commission districts published by the county was found",
+    "12067": "no map of Lafayette County's commission districts published by the county was found",
+    "12079": "no map of Madison County's commission districts published by the county was found",
+    "12081": "Manatee County's map may be passed on only with its whole metadata document",
+    "12099": "Palm Beach County's map is distributed only under a signed licence",
+}
+
+SPEC = cc.Spec(
+    tag="fl",
+    label="build_fl_county_commissioners",
+    user_agent="districtry/1.0 (+https://districtry.com/fl/)",
+    seats_file="fl-county-commissioner-seats.json",
+    out_file="fl-county-commissioners.json",
+    wards_file="fl-commission-districts.json",
+    seats=SEATS,
+    units=COUNTIES,
+    unknown_by=True,
+    excerpts=EXCERPTS,
+    undrawn=UNDRAWN,
+)
 
 
 def fail(msg):
-    sys.exit("%s: FAIL — %s" % (LABEL, msg))
+    sys.exit("%s: FAIL — %s" % (SPEC.label, msg))
 
 
-def load(path):
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def county_geoids():
-    out = {}
-    for f in load(COUNTIES)["features"]:
-        p = f["properties"]
-        out[p["BASENAME"]] = p["GEOID"]
-    if len(out) != 67:
-        fail("state-counties.json carries %d counties, not Florida's 67" % len(out))
-    return out
-
-
-def check_seats(seats, geoids):
-    counties = seats.get("counties") or {}
-    if set(counties) != set(geoids):
-        fail("the seats file's counties differ from state-counties.json: missing %s, extra %s"
-             % (sorted(set(geoids) - set(counties)), sorted(set(counties) - set(geoids))))
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", seats.get("read") or ""):
-        fail("the seats file carries no read date")
-    for name, rec in counties.items():
-        bad = set(rec) - KEYS
-        if bad:
-            fail("%s carries keys this build does not know: %s" % (name, sorted(bad)))
-        names = rec.get("names") or []
-        if rec.get("unnamed") or rec.get("withheld"):
-            if names or rec.get("executive"):
-                fail("%s both names people and says it names nobody" % name)
-            if rec.get("unnamed") and rec.get("withheld"):
-                fail("%s is both unnamed and withheld" % name)
-            continue
-        if not 4 <= len(names) <= MAX_SEATS or len(set(names)) != len(names):
-            fail("%s names %d commissioners" % (name, len(names)))
-        if len(names) not in (5, 6, 7, 9, 13, 19) and not rec.get("missing"):
-            fail("%s names %d commissioners and says no seat is missing" % (name, len(names)))
-        if not str(rec.get("page") or "").startswith(("https://", "http://")):
-            fail("%s carries no page" % name)
-        for spelt in (rec.get("as") or {}):
-            if spelt not in names:
-                fail("%s spells %r on its page and names no such person" % (name, spelt))
-        if rec.get("excerpt") and not (rec.get("readBy") == "hand" and rec.get("why")):
-            fail("%s is proved against an excerpt and says neither who read it nor why" % name)
-        if rec.get("publisher") not in (None, "elections"):
-            fail("%s names publisher %r" % (name, rec.get("publisher")))
-        if rec.get("publisher") and not rec.get("why"):
-            fail("%s's names come from another office and it does not say why" % name)
-        exe = [bool(rec.get(k)) for k in ("executive", "executiveTitle", "executivePage")]
-        if any(exe) and not all(exe):
-            fail("%s names an executive without a title and page, or the reverse" % name)
-        if (rec.get("how") or rec.get("body") or rec.get("executive")) and not rec.get("proofs"):
-            fail("%s describes a government of its own and proves no sentence of it" % name)
-
-
-def text_of(body):
-    raw = body.decode("utf-8", "replace")
-    alts = " ".join(html.unescape(a or b) for a, b in ALT_RE.findall(raw))
-    return cc.page_text(body) + "\n" + alts
-
-
-_PAGES = {}
-
-
-def page_text(page=None, excerpt=None, offline=False):
-    """The normalised text of a page (fetched once per build) or an excerpt."""
-    if excerpt:
-        with open(os.path.join(SOURCE_DIR, excerpt), encoding="utf-8") as fh:
-            return cc.norm(fh.read())
-    if offline:
-        return None
-    if page not in _PAGES:
-        time.sleep(cc.PACE_SECONDS)
-        _PAGES[page] = cc.norm(text_of(cc.get(Spec, page, HEADERS)[1]))
-    return _PAGES[page]
-
-
-def name_on(name, text):
-    """A name's words in order, or surname first ("Brown, Michael")."""
-    if cc.on_page(name, text):
-        return True
-    given, _, surname = name.rpartition(" ")
-    return bool(given) and cc.on_page("%s, %s" % (surname, given), text)
-
-
-def prove(seats, offline):
-    """Every name and quote on its page; offline, only the hand-read excerpts."""
-    missing, unread = [], []
-
-    def check(county, items, page=None, excerpt=None):
-        if offline and not excerpt:
-            return
-        try:
-            text = page_text(page, excerpt, offline)
-        except (OSError, SystemExit, RuntimeError, ValueError) as e:
-            unread.append("%s (%s)" % (county, str(e).splitlines()[0][:120]))
-            return
-        for kind, value in items:
-            ok = name_on(value, text) if kind == "name" else cc.on_page(value, text)
-            if not ok:
-                missing.append("%s: %s %r" % (county, kind, value))
-
-    for county, rec in sorted(seats["counties"].items()):
-        alias = rec.get("as") or {}
-        if rec.get("names"):
-            check(county, [("name", alias.get(n, n)) for n in rec["names"]],
-                  rec["page"], rec.get("excerpt"))
-        if rec.get("executive"):
-            check(county, [("name", rec["executive"])], rec["executivePage"],
-                  rec.get("executiveExcerpt"))
-        for p in rec.get("proofs") or []:
-            check(county, [("quote", p["quote"])], p.get("page"), p.get("excerpt"))
-    if missing or unread:
-        fail("%d name(s) or sentence(s) are not on the page their county cites: %s. "
-             "%d page(s) could not be read: %s"
-             % (len(missing), "; ".join(missing) or "none", len(unread),
-                "; ".join(unread) or "none"))
-
-
-def build(seats, geoids):
-    out = {}
-    for county, rec in sorted(seats["counties"].items()):
-        entry = {"county": county + " County", "read": seats["read"],
-                 "body": rec.get("body") or DEFAULT_BODY, "members": list(rec.get("names") or [])}
-        if rec.get("page"):
-            entry["sourceUrl"] = rec["page"]
-        for key in ("unnamed", "withheld", "missing", "how", "note", "publisher"):
-            if rec.get(key):
-                entry[key] = rec[key]
-        if rec.get("executive"):
-            entry.update(executive=rec["executive"], executiveTitle=rec["executiveTitle"],
-                         executiveUrl=rec["executivePage"])
-        if rec.get("readBy") == "hand":
-            entry["readByHand"] = True
-        out[geoids[county]] = entry
-    named = sum(1 for e in out.values() if e["members"])
-    if named < MIN_NAMED:
-        fail("only %d counties name their commissioners, below the floor of %d"
-             % (named, MIN_NAMED))
-    return out
-
-
-def dump(obj):
-    return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--check", action="store_true",
-                    help="offline: the shipped file is what the seats file builds, and "
-                         "every hand-read name is in its excerpt")
-    ap.add_argument("--watch", action="store_true",
-                    help="re-read every page and write nothing; a name gone or a page "
-                         "not read prints FAIL (the weekly watch-city-council-pages job)")
-    args = ap.parse_args()
-    geoids = county_geoids()
-    seats = load(SEATS)
-    check_seats(seats, geoids)
-    prove(seats, offline=args.check)
-    if args.watch:
-        print("%s --watch: OK — every name is on the page its county cites" % LABEL)
-        return
-    want = dump(build(seats, geoids))
-    if args.check:
-        have = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-        if have != want:
-            fail("%s is not what the seats file builds; run this script without --check"
-                 % os.path.relpath(OUT, REPO))
-        print("%s: OK — 67 counties, every hand-read name in its excerpt" % LABEL)
-        return
-    with open(OUT, "w", encoding="utf-8") as fh:
-        fh.write(want)
-    print("%s: wrote %s" % (LABEL, os.path.relpath(OUT, REPO)))
+def check_proofs(offline):
+    """Every county whose seats say who elects them, or whose card has a
+    government of its own, proves a sentence on a page; every quote is on its
+    page (offline, only those in an excerpt)."""
+    with open(SPEC.seats_path, encoding="utf-8") as fh:
+        cities = json.load(fh)["cities"]
+    with open(PROOFS, encoding="utf-8") as fh:
+        proofs = json.load(fh)["counties"]
+    problems = []
+    for geoid in sorted(set(proofs) - set(cities)):
+        problems.append("the proofs file names %s, which is no county" % geoid)
+    for geoid, c in sorted(cities.items()):
+        known = any(s.get("by") in ("ward", "city") for s in c.get("seats") or [])
+        if (known or c.get("body") != "Board of County Commissioners") and not proofs.get(geoid):
+            problems.append("%s says who elects its seats or has a government of its own and "
+                            "proves no sentence of it" % c["name"])
+    texts, missing, unread = {}, [], []
+    for geoid, items in sorted(proofs.items()):
+        for p in items:
+            if bool(p.get("page")) == bool(p.get("excerpt")) or not p.get("quote"):
+                problems.append("%s: a proof needs a page or an excerpt, and a quote" % geoid)
+                continue
+            key = p.get("excerpt") or p["page"]
+            if key not in texts:
+                if p.get("excerpt"):
+                    with open(os.path.join(SOURCE, p["excerpt"]), encoding="utf-8") as fh:
+                        texts[key] = cc.norm(fh.read())
+                elif offline:
+                    continue
+                else:
+                    try:
+                        time.sleep(cc.PACE_SECONDS)
+                        body = cc.get(SPEC, p["page"], {"User-Agent": SPEC.user_agent})[1]
+                        texts[key] = cc.norm(cc.page_text(body))
+                    except (OSError, SystemExit, RuntimeError, ValueError) as e:
+                        unread.append("%s (%s)" % (p["page"], str(e).splitlines()[0][:120]))
+                        texts[key] = None
+            if texts.get(key) is not None and not cc.on_page(p["quote"], texts[key]):
+                missing.append("%s: %r" % (cities.get(geoid, {}).get("name", geoid), p["quote"]))
+    if problems or missing or unread:
+        fail("; ".join(problems + ["not on its page: " + m for m in missing] +
+                       ["could not be read: " + u for u in unread]))
 
 
 if __name__ == "__main__":
-    main()
+    check_proofs(offline="--check" in sys.argv)
+    cc.main(SPEC, __doc__)

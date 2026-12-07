@@ -4709,20 +4709,20 @@ function initFloridaExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "fl-judicial-circuit": "flj", "us-house": "us", "fl-senate": "fls",
-    "county": "co", "school-district-unified": "su", "fl-house": "flh", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "county": "co", "school-district-unified": "su", "fl-house": "flh",
+    "county-commissioner": "cm", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["fl-senate"],
     "state-house": ["fl-house"], "trial-court-district": ["fl-judicial-circuit"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"], "tribal-government": ["tribal-government"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
@@ -4748,7 +4748,7 @@ function initFloridaExplorer() {
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "fl-senate-districts.json", "fl-house-districts.json",
     "zip-index.json", "tribal-areas.json", "fl-judicial-districts.json", "fl-city-wards.json",
-    "fl-precincts.json" ];
+    "fl-commission-districts.json", "fl-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12128,11 +12128,12 @@ function initFloridaExplorer() {
     "county",            // 67 counties, pre-built from TIGERweb; the instance's offline anchor layer, larger on average than a House district
     "school-district-unified", // 67 school districts, one for each county and the same ground, drawn from a tile archive mirrored from TIGERweb
     "fl-house",          // 120 House districts — about three in each Senate district, though no rule nests them, and smaller on average than a county
+    "county-commissioner", // 46 commission districts in the 8 counties whose districts elect their own commissioners and publish a map, pre-built from each county's own map: 467 km2 mean area (median 277, smallest 33.8, largest 2,429), measured 2026-12-06 on the drawn file, ranked after the Florida House districts, which are larger on average
     "zip-code",          // 1,013 ZIP Code Tabulation Areas inside Florida (1,102 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 316 census county divisions, about 440 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "voting-precinct",   // 3,653 precincts and precinct parts in 15 of the 67 counties, pre-built from each county's own precinct layer — 10.4 km2 mean area (median 2.09), measured 2026-11-29 on the drawn file, and ranked above City, so a city and its council districts draw on top
     "municipality",      // 411 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb
-    "city-ward",         // the council and commission districts of 24 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city
+    "city-ward",         // the council and commission districts of 25 cities, ranked just after City, Town or Village, which they divide, so a district draws on top of its city
     "tribal-government", // Tribal land — Florida has 11 pieces held by three nations, MEASURED by scripts/build_tribal_areas.py on 2026-11-12, with the counties measured against this app's own county outlines: the Miccosukee Reservation (310.165 km² in 6 parts, all but 3.0 km² of it in Broward County and the rest in Miami-Dade) and the Miccosukee Off-Reservation Trust Land (20.341 km² in 3 parts, in Hendry, Highlands and Miami-Dade counties); the Seminole Tribe of Florida's Big Cypress Reservation (213.677 km², 174.9 km² of it in Hendry County and the rest in Broward), Brighton Reservation (148.241 km², Glades County), Immokalee Reservation (2.492 km², Collier County), Hollywood Reservation (2.049 km², Broward County), Fort Pierce Reservation (0.245 km², St. Lucie County), Tampa Reservation (0.182 km², Hillsborough County), Coconut Creek Trust Land (0.026 km²) and Seminole (FL) Trust Land (0.004 km²), the last two in Broward County; and the 0.007 km² of the Poarch Creek Off-Reservation Trust Land that lies in Florida, in Escambia County, about 1% of that trust land, whose nation is seated in Alabama. Ranked after municipalities and before the point layers, as Louisiana's and Mississippi's are, so they are drawn above the larger areas around them. Drawn although no district is drawn on this land, by Adam's ruling of 2026-09-30: a government answers for that ground, so a reader who clicks it should be told which one.
     "police-station",    // nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers
     "fire-station",      // nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers
@@ -17646,100 +17647,44 @@ function initFloridaExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down. 67 features: Florida's 67 counties.
    *
-   * THE CARD NAMES THE COUNTY'S GOVERNING BOARD, FROM ITS OWN WEBSITE.
-   * Unless a charter sets another form, five or seven commissioners serving
-   * staggered four-year terms, one living in each district (Florida
-   * Constitution, Article VIII, section 1(e)); the odd-numbered districts are
-   * elected in presidential years and the even-numbered in the other even
-   * years, taking office on the second Tuesday after the election (Florida
-   * Statutes, section 100.041). Miami-Dade (13 commissioners and a mayor),
-   * Volusia (a County Council led by an elected county chair) and Duval
-   * (consolidated with Jacksonville: its mayor and City Council) say so in
-   * their own sentence, proved on the county's page. The names were written
-   * down from each county's own website (Brevard's and Seminole's from their
-   * supervisor of elections, whose sites answer this project's reader), and
-   * every build proves them against it (fl/scripts/
-   * build_fl_county_commissioners.py; data/app/fl-county-commissioners.json,
-   * keyed by county GEOID). Ten pages were read by hand and the card says so.
-   * A page that names fewer members than the board has says which seat it
-   * leaves out. Orange's board is withheld until its page shows the members
-   * who take office in December 2026, and Baker, Broward, Dixie and Union name
-   * nobody, each card saying why. No commission district is drawn, so the card
-   * says it cannot tell which commissioner represents the point. The county's
-   * other elected officers are not named (gap fl-county-officials).
+   * THE CARD NAMES EACH COUNTY'S GOVERNING BOARD, seat by seat, from
+   * data/app/fl-county-commissioners.json (fl/scripts/
+   * build_fl_county_commissioners.py: each county's own website, or its
+   * supervisor of elections' where the county's own refuses this project's
+   * reader or prints no names, every name proved against its page on every
+   * build), through the shared council card (cityCouncils). Each seat says
+   * which district's voters elect it only where a page read says so, in a
+   * sentence the build proves on that page: Florida law lets a county elect
+   * its commissioners by the whole county or by each district's own voters
+   * (Florida Statutes, section 124.011). Ten pages were read by hand and the
+   * card says so. A seat a page names nobody for says why, and Baker and Dixie
+   * name nobody, each card saying why. Orange's seats name nobody until its
+   * page shows the board sworn in on 8 December 2026 (fl/WATCH.md). Duval is
+   * consolidated with Jacksonville, so its card is the mayor and City Council
+   * from the City card's roster (flCouncils, below), not written down twice.
+   * The county's other elected officers are not named (gap
+   * fl-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
   });
-  var loadCountyCommissioners = makeCached(function () {
-    return fetchJSONWithRetry("data/app/fl-county-commissioners.json", {}, 2);
+  var flCommissioners = cityCouncils({
+    file: "data/app/fl-county-commissioners.json",
+    memberWord: "commissioner",
+    place: "county",
+    // a seat its county's page names no district for, and Volusia's chair,
+    // show the label alone
+    titleSeat: /^(Commissioner|County Chair)$/
   });
-  var FL_MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-    "August", "September", "October", "November", "December"];
-  function flDate(iso) {
-    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
-    if (!m) return null;
-    return Number(m[3]) + " " + FL_MONTHS[Number(m[2]) - 1] + " " + m[1];
-  }
-  var FL_OTHER_OFFICERS = "The county also elects officers such as a sheriff, a clerk " +
-    "of the circuit court, a property appraiser, a tax collector and a supervisor of " +
-    "elections. They are not named here yet.";
-  var FL_BOARD_LAW = "Unless a county charter sets another form, five or seven " +
-    "commissioners govern a Florida county, serving staggered four-year terms, with " +
-    "one living in each district (Florida Constitution, Article VIII, section 1(e)). " +
-    "Commissioners for odd-numbered districts are elected in presidential election " +
-    "years and those for even-numbered districts in the other even years; a term " +
-    "begins on the second Tuesday after the election, 17 November in 2026, unless a " +
-    "charter county has set a later date (Florida Statutes, section 100.041). " +
-    "Depending on the county, either the whole county or only a district's own " +
-    "voters elect its commissioner (section 124.011).";
-  function flCountyGovernment(wrap, rec, failed) {
-    if (!rec) {
-      wrap.appendChild(renderFieldStack([{
-        label: "County government",
-        value: failed
-          ? "The list of county governments did not load, so no names are shown."
-          : "No county government is listed for this county."
-      }]));
-      return;
-    }
-    var body = String(rec.body);
-    var names = rec.members || [];
-    if (!names.length) {
-      wrap.appendChild(renderFieldStack([
-        { label: body, value: rec.withheld ? String(rec.withheld)
-          : "Not named here. " + String(rec.unnamed || "") },
-        { label: "Other county officers", value: FL_OTHER_OFFICERS }
-      ]));
-      return;
-    }
-    if (rec.executive) {
-      wrap.appendChild(renderSectionLabel(String(rec.executiveTitle)));
-      wrap.appendChild(renderPersonRows([{ name: String(rec.executive) }]));
-    }
-    wrap.appendChild(renderSectionLabel(body));
-    wrap.appendChild(renderPersonRows(names.map(function (n) {
-      return { name: String(n) };
-    })));
-    var read = flDate(rec.read);
-    var fields = [];
-    if (rec.note) fields.push({ label: "County government", value: String(rec.note) });
-    fields.push({ label: rec.how ? "How it is chosen" : "How they are chosen",
-      value: rec.how ? String(rec.how) : FL_BOARD_LAW });
-    if (rec.missing) fields.push({ label: "Not listed", value: String(rec.missing) });
-    fields.push({ label: "Your district's member",
-      value: "Not shown: this map does not draw the county's commission districts " +
-        "yet, so it cannot say which member represents this point. The county's " +
-        "own website can (link below)." });
-    fields.push({ label: "Where these names come from",
-      value: (rec.publisher === "elections"
-        ? "The county supervisor of elections' list of county officials"
-        : "The county's own website") +
-        (read ? ", read " + (rec.readByHand ? "by hand in a browser on " : "on ") + read : "") +
-        "." });
-    fields.push({ label: "Other county officers", value: FL_OTHER_OFFICERS });
-    wrap.appendChild(renderFieldStack(fields));
-  }
+  // Miami-Dade, Duval (Jacksonville), Orange and Volusia elect on their
+  // charters' own calendars, which this card does not state
+  var FL_OWN_CALENDAR = { "12086": true, "12031": true, "12095": true, "12127": true };
+  // A county consolidated with a city whose mayor and council the City card's
+  // roster names (flCouncils, below), by GEOID: the city's Census id.
+  var FL_CITY_COUNTIES = { "12031": "1235000" };
+  var FL_COUNTY_NOTES = {
+    "12031": "Duval County's government is consolidated with the City of Jacksonville's, so the city's mayor and City Council govern the county."
+  };
 
   registerLayer({
     id: "county",
@@ -17762,26 +17707,15 @@ function initFloridaExplorer() {
         var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
-        // the board list is same-origin; its failure shows in the card
-        // section only, never as a failed County card
-        return loadCountyCommissioners().then(function (r) {
-          result.government = (r && r[String(result.geoid)]) || null;
-          return result;
-        }, function () {
-          result.governmentFailed = true;
-          return result;
-        });
+        // the roster is same-origin; its failure shows in the card section
+        // only, never as a failed County card
+        var city = FL_CITY_COUNTIES[String(result.geoid)];
+        result.roster = city ? flCouncils : flCommissioners;
+        return result.roster.join(result, city || result.geoid);
       });
-    },
-    primaryLink: function (result) {
-      var rec = result && result.government;
-      if (!rec || !rec.sourceUrl) return null;
-      var label = rec.publisher === "elections" ? "Supervisor of Elections' list of officials"
-        : rec.body === "Board of County Commissioners" ? String(rec.county) + " commissioners"
-        : String(rec.body);
-      return { label: label, url: String(rec.sourceUrl) };
     },
     render: function (result) {
       var wrap = cardEl("div", "card-flush");
@@ -17789,9 +17723,99 @@ function initFloridaExplorer() {
         title: result.name != null ? String(result.name) : "Unknown county",
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
-      flCountyGovernment(wrap, result.government, result.governmentFailed);
+      var geoid = result.geoid != null ? String(result.geoid) : "";
+      if (FL_COUNTY_NOTES.hasOwnProperty(geoid)) {
+        wrap.appendChild(renderFieldStack([{ label: "County government", value: FL_COUNTY_NOTES[geoid] }]));
+      }
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County government",
+          value: result.rosterFailed
+            ? "The list of county governments did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
+      }
+      // "Leon County Board of County Commissioners", "Volusia County Council",
+      // and for Duval "Jacksonville City Council"
+      wrap.appendChild(renderSectionLabel(String(council.name) + " " +
+        String(council.body).replace(/^County /, "")));
+      result.roster.addTo(wrap, council);
+      var rows = [];
+      if (!FL_OWN_CALENDAR[geoid]) {
+        rows.push({
+          label: "When they are elected",
+          value: "Commissioners for odd-numbered districts are elected in presidential " +
+            "election years and those for even-numbered districts in the other even years; " +
+            "a term begins on the second Tuesday after the election, 17 November in 2026, " +
+            "unless a charter county has set a later date (Florida Statutes, section 100.041)."
+        });
+      }
+      rows.push({
+        label: "Other county officers",
+        value: "The county also elects officers such as a sheriff, a clerk of the circuit " +
+          "court, a property appraiser, a tax collector and a supervisor of elections. " +
+          "They are not named here yet."
+      });
+      wrap.appendChild(renderFieldStack(rows));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? result.roster.link(result.council) : null;
     }
+  });
+
+  /* ---------- 1b. County Commission District ----------
+   * The districts whose own voters elect a county's commissioners, in the
+   * counties that publish a map of them: Brevard, Escambia, Hillsborough
+   * (Districts 1 to 4), Leon, Miami-Dade, Pinellas (Districts 4 to 7),
+   * Sarasota and Volusia. Duval's governing body is Jacksonville's City
+   * Council, whose districts the City Council District layer draws. Pre-built by fl/scripts/build_fl_commission_districts.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its county and to the 2020 census (its districts hold nearly equal
+   * numbers of people, as a current map does), so a click is answered in the
+   * browser and no point is sent anywhere. A county whose whole electorate
+   * elects every commissioner is not drawn, and the counties whose districts
+   * elect but whose map is not drawn are named, with the reason, by the
+   * builder.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/fl-county-commissioners.json, the same loader): the
+   * commissioner the district's voters elect and whose map the line is drawn
+   * from. The layer hides in every other county (coverage), the same test as
+   * Arizona's, Utah's, Nevada's, Colorado's and Alabama's.
+   * ---------- */
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), flCommissioners.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Commission District",
+    councils: flCommissioners,
+    file: "data/app/fl-commission-districts.json",
+    coverage: inDrawnCommissionCounty,
+    cardName: "County card",
+    clerk: "the county's supervisor of elections",
+    // Inside a drawn county the districts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No commission district is drawn at this point. The County card " +
+      "names the county's commissioners.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
   });
 
   /* ---------- 2. U.S. House — boundary + roster join ----------
@@ -17939,8 +17963,8 @@ function initFloridaExplorer() {
    * (fl/scripts/build_fl_city_councils.py through scripts/city_councils.py;
    * data/app/fl-city-councils.json, a roster, so network-first). Every seat
    * says whether its district's own voters or the whole city elect it; the
-   * builder says what shows it for each city. 24 cities' districts are drawn
-   * on the City Council District layer (5b below); seven more elect by
+   * builder says what shows it for each city. 25 cities' districts are drawn
+   * on the City Council District layer (5b below); six more elect by
    * district with no map this app can read, and their cards say so.
    *
    * Florida's other municipalities name nobody: the card names no one rather
@@ -18051,11 +18075,12 @@ function initFloridaExplorer() {
   });
 
   /* ---------- 5b. City Council District ----------
-   * The council and commission districts of 24 of Florida's cities of 25,000
+   * The council and commission districts of 25 of Florida's cities of 25,000
    * or more, each read from a map the city or its county publishes, because
-   * no state office publishes one. Jacksonville, Tampa, Pensacola, Tamarac,
-   * North Lauderdale, Winter Garden and Bonita Springs elect by district too
-   * and publish no map this app can read; cities that tie a seat to a
+   * no state office publishes one. Jacksonville's covers all of Duval County,
+   * with which it is consolidated. Tampa, Pensacola, Tamarac, North
+   * Lauderdale, Winter Garden and Bonita Springs elect by district too and
+   * publish no map this app can read; cities that tie a seat to a
    * district and elect it citywide are not drawn. Pre-built by
    * fl/scripts/build_fl_city_wards.py through scripts/city_ward_maps.py,
    * which holds each map to the Census outline of its city, so a click is
@@ -18077,7 +18102,7 @@ function initFloridaExplorer() {
     file: "data/app/fl-city-wards.json",
     coverage: inFlorida,
     emptyNote: "This point is not in a council district this map draws. It draws the " +
-      "districts of 24 Florida cities whose districts elect their own members. The City " +
+      "districts of 25 Florida cities whose districts elect their own members. The City " +
       "card names the mayor and council of all 103 Florida cities, towns and villages of " +
       "25,000 people or more. Ground a city has added since its map was drawn can be in " +
       "no district here.",
@@ -20982,6 +21007,10 @@ function initFloridaExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "fl-senate", "fl-house", "fl-judicial-circuit",
+    // the county commission district follows the legislature and the courts,
+    // as Arizona's supervisor districts and Utah's, Nevada's, Colorado's and
+    // Alabama's commission districts do
+    "county-commissioner",
     "school-district-unified",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "tribal-government",
@@ -21511,11 +21540,12 @@ function initFloridaExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
-    "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#9550B2": "#DF9BFE", "#A3341F": "#FE8269",
-    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294",
+    "#9550B2": "#DF9BFE", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
+    "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

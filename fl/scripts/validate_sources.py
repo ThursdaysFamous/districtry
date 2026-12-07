@@ -284,13 +284,32 @@ PROVENANCE = [
         "app_file": "fl-city-wards.json",
         "source_url": "https://gis.fortlauderdale.gov/server/rest/services/CityCommissionDistricts/FeatureServer/0",
         "note": (
-            "The council and commission districts of 24 cities, each from the "
+            "The council and commission districts of 25 cities, each from the "
             "city's or its county's own map (fl/scripts/build_fl_city_wards.py "
             "names each layer; the link is Fort Lauderdale's), pre-built through "
             "scripts/city_ward_maps.py, which takes the cities to draw from "
             "fl/data/source/fl-city-council-seats.json; the quarterly --watch "
             "row in fl/WATCH.md compares each city's map with the fingerprint "
             "recorded when the shipped file was built."
+        ),
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "fl-commission-districts.json",
+        "source_url": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_CommissionDistrict/MapServer/2",
+        "note": (
+            "The commission districts of the 8 counties whose districts elect "
+            "their own commissioners and publish a map, each from the county's "
+            "own map (fl/scripts/build_fl_commission_districts.py names each "
+            "layer; the link is Miami-Dade's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the counties to draw from "
+            "fl/data/source/fl-county-commissioner-seats.json and stops a county "
+            "whose 2020 census populations differ by more than 10% across its "
+            "districts; the quarterly --watch row in fl/WATCH.md compares each "
+            "map with the fingerprint recorded when the shipped file was built. "
+            "The names on the cards come from fl-county-commissioners.json, and "
+            "fl/scripts/build_fl_county_commissioners.py is what notices one of "
+            "those changing."
         ),
     },
 ]

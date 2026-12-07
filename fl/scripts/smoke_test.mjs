@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "fl-senate", "fl-house", "fl-judicial-cir
 const EXPECT_DISTRICT = { "county": "Leon County", "us-house": "2", "fl-senate": "3", "fl-house": "9", "fl-judicial-circuit": "2nd Judicial Circuit", "voting-precinct": "Precinct 5103" };
 const NEGATIVE_POINT = "27.00000,-85.50000"; // Open water in the Gulf, about 200 km west of Sarasota — outside Florida and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state and its ZCTA layer in no ZIP code (controls: the State Capitol returns Florida and ZIP code 32399, and a point in Havana returns no state), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS FAR OUT TO SEA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Florida";
-const EXPECT_LAYERS = 15;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "FloridaExplorer";
@@ -1102,51 +1102,146 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES THE COUNTY'S BOARD FROM THE SHIPPED FILE.
-  //    At the Capitol (Leon County) the card must name every commissioner,
-  //    the constitution and statute that say how they are chosen, and that
-  //    the commission districts are not drawn. At Jacksonville's City Hall it
-  //    must say Duval's government is consolidated with the city's and name the
-  //    mayor and all 19 council members, never the default board. In Lee
-  //    County, read by hand, it must say so; in Baker County it must name
-  //    nobody and say why; in Orange it must withhold the board. Which county
-  //    holds each point, and who governs it, are read from the shipped files,
-  //    so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S BOARD SEAT BY SEAT FROM THE
+  //    SHIPPED FILE (fl-county-commissioners.json, through the shared council
+  //    card since 2026-12-06). Every name is read from the shipped roster for
+  //    the county the shipped county file puts the point in, so the fixture
+  //    moves with a rebuild.
+  //      - At the Capitol (Leon): every commissioner, each district seat's
+  //        voters, the election calendar, and that the County Commission
+  //        District layer draws the districts.
+  //      - At Jacksonville's City Hall (Duval): Jacksonville's mayor and all
+  //        19 council members from the City card's roster, that the
+  //        governments are consolidated, and that the City Council District
+  //        layer draws the districts; no statewide calendar.
+  //      - In Lee County, read by hand and elected by the whole county: that
+  //        it was read by hand, and no district's voters.
+  //      - In Palm Beach County, whose districts are not drawn: that the app
+  //        does not draw them.
+  //      - In Baker County: nobody, and why. In Orange County: nobody until
+  //        the board sworn in on 8 December 2026 shows on its page.
   {
     const counties = shipped("state-counties.json");
-    const govs = shipped("fl-county-commissioners.json") || {};
-    const board = (g) => g.members || [];
+    const roster = shipped("fl-county-commissioners.json") || {};
+    const cityRoster = shipped("fl-city-councils.json") || {};
+    const JAX = "30.32640,-81.65950"; // Jacksonville City Hall, 117 West Duval Street
     const cases = [
-      { name: "the County card at the Capitol names Leon County's commissioners from the shipped file",
-        point: POINT, people: board, count: 7,
-        want: [/Board of County Commissioners/i, /Article VIII, section 1\(e\)/, /section 100\.041/, /does not draw the county's commission districts/],
-        reject: [/consolidated/] },
-      { name: "Duval's County card names Jacksonville's mayor and City Council and says the governments are consolidated",
-        point: "30.32640,-81.65950", people: (g) => [g.executive].concat(board(g)), count: 20,
-        want: [/Mayor of Jacksonville/i, /Jacksonville City Council/i, /consolidated with the City of Jacksonville/, /14 elected from districts and 5 at large/],
-        reject: [/Article VIII, section 1\(e\)/] },
-      { name: "Lee County's card says its names were read by hand in a browser",
-        point: "26.64060,-81.87230", people: board, count: 5,
-        want: [/read by hand in a browser on 28 November 2026/], reject: [] },
-      { name: "Baker County's card names nobody and says why",
-        point: "30.28190,-82.12180", people: board, count: 0,
-        want: [/Not named here/, /verify you are human/], reject: [/How they are chosen/i] },
-      { name: "Orange County's card withholds its board until the December members show",
-        point: "28.53830,-81.37920", people: board, count: 0,
-        want: [/Not named here yet/, /3 December/], reject: [/How they are chosen/i] },
+      { name: "the County card at the Capitol names Leon County's commissioners, each district seat's voters, and says the layer draws them",
+        point: POINT, board: (g) => roster[g],
+        want: [/Commissioner, District 1/, /elected by District 1/, /Commissioner, At large/, /section 100\.041/,
+          /The County Commission District layer draws Leon County's districts/],
+        reject: [/does not draw/, /consolidated/] },
+      { name: "Duval's County card names Jacksonville's mayor and City Council from the City card's roster",
+        point: JAX, board: () => cityRoster["1235000"],
+        want: [/consolidated with the City of Jacksonville's/, /Jacksonville City Council/i,
+          /The City Council District layer draws Jacksonville's districts/],
+        reject: [/section 100\.041/, /does not draw/] },
+      { name: "Lee County's card says its page was read by hand, and that the whole county elects each seat",
+        point: "26.64060,-81.87230", board: (g) => roster[g],
+        want: [/read once by hand in a web browser/, /elected by the whole county/, /section 100\.041/],
+        reject: [/elected by District/, /layer draws/] },
+      { name: "Palm Beach County's card says the app does not draw its districts",
+        point: "26.64429,-80.43360", board: (g) => roster[g],
+        want: [/Commissioner, District 1/, /does not draw Palm Beach County's districts/],
+        reject: [/layer draws/] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
-      const people = c.people(govs[at.GEOID] || {}).filter(Boolean);
+      const board = c.board(String(at.GEOID)) || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length >= 5 &&
         missing.length === 0 && present.length === 0,
-        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+        `file=${at.NAME} people=${names.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    for (const [name, point, county, why] of [
+      ["Baker County's card names nobody and says why", "30.28190,-82.12180", "Baker County", /verify you are human/],
+      ["Orange County's card names nobody until its December board shows on its page", "28.53830,-81.37920",
+        "Orange County", /8 December 2026/],
+    ]) {
+      const at = propsAt(counties, point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check(name,
+        !info.error && at.NAME === county && text.includes(county) && board.seats.length > 0 &&
+          board.seats.every((s) => s.unnamed) && /Who holds the seats/.test(text) && why.test(text) &&
+          !/Commissioner, District/.test(text),
+        `file=${at.NAME} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/fl-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
+    const info = await cardText(page, "county");
+    const text = info.text || "";
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Leon County/.test(text) && /did not load, so no name is shown/.test(text) && !/Commissioner, District/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS EIGHT COUNTIES
+  //     (fl-commission-districts.json, since 2026-12-06). The district at each
+  //     point, whose map it is and the commissioner's name are read from the
+  //     shipped files, so the fixture moves with a rebuild.
+  //       - At the Capitol (Leon), and at build_fl_commission_districts.py's
+  //         own `inside` points for Miami-Dade, Hillsborough (Districts 1 to
+  //         4 only), Pinellas (4 to 7 only) and Volusia, the card names the
+  //         district and its own commissioner alone, and whose map the line
+  //         is drawn from.
+  //       - In Palm Beach and Orange counties, whose districts are not drawn,
+  //         and in Jacksonville, whose council districts are the City Council
+  //         District layer's, the layer hides and stays on.
+  {
+    const districts = shipped("fl-commission-districts.json");
+    const roster = shipped("fl-county-commissioners.json");
+    for (const point of [POINT, "25.93470,-80.25425", "27.92789,-82.49253", "28.07108,-82.74866",
+                         "29.14233,-81.39969"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commission District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Palm Beach County, whose districts are not drawn", "26.64429,-80.43360"],
+                                  ["in Orange County, whose districts are not drawn", "28.56659,-81.29516"],
+                                  ["in Jacksonville, whose council districts the City Council District layer draws", "30.32640,-81.65950"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
       await context.close();
     }
   }
@@ -1261,8 +1356,9 @@ try {
     }
   }
   // 11. THE 103 CITIES, TOWNS AND VILLAGES OF 25,000 PEOPLE OR MORE NAME
-  //     THEIR MAYOR AND COUNCIL, AND 24 CITIES' DISTRICTS ARE DRAWN
-  //     (fl-city-councils.json and fl-city-wards.json, since 2026-11-29).
+  //     THEIR MAYOR AND COUNCIL, AND 25 CITIES' DISTRICTS ARE DRAWN
+  //     (fl-city-councils.json and fl-city-wards.json, since 2026-11-29;
+  //     Jacksonville's since 2026-12-06).
   //     The district at each point and every name are read from the shipped
   //     files, so the fixture moves with a rebuild. Each city point is the
   //     Census's internal point of the place (TIGERweb, read 2026-11-29) or a
@@ -1271,14 +1367,16 @@ try {
   //         commissioners, elected by the whole city; in Miami it names the
   //         mayor and all 5 district members and says the City Council
   //         District layer draws its districts; in Jacksonville it names all
-  //         20 and says this app does not draw its districts; in Wellington
+  //         20 and says the layer draws its districts; in Wellington
   //         it names all 5 and says the page was read once by hand; in Boca
   //         Raton it names 4 and says one seat is not named.
   //       - The district card names the district's own members alone and
   //         says the City card names the mayor; in Fort Pierce, where each
-  //         district elects two, it names both.
-  //       - In Hialeah, St. Petersburg and Jacksonville no district is drawn,
-  //         and the card says how many cities it draws.
+  //         district elects two, it names both; in Jacksonville, at the
+  //         point build_fl_city_wards.py holds inside District 1, the
+  //         district's own member.
+  //       - In Hialeah and St. Petersburg no district is drawn, and the card
+  //         says how many cities it draws.
   {
     const wards = shipped("fl-city-wards.json");
     const councils = shipped("fl-city-councils.json");
@@ -1295,8 +1393,8 @@ try {
         want: [/The City Council District layer draws Miami's districts/, /elected by District 5/],
         reject: [/read once by hand/, /does not draw/, /Seats not named/, /Not named here/] },
       { point: JACKSONVILLE, geoid: "1235000", word: "Jacksonville", count: 20,
-        want: [/This app does not draw Jacksonville's districts/, /elected by District 1/],
-        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+        want: [/The City Council District layer draws Jacksonville's districts/, /elected by District 1/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
       { point: WELLINGTON, geoid: "1275812", word: "Wellington", count: 5,
         want: [/read once by hand in a web browser/],
         reject: [/City Council District layer draws/, /does not draw/, /Which/, /Not named here/] },
@@ -1327,7 +1425,9 @@ try {
       { point: "24.55155,-81.79787", geoid: "1236550", label: "District 6", word: "Key West", members: 1 },
       { point: "25.93441,-80.22345", geoid: "1245060", label: "Residential Area 3", word: "Miami Gardens", members: 1,
         whole: "The mayor, the vice mayor and one council member" },
-      { point: "27.38563,-80.40602", geoid: "1224300", label: "District 2", word: "Fort Pierce", members: 2 }
+      { point: "27.38563,-80.40602", geoid: "1224300", label: "District 2", word: "Fort Pierce", members: 2 },
+      { point: "30.35554,-81.58464", geoid: "1235000", label: "District 1", word: "Jacksonville", members: 1,
+        whole: "The mayor and five council members" }
     ];
     for (const c of cases) {
       const rec = councils[c.geoid] || { seats: [] };
@@ -1353,8 +1453,7 @@ try {
 
     for (const [where, point] of [
       ["Hialeah, which elects its council at large", "25.86994,-80.30287"],
-      ["St. Petersburg, whose districts the whole city elects", "27.76361,-82.64564"],
-      ["Jacksonville, whose districts are not drawn", JACKSONVILLE]
+      ["St. Petersburg, whose districts the whole city elects", "27.76361,-82.64564"]
     ]) {
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
@@ -1362,7 +1461,7 @@ try {
       check(`a point in ${where} is in no drawn district, and the card says how many cities it draws`,
         propsAt(wards, point).length === 0 && !none.error &&
           /not in a council district this map draws/.test(none.text || "") &&
-          /24 Florida cities/.test(none.text || ""),
+          /25 Florida cities/.test(none.text || ""),
         (none.text || "").slice(0, 160));
       await context.close();
     }

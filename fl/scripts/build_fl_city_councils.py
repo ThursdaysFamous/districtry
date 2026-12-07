@@ -244,15 +244,12 @@ READERS = {"https://www.daniabeachfl.gov/city-commission": civicplus_staff.text}
 INTERMEDIATES = {"estero-fl.gov": "sectigo-dv-r36"}
 
 # Cities whose districts elect members and whose district map is not drawn
-# (fl/scripts/build_fl_city_wards.py draws the other 24), each searched for on
+# (fl/scripts/build_fl_city_wards.py draws the other 25), each searched for on
 # ArcGIS Online, on the city's and county's map servers and by web search on
-# 2026-11-29. Their cards say the member is elected by district without a map
+# 2026-11-29. Jacksonville's map, on the City of Jacksonville's own map server,
+# was found on 2026-12-06 and is drawn. Their cards say the member is elected by district without a map
 # to find which.
 UNDRAWN = {
-    "1235000": "no map of Jacksonville's council districts was found that this project can read: the "
-               "Duval County Supervisor of Elections' site answered this project's reader with HTTP 403 "
-               "for robots.txt and its Council District Boundaries page, and no City of Jacksonville "
-               "layer of them was found on ArcGIS Online",
     "1271000": "Tampa's council district map is served from arcgis.tampagov.net, which answered this "
                "project's reader with HTTP 403, and Hillsborough County's administrative areas service "
                "carries no city council districts",
