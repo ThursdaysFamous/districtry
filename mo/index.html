@@ -12127,7 +12127,7 @@ function initMissouriExplorer() {
     "mo-judicial-circuit", // 46 judicial circuits of whole counties, 3,925 km2 mean area, measured 2026-11-28 on the drawn file — larger on average than a county, smaller than a Senate district
     "county",            // 115 counties (114 counties and the independent City of St. Louis), pre-built from TIGERweb; the instance's offline anchor layer
     "mo-house",          // 163 House districts — smaller on average than a county, larger than a school district
-    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 58 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
+    "county-commissioner", // Two commission districts per county, about 780 km2 of land on average against about 1,090 km2 for a Missouri House district; drawn only in the 59 counties whose county map viewer, download, posted township map, GIS office or clerk publishes or sends them
     "school-district-unified", // 445 unified districts, about 372 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; with the 71 elementary districts they cover the state exactly
     "school-district-elementary", // 71 elementary districts, about 177 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive; the ground the unified tiling leaves
     "zip-code",          // 1,040 ZIP Code Tabulation Areas overlapping Missouri, of the 1,977 in the state's own bounding box, in a mirrored tile archive (measured 2026-10-26); about 163 km2 of land on average for the 1,977, and ranked by them, which are what the map draws where the archive is not used (on the raster basemap); the layer hides outside Missouri
@@ -18007,6 +18007,9 @@ function initMissouriExplorer() {
     var where = result.source === "cole"
       ? "Cole County's commission districts as MidMO GIS, the map site of " +
         "the City of Jefferson and Cole County, publishes them for download"
+      : result.source === "traced" && result.fromFile
+      ? String(result.county) + "'s commission districts as a map the county " +
+        "clerk's office sent to this app draws them"
       : result.source === "traced"
       ? String(result.county) + "'s commission districts as a scanned map the " +
         "county clerk's office sent to this app draws them"
@@ -18084,6 +18087,11 @@ function initMissouriExplorer() {
         "block can be on the wrong side."
       : result.source === "listed"
       ? " They are drawn here from the Census Bureau's township lines."
+      : result.source === "traced" && result.fromFile
+      ? " The map file draws the line as a path, not a picture. This app read " +
+        "it from the file, lined it up with the Census Bureau's streets and " +
+        "drew each district from the Census Bureau's 2020 blocks on its side, " +
+        "so right beside the line a block can be on the wrong side."
       : result.source === "traced"
       ? " This app traced the line by hand from that scan and drew each " +
         "district from the Census Bureau's 2020 blocks on its side, so near " +
@@ -18158,6 +18166,7 @@ function initMissouriExplorer() {
           byStreet: !!findPropCI(props, ["bystreet"]),
           precinctsOnly: !!findPropCI(props, ["precinctsonly"]),
           byLine: !!findPropCI(props, ["byline"]),
+          fromFile: !!findPropCI(props, ["fromfile"]),
           approximate: !!findPropCI(props, ["approximate"]),
           sent: findPropCI(props, ["senton"]),
           described: findPropCI(props, ["describedon"]),

@@ -1,4 +1,15 @@
 {
+ "29001": {
+  "county": "Adair County",
+  "people2020": {
+   "First District": 12796,
+   "Second District": 12518
+  },
+  "read": "2026-12-07",
+  "source": "traced",
+  "spreadPct": 2.2,
+  "unplaced2020": 0
+ },
  "29007": {
   "county": "Audrain County",
   "people2020": {

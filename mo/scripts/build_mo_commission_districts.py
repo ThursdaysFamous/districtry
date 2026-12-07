@@ -96,7 +96,12 @@ straight from the township line it follows (LINE below).
 And Moniteau's clerk e-mailed, on 2026-12-04, a two-colour map whose
 colours, she wrote, are the two districts, which fall along township lines,
 drawn from TIGER's townships.
-Those 58 are SOURCES below. The other 56 counties and the City of St. Louis are not
+And Adair's clerk's office e-mailed, on 2026-12-07, a PDF map whose line
+runs along Kirksville's current precinct lines and city limits and through
+one precinct; the PDF draws the line as a path, which was read from the file
+itself, and each district is drawn as the 2020 census blocks on its side
+(TRACED below, with "fromFile").
+Those 59 are SOURCES below. The other 55 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -606,6 +611,27 @@ SOURCES = {
                 "Second District": ["Burris Fork", "Harrison", "Moreau", "Pilot Grove",
                                     "Willow Fork"]},
             "sent": "2026-12-04"},
+    # Adair's clerk's office (Deputy Clerk Tammy Miller) e-mailed, on
+    # 2026-12-07 after the follow-up letter, a PDF of the county's map of the
+    # commission district lines adopted in 2023, "Adair County, Missouri,
+    # Voting Districts-Kirksville" (exported 2023-11-28, marked effective
+    # 1/1/2024; kept out of this repository, SHA-256 5dacde439729ae5fc49c835cb
+    # 3401605d60c267d49c0f198aa21e9daa2b71b93), and wrote that the county has
+    # no GIS or shapefile. The map labels the east part of Kirksville District
+    # 1 and the rest of the county District 2; its dashed orange line runs
+    # along the lines of Kirksville's current voting precincts and the city
+    # limits and splits precinct KV2 along South 1st Street. Those precincts
+    # are newer than the Census Bureau's 2020 voting districts, so neither
+    # townships nor 2020 voting districts draw it. The PDF draws the line as a
+    # path, not a picture, so the path was read from the file and carried onto
+    # the Census map by lining up the map's street centrelines with the Census
+    # Bureau's roads (median 3.6 m in Web Mercator), and each of the county's
+    # 1,511 2020 census blocks put on its side: the TRACED file, whose
+    # "method" says how. Every block the map shades KV1 or Rural Benton is in
+    # the Second District and every block it shades KV3, KV4 or Truman State
+    # University in the First, and the 2020 populations are 12,796 and 12,518.
+    # The Missouri Roster names the seats First and Second District.
+    "001": {"traced": "adair-commission-blocks.json", "sent": "2026-12-07", "fromFile": True},
     # Greene's GIS office (Anthony Gifford) e-mailed, on 2026-12-03 after the
     # follow-up letter, a one-page map from ArcMap, "Commission District's in
     # Greene County" (kept out of this repository; SHA-256 72e7fe9218ee1d2ad98b0f
@@ -1441,6 +1467,8 @@ def build_county(c3, spec, county_feature, roster, today):
                 feats[-1]["properties"]["precinctsOnly"] = True
         if spec.get("line"):
             feats[-1]["properties"]["byLine"] = True
+        if spec.get("fromFile"):
+            feats[-1]["properties"]["fromFile"] = True
         if spec.get("approximate"):
             feats[-1]["properties"]["approximate"] = True
         if spec.get("listed"):
@@ -1635,6 +1663,8 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
         if bool(p.get("byLine")) != ("line" in spec):
             problems.append("%s: byLine %r" % (where, p.get("byLine")))
+        if bool(p.get("fromFile")) != bool(spec.get("fromFile") and "traced" in spec):
+            problems.append("%s: fromFile %r" % (where, p.get("fromFile")))
         if bool(p.get("approximate")) != bool(spec.get("approximate")):
             problems.append("%s: approximate %r" % (where, p.get("approximate")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:

@@ -108,14 +108,14 @@ STATE_COUNTY_FIPS = (
 )
 # The COVERAGE ring: the counties whose commission or council district lines
 # the County Commission District layer draws, exactly the keys of
-# data/app/mo-commission-counties.json (58 on 2026-12-04).
+# data/app/mo-commission-counties.json (59 on 2026-12-07).
 METRO_COUNTY_FIPS = (
-    "007", "011", "013", "017", "021", "025", "027", "029", "031", "037",
-    "039", "041", "043", "051", "053", "057", "059", "063", "065", "067",
-    "077", "079", "089", "093", "101", "107", "109", "111", "113", "115",
-    "117", "119", "125", "127", "131", "135", "141", "143", "145", "151",
-    "155", "157", "159", "161", "163", "167", "169", "173", "177", "185",
-    "186", "195", "201", "207", "217", "219", "221", "223",
+    "001", "007", "011", "013", "017", "021", "025", "027", "029", "031",
+    "037", "039", "041", "043", "051", "053", "057", "059", "063", "065",
+    "067", "077", "079", "089", "093", "101", "107", "109", "111", "113",
+    "115", "117", "119", "125", "127", "131", "135", "141", "143", "145",
+    "151", "155", "157", "159", "161", "163", "167", "169", "173", "177",
+    "185", "186", "195", "201", "207", "217", "219", "221", "223",
 )
 STATE_FIPS = "29"
 # No dispatch entries: none of this instance's layers is county-dispatched
@@ -310,6 +310,7 @@ STATE_OUTSIDE = {
 # county it claims and none it does not, and the count identity in
 # check_anchor_registry still reads one INSIDE anchor per served county.
 RING_COUNTIES = (
+    "Adair",
     "Audrain",
     "Barton",
     "Bates",
