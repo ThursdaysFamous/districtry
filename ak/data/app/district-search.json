@@ -28,6 +28,14 @@
     "alaska house district"
    ]
   },
+  "assembly-district": {
+   "name": "Borough Assembly District",
+   "label": "Borough Assembly District",
+   "phrases": [
+    "borough assembly district"
+   ],
+   "match": "name"
+  },
   "city-ward": {
    "name": "Anchorage Assembly District",
    "label": "Anchorage Assembly District",
@@ -99,6 +107,22 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-161.26777,60.37977]},"properties":{"layer":"ak-house","id":"38","name":"State House District 38","bbox":[-173.23683,59.24581,-158.89693,61.90342]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-165.22368,65.46753]},"properties":{"layer":"ak-house","id":"39","name":"State House District 39","bbox":[-171.96532,61.47322,-159.37736,66.62651]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-159.1551,68.50592]},"properties":{"layer":"ak-house","id":"40","name":"State House District 40","bbox":[-166.97211,65.43715,-141.00059,71.43979]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-151.11299,60.52829]},"properties":{"layer":"assembly-district","id":"02122-1","name":"Kenai Peninsula Borough District 1","bbox":[-151.28302,60.46933,-151.05779,60.56501]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-151.21263,60.56316]},"properties":{"layer":"assembly-district","id":"02122-2","name":"Kenai Peninsula Borough District 2","bbox":[-151.33583,60.51666,-151.11618,60.60334]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-152.80546,60.83416]},"properties":{"layer":"assembly-district","id":"02122-3","name":"Kenai Peninsula Borough District 3","bbox":[-153.657,59.86627,-149.88608,61.42624]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-150.98028,60.51956]},"properties":{"layer":"assembly-district","id":"02122-4","name":"Kenai Peninsula Borough District 4","bbox":[-151.14548,60.45927,-150.91659,60.56001]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-150.60984,60.30041]},"properties":{"layer":"assembly-district","id":"02122-5","name":"Kenai Peninsula Borough District 5","bbox":[-151.22386,60.12651,-149.88039,60.61056]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.37427,60.35485]},"properties":{"layer":"assembly-district","id":"02122-6","name":"Kenai Peninsula Borough District 6","bbox":[-150.75005,59.46421,-148.56225,60.96934]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-151.37158,60.00699]},"properties":{"layer":"assembly-district","id":"02122-7","name":"Kenai Peninsula Borough District 7","bbox":[-151.8403,59.77951,-151.10792,60.4937]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-153.64042,59.26091]},"properties":{"layer":"assembly-district","id":"02122-8","name":"Kenai Peninsula Borough District 8","bbox":[-154.74888,58.65274,-151.40153,59.86631]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-150.78547,59.6483]},"properties":{"layer":"assembly-district","id":"02122-9","name":"Kenai Peninsula Borough District 9","bbox":[-152.00053,59.08648,-149.87065,60.24298]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.01432,61.74988]},"properties":{"layer":"assembly-district","id":"02170-1","name":"Matanuska-Susitna Borough District 1","bbox":[-149.39085,61.42625,-148.12828,61.92328]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.16888,61.58647]},"properties":{"layer":"assembly-district","id":"02170-2","name":"Matanuska-Susitna Borough District 2","bbox":[-149.32971,61.505,-149.06376,61.65733]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.52093,61.50123]},"properties":{"layer":"assembly-district","id":"02170-3","name":"Matanuska-Susitna Borough District 3","bbox":[-149.63605,61.4338,-149.20865,61.61455]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.49265,61.57782]},"properties":{"layer":"assembly-district","id":"02170-4","name":"Matanuska-Susitna Borough District 4","bbox":[-149.63361,61.54612,-149.25387,61.61457]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-150.25912,61.38918]},"properties":{"layer":"assembly-district","id":"02170-5","name":"Matanuska-Susitna Borough District 5","bbox":[-150.56331,61.16604,-149.54091,61.60229]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.39719,61.63713]},"properties":{"layer":"assembly-district","id":"02170-6","name":"Matanuska-Susitna Borough District 6","bbox":[-149.51157,61.59273,-149.25426,61.68623]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-149.85099,62.41845]},"properties":{"layer":"assembly-district","id":"02170-7","name":"Matanuska-Susitna Borough District 7","bbox":[-153.0019,61.07964,-146.42401,63.47765]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-149.8845,61.21528]},"properties":{"layer":"city-ward","id":"0203000-1","name":"Anchorage Assembly District 1","bbox":[-149.93454,61.18808,-149.75594,61.24583]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-149.34518,61.28107]},"properties":{"layer":"city-ward","id":"0203000-2","name":"Anchorage Assembly District 2","bbox":[-149.8963,61.07077,-148.46245,61.48395]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-149.95423,61.16353]},"properties":{"layer":"city-ward","id":"0203000-3","name":"Anchorage Assembly District 3","bbox":[-150.07496,61.11375,-149.88553,61.20834]}},

@@ -1,232 +1,130 @@
 #!/usr/bin/env python3
 """
-Build ak/data/app/ak-borough-officials.json: the mayor and assembly of each of
-Alaska's 19 organized boroughs, written down by hand from the borough's own
-website and proved against it on every build.
+Build ak/data/app/ak-borough-officials.json: the mayor and assembly of 17 of
+Alaska's 19 organized boroughs, seat by seat, written down by hand from the
+borough's own website and proved against it on every build. Anchorage and
+Juneau, each a city and a borough in one government, are on the City card's
+roster (ak/scripts/build_ak_city_councils.py, from the same pages), which the
+Borough card reads for them.
 
-    python3 ak/scripts/build_ak_borough_officials.py          # read every page, prove every name, write
-    python3 ak/scripts/build_ak_borough_officials.py --check  # offline, writes nothing
+    python3 ak/scripts/build_ak_borough_officials.py            # read every page, prove every name, write
+    python3 ak/scripts/build_ak_borough_officials.py --check    # offline
+    python3 ak/scripts/build_ak_borough_officials.py --watch    # is every name still on its page?
+
+The work is scripts/city_councils.py, the same module the City card's
+councils and Arizona's, Nevada's and Utah's county boards use, which says
+what the proof is and what it cannot prove. This file says which boroughs,
+how many seats each has, and why. The seats are in
+ak/data/source/ak-borough-assembly-seats.json, kept by hand.
 
 WHO GOVERNS AN ALASKA BOROUGH. An elected assembly and an elected mayor; six
 of the 19 (Anchorage, Juneau, Sitka, Skagway, Wrangell and Yakutat) are a city
 and a borough in one government. The 11 census areas the Census Bureau draws
 over the Unorganized Borough have no borough government, so they have no
-entry here and the card says so (ak/index.html, AK_COUNTY_NOTES).
+entry here and the card says so (ak/index.html, AK_COUNTY_NOTES). Each
+borough's own charter or code says how its seats are elected, so each seat
+says `by` only where a page read says so, and "unknown" elsewhere:
+  * by district ("ward"): Kenai Peninsula (the borough's 2025 voter pamphlet, published
+    by the borough and read on 2026-12-06 from the City of Homer's copy: a
+    voter qualifies as a resident of "the borough and the precinct,
+    Assembly/Board of Education district and/or service area in which
+    voting") and Matanuska-Susitna (its assembly page: "seven members elected
+    from districts").
+  * by the whole borough ("city"): Denali (its charter, section 2.02, read on
+    ecode360.com/48105203 on 2026-12-06: "representation by district and
+    at-large voting", so each seat names its district and every voter votes
+    for it), Fairbanks North Star, Ketchikan Gateway, Kodiak Island and
+    Skagway, each from its own page.
+  * "unknown": every other seat, where the borough's page names no rule.
 
-WHERE THE NAMES COME FROM. Each borough's own website, and in Bristol Bay its
-official results of the October 2026 election. The state's list of borough
-officials (maps.commerce.alaska.gov, Govt_Related/Govt_Elected_Officials,
+WHERE THE NAMES COME FROM. Each borough's own website, read on 2026-11-28 and
+re-read for seats on 2026-12-06, and in Bristol Bay its official results of
+the October 2026 election for the mayor and one member. The state's list of
+borough officials (maps.commerce.alaska.gov, Govt_Related/Govt_Elected_Officials,
 layers 2 and 7) was read on 2026-11-28 and is not used: its newest record is
 dated before the October 2026 elections. The Alaska Municipal League is an
 association of the municipalities and was used only to find the Denali and
-Yakutat website addresses. The seats file, ak/data/source/ak-borough-officials.json,
-holds each borough's pages and the names they print, and this build re-reads
-every page and refuses to write unless every name is on one of its pages,
-with the proof scripts/city_councils.py uses (a name's words whole and in
-order in the page's text, both normalised alike). Anchorage's members page
-fills itself in from the site's own feed, _includes_/published/catalogue.json,
-which the build reads instead.
+Yakutat website addresses.
 
 THE OCTOBER 2026 ELECTIONS. Most boroughs elect in October and some pages had
-not caught up by 28 November 2026. A seat is left unnamed, with the reason on
-the card, where the borough's own page or results show that its term ended at
-the October or November 2026 election and the page has not been brought up to
-date since (Aleutians East, Kenai Peninsula and North Slope mayors; Yakutat's
-mayor and three members; two seats each in Denali and Lake and Peninsula; five
-in North Slope). A page that prints no terms is taken as it stands on the read
-date. Kodiak Island's page shows one vacant seat, and the card prints it.
+not caught up by 28 November 2026. A seat names nobody, with the reason on the
+card, where the borough's own page or results show that its term ended at the
+October or November 2026 election and the page has not been brought up to date
+since: the Aleutians East, Kenai Peninsula and North Slope mayors, Yakutat's
+mayor and three members, Denali's Seats A and E, Lake and Peninsula's Seats A
+and D, and five North Slope seats. A page that prints no terms is taken as it
+stands on the read date. Kodiak Island's page shows one vacant seat.
 
-THREE SITES WERE READ BY HAND IN ADAM'S CHROME (Adam, 2026-11-25: one-off reads
-of a public page that refuses automated readers): Haines, Skagway and Yakutat
-answer this project's reader with HTTP 403. Each read is kept as a dated
-excerpt in ak/data/source/boroughs/, the build proves those names against the
-excerpt and does not fetch the page, and the card says it was read by hand on
-that date. Never a weekly source.
+THREE SITES WERE READ BY HAND IN ADAM'S CHROME (Adam, 2026-11-25: one-off
+reads of a public page that refuses automated readers): Haines, Skagway and
+Yakutat answer this project's reader with HTTP 403. Each read is kept as a
+dated excerpt in ak/data/source/boroughs/, which the build proves the names
+against in place of the page, and the card says the page was read by hand.
+Never a weekly source.
 
-WHAT IS NOT CARRIED. Contacts, roles, seats and terms. No assembly district is
-drawn (TIGER carries none), so the card cannot say which member represents
-the point in the boroughs that elect by district.
+WHAT IS NOT CARRIED. Contacts and board roles.
 
-A PAGE THAT CANNOT BE READ STOPS THE BUILD, and the file already shipped stays
-as it is (Adam, 2026-09-19: a refusal never unpublishes what we have).
+THE DISTRICTS of the two boroughs here whose districts elect seats, Kenai
+Peninsula and Matanuska-Susitna, are drawn by
+ak/scripts/build_ak_assembly_districts.py, held to these seats by
+`wards_file`. Anchorage's are drawn by the Anchorage Assembly District layer
+(ak/scripts/build_ak_city_wards.py).
 
-shortcut: no per-borough carry-forward or --watch mode; add them when this gets
-a scheduled re-read (the monthly re-read is a row in ak/WATCH.md).
+RE-READ. The weekly job (.github/workflows/watch-city-council-pages.yml)
+re-reads every page with --watch; the hand-read pages are re-read by hand
+monthly (ak/WATCH.md).
 """
 
-import argparse
-import json
 import os
-import re
 import sys
-import time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-INSTANCE = os.path.dirname(HERE)
-REPO = os.path.dirname(INSTANCE)
+REPO = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(REPO, "scripts"))
+
 import city_councils as cc  # noqa: E402
-import scraper_common as sc  # noqa: E402
 
-LABEL = "build-ak-borough-officials"
-SEATS = os.path.join(INSTANCE, "data", "source", "ak-borough-officials.json")
-SOURCE_DIR = os.path.join(INSTANCE, "data", "source")
-COUNTIES = os.path.join(INSTANCE, "data", "app", "state-counties.json")
-OUT = os.path.join(INSTANCE, "data", "app", "ak-borough-officials.json")
-HEADERS = dict(sc.UA_HEADERS_ROSTER_BOT)
+BOROUGHS = {
+    "02013": "Aleutians East Borough", "02060": "Bristol Bay Borough",
+    "02068": "Denali Borough", "02090": "Fairbanks North Star Borough",
+    "02100": "Haines Borough", "02122": "Kenai Peninsula Borough",
+    "02130": "Ketchikan Gateway Borough", "02150": "Kodiak Island Borough",
+    "02164": "Lake and Peninsula Borough", "02170": "Matanuska-Susitna Borough",
+    "02185": "North Slope Borough", "02188": "Northwest Arctic Borough",
+    "02195": "Petersburg Borough", "02220": "Sitka City and Borough",
+    "02230": "Skagway Municipality", "02275": "Wrangell City and Borough",
+    "02282": "Yakutat City and Borough",
+}
 
-MIN_MEMBERS = 129  # measured 2026-11-28: 129 of 142 assembly seats named, 1 vacant
-MIN_MAYORS = 15    # measured 2026-11-28: 15 of 19 mayors named
-KEYS = {"link", "pages", "excerpt", "readBy", "why", "mayor", "mayorNote", "members",
-        "seats", "unnamedNote", "vacant", "vacantProof", "fromResults"}
+# Seats per borough, the mayor included, as each borough's page gives them:
+# read the page, then change the number deliberately.
+SEATS = {
+    "02013": 8, "02060": 6, "02068": 8, "02090": 10, "02100": 7, "02122": 10, "02130": 8, "02150": 8, "02164": 7, "02170": 8,
+    "02185": 12, "02188": 12, "02195": 7, "02220": 7, "02230": 7, "02275": 7,
+    "02282": 7,
+}
 
+# Pages read once by hand in Adam's Chrome, each kept as a dated excerpt.
+EXCERPTS = {
+    "https://www.hainesalaska.gov/boroughassembly/page/borough-assembly-contact-info":
+        "boroughs/haines-2026-11-28.txt",
+    "https://www.hainesalaska.gov/boroughassembly/page/mayor": "boroughs/haines-2026-11-28.txt",
+    "https://www.skagway.org/bc-ba": "boroughs/skagway-2026-11-28.txt",
+    "https://www.yakutatak.us/borough-assembly": "boroughs/yakutat-2026-11-28.txt",
+}
 
-class Spec(object):
-    label = LABEL
-
-
-def fail(msg):
-    sys.exit("%s: FAIL — %s" % (LABEL, msg))
-
-
-def load(path):
-    with open(path, encoding="utf-8") as fh:
-        return json.load(fh)
-
-
-def boroughs():
-    """BASENAME -> (GEOID, NAME) for the 19 organized boroughs; census areas are left out."""
-    feats = load(COUNTIES)["features"]
-    if len(feats) != 30:
-        fail("state-counties.json carries %d areas, not Alaska's 30" % len(feats))
-    out = {f["properties"]["BASENAME"]: (f["properties"]["GEOID"], f["properties"]["NAME"])
-           for f in feats if not f["properties"]["NAME"].endswith("Census Area")}
-    if len(out) != 19:
-        fail("state-counties.json carries %d organized boroughs, not 19" % len(out))
-    return out
-
-
-def check_seats(seats, known):
-    recs = seats.get("boroughs") or {}
-    if set(recs) != set(known):
-        fail("the seats file's boroughs differ from state-counties.json: missing %s, extra %s"
-             % (sorted(set(known) - set(recs)), sorted(set(recs) - set(known))))
-    if not re.match(r"^\d{4}-\d{2}-\d{2}$", seats.get("read") or ""):
-        fail("the seats file carries no read date")
-    for name, rec in recs.items():
-        bad = set(rec) - KEYS
-        if bad:
-            fail("%s carries keys this build does not know: %s" % (name, sorted(bad)))
-        members = rec.get("members") or []
-        if len(set(members)) != len(members):
-            fail("%s names a member twice" % name)
-        if not rec.get("mayor") and not rec.get("mayorNote"):
-            fail("%s names no mayor and says not why" % name)
-        seats_n, vacant = rec.get("seats"), rec.get("vacant") or 0
-        if not isinstance(seats_n, int) or len(members) + vacant > seats_n:
-            fail("%s names %d members and %d vacant seats on a %r-seat assembly"
-                 % (name, len(members), vacant, seats_n))
-        if len(members) + vacant < seats_n and not rec.get("unnamedNote"):
-            fail("%s leaves %d seat(s) unnamed and says not why"
-                 % (name, seats_n - len(members) - vacant))
-        if vacant and not rec.get("vacantProof"):
-            fail("%s shows a vacant seat with no words of its page to prove it" % name)
-        pages = rec.get("pages") or []
-        if not pages or not all(str(p).startswith("https://") for p in pages + [rec.get("link")]):
-            fail("%s carries no page, or one that is not https" % name)
-        if rec.get("excerpt") and not (rec.get("readBy") == "hand" and rec.get("why")):
-            fail("%s is proved against an excerpt and says neither who read it nor why" % name)
-
-
-_PAGES = {}
-
-
-def page_text(page):
-    """The normalised text of a page, fetched once per build."""
-    if page not in _PAGES:
-        time.sleep(cc.PACE_SECONDS)
-        _PAGES[page] = cc.norm(cc.page_text(cc.get(Spec, page, HEADERS)[1]))
-    return _PAGES[page]
-
-
-def prove(seats, offline):
-    """Every name on one of its borough's pages; offline, only the hand-read excerpts."""
-    missing, unread = [], []
-    for name, rec in sorted(seats["boroughs"].items()):
-        if offline and not rec.get("excerpt"):
-            continue
-        try:
-            if rec.get("excerpt"):
-                with open(os.path.join(SOURCE_DIR, rec["excerpt"]), encoding="utf-8") as fh:
-                    text = cc.norm(fh.read())
-            else:
-                text = " ".join(page_text(p) for p in rec["pages"])
-        except (OSError, SystemExit, RuntimeError, ValueError) as e:
-            unread.append("%s (%s)" % (name, str(e).splitlines()[0][:120]))
-            continue
-        want = ([rec["mayor"]] if rec.get("mayor") else []) + rec["members"]
-        if rec.get("vacantProof"):
-            want.append(rec["vacantProof"])
-        missing += ["%s: %r" % (name, n) for n in want if not cc.on_page(n, text)]
-    if missing or unread:
-        fail("%d name(s) are not on the pages their borough cites: %s. "
-             "%d borough(s) could not be read: %s"
-             % (len(missing), "; ".join(missing) or "none", len(unread),
-                "; ".join(unread) or "none"))
-
-
-def build(seats, known):
-    out = {}
-    for name, rec in sorted(seats["boroughs"].items()):
-        geoid, full = known[name]
-        entry = {"borough": full, "read": seats["read"], "sourceUrl": rec["link"],
-                 "members": list(rec["members"]), "seats": rec["seats"]}
-        for key in ("mayor", "mayorNote", "unnamedNote", "vacant", "fromResults"):
-            if rec.get(key):
-                entry[key] = rec[key]
-        if rec.get("readBy") == "hand":
-            entry["readByHand"] = True
-        out[geoid] = entry
-    members = sum(len(e["members"]) for e in out.values())
-    mayors = sum(1 for e in out.values() if e.get("mayor"))
-    if members < MIN_MEMBERS or mayors < MIN_MAYORS:
-        fail("%d members and %d mayors named, below the floors of %d and %d"
-             % (members, mayors, MIN_MEMBERS, MIN_MAYORS))
-    return out
-
-
-def dump(obj):
-    return json.dumps(obj, indent=1, ensure_ascii=False, sort_keys=True) + "\n"
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--check", action="store_true",
-                    help="offline: the shipped file is what the seats file builds, and "
-                         "every hand-read name is in its excerpt")
-    ap.add_argument("--watch", action="store_true",
-                    help="re-read every page and write nothing; a name gone or a page "
-                         "not read prints FAIL (the weekly watch-city-council-pages job)")
-    args = ap.parse_args()
-    known = boroughs()
-    seats = load(SEATS)
-    check_seats(seats, known)
-    prove(seats, offline=args.check)
-    if args.watch:
-        print("%s --watch: OK — every name is on the page its borough cites" % LABEL)
-        return
-    want = dump(build(seats, known))
-    if args.check:
-        have = open(OUT, encoding="utf-8").read() if os.path.exists(OUT) else ""
-        if have != want:
-            fail("%s is not what the seats file builds; run this script without --check"
-                 % os.path.relpath(OUT, REPO))
-        print("%s: OK — 19 boroughs, every hand-read name in its excerpt" % LABEL)
-        return
-    with open(OUT, "w", encoding="utf-8") as fh:
-        fh.write(want)
-    print("%s: wrote %s" % (LABEL, os.path.relpath(OUT, REPO)))
-
+SPEC = cc.Spec(
+    tag="ak",
+    label="build_ak_borough_officials",
+    user_agent="districtry/1.0 (+https://districtry.com/ak/)",
+    seats_file="ak-borough-assembly-seats.json",
+    out_file="ak-borough-officials.json",
+    wards_file="ak-assembly-districts.json",
+    seats=SEATS,
+    units=BOROUGHS,
+    unknown_by=True,
+    excerpts=EXCERPTS,
+)
 
 if __name__ == "__main__":
-    main()
+    cc.main(SPEC, __doc__)

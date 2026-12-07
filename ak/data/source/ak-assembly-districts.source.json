@@ -1,0 +1,47 @@
+{
+ "districts_per_geoid": {
+  "02122": 9,
+  "02170": 7
+ },
+ "fetched": "2026-12-06",
+ "fingerprint": {
+  "districts": 16,
+  "sha256": "3d181c276c7e07e3681df79491332daa042b037e70aba8fe33449628ad41011a"
+ },
+ "places_layer": "ak/data/app/state-counties.json (the Census Bureau's borough outlines)",
+ "shipped_sha256": "f6cec62d06936353ac5678622c884058f510adb0b6cb778f1d414ff84cef58ed",
+ "sources": {
+  "02122": {
+   "city": "Kenai Peninsula Borough",
+   "covers_place_pct": 76.3,
+   "field": "District_Number",
+   "fingerprint": {
+    "districts": 9,
+    "sha256": "4826257500b0023d2313a0057c964785e4fa95666aba7432fe6a92204fb39250"
+   },
+   "item": "492a253a964c4eb1b8bfd324e7387f36",
+   "layer": "https://services.arcgis.com/ba4DH9pIcqkXJVfl/arcgis/rest/services/Assembly_Districts_view/FeatureServer/0",
+   "layer_edited": "2023-03-04T04:18:27Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 9,
+   "where": "1=1"
+  },
+  "02170": {
+   "city": "Matanuska-Susitna Borough",
+   "covers_place_pct": 100.0,
+   "field": "DISTNUM",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "0a68f8f396733d6c85ebbb808c300255197ef1dc5b4e74637df300b98fcfb362"
+   },
+   "item": "3e1b962d05ee43918062a2d911a143a5",
+   "layer": "https://maps.matsugov.us/map/rest/services/OpenData/Administrative_AssemblyDistricts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  }
+ }
+}

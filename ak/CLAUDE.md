@@ -92,17 +92,26 @@ Juneau, Sitka, Skagway, Wrangell and Yakutat each a city and a borough in one go
 census areas the Census Bureau draws over the Unorganized Borough, which has no borough government and
 where the state provides the services a borough would.
 
-**THE BOROUGH CARD NAMES EACH ORGANIZED BOROUGH'S MAYOR AND ASSEMBLY** (`ak-borough-officials.json`, since
-2026-11-28), written down by hand from each borough's own website into
-`ak/data/source/ak-borough-officials.json` and proved against every page on each build by
-`ak/scripts/build_ak_borough_officials.py`: 15 of 19 mayors and 129 of 142 assembly seats, and Kodiak
-Island's vacant seat. The state's own list of borough officials is not used, because its newest record
-predates the October 2026 elections. A seat whose term ended at the October or November 2026 election, on a
-page not brought up to date since, is left unnamed and the card says why. Anchorage's members page fills
-itself in from the site's own feed, which the build reads; Haines, Skagway and Yakutat refuse this
-project's reader and were read once by hand in Adam's Chrome, kept as dated excerpts in
-`ak/data/source/boroughs/`, and the card says so. A census area's card looks nobody up. No assembly district
-is drawn (gap `ak-county-officials`).
+**THE BOROUGH CARD NAMES EACH ORGANIZED BOROUGH'S MAYOR AND ASSEMBLY, SEAT BY SEAT** (`ak-borough-officials.json`,
+since 2026-11-28; through the shared council card, `scripts/city_councils.py`, since 2026-12-06), written
+down by hand from each borough's own website into `ak/data/source/ak-borough-assembly-seats.json` and proved
+against every page on each build by `ak/scripts/build_ak_borough_officials.py`: 15 of 19 mayors and 129 of
+142 assembly seats, and Kodiak Island's vacant seat. Anchorage and Juneau, each a city and a borough in one
+government, are read from the City card's roster (`ak-city-councils.json`), not written down twice. Each seat
+says who elects it only where the borough's own page or charter says so (Kenai Peninsula and
+Matanuska-Susitna by district; Denali, Fairbanks North Star, Ketchikan Gateway, Kodiak Island and Skagway by
+the whole borough), and nothing elsewhere. The state's own list of borough officials is not used, because its
+newest record predates the October 2026 elections. A seat whose term ended at the October or November 2026
+election, on a page not brought up to date since, is left unnamed and the card says why. Haines, Skagway and
+Yakutat refuse this project's reader and were read once by hand in Adam's Chrome, kept as dated excerpts in
+`ak/data/source/boroughs/`, and the card says so. A census area's card looks nobody up.
+
+**THE BOROUGH ASSEMBLY DISTRICT LAYER DRAWS KENAI PENINSULA AND MATANUSKA-SUSITNA** (`ak-assembly-districts.json`,
+since 2026-12-06), the two boroughs whose districts each elect their own member, from each borough's own map
+(`ak/scripts/build_ak_assembly_districts.py`, held to the borough's Census outline and to the 2020 census:
+8.71% and 8.09% between the largest and smallest districts). Matanuska-Susitna's licence asks for a
+citation, which the card prints. The layer hides in every other borough; Anchorage's districts are on the
+Anchorage Assembly District layer. What the Borough card still leaves out is gap `ak-county-officials`.
 
 **TRIBAL GOVERNMENT DRAWS THE ANNETTE ISLAND RESERVE AND NAMES NO COUNCIL YET**
 (`tribal-areas.json`, since 2026-11-13). The Census keeps one reservation in Alaska, the Metlakatla
@@ -168,7 +177,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Alaska (`alaska`) — https://districtry.com/ak/
 - Geocoders: address Photon (Alaska-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Alaska-bounded, serial >=1s queue)
 - Ground truth: 58.30196,-134.41035 (Alaska State Capitol, 120 4th Street, Juneau, Juneau City and Borough) → county Juneau City and Borough; us-house Congressional District (at Large); ak-senate B; ak-house 4; voting-precinct Precinct 04-115 Juneau No. 2. Negative point 57.70000,-140.50000 (the Gulf of Alaska about 200 km south of Yakutat — outside Alaska and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Alaska State Capitol returns Alaska), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 5, safety 2, schools 1, geography 6); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 9. Debug namespace `window.AlaskaExplorer`.
 - Scheduled workflows: `update-ak-congress-roster.yml` (Wed 23:33 UTC); `update-ak-legislature-roster.yml` (Thu 23:33 UTC); `ak-validate-sources.yml` (2nd of month 23:33 UTC).
 - Source registry: `ak/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

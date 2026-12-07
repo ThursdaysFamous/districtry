@@ -1,0 +1,339 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://lakeandpen.com/assembly": {
+   "bytes": 65741,
+   "client": "token",
+   "final": "https://lakeandpen.com/assembly",
+   "names": [
+    "Christina Salmon",
+    "Dannica Anderson",
+    "Glen Alsworth Sr.",
+    "Michelle Ravenmoon",
+    "Scott Anderson"
+   ],
+   "read": "2026-12-06",
+   "sha256": "c90a5f75b4991174437b104012af9978954b270732a2c12a1956b4185d5f9db2"
+  },
+  "https://matsu.gov/assembly": {
+   "bytes": 83925,
+   "client": "token",
+   "final": "https://matsu.gov/assembly",
+   "names": [
+    "Bill Gamble",
+    "Dee McKee",
+    "Dmitri Fonov",
+    "Maxwell Sumner",
+    "Philip Licht",
+    "Ron Bernier",
+    "Tom Bergey"
+   ],
+   "read": "2026-12-06",
+   "sha256": "fee05e51469c87818dc18ad7caf24c9871f0f31b88986b06a1b7462b9e7f3881"
+  },
+  "https://matsu.gov/mayor": {
+   "bytes": 68260,
+   "client": "token",
+   "final": "https://matsu.gov/mayor",
+   "names": [
+    "Edna DeVries"
+   ],
+   "read": "2026-12-06",
+   "sha256": "7eb18f3d51d007be506c7fa5fdf5c1619dd353dd8acd233176c98c99efd8780a"
+  },
+  "https://www.aleutianseast.org/borough-mayor-and-assembly-members/": {
+   "bytes": 153653,
+   "client": "token",
+   "final": "https://www.aleutianseast.org/borough-mayor-and-assembly-members/",
+   "names": [
+    "Brenda Wilson",
+    "Chris Babcock",
+    "Glen Gardner Jr",
+    "Harlen Newman",
+    "Jim R Smith Sr",
+    "Josephine Shangin",
+    "Paul Gronholdt"
+   ],
+   "read": "2026-12-06",
+   "sha256": "5ed0af62edc742859a5a75da9505b62939ca37a8f075fb2b832ebb9bc54b04ff"
+  },
+  "https://www.bristolbayboroughak.us/OFFICIAL%20ELECTION%20RESULTS%20NOTICE%202026.pdf?t=202610131857410": {
+   "bytes": 52739,
+   "client": "token",
+   "final": "https://cms2.revize.com/revize/bristol/OFFICIAL%20ELECTION%20RESULTS%20NOTICE%202026.pdf?t=202610131857410",
+   "names": [
+    "Mason King",
+    "Russell Phelps"
+   ],
+   "read": "2026-12-06",
+   "sha256": "59e859c5e9b2f617a9ee66a6c2f35be33f78b4c42df8f62444cc1ad657985b30"
+  },
+  "https://www.bristolbayboroughak.us/government/borough_assembly.php": {
+   "bytes": 48591,
+   "client": "token",
+   "final": "https://www.bristolbayboroughak.us/government/borough_assembly.php",
+   "names": [
+    "Jenny Shryock",
+    "Lisa Anderson",
+    "Michael Peters",
+    "Robert Babiak Jr."
+   ],
+   "read": "2026-12-06",
+   "sha256": "768e47c83ad70a05cf2193f1eb0192855763f91c3b641eaff4c1d42e1cdb2fe1"
+  },
+  "https://www.cityofsitka.com/Government/Assembly/Assembly-Members": {
+   "bytes": 76362,
+   "client": "token",
+   "final": "https://www.cityofsitka.com/Government/City-Departments/Administration/Assembly",
+   "names": [
+    "Darrell Windsor",
+    "JJ Carlson",
+    "Katie Riley",
+    "Kevin Mosher",
+    "Scott Saline",
+    "Sherri Blankenship",
+    "Thor Christianson"
+   ],
+   "read": "2026-12-06",
+   "sha256": "71d46a353fef7ab9857d2ee16cbcff8116037409109e9358cefb03b4fa6606b8"
+  },
+  "https://www.denaliborough.org/assembly_officials": {
+   "bytes": 40042,
+   "client": "token",
+   "final": "https://www.denaliborough.org/assembly_officials",
+   "names": [
+    "David Alexander",
+    "Jared Zimmerman",
+    "Jeremy Stanfield",
+    "Mark Johnson",
+    "Walter Warner"
+   ],
+   "read": "2026-12-06",
+   "sha256": "a0b41d794f567f8d81535997b1dceab363f98fb225a1b1cc2c3a39695868c7ab"
+  },
+  "https://www.denaliborough.org/mayor": {
+   "bytes": 47742,
+   "client": "token",
+   "final": "https://www.denaliborough.org/mayor",
+   "names": [
+    "Chris Noel"
+   ],
+   "read": "2026-12-06",
+   "sha256": "ce093dab8c2cf99e168691b235a93ea67ea961245d02bd28c4c3ce2bafdcee5c"
+  },
+  "https://www.fnsb.gov/171/Borough-Assembly": {
+   "bytes": 110198,
+   "client": "token",
+   "final": "https://www.fnsb.gov/171/Borough-Assembly",
+   "names": [
+    "Alexis Howell",
+    "Brett Rotermund",
+    "David Guttenberg",
+    "Garrett Armstrong",
+    "Kristan Kelly",
+    "Nick LaJiness",
+    "Patrick Roach",
+    "Scott Crass",
+    "Tammie Wilson"
+   ],
+   "read": "2026-12-06",
+   "sha256": "7e09a6fe1f2aeb09babf1f746304192087ded6472b82dc793ff2769f4e0707d1"
+  },
+  "https://www.fnsb.gov/740/Meet-Our-Mayor": {
+   "bytes": 99192,
+   "client": "token",
+   "final": "https://www.fnsb.gov/740/Meet-Our-Mayor",
+   "names": [
+    "Grier Hopkins"
+   ],
+   "read": "2026-12-06",
+   "sha256": "e380d79662ad05fdc5fbe389049362985060ef9a510e7766e5697ca7914171f3"
+  },
+  "https://www.hainesalaska.gov/boroughassembly/page/borough-assembly-contact-info": {
+   "bytes": 818,
+   "client": "hand",
+   "excerpt": "ak/data/source/boroughs/haines-2026-11-28.txt",
+   "final": "https://www.hainesalaska.gov/boroughassembly/page/borough-assembly-contact-info",
+   "names": [
+    "Anne Marie Palmieri",
+    "Beau Bradley",
+    "Cheryl Stickler",
+    "Eben Sargent",
+    "Gabe Thomas",
+    "Mark Smith"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ea788365d2d62092a421cf329216e0bc45037bc9673a847acf314ce4efb3ecf9"
+  },
+  "https://www.hainesalaska.gov/boroughassembly/page/mayor": {
+   "bytes": 818,
+   "client": "hand",
+   "excerpt": "ak/data/source/boroughs/haines-2026-11-28.txt",
+   "final": "https://www.hainesalaska.gov/boroughassembly/page/mayor",
+   "names": [
+    "Douglas Olerud"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ea788365d2d62092a421cf329216e0bc45037bc9673a847acf314ce4efb3ecf9"
+  },
+  "https://www.kgbak.us/173/Mayor-and-Assembly": {
+   "bytes": 132189,
+   "client": "token",
+   "final": "https://www.kgbak.us/173/Mayor-and-Assembly",
+   "names": [
+    "Austin Otos",
+    "Bridget Mattson",
+    "Dan Ortiz",
+    "Glen Thompson",
+    "Jaimie Palmer",
+    "Kathy Bolling",
+    "Rodney Dial",
+    "Sharli Arntzen"
+   ],
+   "read": "2026-12-06",
+   "sha256": "f984d715d02d080a34f267f860e4879d866aca624637b5be80121b8545087fd4"
+  },
+  "https://www.kodiakak.us/92/Borough-Assembly": {
+   "bytes": 83087,
+   "client": "token",
+   "final": "https://www.kodiakak.us/92/Borough-Assembly",
+   "names": [
+    "Alexander Sweeney",
+    "Assembly Vacancy",
+    "Jared Griffin",
+    "Jeffery Woods",
+    "Jeremiah Gardner",
+    "Mark Anthony G. Vizcocho",
+    "Scott Arndt",
+    "Scott Smiley"
+   ],
+   "read": "2026-12-06",
+   "sha256": "b29b4ee6856173feb00a4408ff9de1da28d930b8fa983280fa66c61f09927774"
+  },
+  "https://www.kpb.us/local-governance-and-permitting/leadership-governance/assembly/assembly-overview": {
+   "bytes": 91456,
+   "client": "token",
+   "final": "https://www.kpb.us/local-governance-and-permitting/leadership-governance/assembly/assembly-overview",
+   "names": [
+    "Cindy Ecklund",
+    "Dale Eicher",
+    "Lenora (Len) Niesen",
+    "Lisa McDonald",
+    "Nate Berga",
+    "Ryan Tunseth",
+    "Sargeant (Sarge) Truesdell",
+    "Theo Noomah",
+    "Willy Dunne"
+   ],
+   "read": "2026-12-06",
+   "sha256": "42b487be9623d63ea2c212eff0438c806f301b0aef201dc7814e928f366a2bfc"
+  },
+  "https://www.north-slope.org/departments/assembly-clerk/assembly-members/": {
+   "bytes": 90218,
+   "client": "token",
+   "final": "https://www.north-slope.org/departments/assembly-clerk/assembly-members/",
+   "names": [
+    "Avaiyak Burnell",
+    "Crawford A. Patkotak",
+    "Frederick F. Brower",
+    "Robin J. Kaleak",
+    "Thomas Napageak, Jr.",
+    "Trina Paul"
+   ],
+   "read": "2026-12-06",
+   "sha256": "02acea70a592352bbe8a0d2dbc6e98dafc9d765cd777ab9b6b066f1a118442a0"
+  },
+  "https://www.nwabor.org/departments/mayor/": {
+   "bytes": 277735,
+   "client": "token",
+   "final": "https://www.nwabor.org/departments/mayor/",
+   "names": [
+    "Dickie Moto"
+   ],
+   "read": "2026-12-06",
+   "sha256": "fa41e19ee1c6dfe98600129c278c00388654c3cd280cb99e2518ce7e7a230cc0"
+  },
+  "https://www.nwabor.org/government/members/": {
+   "bytes": 285474,
+   "client": "token",
+   "final": "https://www.nwabor.org/government/members/",
+   "names": [
+    "Austin Swan, Sr.",
+    "Billy Lee",
+    "Carl Weisner",
+    "Craig McConnell",
+    "Cyrus Harris",
+    "Elmer Armstrong Jr.",
+    "Nathan Hadley, Jr.",
+    "Raven Sheldon",
+    "Reid Magdanz",
+    "Teressa Cyrus",
+    "Walter Sampson"
+   ],
+   "read": "2026-12-06",
+   "sha256": "0563d7ae5cd43dc4af2bdcf177b57187df517063139164f428661d03a61af0f9"
+  },
+  "https://www.petersburgak.gov/bc-borough": {
+   "bytes": 74876,
+   "client": "token",
+   "final": "https://www.petersburgak.gov/bc-borough",
+   "names": [
+    "Bob Lynn",
+    "Bob Martin",
+    "Donna Marsh",
+    "James Valentine",
+    "Jeff Meucci",
+    "Jeigh Stanton Gregor",
+    "Scott Newman"
+   ],
+   "read": "2026-12-06",
+   "sha256": "0ffb07f0da8d383deeb21a3150cd3459616d93da4c091acc2715c7a9687b72c6"
+  },
+  "https://www.skagway.org/bc-ba": {
+   "bytes": 584,
+   "client": "hand",
+   "excerpt": "ak/data/source/boroughs/skagway-2026-11-28.txt",
+   "final": "https://www.skagway.org/bc-ba",
+   "names": [
+    "Charity Pomeroy",
+    "Dan Henry",
+    "Deb Potter",
+    "Jay Burnham",
+    "Jonathon Hillis",
+    "KayLynn Howard",
+    "Orion Hanson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9d31218e6d047135bc09cb5d778c82e22fe7df36d36ff3972b8ec248c7403852"
+  },
+  "https://www.wrangell.com/assembly": {
+   "bytes": 49918,
+   "client": "token",
+   "final": "https://www.wrangell.com/assembly",
+   "names": [
+    "Bob Dalrymple",
+    "Daniel Powers",
+    "David Powell",
+    "Jim DeBord",
+    "John Yeager",
+    "Patricia Gilbert",
+    "S. R. Privett III"
+   ],
+   "read": "2026-12-06",
+   "sha256": "22759643b8ccfe9c2690f3c3ac1ac70eb25433d4a9cd26abedbc05a306efe099"
+  },
+  "https://www.yakutatak.us/borough-assembly": {
+   "bytes": 895,
+   "client": "hand",
+   "excerpt": "ak/data/source/boroughs/yakutat-2026-11-28.txt",
+   "final": "https://www.yakutatak.us/borough-assembly",
+   "names": [
+    "Brittany King",
+    "Stephen Burris",
+    "Steven Kaufman"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6d6c7d6b2528a2c4fe18509d02793e32138e25404ff650cedab7cd3716605f8d"
+  }
+ }
+}
