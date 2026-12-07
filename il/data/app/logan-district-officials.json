@@ -68,18 +68,20 @@
         {
           "email": "clessen@mchsi.com",
           "name": "Craig Lessen",
-          "phone": "(217) 871-3763",
+          "phone": "(217) 871-7074",
           "role": "President"
-        },
+        }
+      ],
+      "comptrollerCode": "054/017/12",
+      "filedFor": "2026",
+      "heads": [
         {
           "email": "elias.klokkenga@gmail.com",
           "name": "Elias Klokkenga",
           "phone": "(217) 671-7074",
-          "role": "Trustee"
+          "role": "C.F.O."
         }
       ],
-      "comptrollerCode": "054/017/12",
-      "filedFor": "2025",
       "kind": "park",
       "office": {}
     },
@@ -150,7 +152,7 @@
       }
     }
   },
-  "generated": "2026-11-30T03:17:24Z",
+  "generated": "2026-12-07T03:14:54Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
