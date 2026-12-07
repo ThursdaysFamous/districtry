@@ -230,6 +230,23 @@ PROVENANCE = [
         ),
     },
     {
+        "layer": "county-commissioner",
+        "app_file": "tx-commissioner-precincts.json",
+        "source_url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+        "note": (
+            "The commissioner precincts of 9 counties, each from the county's "
+            "own map (tx/scripts/build_tx_commissioner_precincts.py names each "
+            "layer; the link is Harris County's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the counties to draw from "
+            "tx/data/app/tx-county-commissioners.json and stops a county whose "
+            "2020 census populations differ by more than 10% across its "
+            "precincts; the quarterly --watch row in tx/WATCH.md compares each "
+            "map with the fingerprint recorded when the shipped file was built. "
+            "The names on the cards come from tx-county-commissioners.json, "
+            "which its own weekly job refreshes."
+        ),
+    },
+    {
         "layer": "voting-precinct",
         "app_file": "tx-precincts.json",
         "source_url": "https://data.capitol.texas.gov/dataset/precincts",

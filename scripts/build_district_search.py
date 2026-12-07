@@ -862,6 +862,10 @@ def ward_layers(tag):
     for body in WARD_CALL.findall(html):
         lid = re.search(r'\bid: *"([^"]+)"', body)
         f = re.search(r'\bfile: *"data/app/([^"]+)"', body)
+        name = None if f else re.search(r'\bfile: *([A-Za-z_$][\w$]*)', body)
+        if name:
+            # a file named once in a var, as Texas's precinct file is
+            f = re.search(r'\bvar %s = "data/app/([^"]+)";' % re.escape(name.group(1)), html)
         if lid and f:
             out.append((lid.group(1), f.group(1)))
     return out

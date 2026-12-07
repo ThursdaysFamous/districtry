@@ -4709,21 +4709,21 @@ function initTexasExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "tx-court-of-appeals": "txa", "tx-senate": "txs", "us-house": "us",
-    "tx-house": "txh", "county": "co", "school-district-unified": "su", "zip-code": "zp",
-    "county-subdivision": "cs", "school-district-elementary": "se",
-    "school-district-secondary": "sh", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "tribal-government": "tg", "police-station": "ps", "fire-station": "fs",
-    "post-office": "po" };
+    "tx-house": "txh", "county": "co", "county-commissioner": "cm",
+    "school-district-unified": "su", "zip-code": "zp", "county-subdivision": "cs",
+    "school-district-elementary": "se", "school-district-secondary": "sh",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "tribal-government": "tg",
+    "police-station": "ps", "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["tx-senate"],
     "state-house": ["tx-house"], "appellate-court-district": ["tx-court-of-appeals"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "school-district-elementary": ["school-district-elementary"],
     "school-district-secondary": ["school-district-secondary"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
@@ -4751,7 +4751,7 @@ function initTexasExplorer() {
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "tx-senate-districts.json", "tx-house-districts.json",
     "zip-index.json", "tribal-areas.json", "tx-judicial-districts.json", "tx-city-wards.json",
-    "tx-precincts.json" ];
+    "tx-commissioner-precincts.json", "tx-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12129,6 +12129,7 @@ function initTexasExplorer() {
     "us-house",          // 38 congressional districts — smaller on average than a Senate district
     "tx-house",          // 150 House districts — about five in each Senate district, though no rule nests them
     "county",            // 254 counties, pre-built from TIGERweb; the instance's offline anchor layer
+    "county-commissioner", // 36 commissioner precincts in the 9 counties whose own maps were read and pass the 2020 census check, pre-built from each county's own map: 700 km2 mean area, land and water (median 646, smallest 91.5, largest 1,607), measured 2026-12-06 on the drawn file, ranked just after County, which each precinct divides, so a precinct draws on top of its county
     "school-district-unified", // 1,016 independent school districts, drawn from a tile archive mirrored from TIGERweb
     "zip-code",          // 1,992 ZIP Code Tabulation Areas inside Texas (3,091 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "school-district-elementary", // one elementary school district, Vysehrad's, over 81.5 km2 of Lavaca County
@@ -16842,6 +16843,9 @@ function initTexasExplorer() {
    *
    * cityCouncils(opts) returns what a state's City card calls:
    *   opts.file       the roster file
+   *   opts.load       in place of opts.file, a function returning a promise of
+   *                   the roster in this shape, for a state whose roster file
+   *                   has another (Texas's county commissioners)
    *   opts.titleSeat  a RegExp for seat labels that are titles the council
    *                   gives one of its members ("Mayor Pro Tem", "Council
    *                   President"); a matching seat shows its label as its badge
@@ -16859,7 +16863,7 @@ function initTexasExplorer() {
     var memberWord = opts.memberWord || "council member";
     // "member", "councilor"
     var noun = memberWord.split(" ").pop();
-    var load = makeCached(function () {
+    var load = makeCached(opts.load || function () {
       return fetchJSONWithRetry(opts.file, {}, 2);
     });
     // "town" for a council its own name calls a town's ("Town Council"),
@@ -17586,9 +17590,11 @@ function initTexasExplorer() {
    * read yet says the commissioners are not named. A county whose site the
    * weekly check does not read, read once by hand instead (`readOnce`, from
    * tx/data/source/tx-county-commissioners-read-once.json, 2026-11-25), says
-   * the names were read once on that date and are not re-read every week. This app draws no
-   * commissioner precincts, so the card never says which of the four
-   * represents the point. The county's other elected officers (sheriff,
+   * the names were read once on that date and are not re-read every week. The
+   * County Commissioner Precinct layer (module 1c) draws the precincts of the
+   * largest counties that publish a map of them, and the card says whether it
+   * draws this county's; elsewhere it cannot say which of the four represents
+   * the point. The county's other elected officers (sheriff,
    * county clerk, tax assessor-collector) are not named. Both gaps are
    * recorded in gap tx-county-officials.
    *
@@ -17655,18 +17661,22 @@ function initTexasExplorer() {
           name: findPropCI(props, ["name"]),
           geoid: findPropCI(props, ["geoid"]),
           officials: null,
-          commissioners: null
+          commissioners: null,
+          precinctsDrawn: false
         };
         // a roster's own failure is not this layer's failure: a miss names
         // nobody from that roster, and the other roster still answers
         var none = function () { return null; };
         return Promise.all([
           loadTxCountyOfficials().then(null, none),
-          loadTxCountyCommissioners().then(null, none)
+          loadTxCountyCommissioners().then(null, none),
+          // which counties the County Commissioner Precinct layer draws
+          loadTxPrecinctCounties().then(null, none)
         ]).then(function (rosters) {
           var key = result.geoid != null ? String(result.geoid) : null;
           result.officials = (rosters[0] && key) ? rosters[0][key] || null : null;
           result.commissioners = (rosters[1] && key) ? rosters[1][key] || null : null;
+          result.precinctsDrawn = !!(rosters[2] && key && rosters[2][key]);
           return result;
         });
       });
@@ -17731,13 +17741,22 @@ function initTexasExplorer() {
             "the current source."
         });
       }
-      if (commissioners) {
+      if (commissioners && result.precinctsDrawn) {
         rows.push({
           label: "Which commissioner represents this point",
           value: "Each of the four commissioners is elected from one " +
-            "commissioner precinct. This app does not draw commissioner " +
-            "precincts yet, so it cannot say which of the four represents " +
-            "this point. The county's own website shows its precincts."
+            "commissioner precinct. The County Commissioner Precinct layer " +
+            "draws " + String(result.name) + "'s precincts and names the " +
+            "commissioner for this point's precinct."
+        });
+      } else if (commissioners) {
+        rows.push({
+          label: "Which commissioner represents this point",
+          value: "Each of the four commissioners is elected from one " +
+            "commissioner precinct. This app does not draw " +
+            String(result.name) + "'s commissioner precincts yet, so it cannot " +
+            "say which of the four represents this point. The county's own " +
+            "website shows its precincts."
         });
       } else {
         rows.push({
@@ -17745,9 +17764,16 @@ function initTexasExplorer() {
           value: "The county judge is elected by the whole county and presides " +
             "over the commissioners court. Its other four members are " +
             "commissioners, each elected from one commissioner precinct. They " +
-            "are not named here yet, and this app does not draw commissioner " +
-            "precincts, so it could not say which of the four represents this " +
-            "point. The county's own website names them."
+            "are not named here yet" +
+            (result.precinctsDrawn
+              // only when the commissioners' file failed: every drawn county
+              // is in it
+              ? ". The County Commissioner Precinct layer draws this county's " +
+                "precincts. "
+              : ", and this app does not draw this county's commissioner " +
+                "precincts, so it could not say which of the four represents " +
+                "this point. ") +
+            "The county's own website names them."
         });
       }
       rows.push({
@@ -17892,6 +17918,116 @@ function initTexasExplorer() {
         url: "https://data.capitol.texas.gov/dataset/precincts"
       };
     }
+  });
+
+  /* ---------- 1c. County Commissioner Precinct ----------
+   * The commissioner precincts of the largest Texas counties that publish a
+   * map of them: Harris, Dallas (which calls them districts), Tarrant, Bexar,
+   * Travis, Fort Bend, Williamson, Cameron and Hays. Pre-built by
+   * tx/scripts/build_tx_commissioner_precincts.py through
+   * scripts/city_ward_maps.py, which holds each map to the Census outline of
+   * its county and to the 2020 census (its precincts hold nearly equal numbers
+   * of people, as a current map does), so a click is answered in the browser
+   * and no point is sent anywhere. Every county the commissioners file names
+   * is drawn or named by the builder with the reason it is not.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * commissioners file (data/app/tx-county-commissioners.json, the same
+   * loader) in the shape that card reads (txCourtsAsCouncils): the
+   * commissioner the precinct's voters elect, where the name comes from, and
+   * whose map the line is drawn from. The layer hides in every other county
+   * (coverage), and the County card says which counties it draws.
+   * ---------- */
+  var TX_PRECINCT_FILE = "data/app/tx-commissioner-precincts.json";
+  // {GEOID: true} for each county the precinct file draws
+  var loadTxPrecinctCounties = makeCached(function () {
+    return fetchJSONWithRetry(TX_PRECINCT_FILE, {}, 2).then(function (geo) {
+      var drawn = {};
+      ((geo && geo.features) || []).forEach(function (f) {
+        var geoid = f.properties && f.properties.geoid;
+        if (geoid != null) drawn[String(geoid)] = true;
+      });
+      return drawn;
+    });
+  });
+  // The commissioners file in the shape the council cards read: one seat per
+  // precinct, each elected by its own voters. The county judge, elected by
+  // the whole county, is on the County card.
+  function txCourtsAsCouncils(roster, drawn) {
+    var out = {};
+    Object.keys(roster || {}).forEach(function (geoid) {
+      var rec = roster[geoid];
+      if (!rec || !rec.seats || !rec.county) return;
+      var word = rec.seats.some(function (s) { return /District/.test(String(s.seat)); })
+        ? "District" : "Precinct";
+      var read = txDirectoryDate(rec.asOf);
+      out[geoid] = {
+        name: String(rec.county),
+        body: "Commissioners Court",
+        how: "A county judge elected by the whole county presides over the " +
+          "commissioners court, and each of its four commissioners is elected by " +
+          "the voters of one commissioner " + word.toLowerCase() + ".",
+        // asOf is when these names were first read in this form, not the last
+        // look, so the card says so in the County card's words
+        note: "As listed on " + String(rec.source || rec.county + "'s own website") +
+          (rec.readOnce === true
+            ? ", read there once by hand" + (read ? " on " + read : "") +
+              ". This app's weekly check does not read that site."
+            : (read ? ", where this app first found these names on " + read : "") +
+              ". This app looks at the page again every week."),
+        wardWord: word,
+        wardsDrawn: !!(drawn && drawn[geoid]),
+        seats: rec.seats.map(function (s) {
+          var seat = {
+            role: "Commissioner", seat: word + " " + String(s.number),
+            ward: String(s.number), byWard: true,
+            sourceUrl: s.sourceUrl || rec.sourceUrl
+          };
+          if (s.vacant === true) seat.vacant = true;
+          else seat.name = String(s.name);
+          return seat;
+        })
+      };
+    });
+    return out;
+  }
+  var txCommissionersCourts = cityCouncils({
+    load: function () {
+      return Promise.all([
+        loadTxCountyCommissioners(),
+        loadTxPrecinctCounties().then(null, function () { return {}; })
+      ]).then(function (got) { return txCourtsAsCouncils(got[0], got[1]); });
+    },
+    memberWord: "commissioner",
+    place: "county"
+  });
+  function inDrawnPrecinctCounty(point) {
+    return Promise.all([loadStateCounties(), loadTxPrecinctCounties()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          return !!(geoid != null && got[1][String(geoid)]);
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Commissioner Precinct",
+    councils: txCommissionersCourts,
+    file: TX_PRECINCT_FILE,
+    coverage: inDrawnPrecinctCounty,
+    cardName: "County card",
+    clerk: "the county's elections office",
+    // Inside a drawn county the precincts tile it, so this is reached only
+    // where the County layer's file and this one round differently.
+    emptyNote: "No commissioner precinct is drawn at this point. The County card " +
+      "names the county's commissioners.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
   });
 
   /* ---------- 2. U.S. House — boundary + roster join ----------
@@ -21054,6 +21190,9 @@ function initTexasExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "tx-senate", "tx-house", "tx-court-of-appeals",
+    // the commissioner precinct follows the legislature and the courts, as
+    // Florida's commission districts and Arizona's supervisor districts do
+    "county-commissioner",
     "school-district-unified", "school-district-elementary", "school-district-secondary",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "tribal-government",
@@ -21583,12 +21722,13 @@ function initTexasExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
-    "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
-    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE",
-    "#753B07": "#D7864B", "#7A5C3E": "#CFA57C", "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9",
-    "#8C2E4A": "#F47294", "#A05F00": "#FBA23D", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1",
-    "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA", "#D19133": "#FFD6A3"};
+    "#1B4F8C": "#5CA0F5", "#1F6F6B": "#5DC0BA", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE",
+    "#2F6B3A": "#6FBE7B", "#3B8FD4": "#A2D2FF", "#3E9A95": "#6BE3DC", "#41B6E6": "#C6EBFD",
+    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
+    "#5E3A8C": "#B283F4", "#6B7280": "#B1BACE", "#753B07": "#D7864B", "#7A5C3E": "#CFA57C",
+    "#8163AE": "#CAAAFE", "#88637C": "#DAA7C9", "#8C2E4A": "#F47294", "#A05F00": "#FBA23D",
+    "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA",
+    "#D19133": "#FFD6A3"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

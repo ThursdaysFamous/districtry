@@ -26,7 +26,9 @@ Code** — three nearest-N layers from the USGS National Map (**Police Station**
 EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the Census's
 tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page)
 and **City Council District** (`city-ward`, 267 districts in 45 of the 119 cities, each from a
-map the city or its county publishes, joined to the City card's roster) and **Voting Precinct**
+map the city or its county publishes, joined to the City card's roster), **County Commissioner
+Precinct** (`county-commissioner`, 36 precincts in 9 counties, each from the county's own map,
+joined to the County card's commissioners) and **Voting Precinct**
 (`voting-precinct`, all 9,614 precincts in 254 counties, from the Texas Legislative Council's
 statewide file for the 2026 primary election, drawn from a tile archive).
 
@@ -141,8 +143,18 @@ bytes; a county whose page cannot be read keeps its last record, and the weekly 
 fails so the miss is seen. A seat the county's page lists as vacant ships as `vacant: true` with no
 name and the card reads "Vacant" under it (Jeff Davis County's precinct 4, read 2026-11-17, on Adam's
 rule of 2026-11-16 that a seat a government source shows vacant is shown); the builder refuses a page
-naming fewer than two of the four. No commissioner precinct is drawn, so the card names all four and
-says it cannot say which represents the point. No other county officer is named yet, and the
+naming fewer than two of the four. **The County Commissioner Precinct layer** (`county-commissioner`,
+since 2026-12-06) draws the precincts of nine counties (Harris, Dallas, Tarrant, Bexar, Travis, Fort
+Bend, Williamson, Cameron, Hays) from each county's own map, through
+`tx/scripts/build_tx_commissioner_precincts.py`, and names the precinct's own commissioner from this
+file; in those counties the County card says the layer names the point's commissioner, and elsewhere
+it names all four and says it cannot say which represents the point. The builder takes its counties
+from this file and names every other county in it with the reason it is not drawn (Galveston's 2026
+map was not used for the 2026 election, In re Rose; Hidalgo's, Bell's, Brazos's and Collin's
+published maps predate the 2021 redistricting; Montgomery's map may be subject to restrictions on
+redistribution; Denton's gives the precinct only beside its commissioners' details; no map published by
+the county was found for eight more). A map's own date and population columns are read as well as the census
+check, because a pre-2021 map can pass it (Hidalgo's did). No other county officer is named yet, and the
 cards say so. Recorded as gap `tx-county-officials`. **Each county whose commissioners are read has a page of its own
 since 2026-11-17** (Adam's "merge" of that day): `tx/county-commissioner/<county>.html`, 237 pages
 from `scripts/build_county_pages.py`, naming the county judge as a section above the four
@@ -247,7 +259,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Texas (`texas`) — https://districtry.com/tx/
 - Geocoders: address Photon (Texas-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Texas-bounded, serial >=1s queue)
 - Ground truth: 30.27467,-97.74035 (Texas State Capitol, 1100 Congress Avenue, Austin, Travis County) → county Travis County; us-house 37; tx-senate 14; tx-house 49; tx-court-of-appeals 3rd Court of Appeals District. Negative point 28.50000,-101.50000 (The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 17 registered (political 6, safety 2, schools 3, geography 6); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
+- Layers: 18 registered (political 7, safety 2, schools 3, geography 6); `registerLayer(` floor 10. Debug namespace `window.TexasExplorer`.
 - Scheduled workflows: `update-tx-congress-roster.yml` (Mon 20:33 UTC); `update-tx-legislature-roster.yml` (Tue 20:33 UTC); `update-tx-county-officials.yml` (Wed 20:33 UTC); `update-tx-county-commissioners.yml` (Thu 20:33 UTC); `tx-validate-sources.yml` (1st of month 22:23 UTC).
 - Source registry: `tx/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -342,7 +354,10 @@ count-guarded, refreshed weekly by CI as reviewed PRs. `scripts/validate_chamber
 `tx-city-councils.json` (`tx/scripts/build_tx_city_councils.py`) is kept by hand from each city's
 own pages and proved against them on every build; the weekly job re-reads the pages and reports a
 change rather than rebuilding. `tx-city-wards.json` (`tx/scripts/build_tx_city_wards.py`) is
-re-read quarterly by hand (`WATCH.md`).
+re-read quarterly by hand (`WATCH.md`), and so is `tx-commissioner-precincts.json`
+(`tx/scripts/build_tx_commissioner_precincts.py`, since 2026-12-06), whose card reads its names
+from `tx-county-commissioners.json` through an adapter in `index.html` (`txCourtsAsCouncils`, given
+to the engine's council card by its `load` option).
 `tx-precincts.json` (`tx/scripts/build_tx_precincts.py`, since 2026-12-03) holds all 9,614 voting
 precincts from the Texas Legislative Council's statewide file for the 2026 primary election
 (Creative Commons Attribution; the card credits the Council). The builder stops when the dataset page

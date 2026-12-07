@@ -405,6 +405,7 @@ python3 wv/scripts/build_wv_city_councils.py --check             # Charleston's 
 python3 ca/scripts/build_ca_county_officials.py --check         # California's boards of supervisors outside San Francisco as shipped: one record for each of the 57 counties, San Francisco left to the city's own roster, five numbered seats each, and every name a person's
 python3 tx/scripts/build_tx_county_officials.py --check         # Texas's county judges as shipped: one record for each of the 254 counties, one county judge's seat each, every name a person's, and every record carrying the directory file's address and date
 python3 tx/scripts/build_tx_county_commissioners.py --check     # Texas's county commissioners as shipped: every record a county the builder reads, four numbered seats with four different names that pass the fleet's name test, and the county's own page and read date on each
+python3 tx/scripts/build_tx_commissioner_precincts.py --check  # Texas's commissioner precincts against their record: 36 in nine counties, every county the commissioners file names drawn or named in the builder's UNDRAWN with the reason
 python3 pa/scripts/build_pa_county_commissioners.py --check     # Pennsylvania's county boards on the County card: every county the layer draws, every hand-read name in its kept excerpt
 python3 fl/scripts/build_fl_county_commissioners.py --check     # the same for Florida
 python3 az/scripts/build_az_county_supervisors.py --check       # the same for Arizona's supervisors

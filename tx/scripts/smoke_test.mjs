@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "tx-senate", "tx-house", "tx-court-of-app
 const EXPECT_DISTRICT = { "county": "Travis County", "us-house": "37", "tx-senate": "14", "tx-house": "49", "tx-court-of-appeals": "3rd Court of Appeals District" };
 const NEGATIVE_POINT = "28.50000,-101.50000"; // The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Texas";
-const EXPECT_LAYERS = 17;
+const EXPECT_LAYERS = 18;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "TexasExplorer";
@@ -1147,10 +1147,15 @@ try {
   //      - At the Capitol the card names the court, the judge as County
   //        Judge and each commissioner under its seat, credits the
   //        directory's dated file and the county's own website with the date
-  //        its names were first read, says it cannot say which commissioner
-  //        represents the point, and links the directory's file and the
+  //        its names were first read, says the County Commissioner Precinct
+  //        layer draws the county's precincts (or, if the shipped precinct
+  //        file does not draw it, that it cannot say which commissioner
+  //        represents the point), and links the directory's file and the
   //        county's page. The links sit outside the card body, so they are
   //        read from the layer's block.
+  //      - In Montgomery County, which the precinct file does not draw, the
+  //        card names the four and says it cannot say which represents the
+  //        point.
   //      - A seat the directory lists as vacant reads "Vacant" and names
   //        nobody.
   //      - A commissioner's seat the county's own page lists as vacant
@@ -1164,7 +1169,8 @@ try {
   //        names were read once on that date and does not promise a weekly
   //        look.
   //      - The commissioners' file refused: the judge is named and the card
-  //        says the commissioners are not named here yet.
+  //        says the commissioners are not named here yet (and, in a county
+  //        the precinct file draws, that the precinct layer draws it).
   //      - The judges' file refused: the commissioners are named and the card
   //        says the list of county judges did not load.
   //      - Both refused: the card still names the county and says the lists
@@ -1173,7 +1179,10 @@ try {
     const counties = shipped("state-counties.json");
     const roster = shipped("tx-county-officials.json");
     const commissioners = shipped("tx-county-commissioners.json");
+    const precinctFile = shipped("tx-commissioner-precincts.json");
+    const drawnCounties = new Set(precinctFile.features.map((f) => String(f.properties.geoid)));
     const at = propsAt(counties, POINT)[0] || {};
+    const drawn = drawnCounties.has(String(at.GEOID));
     const rec = roster[String(at.GEOID)] || {};
     const seat = (rec.seats || [])[0] || {};
     const court = commissioners[String(at.GEOID)] || {};
@@ -1209,7 +1218,8 @@ try {
       const read = longDate(court.asOf);
       const want = [
         "County Judge", ...(court.seats || []).map((s) => s.seat),
-        "cannot say which of the four represents this point",
+        drawn ? `The County Commissioner Precinct layer draws ${at.NAME}'s precincts and names the commissioner for this point's precinct`
+          : "cannot say which of the four represents this point",
         "Where the county judge's name comes from", "judicial directory",
         dated ? `in the file dated ${dated}` : "(no file date)",
         "A county judge who took office after that date is not shown here",
@@ -1226,6 +1236,24 @@ try {
           !!court.sourceUrl && links.includes(court.sourceUrl),
         `county=${at.NAME} judge=${seat.name} commissioners=${names.length} missing=${missing} ` +
           `links=${links.includes(rec.sourceUrl)}/${links.includes(court.sourceUrl)} text=${text.slice(0, 120)}`);
+    }
+
+    {
+      const MONTGOMERY = "30.32927,-95.51467"; // build_tx_commissioner_precincts.py's own outside point
+      const mc = propsAt(counties, MONTGOMERY)[0] || {};
+      const mcCourt = commissioners[String(mc.GEOID)] || { seats: [] };
+      const mcNames = mcCourt.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${MONTGOMERY}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("in Montgomery County, whose precincts are not drawn, the County card names the four and says it cannot say which represents the point",
+        !info.error && mc.NAME === "Montgomery County" && !drawnCounties.has(String(mc.GEOID)) &&
+          mcNames.length === 4 && mcNames.every((n) => text.includes(n)) &&
+          text.includes("This app does not draw Montgomery County's commissioner precincts yet") &&
+          !text.includes("The County Commissioner Precinct layer draws"),
+        `county=${mc.NAME} names=${mcNames.length} text=${text.slice(0, 200)}`);
+      await context.close();
     }
 
     {
@@ -1281,7 +1309,9 @@ try {
       check("the County card names the judge and says the commissioners are not named when their file is refused",
         !info.error && !!seat.name && text.includes(seat.name) && noneNamed(text) &&
           text.includes("four members are commissioners") && text.includes("They are not named here yet") &&
-          text.includes("Where this name comes from"),
+          text.includes("Where this name comes from") &&
+          text.includes("The County Commissioner Precinct layer draws this county's precincts") === drawn &&
+          text.includes("this app does not draw this county's commissioner precincts") === !drawn,
         `text=${text.slice(0, 200)}`);
     }
 
@@ -1299,6 +1329,62 @@ try {
         !info.error && !!at.NAME && text.includes(at.NAME) && noneNamed(text) &&
           text.includes("did not load, so no one is named here") && !(seat.name && text.includes(seat.name)),
         `text=${text.slice(0, 160)}`);
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS NINE COUNTIES
+  //     (tx-commissioner-precincts.json, since 2026-12-06). The precinct at
+  //     each point, whose map it is and the commissioner's name are read from
+  //     the shipped files, so the fixture moves with a rebuild and a weekly
+  //     refresh of the names.
+  //       - At the Capitol (Travis), and at build_tx_commissioner_precincts.py's
+  //         own `inside` points for Harris, Dallas (which calls them
+  //         districts), Bexar and Cameron, the card names the precinct and its
+  //         own commissioner alone, and whose map the line is drawn from.
+  //       - In Montgomery, Collin and Galveston counties, whose precincts are
+  //         not drawn (the builder's `outside` points), the layer hides and
+  //         stays on.
+  {
+    const precincts = shipped("tx-commissioner-precincts.json");
+    const commissioners = shipped("tx-county-commissioners.json");
+    for (const point of [POINT, "29.81030,-95.30485", "32.83234,-96.67439", "29.31857,-98.63599",
+                         "26.12387,-97.19331"]) {
+      const hits = propsAt(precincts, point);
+      const unit = hits[0] || {};
+      const court = commissioners[String(unit.geoid)] || { seats: [] };
+      const own = court.seats.filter((s) => String(s.number) === unit.ward && s.name).map((s) => s.name);
+      const others = court.seats.filter((s) => String(s.number) !== unit.ward && s.name).map((s) => s.name);
+      const word = unit.geoid === "48113" ? "District" : "Precinct";
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commissioner Precinct card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          unit.label === `${word} ${unit.ward}` && text.includes(`Commissioner, ${unit.label}`) &&
+          !!unit.drawnFrom && text.includes(unit.drawnFrom) && /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Montgomery County", "30.32927,-95.51467"],
+                                  ["in Collin County", "33.19294,-96.56758"],
+                                  ["in Galveston County", "29.33081,-94.88458"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commissioner Precinct layer hides ${where}, whose precincts are not drawn`,
+        hidden && stillOn && propsAt(precincts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
     }
   }
 
