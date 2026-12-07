@@ -2,16 +2,36 @@
   "1": {
     "members": [
       {
+        "districtSource": "elected 2026 (District 1, certified canvass)",
+        "name": "Chad Downs",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 1, certified canvass)",
+        "name": "Bruce C. Terstege",
+        "party": "R"
+      },
+      {
         "districtSource": "elected 2024 (District 1, certified canvass)",
         "name": "Timothy Siemer",
         "party": "R"
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "2": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 2, certified canvass)",
+        "name": "Ryan Hinkamper",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 2, certified canvass)",
+        "name": "Barbara J Fletcher",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 2, certified canvass)",
         "name": "Mark Thomas Sorensen",
@@ -19,21 +39,37 @@
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "3": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 3, certified canvass)",
+        "name": "Mark Dietrich",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 3, certified canvass)",
         "name": "David P Bellis",
         "party": "R"
       }
     ],
+    "note": "2 of this district's 3 seats named. The November 2026 ballot had no candidate for the third seat, and no source this project can read names who fills it.",
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "4": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 4, certified canvass)",
+        "name": "Travis L. Cooley",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 4, certified canvass)",
+        "name": "M. Steve McQueen",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 4, certified canvass)",
         "name": "Jeremy Daniel Farlow",
@@ -41,10 +77,20 @@
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "5": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 5, certified canvass)",
+        "name": "Tim Finlay",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 5, certified canvass)",
+        "name": "Jon McCoy",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 5, certified canvass)",
         "name": "Robert E Reich",
@@ -52,10 +98,20 @@
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "6": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 6, certified canvass)",
+        "name": "John R. Gunther",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 6, certified canvass)",
+        "name": "Bradley W. Poulter",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 6, certified canvass)",
         "name": "David DL McCleary",
@@ -63,10 +119,20 @@
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "7": {
     "members": [
+      {
+        "districtSource": "elected 2026 (District 7, certified canvass)",
+        "name": "Joe Zanger",
+        "party": "R"
+      },
+      {
+        "districtSource": "elected 2026 (District 7, certified canvass)",
+        "name": "Russell E. Hinkamper",
+        "party": "R"
+      },
       {
         "districtSource": "elected 2024 (District 7, certified canvass)",
         "name": "Brent A Fischer",
@@ -74,20 +140,13 @@
       }
     ],
     "seats": 3,
-    "sourceUrl": "https://platinumelectionresults.com/history/reports/summary/2024_ge/54"
+    "sourceUrl": "https://www.adamscountyil.gov/home/showpublisheddocument/14169/639305268852570000"
   },
   "board": {
     "address": "Adams County Courthouse, 507 Vermont Street, Quincy, IL 62301",
     "clerkPhone": "(217) 277-2150",
     "note": "Names come from Adams County's certified election canvasses. The county's own board page cannot be read by an automated client, so no per-member phone or e-mail is published here.",
     "resultsUrl": "https://platinumelectionresults.com/history",
-    "sourceUrl": "https://www.adamscountyil.gov/county-board",
-    "unreadElections": [
-      {
-        "election": "November 2026 general",
-        "status": "not published",
-        "url": "https://platinumelectionresults.com/history/reports/summary/2026_ge/54"
-      }
-    ]
+    "sourceUrl": "https://www.adamscountyil.gov/county-board"
   }
 }
