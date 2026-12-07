@@ -1332,23 +1332,27 @@ try {
     }
   }
 
-  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS NINE COUNTIES
-  //     (tx-commissioner-precincts.json, since 2026-12-06). The precinct at
+  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS SEVENTEEN COUNTIES
+  //     (tx-commissioner-precincts.json, since 2026-12-06; eight more since
+  //     2026-12-07). The precinct at
   //     each point, whose map it is and the commissioner's name are read from
   //     the shipped files, so the fixture moves with a rebuild and a weekly
   //     refresh of the names.
   //       - At the Capitol (Travis), and at build_tx_commissioner_precincts.py's
   //         own `inside` points for Harris, Dallas (which calls them
-  //         districts), Bexar and Cameron, the card names the precinct and its
-  //         own commissioner alone, and whose map the line is drawn from.
+  //         districts), Bexar, Cameron and Smith (whose line is the City of
+  //         Tyler's map), the card names the precinct and its own commissioner
+  //         alone, and whose map the line is drawn from.
   //       - In Montgomery, Collin and Galveston counties, whose precincts are
-  //         not drawn (the builder's `outside` points), the layer hides and
-  //         stays on.
+  //         not drawn (the builder's `outside` points), and in Guadalupe County,
+  //         whose published map was read and refused on 2026-12-07 (its
+  //         representative point on the County layer's file), the layer hides
+  //         and stays on.
   {
     const precincts = shipped("tx-commissioner-precincts.json");
     const commissioners = shipped("tx-county-commissioners.json");
     for (const point of [POINT, "29.81030,-95.30485", "32.83234,-96.67439", "29.31857,-98.63599",
-                         "26.12387,-97.19331"]) {
+                         "26.12387,-97.19331", "32.23899,-95.37794"]) {
       const hits = propsAt(precincts, point);
       const unit = hits[0] || {};
       const court = commissioners[String(unit.geoid)] || { seats: [] };
@@ -1369,7 +1373,8 @@ try {
     }
     for (const [where, point] of [["in Montgomery County", "30.32927,-95.51467"],
                                   ["in Collin County", "33.19294,-96.56758"],
-                                  ["in Galveston County", "29.33081,-94.88458"]]) {
+                                  ["in Galveston County", "29.33081,-94.88458"],
+                                  ["in Guadalupe County", "29.61172,-97.96477"]]) {
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
       const hidden = await page

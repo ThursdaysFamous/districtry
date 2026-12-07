@@ -234,8 +234,8 @@ PROVENANCE = [
         "app_file": "tx-commissioner-precincts.json",
         "source_url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
         "note": (
-            "The commissioner precincts of 9 counties, each from the county's "
-            "own map (tx/scripts/build_tx_commissioner_precincts.py names each "
+            "The commissioner precincts of 17 counties, each from the county's "
+            "own map or a city's map of it (tx/scripts/build_tx_commissioner_precincts.py names each "
             "layer; the link is Harris County's), pre-built through "
             "scripts/city_ward_maps.py, which takes the counties to draw from "
             "tx/data/app/tx-county-commissioners.json and stops a county whose "

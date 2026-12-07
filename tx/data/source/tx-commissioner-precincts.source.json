@@ -1,23 +1,47 @@
 {
  "districts_per_geoid": {
+  "48021": 4,
   "48029": 4,
   "48061": 4,
+  "48091": 4,
   "48113": 4,
+  "48135": 4,
   "48157": 4,
+  "48183": 4,
   "48201": 4,
   "48209": 4,
+  "48251": 4,
+  "48397": 4,
+  "48423": 4,
   "48439": 4,
+  "48441": 4,
   "48453": 4,
   "48491": 4
  },
- "fetched": "2026-12-06",
+ "fetched": "2026-12-07",
  "fingerprint": {
-  "districts": 36,
-  "sha256": "324bd308c652f289edb55c8369b8091f15189ae1419b30ca12e2df44dd2f3d07"
+  "districts": 68,
+  "sha256": "bee6c1637d0586d1bb07b62ce7d408ec4689a6980ca62f5d31737f3904111ab1"
  },
  "places_layer": "tx/data/app/state-counties.json (the Census Bureau's county outlines)",
- "shipped_sha256": "a862e9ca9fda1811dc5707dea3b5d65a1b92fd80ee2c37626022356172c3d01e",
+ "shipped_sha256": "92dac3a95f9f23466137d35818f4b9b124ad35c47e17c04137fa8ccc5ffdc658",
  "sources": {
+  "48021": {
+   "city": "Bastrop County",
+   "covers_place_pct": 100.0,
+   "field": "precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e841f35d2a4efee338b0c9329159155cb207cfb2a4780c69ff2607d33f3eaaa3"
+   },
+   "item": "59c72269444b4495a62ccb14559afae6",
+   "layer": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": "2023-01-03T15:45:51Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
   "48029": {
    "city": "Bexar County",
    "covers_place_pct": 100.0,
@@ -50,6 +74,22 @@
    "records": 4,
    "where": "1=1"
   },
+  "48091": {
+   "city": "Comal County",
+   "covers_place_pct": 100.0,
+   "field": "Precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "dd886cf5d5c4a6ea98871e4058be8de7cb91e80a665835b7bb46896d176b4ac8"
+   },
+   "item": null,
+   "layer": "https://cceo.co.comal.tx.us/arcgissrv/rest/services/DataPortal/CommissionerPrecinctsOpenData/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
   "48113": {
    "city": "Dallas County",
    "covers_place_pct": 100.0,
@@ -62,6 +102,22 @@
    "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/DC_CCs_Adopted_2021_Rev1/FeatureServer/0",
    "layer_edited": "2023-01-24T03:11:20Z",
    "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48135": {
+   "city": "Ector County",
+   "covers_place_pct": 99.9,
+   "field": "Pct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "664fb3461593007dcee852f4586f00e91e54bb7c281d2468789ade1146b5d8b1"
+   },
+   "item": "7157c30e5c6f45438f5d97ccbbdc28c1",
+   "layer": "https://services2.arcgis.com/8kTyJ7vw4XFlquQK/arcgis/rest/services/CountyPrecincts/FeatureServer/25",
+   "layer_edited": "2025-01-07T14:10:40Z",
+   "outside_place_pct": 0.2,
    "part_records_joined": 0,
    "records": 4,
    "where": "1=1"
@@ -81,6 +137,22 @@
    "part_records_joined": 0,
    "records": 4,
    "where": "1=1"
+  },
+  "48183": {
+   "city": "Gregg County",
+   "covers_place_pct": 99.6,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "d9a4b844f19dc0e69e0591edc6d0a56ed23c3573142060f6dd3ad4567d7710c2"
+   },
+   "item": "ed13c028f6f145c1a751acaed5c1d2d6",
+   "layer": "https://cloud.longviewtexas.gov/arcgis/rest/services/WebMaps/OpenData/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "COUNTY='GREGG'"
   },
   "48201": {
    "city": "Harris County",
@@ -114,6 +186,54 @@
    "records": 4,
    "where": "1=1"
   },
+  "48251": {
+   "city": "Johnson County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "fcc71e101d7e70ed31d153da792988c49387bde94aabb18715afc507d459c2da"
+   },
+   "item": "4f0fc974c864412995463a458058facf",
+   "layer": "https://services7.arcgis.com/gVohhGAlfFScDJGs/arcgis/rest/services/County_Precincts_2021/FeatureServer/0",
+   "layer_edited": "2026-10-27T16:54:45Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48397": {
+   "city": "Rockwall County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "191321cd0652537125d0ea31a0115074d6567b4d5ee77533d0a36987c7c16e12"
+   },
+   "item": "68ec5a5323094b05a0e0832224aa4f60",
+   "layer": "https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/Precincts_2022/FeatureServer/0",
+   "layer_edited": "2025-03-10T18:38:43Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48423": {
+   "city": "Smith County",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "807e3929f67d39a0f3d6780b7100a3a75703b0e6232e4ad4fdd2494d7964561a"
+   },
+   "item": "6e90dbb4c7d643e5bb2ac87e0248292b",
+   "layer": "https://gis.cityoftyler.net/arcgis/rest/services/Commissioner_Precincts/FeatureServer/3",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "Expire IS NULL"
+  },
   "48439": {
    "city": "Tarrant County",
    "covers_place_pct": 99.9,
@@ -126,6 +246,22 @@
    "layer": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/CommissionerPrecinct/MapServer/0",
    "layer_edited": null,
    "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48441": {
+   "city": "Taylor County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f898f8e0dbb94eaae728134d6e15a9d23e8fdf086d8f57364fec774a81c50379"
+   },
+   "item": "9ea8a044086f45eaa1c794afeba4dd02",
+   "layer": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Boundaries_and_Precincts/FeatureServer/1",
+   "layer_edited": "2022-01-27T19:22:46Z",
+   "outside_place_pct": 0.0,
    "part_records_joined": 0,
    "records": 4,
    "where": "1=1"
