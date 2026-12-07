@@ -25,12 +25,13 @@ file is the list read here: every county it names is drawn or in UNDRAWN with
 the reason (TxSpec below). Dallas calls its precincts districts, and its page
 says so, so its card does too.
 
-THE MAPS, read on 2026-12-06 with the districtry token, robots.txt first
-(services*.arcgis.com answer robots.txt with HTTP 403, which reads as no
-policy). Only each layer's precinct field and geometry are read; the fields
-beside it that carry a commissioner's name, picture, address, telephone or web
-page never are. Each item's licence was read first; none carries more than a
-disclaimer of accuracy, and Tarrant's says "Public":
+THE MAPS, read on 2026-12-06 (the first nine) and 2026-12-07 (the rest) with
+the districtry token, robots.txt first (services*.arcgis.com answer robots.txt
+with HTTP 403, which reads as no policy). Only each layer's precinct field and
+geometry are read; the fields beside it that carry a commissioner's name,
+picture, address, telephone or web page never are. Each item's licence was
+read first; none forbids copying, and none carries more than a disclaimer of
+accuracy but Abilene's (below); Tarrant's says "Public":
   * Harris (48201): "Harris County Commissioner Precinct Boundaries" (item
     a51b563d, the Harris County Online Repository organisation, credited to the
     Office of the Harris County Attorney; "Official Commissioner's Precinct
@@ -58,6 +59,36 @@ disclaimer of accuracy, and Tarrant's says "Public":
     below places 106,234 and 107,816 in them); the lines are what is drawn.
   * Hays (48209): "Hays County Commissioner Precincts" (item 1ceb340a, the Hays
     County Development Services organisation), CommPrcnt.
+  * Smith (48423): the City of Tyler's "Commissioner Precincts" on the city's
+    own server (item 6e90dbb4), DISTRICTID, reading only the records with no
+    expiry date: the layer keeps each precinct's earlier lines with the dates
+    they applied, and the current lines of Precincts 1 and 3 took effect on
+    1 January 2025, those of 2 and 4 on 1 January 2023. (Smith County's own
+    copy, item 5e205940 from its 911 district, was last changed in August
+    2021.)
+  * Johnson (48251): "County Precincts 2022" (item 4f0fc974, the Johnson
+    County organisation: "Updated in 2021 to reflect 2020 Census"), DISTRICT
+    ("PRECINCT 1" to "PRECINCT 4").
+  * Ector (48135): "CountyPrecincts" (item 7157c30e, "provided by the County of
+    Ector"), Pct.
+  * Comal (48091): "Commissioner Precincts Open Data" on the county's own
+    server, cceo.co.comal.tx.us (item 5c9dd96a), Precinct; the layer gives
+    2025 as the year its lines took effect.
+  * Rockwall (48397): "Precincts_2022" (item 68ec5a53, the Rockwall County
+    organisation), DISTRICT; the layer's own population column adds up to the
+    2020 census's count of the county, 107,819.
+  * Bastrop (48021): "Commissioner_Precincts" (item 59c72269, Bastrop County
+    Online Maps), precinct, in effect from 1 January 2022.
+  * Taylor (48441): layer 1 of the City of Abilene's "Boundaries and
+    Precincts" (item 9ea8a044), DISTRICT; its population column adds up to the
+    2020 census's count of the county, 143,208. Its licence says the city made
+    the map for its own internal use and not for the public, and disclaims its
+    accuracy; it does not forbid copying or redistribution.
+  * Gregg (48183): the City of Longview's "Commissioner Precinct" layer on the
+    city's own server (cloud.longviewtexas.gov; the city's open data item
+    6ec4f991 says it was made from Gregg County's data and shows the precincts
+    as of November 2021), DISTRICT, reading only the records whose COUNTY is
+    GREGG: the layer also draws four neighbouring counties' precincts.
 
 NOT DRAWN (measured 2026-12-06), each named in UNDRAWN:
   * Galveston: the county adopted new precinct lines in 2026, after the March
@@ -88,6 +119,35 @@ NOT DRAWN (measured 2026-12-06), each named in UNDRAWN:
   * Lubbock, Webb, McLennan, Jefferson, Ellis and Nueces: an ArcGIS Online
     search for each county's commissioner precincts found no layer the county
     publishes.
+NOT DRAWN (measured 2026-12-07):
+  * Guadalupe: the county's open data layer (item 2dd633a4) is described as
+    "Guadalupe County's adopted 2012 precinct boundary lines", the copy on the
+    county's own server answers queries without shapes, and Seguin Today
+    reported in 2021 that the county was weighing new map options after the
+    2020 census. Its precincts differ by 7.85% on that census, so the census
+    check alone would not have caught an old map.
+  * Midland: the City of Midland's map server and election map publish voting
+    precincts, not commissioner precincts; nothing from the county was found.
+  * Parker: the county's maps page links its commissioner precinct map as a
+    PDF; the interactive map it links to is hosted by a university's ArcGIS
+    organisation and shows voting precincts.
+  * Kaufman and Wichita: an ArcGIS Online search and a web search found no
+    layer.
+  * Randall: the City of Amarillo's layer (item e7673aa9) was last edited on
+    17 July 2017, and its precincts differ by 10.48% on the 2020 census.
+  * Grayson: the county's public map draws its commissioner precincts from
+    maps.co.grayson.tx.us on port 6443, which reset the connection on every
+    attempt, robots.txt included.
+  * Tom Green: the only layer found, the City of San Angelo's elections layer
+    (item b309d321), carries a licence forbidding disclosure without the
+    city's written authorization.
+  * Potter: the City of Amarillo publishes Potter County's voting and justice
+    precincts, not its commissioner precincts.
+  * Hunt: the county publishes its commissioner precinct map only as a PDF.
+  * Bowie: the City of Texarkana's layer (item 6551f134) differs by 13.90% on
+    the 2020 census.
+  * Liberty: no layer from the county was found; the Houston-Galveston Area
+    Council's map of its precincts differs by 11.06% on the 2020 census.
   * every other county the roster names: no map has been read yet.
 
 THE CENSUS CHECK, on every build (census_check in scripts/city_ward_maps.py):
@@ -124,6 +184,8 @@ NOWHERE_MAX = {
     "48453": 250,   # Travis, fourteen blocks 1 to 78 m outside
     "48157": 28,    # Fort Bend, two blocks 2 and 74 m outside
     "48491": 11,    # Williamson, one block 4 m outside
+    "48423": 28,    # Smith, two blocks 0 and 16 m outside (measured 2026-12-07)
+    "48183": 4,     # Gregg, one block 22 m outside (measured 2026-12-07)
 }
 
 
@@ -155,11 +217,11 @@ class TxSpec(cwm.Spec):
 
 
 # Each county's Census outline in state-counties.json; every map covers at
-# least 99.8% of it but Cameron's, 91.1% (measured 2026-12-06; Cameron's
+# least 99.6% of it but Cameron's, 91.1% (measured 2026-12-06 and -07; Cameron's
 # outline takes in water the map leaves out), so `covers` is set a little under.
-def src(geoid, layer, field, drawn_from, pattern=r"([1-4])", covers=99.0):
+def src(geoid, layer, field, drawn_from, pattern=r"([1-4])", covers=99.0, where="1=1"):
     return cwm.Source(geoid, layer, field, pattern, records=4, covers=covers, outside=5.0,
-                      drawn_from=drawn_from)
+                      drawn_from=drawn_from, where=where)
 
 
 SOURCES = (
@@ -190,6 +252,31 @@ SOURCES = (
     src("48209", "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/"
         "HaysCountyCommissionerPrecincts/FeatureServer/0", "CommPrcnt",
         "Hays County's own map of its commissioner precincts"),
+    src("48423", "https://gis.cityoftyler.net/arcgis/rest/services/Commissioner_Precincts/"
+        "FeatureServer/3", "DISTRICTID",
+        "the City of Tyler's map of Smith County's commissioner precincts", where="Expire IS NULL"),
+    src("48251", "https://services7.arcgis.com/gVohhGAlfFScDJGs/arcgis/rest/services/"
+        "County_Precincts_2021/FeatureServer/0", "DISTRICT",
+        "Johnson County's own map of its commissioner precincts", pattern=r"PRECINCT ([1-4])"),
+    src("48135", "https://services2.arcgis.com/8kTyJ7vw4XFlquQK/arcgis/rest/services/"
+        "CountyPrecincts/FeatureServer/25", "Pct",
+        "Ector County's own map of its commissioner precincts"),
+    src("48091", "https://cceo.co.comal.tx.us/arcgissrv/rest/services/DataPortal/"
+        "CommissionerPrecinctsOpenData/MapServer/0", "Precinct",
+        "Comal County's own map of its commissioner precincts"),
+    src("48397", "https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/"
+        "Precincts_2022/FeatureServer/0", "DISTRICT",
+        "Rockwall County's own map of its commissioner precincts"),
+    src("48021", "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/"
+        "Commissioner_Precincts/FeatureServer/0", "precinct",
+        "Bastrop County's own map of its commissioner precincts"),
+    src("48441", "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/"
+        "Boundaries_and_Precincts/FeatureServer/1", "DISTRICT",
+        "the City of Abilene's map of Taylor County's commissioner precincts"),
+    src("48183", "https://cloud.longviewtexas.gov/arcgis/rest/services/WebMaps/OpenData/"
+        "MapServer/7", "DISTRICT",
+        "the City of Longview's map of Gregg County's commissioner precincts",
+        where="COUNTY='GREGG'"),
 )
 
 # why a county the roster names is not drawn (NOT DRAWN above)
@@ -210,6 +297,25 @@ UNDRAWN = {
     "48245": "no map published by Jefferson County was found",
     "48139": "no map published by Ellis County was found",
     "48355": "no map published by Nueces County was found",
+    "48187": "Guadalupe County's published map is described as its 2012 lines, and the county "
+             "drew new map options after the 2020 census",
+    "48329": "no map of Midland County's precincts was found; the City of Midland's map server "
+             "publishes its voting precincts only",
+    "48367": "Parker County publishes its precinct map as a PDF only",
+    "48257": "no map published by Kaufman County was found",
+    "48381": "the City of Amarillo's map of Randall County's precincts was last changed in 2017, "
+             "before the 2020 census",
+    "48181": "Grayson County's map server reset the connection each time it was read",
+    "48485": "no map published by Wichita County was found",
+    "48451": "the only map found, the City of San Angelo's, may not be reproduced without the "
+             "city's written permission",
+    "48375": "no map of Potter County's precincts was found; the City of Amarillo publishes its "
+             "voting and justice precincts only",
+    "48231": "Hunt County publishes its precinct map as a PDF only",
+    "48037": "the City of Texarkana's map of Bowie County's precincts differs by 13.9% on the 2020 "
+             "census",
+    "48291": "no map published by Liberty County was found; the Houston-Galveston Area Council's "
+             "map of its precincts differs by 11.1% on the 2020 census",
 }
 with open(ROSTER, encoding="utf-8") as _fh:
     for _geoid in json.load(_fh):
@@ -230,8 +336,9 @@ SPEC = TxSpec(
     card_noun="commissioner precinct card",
     extra_check=cwm.census_check(MAX_RANGE, NOWHERE_MAX),
     # each county's Precinct (or District) 1's shapely representative point on
-    # the map, measured 2026-12-06, each inside its county on the County
-    # layer's file (between 1.0 km and 8.3 km inside the precinct's edge)
+    # the map, measured 2026-12-06 (the first nine) and 2026-12-07, each inside
+    # its county on the County layer's file (between 1.0 km and 11.9 km inside
+    # the precinct's edge)
     inside=(
         (-95.30485, 29.81030, "48201-1", "a point in Harris County"),
         (-96.67439, 32.83234, "48113-1", "a point in Dallas County"),
@@ -242,6 +349,14 @@ SPEC = TxSpec(
         (-97.66000, 30.50122, "48491-1", "a point in Williamson County"),
         (-97.19331, 26.12387, "48061-1", "a point in Cameron County"),
         (-97.88565, 29.90300, "48209-1", "a point in Hays County"),
+        (-95.37794, 32.23899, "48423-1", "a point in Smith County"),
+        (-97.49867, 32.33006, "48251-1", "a point in Johnson County"),
+        (-102.60831, 31.86986, "48135-1", "a point in Ector County"),
+        (-98.26536, 29.80662, "48091-1", "a point in Comal County"),
+        (-96.48897, 32.93127, "48397-1", "a point in Rockwall County"),
+        (-97.46588, 30.14058, "48021-1", "a point in Bastrop County"),
+        (-100.04297, 32.27928, "48441-1", "a point in Taylor County"),
+        (-94.77061, 32.57953, "48183-1", "a point in Gregg County"),
     ),
     # each county's shapely representative point on the County layer's file,
     # measured 2026-12-06; no precinct is drawn in any of them

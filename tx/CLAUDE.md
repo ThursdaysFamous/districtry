@@ -27,8 +27,8 @@ EMS Station**, **Post Office**), **Tribal Government** (`tribal-government`, the
 tribal land, joined to the Bureau of Indian Affairs' list and to each nation's own council page)
 and **City Council District** (`city-ward`, 267 districts in 45 of the 119 cities, each from a
 map the city or its county publishes, joined to the City card's roster), **County Commissioner
-Precinct** (`county-commissioner`, 36 precincts in 9 counties, each from the county's own map,
-joined to the County card's commissioners) and **Voting Precinct**
+Precinct** (`county-commissioner`, 68 precincts in 17 counties, each from the county's own map or a
+city's map of its county, joined to the County card's commissioners) and **Voting Precinct**
 (`voting-precinct`, all 9,614 precincts in 254 counties, from the Texas Legislative Council's
 statewide file for the 2026 primary election, drawn from a tile archive).
 
@@ -144,16 +144,21 @@ fails so the miss is seen. A seat the county's page lists as vacant ships as `va
 name and the card reads "Vacant" under it (Jeff Davis County's precinct 4, read 2026-11-17, on Adam's
 rule of 2026-11-16 that a seat a government source shows vacant is shown); the builder refuses a page
 naming fewer than two of the four. **The County Commissioner Precinct layer** (`county-commissioner`,
-since 2026-12-06) draws the precincts of nine counties (Harris, Dallas, Tarrant, Bexar, Travis, Fort
-Bend, Williamson, Cameron, Hays) from each county's own map, through
+since 2026-12-06) draws the precincts of 17 counties (Harris, Dallas, Tarrant, Bexar, Travis, Fort
+Bend, Williamson, Cameron, Hays; since 2026-12-07 also Smith, Johnson, Ector, Comal, Rockwall,
+Bastrop, Taylor, Gregg) from each county's own map or, for Smith, Taylor and Gregg, a city's map of
+the county's precincts (Tyler's, Abilene's, Longview's), through
 `tx/scripts/build_tx_commissioner_precincts.py`, and names the precinct's own commissioner from this
 file; in those counties the County card says the layer names the point's commissioner, and elsewhere
 it names all four and says it cannot say which represents the point. The builder takes its counties
 from this file and names every other county in it with the reason it is not drawn (Galveston's 2026
-map was not used for the 2026 election, In re Rose; Hidalgo's, Bell's, Brazos's and Collin's
-published maps predate the 2021 redistricting; Montgomery's map may be subject to restrictions on
-redistribution; Denton's gives the precinct only beside its commissioners' details; no map published by
-the county was found for eight more). A map's own date and population columns are read as well as the census
+map was not used for the 2026 election, In re Rose; Hidalgo's, Bell's, Brazos's, Collin's
+and Randall's published maps predate the 2021 redistricting, and Guadalupe's is described as its 2012
+map; Bowie's and Liberty's differ by more than 10% on the 2020 census; Montgomery's map may be subject
+to restrictions on redistribution, and Tom Green's only map (the City of San Angelo's) may not be
+reproduced without the city's permission; Denton's gives the precinct only beside its commissioners'
+details; Grayson's map server reset the connection; Parker and Hunt publish theirs only as a PDF; no
+published map was found for twelve more). A map's own date and population columns are read as well as the census
 check, because a pre-2021 map can pass it (Hidalgo's did). No other county officer is named yet, and the
 cards say so. Recorded as gap `tx-county-officials`. **Each county whose commissioners are read has a page of its own
 since 2026-11-17** (Adam's "merge" of that day): `tx/county-commissioner/<county>.html`, 237 pages
