@@ -1332,16 +1332,17 @@ try {
     }
   }
 
-  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS SEVENTEEN COUNTIES
+  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS THIRTY COUNTIES
   //     (tx-commissioner-precincts.json, since 2026-12-06; eight more since
-  //     2026-12-07). The precinct at
+  //     2026-12-07, thirteen more since 2026-12-08). The precinct at
   //     each point, whose map it is and the commissioner's name are read from
   //     the shipped files, so the fixture moves with a rebuild and a weekly
   //     refresh of the names.
   //       - At the Capitol (Travis), and at build_tx_commissioner_precincts.py's
   //         own `inside` points for Harris, Dallas (which calls them
-  //         districts), Bexar, Cameron and Smith (whose line is the City of
-  //         Tyler's map), the card names the precinct and its own commissioner
+  //         districts), Bexar, Cameron, Smith (whose line is the City of
+  //         Tyler's map) and Angelina (the Deep East Texas Council of
+  //         Governments'), the card names the precinct and its own commissioner
   //         alone, and whose map the line is drawn from.
   //       - In Montgomery, Collin and Galveston counties, whose precincts are
   //         not drawn (the builder's `outside` points), and in Guadalupe County,
@@ -1352,7 +1353,7 @@ try {
     const precincts = shipped("tx-commissioner-precincts.json");
     const commissioners = shipped("tx-county-commissioners.json");
     for (const point of [POINT, "29.81030,-95.30485", "32.83234,-96.67439", "29.31857,-98.63599",
-                         "26.12387,-97.19331", "32.23899,-95.37794"]) {
+                         "26.12387,-97.19331", "32.23899,-95.37794", "31.38526,-94.86574"]) {
       const hits = propsAt(precincts, point);
       const unit = hits[0] || {};
       const court = commissioners[String(unit.geoid)] || { seats: [] };
