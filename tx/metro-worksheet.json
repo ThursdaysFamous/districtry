@@ -277,17 +277,17 @@
       "label": "County Commissioner Precinct",
       "group": "political",
       "area_rank": 6,
-      "rank_note": "68 commissioner precincts in the 17 counties whose maps were read and pass the 2020 census check, pre-built from each county's own map or a city's map of its county: 577 km2 mean area, land and water (median 518, smallest 30.9, largest 1,607), measured 2026-12-07 on the drawn file, ranked just after County, which each precinct divides, so a precinct draws on top of its county",
+      "rank_note": "120 commissioner precincts in the 30 counties whose maps were read and pass the 2020 census check, pre-built from each county's own map or a city's or council of governments' map of its county: 551 km2 mean area, land and water (median 507, smallest 30.8, largest 1,845), measured 2026-12-08 on the drawn file, ranked just after County, which each precinct divides, so a precinct draws on top of its county",
       "source": {
-        "answers": "The commissioner precinct covering the point in the 17 Texas counties whose precinct maps are drawn, and the commissioner its voters elect.",
+        "answers": "The commissioner precinct covering the point in the 30 Texas counties whose precinct maps are drawn, and the commissioner its voters elect.",
         "boundary": [
           {
-            "label": "Each county's own map of its commissioner precincts, or a city's map of its county's, read 2026-12-06 and 2026-12-07, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron, Hays, Smith (the City of Tyler's map), Johnson, Ector, Comal, Rockwall, Bastrop, Taylor (the City of Abilene's) and Gregg (the City of Longview's); tx/scripts/build_tx_commissioner_precincts.py names each layer. None forbids copying; Abilene's says the city made it for its own use and disclaims its accuracy, and the rest carry no more than a disclaimer. The link is Harris County's.",
+            "label": "Each county's own map of its commissioner precincts, or a city's or council of governments' map of its county's, read 2026-12-06 to 2026-12-08, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend (the lines it adopted in October 2025), Williamson, Cameron, Hays, Smith (the City of Tyler's map), Johnson, Ector, Comal, Rockwall, Bastrop, Taylor (the City of Abilene's), Gregg (the City of Longview's), Angelina, Nacogdoches, Newton, Sabine, San Jacinto and Shelby (the Deep East Texas Council of Governments'), Waller, Kerr (the City of Kerrville's), Kendall, Hood, Runnels (the West Central Texas Council of Governments'), Blanco (the Capital Area Council of Governments') and Red River (the Ark-Tex Council of Governments'); tx/scripts/build_tx_commissioner_precincts.py names each layer. None forbids copying; Abilene's says the city made it for its own use and disclaims its accuracy, and the rest carry no more than a disclaimer. The link is Harris County's.",
             "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0"
           }
         ],
-        "people": "The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for sixteen of the seventeen and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-07: from Tarrant 0.03% to Bastrop 9.47%; 444 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend, Williamson, Smith and Gregg counties fall just outside the maps' lines).",
-        "applies": "Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron, Hays, Smith, Johnson, Ector, Comal, Rockwall, Bastrop, Taylor and Gregg counties. Galveston, Hidalgo, Bell, Brazos, Collin, Brazoria, Montgomery, Denton, El Paso, Lubbock, Webb, McLennan, Jefferson, Ellis, Nueces, Guadalupe, Midland, Parker, Kaufman, Randall, Grayson, Wichita, Tom Green, Potter, Hunt, Bowie and Liberty are not drawn: Galveston's 2026 map was not used for the 2026 election, Hidalgo's, Bell's, Brazos's, Collin's and Randall's published maps predate the 2021 redistricting and Guadalupe's is described as its 2012 map, Bowie's and Liberty's differ by more than 10% on the 2020 census, Montgomery's may be subject to restrictions on redistribution and Tom Green's (the City of San Angelo's) may not be reproduced without the city's permission, Denton's gives the precinct only beside its commissioners' details, Grayson's map server reset the connection, Parker and Hunt publish theirs only as a PDF, and no published map was found for the rest. No other county's map has been read."
+        "people": "The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for twenty-nine of the thirty and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-08: from Tarrant 0.03% to Nacogdoches 9.53%; 472 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend, Williamson, Smith and Gregg counties fall just outside the maps' lines).",
+        "applies": "Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron, Hays, Smith, Johnson, Ector, Comal, Rockwall, Bastrop, Taylor, Gregg, Angelina, Nacogdoches, Hood, Waller, Kerr, Kendall, San Jacinto, Shelby, Newton, Red River, Blanco, Runnels and Sabine counties. Every other county the County card names is not drawn: Galveston's 2026 map was not used for the 2026 election; Hidalgo's, Bell's, Brazos's, Collin's, Randall's and Orange's published maps predate the 2021 redistricting or do not show they follow it, and Guadalupe's is described as its 2012 map; the maps found for Bowie, Liberty, Austin, Chambers, Matagorda, Walker, Houston, Polk, San Augustine, Trinity, Tyler, Harrison, Rusk, Upshur, Brown, Callahan and Washington differ by more than 10% on the 2020 census, Colorado's puts people in two precincts, and Wharton's carries no date; Montgomery's may be subject to restrictions on redistribution and Tom Green's (the City of San Angelo's) may not be reproduced without the city's permission; Denton's gives the precinct only beside its commissioners' details; Grayson's map server reset the connection; Parker and Hunt publish theirs only as a PDF; the only maps found for Aransas, Atascosa, Frio, Llano, Navarro, Wilson, Wood and Hardin come from accounts that name no organisation or from a contractor; and for every other county a search found no map published by the county or a council of governments."
       }
     },
     {
@@ -548,8 +548,8 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 554,
-        "max_features": 554,
+        "min_features": 606,
+        "max_features": 606,
         "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county commissioner precinct at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Texas Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
@@ -608,9 +608,9 @@
       },
       {
         "file": "tx-commissioner-precincts.json",
-        "min_features": 68,
-        "max_features": 68,
-        "note": "The commissioner precincts of the 17 counties whose maps were read and pass the 2020 census check (68 in all), pre-built by tx/scripts/build_tx_commissioner_precincts.py through scripts/city_ward_maps.py from each county's own map or a city's map of its county (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census), fetched only when a reader switches the layer on."
+        "min_features": 120,
+        "max_features": 120,
+        "note": "The commissioner precincts of the 30 counties whose maps were read and pass the 2020 census check (120 in all), pre-built by tx/scripts/build_tx_commissioner_precincts.py through scripts/city_ward_maps.py from each county's own map or a city's or council of governments' map of its county (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census), fetched only when a reader switches the layer on."
       },
       {
         "file": "tx-precincts.json",
@@ -673,7 +673,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-tx-shell-v9",
+    "cache_name": "districtry-tx-shell-v10",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",
