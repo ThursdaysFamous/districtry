@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-md-shell-v4";
+const CACHE_NAME = "districtry-md-shell-v5";
 
 const SHELL_URLS = [
   "./",
@@ -67,6 +67,7 @@ const ROSTER_URLS = [
   "./data/app/statewide-officials.json",
   "./data/app/md-district-judges.json",
   "./data/app/md-city-councils.json",
+  "./data/app/md-county-commissioners.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

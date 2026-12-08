@@ -413,6 +413,9 @@ CHIP_TOPIC_BY_INSTANCE = {
     # Utah's county is governed by a commission in 23 of its 29 and by a
     # council in six.
     ("ut", "county-government.html"): "commission or council",
+    # Maryland's county is governed by a council in 11 of its 23 and by a
+    # board of commissioners in 12.
+    ("md", "county-government.html"): "council or commissioners",
 }
 
 # Where the page answers for a CITY inside the instance rather than the whole
