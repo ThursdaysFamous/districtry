@@ -520,7 +520,7 @@ its own date, and none is edited after the fact.</p>
 <a href="./sources.html">Sources &amp; data layers</a>
 <a href="./faq.html">Common questions</a>
 <a href="../privacy.html">Privacy</a>
-<a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+<a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
 </p>
 %(byline)s
 </main>
