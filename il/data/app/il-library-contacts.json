@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-01T00:09:08Z",
+  "generated": "2026-12-08T00:35:29Z",
   "libraries": {
     "A. Herr Smith & E.E. Smith Loda Township Library": {
       "address": "105 East Adams Street",
@@ -2347,10 +2347,6 @@
     },
     "Pembroke Public Library District": {
       "address": "13130 East Central Road Post Office Box 574",
-      "admin": {
-        "name": "Toni Jordan",
-        "role": "Director"
-      },
       "city": "Hopkins Park",
       "phone": "(815) 944-8609"
     },
