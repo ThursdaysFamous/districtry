@@ -3129,7 +3129,7 @@ footer .support b { color: var(--ink); }
           <li><a href="traffic.html">Traffic</a></li>
           <li><a href="data.html">Data and embeds</a></li>
           <li class="dst-play-hide"><a href="%(play_footer)s" target="_blank" rel="noopener">Android app</a></li>
-          <li><a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a></li>
+          <li><a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a></li>
           <li><a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">Source on GitHub</a></li>
         </ul>
       </div>
