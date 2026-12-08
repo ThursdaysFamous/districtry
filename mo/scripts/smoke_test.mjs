@@ -228,6 +228,12 @@ const OSAGE_POINT = "38.34328,-91.8481";
 // precinct there (control: the State Capitol answers Jefferson township and
 // JC-Ward 2 Precinct 1, Cole).
 const MONITEAU_POINT = "38.67847,-92.51717";
+// The pole of inaccessibility of Adair's First District, as the shipped file
+// draws it (shapely polylabel, 2026-12-07), in the part of precinct KV2 east
+// of the map's line on its clerk's map; TIGERweb names Benton township,
+// county 001, Kirksville city and the 2020 Southeast 2 precinct there
+// (control: the State Capitol answers Jefferson township, Cole).
+const ADAIR_POINT = "40.1816,-92.5678";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -1383,7 +1389,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, CALLAWAY_POINT, PIKE_POINT, WASHINGTON_POINT, MORGAN_POINT, GREENE_POINT, OSAGE_POINT, MONITEAU_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, CALLAWAY_POINT, PIKE_POINT, WASHINGTON_POINT, MORGAN_POINT, GREENE_POINT, OSAGE_POINT, MONITEAU_POINT, ADAIR_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);
@@ -1406,6 +1412,10 @@ try {
             text.includes(`clerk pointed this app to that map on ${longDate(p.pointedOn)}`)
           : p.source === "sent"
             ? text.includes(`own office sent them to this app on ${longDate(p.sentOn)}`)
+          : p.source === "traced" && p.fromFile
+            ? text.includes(`commission districts as a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`) &&
+              text.includes("draws the line as a path, not a picture") && text.includes("a block can be on the wrong side") &&
+              !text.includes("scanned") && !text.includes("by hand")
           : p.source === "traced"
             ? text.includes(`scanned map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`) &&
               text.includes("traced the line by hand") && text.includes("a block can be on the wrong side")
