@@ -51,7 +51,7 @@ different thing from one it failed.
 | co | **EAM·** | 64 | 64/64 § | 181 | 196 | all | 21 | all | 10 of 14 levels |
 | ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 13 | all | 9 of 14 levels |
-| fl | **EAM·** | 67 | 67/67 § | 326 | 330 | all | 22 | all | 10 of 14 levels |
+| fl | **EAM·** | 67 | 67/67 § | 335 | 338 | all | 22 | all | 10 of 14 levels |
 | ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 20 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 59 | all | 13 of 14 levels |
@@ -224,12 +224,12 @@ per county, so each one is named under its state below.
 
 ### fl — EAM·
 
-- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 63 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 64 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `fl/data/app/fl-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `fl/data/app/fl-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `fl-city-wards.json`, `fl-commission-districts.json`, `fl-district-judges.json`, `fl-house-districts.json`, `fl-judicial-districts.json`, `fl-precincts.json`, `fl-senate-districts.json`, `metro-outline.json`, `fl/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 63 of 67 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 64 of 67 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 97 of 103 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 6 more name a body elected by ward or district whose wards are not drawn; unanswered: Bonita Springs city, North Lauderdale city, Pensacola city, Tamarac city, Tampa city, Winter Garden city
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)

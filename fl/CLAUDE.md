@@ -95,8 +95,8 @@ the general election (Florida Statutes 100.041) unless a charter sets a later da
 elected countywide; each card says so with a sentence proved on the county's own page. Duval is
 consolidated with Jacksonville, so its County card reads Jacksonville's mayor and council from the
 City card's roster (`FL_CITY_COUNTIES` in `index.html`, `CITY_COUNTIES` in the builder) and they are
-written down once. Orange is withheld until its page shows the board sworn in on 8 December 2026,
-and Volusia's council is sworn in each January (`WATCH.md`). Brevard's and Seminole's own servers
+written down once. Orange names the board sworn in on 8 December 2026 (re-read 2026-12-09; its
+page names no one for District 3), and Volusia's council is sworn in each January (`WATCH.md`). Brevard's and Seminole's own servers
 refuse this project's reader, so their names come from the county Supervisor of Elections' list of
 officials, and the card says so; Broward's answers 403 and Union's prints no names, so theirs come
 from their Supervisors of Elections too (Broward's names five of nine). Clay, Gadsden, Lake, Lee,

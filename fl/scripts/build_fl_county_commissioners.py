@@ -64,10 +64,11 @@ names no one for it (DeSoto's and Holmes's District 2, Madison's District 1,
 Walton's District 3), and where the page still prints the seat's term as
 ending in 2026, a seat on the November 2026 ballot, so the page does not show
 who holds it now (Levy's District 4 and Taylor's District 2). Orange County
-swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8
+swore in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8
 on 8 December 2026 (its Oath of Office page), two of them in districts new
-this year, so its seats name nobody until its page shows that board
-(fl/WATCH.md).
+this year; its seats were withheld until its Board of County Commissioners
+page showed that board, which it did when re-read on 2026-12-09, naming
+everyone but District 3's commissioner.
 
 FOUR COUNTIES' OWN SITES NAME NOBODY THIS PROJECT CAN READ (measured
 2026-12-06), so each card says where its names come from or why it names none:
@@ -138,7 +139,7 @@ COUNTIES = {f["properties"]["GEOID"]: f["properties"]["NAME"] for f in json.load
     if f["properties"]["GEOID"] not in CITY_COUNTIES}
 
 # Seats per board, the mayor or county chair included, as each county's page
-# gives them (Orange's from 8 December 2026): read the page, then change the
+# gives them (Orange's eight districts since 8 December 2026): read the page, then change the
 # number deliberately.
 SEATS = {g: 5 for g in COUNTIES}
 SEATS.update({"12011": 9, "12057": 7, "12073": 7, "12081": 7, "12086": 14,

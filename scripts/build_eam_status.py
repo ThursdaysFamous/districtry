@@ -3067,8 +3067,8 @@ ANSWERS = {
         # Since 2026-11-28 the County card names the governing board of 62
         # counties from each county's own website (Brevard's and Seminole's
         # from their supervisor of elections), counted through
-        # build_county_pages' fl_commissioners adapter. Orange is withheld
-        # until its December 2026 members show on its page, and Baker, Broward,
+        # build_county_pages' fl_commissioners adapter. Orange names the board
+        # sworn in on 8 December 2026 (re-read 2026-12-09), and Baker, Broward,
         # Dixie and Union name nobody. Many counties elect commissioners by
         # district (Florida Statutes, section 124.011) and no commission
         # district is drawn, so the level stays open (gap fl-county-officials).
