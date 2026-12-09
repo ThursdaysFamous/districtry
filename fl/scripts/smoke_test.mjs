@@ -1118,8 +1118,9 @@ try {
   //        it was read by hand, and no district's voters.
   //      - In Palm Beach County, whose districts are not drawn: that the app
   //        does not draw them.
-  //      - In Baker County: nobody, and why. In Orange County: nobody until
-  //        the board sworn in on 8 December 2026 shows on its page.
+  //      - In Orange County: the mayor and commissioners sworn in on
+  //        8 December 2026, and that its page names no one for District 3.
+  //      - In Baker County: nobody, and why.
   {
     const counties = shipped("state-counties.json");
     const roster = shipped("fl-county-commissioners.json") || {};
@@ -1144,6 +1145,10 @@ try {
         point: "26.64429,-80.43360", board: (g) => roster[g],
         want: [/Commissioner, District 1/, /does not draw Palm Beach County's districts/],
         reject: [/layer draws/] },
+      { name: "Orange County's card names the board sworn in on 8 December 2026, and says its page names no one for District 3",
+        point: "28.53830,-81.37920", board: (g) => roster[g],
+        want: [/Mayor elected by the whole county/, /Commissioner, District 8/, /names no one for District 3/],
+        reject: [/Not named here yet/] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
@@ -1162,8 +1167,6 @@ try {
     }
     for (const [name, point, county, why] of [
       ["Baker County's card names nobody and says why", "30.28190,-82.12180", "Baker County", /verify you are human/],
-      ["Orange County's card names nobody until its December board shows on its page", "28.53830,-81.37920",
-        "Orange County", /8 December 2026/],
     ]) {
       const at = propsAt(counties, point)[0] || {};
       const board = roster[String(at.GEOID)] || { seats: [] };
