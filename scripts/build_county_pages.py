@@ -780,6 +780,30 @@ INSTANCES = [
                           "Secretary of State's election results where no county "
                           "page could be read or a 2026 race replaced the name, "
                           "with the day it was read"),
+    # MARYLAND NAMES EVERY COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS (Adam's
+    # "names now" of 2026-11-30, built 2026-12-08): each county's own page
+    # where one could be read, and the Maryland State Archives (its Maryland
+    # Manual, or its results of the 3 November 2026 election) where a county's
+    # page refused this project's reader or still names someone that election
+    # replaced. Eleven counties are governed by a council and twelve by
+    # commissioners, so the concept is the county's government, Utah's
+    # shape, and each page is titled for its own body. No council or
+    # commission district is drawn, so every page opens the County layer.
+    dict(tag="md", state="Maryland", concept="county-government",
+         index_page="county-government.html",
+         heading="%(county)s County Council",
+         page_title="%(county)s County Council",
+         page_title_short="%(county)s council",
+         phrase="county council or board of commissioners", index_label="County governments",
+         all_label="All Maryland county councils and boards of commissioners",
+         app_name="districtry Maryland", app_url="https://districtry.com/md/",
+         district_word="", member_word="Member",
+         cta_layers="county",
+         adapters=("md_county_boards",),
+         index_provenance="each name from the county's own website, or from the "
+                          "Maryland State Archives where no county page could be "
+                          "read or a 2026 race replaced the name, with the day it "
+                          "was read"),
     # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
     # elects its board by district, and the app draws supervisorial districts
     # only in San Francisco, so every other county's page opens the County
@@ -5664,6 +5688,86 @@ def al_commissioners(inst):
     return out, problems, nameless, paths, note
 
 
+MD_SITE = "the county's own website"
+MD_STATE = "the Maryland State Archives"
+
+
+def _md_source(url):
+    """What a Maryland seat's page is: the State Archives' results of the
+    3 November 2026 election, its Maryland Manual, or the county's own page."""
+    if url.startswith(("https://msa.maryland.gov/", "https://www.msa.maryland.gov/")):
+        return "results" if "/elect/general/" in url else "manual"
+    return "page"
+
+
+def md_county_boards(inst):
+    """Maryland: the council or board of commissioners of each of the 23
+    counties, in the shape nv_commissioners reads, from
+    md/scripts/build_md_county_commissioners.py. A seat cites the county's own
+    page, the State Archives' Maryland Manual or its 2026 results, so each page
+    says which, seat by seat, and carries the county's own note, which credits
+    the Archives as they ask and says when a board changes."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "md-county-commissioners.json",
+        "These are the members of the %%(heading)s that the county's own website lists, "
+        "read %(how)son %(date)s.", NV_STANDFIRST, NV_DESC, "page",
+        "%d of Maryland's 23 counties, each name from the county's own website or the "
+        "Maryland State Archives", titles=True)
+    doc = _read(os.path.join(app_data(inst["tag"]), "md-county-commissioners.json"))
+    for rec_in in doc.values():
+        full = rec_in.get("name") or ""
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        rec = out.get(name)
+        if rec is None:
+            continue
+        groups = []
+        for seat in rec_in.get("seats") or []:
+            url = seat.get("sourceUrl") or ""
+            hit = [g for g in groups if g[0] == url]
+            if hit:
+                hit[0][1].append(seat.get("seat") or "")
+            else:
+                groups.append((url, [seat.get("seat") or ""]))
+        if any(not u.startswith("https://") for u, _ in groups):
+            problems.append("md: %s County cites a seat source that is not an https address"
+                            % name)
+            continue
+        date = _mn_date(rec_in.get("read"))
+        texts = {"page": "the county's own page",
+                 "manual": "the Maryland State Archives' Maryland Manual",
+                 "results": ("the Maryland State Archives' results of the November 3, 2026, "
+                             "general election")}
+
+        def link(url):
+            return '<a href="%s" rel="noopener" target="_blank">%s</a>' % (
+                esc(url), esc(texts[_md_source(url)]))
+
+        if len(groups) == 1:
+            rec["source_html"] = "Source: %s, read on %s." % (link(groups[0][0]), esc(date))
+        else:
+            rec["source_html"] = "Sources: %s. Read on %s." % (
+                "; ".join("%s for %s" % (link(u), esc(_al_list(labels))) for u, labels in groups),
+                esc(date))
+        kinds = {_md_source(u) for u, _ in groups}
+        where = (MD_SITE if kinds == {"page"} else MD_STATE if "page" not in kinds
+                 else MD_SITE + " and " + MD_STATE)
+        rec["lede"] = esc("These are the members of the %%(heading)s, as %s list%s them, "
+                          "read on %s." % (where, "s" if where == MD_SITE else "", date))
+        rec["standfirst"] = "Who sits on the %%(heading)s, from %s." % where
+        # the search snippet holds 155 characters; Queen Anne's ran to 163 with both sources named
+        rec["desc"] = ("Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % (where if where == MD_STATE else where.replace(MD_STATE, "the State Archives")))
+        located = {MD_SITE: "on " + MD_SITE, MD_STATE: "in the records of " + MD_STATE}.get(
+            where, "on %s or in the records of %s" % (MD_SITE, MD_STATE))
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is %s,"
+                             "\nand this page says when %s read." % (
+                                 located, "each was" if " or " in located else "it was"))
+        # where the names come from, the Archives' credit, and when a board changes
+        rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
+    return out, problems, nameless, paths, note
+
+
 def _al_list(labels):
     labels = list(labels)
     return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
@@ -5806,6 +5910,7 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "wy_commissioners": wy_commissioners,
             "co_commissioners": co_commissioners,
             "al_commissioners": al_commissioners,
+            "md_county_boards": md_county_boards,
             "ca_supervisors": ca_supervisors,
             "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,

@@ -232,7 +232,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "NO OFFICEHOLDER YET. No list of Maryland's county officers was read in this pass, so the card says how the county is governed and names nobody. Baltimore City is part of no county and the Census Bureau files it as a county equivalent. Recorded as gap md-county-officials.",
+        "people": "The county council or board of county commissioners of each of the 23 counties, written down from each county's own page and proved against it by md/scripts/build_md_county_commissioners.py, which fails when a name is no longer on the page it cites (md/data/app/md-county-commissioners.json, 133 seats read 2026-12-08). Where a county's page refused this app's reader (Baltimore County, Charles, Kent, Somerset) or still names someone the 3 November 2026 election replaced (seats in Cecil, Frederick, Harford, Howard and Queen Anne's), the seat cites the Maryland State Archives: its Maryland Manual, or its results of that election, and the card says which and credits the Archives. Calvert's page names the board that sits until 15 December 2026, when the board elected in November takes office. Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each county says how its seats are elected, from its own page or measured in the 2026 results; the app draws no council or commission districts. County executives and the counties' other elected officers, such as the sheriff and the state's attorney, are not named (gap md-county-officials). Baltimore City is part of no county and the Census Bureau files it as a county equivalent; the City, Town or Village card names its mayor and council.",
         "applies": "Maryland — statewide, all 24 county equivalents."
       }
     },
@@ -593,11 +593,16 @@
         "file": "md-city-councils.json",
         "min_keys": 10,
         "note": "The mayor and council of each of Maryland's ten cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by md/scripts/build_md_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Gaithersburg page by md/WATCH.md. Network-first: a new member must reach a returning visitor at once."
+      },
+      {
+        "file": "md-county-commissioners.json",
+        "min_keys": 23,
+        "note": "The county council or board of county commissioners of each of Maryland's 23 counties, keyed by Census county id, written down from each county's own page or the Maryland State Archives and proved against it by md/scripts/build_md_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-md-shell-v4",
+    "cache_name": "districtry-md-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

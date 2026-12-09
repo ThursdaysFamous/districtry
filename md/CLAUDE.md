@@ -72,12 +72,18 @@ Baltimore City, and TIGER holds those 24 as unified districts and nothing on its
 secondary layers (measured 2026-11-12). No school board member is named yet (gap
 `md-school-board-members`).
 
-**NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the
-office is empty. Each county is governed by an elected county council (with an elected county
-executive in most charter counties) or by elected county commissioners, and elects officers such as
-a sheriff, a state's attorney, a clerk of the circuit court and a register of wills. Recorded as gap
-`md-county-officials`. Baltimore City's County card points to the City card, which names its mayor
-and council.
+**THE COUNTY CARD NAMES EVERY COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS** (since 2026-12-08, the
+Maryland part of Adam's "County boards, names now" of 2026-11-30): 133 seats in 23 counties, each
+proved on every build against the page it cites by `md/scripts/build_md_county_commissioners.py`
+through the shared council module (`md/data/app/md-county-commissioners.json`). Nineteen counties'
+own pages are cited; Baltimore County's and Charles's refused this project's reader, so their seats
+cite the Maryland State Archives' Maryland Manual; Kent's refused it and Somerset's robots.txt bars
+every reader, so theirs cite the State Archives' results of the 3 November 2026 election, as do the
+seats a county's page has not yet caught up with. Every note that cites the Archives credits them, as
+they ask. Calvert's board changes on 15 December 2026. County executives, the sheriff, the state's
+attorney, the clerk of the circuit court and the register of wills are not named (gap
+`md-county-officials`); no council or commission district is drawn (gap `md-council-district-maps`).
+Baltimore City's County card points to the City card, which names its mayor and council.
 
 **THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Baltimore,
 Frederick, Gaithersburg, Rockville, Bowie, Hagerstown, Annapolis, College Park, Salisbury and Laurel

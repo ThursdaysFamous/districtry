@@ -1,0 +1,1264 @@
+{
+ "24001": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county: the November 3, 2026 ballot carried one race for all three seats, as the Maryland State Archives' results show.",
+  "name": "Allegany County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dcaporale@alleganygov.org",
+    "name": "David J. Caporale",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.alleganygov.org/377/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "batkinson@alleganygov.org",
+    "name": "William R. Atkinson",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.alleganygov.org/377/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "email": "commissioner.brodie@alleganygov.org",
+    "name": "Creade V. Brodie, Jr.",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.alleganygov.org/377/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "24003": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member: on November 3, 2026, each district's race drew 26,607 to 39,289 votes, against 225,910 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Anne Arundel County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kelly Smith",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Catelyn Middlebrooks",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Nathan Volke",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Julie Hummer",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Natalie Ogilvie",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Gavin Buckley",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Spencer Jones",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.aacounty.org/county-council"
+   }
+  ]
+ },
+ "24005": {
+  "body": "County Council",
+  "current": "If a seat has changed hands since, the Baltimore County Council's own website or office says who holds it now.",
+  "how": "Each district's own voters elect its council member: on November 3, 2026, each district's race drew 23,030 to 43,548 votes, against 291,146 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Baltimore County",
+  "note": "As the Maryland Manual of the Maryland State Archives lists the council, because Baltimore County's own website refused this app's reader; Karson B. Kamenetz (District 4) is named as the State Archives' election results spell him, since the Manual prints Kamanetz.",
+  "page": "https://www.baltimorecountymd.gov/countycouncil/index.html",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paul Dongarra",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ruben Amaya",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Makeda Scott",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Karson B. Kamenetz",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/bco/elect/general/bco2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Shawn McIntosh",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael P. Ertel",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "David S. Marks",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Josh Sines",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Arkia A. Wade",
+    "role": "Council member",
+    "seat": "District 9",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html"
+   }
+  ]
+ },
+ "24009": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county. Three each live in and represent an election district and two represent the county at large, as the law the county's page quotes says.",
+  "name": "Calvert County",
+  "note": "As listed on Calvert County's own website. The commissioners elected on November 3, 2026, take office on the third Tuesday in December, December 15, as the law the county's page quotes says, so some of these names change then.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mike.hart@calvertcountymd.gov",
+    "name": "Mike Hart",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.calvertcountymd.gov/140/Members"
+   },
+   {
+    "byWard": false,
+    "email": "mark.cox@calvertcountymd.gov",
+    "name": "Mark C. Cox, Sr.",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.calvertcountymd.gov/140/Members"
+   },
+   {
+    "byWard": false,
+    "email": "catherine.grasso@calvertcountymd.gov",
+    "name": "Catherine M. Grasso",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.calvertcountymd.gov/140/Members"
+   },
+   {
+    "byWard": false,
+    "email": "buddy.hance@calvertcountymd.gov",
+    "name": "Earl F. Hance",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.calvertcountymd.gov/140/Members"
+   },
+   {
+    "byWard": false,
+    "email": "todd.ireland@calvertcountymd.gov",
+    "name": "Todd Ireland",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.calvertcountymd.gov/140/Members"
+   }
+  ]
+ },
+ "24011": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county: the November 3, 2026 ballot carried one race for all three seats, as the Maryland State Archives' results show.",
+  "name": "Caroline County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "J. Travis Breeding",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.carolinemd.org/319/Meet-the-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Michael A. Mann",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.carolinemd.org/319/Meet-the-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Larry C. Porter",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.carolinemd.org/319/Meet-the-Commissioners"
+   }
+  ]
+ },
+ "24013": {
+  "body": "Board of County Commissioners",
+  "how": "Each district's own voters elect its commissioner: on November 3, 2026, each district's race drew 11,322 to 15,558 votes, against 72,339 in the county's race for sheriff, as the State Board of Elections' official results show. This app does not draw the districts yet.",
+  "name": "Carroll County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joseph Vigliotti",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.carrollcountymd.gov/government/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kenneth Kiler",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.carrollcountymd.gov/government/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tom Gordon III",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.carrollcountymd.gov/government/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michael Guerin",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.carrollcountymd.gov/government/commissioners/"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Susan W. Krebs",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://www.carrollcountymd.gov/government/commissioners/"
+   }
+  ]
+ },
+ "24015": {
+  "body": "County Council",
+  "how": "Each council member lives in a district and is elected by the whole county, as the county's page says. The seats for Districts 2, 3 and 4 were on the November 3, 2026 ballot; those for Districts 1 and 5 were not.",
+  "name": "Cecil County",
+  "note": "As listed on Cecil County's own website, except Raymond Conger (District 2) and Wayne L. Tome, Sr. (District 4), elected on November 3, 2026, whom the Maryland State Archives' results name and the county's page does not yet.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bob Meffley",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cecilcountymd.gov/160/County-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Raymond Conger",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ce/elect/general/ce2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "Al Miller",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cecilcountymd.gov/160/County-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Wayne L. Tome, Sr.",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ce/elect/general/ce2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "Dawn Branch",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cecilcountymd.gov/160/County-Council"
+   }
+  ]
+ },
+ "24017": {
+  "body": "Board of County Commissioners",
+  "current": "If a seat has changed hands since, the Charles County Commissioners' own website or clerk says who holds it now.",
+  "how": "The whole county elects the president, and each district's own voters elect its commissioner: on November 3, 2026, each district's race drew 15,583 to 18,288 votes, against 68,441 in the race for president, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Charles County",
+  "note": "As the Maryland Manual of the Maryland State Archives lists the commissioners, because Charles County's own website refused this app's reader.",
+  "page": "https://www.charlescountymd.gov/government/charles-county-commissioners",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Amanda M. Stewart",
+    "role": "Commissioner",
+    "seat": "President",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Gilbert Obie Bowling III",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Brandon A. Paulin",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "McKayla Wilkes",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ralph E. Patterson II",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html"
+   }
+  ]
+ },
+ "24019": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member: on November 3, 2026, each district's race drew 1,404 to 3,061 votes, against 12,915 in the county's race for sheriff, as the State Board of Elections' official results show. This app does not draw the districts yet.",
+  "name": "Dorchester County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Rob Kramer, Jr.",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.dorchestermd.gov/298/Council-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Yvonne D. Penn",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.dorchestermd.gov/298/Council-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Ricky Travers",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.dorchestermd.gov/298/Council-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "George L. Pfeffer, Jr.",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.dorchestermd.gov/298/Council-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mike Detmer",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.dorchestermd.gov/298/Council-Council"
+   }
+  ]
+ },
+ "24021": {
+  "body": "County Council",
+  "how": "Five members are elected by district and two at large, as the county's page says: on November 3, 2026, each district's race drew 19,527 to 26,032 votes, against 113,103 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Frederick County",
+  "note": "As listed on Frederick County's own website, except Louisa Conklin (District 1), Jamie Shopland (District 2), Christian Benford (District 3) and Tiffany Grant (at large), elected on November 3, 2026, whom the Maryland State Archives' results name and the county's page does not yet.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Louisa Conklin",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jamie Shopland",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Christian Benford",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kavonté Duckett",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.frederickcountymd.gov/591/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Mason Carter",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.frederickcountymd.gov/591/County-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Tiffany Grant",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "Renee Knapp",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.frederickcountymd.gov/591/County-Council"
+   }
+  ]
+ },
+ "24023": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county: on November 3, 2026, each district's race was counted in all 19 of the county's election day precincts, as the State Board of Elections' official results show. Each commissioner must live in the district the seat is for, as the county's page says.",
+  "name": "Garrett County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Larry Tichnell",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.garrettcountymd.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Paul Edwards",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.garrettcountymd.gov/commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan Savage",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.garrettcountymd.gov/commissioners"
+   }
+  ]
+ },
+ "24025": {
+  "body": "County Council",
+  "how": "Each of the six councilmanic districts' own voters elect its member, and the whole county elects the council president, as the county's page says. This app does not draw the districts yet.",
+  "name": "Harford County",
+  "note": "As listed on Harford County's own website, except Hunter Baker (District E), elected on November 3, 2026, whom the Maryland State Archives' results name and the county's page does not yet.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Billy Boniface",
+    "role": "Council member",
+    "seat": "Council President",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Nolanda Robert",
+    "role": "Council member",
+    "seat": "District A",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Stephanie Flasch",
+    "role": "Council member",
+    "seat": "District B",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Paula Etting",
+    "role": "Council member",
+    "seat": "District C",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "John B. Carl, Jr.",
+    "role": "Council member",
+    "seat": "District D",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Hunter Baker",
+    "role": "Council member",
+    "seat": "District E",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ha/elect/general/ha2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tamie Wainwright",
+    "role": "Council member",
+    "seat": "District F",
+    "sourceUrl": "https://www.harfordcountymd.gov/155/County-Council"
+   }
+  ]
+ },
+ "24027": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member: on November 3, 2026, each district's race drew 21,147 to 31,591 votes, against 111,363 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Howard County",
+  "note": "As listed on Howard County's own website, except Kevin Chin (District 1), Jessica I. Nichols (District 2), Janssen E. Evelyn (District 4) and Catherine Carter (District 5), elected on November 3, 2026, whom the Maryland State Archives' results name. The council's page says new members take office on the first Monday in December, and it does not yet name them.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Kevin Chin",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Jessica I. Nichols",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Christiana Rigby",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://cc.howardcountymd.gov/council-members"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Janssen E. Evelyn",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Catherine Carter",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html"
+   }
+  ]
+ },
+ "24029": {
+  "body": "Board of County Commissioners",
+  "current": "If a seat has changed hands since, the Kent County Commissioners' own website or office says who holds it now.",
+  "how": "Every commissioner is elected by the whole county: the November 3, 2026 ballot carried one race for all three seats, as the Maryland State Archives' results show.",
+  "name": "Kent County",
+  "note": "As the Maryland State Archives' results of the November 3, 2026 election name the winners, because Kent County's own website refused this app's reader. A seat filled by appointment since would not show.",
+  "page": "https://www.kentcounty.com/commissioners/",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Samuel Shoge",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "Albert Nickerson",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "John F. Price",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html"
+   }
+  ]
+ },
+ "24031": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member, and the whole county elects the four at-large members: on November 3, 2026, each district's race drew 44,008 to 64,869 votes, against 316,805 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Montgomery County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.yang@montgomerycountymd.gov",
+    "name": "Julie Yang",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.balcombe@montgomerycountymd.gov",
+    "name": "Marilyn Balcombe",
+    "phone": "240-777-7960",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.ashman@montgomerycountymd.gov",
+    "name": "Jud Ashman",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.stewart@montgomerycountymd.gov",
+    "name": "Kate Stewart",
+    "phone": "240-777-7968",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.mink@montgomerycountymd.gov",
+    "name": "Kristin Mink",
+    "phone": "240-777-7955",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.fani-gonzalez@montgomerycountymd.gov",
+    "name": "Natali Fani-González",
+    "phone": "240-777-7870",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "councilmember.luedtke@montgomerycountymd.gov",
+    "name": "Dawn Luedtke",
+    "phone": "240-777-7860",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "councilmember.elrich@montgomerycountymd.gov",
+    "name": "Marc Elrich",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "councilmember.goldberg@montgomerycountymd.gov",
+    "name": "Scott Goldberg",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "councilmember.sayles@montgomerycountymd.gov",
+    "name": "Laurie-Anne Sayles",
+    "phone": "240-777-7964",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "councilmember.silvestre@montgomerycountymd.gov",
+    "name": "Karla Silvestre",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers"
+   }
+  ]
+ },
+ "24033": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member, and the whole county elects the two at-large members: on November 3, 2026, each district's race drew 15,815 to 48,219 votes, against 268,381 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Prince George's County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Michelle J. García",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Victor Ramirez",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eric C. Olson",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Timothy J. Adams",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Shayla D. Adams-Stafford",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Danielle I. Hunter",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Krystal Oriadha",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Edward P. Burroughs III",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Tamara Davis Brown",
+    "role": "Council member",
+    "seat": "District 9",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Sydney J. Harrison",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jolene Ivey",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://pgccouncil.us/27/The-Council"
+   }
+  ]
+ },
+ "24035": {
+  "body": "Board of County Commissioners",
+  "how": "Four commissioners hold numbered district seats and one a seat at large, and the whole county elects all five: on November 3, 2026, each of the five races was counted in all 11 of the county's election day precincts, as the State Board of Elections' official results show.",
+  "name": "Queen Anne's County",
+  "note": "As listed on Queen Anne's County's own website, except Barry Donadio (District 3), elected on November 3, 2026, whom the Maryland State Archives' results name and the county's page does not yet; the districts are as those results list them.",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jack N. Wilson, Jr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.qac.org/617/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "J. Patrick McLaughlin",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.qac.org/617/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "Barry Donadio",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/qa/elect/general/qa2026.html"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Corchiarino",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.qac.org/617/Board-of-County-Commissioners"
+   },
+   {
+    "byWard": false,
+    "name": "James J. Moran",
+    "role": "Commissioner",
+    "seat": "At large",
+    "sourceUrl": "https://www.qac.org/617/Board-of-County-Commissioners"
+   }
+  ]
+ },
+ "24037": {
+  "body": "Board of County Commissioners",
+  "how": "All five commissioners are elected by the whole county, and each district commissioner must live in the district, as the county's page says. The voters elect the president.",
+  "name": "St. Mary's County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "roy.alvey@stmaryscountymd.gov",
+    "name": "Roy H. Alvey",
+    "role": "Commissioner",
+    "seat": "President",
+    "sourceUrl": "https://www.stmaryscountymd.gov/CSMC/"
+   },
+   {
+    "byWard": false,
+    "email": "eric.colvin@stmaryscountymd.gov",
+    "name": "Eric S. Colvin",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://www.stmaryscountymd.gov/CSMC/"
+   },
+   {
+    "byWard": false,
+    "email": "tom.phelan@stmaryscountymd.gov",
+    "name": "Tom P. Phelan",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://www.stmaryscountymd.gov/CSMC/"
+   },
+   {
+    "byWard": false,
+    "email": "john.oconnor@stmaryscountymd.gov",
+    "name": "John E. O'Connor",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://www.stmaryscountymd.gov/CSMC/"
+   },
+   {
+    "byWard": false,
+    "email": "scott.ostrow@stmaryscountymd.gov",
+    "name": "Scott R. Ostrow",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://www.stmaryscountymd.gov/CSMC/"
+   }
+  ]
+ },
+ "24039": {
+  "body": "Board of County Commissioners",
+  "current": "If a seat has changed hands since, the Somerset County Commissioners' own website or office says who holds it now.",
+  "how": "Each district's own voters elect its commissioner: on November 3, 2026, each district's race drew 735 to 1,651 votes, against 5,621 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Somerset County",
+  "note": "As the Maryland State Archives' results of the November 3, 2026 election name the winners, because Somerset County's own website asks every automated reader to stay off it. A seat filled by appointment since would not show.",
+  "page": "https://www.somersetmd.us/government/county_commissioners/county_commissioners.php",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Craig N. Mathies, Sr.",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Darryl K. Webster",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eldon S. Willing",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Bryant C. Owens",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Randy Laird",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html"
+   }
+  ]
+ },
+ "24041": {
+  "body": "County Council",
+  "how": "Every council member is elected by the whole county: the November 3, 2026 ballot carried one race for all five seats, as the Maryland State Archives' results show.",
+  "name": "Talbot County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chuck Callahan",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council"
+   },
+   {
+    "byWard": false,
+    "email": "plesher@talbotcountymd.gov",
+    "name": "Pete Lesher",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council"
+   },
+   {
+    "byWard": false,
+    "name": "Susan Delean-Botkin",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council"
+   },
+   {
+    "byWard": false,
+    "name": "Dave Stepp",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council"
+   },
+   {
+    "byWard": false,
+    "name": "Wade Strickland",
+    "role": "Council member",
+    "seat": "Council member",
+    "sourceUrl": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council"
+   }
+  ]
+ },
+ "24043": {
+  "body": "Board of County Commissioners",
+  "how": "Every commissioner is elected by the whole county: the November 3, 2026 ballot carried one race for all five seats, as the Maryland State Archives' results show.",
+  "name": "Washington County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Randal A. Leatherman",
+    "phone": "(240) 313-2209",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.washco-md.net/county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "dyoung@washco-md.net",
+    "name": "Daniel N. Young",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.washco-md.net/county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "cburkett@washco-md.net",
+    "name": "Charles A. Burkett",
+    "phone": "(240) 313-2217",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.washco-md.net/county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "jcline@washco-md.net",
+    "name": "Jeffrey A. Cline",
+    "phone": "(240) 313-2208",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.washco-md.net/county-commissioners/"
+   },
+   {
+    "byWard": false,
+    "email": "lshepherd@washco-md.net",
+    "name": "Lara A. Shepherd",
+    "phone": "(240) 313-2215",
+    "role": "Commissioner",
+    "seat": "Commissioner",
+    "sourceUrl": "https://www.washco-md.net/county-commissioners/"
+   }
+  ]
+ },
+ "24045": {
+  "body": "County Council",
+  "how": "Each district's own voters elect its council member: on November 3, 2026, each district's race drew 2,357 to 6,379 votes, against 33,527 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Wicomico County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "sshields@wicomicocounty.org",
+    "name": "Shanie Shields",
+    "phone": "cell 443-523-0084",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jwinn@wicomicocounty.org",
+    "name": "James Winn",
+    "phone": "cell 443-493-0653",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "hpetion@wicomicocounty.org",
+    "name": "Habacuc Petion",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "epatterson@wicomicocounty.org",
+    "name": "Erin Patterson",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "jwhite@wicomicocounty.org",
+    "name": "Joe White",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "mhouck@wicomicocounty.org",
+    "name": "Michael Houck, Sr.",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "email": "moutten@wicomicocounty.org",
+    "name": "Megan Outten",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.wicomicocounty.org/185/County-Council"
+   }
+  ]
+ },
+ "24047": {
+  "body": "Board of County Commissioners",
+  "how": "Each district's own voters elect its commissioner: on November 3, 2026, each district's race drew 1,999 to 3,978 votes, against 18,381 in the county's race for sheriff, as the Maryland State Archives' results show. This app does not draw the districts yet.",
+  "name": "Worcester County",
+  "read": "2026-12-08",
+  "seats": [
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Caryn Abbott",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Dr. Roxie Dennis",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Eric Fiori",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Steve Green",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joseph Schanno",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Louis H. Taylor",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   },
+   {
+    "byUnknown": true,
+    "byWard": false,
+    "name": "Joseph M. Mitrecic",
+    "role": "Commissioner",
+    "seat": "District 7",
+    "sourceUrl": "https://worcestermd.gov/commissioners"
+   }
+  ]
+ }
+}
