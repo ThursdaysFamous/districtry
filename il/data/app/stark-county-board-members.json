@@ -10,12 +10,12 @@
    {
     "email": "boarddist1-1@starkco.illinois.gov",
     "name": "J. Thomas Howes",
-    "termExpires": 2026
+    "termExpires": 2030
    },
    {
     "email": "boarddist1-2@starkco.illinois.gov",
     "name": "Jamie Schaffer",
-    "termExpires": 2026
+    "termExpires": 2030
    },
    {
     "email": "boarddist1-3@starkco.illinois.gov",
@@ -27,6 +27,11 @@
  },
  "2": {
   "members": [
+   {
+    "email": "boarddist2-3@starkco.illinois.gov",
+    "name": "Steven Listwan",
+    "termExpires": 2030
+   },
    {
     "email": "boarddist2-2@starkco.illinois.gov",
     "name": "William Loane",
@@ -41,12 +46,7 @@
    {
     "email": "boarddist2-1@starkco.illinois.gov",
     "name": "Joe Orwig",
-    "termExpires": 2026
-   },
-   {
-    "email": "boarddist2-3@starkco.illinois.gov",
-    "name": "Melissa Shipp",
-    "termExpires": 2026
+    "termExpires": 2030
    }
   ],
   "sourceUrl": "https://starkco.illinois.gov/government/elected-officials-and-staff"
