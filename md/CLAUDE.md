@@ -82,8 +82,24 @@ every reader, so theirs cite the State Archives' results of the 3 November 2026 
 seats a county's page has not yet caught up with. Every note that cites the Archives credits them, as
 they ask. Calvert's board changes on 15 December 2026. County executives, the sheriff, the state's
 attorney, the clerk of the circuit court and the register of wills are not named (gap
-`md-county-officials`); no council or commission district is drawn (gap `md-council-district-maps`).
-Baltimore City's County card points to the City card, which names its mayor and council.
+`md-county-officials`). Baltimore City's County card points to the City card, which names its mayor
+and council.
+
+**THE COUNTY COUNCIL OR COMMISSION DISTRICT LAYER DRAWS 13 COUNTIES** (`county-commissioner`, code
+`cm`, since 2026-12-09): 81 districts, every county where some or all members are elected by one
+district's voters, built by `md/scripts/build_md_commission_districts.py` through
+`scripts/city_ward_maps.py`, cache-first as `md-commission-districts.json`. **NO STATE OFFICE PUBLISHES
+A MAP OF THEM, BUT THE STATE BOARD OF ELECTIONS LISTS EACH 2026 PRECINCT'S DISTRICT**
+(`md/scripts/build_md_precinct_districts.py` writes `data/source/md-precinct-districts.json` from its
+precinct reference file), so ten counties' districts are the merged precincts of the Department of
+Planning's 2026 precinct map, and Frederick's, Montgomery's and Wicomico's come from the county's own
+map (Wicomico's as the City of Salisbury publishes it; its terms ask that derived data credit the
+city, and the card does). The builder's docstring says why each county's own map was or was not
+used (licence, age, a field holding only member names, residents left out). Every build puts each
+2026 precinct's interior point in its listed district and holds each county to the 2020 census,
+with Baltimore County (10.15%) and Somerset (65.88%, one census block of 3,258 people) allowed by
+recorded exception. The County card builder's `--check` holds every drawn district to a seat its
+voters elect.
 
 **THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE 2026-11-28**: Baltimore,
 Frederick, Gaithersburg, Rockville, Bowie, Hagerstown, Annapolis, College Park, Salisbury and Laurel
@@ -185,7 +201,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Maryland (`maryland`) — https://districtry.com/md/
 - Geocoders: address Photon (Maryland-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Maryland-bounded, serial >=1s queue)
 - Ground truth: 38.97864,-76.49077 (Maryland State House, 100 State Circle, Annapolis, Anne Arundel County) → county Anne Arundel County; us-house 3; md-senate 30; md-house 30A; md-appellate-circuit 5th Appellate Judicial Circuit; voting-precinct Precinct 06-001. Negative point 38.35000,-74.95000 (The Atlantic about 15 km east of Ocean City — outside Maryland and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Maryland), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 14 registered (political 5, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.MarylandExplorer`.
+- Layers: 15 registered (political 6, safety 2, schools 1, geography 6); `registerLayer(` floor 10. Debug namespace `window.MarylandExplorer`.
 - Scheduled workflows: `update-md-congress-roster.yml` (Mon 22:31 UTC); `update-md-legislature-roster.yml` (Tue 22:31 UTC); `md-validate-sources.yml` (1st of month 23:25 UTC).
 - Source registry: `md/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

@@ -4709,19 +4709,20 @@ function initMarylandExplorer() {
   // from the fleet-wide layer-codes.json. A code is permanent: links already
   // shared carry it. ENGINE permalink reads both a code and a full id.
   var LAYER_CODES = { "md-appellate-circuit": "mdc", "us-house": "us", "county": "co",
-    "school-district-unified": "su", "md-senate": "mds", "md-house": "mdh", "zip-code": "zp",
-    "county-subdivision": "cs", "voting-precinct": "vp", "municipality": "mu",
-    "city-ward": "cw", "police-station": "ps", "fire-station": "fs", "post-office": "po" };
+    "school-district-unified": "su", "md-senate": "mds", "md-house": "mdh",
+    "county-commissioner": "cm", "zip-code": "zp", "county-subdivision": "cs",
+    "voting-precinct": "vp", "municipality": "mu", "city-ward": "cw", "police-station": "ps",
+    "fire-station": "fs", "post-office": "po" };
   // What this app's layers MEAN, from the fleet-wide layer-concepts.json: a
   // reader moving to a sibling app takes the concepts of the layers they have
   // on (`carry=`), and the app they arrive in turns on its own layers for
   // each. ENGINE metro-portal writes it and ENGINE permalink reads it.
   var LAYER_CONCEPTS = { "us-house": ["us-house"], "state-senate": ["md-senate"],
     "state-house": ["md-house"], "supreme-court-district": ["md-appellate-circuit"],
-    "county": ["county"], "county-subdivision": ["county-subdivision"],
-    "municipality": ["municipality"], "city-council": ["city-ward"],
-    "voting-precinct": ["voting-precinct"], "zip-code": ["zip-code"],
-    "school-district-unified": ["school-district-unified"],
+    "county": ["county"], "county-board": ["county-commissioner"],
+    "county-subdivision": ["county-subdivision"], "municipality": ["municipality"],
+    "city-council": ["city-ward"], "voting-precinct": ["voting-precinct"],
+    "zip-code": ["zip-code"], "school-district-unified": ["school-district-unified"],
     "police-station": ["police-station"], "fire-station": ["fire-station"],
     "post-office": ["post-office"] };
   // Envelope the POI (office-address) geocoder is bounded to. It tracks the
@@ -4746,7 +4747,8 @@ function initMarylandExplorer() {
   // these there. Bare names, never paths: see render_boundary_files.
   var BOUNDARY_FILES = [ "district-search.json", "metro-outline.json", "state-counties.json",
     "congress-districts.json", "md-senate-districts.json", "md-house-districts.json",
-    "zip-index.json", "md-judicial-districts.json", "md-city-wards.json", "md-precincts.json" ];
+    "zip-index.json", "md-judicial-districts.json", "md-city-wards.json",
+    "md-commission-districts.json", "md-precincts.json" ];
   var SOCRATA_HOST = "https://data.invalid";
   // Socrata app token: some metros' portals throttle anonymous requests. It is
   // a throttling identifier, not a secret — public exposure is Socrata's
@@ -12125,6 +12127,7 @@ function initMarylandExplorer() {
     "school-district-unified", // 24 school districts, one for each county and Baltimore City and the same ground, drawn from a tile archive mirrored from TIGERweb
     "md-senate",         // 47 Senate districts, each exactly the delegates' unit or units drawn over it
     "md-house",          // 71 delegate units: 29 whole districts electing three delegates and 42 subdistricts electing one or two
+    "county-commissioner", // 81 council or commission districts in the 13 counties whose districts elect their own members: 202 km2 mean area (median 111, smallest 7.9, largest 894), measured 2026-12-09 on the drawn file, ranked after the House of Delegates units, which are larger on average
     "zip-code",          // 478 ZIP Code Tabulation Areas that reach into Maryland (1131 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it
     "county-subdivision", // 290 county subdivisions, 289 election districts and Baltimore city, about 87 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive
     "voting-precinct",   // 2,040 precincts in the 23 counties and Baltimore City, pre-built from the state's precinct layer — 13.39 km2 mean area (median 2.54), measured 2026-11-29 on the drawn file: smaller on average than an election district (about 87 km2 of land), and ranked above City, so a city and its council districts draw on top
@@ -17617,6 +17620,59 @@ function initMarylandExplorer() {
     }
   });
 
+  /* ---------- 1b. County Council or Commission District ----------
+   * The districts whose own voters elect a county's council members or
+   * commissioners, in the 13 counties that elect some or all of them that
+   * way. Pre-built by md/scripts/build_md_commission_districts.py through
+   * scripts/city_ward_maps.py: three counties' own maps (Frederick,
+   * Montgomery and Wicomico), and for the other ten the State Board of
+   * Elections' 2026 list of the district each precinct is in, drawn on the
+   * state's 2026 precinct map. Every map is held
+   * to the Census outline of its county, to the 2020 census (its districts
+   * hold nearly equal numbers of people, as a current map does) and to that
+   * precinct list, so a click is answered in the browser and no point is
+   * sent anywhere. The ten counties whose whole electorate elects every
+   * member are not drawn.
+   *
+   * The card is the engine's council ward card, given the County card's
+   * roster (data/app/md-county-commissioners.json, the same loader): the
+   * member the district's voters elect and whose map the line is drawn from.
+   * The layer hides in every other county (coverage), the same test as
+   * Florida's.
+   * ---------- */
+  function inDrawnCommissionCounty(point) {
+    return Promise.all([loadStateCounties(), mdCountyBoards.load()]).then(function (got) {
+      var feats = (got[0] && got[0].features) || [];
+      var boards = got[1] || {};
+      for (var i = 0; i < feats.length; i++) {
+        if (feats[i].geometry && pointInGeometry(point, feats[i].geometry)) {
+          var geoid = findPropCI(feats[i].properties || {}, ["geoid"]);
+          var board = geoid != null ? boards[String(geoid)] : null;
+          return !!(board && board.wardsDrawn !== false &&
+            (board.seats || []).some(function (s) { return s.byWard; }));
+        }
+      }
+      return false;
+    });
+  }
+  registerCityWardLayer({
+    id: "county-commissioner",
+    label: "County Council or Commission District",
+    councils: mdCountyBoards,
+    file: "data/app/md-commission-districts.json",
+    coverage: inDrawnCommissionCounty,
+    cardName: "County card",
+    clerk: "the county's board of elections",
+    // Inside a drawn county the districts mostly tile it, so this is reached
+    // on open water, in a precinct the 2026 list does not name, or where the
+    // County layer's file and this one round differently.
+    emptyNote: "No council or commission district is drawn at this point. The County " +
+      "card names the county's council or commissioners.",
+    // the fleet's county-board blue and width (root layer-concepts.json
+    // `colors` and `lines`)
+    style: { color: "#1F6FB2", weight: 2, fillColor: "#3B8FD4", fillOpacity: 0.06 }
+  });
+
   /* ---------- 2. U.S. House — boundary + roster join ----------
    * Pre-built TIGERweb Legislative geometry (data/app/congress-districts.json,
    * this state's 8 districts) joined by district number to a same-origin
@@ -20694,6 +20750,9 @@ function initMarylandExplorer() {
   // specific. validate_index.py asserts this list matches the registered id
   // set 1:1 (as it does for LAYER_AREA_RANK) — extend it with every layer added.
   var LAYER_SIDEBAR_RANK = ["us-house", "md-senate", "md-house", "md-appellate-circuit",
+    // the county council or commission district follows the legislature and
+    // the courts, before the schools and the geography
+    "county-commissioner",
     "school-district-unified",
     "county", "county-subdivision", "municipality", "city-ward", "voting-precinct", "zip-code",
     "police-station", "fire-station", "post-office"];
@@ -21222,11 +21281,11 @@ function initMarylandExplorer() {
      when a layer colour moves and its dark counterpart does not. */
   /* ==== GENERATED:BEGIN dark-map-palette ==== */
   var DST_DARK_MAP_COLORS = { "#06375E": "#528DC6", "#0B5394": "#4FA4FE", "#14181C": "#696F76",
-    "#1B4F8C": "#5CA0F5", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B", "#41B6E6": "#C6EBFD",
-    "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD", "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92",
-    "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C", "#88637C": "#DAA7C9", "#8A692C": "#DDB061",
-    "#8C2E4A": "#F47294", "#A3341F": "#FE8269", "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8",
-    "#D06A9C": "#FEBDDA"};
+    "#1B4F8C": "#5CA0F5", "#1F6FB2": "#74BBFF", "#2B8CC4": "#8FD1FE", "#2F6B3A": "#6FBE7B",
+    "#3B8FD4": "#A2D2FF", "#41B6E6": "#C6EBFD", "#444B54": "#919BA8", "#4A2E8C": "#9B7CFD",
+    "#4B2E83": "#9E7BF1", "#4C8F59": "#82DB92", "#6B7280": "#B1BACE", "#7A5C3E": "#CFA57C",
+    "#88637C": "#DAA7C9", "#8A692C": "#DDB061", "#8C2E4A": "#F47294", "#A3341F": "#FE8269",
+    "#A98B6C": "#F3CAA1", "#B0316E": "#FF87B8", "#D06A9C": "#FEBDDA"};
   /* ==== GENERATED:END dark-map-palette ==== */
   /* ==== ENGINE:BEGIN districtry-theme ==== */
   /* The theme controller and the wordmark fleet switch, shared for the same

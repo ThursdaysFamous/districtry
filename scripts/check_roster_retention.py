@@ -386,6 +386,20 @@ ACCEPTED_DROPS.update({
     for geoid in WY_AT_LARGE
 })
 
+# Maryland county councils and commissions, 2026-12-09: the same flag left the
+# 13 counties that elect by district once their districts were drawn on the
+# County Council or Commission District layer
+# (md/scripts/build_md_commission_districts.py); each district seat now says
+# `byWard` with its district.
+ACCEPTED_DROPS.update({
+    "md/data/app/md-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-09 -- district drawn on the County Council or Commission "
+        "District layer; the seat now names its district"
+    for geoid in ("24003", "24005", "24013", "24017", "24019", "24021",
+                  "24025", "24027", "24031", "24033", "24039", "24045",
+                  "24047")
+})
+
 
 def records_in(payload):
     """Every dict that looks like a person/place record — one with a name.

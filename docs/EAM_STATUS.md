@@ -62,7 +62,7 @@ different thing from one it failed.
 | ky | **EAM·** | 120 | 120/120 | 0 | 0 | by record | 23 | all | 12 of 14 levels |
 | la | **EAM·** | 64 | 64/64 | 560 | 559 | all | 27 | all | 9 of 14 levels |
 | ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 14 | all | 8 of 14 levels |
-| md | **EAM·** | 23 | 23/23 | 113 | 133 | all | 19 | all | 10 of 14 levels |
+| md | **EAM·** | 23 | 23/23 | 113 | 133 | all | 20 | all | 11 of 14 levels |
 | me | **EAM·** | 16 | 16/16 | 60 | 60 | all | 19 | all | 9 of 14 levels |
 | mi | **EAM·** | 83 | 83/83 | 619 | 616 | all | 74 | all | 13 of 14 levels |
 | mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 30 | all | 13 of 14 levels |
@@ -355,9 +355,8 @@ per county, so each one is named under its state below.
 
 - **Watched, not rewritten:** `md/data/app/md-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `md/data/app/md-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `md-city-wards.json`, `md-district-judges.json`, `md-house-districts.json`, `md-judicial-districts.json`, `md-precincts.json`, `md-senate-districts.json`, `metro-outline.json`, `md/data/app/population/`, `state-counties.json`
-- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 10 of 23 counties name a governing body and draw it where it is elected by district; 13 more name a body elected by district whose districts are not drawn, or not matched to their members
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `md-city-wards.json`, `md-commission-districts.json`, `md-district-judges.json`, `md-house-districts.json`, `md-judicial-districts.json`, `md-precincts.json`, `md-senate-districts.json`, `metro-outline.json`, `md/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 9 of 10 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: Frederick city
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
