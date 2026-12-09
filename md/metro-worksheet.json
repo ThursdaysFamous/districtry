@@ -232,7 +232,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "The county council or board of county commissioners of each of the 23 counties, written down from each county's own page and proved against it by md/scripts/build_md_county_commissioners.py, which fails when a name is no longer on the page it cites (md/data/app/md-county-commissioners.json, 133 seats read 2026-12-08). Where a county's page refused this app's reader (Baltimore County, Charles, Kent, Somerset) or still names someone the 3 November 2026 election replaced (seats in Cecil, Frederick, Harford, Howard and Queen Anne's), the seat cites the Maryland State Archives: its Maryland Manual, or its results of that election, and the card says which and credits the Archives. Calvert's page names the board that sits until 15 December 2026, when the board elected in November takes office. Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each county says how its seats are elected, from its own page or measured in the 2026 results; the app draws no council or commission districts. County executives and the counties' other elected officers, such as the sheriff and the state's attorney, are not named (gap md-county-officials). Baltimore City is part of no county and the Census Bureau files it as a county equivalent; the City, Town or Village card names its mayor and council.",
+        "people": "The county council or board of county commissioners of each of the 23 counties, written down from each county's own page and proved against it by md/scripts/build_md_county_commissioners.py, which fails when a name is no longer on the page it cites (md/data/app/md-county-commissioners.json, 133 seats read 2026-12-08). Where a county's page refused this app's reader (Baltimore County, Charles, Kent, Somerset) or still names someone the 3 November 2026 election replaced (seats in Cecil, Frederick, Harford, Howard and Queen Anne's), the seat cites the Maryland State Archives: its Maryland Manual, or its results of that election, and the card says which and credits the Archives. Calvert's page names the board that sits until 15 December 2026, when the board elected in November takes office. Where the page prints an e-mail address or a telephone number beside that member alone, the card shows it. Each county says how its seats are elected, from its own page or measured in the 2026 results; the County Council or Commission District layer draws the districts of the 13 counties whose districts elect their own members. County executives and the counties' other elected officers, such as the sheriff and the state's attorney, are not named (gap md-county-officials). Baltimore City is part of no county and the Census Bureau files it as a county equivalent; the City, Town or Village card names its mayor and council.",
         "applies": "Maryland — statewide, all 24 county equivalents."
       }
     },
@@ -291,10 +291,40 @@
       }
     },
     {
+      "id": "county-commissioner",
+      "label": "County Council or Commission District",
+      "group": "political",
+      "area_rank": 7,
+      "rank_note": "81 council or commission districts in the 13 counties whose districts elect their own members: 202 km2 mean area (median 111, smallest 7.9, largest 894), measured 2026-12-09 on the drawn file, ranked after the House of Delegates units, which are larger on average",
+      "source": {
+        "answers": "The council or commission district covering the point in the 13 Maryland counties whose districts elect their own council members or commissioners, and the member its voters elect.",
+        "boundary": [
+          {
+            "label": "The State Board of Elections' precinct reference file for the 2026 general election, which names the council or commissioner district of every precinct, read 2026-12-09 (md/scripts/build_md_precinct_districts.py), with each district's precincts merged on the Maryland Department of Planning's 2026 precinct map, in Anne Arundel, Baltimore, Carroll, Charles, Dorchester, Harford, Howard, Prince George's, Somerset and Worcester counties. The link is the reference file.",
+            "url": "https://elections.maryland.gov/elections/2026/PREEX-007_MDVOTERSPrecinctsandPollingPlaceReferenceFiles-2026-10-21-5-23-18_PM.xlsx"
+          },
+          {
+            "label": "Frederick County's own map, read 2026-12-09: layer 8 of Elections on the county's map server, one record per precinct with its council district, merged into the five districts.",
+            "url": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Elections/Elections/MapServer/8"
+          },
+          {
+            "label": "Montgomery County's own map, read 2026-12-09: Council_Districts on the county's GeoHub server, 7 districts.",
+            "url": "https://geohub.montgomerycountymd.gov/mapping1/rest/services/Boundaries/Council_Districts/FeatureServer/0"
+          },
+          {
+            "label": "Wicomico County's council districts as the City of Salisbury publishes them (Wicomico Councilmanic Districts 2025, credited to Wicomico County GIS), read 2026-12-09: 7 districts. Its terms ask that data derived from it acknowledge the City of Salisbury, and the card does.",
+            "url": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/Wicomico_Councilmanic_Districts_2025/FeatureServer/1"
+          }
+        ],
+        "people": "The member for each district, from the roster the County card reads (md/data/app/md-county-commissioners.json), each name proved against the county's own page or the Maryland State Archives by md/scripts/build_md_county_commissioners.py, whose check holds every drawn district to a seat its voters elect. Every build of the map puts the interior point of each 2026 precinct in the district the State Board of Elections lists it in, places each populated 2020 census block in its district, and stops if the largest and smallest districts differ by more than 10% (measured 2026-12-09: from Dorchester 2.31% to Worcester 9.69%; Baltimore County 10.15% and Somerset 65.88%, where one census block holds 3,258 of the county's 24,620 people, are allowed because every precinct lies in its listed district).",
+        "applies": "Maryland: Anne Arundel, Baltimore, Carroll, Charles, Dorchester, Frederick, Harford, Howard, Montgomery, Prince George's, Somerset, Wicomico and Worcester counties. In Frederick, Montgomery and Prince George's some members are elected by the whole county, and in Charles the president is; those seats are on the County card. The ten counties whose whole electorate elects every member, and Baltimore City, are not drawn. A precinct on the state's map that the 2026 list does not name lies in no district here (29 in Prince George's, 5 in Anne Arundel and 2 in Carroll, holding 88 people in all in the 2020 census)."
+      }
+    },
+    {
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "478 ZIP Code Tabulation Areas that reach into Maryland (1131 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -312,7 +342,7 @@
       "id": "county-subdivision",
       "label": "Election District",
       "group": "geography",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "290 county subdivisions, 289 election districts and Baltimore city, about 87 km2 of land on average (measured 2026-11-27), from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The election district containing the point (or Baltimore city), and its county.",
@@ -330,7 +360,7 @@
       "id": "voting-precinct",
       "label": "Voting Precinct",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "2,040 precincts in the 23 counties and Baltimore City, pre-built from the state's precinct layer — 13.39 km2 mean area (median 2.54), measured 2026-11-29 on the drawn file: smaller on average than an election district (about 87 km2 of land), and ranked above City, so a city and its council districts draw on top",
       "source": {
         "answers": "The election precinct containing the point, its county and, where the county numbers its precincts that way, its election district.",
@@ -348,7 +378,7 @@
       "id": "municipality",
       "label": "City, Town or Village",
       "group": "geography",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "157 incorporated cities, towns and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city, town or village containing the point, or that the point is outside every one.",
@@ -366,7 +396,7 @@
       "id": "city-ward",
       "label": "City Council District",
       "group": "political",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "the council districts of Baltimore (14), Bowie (4), College Park (4) and Salisbury (5) and the wards of Annapolis (8) and Laurel (2), ranked just after City, Town or Village, which they divide, so a district draws on top of its city",
       "source": {
         "answers": "The Baltimore, Bowie, College Park or Salisbury council district or the Annapolis or Laurel ward containing the point, and the members its voters elect.",
@@ -404,7 +434,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -422,7 +452,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 13,
+      "area_rank": 14,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -440,7 +470,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 14,
+      "area_rank": 15,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -499,9 +529,9 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 163,
-        "max_features": 163,
-        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Maryland Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+        "min_features": 244,
+        "max_features": 244,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county council or commission district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Maryland Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
         "file": "metro-outline.json",
@@ -552,6 +582,12 @@
         "note": "The council districts of Baltimore (14), Bowie (4), College Park (4) and Salisbury (5) and the wards of Annapolis (8) and Laurel (2), pre-built by md/scripts/build_md_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on."
       },
       {
+        "file": "md-commission-districts.json",
+        "min_features": 81,
+        "max_features": 81,
+        "note": "The council or commission districts of the 13 counties whose districts elect their own members (81 in all), pre-built by md/scripts/build_md_commission_districts.py through scripts/city_ward_maps.py from three counties' own maps and, for the other ten, the State Board of Elections' 2026 list of each precinct's district merged on the state's 2026 precinct map (Douglas-Peucker at 4 m; each map held to the Census outline of its county, the 2020 census and the 2026 precinct list), fetched only when a reader switches the layer on."
+      },
+      {
         "file": "md-precincts.json",
         "min_features": 2040,
         "max_features": 2040,
@@ -597,12 +633,12 @@
       {
         "file": "md-county-commissioners.json",
         "min_keys": 23,
-        "note": "The county council or board of county commissioners of each of Maryland's 23 counties, keyed by Census county id, written down from each county's own page or the Maryland State Archives and proved against it by md/scripts/build_md_county_commissioners.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml. Network-first: a new member must reach a returning visitor at once."
+        "note": "The county council or board of county commissioners of each of Maryland's 23 counties, keyed by Census county id, written down from each county's own page or the Maryland State Archives and proved against it by md/scripts/build_md_county_commissioners.py, whose --check runs in CI and holds each seat a district elects to a drawn district; re-read weekly by watch-city-council-pages.yml. Network-first: a new member must reach a returning visitor at once."
       }
     ]
   },
   "sw": {
-    "cache_name": "districtry-md-shell-v5",
+    "cache_name": "districtry-md-shell-v6",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

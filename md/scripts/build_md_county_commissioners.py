@@ -98,12 +98,12 @@ HOW EACH SEAT IS ELECTED, never assumed from the seat's name:
     in all 19 of its precincts (9,221 to 10,787 votes; sheriff 9,625) and
     Queen Anne's four district races and its at-large race in all 11 of its
     precincts (17,843 to 24,347; sheriff 19,916): elected by the whole county.
-A seat its district's own voters elect also says `by: "unknown"`, with the
-district in the seat's name, as Wyoming's Fremont County does: this app draws
-no county council or commission district in Maryland, and a ward seat makes
-the card say a layer or the county's own map places the point, which no one
-has checked county by county. Its county's `how` says the district's voters
-elect it and that the app does not draw the districts.
+A seat its district's own voters elect says `by: "ward"`, with the district
+as its `ward`, and the County Council or Commission District layer draws the
+13 counties' districts (md/scripts/build_md_commission_districts.py: three
+counties' own maps, and for the other ten the State Board of Elections' 2026
+list of each precinct's district); --check holds every drawn district to a
+seat its voters elect and every such seat to a drawn district.
 
 SEAT NAMES. A seat the voters elect by title says so ("President" in Charles
 and St. Mary's, "Council President" in Harford). A board's own choice of
@@ -159,7 +159,7 @@ SPEC = cc.Spec(
     out_file="md-county-commissioners.json",
     seats=SEATS,
     units=COUNTIES,
-    unknown_by=True,
+    wards_file="md-commission-districts.json",
     # 36 e-mail addresses and 12 numbers were written down on 2026-12-08;
     # these floors are about two thirds of each.
     min_emails=24,

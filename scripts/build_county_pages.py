@@ -787,8 +787,9 @@ INSTANCES = [
     # page refused this project's reader or still names someone that election
     # replaced. Eleven counties are governed by a council and twelve by
     # commissioners, so the concept is the county's government, Utah's
-    # shape, and each page is titled for its own body. No council or
-    # commission district is drawn, so every page opens the County layer.
+    # shape, and each page is titled for its own body. A county whose
+    # districts the County Council or Commission District layer draws opens
+    # that layer too; the others open the County layer.
     dict(tag="md", state="Maryland", concept="county-government",
          index_page="county-government.html",
          heading="%(county)s County Council",
@@ -5763,6 +5764,17 @@ def md_county_boards(inst):
                              "It never guesses at who holds a seat: every name above is %s,"
                              "\nand this page says when %s read." % (
                                  located, "each was" if " or " in located else "it was"))
+        # Maryland's district layer is "County Council or Commission District"
+        # and eleven of the boards are councils, so its own words replace the
+        # shared ones for a county the layer draws
+        drawn = "The map's County Commission District layer draws the commission districts."
+        if drawn in rec["closing"]:
+            word = "council member" if "Council" in (rec_in.get("body") or "") else "commissioner"
+            rec["closing"][rec["closing"].index(drawn)] = (
+                "The map's County Council or Commission District layer draws the districts.")
+            rec["cta_note"] = ("Opens the map with the county and county council or commission "
+                               "district layers on. The district's card names its %s from the "
+                               "same file." % word)
         # where the names come from, the Archives' credit, and when a board changes
         rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
     return out, problems, nameless, paths, note

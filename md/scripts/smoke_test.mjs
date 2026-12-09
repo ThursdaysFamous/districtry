@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "md-senate", "md-house", "md-appellate-ci
 const EXPECT_DISTRICT = { "county": "Anne Arundel County", "us-house": "3", "md-senate": "30", "md-house": "30A", "md-appellate-circuit": "5th Appellate Judicial Circuit", "voting-precinct": "Precinct 06-001" };
 const NEGATIVE_POINT = "38.35000,-74.95000"; // The Atlantic about 15 km east of Ocean City — outside Maryland and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Maryland), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maryland";
-const EXPECT_LAYERS = 14;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MarylandExplorer";
@@ -1086,8 +1086,8 @@ try {
   //    2026-12-08). Every name is read from the shipped roster for the county
   //    the shipped county file puts the point in, so the fixture moves with a
   //    rebuild; each point was measured inside its county in that file on
-  //    2026-12-08. Anne Arundel elects by district, which the app does not
-  //    draw, so its seats claim no electorate and its "how" says so; St.
+  //    2026-12-08. Anne Arundel elects by district, which the County Council
+  //    or Commission District layer draws, and the card says so; St.
   //    Mary's elects every seat countywide and says so on each; Kent's names
   //    come from the State Archives' 2026 results and the card credits them;
   //    Calvert's board changes on 15 December 2026 and the card says so; and
@@ -1097,11 +1097,11 @@ try {
     const roster = shipped("md-county-commissioners.json");
     const whole = /elected by the whole county/g;
     const cases = [
-      { name: "the County card at the State House names Anne Arundel's seven council members by district and says the districts are not drawn",
+      { name: "the County card at the State House names Anne Arundel's seven council members by district and says the district layer draws them",
         point: POINT,
         want: [/Council, District 1/, /Council, District 7/, /Each district's own voters elect its council member/,
-          /This app does not draw the districts yet/, /Other county officials/],
-        unwanted: [whole] },
+          /County Council or Commission District layer draws Anne Arundel County's districts/, /Other county officials/],
+        unwanted: [whole, /does not draw/] },
       { name: "the County card in Leonardtown names St. Mary's commissioners, its elected president first, each elected by the whole county",
         point: "38.29120,-76.63550",
         want: [/Commissioner, District 1/, /President/, /All five commissioners are elected by the whole county/],
@@ -1158,6 +1158,68 @@ try {
       !info.error && /Anne Arundel County/.test(text) && /did not load, so no name is shown/.test(text) && !/Gavin Buckley/.test(text),
       `text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9b. THE COUNTY COUNCIL OR COMMISSION DISTRICT LAYER DRAWS THE 13 COUNTIES
+  //     WHOSE DISTRICTS ELECT (md-commission-districts.json, since
+  //     2026-12-09). The district at each point, whose map it is and the
+  //     member's name are read from the shipped files, so the fixture moves
+  //     with a rebuild.
+  //       - At the State House (Anne Arundel, from the state's precincts), and
+  //         at build_md_commission_districts.py's own `inside` points for
+  //         Montgomery and Frederick (own maps, with members elected by the
+  //         whole county too), Prince George's (precincts, with at-large
+  //         members), Harford (lettered districts) and Somerset, the card
+  //         names the district and its own member alone, and whose map the
+  //         line is drawn from.
+  //       - In Calvert County, whose whole electorate elects every
+  //         commissioner, and in Baltimore City, part of no county, the layer
+  //         hides and stays on.
+  {
+    const districts = shipped("md-commission-districts.json");
+    const roster = shipped("md-county-commissioners.json");
+    for (const point of [POINT, "39.01029,-77.16999", "39.35294,-77.52175", "39.06462,-76.88350",
+                         "39.38312,-76.28958", "38.16041,-75.67737"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      // the county's note, which the card prints as where the names come from,
+      // can name other districts' members (Frederick's and Harford's name the
+      // seats that cite the State Archives)
+      const said = String(board.note || "") + String(board.current || "");
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name && !said.includes(s.name))
+        .map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Council or Commission District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Calvert County, whose whole electorate elects every commissioner", "38.53691,-76.55366"],
+                                  ["in Baltimore City, part of no county", "39.28397,-76.62049"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Council or Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,

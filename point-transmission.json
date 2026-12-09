@@ -741,6 +741,7 @@
       "layer_ids": [
         "city-ward",
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "md-appellate-circuit",

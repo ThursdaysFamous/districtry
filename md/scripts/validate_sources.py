@@ -204,6 +204,30 @@ PROVENANCE = [
         "source_url": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/City_Council_Districts/FeatureServer/4",
         "note": "Salisbury's 5 council districts from the city's own layer on ArcGIS Online, pre-built by the same builder into the same file.",
     },
+    {
+        "layer": "county-commissioner",
+        "app_file": "md-commission-districts.json",
+        "source_url": "https://elections.maryland.gov/elections/2026/PREEX-007_MDVOTERSPrecinctsandPollingPlaceReferenceFiles-2026-10-21-5-23-18_PM.xlsx",
+        "note": "The State Board of Elections' 2026 list of each precinct's council or commissioner district (md/scripts/build_md_precinct_districts.py writes md/data/source/md-precinct-districts.json from it), from which md/scripts/build_md_commission_districts.py draws ten counties' districts on the Department of Planning's 2026 precinct map, through scripts/city_ward_maps.py, which takes the counties to draw from md/data/source/md-county-commission-seats.json; the quarterly --watch row in md/WATCH.md compares each map with the fingerprint recorded at the build. The names on the cards come from md-county-commissioners.json, and md/scripts/build_md_county_commissioners.py is what notices one of those changing.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "md-commission-districts.json",
+        "source_url": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Elections/Elections/MapServer/8",
+        "note": "Frederick County's 5 council districts from the county's own map server, one record per precinct, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "md-commission-districts.json",
+        "source_url": "https://geohub.montgomerycountymd.gov/mapping1/rest/services/Boundaries/Council_Districts/FeatureServer/0",
+        "note": "Montgomery County's 7 council districts from the county's own GeoHub server, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "md-commission-districts.json",
+        "source_url": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/Wicomico_Councilmanic_Districts_2025/FeatureServer/1",
+        "note": "Wicomico County's 7 council districts as the City of Salisbury publishes them on ArcGIS Online, pre-built by the same builder into the same file; its terms ask that derived data acknowledge the City of Salisbury, which the card does.",
+    },
 ]
 
 # Maryland's envelope, as index.html writes it for the ZIP layer
