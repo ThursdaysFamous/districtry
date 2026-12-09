@@ -476,7 +476,7 @@ def county_outlines(spec):
     return out
 
 
-def census_check(max_range, nowhere_max=None):
+def census_check(max_range, nowhere_max=None, range_max=None):
     """For a county commission district layer (`extra_check=census_check(...)`):
     a county's districts are redrawn after each census to hold nearly equal
     numbers of people, so a map in force holds nearly equal numbers of the 2020
@@ -485,8 +485,12 @@ def census_check(max_range, nowhere_max=None):
     placed in the district holding it; a county fails when its largest and
     smallest districts differ by more than `max_range` percent of the even
     share, or when anyone is in two districts, or in none beyond `nowhere_max`
-    ({geoid: people}, each a measured count at the county's edge)."""
+    ({geoid: people}, each a measured count at the county's edge). `range_max`
+    ({geoid: percent}) replaces `max_range` for a county whose map in force is
+    proven some other way, each a measured spread with the reason recorded
+    beside it (Maryland's Somerset County, 2026-12-09)."""
     nowhere_max = nowhere_max or {}
+    range_max = range_max or {}
 
     def check(spec, feats):
         from shapely.geometry import Point, shape  # noqa: PLC0415  (build-time only)
@@ -514,12 +518,13 @@ def census_check(max_range, nowhere_max=None):
             print("  %-20s 2020 census people per district differ by %.2f%% (%s); %d in no "
                   "district" % (name, spread, ", ".join("%s %d" % (k, people[k])
                                                           for k in sorted(people)), nowhere))
-            if spread > max_range:
+            limit = range_max.get(geoid, max_range)
+            if spread > limit:
                 problems.append("%s's districts hold from %d to %d of the 2020 census's "
                                 "people, %.2f%% of the even share apart, and the builder "
                                 "allows %.1f%%: is this the map in force?"
                                 % (name, min(people.values()), max(people.values()), spread,
-                                   max_range))
+                                   limit))
             if twice or nowhere != nowhere_max.get(geoid, 0):
                 problems.append("%s: %d of the 2020 census's people are in no district (the "
                                 "builder records %d) and %d in two"

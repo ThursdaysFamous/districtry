@@ -82,7 +82,7 @@ in the researched-but-unbuilt backlog.
   "washington": ["us-house", "wa-superior-court", "county", "wa-senate", "wa-house", "school-district-unified", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "massachusetts": ["us-house", "county", "ma-senate", "school-district-secondary", "ma-house", "school-district-unified", "school-district-elementary", "municipality", "zip-code", "tribal-government", "police-station", "fire-station", "post-office"],
   "colorado": ["us-house", "co-judicial-district", "co-senate", "county", "co-house", "school-district-unified", "county-commissioner", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
-  "maryland": ["us-house", "md-appellate-circuit", "county", "school-district-unified", "md-senate", "md-house", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "police-station", "fire-station", "post-office"],
+  "maryland": ["us-house", "md-appellate-circuit", "county", "school-district-unified", "md-senate", "md-house", "county-commissioner", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "police-station", "fire-station", "post-office"],
   "alabama": ["us-house", "al-judicial-circuit", "al-senate", "county", "al-house", "school-district-unified", "county-commissioner", "zip-code", "county-subdivision", "voting-precinct", "municipality", "city-ward", "tribal-government", "police-station", "fire-station", "post-office"],
   "oregon": ["us-house", "or-judicial-district", "school-district-secondary", "or-senate", "county", "conservation-district", "or-house", "school-district-elementary", "school-district-unified", "zip-code", "county-subdivision", "voting-precinct", "municipality", "tribal-government", "police-station", "fire-station", "post-office"],
   "connecticut": ["us-house", "county", "ct-senate", "school-district-secondary", "ct-house", "school-district-unified", "school-district-elementary", "municipality", "zip-code", "tribal-government", "police-station", "fire-station", "post-office"],
@@ -4768,19 +4768,6 @@ trusted.
             "blocker": "Recorded 2026-11-12 when the instance was built dark, on Adam's state-level launch plan (claude.ai artifact 9egihee5Xeqt1kxsB5FKqD), WITHOUT a source survey: no county roster was read for this record, county by county or statewide. What the card says is md/index.html's own County block: each county is governed by an elected county council, with an elected county executive in most charter counties, or by elected county commissioners, and elects officers such as a sheriff, a state's attorney, a clerk of the circuit court and a register of wills, while Baltimore City is part of no county and is governed by its own mayor and city council. The boundary is TIGERweb State_County for STATE='24', 24 features, shipped as md/data/app/state-counties.json. Council districts are not drawn: TIGER carries no such layer. ROUTES NOT YET READ, government publishers first: each county's own website; the State Board of Elections' results, which name who won each county seat. A statewide association of counties is an association rather than a government, so it comes after any government list. NOT YET ASKED, and no ask is drafted. PARTLY CLOSED 2026-12-08 by the thread \"Fill gaps in least complete states\" (the scheduled Maryland run of Adam's \"County boards, names now\" of 2026-11-30): md/scripts/build_md_county_commissioners.py names the council or board of commissioners of all 23 counties, 133 seats, written into md/data/source/md-county-commission-seats.json and proved on every build against the page each seat cites (md/data/app/md-county-commissioners.json). Read 2026-12-08 with the districtry token: each county's own page in 19 counties; the Maryland State Archives' Maryland Manual (msa.maryland.gov/msa/mdmanual/36loc/<county>/html/<county>l.html, robots.txt 404) for Baltimore County and Charles County, whose own pages (https://www.baltimorecountymd.gov/countycouncil/index.html and https://www.charlescountymd.gov/government/clerk-to-the-commissioners) answered HTTP 403; and the State Archives' results of the 3 November 2026 election (msa.maryland.gov/msa/mdmanual/36loc/<county>/elect/general/<county>2026.html) for all of Kent (https://www.kentcounty.com/commissioners/ answered HTTP 403) and Somerset (https://www.somersetmd.us/robots.txt says Disallow: / to every client), for Baltimore County District 4 (the Manual prints Kamanetz, the results Kamenetz), and for the seats whose county page still names someone that election replaced (Cecil 2 and 4, Frederick 1, 2, 3 and one at large, Harford E, Howard 1, 2, 4 and 5, Queen Anne's 3). Calvert's page names the board sitting until 15 December 2026 (the law its page quotes: the third Tuesday of December). County executives are left out of the council seats. What stays open here: the executives and the other elected county officers. The districts that elect seats are recorded in md-council-district-maps."
       },
       {
-            "id": "md-council-district-maps",
-            "concept": "County council and commission districts",
-            "area": "Maryland — all 23 counties",
-            "counties": [],
-            "everyCounty": true,
-            "kind": "data-quality",
-            "layer": "county",
-            "summary": "The County card names every county council member and commissioner and says how each county elects them. In 13 counties some or all members are elected by one district's voters, and the map draws no council or commission district.",
-            "why": "No county's district map has been read for this app yet, so the card lists every seat in those counties rather than the one for the point.",
-            "wanted": "Each of those counties' maps of its council or commission districts.",
-            "blocker": "MEASURED 2026-12-08 by md/scripts/build_md_county_commissioners.py and the Maryland State Archives' results of the 3 November 2026 election (msa.maryland.gov/msa/mdmanual/36loc/<county>/elect/general/<county>2026.html, read with the districtry token): in Anne Arundel, Baltimore, Charles, Frederick, Howard, Montgomery, Prince George's, Somerset, Wicomico and Worcester each district's race drew a fraction of the votes cast in a countywide race, so each district's own voters elect its member; Harford's page says its six councilmanic districts elect in district. Allegany, Caroline, Kent, Talbot and Washington had one race for every seat; Calvert's, Cecil's and St. Mary's pages say the whole county elects every member. Carroll's, Dorchester's, Garrett's and Queen Anne's Archives pages print no votes and their pages do not say. SETTLED THE SAME DAY from the State Board of Elections' official results (https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_by_county_<n>.html, n = 7, 10, 12, 18, read with the districtry token, 200 each; robots.txt served, no rule matches those paths): Carroll's district races drew 11,322 to 15,558 votes against 72,339 for sheriff and Dorchester's 1,404 to 3,061 against 12,915, so both elect in district; Garrett's three and Queen Anne's five races were each counted in every election day precinct of the county (19 of 19, 11 of 11) with about as many votes as sheriff, so both elect every seat countywide. That leaves 13 counties with district-elected seats: Anne Arundel, Baltimore, Carroll, Charles, Dorchester, Frederick, Harford, Howard, Montgomery, Prince George's, Somerset, Wicomico and Worcester. No county district map was read and none is drawn: drawing them would be a new County Council District layer, which waits for Adam's go-ahead. NOT YET ASKED, and no ask is drafted."
-      },
-      {
             "id": "md-municipal-officeholders",
             "concept": "City government",
             "area": "Maryland",
@@ -6403,6 +6390,43 @@ record of this kind: list the publisher's services before concluding from
 one. The record's blocker as it stood at retirement follows.
 
 > MEASURED 2026-11-30 by the Maine county commissioner build. GET https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineSociety/FeatureServer?f=json, districtry/1.0 client (robots.txt on that host answers HTTP 403, read as no policy) -> 200, service copyright 'Maine Office of GIS, US Census Bureau', 18 layers, the only commissioner layer being 6 'County Commissioners 2013'. That vintage predates the districts in force: Title 30-A section 67 (read as the Secretary of State's county detail PDF, last modified 2021-11-18) was rewritten after the 2020 census, and the cycle list of 27 February 2026 records Franklin County redistricted into five districts from 1 January 2025. One web search for a newer layer found none. The card lists the towns each district's latest race tabulated instead (me/scripts/build_me_county_commissioners.py). NOT YET ASKED, and no ask is drafted.
+
+## Closed record — Maryland's county council and commission district maps (opened 2026-12-08, closed 2026-12-09)
+
+This was the `md-council-district-maps` gap in the Maryland block above. The
+County card named every county council member and commissioner and said how
+each county elects them, and the map drew no council or commission district
+in the 13 counties where some or all members are elected by one district's
+voters.
+
+CLOSED 2026-12-09, on Adam's standing request to fill the least complete
+states' gaps. No state office publishes a map of the districts, but the State
+Board of Elections' precinct reference file for the 2026 general election
+names the council or commissioner district of every precinct, and in each of
+the 13 counties every precinct is in one district
+(`md/scripts/build_md_precinct_districts.py`). The County Council or
+Commission District layer (`md/scripts/build_md_commission_districts.py`)
+draws 81 districts: Frederick's, Montgomery's and Wicomico's from the
+county's own map (Wicomico's as the City of Salisbury publishes it, credited
+as its terms ask), and the other ten counties' by merging each district's
+precincts on the Department of Planning's 2026 precinct map, because each of
+those counties' own maps was missing, licensed against this use (Harford's
+non-commercial licence, Carroll's "personal use"), out of date (Prince
+George's 2011 map, Dorchester's 2018 map), named its districts only by their
+members (Somerset), or left more residents outside every district than the
+precincts do (Anne Arundel's 953, Baltimore County's 172, Charles's 24 in
+two districts). Every build puts the interior point of each 2026 precinct in
+the district the list names (1,471 of the 1,474 listed; the precinct map
+does not draw the other three) and
+holds each county to the 2020 census, Baltimore County at 10.15% and
+Somerset at 65.88% (one census block of 3,258 people) by recorded exception.
+Precincts on the state's map that the 2026 list does not name are left out:
+29 in Prince George's, 5 in Anne Arundel and 2 in Carroll, 88 people in the
+2020 census. The lesson for the next record of this kind: a state's precinct
+list that names each precinct's local district is a district map. The
+record's blocker as it stood at retirement follows.
+
+> MEASURED 2026-12-08 by md/scripts/build_md_county_commissioners.py and the Maryland State Archives' results of the 3 November 2026 election (msa.maryland.gov/msa/mdmanual/36loc/<county>/elect/general/<county>2026.html, read with the districtry token): in Anne Arundel, Baltimore, Charles, Frederick, Howard, Montgomery, Prince George's, Somerset, Wicomico and Worcester each district's race drew a fraction of the votes cast in a countywide race, so each district's own voters elect its member; Harford's page says its six councilmanic districts elect in district. Allegany, Caroline, Kent, Talbot and Washington had one race for every seat; Calvert's, Cecil's and St. Mary's pages say the whole county elects every member. Carroll's, Dorchester's, Garrett's and Queen Anne's Archives pages print no votes and their pages do not say. SETTLED THE SAME DAY from the State Board of Elections' official results (https://elections.maryland.gov/elections/2026/general_results/gen_results_2026_by_county_<n>.html, n = 7, 10, 12, 18, read with the districtry token, 200 each; robots.txt served, no rule matches those paths): Carroll's district races drew 11,322 to 15,558 votes against 72,339 for sheriff and Dorchester's 1,404 to 3,061 against 12,915, so both elect in district; Garrett's three and Queen Anne's five races were each counted in every election day precinct of the county (19 of 19, 11 of 11) with about as many votes as sheriff, so both elect every seat countywide. That leaves 13 counties with district-elected seats: Anne Arundel, Baltimore, Carroll, Charles, Dorchester, Frederick, Harford, Howard, Montgomery, Prince George's, Somerset, Wicomico and Worcester. No county district map was read and none is drawn: drawing them would be a new County Council District layer, which waits for Adam's go-ahead. NOT YET ASKED, and no ask is drafted.
 
 ## The ArcGIS GeoJSON export unnests interior rings (measured 2026-09-05)
 
