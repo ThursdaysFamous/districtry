@@ -1081,24 +1081,82 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap md-county-officials), so the card must name the
-  //    county, say how a Maryland county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS
+  //    AND SAYS HOW ITS SEATS ARE ELECTED (md-county-commissioners.json, since
+  //    2026-12-08). Every name is read from the shipped roster for the county
+  //    the shipped county file puts the point in, so the fixture moves with a
+  //    rebuild; each point was measured inside its county in that file on
+  //    2026-12-08. Anne Arundel elects by district, which the app does not
+  //    draw, so its seats claim no electorate and its "how" says so; St.
+  //    Mary's elects every seat countywide and says so on each; Kent's names
+  //    come from the State Archives' 2026 results and the card credits them;
+  //    Calvert's board changes on 15 December 2026 and the card says so; and
+  //    Baltimore City, part of no county, points to the City card.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("md-county-commissioners.json");
+    const whole = /elected by the whole county/g;
+    const cases = [
+      { name: "the County card at the State House names Anne Arundel's seven council members by district and says the districts are not drawn",
+        point: POINT,
+        want: [/Council, District 1/, /Council, District 7/, /Each district's own voters elect its council member/,
+          /This app does not draw the districts yet/, /Other county officials/],
+        unwanted: [whole] },
+      { name: "the County card in Leonardtown names St. Mary's commissioners, its elected president first, each elected by the whole county",
+        point: "38.29120,-76.63550",
+        want: [/Commissioner, District 1/, /President/, /All five commissioners are elected by the whole county/],
+        perSeat: true, unwanted: [] },
+      { name: "the County card in Chestertown names Kent's commissioners from the State Archives' 2026 results and credits the Archives",
+        point: "39.20900,-76.06660",
+        want: [/Maryland State Archives' results of the November 3, 2026 election/, /appointment since would not show/],
+        perSeat: true, unwanted: [] },
+      { name: "the County card in Prince Frederick names Calvert's sitting board and says the board elected in November takes office on December 15",
+        point: "38.54040,-76.58440",
+        want: [/December 15/, /At large/],
+        perSeat: true, unwanted: [] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+      const present = c.unwanted.filter((re) => { re.lastIndex = 0; return re.test(text); });
+      // a board the whole county elects: one "elected by the whole county" per seat, except a seat
+      // named "At large", which the card does not repeat it for
+      const seatsSaid = (text.match(whole) || []).length;
+      const needSaid = board.seats.filter((s) => s.name && !/at large/i.test(s.seat)).length;
+      const perSeatOk = !c.perSeat || seatsSaid >= needSaid;
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 &&
+        present.length === 0 && perSeatOk,
+        `file=${at.NAME} missing=${missing} unwanted=${present} wholeCountySeats=${seatsSaid}/${needSaid} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // Baltimore City is part of no county: its County card names no board
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=39.29040,-76.61220&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("the County card in Baltimore City says it is part of no county and points to the City card",
+        !info.error && /independent of every county/.test(text) && /City, Town or Village card names them/.test(text) &&
+          !/Other county officials/.test(text),
+        `text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/md-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected county council/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card still names the county, and names nobody, when the county board file fails",
+      !info.error && /Anne Arundel County/.test(text) && /did not load, so no name is shown/.test(text) && !/Gavin Buckley/.test(text),
+      `text=${text.slice(0, 160)}`);
     await context.close();
   }
 

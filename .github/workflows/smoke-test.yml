@@ -2186,7 +2186,7 @@ jobs:
       # districts of the eight counties whose districts elect and publish a
       # map; offline, the districts against their build record and the seats
       # the names file lists, and the card's wording.
-      - name: PA, FL, AZ, NV, UT, WY, CO and AL county boards, AL, CO, NV, UT and FL commission districts, AZ supervisor districts and Alaska's borough officials and assembly districts match their records
+      - name: PA, FL, AZ, NV, UT, WY, CO, AL and MD county boards, AL, CO, NV, UT and FL commission districts, AZ supervisor districts and Alaska's borough officials and assembly districts match their records
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2198,6 +2198,7 @@ jobs:
           python3 wy/scripts/build_wy_county_commissioners.py --check
           python3 co/scripts/build_co_county_commissioners.py --check
           python3 al/scripts/build_al_county_commissioners.py --check
+          python3 md/scripts/build_md_county_commissioners.py --check
           python3 al/scripts/build_al_commission_districts.py --check
           python3 co/scripts/build_co_commission_districts.py --check
           python3 nv/scripts/build_nv_commission_districts.py --check

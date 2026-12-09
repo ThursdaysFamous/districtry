@@ -17526,15 +17526,17 @@ function initMarylandExplorer() {
    * service-worker cached, so this layer answers even when every
    * third-party host is down: the state's 23 counties and Baltimore City, which the Census Bureau files as a county equivalent because it is part of no county.
    *
-   * NO OFFICEHOLDER YET. Each Maryland county is governed by an elected
-   * county council (with an elected county executive in most charter
-   * counties) or by elected county commissioners, and elects officers such as
-   * a sheriff, a state's attorney, a clerk of the circuit court and a
-   * register of wills. No list of any of them was read in this pass, so the
-   * card names the county and says nobody is named here. Recorded as gap
-   * md-county-officials. Baltimore City (24510) is independent of every
-   * county and governed by its own mayor and city council, whom the City,
-   * Town or Village card names (data/app/md-city-councils.json).
+   * THE COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS, from
+   * data/app/md-county-commissioners.json (md/scripts/build_md_county_commissioners.py:
+   * each county's own page, the Maryland State Archives where a county's page
+   * could not be read or still names someone the 3 November 2026 election
+   * replaced, every name proved against the page it cites on every build),
+   * through the shared council card (cityCouncils). County executives, a
+   * sheriff, a state's attorney, a clerk of the circuit court and a register
+   * of wills are not named (gap md-county-officials). Baltimore City (24510)
+   * is independent of every county and governed by its own mayor and city
+   * council, whom the City, Town or Village card names
+   * (data/app/md-city-councils.json).
    * ---------- */
   var loadStateCounties = makeCached(function () {
     return fetchJSONWithRetry("data/app/state-counties.json", {}, 2);
@@ -17544,6 +17546,14 @@ function initMarylandExplorer() {
   var MD_COUNTY_NOTES = {
     "24510": "Baltimore City is independent of every county and governed by its own elected mayor and city council. The City, Town or Village card names them."
   };
+  var mdCountyBoards = cityCouncils({
+    file: "data/app/md-county-commissioners.json",
+    memberWord: "member",
+    place: "county",
+    // a seat a county's page names no district for, and a president the
+    // voters elect by that title, show the word alone
+    titleSeat: /^(Commissioner|Council member|President|Council President)$/
+  });
 
   registerLayer({
     id: "county",
@@ -17563,11 +17573,13 @@ function initMarylandExplorer() {
       return queryFeatureAt(loadStateCounties, point).then(function (feature) {
         if (!feature) return null;
         var props = feature.properties || {};
-        return {
+        var result = {
           seq: seq,
           name: findPropCI(props, ["name"]),
-          geoid: findPropCI(props, ["geoid"])
+          geoid: findPropCI(props, ["geoid"]),
+          council: null
         };
+        return mdCountyBoards.join(result, result.geoid);
       });
     },
     render: function (result) {
@@ -17577,17 +17589,31 @@ function initMarylandExplorer() {
         note: result.geoid != null ? "FIPS " + String(result.geoid) : null
       }));
       var geoid = result.geoid != null ? String(result.geoid) : "";
-      var fields = [];
       if (MD_COUNTY_NOTES.hasOwnProperty(geoid)) {
-        fields.push({ label: "County government", value: MD_COUNTY_NOTES[geoid] });
-      } else {
-        fields.push({
-          label: "County officials",
-          value: "Each Maryland county is governed by an elected county council, with an elected county executive in most charter counties, or by elected county commissioners, and also elects officers such as a sheriff, a state's attorney, a clerk of the circuit court and a register of wills. None of them is named here yet, and this app does not guess in the meantime, so the county's own website is the current source."
-        });
+        wrap.appendChild(renderFieldStack([{ label: "County government", value: MD_COUNTY_NOTES[geoid] }]));
+        return wrap;
       }
-      wrap.appendChild(renderFieldStack(fields));
+      var council = result.council;
+      if (!council) {
+        wrap.appendChild(renderFieldStack([{
+          label: "County council or commissioners",
+          value: result.rosterFailed
+            ? "The list of members did not load, so no name is shown. The county's own website names them."
+            : "Not named here. The county's own website is the current source."
+        }]));
+        return wrap;
+      }
+      mdCountyBoards.addTo(wrap, council);
+      wrap.appendChild(renderFieldStack([{
+        label: "Other county officials",
+        value: "The county also elects officers such as a sheriff, a state's attorney, a clerk of " +
+          "the circuit court and a register of wills, and most charter counties elect a county " +
+          "executive, who are not named here."
+      }]));
       return wrap;
+    },
+    primaryLink: function (result) {
+      return result && result.council ? mdCountyBoards.link(result.council) : null;
     }
   });
 
