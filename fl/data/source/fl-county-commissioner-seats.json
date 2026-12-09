@@ -2318,73 +2318,73 @@
    "body": "Board of County Commissioners",
    "member": "Commissioner",
    "page": "https://ocfl.net/BoardofCommissioners.aspx",
-   "how": "A mayor elected by the whole county and commissioners for six districts, eight from 8 December 2026, when two new districts' first commissioners take office.",
+   "how": "A mayor elected by the whole county and commissioners for eight districts, two of them new in 2026, whose first commissioners took office on 8 December 2026.",
    "wardWord": "District",
    "sources": {
-    "page": "https://ocfl.net/BoardofCommissioners/OathofOffice.aspx"
+    "page": "https://ocfl.net/BoardofCommissioners.aspx"
    },
    "seats": [
     {
      "seat": "Mayor",
      "by": "city",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Tiffany Moore Russell"
     },
     {
      "seat": "District 1",
      "by": "unknown",
      "ward": "1",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Nicole H. Wilson"
     },
     {
      "seat": "District 2",
      "by": "unknown",
      "ward": "2",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Kamia Brown"
     },
     {
      "seat": "District 3",
      "by": "unknown",
      "ward": "3",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "unnamed": "The county's page names no one for District 3."
     },
     {
      "seat": "District 4",
      "by": "unknown",
      "ward": "4",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Johanna López"
     },
     {
      "seat": "District 5",
      "by": "unknown",
      "ward": "5",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Kelly Martinez Semrad"
     },
     {
      "seat": "District 6",
      "by": "unknown",
      "ward": "6",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Michael \"Mike\" Scott"
     },
     {
      "seat": "District 7",
      "by": "unknown",
      "ward": "7",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Patricia Rumph"
     },
     {
      "seat": "District 8",
      "by": "unknown",
      "ward": "8",
      "from": "page",
-     "unnamed": "Not named here yet. Orange County swears in its new mayor and its commissioners for districts 2, 4, 6, 7 and 8 on 8 December 2026, two of those districts new this year, so this card waits until the county's page shows the board that serves after that day."
+     "name": "Victor \"Vic\" Torres"
     }
    ]
   },
