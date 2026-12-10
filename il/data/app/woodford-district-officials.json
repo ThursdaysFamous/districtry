@@ -354,17 +354,19 @@
           "role": "President"
         },
         {
-          "name": "Kim Baird",
-          "phone": "(815) 342-0967",
+          "name": "Abby Michaels",
+          "phone": "(309) 726-1501",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "064/110/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "McLean",
       "kind": "fire",
       "office": {
-        "email": "kbaird@hudsonfire.org"
+        "address": "502 N. Broadway",
+        "city": "Hudson IL 61748",
+        "email": "Amichaels@hudsonfire.org"
       }
     },
     "IL Prairie Library District": {
@@ -423,7 +425,7 @@
         }
       ],
       "comptrollerCode": "102/060/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
           "email": "springer@mtco.com",
@@ -533,8 +535,14 @@
     "Spring Bay Fire District": {
       "board": [
         {
-          "name": "Rober Reason",
+          "name": "Robert Reason",
           "role": "President"
+        },
+        {
+          "email": "mwarner8621@gmail.com",
+          "name": "John Schaer",
+          "phone": "(309) 822-8770",
+          "role": "Treasurer"
         },
         {
           "name": "Ron Craig",
@@ -542,18 +550,10 @@
         }
       ],
       "comptrollerCode": "102/080/06",
-      "filedFor": "2025",
-      "heads": [
-        {
-          "name": "John Schaer",
-          "role": "Accountant"
-        }
-      ],
+      "filedFor": "2026",
       "kind": "fire",
       "office": {
-        "address": "310 Missouri St",
-        "city": "East Peoria IL 61611",
-        "phone": "(309) 822-8770"
+        "phone": "(309) 645-9616"
       }
     },
     "Washburn Fire District": {
@@ -585,7 +585,7 @@
       "office": {}
     }
   },
-  "generated": "2026-12-01T10:18:41Z",
+  "generated": "2026-12-08T07:22:01Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
