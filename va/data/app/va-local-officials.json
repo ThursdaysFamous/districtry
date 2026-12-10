@@ -1,5 +1,5 @@
 {
- "asOf": "2026-10-30",
+ "asOf": "2026-12-10",
  "source": "https://historical.elections.virginia.gov/",
  "localities": {
   "51001": {
@@ -20861,52 +20861,6 @@
       "elected": "2025-11-04",
       "election": "regular",
       "contest": "165542"
-     }
-    ]
-   }
-  },
-  "Glen Lyn": {
-   "town": {
-    "members": [
-     {
-      "name": "Rickey L. Crawford",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161412"
-     },
-     {
-      "name": "Latasha L. Waldron",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161412"
-     },
-     {
-      "name": "Cody A. Hamm",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161412"
-     },
-     {
-      "name": "Rhonda S. Sartin",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161412"
-     },
-     {
-      "name": "Nila J. Spencer",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161412"
-     }
-    ]
-   },
-   "mayor": {
-    "members": [
-     {
-      "name": "Roger W. Whitt",
-      "elected": "2024-11-05",
-      "election": "regular",
-      "contest": "161411"
      }
     ]
    }
