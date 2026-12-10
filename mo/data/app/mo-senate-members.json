@@ -182,15 +182,10 @@
     "url": "https://www.senate.mo.gov/Senators/member?id=6372"
   },
   "18": {
-    "name": "Cindy O'Laughlin",
-    "party": "Republican",
-    "email": "cindy.olaughlin@senate.mo.gov",
-    "capitolOffice": [
-      "201 W Capitol Ave., Room 326",
-      "Jefferson City, MO 65101",
-      "573-751-7985"
-    ],
-    "url": "https://www.senate.mo.gov/Senators/member?id=21"
+    "vacant": true,
+    "vacantWhy": "The Missouri Senate's senator directory lists this seat as vacant.",
+    "sourceUrl": "https://www.senate.mo.gov/Senators/SenatorDirectory/",
+    "asOf": "2026-12-09"
   },
   "19": {
     "name": "Stephen Webber",
