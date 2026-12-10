@@ -43,9 +43,13 @@ this builder's own client: robots.txt was served this time (23 bytes,
 still not built. Re-measured again on 2026-11-06 the same way: robots.txt
 answered 403 this time, which RFC 9309 reads as no policy, and the PDF
 answered 403 on all three reads, at 15:02:42, 15:02:59 and 15:03:15 UTC,
-each the same 118-byte awselb/2.0 body, so it is still not built. What
-follows describes the
-copy read that morning, which the parser was written and tested against.
+each the same 118-byte awselb/2.0 body, so it is still not built.
+Re-measured a third time on 2026-12-04 the same way: robots.txt was served
+(23 bytes, "Allow: /"), and the PDF answered 403 on all three reads, at
+15:04:27, 15:04:45 and 15:05:01 UTC, each the same 118-byte awselb/2.0 body,
+so it is still not built. What follows describes the
+copy read on the morning of 2026-10-16, which the parser was written and
+tested against.
 
 WHAT IT GIVES. One block per county, the 95 in alphabetical order: the
 district's office address, telephone, one member of staff, an e-mail address,
