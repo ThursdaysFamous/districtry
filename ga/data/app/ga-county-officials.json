@@ -1,7 +1,7 @@
 {
  "13001": {
   "county": "Appling",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -101,7 +101,7 @@
  },
  "13003": {
   "county": "Atkinson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -201,7 +201,7 @@
  },
  "13005": {
   "county": "Bacon",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -313,7 +313,7 @@
  },
  "13007": {
   "county": "Baker",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Anna",
@@ -411,7 +411,7 @@
  },
  "13009": {
   "county": "Baldwin",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -517,7 +517,7 @@
  },
  "13011": {
   "county": "Banks",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -631,7 +631,7 @@
  },
  "13013": {
   "county": "Barrow",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -828,7 +828,7 @@
  },
  "13015": {
   "county": "Bartow",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -904,7 +904,7 @@
  },
  "13017": {
   "county": "Ben Hill",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 2, Post 1",
@@ -1009,7 +1009,7 @@
  },
  "13019": {
   "county": "Berrien",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 2",
@@ -1149,7 +1149,7 @@
  },
  "13021": {
   "county": "Bibb",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [],
   "schoolBoard": [
    {
@@ -1178,7 +1178,7 @@
  },
  "13023": {
   "county": "Bleckley",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -1243,7 +1243,7 @@
  },
  "13025": {
   "county": "Brantley",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -1324,7 +1324,7 @@
  },
  "13027": {
   "county": "Brooks",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -1464,7 +1464,7 @@
  },
  "13029": {
   "county": "Bryan",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -1613,7 +1613,7 @@
  },
  "13031": {
   "county": "Bulloch",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -1747,7 +1747,7 @@
  },
  "13033": {
   "county": "Burke",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -1847,7 +1847,7 @@
  },
  "13035": {
   "county": "Butts",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -1957,7 +1957,7 @@
  },
  "13037": {
   "county": "Calhoun",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 2",
@@ -2089,7 +2089,7 @@
  },
  "13039": {
   "county": "Camden",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -2177,7 +2177,7 @@
  },
  "13043": {
   "county": "Candler",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -2264,7 +2264,7 @@
  },
  "13045": {
   "county": "Carroll",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -2386,7 +2386,7 @@
  },
  "13047": {
   "county": "Catoosa",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -2473,7 +2473,7 @@
  },
  "13049": {
   "county": "Charlton",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -2599,7 +2599,7 @@
  },
  "13051": {
   "county": "Chatham",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -2761,7 +2761,7 @@
  },
  "13053": {
   "county": "Chattahoochee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 3",
@@ -2824,7 +2824,7 @@
  },
  "13055": {
   "county": "Chattooga",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -2900,7 +2900,7 @@
  },
  "13057": {
   "county": "Cherokee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -3053,7 +3053,7 @@
  },
  "13059": {
   "county": "Clarke",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -3181,7 +3181,7 @@
  },
  "13061": {
   "county": "Clay",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -3260,7 +3260,7 @@
  },
  "13063": {
   "county": "Clayton",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -3425,7 +3425,7 @@
  },
  "13065": {
   "county": "Clinch",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -3542,7 +3542,7 @@
  },
  "13067": {
   "county": "Cobb",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -3664,7 +3664,7 @@
  },
  "13069": {
   "county": "Coffee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -3769,7 +3769,7 @@
  },
  "13071": {
   "county": "Colquitt",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -3894,7 +3894,7 @@
  },
  "13073": {
   "county": "Columbia",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -3985,7 +3985,7 @@
  },
  "13075": {
   "county": "Cook",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -4105,7 +4105,7 @@
  },
  "13077": {
   "county": "Coweta",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -4216,7 +4216,7 @@
  },
  "13079": {
   "county": "Crawford",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -4304,7 +4304,7 @@
  },
  "13081": {
   "county": "Crisp",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1, Post 1",
@@ -4414,7 +4414,7 @@
  },
  "13083": {
   "county": "Dade",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -4533,7 +4533,7 @@
  },
  "13085": {
   "county": "Dawson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -4651,7 +4651,7 @@
  },
  "13087": {
   "county": "Decatur",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -4764,7 +4764,7 @@
  },
  "13089": {
   "county": "DeKalb",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -4887,7 +4887,7 @@
  },
  "13091": {
   "county": "Dodge",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5003,7 +5003,7 @@
  },
  "13093": {
   "county": "Dooly",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 2",
@@ -5074,7 +5074,7 @@
  },
  "13095": {
   "county": "Dougherty",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5241,7 +5241,7 @@
  },
  "13097": {
   "county": "Douglas",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5366,7 +5366,7 @@
  },
  "13099": {
   "county": "Early",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5463,7 +5463,7 @@
  },
  "13101": {
   "county": "Echols",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1, Post 1",
@@ -5554,7 +5554,7 @@
  },
  "13103": {
   "county": "Effingham",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5654,7 +5654,7 @@
  },
  "13105": {
   "county": "Elbert",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -5792,7 +5792,7 @@
  },
  "13107": {
   "county": "Emanuel",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -5917,7 +5917,7 @@
  },
  "13109": {
   "county": "Evans",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -6039,7 +6039,7 @@
  },
  "13111": {
   "county": "Fannin",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -6128,7 +6128,7 @@
  },
  "13113": {
   "county": "Fayette",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -6248,7 +6248,7 @@
  },
  "13115": {
   "county": "Floyd",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 1",
@@ -6363,7 +6363,7 @@
  },
  "13117": {
   "county": "Forsyth",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -6483,7 +6483,7 @@
  },
  "13119": {
   "county": "Franklin",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -6600,7 +6600,7 @@
  },
  "13121": {
   "county": "Fulton",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -6738,7 +6738,7 @@
  },
  "13123": {
   "county": "Gilmer",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -6801,7 +6801,7 @@
  },
  "13125": {
   "county": "Glascock",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -6888,7 +6888,7 @@
  },
  "13127": {
   "county": "Glynn",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -7050,7 +7050,7 @@
  },
  "13129": {
   "county": "Gordon",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -7182,7 +7182,7 @@
  },
  "13131": {
   "county": "Grady",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -7270,7 +7270,7 @@
  },
  "13133": {
   "county": "Greene",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -7388,7 +7388,7 @@
  },
  "13135": {
   "county": "Gwinnett",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -7475,7 +7475,7 @@
  },
  "13137": {
   "county": "Habersham",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -7603,7 +7603,7 @@
  },
  "13139": {
   "county": "Hall",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -7720,7 +7720,7 @@
  },
  "13141": {
   "county": "Hancock",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -7841,7 +7841,7 @@
  },
  "13143": {
   "county": "Haralson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -7981,7 +7981,7 @@
  },
  "13145": {
   "county": "Harris",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -8084,7 +8084,7 @@
  },
  "13147": {
   "county": "Hart",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -8204,7 +8204,7 @@
  },
  "13149": {
   "county": "Heard",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -8316,7 +8316,7 @@
  },
  "13151": {
   "county": "Henry",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -8416,7 +8416,7 @@
  },
  "13153": {
   "county": "Houston",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -8510,7 +8510,7 @@
  },
  "13155": {
   "county": "Irwin",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -8609,7 +8609,7 @@
  },
  "13157": {
   "county": "Jackson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -8747,7 +8747,7 @@
  },
  "13159": {
   "county": "Jasper",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -8852,7 +8852,7 @@
  },
  "13161": {
   "county": "Jeff Davis",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -8992,7 +8992,7 @@
  },
  "13163": {
   "county": "Jefferson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -9090,7 +9090,7 @@
  },
  "13165": {
   "county": "Jenkins",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -9178,7 +9178,7 @@
  },
  "13167": {
   "county": "Johnson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -9266,7 +9266,7 @@
  },
  "13169": {
   "county": "Jones",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -9358,7 +9358,7 @@
  },
  "13171": {
   "county": "Lamar",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -9482,7 +9482,7 @@
  },
  "13173": {
   "county": "Lanier",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -9598,7 +9598,7 @@
  },
  "13175": {
   "county": "Laurens",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -9716,7 +9716,7 @@
  },
  "13177": {
   "county": "Lee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -9804,7 +9804,7 @@
  },
  "13179": {
   "county": "Liberty",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -9937,7 +9937,7 @@
  },
  "13181": {
   "county": "Lincoln",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -10036,7 +10036,7 @@
  },
  "13183": {
   "county": "Long",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -10100,7 +10100,7 @@
  },
  "13185": {
   "county": "Lowndes",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -10212,7 +10212,7 @@
  },
  "13187": {
   "county": "Lumpkin",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -10315,7 +10315,7 @@
  },
  "13189": {
   "county": "McDuffie",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -10416,7 +10416,7 @@
  },
  "13191": {
   "county": "McIntosh",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -10535,7 +10535,7 @@
  },
  "13193": {
   "county": "Macon",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -10661,7 +10661,7 @@
  },
  "13195": {
   "county": "Madison",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -10761,7 +10761,7 @@
  },
  "13197": {
   "county": "Marion",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -10847,7 +10847,7 @@
  },
  "13199": {
   "county": "Meriwether",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -10973,7 +10973,7 @@
  },
  "13201": {
   "county": "Miller",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -11093,7 +11093,7 @@
  },
  "13205": {
   "county": "Mitchell",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -11193,7 +11193,7 @@
  },
  "13207": {
   "county": "Monroe",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -11304,7 +11304,7 @@
  },
  "13209": {
   "county": "Montgomery",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -11392,7 +11392,7 @@
  },
  "13211": {
   "county": "Morgan",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -11512,7 +11512,7 @@
  },
  "13213": {
   "county": "Murray",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -11608,7 +11608,7 @@
  },
  "13215": {
   "county": "Muscogee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -11745,7 +11745,7 @@
  },
  "13217": {
   "county": "Newton",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -11877,7 +11877,7 @@
  },
  "13219": {
   "county": "Oconee",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -11987,7 +11987,7 @@
  },
  "13221": {
   "county": "Oglethorpe",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12119,7 +12119,7 @@
  },
  "13223": {
   "county": "Paulding",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12260,7 +12260,7 @@
  },
  "13225": {
   "county": "Peach",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 1",
@@ -12371,7 +12371,7 @@
  },
  "13227": {
   "county": "Pickens",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12465,7 +12465,7 @@
  },
  "13229": {
   "county": "Pierce",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12566,7 +12566,7 @@
  },
  "13231": {
   "county": "Pike",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12665,7 +12665,7 @@
  },
  "13233": {
   "county": "Polk",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -12809,7 +12809,7 @@
  },
  "13235": {
   "county": "Pulaski",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -12872,7 +12872,7 @@
  },
  "13237": {
   "county": "Putnam",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -12995,7 +12995,7 @@
  },
  "13239": {
   "county": "Quitman",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 3",
@@ -13060,7 +13060,7 @@
  },
  "13241": {
   "county": "Rabun",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 1",
@@ -13161,7 +13161,7 @@
  },
  "13243": {
   "county": "Randolph",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -13249,7 +13249,7 @@
  },
  "13245": {
   "county": "Richmond",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 2",
@@ -13421,7 +13421,7 @@
  },
  "13247": {
   "county": "Rockdale",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -13481,7 +13481,7 @@
  },
  "13249": {
   "county": "Schley",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -13599,7 +13599,7 @@
  },
  "13251": {
   "county": "Screven",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -13727,7 +13727,7 @@
  },
  "13253": {
   "county": "Seminole",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -13854,7 +13854,7 @@
  },
  "13255": {
   "county": "Spalding",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -13954,7 +13954,7 @@
  },
  "13257": {
   "county": "Stephens",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Post 1",
@@ -14097,7 +14097,7 @@
  },
  "13259": {
   "county": "Stewart",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -14207,7 +14207,7 @@
  },
  "13261": {
   "county": "Sumter",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -14319,7 +14319,7 @@
  },
  "13263": {
   "county": "Talbot",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -14438,7 +14438,7 @@
  },
  "13265": {
   "county": "Taliaferro",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -14504,7 +14504,7 @@
  },
  "13267": {
   "county": "Tattnall",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -14612,7 +14612,7 @@
  },
  "13269": {
   "county": "Taylor",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -14720,7 +14720,7 @@
  },
  "13271": {
   "county": "Telfair",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -14871,7 +14871,7 @@
  },
  "13273": {
   "county": "Terrell",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -14939,7 +14939,7 @@
  },
  "13275": {
   "county": "Thomas",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -15121,7 +15121,7 @@
  },
  "13277": {
   "county": "Tift",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -15294,7 +15294,7 @@
  },
  "13279": {
   "county": "Toombs",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -15409,7 +15409,7 @@
  },
  "13281": {
   "county": "Towns",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -15459,7 +15459,7 @@
  },
  "13283": {
   "county": "Treutlen",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -15580,7 +15580,7 @@
  },
  "13285": {
   "county": "Troup",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -15679,7 +15679,7 @@
  },
  "13287": {
   "county": "Turner",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -15799,7 +15799,7 @@
  },
  "13289": {
   "county": "Twiggs",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -15913,7 +15913,7 @@
  },
  "13291": {
   "county": "Union",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Sole commissioner",
@@ -15989,7 +15989,7 @@
  },
  "13293": {
   "county": "Upson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16088,7 +16088,7 @@
  },
  "13295": {
   "county": "Walker",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16207,7 +16207,7 @@
  },
  "13297": {
   "county": "Walton",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16372,7 +16372,7 @@
  },
  "13299": {
   "county": "Ware",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16471,7 +16471,7 @@
  },
  "13301": {
   "county": "Warren",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16532,7 +16532,7 @@
  },
  "13303": {
   "county": "Washington",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -16673,7 +16673,7 @@
  },
  "13305": {
   "county": "Wayne",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -16761,7 +16761,7 @@
  },
  "13307": {
   "county": "Webster",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -16858,7 +16858,7 @@
  },
  "13309": {
   "county": "Wheeler",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -16931,7 +16931,7 @@
  },
  "13311": {
   "county": "White",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -17049,7 +17049,7 @@
  },
  "13313": {
   "county": "Whitfield",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -17170,7 +17170,7 @@
  },
  "13315": {
   "county": "Wilcox",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "District 1",
@@ -17296,7 +17296,7 @@
  },
  "13317": {
   "county": "Wilkes",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -17386,7 +17386,7 @@
  },
  "13319": {
   "county": "Wilkinson",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
@@ -17513,7 +17513,7 @@
  },
  "13321": {
   "county": "Worth",
-  "asOf": "2026-12-03",
+  "asOf": "2026-12-10",
   "commission": [
    {
     "seat": "Chair",
