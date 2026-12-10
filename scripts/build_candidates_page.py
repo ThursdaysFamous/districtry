@@ -84,12 +84,24 @@ APP_DATE_RE = re.compile(r'var CHICAGO_CANDIDATES_ELECTION = "(\d{4}-\d{2}-\d{2}
 CERTIFY_DAYS = 68
 CERTIFY_STATUTE = "10 ILCS 5/10-15"
 
+# Every status build_chicago_candidates.py accepts needs its sentence here;
+# build_page refuses a status this has no sentence for. "Removed" and
+# "Withdrawn" are read from the Board's Summary of Decisions (2026-11-24),
+# which marks each such name "CANDIDATE OFF": "Objections sustained" or
+# "Candidate defaulted" for every Removed name, "Candidate Withdrew" for every
+# Withdrawn one.
 STATUS_KEY = {
     "Candidate": "The Board lists this filing with no objection on file.",
     "Challenged": ("Someone has filed an objection to the candidate's nominating "
                    "petitions. The Board hears each objection and decides whether the "
                    "name goes on the ballot."),
+    "Removed": ("The Board took this name off the ballot after an objection: it agreed "
+                "with the objection, or the candidate did not appear to answer it."),
+    "Withdrawn": "The candidate withdrew from the race, so the name will not be on the ballot.",
 }
+OFF_BALLOT = ("Removed", "Withdrawn")
+# Where the Board posts its ruling on each objection.
+RULINGS_URL = "https://chicagoelections.gov/getting-ballot/petition-filing-chicago-electoral-board"
 NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five"}
 MONTHS = ("January February March April May June July August September October "
           "November December").split()
@@ -120,10 +132,11 @@ def race_html(c, heading, anchor, holder=None):
         st = p["status"]
         num = ('<span class="ballot-no">%d</span> ' % p["ballotNumber"]
                if p.get("ballotNumber") else "")
-        rows.append('        <li>%s<span class="nm">%s</span>'
+        rows.append('        <li%s>%s<span class="nm">%s</span>'
                     '<span class="st%s">%s</span></li>'
-                    % (num, esc(p["name"]), " st-challenged" if st == "Challenged" else "",
-                       esc(st)))
+                    % (' class="off"' if st in OFF_BALLOT else "", num, esc(p["name"]),
+                       {"Challenged": " st-challenged", "Removed": " st-off",
+                        "Withdrawn": " st-off"}.get(st, ""), esc(st)))
     if not rows:
         rows.append('        <li class="none">Nobody filed for this race.</li>')
     lines = []
@@ -157,11 +170,11 @@ PAGE_CSS = """/* The candidates page's own few rules (scripts/build_candidates_p
   display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
   padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 15px;
 }
-.cands li.none { color: var(--slate); }
+.cands li.none, .cands li.off .nm { color: var(--slate); }
 .cands .nm { min-width: 0; overflow-wrap: anywhere; }
 .cands .ballot-no { color: var(--slate); font-variant-numeric: tabular-nums; margin-right: 6px; }
 .cands .st { font-size: 13.5px; color: var(--slate); white-space: nowrap; }
-.cands .st-challenged { color: var(--ink); font-weight: 600; }
+.cands .st-challenged, .cands .st-off { color: var(--ink); font-weight: 600; }
 .status-key { margin: 8px 0 0; padding-left: 20px; font-size: 15px; }
 .status-key li { margin: 0 0 6px; }
 """
@@ -183,7 +196,12 @@ def build_page(data, roster, worksheet, metros):
     for c in contests:
         by_kind.setdefault(c["kind"], []).append(c)
     people = [p for c in contests for p in c["candidates"]]
+    unknown = sorted({p["status"] for p in people} - set(STATUS_KEY))
+    if unknown:
+        raise PageError("no sentence in STATUS_KEY for status %s" % ", ".join(unknown))
     challenged = sum(1 for p in people if p["status"] == "Challenged")
+    removed = sum(1 for p in people if p["status"] == "Removed")
+    withdrawn = sum(1 for p in people if p["status"] == "Withdrawn")
     n_ward = sum(len(c["candidates"]) for c in by_kind["ward"])
     n_police = len(by_kind["police-council"])
 
@@ -209,6 +227,13 @@ def build_page(data, roster, worksheet, metros):
             'certify the ballot by %s, and a candidate may withdraw until then. This page '
             'follows the Board\'s list as it changes.</p>' % esc(long_date(certify_by)))
         lede_word = "Filed"
+    if removed or withdrawn:
+        how = [s for s in ("the Board removed %d after objections" % removed if removed else "",
+                           "%d withdrew" % withdrawn if withdrawn else "") if s]
+        status_html += (
+            '\n    <p class="cand-status"><strong>%d of them are off the ballot</strong>: %s. '
+            'The Board\'s list still shows their names, marked Removed or Withdrawn, and so '
+            'does this page.</p>' % (removed + withdrawn, esc(" and ".join(how))))
 
     lede_html = (
         '<p class="lede"><strong>%s.</strong> These are the %d people who filed to run in '
@@ -289,6 +314,8 @@ def build_page(data, roster, worksheet, metros):
       <a href="%(page)s">Candidates page</a>. The Board titles the list "in ballot order".
       Names are printed in capitals, as the Board prints them. The Board's list also gives each
       candidate's home address; this page leaves it out.</p>
+    <p>The Board posts its ruling on each objection on its
+      <a href="%(rulings)s">Petition Filing &amp; Chicago Electoral Board page</a>.</p>
     <p>What each status means:</p>
     <ul class="status-key">
 %(key)s
@@ -305,7 +332,7 @@ def build_page(data, roster, worksheet, metros):
            n_police=n_police, police=police_blocks, src=esc(data["sourceUrl"]),
            page=esc(data["sourcePage"]), listed=esc(listed), stamp=esc(stamp), key=key_html,
            certify=esc(long_date(certify_by)), statute=esc(CERTIFY_STATUTE),
-           results=results_html)
+           results=results_html, rulings=esc(RULINGS_URL))
 
     related = "\n".join([
         '      <li><a href="ward.html">Who is my alderman?</a><span>Your Chicago ward by address, '
