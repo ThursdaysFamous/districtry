@@ -2013,7 +2013,7 @@ def play_note(ppl, wins, n, period):
         abroad7 = w7["barData"]["people"]["abroad"]
         now = jsround(abroad7 / 7)
         before = jsround((ppl["abroad"] - abroad7) / (n - 7))
-        if now > before:
+        if now > before and now >= 2 * before:
             return (line + " Before the last seven days the site barely "
                     "reached readers abroad: pages viewed from outside the "
                     "United States averaged %s a day, against %s a day in the "
