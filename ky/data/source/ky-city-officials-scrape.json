@@ -2907,6 +2907,13 @@
      "title": "City Attorney"
     },
     {
+     "email": "cdewitt@eminenceky.net",
+     "first": "Chase",
+     "last": "Dewitt",
+     "phone": "(502) 845-4744",
+     "title": "Police Chief"
+    },
+    {
      "email": "fred@eminenceky.net",
      "first": "Fred",
      "last": "Downey",
@@ -2975,13 +2982,6 @@
      "last": "Wayman",
      "phone": "(502) 655-1837",
      "title": "City Council"
-    },
-    {
-     "email": "scott@eminenceky.net",
-     "first": "Scott",
-     "last": "Wilcoxson",
-     "phone": "(502) 845-4744",
-     "title": "Police Chief"
     }
    ],
    "phone": "(502) 845-4159",
@@ -7092,24 +7092,38 @@
      "title": "Public Works Director"
     },
     {
-     "email": "wandae@gmail.com",
+     "email": "tdawesky58@gmail.com",
+     "first": "Tammy",
+     "last": "Dawes",
+     "phone": "(270) 703-2482",
+     "title": "City Council"
+    },
+    {
+     "email": "levans@att.net",
      "first": "Wanda",
      "last": "Evans",
-     "phone": "(270) 362-4984",
+     "phone": "(270) 508-1888",
      "title": "City Council"
     },
     {
-     "email": "pgorbett@bellsouth.net",
-     "first": "Pat",
-     "last": "Gorbett",
-     "phone": "(270) 362-3377",
+     "email": "jeffreye.hardin@icloud.com",
+     "first": "Jeff",
+     "last": "Hardin",
+     "phone": "(270) 994-1100",
      "title": "City Council"
     },
     {
-     "email": "budhunt@yahoo.com",
-     "first": "Bud",
-     "last": "Hunt",
-     "phone": "(270) 625-0320",
+     "email": "dnmil2144@gmail.com",
+     "first": "Don",
+     "last": "Lowery",
+     "phone": "(618) 771-6734",
+     "title": "City Council"
+    },
+    {
+     "email": "tloyd156@icloud.com",
+     "first": "Tom",
+     "last": "Loyd",
+     "phone": "(714) 439-4114",
      "title": "City Council"
     },
     {
@@ -7130,22 +7144,15 @@
      "email": "clerk@grandriverswireless.com",
      "first": "Gayla",
      "last": "Smith",
-     "phone": "(270) 362-8272",
-     "title": "City Treasurer"
+     "phone": "(270) 638-6795",
+     "title": "City Clerk"
     },
     {
      "email": "clerk@grandriverswireless.com",
      "first": "Gayla",
      "last": "Smith",
-     "phone": "(270) 362-8272",
-     "title": "City Clerk"
-    },
-    {
-     "email": "marks9492@aol.com",
-     "first": "Mark",
-     "last": "Sunderman",
-     "phone": "(270) 556-0657",
-     "title": "City Council"
+     "phone": "(618) 638-6795",
+     "title": "City Treasurer"
     },
     {
      "email": "lwilson@wlflegal.com",
@@ -8882,13 +8889,6 @@
      "title": "Public Works Director"
     },
     {
-     "email": "jgbasham@hotlmail.com",
-     "first": "Justin",
-     "last": "Bashm",
-     "phone": "(270) 927-8707",
-     "title": "City Council"
-    },
-    {
      "email": "bjburton@hawesville.us",
      "first": "B J",
      "last": "Burton",
@@ -8903,8 +8903,8 @@
      "title": "City Council"
     },
     {
-     "email": "hwherndon@bellsouth.net",
-     "first": "Wayne",
+     "email": "19cherndon@gmail.com",
+     "first": "Chase",
      "last": "Herndon",
      "phone": "(270) 927-8707",
      "title": "City Council"
@@ -8931,9 +8931,23 @@
      "title": "Mayor"
     },
     {
+     "email": "statelineinspections1@gmail.com",
+     "first": "Troy",
+     "last": "Mills",
+     "phone": "(270) 927-8184",
+     "title": "Planning and Zoning Administrator"
+    },
+    {
      "email": "morrispat560@gmail.com",
      "first": "Patrick",
      "last": "Morris",
+     "phone": "(270) 927-8707",
+     "title": "City Council"
+    },
+    {
+     "email": "tylerobryan015@gmail.com",
+     "first": "Tyler",
+     "last": "O'Bryan",
      "phone": "(270) 927-8707",
      "title": "City Council"
     },
@@ -8945,7 +8959,7 @@
      "title": "City Manager"
     },
     {
-     "email": "srichards@hawesville.us",
+     "email": "hawesvillefire@gmail.com",
      "first": "Shane",
      "last": "Richards",
      "phone": "(270) 927-8498",
@@ -8956,14 +8970,14 @@
      "first": "Amy",
      "last": "Roberts",
      "phone": "(270) 927-8707",
-     "title": "City Treasurer"
+     "title": "City Clerk"
     },
     {
      "email": "aroberts@hawesville.us",
      "first": "Amy",
      "last": "Roberts",
      "phone": "(270) 927-8707",
-     "title": "City Clerk"
+     "title": "City Treasurer"
     },
     {
      "email": "js.stephenslaw@gmail.com",
@@ -11755,13 +11769,6 @@
      "title": "City Attorney"
     },
     {
-     "email": "mayorgross@irvineonline.net",
-     "first": "James E.",
-     "last": "Gross",
-     "phone": "(606) 723-2554",
-     "title": "Mayor"
-    },
-    {
      "email": "margaretlisle83@gmail.com",
      "first": "Margaret",
      "last": "Lisle",
@@ -11781,6 +11788,13 @@
      "last": "Raider",
      "phone": "(859) 582-2171",
      "title": "City Council"
+    },
+    {
+     "email": "mayork@irvinelonline.net",
+     "first": "Karen",
+     "last": "Steinhauser",
+     "phone": "(606) 723-2554",
+     "title": "Mayor"
     },
     {
      "email": "donileigh58@gmail.com",
@@ -24280,19 +24294,12 @@
   "335": {
    "address": "2922 Hillspring Road, PO Box 2",
    "county": "Henry",
-   "email": "pleasurevillecity@twc.com",
+   "email": "rodlinyoung@gmail.com",
    "govType": "Commission",
    "mailCity": "Pleasureville",
    "name": "Pleasureville",
    "officials": [
     {
-     "first": "",
-     "last": "",
-     "phone": "(502) 875-5500",
-     "title": "Fire Chief"
-    },
-    {
-     "email": "pleasurevillecity@twc.com",
      "first": "",
      "last": "",
      "phone": "(502) 878-5500",
@@ -24305,17 +24312,37 @@
      "title": "Public Works Director"
     },
     {
+     "email": "abramblette@hotmail.com",
+     "first": "Amy",
+     "last": "Bramblete",
+     "phone": "(502) 667-3062",
+     "title": "City Treasurer"
+    },
+    {
+     "email": "abramblette@hotmail.com",
+     "first": "Amy",
+     "last": "Bramblette",
+     "phone": "(502) 667-3062",
+     "title": "City Clerk"
+    },
+    {
+     "first": "",
+     "last": "Brammell",
+     "phone": "(502) 878-5500",
+     "title": "City Attorney"
+    },
+    {
      "email": "chelsey@brammelllaw.com",
      "first": "Chelsey",
      "last": "Brammell",
      "phone": "(502) 845-4558",
-     "title": "City Attorney"
+     "title": "Finance Director"
     },
     {
      "email": "ccook0209@gmail.com",
      "first": "Cindy",
      "last": "Cook",
-     "phone": "(502) 320-8193",
+     "phone": "(502) 878-4134",
      "title": "City Commission"
     },
     {
@@ -24324,20 +24351,6 @@
      "last": "Hardin",
      "phone": "(502) 220-5403",
      "title": "City Commission"
-    },
-    {
-     "email": "pleasurevillecity@twc.com",
-     "first": "Brooke",
-     "last": "Rabourn",
-     "phone": "(502) 578-5500",
-     "title": "City Clerk"
-    },
-    {
-     "email": "pleasurevillecity@twc.com",
-     "first": "Brooke",
-     "last": "Rabourn",
-     "phone": "(502) 220-8936",
-     "title": "City Treasurer"
     },
     {
      "email": "rigsby.kim1909@gmail.com",
@@ -24350,12 +24363,19 @@
      "email": "the1toolmantaylor@gmail.com",
      "first": "Tim",
      "last": "Taylor",
-     "phone": "(502) 257-2790",
+     "phone": "(502) 878-2218",
      "title": "City Commission"
     },
     {
+     "email": "pleasurevillefiredept@gmail.com",
+     "first": "Matt",
+     "last": "Woods",
+     "phone": "(502) 321-9154",
+     "title": "Fire Chief"
+    },
+    {
      "email": "rodlinyoung@gmail.com",
-     "first": "William Rodney",
+     "first": "Rodney",
      "last": "Young",
      "phone": "(502) 706-0014",
      "title": "Mayor"
@@ -24517,7 +24537,14 @@
      "first": "Cecil",
      "last": "Bard",
      "phone": "(270) 338-5123",
-     "title": "City Manager"
+     "title": "City Administrator"
+    },
+    {
+     "email": "citybuilding@bellsouth.net",
+     "first": "Cecil",
+     "last": "Bard",
+     "phone": "(270) 338-5123",
+     "title": "Planning and Zoning Administrator"
     },
     {
      "email": "jim.beadnell@icloud.com",
@@ -24527,7 +24554,7 @@
      "title": "Police Chief"
     },
     {
-     "email": "bobbygene43@aim.com",
+     "email": "citybuilding@bellsouth.net",
      "first": "Bobby",
      "last": "Creager",
      "phone": "(270) 338-5123",
@@ -27579,17 +27606,11 @@
      "title": "City Council"
     },
     {
+     "email": "mmsewerplant18@yahoo.com",
      "first": "Mark",
      "last": "Smith",
-     "phone": "(606) 738-4053",
+     "phone": "(606) 738-9872",
      "title": "Public Works Director"
-    },
-    {
-     "email": "andrea.wagoner@winterwoodinc.com",
-     "first": "Andrea",
-     "last": "Wagoner",
-     "phone": "(606) 738-6489",
-     "title": "City Council"
     }
    ],
    "phone": "(606) 738-6489",
@@ -31507,16 +31528,16 @@
      "title": "City Commission"
     },
     {
-     "email": "hcompton@taylorsvillewater.org",
-     "first": "Harold",
-     "last": "Compton",
+     "email": "cbrown@taylorsvillewater.org",
+     "first": "Clifford",
+     "last": "Brown",
      "phone": "(502) 477-3235",
      "title": "Public Works Director"
     },
     {
-     "email": "mfinley@taylorsvillewater.org",
-     "first": "Marcia",
-     "last": "Finley",
+     "email": "screnshaw@taylorsvillewater.org",
+     "first": "Stacey",
+     "last": "Crenshaw",
      "phone": "(502) 477-3235",
      "title": "City Clerk"
     },
@@ -40025,7 +40046,7 @@
    "zip": "42206"
   },
   "80": {
-   "address": "PO Box 425",
+   "address": "9100 ST RT 132 W, PO Box 425",
    "county": "Webster",
    "email": "clayclerk@hotmail.com",
    "govType": "Mayor/Council",
@@ -40033,9 +40054,22 @@
    "name": "Clay",
    "officials": [
     {
-     "email": "cityofclay@hotmail.com",
-     "first": "Jaime",
-     "last": "Daniel",
+     "first": "",
+     "last": "",
+     "phone": "(270) 664-2444",
+     "title": "Public Works Director"
+    },
+    {
+     "email": "will@wmcoxlaw.com",
+     "first": "William",
+     "last": "Cox",
+     "phone": "(270) 664-2444",
+     "title": "City Attorney"
+    },
+    {
+     "email": "jamie@clayky.gov",
+     "first": "Jamie",
+     "last": "Edens",
      "phone": "(270) 664-2444",
      "title": "City Council"
     },
@@ -40047,7 +40081,7 @@
      "title": "Mayor"
     },
     {
-     "email": "cityofclay@hotmail.com",
+     "email": "kyler@clayky.gov",
      "first": "Kyler",
      "last": "Floyd",
      "phone": "(270) 664-2444",
@@ -40058,45 +40092,24 @@
      "first": "Christy",
      "last": "Freeman",
      "phone": "(270) 664-2444",
-     "title": "City Treasurer"
+     "title": "City Clerk"
     },
     {
      "email": "clayclerk@hotmail.com",
      "first": "Christy",
      "last": "Freeman",
      "phone": "(270) 664-2444",
-     "title": "City Clerk"
+     "title": "City Treasurer"
     },
     {
-     "email": "claypw@bellsouth.net",
-     "first": "C. Tyler",
-     "last": "Gentry",
-     "phone": "(270) 664-2444",
-     "title": "Public Works Director"
-    },
-    {
-     "email": "cityofclay@hotmail.com",
+     "email": "michael@clayky.gov",
      "first": "Michael",
      "last": "Grigg",
      "phone": "(270) 664-2444",
      "title": "City Council"
     },
     {
-     "email": "cityofclay@hotmail.com",
-     "first": "Kelly",
-     "last": "Hanor-Ware",
-     "phone": "(270) 664-2444",
-     "title": "City Council"
-    },
-    {
-     "email": "rebecca.johnson@rjohnsonlaw.com",
-     "first": "Rebecca",
-     "last": "johnson",
-     "phone": "(270) 664-2444",
-     "title": "City Attorney"
-    },
-    {
-     "email": "cityofclay@hotmail.com",
+     "email": "clint@clayky.gov",
      "first": "Clint",
      "last": "Knepper",
      "phone": "(270) 664-2444",
@@ -40110,14 +40123,21 @@
      "title": "Fire Chief"
     },
     {
-     "email": "cityofclay@outlook.com",
+     "email": "cityofclaypd@outlook.com",
      "first": "Shane",
      "last": "Moore",
      "phone": "(270) 664-2444",
      "title": "Police Chief"
     },
     {
-     "email": "cityofclay@hotmail.com",
+     "email": "kelly@clayky.gov",
+     "first": "Kelly",
+     "last": "Ware",
+     "phone": "(270) 664-2444",
+     "title": "City Council"
+    },
+    {
+     "email": "rocky@clayky.gov",
      "first": "Rocky",
      "last": "Williams",
      "phone": "(270) 664-2444",
@@ -41965,7 +41985,7 @@
  "source": {
   "counties": 120,
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-03",
+  "read": "2026-12-10",
   "url": "https://kydlgweb.ky.gov/Cities/16_CityHome.cfm"
  }
 }
