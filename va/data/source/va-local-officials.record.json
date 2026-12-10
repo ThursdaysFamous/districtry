@@ -1,8 +1,8 @@
 {
  "api": "https://historical.elections.virginia.gov/api/graphql_pr",
- "asOf": "2026-10-30",
- "contests": 6427,
- "fetched": "2026-10-30",
- "shipped_sha256": "75d1d42210f9cbf3f8842016ec7c87a2d008799b91784b92c50cf7f1c1b69060",
- "source_sha256": "133671596c6340aa8bf5f32981967fde45779c3b073979dc7ffa9f3c685ece66"
+ "asOf": "2026-12-10",
+ "contests": 6406,
+ "fetched": "2026-12-10",
+ "shipped_sha256": "900b0f35d5364a7e9ce9f6276fa80feab946632ba692898072f477d176fc8e53",
+ "source_sha256": "5672985a455147e76d3481ed60b6a5bac8b80ce95c486f45754cfa0e2726df5e"
 }

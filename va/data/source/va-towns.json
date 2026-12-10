@@ -1,5 +1,5 @@
 {
- "fetched": "2026-10-30",
+ "fetched": "2026-12-10",
  "source": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
  "towns": [
   {
@@ -173,8 +173,8 @@
   {
    "geoid": "5112808",
    "name": "Cape Charles",
-   "lat": 37.2508417,
-   "lng": -76.0096621
+   "lat": 37.2508501,
+   "lng": -76.0096702
   },
   {
    "geoid": "5112904",
@@ -209,8 +209,8 @@
   {
    "geoid": "5115112",
    "name": "Cheriton",
-   "lat": 37.2943894,
-   "lng": -75.9654316
+   "lat": 37.2943702,
+   "lng": -75.9654206
   },
   {
    "geoid": "5116480",
@@ -439,12 +439,6 @@
    "name": "Glasgow",
    "lat": 37.6318139,
    "lng": -79.4581695
-  },
-  {
-   "geoid": "5131376",
-   "name": "Glen Lyn",
-   "lat": 37.3726692,
-   "lng": -80.8589356
   },
   {
    "geoid": "5131936",
@@ -743,8 +737,8 @@
   {
    "geoid": "5158696",
    "name": "Occoquan",
-   "lat": 38.681729,
-   "lng": -77.2618611
+   "lat": 38.6819039,
+   "lng": -77.2620091
   },
   {
    "geoid": "5159336",
