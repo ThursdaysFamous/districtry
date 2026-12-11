@@ -1,10 +1,10 @@
 {
   "electionDate": "2027-02-23",
-  "listAsOf": "2026-11-09T16:01:16",
-  "read": "2026-11-10",
+  "listAsOf": "2026-12-10T10:41:36",
+  "read": "2026-12-10",
   "source": "Chicago Board of Election Commissioners",
   "sourcePage": "https://chicagoelections.gov/getting-ballot/candidates",
-  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-11/Candidate%20List_20261109-1.pdf",
+  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261210-1.pdf",
   "contests": [
     {
       "kind": "mayor",
@@ -50,7 +50,7 @@
         },
         {
           "name": "JOHN KITOVER",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "MARIA PAPPAS",
@@ -74,7 +74,7 @@
         },
         {
           "name": "JESSICA \"JESSE\" MARONTO",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -254,11 +254,11 @@
         },
         {
           "name": "YOLONDA MACK",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "JIMMY DARNELL JONES AKA JAYE JONES",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "RUTHIE MOORE",
@@ -342,7 +342,7 @@
       "candidates": [
         {
           "name": "SKYLER CEPEK",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "AL CACCIOTTOLO",
@@ -350,7 +350,7 @@
         },
         {
           "name": "KEITH M. JUDGE",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -506,7 +506,7 @@
         },
         {
           "name": "JENNIFER O. MADDOX",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "JARQUETTA EGESTON",
@@ -830,7 +830,7 @@
       "candidates": [
         {
           "name": "EMMA M. MITTS",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "CARMELITA P. EARLS",
@@ -838,7 +838,7 @@
         },
         {
           "name": "MICHAEL PATRICK MURPHY",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "KOBEY LOFTON",
@@ -930,7 +930,7 @@
         },
         {
           "name": "MICHAEL KEATING",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -1126,7 +1126,7 @@
       "candidates": [
         {
           "name": "KENISHA PLUMMER",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "KENYA FRANKLIN",
@@ -1198,7 +1198,7 @@
         },
         {
           "name": "DAVID BOYKIN",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "CIERA WHITAKER",
@@ -1326,7 +1326,7 @@
         },
         {
           "name": "EDWARD WARD",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -1450,7 +1450,7 @@
         },
         {
           "name": "LINDA ROGEL",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "JOHN MURPHY",
