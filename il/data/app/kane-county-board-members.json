@@ -14,10 +14,10 @@
   "2": {
     "members": [
       {
-        "name": "Kimberley Young",
+        "name": "Ellen Nottke",
         "party": "(D)",
         "phone": "office 630-444-1202",
-        "email": "kyoung@kanecoboard.org",
+        "email": "enottke@kanecoboard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=8"
       }
     ],
@@ -53,13 +53,10 @@
   "5": {
     "members": [
       {
-        "name": "Bill Lenert",
-        "party": "(R)",
+        "name": "Phil Silagi",
+        "party": "(D)",
         "phone": "office 630-444-1205",
-        "phonesExtra": [
-          "cell 630-319-4947"
-        ],
-        "email": "blenert@kanecoboard.org",
+        "email": "psilagi@kanecoboard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=13"
       }
     ],
@@ -107,10 +104,10 @@
   "9": {
     "members": [
       {
-        "name": "Jennifer Abbatacola",
-        "party": "(R)",
+        "name": "Marc Guttke",
+        "party": "(D)",
         "phone": "office 630-444-1209",
-        "email": "jabbatacola@kanecoboard.org",
+        "email": "mguttke@kanecoboard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=16"
       }
     ],
@@ -131,10 +128,10 @@
   "11": {
     "members": [
       {
-        "name": "Leslie Juby",
+        "name": "Julie Forbes",
         "party": "(D)",
         "phone": "office 630-444-1211",
-        "email": "LJuby@KaneCoBoard.org",
+        "email": "JForbes@KaneCoBoard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=18"
       }
     ],
@@ -146,6 +143,9 @@
         "name": "Bill Roth",
         "party": "(R)",
         "phone": "office 630-444-1212",
+        "phonesExtra": [
+          "cell 630-443-1701"
+        ],
         "email": "BRoth@KaneCoBoard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=9"
       }
@@ -155,10 +155,10 @@
   "13": {
     "members": [
       {
-        "name": "Michael Linder",
+        "name": "Nicolas G. Jimenez",
         "party": "(D)",
         "phone": "office 630-444-1213",
-        "email": "MLinder@KaneCoBoard.org",
+        "email": "NJimenez@KaneCoBoard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=19"
       }
     ],
@@ -179,10 +179,10 @@
   "15": {
     "members": [
       {
-        "name": "David Young",
-        "party": "(R)",
+        "name": "Kate Monteleone",
+        "party": "(D)",
         "phone": "office 630-444-1215",
-        "email": "DYoung@KaneCoBoard.org",
+        "email": "KMonteleone@KaneCoBoard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=20"
       }
     ],
@@ -255,10 +255,10 @@
   "21": {
     "members": [
       {
-        "name": "Clifford Surges",
-        "party": "(R)",
+        "name": "Deborah Chabi",
+        "party": "(D)",
         "phone": "office 630-444-1221",
-        "email": "csurges@kanecoboard.org",
+        "email": "dchabi@kanecoboard.org",
         "url": "https://www2.kanecountyil.gov/Pages/CountyBoard/BoardMember.aspx?bmID=6"
       }
     ],
