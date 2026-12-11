@@ -850,13 +850,6 @@
    "mailCity": "Paris",
    "officials": [
     {
-     "email": "tasbury@bourbonsheriff.org",
-     "first": "Tony",
-     "last": "Asbury",
-     "phone": "(859) 987-2130",
-     "title": "County Sheriff"
-    },
-    {
      "email": "d.boone@bourbonky.com",
      "first": "Dana",
      "last": "Boone",
@@ -953,6 +946,13 @@
      "last": "Wilson",
      "phone": "(859) 987-2145",
      "title": "County Attorney"
+    },
+    {
+     "email": "brent.wilson@bourbonsheriff.org",
+     "first": "Brenton",
+     "last": "Wilson",
+     "phone": "(859) 987-2130",
+     "title": "County Sheriff"
     }
    ],
    "phone": "(859) 987-2139",
@@ -3138,7 +3138,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "mickey.johnson@edmonson.kyschools.us",
+     "email": "mickeystowing4@gmail.com",
      "first": "Mickey",
      "last": "Johnson",
      "phone": "(270) 246-2967",
@@ -5130,7 +5130,7 @@
      "title": "County Treasurer"
     },
     {
-     "email": "dougwellshc@yahoo.com",
+     "email": "doug.wells@hartcountyky.gov",
      "first": "Doug",
      "last": "Wells",
      "phone": "(270) 528-6129",
@@ -5393,13 +5393,6 @@
      "title": "County Attorney"
     },
     {
-     "email": "jimbo.berry@ky.gov",
-     "first": "James",
-     "last": "Berry",
-     "phone": "(270) 653-2131",
-     "title": "County Clerk"
-    },
-    {
      "email": "boaz@bellsouth.net",
      "first": "Paula",
      "last": "Boaz",
@@ -5426,6 +5419,13 @@
      "last": "Leslie",
      "phone": "(270) 653-6195",
      "title": "County Treasurer"
+    },
+    {
+     "email": "rachel.myers@ky.gov",
+     "first": "Rachel E.",
+     "last": "Myers",
+     "phone": "(270) 653-2131",
+     "title": "County Clerk"
     },
     {
      "email": "aknaranjo@hotmail.com",
@@ -5738,13 +5738,6 @@
      "title": "County Treasurer"
     },
     {
-     "email": "Johnny.Collier@ky.gov",
-     "first": "Johnny",
-     "last": "Collier",
-     "phone": "(859) 885-4161",
-     "title": "County Clerk"
-    },
-    {
      "email": "bfreemanpva@hotmail.com",
      "first": "Brad",
      "last": "Freeman",
@@ -5792,6 +5785,13 @@
      "last": "Morgan",
      "phone": "(859) 885-4500",
      "title": "County Magistrate"
+    },
+    {
+     "email": "monica.sallee@ky.gov",
+     "first": "Monica",
+     "last": "Sallee",
+     "phone": "(859) 885-4161",
+     "title": "County Clerk"
     },
     {
      "email": "jsallee@jessamineco.com",
@@ -6319,7 +6319,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "jsbmag4@windstream.net",
+     "email": "jsbmag4@gmail.com",
      "first": "Jeff",
      "last": "Book",
      "phone": "(606) 843-7862",
@@ -6346,7 +6346,7 @@
      "title": "Public Administration Specialist"
     },
     {
-     "email": "lcfiscalcourt3@windstream.net",
+     "email": "pac6_15@hotmail.com",
      "first": "John",
      "last": "Crawford",
      "phone": "(606) 224-2093",
@@ -6360,7 +6360,7 @@
      "title": "County PVA"
     },
     {
-     "email": "kmcpeek@laurelcoky.gov",
+     "email": "chantz.mcpeek@yahoo.com",
      "first": "Katelin",
      "last": "McPeek",
      "phone": "(606) 864-4640",
@@ -6380,7 +6380,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "lcfiscalcourt3@windstream.net",
+     "email": "bobbyoverbay1980@gmail.com",
      "first": "Bobby L.",
      "last": "Overbay",
      "phone": "(606) 864-4640",
@@ -6394,7 +6394,7 @@
      "title": "County Sheriff"
     },
     {
-     "email": "dancarsmith@windstream.net",
+     "email": "dannysmith6965@gmail.com",
      "first": "Danny",
      "last": "Smith",
      "phone": "(606) 862-8258",
@@ -8002,7 +8002,7 @@
      "title": "County Coroner"
     },
     {
-     "email": "bgreene@mccrearycounty.com",
+     "email": "bgreene@mccrearycountyky.gov",
      "first": "Jimmie W.",
      "last": "Greene",
      "phone": "(606) 376-2413",
@@ -8029,7 +8029,7 @@
      "title": "County Clerk"
     },
     {
-     "email": "treasurer@mccrearycounty.com",
+     "email": "treasurer@mccrearycountyky.gov",
      "first": "Geraldine",
      "last": "Laxton",
      "phone": "(606) 376-2413",
@@ -8131,18 +8131,18 @@
      "title": "County Clerk"
     },
     {
-     "email": "cellis@mcleanky.com",
-     "first": "Christopher L.",
-     "last": "Ellis",
-     "phone": "(270) 499-8530",
-     "title": "County Jailer"
-    },
-    {
      "email": "kfrizzell@mcsoky.com",
      "first": "Kenneth",
      "last": "Frizzell",
      "phone": "(270) 499-1934",
      "title": "County Sheriff"
+    },
+    {
+     "email": "troy.gossett@mcleancountyky.gov",
+     "first": "Troy",
+     "last": "Gossett",
+     "phone": "(270) 499-8530",
+     "title": "County Jailer"
     },
     {
      "email": "jlowery@hfchc.net",
@@ -12304,7 +12304,7 @@
  },
  "source": {
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-04",
+  "read": "2026-12-11",
   "url": "https://kydlgweb.ky.gov/Counties/16_CountyHome.cfm"
  }
 }
