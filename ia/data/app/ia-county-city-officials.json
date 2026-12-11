@@ -3949,14 +3949,6 @@
    },
    {
     "county": "Jasper",
-    "email": "corybode@gmail.com",
-    "name": "Cory Bode",
-    "role": "City Council",
-    "termEnds": "2027",
-    "termLength": "4 Years"
-   },
-   {
-    "county": "Jasper",
     "name": "Kristen Crozier",
     "phone": "(515) 865-8991",
     "role": "City Council",
@@ -3968,6 +3960,13 @@
     "name": "Tim Freeman",
     "role": "City Council",
     "termEnds": "2029"
+   },
+   {
+    "county": "Jasper",
+    "name": "Megan Hopkins",
+    "role": "City Council",
+    "termEnds": "2027",
+    "termLength": "4 Years"
    },
    {
     "county": "Jasper",
