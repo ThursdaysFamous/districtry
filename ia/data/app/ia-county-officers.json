@@ -486,7 +486,7 @@
    },
    {
     "name": "Paul Merten",
-    "party": "Democratic"
+    "party": "Republican"
    },
    {
     "name": "Rhonda Ringgenberg",
@@ -1277,8 +1277,7 @@
     "party": "Republican"
    },
    {
-    "name": "Jeff Madlom",
-    "party": "Republican"
+    "name": "Jeff Madlom"
    },
    {
     "name": "Dan Wheeler",
@@ -1372,7 +1371,7 @@
     "party": "Republican"
    },
    {
-    "name": "Levi Marwardt",
+    "name": "Levi Markwardt",
     "party": "Republican"
    },
    {
@@ -3314,6 +3313,7 @@
     "party": "Republican"
    }
   ],
+  "supervisorsLastRead": "2026-12-01",
   "treasurer": {
    "email": "bmarco@osceolacoia.org",
    "name": "Becky Marco",
@@ -4486,13 +4486,14 @@
     "party": "Republican"
    },
    {
-    "name": "Kent Carper"
-   },
-   {
     "name": "David Dietrich"
    },
    {
     "name": "Mark Nelson",
+    "party": "Republican"
+   },
+   {
+    "name": "Heather Satterwhite",
     "party": "Republican"
    },
    {
