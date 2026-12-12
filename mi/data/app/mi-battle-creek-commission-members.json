@@ -1,9 +1,15 @@
 {
  "citywide": [
   {
-   "name": "Carla Reynolds",
-   "phone": "269-274-0040",
-   "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=69",
+   "name": "Carole Davenport",
+   "phone": "269-598-7905",
+   "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=233",
+   "seat": "Commissioner, At-Large"
+  },
+  {
+   "name": "Joe Harris",
+   "phone": "269-861-0772",
+   "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=232",
    "seat": "Commissioner, At-Large"
   },
   {
@@ -13,16 +19,10 @@
    "seat": "Mayor, At-Large"
   },
   {
-   "name": "Paige Katsarsky-Smith",
-   "phone": "269-601-9145",
-   "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=144",
-   "seat": "Commissioner, At-Large"
-  },
-  {
    "name": "Sherry Sofia",
    "phone": "269-967-8272",
    "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=97",
-   "seat": "Vice Mayor, At-Large"
+   "seat": "Commissioner, At-Large"
   }
  ],
  "office": {
@@ -43,14 +43,14 @@
     "name": "Jessica LaCosse",
     "phone": "906-241-0493",
     "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=141",
-    "seat": "Commissioner, Ward 1"
+    "seat": "Vice Mayor, Ward 1"
    }
   ],
   "2": [
    {
-    "name": "Jenasia Morris",
-    "phone": "269-986-8451",
-    "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=64",
+    "name": "Rochelle Hatcher",
+    "phone": "269-339-4418",
+    "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=234",
     "seat": "Commissioner, Ward 2"
    }
   ],
@@ -64,7 +64,7 @@
   ],
   "4": [
    {
-    "name": "Christopher Simmons",
+    "name": "Chris Simmons",
     "phone": "269-274-8993",
     "profileUrl": "https://www.battlecreekmi.gov/m/directory/employee?eid=143",
     "seat": "Commissioner, Ward 4"
