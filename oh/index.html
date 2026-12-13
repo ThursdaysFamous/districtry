@@ -17165,10 +17165,11 @@ function initOhioExplorer() {
    * (oh/scripts/build_oh_county_commissioners.py; data/app/
    * oh-county-commissioners.json, keyed by county GEOID). One seat in each
    * board was on the November 2026 ballot and changes hands, if it does, on
-   * 1 January 2027, so the card dates the read and says so. Neither charter
-   * council's districts are drawn, so those cards name the executive and any
-   * at-large members and link the council. Three counties name nobody, each
-   * card saying why. The county's other elected officers are not named
+   * 1 January 2027, so the card dates the read and says so. The charter
+   * cards name the executive and every council member, each district member
+   * beside the district the council's page prints; neither council's
+   * districts are drawn, so they say which member represents the point is not
+   * shown and link the council. Lawrence names nobody, and its card says why. The county's other elected officers are not named
    * (gap oh-county-officials).
    * ---------- */
   var loadStateCounties = makeCached(function () {
@@ -17208,6 +17209,13 @@ function initOhioExplorer() {
         wrap.appendChild(renderSectionLabel(String(rec.body) + ", elected countywide"));
         wrap.appendChild(renderPersonRows(atLarge));
       }
+      var byDistrict = (rec.districtMembers || []).map(function (m) {
+        return { name: String(m.name), badge: String(m.seat) };
+      });
+      if (byDistrict.length) {
+        wrap.appendChild(renderSectionLabel(String(rec.body) + ", elected by district"));
+        wrap.appendChild(renderPersonRows(byDistrict));
+      }
       wrap.appendChild(renderFieldStack([
         { label: "How it is chosen",
           value: String(rec.county) + " is governed under its charter by an " +
@@ -17219,8 +17227,8 @@ function initOhioExplorer() {
               : " of " + rec.districtSeats + " members, each elected from a district.") },
         { label: "Your council district member",
           value: "Not shown: this map does not draw the council's districts yet, " +
-            "so it cannot say which member represents this point. The council's " +
-            "own website can (link below)." },
+            "so it cannot say which " + (byDistrict.length ? "of the district members above " : "member ") +
+            "represents this point. The council's own website can (link below)." },
         { label: "Where these names come from",
           value: "The county's own website" + (read ? ", read on " + read : "") + "." },
         { label: "Other county officers", value: OH_OTHER_OFFICERS }

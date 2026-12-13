@@ -84,7 +84,8 @@ FOUR COUNTIES' OWN SITES NAME NOBODY THIS PROJECT CAN READ (measured
     human" box (stopped there), and the Supervisor of Elections' site
     (votebakerfl.gov) lists no commissioners, so the card names nobody.
   * Dixie: dixie.fl.gov presents a certificate for another address (stopped at
-    the warning), and the Supervisor of Elections' list of officials
+    the warning; measured again 2026-12-13, still so, and www.dixie.fl.gov and
+    dixiecountyfl.gov sent no page through this project's network), and the Supervisor of Elections' list of officials
     (dixievotes.gov) still names statewide officers who left office in 2025,
     so it is not taken as current and the card names nobody.
 Baker and Dixie are on the letters list.
