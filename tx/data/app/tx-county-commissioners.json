@@ -1031,6 +1031,34 @@
   "sourceUrl": "https://www.co.cherokee.tx.us/ips/cms/countyoffices/commissionersCourt.html",
   "asOf": "2026-11-17"
  },
+ "48075": {
+  "county": "Childress County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Jeremy Hill"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Mark Ross"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Kevin Hackler"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Rick Elliot"
+   }
+  ],
+  "source": "Childress County's own website",
+  "sourceUrl": "https://www.childresstx.us/pages/commissioners-court",
+  "asOf": "2026-12-13"
+ },
  "48077": {
   "county": "Clay County",
   "seats": [
@@ -1595,6 +1623,35 @@
   "sourceUrl": "https://www.co.deaf-smith.tx.us/page/deafsmith.Commissioners.Court",
   "asOf": "2026-11-17"
  },
+ "48119": {
+  "county": "Delta County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Mike Gibson"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Seth Cox"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Josh Hoskison"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Mark Brantley"
+   }
+  ],
+  "source": "Delta County's own website",
+  "sourceUrl": "https://www.deltacountytx.com/commissioners",
+  "asOf": "2026-12-13",
+  "readOnce": true
+ },
  "48121": {
   "county": "Denton County",
   "seats": [
@@ -1678,6 +1735,34 @@
   "source": "Dickens County's own website",
   "sourceUrl": "https://www.co.dickens.tx.us/page/dickens.Commissioners.Court",
   "asOf": "2026-11-17"
+ },
+ "48127": {
+  "county": "Dimmit County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Jose A. Urenda"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Alonso G. Carmona"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Valerie Julissa Talamantes"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Valerie Rubalcaba"
+   }
+  ],
+  "source": "Dimmit County's own website",
+  "sourceUrl": "https://www.dimmitcounty.org/government/commissioners/index.php",
+  "asOf": "2026-12-13"
  },
  "48129": {
   "county": "Donley County",
@@ -2247,6 +2332,34 @@
   "source": "Garza County's own website",
   "sourceUrl": "https://www.garzacounty.gov/page/cc.commissioners",
   "asOf": "2026-11-17"
+ },
+ "48171": {
+  "county": "Gillespie County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Charles Olfers"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Keith Kramer"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Charles \"Chuck\" Jenschke"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Don Weinheimer"
+   }
+  ],
+  "source": "Gillespie County's own website",
+  "sourceUrl": "https://www.gillespiecounty.gov/1292/Commissioners-Court",
+  "asOf": "2026-12-13"
  },
  "48173": {
   "county": "Glasscock County",
@@ -3116,6 +3229,35 @@
   "sourceUrl": "https://www.co.irion.tx.us/1192/Commissioners-Court",
   "asOf": "2026-11-17"
  },
+ "48237": {
+  "county": "Jack County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Gary Oliver"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Ronald Fitzgerald"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Henry D. Birdwell, Jr."
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Terry Ward"
+   }
+  ],
+  "source": "Jack County's own website",
+  "sourceUrl": "https://www.jackcounty.texas.gov/county-commissioners",
+  "asOf": "2026-12-13",
+  "readOnce": true
+ },
  "48239": {
   "county": "Jackson County",
   "seats": [
@@ -3463,6 +3605,38 @@
   "source": "Kenedy County's own website",
   "sourceUrl": "https://www.kenedycountytx.gov/page/kenedy.Commissioners.Court",
   "asOf": "2026-11-17"
+ },
+ "48263": {
+  "county": "Kent County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Turney Coulter",
+    "sourceUrl": "https://www.co.kent.tx.us/page/kent.Precinct-1"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Ray Hall",
+    "sourceUrl": "https://www.co.kent.tx.us/page/kent.Precinct-2"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Debbie Myers",
+    "sourceUrl": "https://www.co.kent.tx.us/page/kent.Precinct-3"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Robert Graham",
+    "sourceUrl": "https://www.co.kent.tx.us/page/kent.Precinct-4"
+   }
+  ],
+  "source": "Kent County's own website",
+  "sourceUrl": "https://www.co.kent.tx.us/",
+  "asOf": "2026-12-13"
  },
  "48265": {
   "county": "Kerr County",
@@ -4116,6 +4290,38 @@
   "sourceUrl": "https://www.mclennan.gov/",
   "asOf": "2026-11-17"
  },
+ "48311": {
+  "county": "McMullen County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Larry Garcia",
+    "sourceUrl": "https://mcmullencounty.org/precinct-1-commissioner/"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Murray Swaim",
+    "sourceUrl": "https://mcmullencounty.org/precinct-2-commissioner/"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Scotty McClaugherty",
+    "sourceUrl": "https://mcmullencounty.org/precinct-3-commissioner/"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Max Quintanilla Jr.",
+    "sourceUrl": "https://mcmullencounty.org/precinct-4-commissioner/"
+   }
+  ],
+  "source": "McMullen County's own website",
+  "sourceUrl": "https://mcmullencounty.org/commissioners-court/",
+  "asOf": "2026-12-13"
+ },
  "48313": {
   "county": "Madison County",
   "seats": [
@@ -4339,6 +4545,34 @@
   "source": "Milam County's own website",
   "sourceUrl": "https://www.milamcounty.net/government/commissioners.php",
   "asOf": "2026-11-17"
+ },
+ "48333": {
+  "county": "Mills County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Craig Sullivan"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Robert Head"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Dale Partin"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Jason Williams"
+   }
+  ],
+  "source": "Mills County's own website",
+  "sourceUrl": "https://www.co.mills.tx.us/",
+  "asOf": "2026-12-13"
  },
  "48335": {
   "county": "Mitchell County",
@@ -5696,6 +5930,34 @@
   "source": "Sterling County's own website",
   "sourceUrl": "https://www.sterlingcotx.gov/page/Commissioners.Court",
   "asOf": "2026-12-11"
+ },
+ "48433": {
+  "county": "Stonewall County",
+  "seats": [
+   {
+    "seat": "Commissioner, Precinct 1",
+    "number": 1,
+    "name": "Charles \"Shorty\" Martin"
+   },
+   {
+    "seat": "Commissioner, Precinct 2",
+    "number": 2,
+    "name": "Gerry Messick"
+   },
+   {
+    "seat": "Commissioner, Precinct 3",
+    "number": 3,
+    "name": "Ike Mitchel"
+   },
+   {
+    "seat": "Commissioner, Precinct 4",
+    "number": 4,
+    "name": "Gary Myers"
+   }
+  ],
+  "source": "Stonewall County's own website",
+  "sourceUrl": "https://www.stonewallcounty.org/page/stonewall.Commissioners",
+  "asOf": "2026-12-13"
  },
  "48435": {
   "county": "Sutton County",
