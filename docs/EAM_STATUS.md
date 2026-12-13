@@ -85,7 +85,7 @@ different thing from one it failed.
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
 | sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
 | tn | **EAM·** | 95 | 95/95 § | 605 | 1,065 | all | 25 | all | 10 of 14 levels |
-| tx | **EAM·** | 254 | 254/254 § | 948 | 947 | all | 23 | all | 9 of 14 levels |
+| tx | **EAM·** | 254 | 254/254 § | 984 | 983 | all | 23 | all | 9 of 14 levels |
 | ut | **EAM·** | 29 | 29/29 | 62 | 111 | all | 22 | all | 10 of 14 levels |
 | va | **EAM·** | 95 | 95/95 | 510 | 517 | all | 22 | all | 13 of 14 levels |
 | vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
@@ -539,11 +539,11 @@ this instance is in maintenance.
 
 ### oh — EAM·
 
-- **Examined by a statewide record:** `oh-county-officials` accounts for every county in the state, which is what Examined rests on here: 83 of 88 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `oh-county-officials` accounts for every county in the state, which is what Examined rests on here: 85 of 88 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `oh-county-commissioners.json`, `oh-district-judges.json`, `oh-house-districts.json`, `oh-judicial-districts.json`, `oh-senate-districts.json`, `oh/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 83 of 88 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 85 of 88 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 103 units at 25,000+ name a governing body; unanswered: Akron city, Anderson township, Athens township, Austintown township, Avon Lake city, Barberton city, Batavia township, Bath township and 95 more
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
@@ -580,12 +580,12 @@ this instance is in maintenance.
 
 ### pa — EAM·
 
-- **Examined by a statewide record:** `pa-county-officials` accounts for every county in the state, which is what Examined rests on here: 58 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `pa-county-officials` accounts for every county in the state, which is what Examined rests on here: 59 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `pa/data/app/pa-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `pa-district-judges.json`, `pa-house-districts.json`, `pa-judicial-districts.json`, `pa-precincts.json`, `pa-senate-districts.json`, `pa/data/app/population/`, `state-counties.json`
 - **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 58 of 67 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 59 of 67 counties name a governing body
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -648,11 +648,11 @@ this instance is in maintenance.
 
 ### tx — EAM·
 
-- **Examined by a statewide record:** `tx-county-officials` accounts for every county in the state, which is what Examined rests on here: 237 of 254 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `tx-county-officials` accounts for every county in the state, which is what Examined rests on here: 246 of 254 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `tx/data/app/tx-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `tx/data/app/population/`, `state-counties.json`, `tx-city-wards.json`, `tx-commissioner-precincts.json`, `tx-district-judges.json`, `tx-house-districts.json`, `tx-judicial-districts.json`, `tx-precincts.json`, `tx-senate-districts.json`
 - **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 237 of 254 counties name a governing body
+  - **4. The county governing body, in every county of the state** — open. 246 of 254 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 101 of 119 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 18 more name a body elected by ward or district whose wards are not drawn; unanswered: Alvin city, Big Spring city, Brownsville city, Cleburne city, Corsicana city, Del Rio city, Denton city, Huntsville city and 10 more
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
