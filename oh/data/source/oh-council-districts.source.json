@@ -1,0 +1,30 @@
+{
+ "districts_per_geoid": {
+  "39035": 11
+ },
+ "fetched": "2026-12-14",
+ "fingerprint": {
+  "districts": 11,
+  "sha256": "614191e0b8c78c8df258a86a043498dcc9f3562b5b721c1bf5e44190f2a86366"
+ },
+ "places_layer": "oh/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "2ed9296cb0d8121963ab969ec8e54f7fa11dddbce2c079029af3f3759665e4ee",
+ "sources": {
+  "39035": {
+   "city": "Cuyahoga County",
+   "covers_place_pct": 36.7,
+   "field": "CCD21",
+   "fingerprint": {
+    "districts": 11,
+    "sha256": "614191e0b8c78c8df258a86a043498dcc9f3562b5b721c1bf5e44190f2a86366"
+   },
+   "item": "ce8a257a892d46e1b1e7dddeb4d20605",
+   "layer": "https://services7.arcgis.com/GXM8JipKyc0m6HBi/arcgis/rest/services/County_Council_Districts_2021_effective_2022-2032/FeatureServer/0",
+   "layer_edited": "2026-01-20T19:03:19Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 11,
+   "where": "1=1"
+  }
+ }
+}

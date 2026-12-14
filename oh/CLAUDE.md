@@ -117,7 +117,9 @@ ashlandcountyoh.us) and Holmes (read on the county's own co.holmes.oh.us, not th
 captcha-fronted site) are named since 2026-12-13. Cuyahoga and Summit are governed by charters:
 their cards name the county executive and, since 2026-12-13, every council member, each district
 member beside the district the council's page prints (proved beside it on every build), and link
-each council, whose districts are not drawn. `build_county_pages.py` reads the file for the status report but writes no Ohio
+each council. Cuyahoga's 11 council districts are drawn since 2026-12-14 (County Council District,
+`county-commissioner`, from the Board of Elections' map through `oh/scripts/build_oh_council_districts.py`);
+Summit's are not, because its current map draws Districts 6 and 8 over the same ground in four places. `build_county_pages.py` reads the file for the status report but writes no Ohio
 county pages yet: Ohio sits in its `HELD_INSTANCES`, and the pages are their own change, the order
 Texas followed. The county's other elected officers and every city and village
 official are not named (gaps `oh-county-officials`, `oh-municipal-officeholders`).
@@ -166,7 +168,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Ohio (`ohio`) — https://districtry.com/oh/
 - Geocoders: address Photon (Ohio-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Ohio-bounded, serial >=1s queue)
 - Ground truth: 39.96133,-82.99895 (Ohio Statehouse, 1 Capitol Square, Columbus, Franklin County. Measured 2026-11-11 against the shipped files: 363 m inside its congressional district, 442 m inside its Senate and House districts.) → county Franklin County; us-house 15; oh-senate 15; oh-house 1; oh-court-of-appeals Tenth District Court of Appeals. Negative point 42.05310,-82.59980 (Leamington, Ontario, on the Canadian shore of Lake Erie — outside Ohio and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Ohio Statehouse returns Ohio), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 12 registered (political 4, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.OhioExplorer`.
+- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 8. Debug namespace `window.OhioExplorer`.
 - Scheduled workflows: `update-oh-congress-roster.yml` (Tue 20:53 UTC); `update-oh-legislature-roster.yml` (Thu 20:53 UTC); `oh-validate-sources.yml` (1st of month 23:07 UTC).
 - Source registry: `oh/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

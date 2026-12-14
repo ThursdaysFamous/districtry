@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "oh-senate", "oh-house", "oh-court-of-app
 const EXPECT_DISTRICT = { "county": "Franklin County", "us-house": "15", "oh-senate": "15", "oh-house": "1", "oh-court-of-appeals": "Tenth District Court of Appeals" };
 const NEGATIVE_POINT = "42.05310,-82.59980"; // Leamington, Ontario, on the Canadian shore of Lake Erie — outside Ohio and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Ohio Statehouse returns Ohio), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Ohio";
-const EXPECT_LAYERS = 12;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "OhioExplorer";
@@ -1124,6 +1124,63 @@ try {
       !info.error && !!at.NAME && text.includes(at.NAME) && members.length === 3 && missing.length === 0,
       `file=${at.NAME} members=${members.length} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 10. THE COUNTY COUNCIL DISTRICT LAYER DRAWS CUYAHOGA'S 11 DISTRICTS
+  //     (oh-council-districts.json, since 2026-12-14). The district at the
+  //     point, whose map it is and the member's name are read from the shipped
+  //     files, so the fixture moves with a rebuild. The point is
+  //     build_oh_council_districts.py's own `inside` point. In Summit County,
+  //     whose map is not drawn (two districts over the same ground), and in
+  //     Franklin County, whose commissioners the whole county elects, the
+  //     layer hides and stays on, and Summit's County card says why no
+  //     district member is shown.
+  {
+    const districts = shipped("oh-council-districts.json");
+    const roster = shipped("oh-county-commissioners.json");
+    const point = "41.44173,-81.90711";
+    const unit = propsAt(districts, point)[0] || {};
+    const board = roster[String(unit.geoid)] || {};
+    const own = (board.districtMembers || []).filter((m) => m.seat === unit.label).map((m) => m.name);
+    const others = (board.districtMembers || []).filter((m) => m.seat !== unit.label).map((m) => m.name);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+    const info = await cardText(page, "county-commissioner");
+    const text = info.text || "";
+    check(`the County Council District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+      !info.error && unit.city === "Cuyahoga County" && own.length === 1 &&
+        own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+        text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+        /drawn here to within 4 metres/.test(text),
+      `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+    const county = await cardText(page, "county");
+    check("the County card in Cuyahoga says the County Council District layer names the point's member",
+      !county.error && /County Council District layer draws the council's districts/.test(county.text || ""),
+      `text=${(county.text || "").slice(0, 200)}`);
+    await context.close();
+    for (const [where, point2] of [["in Summit County, whose map is not drawn", "41.12494,-81.53978"],
+                                   ["in Franklin County, whose commissioners the whole county elects", "39.96938,-83.01299"]]) {
+      context = await browser.newContext({ serviceWorkers: "block" });
+      page = await booted(context, `${BASE}#point=${point2}&layers=county-commissioner,county`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      let said = true;
+      if (/Summit/.test(where)) {
+        const c = await cardText(page, "county");
+        said = !c.error && /Not shown: this map does not draw the council's districts/.test(c.text || "");
+      }
+      check(`the County Council District layer hides ${where}`,
+        hidden && stillOn && said && propsAt(districts, point2).length === 0,
+        `hidden=${hidden} layersOn=${stillOn} said=${said}`);
+      await context.close();
+    }
   }
 } finally {
   await browser.close();

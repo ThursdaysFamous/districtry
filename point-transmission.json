@@ -1306,6 +1306,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-commissioner",
         "county-subdivision",
         "fire-station",
         "municipality",
@@ -1411,6 +1412,7 @@
       "atpoint_hooks_fired": 0,
       "layer_ids": [
         "county",
+        "county-commissioner",
         "fire-station",
         "municipality",
         "pa-house",

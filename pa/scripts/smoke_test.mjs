@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "pa-senate", "pa-house", "pa-judicial-dis
 const EXPECT_DISTRICT = { "county": "Dauphin County", "us-house": "10", "pa-senate": "15", "pa-house": "103", "pa-judicial-district": "12th Judicial District", "voting-precinct": "Precinct HARRISBURG WD 04" };
 const NEGATIVE_POINT = "42.62000,-79.85000"; // Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Pennsylvania";
-const EXPECT_LAYERS = 12;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "PennsylvaniaExplorer";
@@ -1184,6 +1184,61 @@ try {
         /22 of Pennsylvania's 67 counties/.test(none.text || "") && /board of elections/.test(none.text || ""),
       (none.text || "").slice(0, 160));
     await context.close();
+  }
+
+  // THE COUNTY COUNCIL DISTRICT LAYER DRAWS ALLEGHENY'S, ERIE'S AND
+  // PHILADELPHIA'S DISTRICTS (pa-council-districts.json, since 2026-12-14).
+  // The district at each point, whose map it is and the member's name are
+  // read from the shipped files, so the fixture moves with a rebuild; the
+  // points are build_pa_council_districts.py's own `inside` points. In Lehigh
+  // County, whose districts are not drawn, and in Delaware County, whose
+  // council the whole county elects, the layer hides and stays on, and
+  // Lehigh's County card still says no district member is shown.
+  {
+    const districts = shipped("pa-council-districts.json");
+    const roster = shipped("pa-county-commissioners.json");
+    for (const point of ["40.50055,-80.23738", "42.07169,-80.14854", "39.95020,-75.14976"]) {
+      const unit = propsAt(districts, point)[0] || {};
+      const members = (roster[String(unit.geoid)] || {}).members || [];
+      const own = members.filter((m) => m.seat === unit.label).map((m) => m.name);
+      const others = members.filter((m) => /^District /.test(m.seat || "") && m.seat !== unit.label)
+        .map((m) => m.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const county = await cardText(page, "county");
+      check(`the County Council District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && own.length === 1 && own.every((n) => text.includes(n)) &&
+          !others.some((n) => text.includes(n)) && text.includes(unit.label) &&
+          !!unit.drawnFrom && text.includes(unit.drawnFrom) && /drawn here to within 4 metres/.test(text) &&
+          /County Council District layer draws the council's districts/.test(county.text || ""),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Lehigh County, whose districts are not drawn", "40.60016,-75.58121"],
+                                  ["in Delaware County, whose council the whole county elects", "39.93399,-75.37796"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      let said = true;
+      if (/Lehigh/.test(where)) {
+        const c = await cardText(page, "county");
+        said = !c.error && /does not draw the council's districts yet/.test(c.text || "");
+      }
+      check(`the County Council District layer hides ${where}`,
+        hidden && stillOn && said && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn} said=${said}`);
+      await context.close();
+    }
   }
 } finally {
   await browser.close();
