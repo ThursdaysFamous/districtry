@@ -301,16 +301,16 @@
     },
     "MANTENO FIRE  ST1": {
       "comptrollerCode": "046/090/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
-          "name": "Richard Petersen",
-          "role": "Chief"
+          "name": "Richard Peterson",
+          "role": "Fire Chief"
         },
         {
           "email": "lherz@mantenofire.com",
           "name": "Linda Herz",
-          "role": "Administrator"
+          "role": "Fin. Officer/Treas."
         }
       ],
       "kind": "fire",
@@ -323,16 +323,16 @@
     },
     "MANTENO FIRE  ST2": {
       "comptrollerCode": "046/090/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
-          "name": "Richard Petersen",
-          "role": "Chief"
+          "name": "Richard Peterson",
+          "role": "Fire Chief"
         },
         {
           "email": "lherz@mantenofire.com",
           "name": "Linda Herz",
-          "role": "Administrator"
+          "role": "Fin. Officer/Treas."
         }
       ],
       "kind": "fire",
@@ -515,7 +515,7 @@
       "office": {}
     }
   },
-  "generated": "2026-12-06T02:51:39Z",
+  "generated": "2026-12-13T09:20:38Z",
   "mailGivenForTwo": {
     "46b876bf8dafe6a7": [
       "2448ff72c1d1403d"
