@@ -1,5 +1,5 @@
 {
- "about": "Texas county commissioners read ONCE, by a person's browser (Adam's own Chrome, through Claude in Chrome), from each county's own website, for counties this project's weekly reader does not read. Adam allowed these one-off reads on 2026-11-25: a public page his browser opens normally, stopping at anything that needs a click, a captcha or a sign-in, and reading once a site whose robots.txt asks automated readers to stay out. None of the six showed a check page in his browser on 2026-11-25. The weekly job never fetches these counties; tx/scripts/build_tx_county_commissioners.py ships each entry as it stands here, dated readOn, and the card says the names were read once and are not re-read weekly. `printed` is the text the page printed for each seat. To refresh a county, read its page again the same way and change its entry and readOn.",
+ "about": "Texas county commissioners read ONCE, by a person's browser (Adam's own Chrome, through Claude in Chrome), from each county's own website, for counties this project's weekly reader does not read. Adam allowed these one-off reads on 2026-11-25: a public page his browser opens normally, stopping at anything that needs a click, a captcha or a sign-in, and reading once a site whose robots.txt asks automated readers to stay out. None of the six showed a check page in his browser on 2026-11-25, nor did Jack and Delta, read the same way on 2026-12-13. The weekly job never fetches these counties; tx/scripts/build_tx_county_commissioners.py ships each entry as it stands here, dated readOn, and the card says the names were read once and are not re-read weekly. `printed` is the text the page printed for each seat. To refresh a county, read its page again the same way and change its entry and readOn.",
  "counties": [
   {
    "geoid": "48029",
@@ -89,6 +89,32 @@
     {"number": 2, "name": "Leslie \"Bubba\" Casterline", "printed": "Precinct 2 Commissioner / Leslie \"Bubba\" Casterline"},
     {"number": 3, "name": "Pat Rousseau", "printed": "Precinct 3 Commissioner / Pat Rousseau"},
     {"number": 4, "name": "Bob Dupnik", "printed": "Precinct 4 Commissioner / Bob Dupnik"}
+   ]
+  },
+  {
+   "geoid": "48237",
+   "county": "Jack County",
+   "url": "https://www.jackcounty.texas.gov/county-commissioners",
+   "readOn": "2026-12-13",
+   "whyNotWeekly": "www.jackcounty.texas.gov answers this project's reader with Cloudflare's managed challenge (\"Just a moment...\", HTTP 403, measured 2026-12-13), and the county's old jackcounty.org fails this client's TLS check.",
+   "seats": [
+    {"number": 1, "name": "Gary Oliver", "printed": "Hon. Gary Oliver Precinct 1 Commissioner since 2018"},
+    {"number": 2, "name": "Ronald Fitzgerald", "printed": "Hon. Ronald Fitzgerald Precinct 2 Commissioner since 2026"},
+    {"number": 3, "name": "Henry D. Birdwell, Jr.", "printed": "Hon. Henry D. Birdwell, Jr. Precinct 3 Commissioner since 2016"},
+    {"number": 4, "name": "Terry Ward", "printed": "Hon.Terry Ward Precinct 4 Commissioner since 2014"}
+   ]
+  },
+  {
+   "geoid": "48119",
+   "county": "Delta County",
+   "url": "https://www.deltacountytx.com/commissioners",
+   "readOn": "2026-12-13",
+   "whyNotWeekly": "www.deltacountytx.com answers this project's reader with Cloudflare's managed challenge (\"Just a moment...\", HTTP 403, measured 2026-12-13), and the county's old www.co.delta.tx.us fails this client's TLS check.",
+   "seats": [
+    {"number": 1, "name": "Mike Gibson", "printed": "Mike Gibson Precinct 1 Commissioner"},
+    {"number": 2, "name": "Seth Cox", "printed": "Seth Cox Precinct 2 Commissioner"},
+    {"number": 3, "name": "Josh Hoskison", "printed": "Josh Hoskison Precinct 3 Commissioner"},
+    {"number": 4, "name": "Mark Brantley", "printed": "Mark Brantley Precinct 4 Commissioner"}
    ]
   }
  ]

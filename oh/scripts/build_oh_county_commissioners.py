@@ -16,9 +16,12 @@ ballot on 3 November 2026 and its winner takes office on 1 January 2027, and
 the card says one name may change then. Cuyahoga and Summit are governed under
 charters by an elected county executive and a county council: Cuyahoga's 11
 members are each elected from a district, Summit's 8 from districts and 3 by
-the whole county. This app draws neither council's districts, so a card there
-names the executive and any at-large members and links the council's own page
-for the rest.
+the whole county. Since 2026-12-13 a card there names every member, each
+district member beside the district the council's own page prints for them
+(the build proves each label sits beside its member's name, as the
+Pennsylvania build does). This app does not draw either council's districts
+yet, so the card says it cannot tell which district member represents the
+point and links the council's own page.
 
 WHERE THE NAMES COME FROM. Each county's own website. No state office lists
 Ohio's county commissioners: the Secretary of State lists county boards of
@@ -54,9 +57,13 @@ access control that is never worked around. A refusal never unpublishes what
 was read while the page was serving (Adam, 2026-09-19), so that read is kept
 as a dated excerpt (`readBy: reader`) and proved the same way.
 
-THREE COUNTIES NAME NOBODY, each for the reason in its `unnamed` sentence,
-which the card prints: Ashland (its certificate had expired), Holmes (a
-captcha) and Lawrence (no county website names them).
+ONE COUNTY NAMES NOBODY, for the reason in its `unnamed` sentence, which the
+card prints: Lawrence (no county website names them). Ashland (its
+certificate had expired on 2026-11-27) and Holmes (its commissioners' own
+site answered with a captcha) are read since 2026-12-13: Ashland's site moved
+to www.ashlandcountyoh.us, and Holmes's names are read on the county's own
+site, www.co.holmes.oh.us, whose commissioners page lists them and serves
+this project's reader with no check.
 
 WHAT IS NOT CARRIED. Contacts, roles and terms: the card names the members
 and links the county's page. The county's other elected officers (auditor,
@@ -92,11 +99,15 @@ COUNTIES = os.path.join(INSTANCE, "data", "app", "state-counties.json")
 OUT = os.path.join(INSTANCE, "data", "app", "oh-county-commissioners.json")
 HEADERS = dict(sc.UA_HEADERS_ROSTER_BOT)
 CHARTER = {"Cuyahoga", "Summit"}
-MIN_NAMED = 83  # measured 2026-11-27: 83 boards named, 3 counties unnamed, 2 charter counties
+MIN_NAMED = 85  # measured 2026-12-13: 85 boards named, 1 county unnamed, 2 charter counties
 JS_QUOTES_RE = re.compile(r"[`'\"]")
 ALT_RE = re.compile(r"""(?is)\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 SEAT_KEYS = {"page", "names", "as", "bundle", "excerpt", "readBy", "why", "unnamed", "charter"}
-CHARTER_KEYS = {"body", "executive", "executivePage", "councilPage", "districtSeats", "atLarge"}
+CHARTER_KEYS = {"body", "executive", "executivePage", "councilPage", "districtSeats", "atLarge",
+                "districtMembers"}
+# how near its "District N" label a district member's name must be printed,
+# in characters of the normalised text before and after the name
+LABEL_BEFORE, LABEL_AFTER = 30, 60
 
 
 class Spec(object):
@@ -137,6 +148,11 @@ def check_seats(seats, geoids):
             ch = rec.get("charter") or {}
             if set(ch) != CHARTER_KEYS or not ch["executive"] or not isinstance(ch["atLarge"], list):
                 fail("%s is a charter county and its record is not one" % name)
+            want = ["District %d" % n for n in range(1, ch["districtSeats"] + 1)]
+            dm = ch["districtMembers"]
+            if sorted(dm, key=district_number) != want or len(set(dm.values())) != len(dm):
+                fail("%s names its district members for %s, not one each for %s"
+                     % (name, sorted(dm), want))
             continue
         if rec.get("charter"):
             fail("%s is not a charter county" % name)
@@ -156,6 +172,19 @@ def check_seats(seats, geoids):
                                        and rec.get("why")):
             fail("%s is proved against an excerpt and says neither who read it "
                  "(hand or reader) nor why" % name)
+
+
+def district_number(label):
+    return int(label.split()[-1])
+
+
+def label_beside(name, label, text):
+    """True when the seat label sits beside the name in the normalised text."""
+    needle, lab = cc.norm(name).strip(), cc.norm(label)
+    for m in re.finditer(re.escape(needle), text):
+        if lab in text[max(0, m.start() - LABEL_BEFORE):m.end() + LABEL_AFTER]:
+            return True
+    return False
 
 
 def proof_of(rec, name):
@@ -213,8 +242,9 @@ def prove(seats, offline):
         if offline:
             continue
         ch = seats["counties"][county]["charter"]
+        council = ch["atLarge"] + list(ch["districtMembers"].values())
         for page, names in ((ch["executivePage"], [ch["executive"]]),
-                            (ch["councilPage"], ch["atLarge"])):
+                            (ch["councilPage"], council)):
             if not names:
                 continue
             try:
@@ -224,6 +254,10 @@ def prove(seats, offline):
                 continue
             text = cc.norm(text_of(body))
             missing += ["%s: %s" % (county, n) for n in names if not cc.on_page(n, text)]
+            if page == ch["councilPage"]:
+                missing += ["%s: %s beside %s" % (county, n, label)
+                            for label, n in sorted(ch["districtMembers"].items())
+                            if not label_beside(n, label, text)]
             time.sleep(cc.PACE_SECONDS)
     if missing or unread:
         fail("%d name(s) are not on the page their county cites: %s. %d page(s) "
@@ -240,7 +274,10 @@ def build(seats, geoids):
             ch = rec["charter"]
             entry.update(kind="charter", body=ch["body"], executive=ch["executive"],
                          executiveUrl=ch["executivePage"], councilUrl=ch["councilPage"],
-                         districtSeats=ch["districtSeats"], atLarge=list(ch["atLarge"]))
+                         districtSeats=ch["districtSeats"], atLarge=list(ch["atLarge"]),
+                         districtMembers=[{"seat": label, "name": ch["districtMembers"][label]}
+                                          for label in sorted(ch["districtMembers"],
+                                                              key=district_number)])
         elif rec.get("unnamed"):
             entry.update(kind="commissioners", members=[], unnamed=rec["unnamed"])
             if rec.get("page"):

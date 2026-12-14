@@ -86,8 +86,8 @@ were read once by hand in Adam's Chrome and are proved against the dated excerpt
 `pa/data/source/commissioners/`; their cards say so. Huntingdon and Mifflin send their certificate
 without its intermediate, read with the pinned `godaddy-tls-dv-r1v1` in `scripts/aia_bundle.py`, and
 Lehigh with `godaddy-g2`. Franklin's commissioners page names nobody, so its names are proved on the
-county's own release of its 2027 budget. Columbia and Jefferson name commissioners only by surname,
-so their cards name nobody and say why. The seven home rule counties (Allegheny, Delaware, Erie,
+county's own release of its 2027 budget. Jefferson names commissioners only by surname, so its card
+names nobody and says why; Columbia's page prints full names since its re-read of 2026-12-13. The seven home rule counties (Allegheny, Delaware, Erie,
 Lehigh, Luzerne, Northampton, Philadelphia) are governed by councils: the card names the elected
 executive (Philadelphia's mayor) and every council member, with each member's seat where the council
 prints one for everyone, and says no council's districts are drawn. Northampton's council is

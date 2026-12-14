@@ -1,5 +1,5 @@
 {
- "read": "2026-11-28",
+ "read": "2026-12-13",
  "counties": {
   "Adams": {
    "page": "https://www.adamscountypa.gov/departments/commissioners/meetcommissionersstaff",
@@ -188,7 +188,11 @@
   },
   "Columbia": {
    "page": "https://columbiapa.org/commissioners/index.php",
-   "unnamed": "The county's website names its commissioners only by their surnames, and this app does not complete a name it was not given."
+   "names": [
+    "Dean A. Brewer",
+    "Randy Karschner",
+    "David M. Kovach"
+   ]
   },
   "Crawford": {
    "page": "https://crawfordcountypa.net/government/elected-officials/",

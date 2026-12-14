@@ -7,7 +7,7 @@
    "Jim Martin",
    "Mark Clowney"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.adamscountypa.gov/departments/commissioners/meetcommissionersstaff"
  },
  "42003": {
@@ -81,7 +81,7 @@
     "seat": "District 13"
    }
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 15
  },
  "42005": {
@@ -92,7 +92,7 @@
    "Anthony Shea",
    "Pat Fabian"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.co.armstrong.pa.us/index.php/county-government-m/commissioners-m"
  },
  "42007": {
@@ -103,7 +103,7 @@
    "Jack Manning",
    "Tony Amadio"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.beavercountypa.gov/departments/board-of-commissioners"
  },
  "42009": {
@@ -114,7 +114,7 @@
    "J.R. Winck",
    "Deb Baughman"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.bedfordcountypa.org/government/commissioners/index.php"
  },
  "42011": {
@@ -125,7 +125,7 @@
    "Michael S. Rivera",
    "Dante Santoni, Jr."
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.berkspa.gov/departments/commissioners"
  },
  "42013": {
@@ -136,7 +136,7 @@
    "Amy E. Webster",
    "Laura O. Burke"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.blaircountypa.gov/departments/commissioners"
  },
  "42015": {
@@ -147,7 +147,7 @@
    "Doug McLinko",
    "Zachary Gates"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.bradfordcountypa.gov/directory.aspx"
  },
  "42017": {
@@ -158,7 +158,7 @@
    "Robert J. Harvie Jr.",
    "Gene DiGirolamo"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.buckscounty.gov/190/Commissioners"
  },
  "42019": {
@@ -169,7 +169,7 @@
    "Kimberly D. Geyer",
    "Kevin E. Boozel"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.butlercountypa.gov/470/Board-of-Commissioners"
  },
  "42021": {
@@ -180,7 +180,7 @@
    "Keith Rager",
    "Thomas C. Chernisky"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.cambriacountypa.gov/commissioners-office/"
  },
  "42023": {
@@ -191,7 +191,7 @@
    "James D. Moate",
    "Joshua D. Zucal"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.cameroncountypa.com/government/commissioners/index.php"
  },
  "42025": {
@@ -202,7 +202,7 @@
    "Rocky Ahner",
    "Mike Sofranko"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.carboncountypa.gov/government/boards_authorities___commissions_/board_of_commissioners.php"
  },
  "42027": {
@@ -213,7 +213,7 @@
    "Amber Concepcion",
    "Steven G. Dershem"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.centrecountypa.gov/163/Board-of-Commissioners"
  },
  "42029": {
@@ -224,7 +224,7 @@
    "Marian D. Moskowitz",
    "Eric M. Roe"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.chesco.org/203/Commissioners"
  },
  "42031": {
@@ -235,7 +235,7 @@
    "Ted Tharan",
    "Braxton White"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.co.clarion.pa.us/government/elected_officials/commissioners/index.php"
  },
  "42033": {
@@ -246,7 +246,7 @@
    "John Sobel",
    "Dave Glass"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://clearfieldcountypa.gov/162/Commissioners"
  },
  "42035": {
@@ -257,17 +257,20 @@
    "Jeff Snyder",
    "Angela Harding"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "readByHand": true,
   "sourceUrl": "https://www.clintoncountypa.gov/government/commissioners"
  },
  "42037": {
   "county": "Columbia County",
   "kind": "commissioners",
-  "members": [],
-  "read": "2026-11-28",
-  "sourceUrl": "https://columbiapa.org/commissioners/index.php",
-  "unnamed": "The county's website names its commissioners only by their surnames, and this app does not complete a name it was not given."
+  "members": [
+   "Dean A. Brewer",
+   "Randy Karschner",
+   "David M. Kovach"
+  ],
+  "read": "2026-12-13",
+  "sourceUrl": "https://columbiapa.org/commissioners/index.php"
  },
  "42039": {
   "county": "Crawford County",
@@ -277,7 +280,7 @@
    "Eric Henry",
    "Christopher R. Seeley"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://crawfordcountypa.net/government/elected-officials/"
  },
  "42041": {
@@ -288,7 +291,7 @@
    "Jean Foschi",
    "Gary Eichelberger"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.cumberlandcountypa.gov/1938/Meet-the-Commissioners"
  },
  "42043": {
@@ -299,7 +302,7 @@
    "Mike Pries",
    "George P. Hartwick, III"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.dauphincounty.gov/government/publicly-elected-officials/commissioners"
  },
  "42045": {
@@ -325,7 +328,7 @@
     "name": "Joanne Phillips"
    }
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 5
  },
  "42047": {
@@ -336,7 +339,7 @@
    "Matthew Quesenberry",
    "Gregory Gebauer"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://countyofelkpa.gov/elk-county-offices/board-of-commissioners/"
  },
  "42049": {
@@ -378,7 +381,7 @@
     "seat": "District 7"
    }
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 7
  },
  "42051": {
@@ -389,7 +392,7 @@
    "Vince Vicites",
    "Harry Dutch Kaufman"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.fayettecountypa.org/562/County-Commissioners"
  },
  "42053": {
@@ -400,7 +403,7 @@
    "Robert J. Snyder, Jr.",
    "Patrick F. Kline"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.co.forest.pa.us/government/county_commissioners.php"
  },
  "42055": {
@@ -411,7 +414,7 @@
    "John Flannery",
    "Bob Ziobrowski"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.franklincountypa.gov/franklin-county-commissioners-release-proposed-2027-budget-without-tax-increase/"
  },
  "42057": {
@@ -422,7 +425,7 @@
    "Steven L. Wible",
    "Hervey P. Hann"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.co.fulton.pa.us/commissioners.php"
  },
  "42059": {
@@ -433,7 +436,7 @@
    "Betsy McClure",
    "Blair Zimmerman"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://greenecountypa.gov/commissioners"
  },
  "42061": {
@@ -444,7 +447,7 @@
    "Jeff Thomas",
    "Patrick Reeder"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.huntingdoncountypa.gov/departments/commissioners"
  },
  "42063": {
@@ -455,14 +458,14 @@
    "Bonni S. Dunlap",
    "Sherene Hess"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.indianacountypa.gov/departments/commissioners/"
  },
  "42065": {
   "county": "Jefferson County",
   "kind": "commissioners",
   "members": [],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.jeffersoncountypa.gov/departments/commissioners/",
   "unnamed": "The county's website names its commissioners only by their surnames, and this app does not complete a name it was not given."
  },
@@ -474,7 +477,7 @@
    "Todd A. Graybill",
    "Mark R. Partner"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.juniatacountypa.gov/246/Commissioners"
  },
  "42069": {
@@ -485,7 +488,7 @@
    "Thom Welby",
    "Chris Chermak"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.lackawannacounty.org/government/elected_officials/board_of_commissioners/index.php"
  },
  "42071": {
@@ -496,7 +499,7 @@
    "Joshua G. Parsons",
    "Alice Yoder"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://co.lancaster.pa.us/131"
  },
  "42073": {
@@ -507,7 +510,7 @@
    "Chris Sainato",
    "Dan Kennedy"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://lawrencecountypa.gov/departments/commissioners"
  },
  "42075": {
@@ -518,7 +521,7 @@
    "Michael J. Kuhn",
    "Jo Ellen Litz"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.lebanoncountypa.gov/departments/commissioners"
  },
  "42077": {
@@ -559,7 +562,7 @@
     "name": "April Riddick"
    }
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 9
  },
  "42079": {
@@ -603,7 +606,7 @@
     "name": "Steve Coslett"
    }
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 11
  },
  "42081": {
@@ -614,7 +617,7 @@
    "Marc C. Sortman",
    "Mark Mussina"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://lycomingcountypa.gov/government/commissioners/index.php"
  },
  "42083": {
@@ -625,7 +628,7 @@
    "Carol Duffy",
    "Mary Wilder"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.mckeancountypa.gov/government/commissioners/index.php"
  },
  "42085": {
@@ -636,7 +639,7 @@
    "Bill Finley",
    "Timothy McGonigle"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.mercercountypa.gov/Commissioners/default.htm"
  },
  "42087": {
@@ -647,7 +650,7 @@
    "Noah Wise",
    "Robert Postal"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.mifflincountypa.gov/commissioners"
  },
  "42089": {
@@ -658,7 +661,7 @@
    "David C. Parker",
    "Sharon S. Laverdure"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.monroecountypa.gov/departments/commissioners"
  },
  "42091": {
@@ -669,7 +672,7 @@
    "Neil K. Makhija",
    "Thomas DiBello"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.montgomerycountypa.gov/"
  },
  "42093": {
@@ -680,7 +683,7 @@
    "Scott E. Lynn",
    "Trevor S. Finn"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://montourcounty.gov/departments/commissioners"
  },
  "42095": {
@@ -694,7 +697,7 @@
   "kind": "charter",
   "members": [],
   "mixed": true,
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 9,
   "withheld": "The council's page lists nine members and also asks for applicants to fill a vacancy in District 3, so its list is changing and its members are not named here until the seat is filled."
  },
@@ -706,7 +709,7 @@
    "Joseph M. Klebon",
    "Meghan K. Beck"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://northumberlandcountypa.gov/commissioners/"
  },
  "42099": {
@@ -717,7 +720,7 @@
    "Brenda L. Watson",
    "Bill Lyons"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://perryco.org/departments/commisioners/"
  },
  "42101": {
@@ -800,7 +803,7 @@
    }
   ],
   "note": "Philadelphia County and the City of Philadelphia are one government, so the city's mayor and City Council govern the county too.",
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "seats": 17
  },
  "42103": {
@@ -811,7 +814,7 @@
    "Ronald R. Schmalzle",
    "Christa L. Caceres"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.pikepa.org/government/commissioners_office/index.php"
  },
  "42105": {
@@ -822,7 +825,7 @@
    "Paul Heimel",
    "Robert Rossman"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://pottercountypa.gov/government/commissioners.php"
  },
  "42107": {
@@ -833,7 +836,7 @@
    "Barron L Hetherington",
    "Gary J. Hess"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "readByHand": true,
   "sourceUrl": "https://schuylkillcountypa.gov/government/commissioners/index.php"
  },
@@ -845,7 +848,7 @@
    "Chuck Steininger",
    "Adam Ewig"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "http://www.snydercounty.org/departments/commissioners/"
  },
  "42111": {
@@ -856,7 +859,7 @@
    "Irvin H. Kimmel Jr",
    "Pamela A. Tokar-Ickes"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "readByHand": true,
   "sourceUrl": "https://www.co.somerset.pa.us/department.asp?deptnum=46"
  },
@@ -868,7 +871,7 @@
    "Darlene Fenton",
    "Scott Myers, Jr."
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.sullivancountypa.gov/commissioners"
  },
  "42115": {
@@ -879,7 +882,7 @@
    "David Darrow",
    "Robert G. McNamara"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.susqco.com/departments/county-commissioners"
  },
  "42117": {
@@ -890,7 +893,7 @@
    "Marc Rice",
    "Shane Nickerson"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.tiogacountypa.us/departments/commissioners"
  },
  "42119": {
@@ -901,7 +904,7 @@
    "Jeff Reber",
    "Stacy Richards"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://unioncountypa.org/commissioners/"
  },
  "42121": {
@@ -912,7 +915,7 @@
    "Ken Bryan",
    "Tim Heffernan"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.venangocountypa.gov/elected_officials/county_commissioners.php"
  },
  "42123": {
@@ -923,7 +926,7 @@
    "Tricia Durbin",
    "Daniel Glotz"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://warrencountypa.gov/1188/Commissioners"
  },
  "42125": {
@@ -934,7 +937,7 @@
    "Electra S. Janis",
    "Larry Maggi"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.washingtoncopa.gov/board-of-commissioners"
  },
  "42127": {
@@ -945,7 +948,7 @@
    "Jocelyn Cramer",
    "James Shook"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://waynecountypa.gov/539/County-Commissioners"
  },
  "42129": {
@@ -956,7 +959,7 @@
    "Douglas W. Chew",
    "Ted Kopas"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "readByHand": true,
   "sourceUrl": "https://www.westmorelandcountypa.gov/"
  },
@@ -968,7 +971,7 @@
    "Thomas S. Henry",
    "Ernest A. King, Jr."
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://wyomingcountypa.gov/commissioners/staff/"
  },
  "42133": {
@@ -979,7 +982,7 @@
    "Scott Burford",
    "Doug Hoke"
   ],
-  "read": "2026-11-28",
+  "read": "2026-12-13",
   "sourceUrl": "https://www.yorkcountypa.gov/323/Meet-the-Commissioners"
  }
 }

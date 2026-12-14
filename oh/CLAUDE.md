@@ -111,11 +111,13 @@ this project's reader with HTTP 403 and Pike's page fills itself in through a We
 so those four were read once by hand in Adam's Chrome and are proved against the dated excerpts in
 `oh/data/source/commissioners/`; their cards say they were read by hand. Adams was read by this project's reader earlier on
 2026-11-27, and later that day its robots.txt answered with a managed challenge, so its names are
-proved against an excerpt of that read and nothing more is fetched from it. Ashland (an expired
-certificate), Holmes (a captcha) and Lawrence (no county website names them) name nobody, each
-card saying why. Cuyahoga and Summit are governed by charters: their cards name the county
-executive and Summit's three at-large council members and link each council, whose districts are
-not drawn. `build_county_pages.py` reads the file for the status report but writes no Ohio
+proved against an excerpt of that read and nothing more is fetched from it. Lawrence (no county
+website names them) names nobody, and its card says why; Ashland (its site moved to
+ashlandcountyoh.us) and Holmes (read on the county's own co.holmes.oh.us, not the commissioners'
+captcha-fronted site) are named since 2026-12-13. Cuyahoga and Summit are governed by charters:
+their cards name the county executive and, since 2026-12-13, every council member, each district
+member beside the district the council's page prints (proved beside it on every build), and link
+each council, whose districts are not drawn. `build_county_pages.py` reads the file for the status report but writes no Ohio
 county pages yet: Ohio sits in its `HELD_INSTANCES`, and the pages are their own change, the order
 Texas followed. The county's other elected officers and every city and village
 official are not named (gaps `oh-county-officials`, `oh-municipal-officeholders`).

@@ -1,5 +1,5 @@
 {
- "read": "2026-11-27",
+ "read": "2026-12-13",
  "counties": {
   "Adams": {
    "page": "https://adamscountyoh.gov/commissioners/",
@@ -131,10 +131,7 @@
     "Tim Ley",
     "Larry Schmidt",
     "Jeff Price"
-   ],
-   "as": {
-    "Jeff Price": "Jeff Price-"
-   }
+   ]
   },
   "Darke": {
    "page": "https://www.mydarkecounty.com/countyoffices",
@@ -690,12 +687,20 @@
    ]
   },
   "Ashland": {
-   "page": "https://www.ashlandcounty.org/",
-   "unnamed": "Ashland County's website could not be read on 27 November 2026: its security certificate had expired, and this project's reader does not open a site whose certificate fails."
+   "page": "https://www.ashlandcountyoh.us/about-ashland-county/commissioners",
+   "names": [
+    "Denny Bittle",
+    "James Justice",
+    "Michael Welch"
+   ]
   },
   "Holmes": {
-   "page": "https://www.holmescountycommissioners.com/",
-   "unnamed": "Holmes County's commissioners' website answers this project with a captcha, and this project does not solve captchas."
+   "page": "https://www.co.holmes.oh.us/commissioners-overview",
+   "names": [
+    "Joe D. Miller",
+    "Rob Ault",
+    "Eric Strouse"
+   ]
   },
   "Lawrence": {
    "page": null,
@@ -706,9 +711,22 @@
     "body": "Cuyahoga County Council",
     "executive": "Chris Ronayne",
     "executivePage": "https://www.cuyahogacounty.gov/executive",
-    "councilPage": "https://www.cuyahogacounty.gov/council",
+    "councilPage": "https://www.cuyahogacounty.gov/council/about-us",
     "districtSeats": 11,
-    "atLarge": []
+    "atLarge": [],
+    "districtMembers": {
+     "District 1": "Patrick Kelly",
+     "District 2": "Dale Miller",
+     "District 3": "Martin J. Sweeney",
+     "District 4": "Mark Casselberry",
+     "District 5": "Michael Gallagher",
+     "District 6": "Robert E. Schleper, Jr.",
+     "District 7": "Yvonne M. Conwell",
+     "District 8": "Pernel Jones Jr.",
+     "District 9": "Meredith M. Turner",
+     "District 10": "Michael J. Houser, Sr.",
+     "District 11": "Sunny M. Simon"
+    }
    }
   },
   "Summit": {
@@ -722,7 +740,17 @@
      "John Donofrio",
      "Erin Dickinson",
      "Elizabeth Walters"
-    ]
+    ],
+    "districtMembers": {
+     "District 1": "Rita Darrow",
+     "District 2": "John N. Schmidt",
+     "District 3": "David Licate",
+     "District 4": "Jeff Wilhite",
+     "District 5": "Brandon Ford",
+     "District 6": "Christine Higham",
+     "District 7": "Bethany McKenney",
+     "District 8": "Joseph Kacyon"
+    }
    }
   }
  }

@@ -67,9 +67,10 @@ excerpt in pa/data/source/commissioners/, the build proves those names against
 the excerpt and does not fetch the page, and the card says the page was read by
 hand on that date. Never a weekly source.
 
-TWO COUNTIES NAME NOBODY: Columbia's and Jefferson's websites name their
-commissioners only by surname, and this app does not complete a name it was not
-given. Their cards say so; both are on the letters list.
+ONE COUNTY NAMES NOBODY: Jefferson's website names its commissioners only by
+surname, and this app does not complete a name it was not given. Its card says
+so; it is on the letters list. Columbia's page gave surnames only on 2026-11-28
+and prints each commissioner's full name since (read 2026-12-13).
 
 WHAT IS NOT CARRIED. Contacts, roles and terms: the card names the members and
 links the county's page. The county's row officers (sheriff, district attorney
@@ -108,7 +109,7 @@ COUNTIES = os.path.join(INSTANCE, "data", "app", "state-counties.json")
 OUT = os.path.join(INSTANCE, "data", "app", "pa-county-commissioners.json")
 HEADERS = dict(sc.UA_HEADERS_ROSTER_BOT)
 CHARTER = {"Allegheny", "Delaware", "Erie", "Lehigh", "Luzerne", "Northampton", "Philadelphia"}
-MIN_NAMED = 58  # measured 2026-11-28: 58 boards named, 2 counties unnamed, 7 charter counties
+MIN_NAMED = 59  # measured 2026-12-13: 59 boards named, 1 county unnamed, 7 charter counties
 ALT_RE = re.compile(r"""(?is)\balt\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 SEAT_KEYS = {"page", "names", "as", "excerpt", "readBy", "why", "unnamed", "charter", "intermediate"}
 CHARTER_KEYS = {"body", "executive", "executiveTitle", "executivePage", "councilPage", "seats",

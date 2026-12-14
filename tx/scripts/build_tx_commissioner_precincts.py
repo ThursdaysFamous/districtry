@@ -477,7 +477,11 @@ UNDRAWN = {
              "organisation",
     "48499": "the only map found was published by an ArcGIS Online account that names no "
              "organisation",
+    "48171": "Gillespie County publishes its precinct map as a PDF only",
 }
+# Named on 2026-12-13, after the 2026-12-08 search: no map search made for them yet.
+for _geoid in ("48075", "48119", "48127", "48237", "48263", "48311", "48333", "48433"):
+    UNDRAWN[_geoid] = "no search for a map of its precincts has been made yet (named 2026-12-13)"
 with open(ROSTER, encoding="utf-8") as _fh:
     for _geoid in json.load(_fh):
         if _geoid not in UNDRAWN and _geoid not in {s.geoid for s in SOURCES}:

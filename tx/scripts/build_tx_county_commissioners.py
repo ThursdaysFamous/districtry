@@ -461,13 +461,15 @@ entries, so that no other county site counts as read by a browser string.
   Johnson   One page per commissioner; "The Honorable <name>", the honorific
             dropped.
 
-READ ONCE, BY A PERSON'S BROWSER (Adam's yes of 2026-11-25). Six counties
+READ ONCE, BY A PERSON'S BROWSER (Adam's yes of 2026-11-25). Eight counties
 this script does not fetch ship from tx/data/source/
-tx-county-commissioners-read-once.json, read on 2026-11-25 in Adam's own
-Chrome as he would read them by hand: Bexar, Brazos, Erath and Aransas, whose
+tx-county-commissioners-read-once.json, read in Adam's own Chrome as he would
+read them by hand: on 2026-11-25 Bexar, Brazos, Erath and Aransas, whose
 sites answer this script with a challenge, a block page or a bot check (below),
 and Montgomery and Bell, whose robots.txt asks every automated reader to stay
-out, which Adam allowed reading once. None showed a check page in that browser.
+out, which Adam allowed reading once; on 2026-12-13 Jack and Delta, whose
+sites answer this script with Cloudflare's managed challenge (below). None
+showed a check page in that browser.
 Each record is the file's entry as it stands, dated `readOn` and marked
 `readOnce`, so the card says the names were read once and are not re-read
 weekly. The weekly job never fetches these hosts and never lists them unread,
@@ -498,11 +500,15 @@ NOT READ BY THIS SCRIPT, AND WHY, among the 21st to 40th largest (measured
             robots.txt. A challenge is an access control and is never worked
             around, with any client.
 
-NOT READ, AND WHY, among the 41st to 60th largest (measured 2026-11-17):
-  Maverick  www.co.maverick.tx.us, where the county's site used to be,
-            answers every path asked with a 19-byte page and HTTP 404, and no
-            other site of the county's was found; maverickcountytx.gov and
-            maverickcounty.texas.gov do not answer.
+NOT READ, AND WHY, among the 41st to 60th largest (measured 2026-11-17 and
+2026-12-13):
+  Maverick  On 2026-11-17 www.co.maverick.tx.us answered every path with a
+            19-byte page and HTTP 404. On 2026-12-13 co.maverick.tx.us serves
+            a new site whose government page names four commissioners, but it
+            names Pablo Garcia as county judge where the Office of Court
+            Administration's directory (tx-county-officials.json) names Ramsey
+            Cantu, and nothing else read says which is current, so the page is
+            not taken as current until the two agree.
 
 NOT READ BY THIS SCRIPT, AND WHY, among the 61st to 80th largest (measured
 2026-11-17; Erath is read once instead, see READ ONCE above):
@@ -516,9 +522,6 @@ NOT READ, AND WHY, among the 81st to 100th largest (measured 2026-11-17):
   Hale      www.halecounty.org publishes `User-agent: *` / `Disallow: /` (210
             bytes), which binds this project; no other site of the county's
             was found. Not fetched.
-  Gillespie gillespiecounty.gov serves this client, but its commissioners'
-            page names nobody; the four names are printed only in a PDF list
-            of elected officials it links, which this builder does not read.
 
 NOT READ, AND WHY, among the 101st to 160th largest (measured 2026-11-17;
 Aransas is read once instead, see READ ONCE above):
@@ -532,8 +535,8 @@ Aransas is read once instead, see READ ONCE above):
             road and bridge page can name a road superintendent, so the county
             is not read until its own site says who holds precinct 1.
   Gonzales  The court page prints precinct 2's name with mismatched quotation
-            marks, which this builder refuses as not shaped like a name rather
-            than correcting.
+            marks ('Robert "Bobby' Tomas', still so on 2026-12-13), which this
+            builder refuses as not shaped like a name rather than correcting.
   Reeves    www.reevescounty.org answers this client with Akamai's "Access
             Denied" (HTTP 403) on the page and on robots.txt, like Brazoria,
             Galveston and Nueces above. Read with the browser identity on
@@ -546,44 +549,52 @@ Aransas is read once instead, see READ ONCE above):
             county saying the seat is empty, so the county is not read.
   Comanche  The court page spells precinct 2's commissioner two ways, "Russell
             Gilette" beside the label and "Russell Gillette" in its contact
-            line, and this builder does not choose between them.
+            line, and this builder does not choose between them. Measured again
+            2026-12-13 at its new address (www.co.comanche.tx.us/201/
+            Commissioners-Court) and in its staff directory: still both.
 
-NOT READ, AND WHY, among the 161st to 220th largest (measured 2026-11-17):
-  Dimmit    dimmitcounty.org serves this client, but two of its four seats are
-            labelled with several precinct numbers ("Commissioner, Precinct
-            3&6" and "Commissioner, Precinct 4, 5, & 7"), and this builder does
-            not decide which number is the commissioner precinct. The county's
-            www.co.dimmit.tx.us does not answer.
+NOT READ, AND WHY, among the 161st to 220th largest (measured 2026-11-17;
+Jack and Delta are read once instead, see READ ONCE above):
   Jack      jackcounty.org fails this client's TLS check, so its robots.txt
             cannot be read, which RFC 9309 treats as disallowing everything;
             www.jackcounty.texas.gov answers with Cloudflare's managed
             challenge ("Just a moment..."), which is never worked around.
-  Childress, Martin
-            www.co.childress.tx.us and www.co.martin.tx.us do not answer, the
-            state's county host (newtools.cira.state.tx.us) answers 403 for
-            both, and no other site of either county's was found.
+  Martin    www.co.martin.tx.us does not answer, the state's county host
+            (newtools.cira.state.tx.us) answers 403, and no other site of the
+            county's was found.
   Delta     www.co.delta.tx.us fails this client's TLS check and the state's
-            county host answers 403. A site at www.deltacountytx.com answers
-            with Cloudflare's managed challenge, which is never worked around,
-            so whether it is the county's could not be read.
-  Mills     millscountytx.gov prints precinct 2's commissioner with the first
-            and last names on separate lines, and this builder reads a name
-            from one line and does not join two.
+            county host answers 403. The county's site, www.deltacountytx.com,
+            answers with Cloudflare's managed challenge, which is never worked
+            around.
 
-NOT READ, AND WHY, among the 221st to 254th largest (measured 2026-11-17):
-  Kent      www.co.kent.tx.us serves this client, but its four precinct pages
-            sit under "Road and Bridge" and name a person without saying that
-            person is the commissioner. As with Calhoun, a page of that kind
-            can name a road superintendent instead, so the county waits until
-            its site says who holds the seat.
-  Stonewall www.co.stonewall.tx.us fails this client's TLS check, so its
-            robots.txt cannot be read, which RFC 9309 treats as disallowing
-            everything; the state's county host answers 403,
-            www.stonewallcounty.texas.gov does not answer, and no other site
-            of the county's was found.
-  McMullen  www.co.mcmullen.tx.us, www.mcmullencounty.texas.gov and
-            www.mcmullencountytx.gov do not answer, the state's county host
-            answers 403, and no other site of the county's was found.
+READ SINCE 2026-12-13. Seven counties left out on 2026-11-17 name all four
+commissioners on their own sites, measured 2026-12-13 with this script's
+client (the Texas Association of Counties' directory, an association's
+publication, used only to find the sites):
+  Childress www.childresstx.us, the county's site (its pages are headed
+            "Childress County Texas" and name its county judge); "Precinct N
+            Commissioner" and the name on the next line. Its robots.txt binds
+            no group to this client.
+  Dimmit    "Commissioner, Precinct N" with the name, after "Honorable", on
+            the line above. Two seats are labelled with more than one number
+            ("Precinct 3&6", "Precinct 4, 5, & 7"); a Texas county has four
+            commissioner precincts (Tex. Const. art. V, sec. 18), so only the
+            first number can be one, and the page's own links to each
+            commissioner's page say "Prct 3" and "Prct 4" for the same two
+            people. The label reads the first number. No robots.txt.
+  Gillespie The court page now names all four: the name above "County
+            Commissioner Precinct N".
+  Kent      One page per commissioner. Each is listed under "Commissioners"
+            in the site's menu ("Commissioners", then "Precinct 1" to
+            "Precinct 4"), which says whose pages they are; the name is on the
+            line after "Precinct N" below the page's "Road and Bridge"
+            heading. No robots.txt.
+  McMullen  mcmullencounty.org, one page per commissioner; the name above
+            "Commissioner Precinct N".
+  Mills     www.co.mills.tx.us, the county's home page; the name above
+            "Commissioner Precinct N" in its list of the court. No robots.txt.
+  Stonewall www.stonewallcounty.org; "Commissioner Precinct N" and the name on
+            the next line. No robots.txt.
 
 A SEAT THE COUNTY LISTS AS VACANT ships as `vacant: true` with no name, and
 the County card reads "Vacant" under it (Adam, 2026-11-16: a seat a government
@@ -1484,6 +1495,32 @@ COUNTIES = [
          mode="name_below", label=r"Commissioner Precinct (?P<n>[1-4])"),
     dict(geoid="48301", county="Loving County", seat_word="Precinct",
          url="https://www.co.loving.tx.us/page/loving.Commissioners",
+         mode="name_below", label=r"Commissioner Precinct (?P<n>[1-4])"),
+    # Seven counties left out on 2026-11-17 whose own sites name all four,
+    # measured 2026-12-13 (READ SINCE 2026-12-13 in the docstring).
+    dict(geoid="48075", county="Childress County", seat_word="Precinct",
+         url="https://www.childresstx.us/pages/commissioners-court",
+         mode="name_below", label=r"Precinct (?P<n>[1-4]) Commissioner"),
+    dict(geoid="48127", county="Dimmit County", seat_word="Precinct",
+         url="https://www.dimmitcounty.org/government/commissioners/index.php",
+         mode="name_above", label=r"Commissioner, Precinct (?P<n>[1-4])(?:\s*[&,].*)?"),
+    dict(geoid="48171", county="Gillespie County", seat_word="Precinct",
+         url="https://www.gillespiecounty.gov/1292/Commissioners-Court",
+         mode="name_above", label=LABEL),
+    dict(geoid="48263", county="Kent County", seat_word="Precinct",
+         url="https://www.co.kent.tx.us/", mode="name_below", label=r"Precinct (?P<n>[1-4])",
+         after="Road and Bridge",
+         pages={n: "https://www.co.kent.tx.us/page/kent.Precinct-%d" % n for n in (1, 2, 3, 4)}),
+    dict(geoid="48311", county="McMullen County", seat_word="Precinct",
+         url="https://mcmullencounty.org/commissioners-court/", mode="name_above",
+         label=r"Commissioner Precinct (?P<n>[1-4])",
+         pages={n: "https://mcmullencounty.org/precinct-%d-commissioner/" % n
+                for n in (1, 2, 3, 4)}),
+    dict(geoid="48333", county="Mills County", seat_word="Precinct",
+         url="https://www.co.mills.tx.us/", mode="name_above",
+         label=r"Commissioner Precinct (?P<n>[1-4])"),
+    dict(geoid="48433", county="Stonewall County", seat_word="Precinct",
+         url="https://www.stonewallcounty.org/page/stonewall.Commissioners",
          mode="name_below", label=r"Commissioner Precinct (?P<n>[1-4])"),
 ] + BROWSER_COUNTIES
 

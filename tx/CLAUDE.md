@@ -98,23 +98,22 @@ directory prints beside each judge are not kept. **NO STATE OFFICE LISTS THE 1,0
 (measured 2026-11-16: the Secretary of State's election results site answers with a managed
 challenge, which is not worked around, and the Texas Association of Counties is an association, not
 a government), so on Adam's choice of 2026-11-17 they are read from each county's own website,
-largest county first. Two hundred and thirty-seven counties are named so far, 99.1% of Texans, and
-two hundred and thirty-one of them are read weekly: seventeen
+largest county first. Two hundred and forty-six counties are named so far, 99.4% of Texans, and
+two hundred and thirty-eight of them are read weekly: seventeen
 of the twenty largest (all but Bexar, which answers with a managed challenge, and Montgomery and Bell,
 whose robots.txt disallows every path), nineteen of the 21st to 40th (all but Brazos, which answers
 with a browser check; Smith since 2026-11-25, when its precinct pages began printing a contact block), nineteen of the 41st to 60th (all but
-Maverick, which has no county website this project can find), nineteen of the 61st to 80th
-(all but Erath, whose site answers this project with Cloudflare's block page), eighteen of the
-81st to 100th (all but Hale, whose robots.txt disallows every path, and Gillespie, which prints its
-commissioners only in a PDF), fifty-four of the 101st to 160th (all but Aransas, whose site
+Maverick, whose new site names a county judge the state's courts directory does not, so it is not
+taken as current), nineteen of the 61st to 80th
+(all but Erath, whose site answers this project with Cloudflare's block page), nineteen of the
+81st to 100th (all but Hale, whose robots.txt disallows every path; Gillespie since 2026-12-13), fifty-four of the 101st to 160th (all but Aransas, whose site
 answers with a bot check, Gaines, whose pages name no commissioner, Calhoun, whose precinct 1 page
 does not say the person is a commissioner, Gonzales, which prints one name with mismatched
 quotation marks, Comanche, which spells one name two ways, and Reeves, which prints its four seats
-three different ways), fifty-four of the 161st to 220th (all but Dimmit, which labels two seats with several
-precinct numbers, Jack and Delta, whose sites fail the TLS check or answer with a challenge,
-Childress and Martin, which have no county website this project can find, and Mills, which prints
-one name across two lines) and thirty-one of the 221st to 254th (all but Kent, whose pages do not
-say the person is a commissioner, and Stonewall and McMullen, whose sites answer nothing). **SEVEN
+three different ways), fifty-seven of the 161st to 220th (all but Jack and Delta, whose sites answer with a challenge and are read
+once instead, and Martin, which has no county website this project can find; Childress, Dimmit and
+Mills since 2026-12-13) and all thirty-four of the 221st to 254th (Kent, Stonewall and McMullen since
+2026-12-13; the builder's docstring says how each is read, Dimmit's first-numbered label among them). **SEVEN
 OF THEM ARE READ WITH A BROWSER IDENTITY**, on Adam's yes of 2026-11-17: Williamson, Hays and McLennan
 answer this project's own client with Cloudflare's block page and Brazoria, Galveston, Johnson and
 Nueces with Akamai's, on both HTTP stacks and at robots.txt alike, and each serves its page and a
@@ -122,21 +121,20 @@ robots.txt permitting it to the fleet's Chrome client with its client hints on t
 stack, measured at the exact page and recorded in `user-agent-measurements.json`. They are read by
 `tx/scripts/tx_commissioners_browser_rung.py`, a file of their own, so that no other county site
 counts as reached by a browser string. Reeves refuses and serves the same way but is not read, for
-its layout rather than its block. **SIX ARE READ ONCE, BY HAND**, on Adam's yes of 2026-11-25:
+its layout rather than its block. **EIGHT ARE READ ONCE, BY HAND**, on Adam's yes of 2026-11-25:
 Bexar, Brazos, Erath and Aransas (a challenge, a browser check, a block page and a bot check for this
 project's reader) and Montgomery and Bell (robots.txt disallows every path, which Adam allowed reading
-once) were read that day in Adam's own Chrome, where none showed a check page, and ship from
+once) were read that day in Adam's own Chrome, and Jack and Delta (Cloudflare's managed challenge for
+this project's reader) on 2026-12-13, where none showed a check page, and ship from
 `tx/data/source/tx-county-commissioners-read-once.json` as that file gives them. The weekly job
 never fetches them; the card and the county page say the names were read once on that date and are
 not re-read every week, so a seat that changes hands on 1 January 2027 shows the old name until
 someone reads the page again the same way and edits the entry. The builder's docstring records each
-page's shape and why each of the other seventeen counties is not named (Jack and Delta answer with a
-challenge or cannot be read, Hale disallows every path in robots.txt, Reeves prints its four seats
-three different ways, Gillespie prints its names only in a PDF,
-Gaines names nobody, Calhoun's precinct 1 page does not say commissioner, Gonzales and Comanche
-print a name the builder will not correct or choose between, Dimmit labels two seats with several
-precinct numbers, Mills prints one name across two lines, Kent's pages do not say commissioner, and the sites of Maverick, Childress, Martin, Stonewall and McMullen
-answer nothing). Walker's robots.txt asks for 300 seconds between requests, as Lubbock's does,
+page's shape and why each of the other eight counties is not named (Hale disallows every path in
+robots.txt, Reeves prints its four seats three different ways, Gaines names nobody, Calhoun's
+precinct 1 page does not say commissioner, Gonzales and Comanche print a name the builder will not
+correct or choose between, Maverick's site names a county judge the state's directory does not, and
+Martin's site answers nothing). Walker's robots.txt asks for 300 seconds between requests, as Lubbock's does,
 so the weekly job's time limit is an hour. Each
 record's date is the day its four names were first read, so a week with no change writes the same
 bytes; a county whose page cannot be read keeps its last record, and the weekly job's last step
@@ -166,7 +164,7 @@ date or overlap; for the rest no map from the county or a council of governments
 2026-12-08 for all 193 then unread). A map's own date and population columns are read as well as the census
 check, because a pre-2021 map can pass it (Hidalgo's did). No other county officer is named yet, and the
 cards say so. Recorded as gap `tx-county-officials`. **Each county whose commissioners are read has a page of its own
-since 2026-11-17** (Adam's "merge" of that day): `tx/county-commissioner/<county>.html`, 237 pages
+since 2026-11-17** (Adam's "merge" of that day): `tx/county-commissioner/<county>.html`, 246 pages
 from `scripts/build_county_pages.py`, naming the county judge as a section above the four
 precincts. A county whose commissioners are not read has no page, because a page naming one member
 of a five-member court answers nobody searching for that court; its County card still names the
