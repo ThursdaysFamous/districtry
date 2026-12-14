@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-pa-shell-v2";
+const CACHE_NAME = "districtry-pa-shell-v3";
 
 const SHELL_URLS = [
   "./",
@@ -52,6 +52,7 @@ const GEOMETRY_URLS = [
   "./data/app/pa-house-districts.json",
   "./data/app/zip-index.json",
   "./data/app/pa-judicial-districts.json",
+  "./data/app/pa-council-districts.json",
   "./data/app/pa-precincts.json",
 ];
 

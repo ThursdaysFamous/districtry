@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">12 layers — 4 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1238,6 +1238,19 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">pa-house-members.json, rebuilt weekly by CI from the General Assembly's own member list and each representative's page at palegis.us: name, party, Capitol office, its mailing address and telephone. The House list prints a contact form for each member rather than an e-mail address, so no House member's card carries one.</td>
                 <td data-label="Where it applies">Pennsylvania — statewide, all 203 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Council District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The council district covering the point in Allegheny, Erie or Philadelphia County, the member its voters elect, and the members the whole county elects.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Council_Districts/FeatureServer/0" target="_blank" rel="noopener">Allegheny County GIS's Allegheny County Council Districts on ArcGIS Online, read 2026-12-14: 13 districts.</a></li>
+                    <li><a href="https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/ElectionGeography_public_38611594b4cf42ab8961883f0b8d1282/FeatureServer/2" target="_blank" rel="noopener">The Erie County election office's Electoral Districts layer (ElectionGeography_public), its 7 County Council records, on ArcGIS Online, read 2026-12-14.</a></li>
+                    <li><a href="https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024/FeatureServer/0" target="_blank" rel="noopener">The City of Philadelphia's Council_Districts_2024 (OpenDataPhilly) on ArcGIS Online, read 2026-12-14: 10 districts.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member for each district, from the roster the County card reads (pa/data/app/pa-county-commissioners.json), each name and its district proved against the council's own page by pa/scripts/build_pa_county_commissioners.py. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% of the even share.</td>
+                <td data-label="Where it applies">Pennsylvania: Allegheny, Erie and Philadelphia counties. Lehigh's districts are not drawn, because its page does not say which commissioner holds which district, nor Northampton's, whose council is not named while its page advertises a vacancy. Every other county elects its members countywide.</td>
               </tr>
             </tbody>
           </table>
@@ -1322,7 +1335,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 67 features, measured 2026-11-10. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">The county's government, written down by hand on 2026-11-28 from each county's own website and proved against it on every build (pa/scripts/build_pa_county_commissioners.py). Sixty counties are governed by three commissioners, all elected together by the whole county every four years in an odd-numbered year (Pennsylvania Constitution, Article IX, section 4); 59 are named, and Jefferson is not, because its website gives only surnames (Columbia's full names since 2026-12-13). Four pages were read by hand in a browser because the sites refuse this project's reader (Westmoreland, Clinton, Schuylkill, Somerset), and the card says so. Seven home rule counties are governed by a council, five of them with an elected executive (Philadelphia's is the mayor): the executive and the council's members are named, except Northampton's council, whose page advertises a vacancy, and no council's districts are drawn. No weekly job re-reads the pages, so the card gives the date. The county's row officers are not named: gap pa-county-officials.</td>
+                <td data-label="Who it names">The county's government, written down by hand on 2026-11-28 from each county's own website and proved against it on every build (pa/scripts/build_pa_county_commissioners.py). Sixty counties are governed by three commissioners, all elected together by the whole county every four years in an odd-numbered year (Pennsylvania Constitution, Article IX, section 4); 59 are named, and Jefferson is not, because its website gives only surnames (Columbia's full names since 2026-12-13). Four pages were read by hand in a browser because the sites refuse this project's reader (Westmoreland, Clinton, Schuylkill, Somerset), and the card says so. Seven home rule counties are governed by a council, five of them with an elected executive (Philadelphia's is the mayor): the executive and the council's members are named, except Northampton's council, whose page advertises a vacancy, and Allegheny's, Erie's and Philadelphia's council districts are drawn by the County Council District layer since 2026-12-14. No weekly job re-reads the pages, so the card gives the date. The county's row officers are not named: gap pa-county-officials.</td>
                 <td data-label="Where it applies">Pennsylvania — statewide, all 67 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1480,7 +1493,7 @@ table.matrix code {
       "@id": "https://districtry.com/pa/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. The county's government, written down by hand on 2026-11-28 from each county's own website and proved against it on every build (pa/scripts/build_pa_county_commissioners.py). Sixty counties are governed by three commissioners, all elected together by the whole county every four years in an odd-numbered year (Pennsylvania Constitution, Article IX, section 4); 59 are named, and Jefferson is not, because its website gives only surnames (Columbia's full names since 2026-12-13). Four pages were read by hand in a browser because the sites refuse this project's reader (Westmoreland, Clinton, Schuylkill, Somerset), and the card says so. Seven home rule counties are governed by a council, five of them with an elected executive (Philadelphia's is the mayor): the executive and the council's members are named, except Northampton's council, whose page advertises a vacancy, and no council's districts are drawn. No weekly job re-reads the pages, so the card gives the date. The county's row officers are not named: gap pa-county-officials.",
+      "description": "Which county contains the point. The county's government, written down by hand on 2026-11-28 from each county's own website and proved against it on every build (pa/scripts/build_pa_county_commissioners.py). Sixty counties are governed by three commissioners, all elected together by the whole county every four years in an odd-numbered year (Pennsylvania Constitution, Article IX, section 4); 59 are named, and Jefferson is not, because its website gives only surnames (Columbia's full names since 2026-12-13). Four pages were read by hand in a browser because the sites refuse this project's reader (Westmoreland, Clinton, Schuylkill, Somerset), and the card says so. Seven home rule counties are governed by a council, five of them with an elected executive (Philadelphia's is the mayor): the executive and the council's members are named, except Northampton's council, whose page advertises a vacancy, and Allegheny's, Erie's and Philadelphia's council districts are drawn by the County Council District layer since 2026-12-14. No weekly job re-reads the pages, so the card gives the date. The county's row officers are not named: gap pa-county-officials.",
       "url": "https://districtry.com/pa/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/pa/sources.html#catalog"
@@ -1539,6 +1552,38 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Pennsylvania — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/pa/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Council District",
+      "description": "The council district covering the point in Allegheny, Erie or Philadelphia County, the member its voters elect, and the members the whole county elects. The member for each district, from the roster the County card reads (pa/data/app/pa-county-commissioners.json), each name and its district proved against the council's own page by pa/scripts/build_pa_county_commissioners.py. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% of the even share.",
+      "url": "https://districtry.com/pa/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/pa/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Allegheny County GIS's Allegheny County Council Districts on ArcGIS Online, read 2026-12-14: 13 districts.",
+          "url": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Council_Districts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The Erie County election office's Electoral Districts layer (ElectionGeography_public), its 7 County Council records, on ArcGIS Online, read 2026-12-14.",
+          "url": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/ElectionGeography_public_38611594b4cf42ab8961883f0b8d1282/FeatureServer/2"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "The City of Philadelphia's Council_Districts_2024 (OpenDataPhilly) on ArcGIS Online, read 2026-12-14: 10 districts.",
+          "url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Pennsylvania: Allegheny, Erie and Philadelphia counties. Lehigh's districts are not drawn, because its page does not say which commissioner holds which district, nor Northampton's, whose council is not named while its page advertises a vacancy. Every other county elects its members countywide"
       }
     },
     {

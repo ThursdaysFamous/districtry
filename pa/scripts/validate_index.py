@@ -95,13 +95,14 @@ MIN_REGISTER_LAYER = 9
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "pa-senate", "pa-judicial-district", "county", "pa-house",
-    "school-district-unified", "zip-code", "voting-precinct", "municipality",
-    "police-station", "fire-station", "post-office",
+    "school-district-unified", "county-commissioner", "zip-code",
+    "voting-precinct", "municipality", "police-station", "fire-station",
+    "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
-    "district-search.json": (270, 270),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Pennsylvania Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
+    "district-search.json": (300, 300),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district and county council district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Pennsylvania Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Pennsylvania outline for the coverage wash (loadMetroOutline), dissolved from the 67-county fabric.
     "state-counties.json": (67, 67),  # The 67 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (17, 17),  # The 17 U.S. House districts, TIGERweb layer 0 (CD120), the 2022 map, the same map as layer 4.
@@ -109,6 +110,7 @@ GEOMETRY_FILES = {
     "pa-house-districts.json": (203, 203),  # The 203 Pennsylvania House districts, TIGERweb layer 2, the 2022 plan.
     "zip-index.json": (1820, 1820),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "pa-judicial-districts.json": (60, 60),  # The 60 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in pa/data/source/courts/pa-courts.txt.
+    "pa-council-districts.json": (30, 30),  # The council districts of Allegheny (13), Erie (7) and Philadelphia (10), pre-built by pa/scripts/build_pa_council_districts.py through scripts/city_ward_maps.py from each county's own map (Philadelphia's, the city's) (Douglas-Peucker at 4 m; each held to the Census outline of its county and the 2020 census), fetched only when a reader switches the layer on.
     "pa-precincts.json": (5939, 5939),  # The precincts of 22 Pennsylvania counties, pre-built by pa/scripts/build_pa_precincts.py through scripts/statewide_precincts.py's CountyLayers from each county's own layer (each precinct cut to its county's Census outline, 29.6 km2 in all, 5.1 km2 of it Berks's; 623 overlaps inside a county resolved and 549 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 5,939 count). 7.7 MB, 1.65 MB gzipped, fetched only when a reader switches the layer on.
 }
 

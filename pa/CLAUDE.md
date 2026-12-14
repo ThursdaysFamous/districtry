@@ -90,7 +90,10 @@ county's own release of its 2027 budget. Jefferson names commissioners only by s
 names nobody and says why; Columbia's page prints full names since its re-read of 2026-12-13. The seven home rule counties (Allegheny, Delaware, Erie,
 Lehigh, Luzerne, Northampton, Philadelphia) are governed by councils: the card names the elected
 executive (Philadelphia's mayor) and every council member, with each member's seat where the council
-prints one for everyone, and says no council's districts are drawn. Northampton's council is
+prints one for everyone, and since 2026-12-14 the County Council District layer (`county-commissioner`,
+`pa/scripts/build_pa_council_districts.py`) draws Allegheny's 13, Erie's 7 and Philadelphia's 10
+council districts from each government's own map; Lehigh's are not drawn, because its page does not
+say which commissioner holds which district. Northampton's council is
 withheld while its page advertises a District 3 vacancy (`WATCH.md`). `build_county_pages.py` reads
 the file for the status report and writes no Pennsylvania county pages yet (`HELD_INSTANCES`). Row
 officers are still not named (gap `pa-county-officials`).
@@ -177,7 +180,7 @@ every other instance via `scripts/compose_app.py`.
 - Metro: Pennsylvania (`pennsylvania`) — https://districtry.com/pa/
 - Geocoders: address Photon (Pennsylvania-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Pennsylvania-bounded, serial >=1s queue)
 - Ground truth: 40.26450,-76.88330 (Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County) → county Dauphin County; us-house 10; pa-senate 15; pa-house 103; pa-judicial-district 12th Judicial District; voting-precinct Precinct HARRISBURG WD 04. Negative point 42.62000,-79.85000 (Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.).
-- Layers: 12 registered (political 4, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.PennsylvaniaExplorer`.
+- Layers: 13 registered (political 5, safety 2, schools 1, geography 5); `registerLayer(` floor 9. Debug namespace `window.PennsylvaniaExplorer`.
 - Scheduled workflows: `update-pa-municipal-officials.yml` (Thu 20:07 UTC); `update-pa-congress-roster.yml` (Mon 20:07 UTC); `update-pa-legislature-roster.yml` (Tue 20:07 UTC); `pa-validate-sources.yml` (1st of month 21:57 UTC).
 - Source registry: `pa/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->

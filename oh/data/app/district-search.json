@@ -27,6 +27,14 @@
     "state house district",
     "ohio house district"
    ]
+  },
+  "county-commissioner": {
+   "name": "County Council District",
+   "label": "County Council District",
+   "phrases": [
+    "county council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -176,6 +184,17 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.05813,39.76095]},"properties":{"layer":"oh-house","id":"96","name":"State House District 96","bbox":[-81.31912,39.53989,-80.59466,40.5994]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.85308,39.95927]},"properties":{"layer":"oh-house","id":"97","name":"State House District 97","bbox":[-82.23397,39.75557,-81.49097,40.22247]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.96493,40.41351]},"properties":{"layer":"oh-house","id":"98","name":"State House District 98","bbox":[-82.51906,40.15098,-81.61631,40.66841]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.80447,42.07543]},"properties":{"layer":"oh-house","id":"99","name":"State House District 99","bbox":[-81.39152,41.34735,-80.51922,42.32713]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.80447,42.07543]},"properties":{"layer":"oh-house","id":"99","name":"State House District 99","bbox":[-81.39152,41.34735,-80.51922,42.32713]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.92368,41.44464]},"properties":{"layer":"county-commissioner","id":"39035-1","name":"Cuyahoga County District 1","bbox":[-81.97047,41.37828,-81.81593,41.50514]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.5728,41.54322]},"properties":{"layer":"county-commissioner","id":"39035-10","name":"Cuyahoga County District 10","bbox":[-81.65433,41.48298,-81.51654,41.59943]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.50142,41.54348]},"properties":{"layer":"county-commissioner","id":"39035-11","name":"Cuyahoga County District 11","bbox":[-81.55381,41.44967,-81.44726,41.63169]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.81314,41.41793]},"properties":{"layer":"county-commissioner","id":"39035-2","name":"Cuyahoga County District 2","bbox":[-81.88781,41.38685,-81.76869,41.4965]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.73833,41.45213]},"properties":{"layer":"county-commissioner","id":"39035-3","name":"Cuyahoga County District 3","bbox":[-81.7904,41.41841,-81.69586,41.50365]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.71876,41.38485]},"properties":{"layer":"county-commissioner","id":"39035-4","name":"Cuyahoga County District 4","bbox":[-81.8557,41.35063,-81.68458,41.41943]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.83983,41.31309]},"properties":{"layer":"county-commissioner","id":"39035-5","name":"Cuyahoga County District 5","bbox":[-81.97113,41.27504,-81.70447,41.40496]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.64323,41.32584]},"properties":{"layer":"county-commissioner","id":"39035-6","name":"Cuyahoga County District 6","bbox":[-81.7048,41.27703,-81.37472,41.56994]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.61864,41.51527]},"properties":{"layer":"county-commissioner","id":"39035-7","name":"Cuyahoga County District 7","bbox":[-81.71903,41.41892,-81.58858,41.54905]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.60022,41.42668]},"properties":{"layer":"county-commissioner","id":"39035-8","name":"Cuyahoga County District 8","bbox":[-81.69334,41.38458,-81.52711,41.50451]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-81.46439,41.4781]},"properties":{"layer":"county-commissioner","id":"39035-9","name":"Cuyahoga County District 9","bbox":[-81.60975,41.37163,-81.43814,41.50122]}}
  ]
 }
