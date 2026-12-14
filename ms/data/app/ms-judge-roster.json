@@ -221,6 +221,14 @@
     "5": {
      "members": [
       {
+       "name": "C. Louis Clifford IV",
+       "note": "Appointed by the Governor from 18 November 2026, after Chancellor Dewayne Thomas died on 16 September 2026. The appointment runs to 3 January 2028, when the person elected at a special election on 2 November 2027 takes office.",
+       "source": {
+        "label": "Governor's announcement",
+        "url": "https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-clifford-iv-chancellor-for-the-5th-chancery-court-district/"
+       }
+      },
+      {
        "name": "Tametrice E. Hodges",
        "phone": "(601)968-6545"
       },
@@ -231,13 +239,6 @@
       {
        "name": "Tiffany Grove",
        "phone": "(601)968-6547"
-      }
-     ],
-     "notes": [
-      {
-       "text": "Chancellor Dewayne Thomas died on 16 September 2026. The court expects the Governor to fill the seat by appointment until a special election, expected on 2 November 2027; the Governor's office had announced no appointment by 15 October 2026.",
-       "label": "Mississippi Judiciary news",
-       "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"
       }
      ]
     },
@@ -288,19 +289,20 @@
     "9": {
      "members": [
       {
+       "name": "Penny B. Lawson",
+       "note": "Appointed by the Governor from 16 November 2026, after Chancellor Vicki R. Barnes died on 27 September 2026.",
+       "source": {
+        "label": "Governor's announcement",
+        "url": "https://governorreeves.ms.gov/governor-reeves-appoints-penny-b-lawson-chancellor-for-the-9th-chancery-court-district-place-2/"
+       }
+      },
+      {
        "name": "Bennie L. Richard",
        "phone": "(662)334-2685"
       },
       {
        "name": "Debra M. Giles",
        "phone": "(662)887-7070"
-      }
-     ],
-     "notes": [
-      {
-       "text": "Chancellor Vicki R. Barnes died on 27 September 2026. The Governor's office had announced no appointment to the seat by 15 October 2026.",
-       "label": "Mississippi Judiciary news",
-       "url": "https://courts.ms.gov/news/view_news_page.php?article=3166"
       }
      ]
     },
@@ -575,6 +577,15 @@
      "5": {
       "members": [
        {
+        "name": "C. Louis Clifford IV",
+        "seat": "District 5-1",
+        "note": "Appointed by the Governor from 18 November 2026 to the seat left by the death of Chancellor J. Dewayne Thomas, whom the certified result of 3 November 2026 names as the only candidate for District 5-1. The appointment runs to 3 January 2028, when the person elected at a special election on 2 November 2027 takes office.",
+        "source": {
+         "label": "Governor's announcement",
+         "url": "https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-clifford-iv-chancellor-for-the-5th-chancery-court-district/"
+        }
+       },
+       {
         "name": "Crystal Wise Martin",
         "seat": "District 5-2",
         "source": {
@@ -597,14 +608,6 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "District 5-1",
-        "text": "The certified result of 3 November 2026 names J. Dewayne Thomas, the only candidate on the ballot for District 5-1. The Judiciary reported that Chancellor Dewayne Thomas died on 16 September 2026, and that it expects the Governor to fill the seat by appointment until a special election, expected on 2 November 2027.",
-        "label": "Mississippi Judiciary news",
-        "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"
        }
       ]
      },

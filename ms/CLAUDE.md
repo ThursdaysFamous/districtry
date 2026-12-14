@@ -272,8 +272,9 @@ Supreme Court's and the Court of Appeals' pages of their judges are HTML; the ch
 judges are two PDF lists, dated 1 August 2025 and 4 February 2026 when they were read on
 2026-10-15. Five changes since those dates, each from the court's own news or the Governor's own
 announcement, are applied on top (`CHANGES`): two chancellors replaced; two chancellors who died, in
-the 5th and 9th Chancery Districts, whose cards say so and that no appointment had been announced
-when the news was read; and a circuit judge who joined the Supreme Court and was replaced. Every entry fails the build once the list catches up with
+the 5th and 9th Chancery Districts, each replaced by the Governor's appointee (announced on 16 and 13
+November 2026 and read here on 2026-12-14; until then the cards said no appointment had been
+announced); and a circuit judge who joined the Supreme Court and was replaced. Every entry fails the build once the list catches up with
 it, and a person then re-reads the list and deletes the entry. **THE PDF LISTS ALSO PRINT THE JUDGES'
 STAFF, SOME WITH STREET ADDRESSES**: the parse reads each judge's name and, since 2026-10-17 on
 Adam's ruling that a number an official government source prints beside an official is published,
@@ -290,8 +291,8 @@ and vote total then found in the text of the Secretary's Statewide Recapitulatio
 carries it as `elected2027` beside each `until-2027` list, every name with the certification as its
 source and no telephone; `--check` holds the block to the table, and drops it once the list is
 `from-2027`. Seven seats went to the runoff of 1 December 2026 and say so; Chancery District 5-1 names
-nobody, because the certification names its only candidate and the Judiciary had reported that
-chancellor's death before the election. `ms/WATCH.md` carries what is still owed.
+the Governor's appointee, from the Governor's announcement, because the certification names its only
+candidate and that chancellor died before the election. `ms/WATCH.md` carries what is still owed.
 
 **THE ZIP LAYER HIDES OUTSIDE MISSISSIPPI.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP (the Alabama negative point gives 36925,
