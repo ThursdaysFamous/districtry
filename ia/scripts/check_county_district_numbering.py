@@ -398,6 +398,30 @@ PRECINCT_COUNTIES = {
             "Wall Lake Pct 9":                       "3",
         },
     },
+    # FRANKLIN (2026-12-14): the layer's Franklin districts are the county's
+    # own 2022 plan, built from these same precincts
+    # (build_county_supplied_supervisor_districts.py), so this check is the
+    # numbering half only. The 2024 general voted District 3 in exactly the
+    # four precincts named for it here.
+    "Franklin": {
+        "source": "https://electionresults.iowa.gov/IA/Franklin/126117/374876/reports/detailxml.zip",
+        "districts": 3,
+        "by_elimination": "3",
+        "precincts": {
+            "Geneva/Ingham/East Mott":               "1",
+            "Grant/Osceola":                         "1",
+            "Hamilton/Reeve":                        "1",
+            "Hampton 2":                             "1",
+            "Marion":                                "1",
+            "Hampton 1":                             "2",
+            "Hampton 3":                             "2",
+            "Hampton 4":                             "2",
+            "Oakland/Morgan/Lee":                    "3",
+            "Richland/Ross/West Fork":               "3",
+            "West Mott":                             "3",
+            "Wisner/Scott":                          "3",
+        },
+    },
     "Taylor": {
         "source": "https://electionresults.iowa.gov/IA/Taylor/126169/374410/reports/detailxml.zip",
         "districts": 3,

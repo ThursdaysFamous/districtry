@@ -245,6 +245,31 @@
   },
   "readOn": "2026-10-26"
  },
+ "069": {
+  "boardPhone": "(641) 456-5624",
+  "county": "Franklin",
+  "countyNumbers": {
+   "1": "1",
+   "2": "2",
+   "3": "3"
+  },
+  "districts": {
+   "1": {
+    "name": "Gary McVicker",
+    "party": "Republican"
+   },
+   "2": {
+    "name": "Dick Lukensmeyer",
+    "party": "Republican"
+   },
+   "3": {
+    "name": "Chris Vanness",
+    "party": "Republican"
+   }
+  },
+  "readOn": "2026-12-14",
+  "sourceUrl": "https://www.franklincountyia.gov/government/board_of_supervisors/index.php"
+ },
  "075": {
   "boardPhone": "(319) 824-5813",
   "county": "Grundy",

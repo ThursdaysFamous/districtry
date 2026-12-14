@@ -109,8 +109,8 @@ LSA_LAST_EDIT_MS = 1706643533798  # gate: refuse silently if this ever moves wit
 KNOWN_TRANSITIONING = {"Black Hawk", "Story", "Johnson"}
 # Counties whose LSA rows are replaced by lines the county itself supplied --
 # see COUNTY_SUPPLIED below. Jones has no LSA row to drop; Tama's and Wright's three are the
-# pre-2024 plan.
-COUNTY_SUPPLIED_REPLACES = {"Jones", "Tama", "Wright"}
+# pre-2024 plan; Franklin's three are its 2012 plan.
+COUNTY_SUPPLIED_REPLACES = {"Jones", "Tama", "Wright", "Franklin"}
 EXPECTED_MISSING = set()
 EXPECT_TOTAL_COUNTIES = 99
 KNOWN_PLANTYPES = {"PLAN 1", "PLAN 2", "PLAN 3"}
@@ -212,6 +212,14 @@ STORY = {
 #     general election returns (electionresults.iowa.gov, Wright, election
 #     122421, read 2026-10-26) each of the five "County Board of Supervisors
 #     District N" contests was voted in all ten of the county's precincts.
+#   * FRANKLIN's LSA rows draw the county's 2012 plan; its map page has
+#     shown the plan "Effective February 22, 2022" since that date. Auditor
+#     Katy A. Flint pointed this project to that page on 2026-12-14. The
+#     certified 2 June 2026 primary lists the precincts voting in each
+#     district's contest, those precincts compose the districts whole, and
+#     their block populations equal the 2022 map's legend to the person.
+#     Districts 1 and 2 were each voted only in their own precincts, so
+#     Franklin is PLAN 3, as the LSA layer records.
 #
 # The populations below are re-checked against the committed derivation, so a
 # re-derivation that moved a single block stops this build.
@@ -247,6 +255,18 @@ COUNTY_SUPPLIED = [
             "Wright County's five supervisor districts, from the county "
             "Auditor's own district map and descriptions sent on 26 October "
             "2026."),
+    },
+    {
+        "county": "Franklin",
+        "fips": "069",
+        "path": os.path.join(REPO_ROOT, "data", "source",
+                             "franklin-supervisor-districts.geojson"),
+        "populations": {"1": 3346, "2": 3325, "3": 3348},
+        "note": (
+            "Franklin County's three supervisor districts as adopted on 22 "
+            "February 2022, built from the precincts that voted in each "
+            "district's contest in the certified 2 June 2026 primary; their "
+            "populations equal the county's own map."),
     },
 ]
 
@@ -442,7 +462,7 @@ def story_features():
 
 
 def county_supplied_features():
-    """Jones's, Tama's and Wright's districts, from their committed derivations."""
+    """Jones's, Tama's, Wright's and Franklin's districts, from their committed derivations."""
     out = []
     for rec in COUNTY_SUPPLIED:
         try:

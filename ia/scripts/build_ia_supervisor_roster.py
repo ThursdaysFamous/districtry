@@ -174,6 +174,17 @@ MIN_DISTRICTS = 16
 # are a second witness to the county page's own numbering, since a supervisor
 # must live in the district they hold and run for.
 NUMBERING_CHECKED = {
+    "Franklin": {
+        "map": {"1": "1", "2": "2", "3": "3"},
+        "checked": "2026-12-14",
+        "witness": "this layer draws Franklin's 2022 plan from the precincts "
+                   "that voted in each district's contest (the certified 2 "
+                   "June 2026 primary for Districts 1 and 2, the 5 November "
+                   "2024 general for District 3), so each district's precincts "
+                   "lie wholly inside the same-numbered district; the county's "
+                   "board page names a district beside each supervisor and "
+                   "Richard Lukensmeyer ran in District 2's 2026 primary",
+    },
     "Howard": {
         "map": {"1": "1", "2": "2", "3": "3"},
         "checked": "2026-10-01",
