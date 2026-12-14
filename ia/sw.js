@@ -76,7 +76,6 @@ const GEOMETRY_URLS = [
   "./data/app/black-hawk-county-outline.json",
   "./data/app/dickinson-county-outline.json",
   "./data/app/bremer-county-outline.json",
-  "./data/app/franklin-county-outline.json",
   "./data/app/linn-county-outline.json",
   "./data/app/tribal-areas.json",
   "./data/app/zip-index.json",

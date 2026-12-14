@@ -23,13 +23,6 @@
    "name": "Dickinson County",
    "slug": "dickinson"
   },
-  "franklin": {
-   "fips": "069",
-   "lat": 42.7365451,
-   "lng": -93.2714152,
-   "name": "Franklin County",
-   "slug": "franklin"
-  },
   "johnson": {
    "fips": "103",
    "lat": 41.670668,
