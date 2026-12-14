@@ -84,12 +84,12 @@
     },
     "ny:community-district": {
       "dataset": "5crt-au7u",
-      "query": "https://data.cityofnewyork.us/api/v3/views/5crt-au7u/query.geojson",
-      "route": 1,
-      "fetched": "2026-12-06",
+      "query": "https://data.cityofnewyork.us/resource/5crt-au7u.geojson?$limit=50000",
+      "route": 0,
+      "fetched": "2026-12-14",
       "features": 71,
-      "data_sha256": "3ca595f40faecc970a7e475fcaab35a7a9f9b6e336e993d570e6322ba3903584",
-      "archive_sha256": "92f5f9bccd800d0eafb0a9a2e0ec28e57e90a444f6729eaf60f09dba49edc339"
+      "data_sha256": "636a84da4504cf9cc1278d491aba215141bc16afc22babece46da9743b2c8619",
+      "archive_sha256": "0de0fc82178e7b433d6eefc190fdfa976c683b1a1079c0a1d80d13c975d2bc77"
     },
     "ny:council": {
       "dataset": "872g-cjhh",
@@ -102,12 +102,12 @@
     },
     "ny:es-zone": {
       "dataset": "cmjf-yawu",
-      "query": "https://data.cityofnewyork.us/api/v3/views/cmjf-yawu/query.geojson",
-      "route": 1,
-      "fetched": "2026-12-06",
+      "query": "https://data.cityofnewyork.us/resource/cmjf-yawu.geojson?$limit=50000",
+      "route": 0,
+      "fetched": "2026-12-14",
       "features": 770,
-      "data_sha256": "7554910d1ee81527fb1ffe10960e416f51c0de6a6fd49148c5e8d6fd97b6759f",
-      "archive_sha256": "f161e19413f63cf595434fde18918c73316c481dd6e4141cdf2fa344bb9b7653",
+      "data_sha256": "c51c7f2e187e0c9597a87af712ada018a4b7be118c62f686e7c56cdecc53d48c",
+      "archive_sha256": "0f4cb9ce618f61c778940688de7d75b4bfa8d3632a6384e2453ae6b8d38a273a",
       "undrawable": [
         {
           "dbn": "30Q111",
