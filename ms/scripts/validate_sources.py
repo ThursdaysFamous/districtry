@@ -520,10 +520,11 @@ COURT_NEWS_REVIEWED = 3171
 # The Governor fills a judge's vacancy by appointment and announces it in the
 # newsroom, four or five releases a page. Every headline dated from January
 # 2024 to GOVERNOR_NEWS_REVIEWED was read (26 pages, 2026-10-15; page 1 again
-# 2026-10-16), and two are sources in CHANGES.
+# 2026-10-16; pages 1 to 3 on 2026-12-14, back to 2026-10-16), and four are
+# sources in CHANGES.
 GOVERNOR_NEWS = "https://governorreeves.ms.gov/newsroom/"
 GOVERNOR_NEWS_PAGE = "https://governorreeves.ms.gov/newsroom/paged-2/%d/"
-GOVERNOR_NEWS_REVIEWED = "2026-10-15"
+GOVERNOR_NEWS_REVIEWED = "2026-12-08"
 GOVERNOR_NEWS_PAGES = 6
 JUDGE_WORD = re.compile(r"\b(judges?|chancellors?|justices?|chancery|circuit|court)\b", re.I)
 COURT_CHANGE = re.compile(r"\b(died|dies|death|passed away|retire[sd]?|retiring|resign\w*"

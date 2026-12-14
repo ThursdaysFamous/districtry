@@ -56,7 +56,7 @@ administrator share one, and it is carried on no judge, the rule this project
 keeps for a number shared by officials; a number a judge shares only with the
 judge's own staff is that judge's chambers line and is carried. Measured on
 2026-10-17: 35 of the 52 chancellors and 55 of the 59 circuit judges the lists
-print have a number of their own, and once CHANGES is applied 32 of 50 and 54
+print have a number of their own, and once CHANGES is applied 32 of 52 and 54
 of 59 carry one (each court's phone_floor holds about two thirds of that). A
 number ships exactly as printed, "(601)359-0000" with no space.
 
@@ -64,8 +64,10 @@ THE LISTS ARE OLDER THAN THE BENCH, SO FIVE CHANGES ARE APPLIED ON TOP, each fro
 the court's own news or the Governor's own announcement, in CHANGES below. The
 chancery list was last updated fourteen months before this was written, and in
 that time one chancellor retired and was replaced (3rd), another retired and was
-replaced (10th), two died (5th and 9th), and a circuit judge (21st) joined the
-Supreme Court and was replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
+replaced (10th), two died and were replaced (5th and 9th: until 2026-12-14 this
+file carried the two deaths and no successor, because the Governor's
+announcements of 13 and 16 November 2026 had not been read), and a circuit
+judge (21st) joined the Supreme Court and was replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
 EVERY RUN, and FAILS once the list has caught up: when the list's own date
 reaches the change, when the list no longer prints the person who left, or when
 it already prints the person who arrived. A failing entry is a list that has
@@ -90,7 +92,8 @@ The terms that begin on 1 January 2027 were filled at the election of 3 November
 certified the results on 30 November 2026 in two scanned documents, one per court
 (ELECTED_2027 below, read by eye on 2026-12-04; neither has a text layer). While a
 court's list is still `until-2027` the roster carries those results as
-`elected2027`, seat by seat with the certification as each name's source, and the
+`elected2027`, seat by seat with the certification as each name's source (one seat
+names the Governor's appointee, from the Governor's announcement), and the
 app reads that block from 1 January 2027 instead of naming nobody. It carries no
 telephone: the certification prints none. Once the list is `from-2027` the block
 is no longer written and --check says the table can be deleted.
@@ -162,7 +165,7 @@ COURTS = {
                  "file": "chanjud.pdf", "word": "Chancery",
                  "maps": {"until-2027": "ms-chancery-court-districts.json",
                           "from-2027": "ms-chancery-court-districts-2027.json"},
-                 # 52 on the list of 1 August 2025, 50 once two deaths are applied.
+                 # 52 on the list of 1 August 2025, and 52 once CHANGES is applied.
                  "floor": 46,
                  # Judges carrying a number of their own: 32 on 2026-10-17
                  # (see the module docstring), floored at about two thirds.
@@ -182,10 +185,12 @@ APPELLATE_MAPS = {"supreme": "ms-supreme-court-districts.json",
 # The changes since the lists were printed, each from the court's own news or the
 # Governor's own announcement, read 2026-10-15. `out` and `in` are names exactly
 # as the list prints them (after tidy_name) and as the announcement names the new
-# judge; `effective` is the day the change took effect. The Governor's newsroom
-# had announced no appointment to either chancellor's seat left by a death when
-# these were written, and ms/scripts/validate_sources.py reads both newsrooms
-# monthly for headlines after that day.
+# judge; `effective` is the day the change took effect. The Governor announced
+# the appointments to the two chancellors' seats left by a death on 13 and 16
+# November 2026, read here on 2026-12-14, and ms/scripts/validate_sources.py
+# reads both newsrooms monthly for headlines after that day.
+GOV_CLIFFORD = ("https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-"
+                "clifford-iv-chancellor-for-the-5th-chancery-court-district/")
 CHANGES = (
     {"court": "chancery", "district": 3, "out": "Percy L. Lynchard Jr.",
      "in": "Sabrina D. Howell", "effective": "2026-07-01",
@@ -200,20 +205,21 @@ CHANGES = (
      "source": {"label": "Governor's announcement",
                 "url": "https://governorreeves.ms.gov/governor-reeves-appoints-renee-"
                        "mcbride-porter-chancellor-for-the-10th-chancery-court-district/"}},
-    {"court": "chancery", "district": 5, "out": "Dewayne Thomas", "in": None,
-     "effective": "2026-09-16",
-     "note": "Chancellor Dewayne Thomas died on 16 September 2026. The court "
-             "expects the Governor to fill the seat by appointment until a special "
-             "election, expected on 2 November 2027; the Governor's office had "
-             "announced no appointment by 15 October 2026.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"}},
-    {"court": "chancery", "district": 9, "out": "Vicki R. Barnes", "in": None,
-     "effective": "2026-09-27",
-     "note": "Chancellor Vicki R. Barnes died on 27 September 2026. The Governor's "
-             "office had announced no appointment to the seat by 15 October 2026.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3166"}},
+    {"court": "chancery", "district": 5, "out": "Dewayne Thomas",
+     "in": "C. Louis Clifford IV", "effective": "2026-11-18",
+     "note": "Appointed by the Governor from 18 November 2026, after Chancellor "
+             "Dewayne Thomas died on 16 September 2026. The appointment runs to 3 "
+             "January 2028, when the person elected at a special election on 2 "
+             "November 2027 takes office.",
+     "source": {"label": "Governor's announcement", "url": GOV_CLIFFORD}},
+    {"court": "chancery", "district": 9, "out": "Vicki R. Barnes",
+     "in": "Penny B. Lawson", "effective": "2026-11-16",
+     "note": "Appointed by the Governor from 16 November 2026, after Chancellor "
+             "Vicki R. Barnes died on 27 September 2026.",
+     "source": {"label": "Governor's announcement",
+                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-penny-"
+                       "b-lawson-chancellor-for-the-9th-chancery-court-district-"
+                       "place-2/"}},
     {"court": "circuit", "district": 21, "out": "Celeste Embrey Wilson",
      "in": "Craig Treadway", "effective": "2026-09-01",
      "note": "Appointed by the Governor from 1 September 2026, after Judge "
@@ -232,8 +238,12 @@ CHANGES = (
 # as the certification names it, who). `who` is the person the certification
 # gives a majority; or the two candidates with the most votes where nobody had
 # one, which the runoff of 1 December 2026 decides (the Secretary had published
-# no runoff result by 2026-12-04); or a note where the certified name cannot be
-# printed as a judge. Names are as the certification prints them.
+# no runoff result by 2026-12-04; on 2026-12-14 the Secretary's runoff page
+# linked county reports for 25 counties, not yet Forrest, Perry or Tippah, and
+# no statewide or certified result); or a note where the certified name cannot
+# be printed as a judge; or, with a "name", the person another government
+# source names to the seat, with that source and a note saying how. Names are
+# as the certification prints them.
 SOS_CERTIFIED = "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/"
 ELECTED_2027 = {
     "chancery": {
@@ -250,19 +260,20 @@ ELECTED_2027 = {
             (4, "Place 1", "E. Vincent Davis"), (4, "Place 2", "Wayne Smith"),
             (4, "Place 3", "Debbra K. Halford"),
             # The certification gives District 5-1 to its only candidate, J.
-            # Dewayne Thomas. CHANGES above records, from the Judiciary's news,
-            # that Chancellor Dewayne Thomas of this district died seven weeks
-            # before the election, so the seat names nobody and says both.
+            # Dewayne Thomas, who died seven weeks before the election. The
+            # Governor's announcement of 16 November 2026 appoints C. Louis
+            # Clifford IV to "a vacancy created on September 16, 2026, due to
+            # the death of the Honorable J. Dewayne Thomas", to 3 January 2028.
+            # It does not print "5-1": the seat is the certification's.
             (5, "District 5-1", {
-                "title": "District 5-1",
-                "text": "The certified result of 3 November 2026 names J. Dewayne "
-                        "Thomas, the only candidate on the ballot for District 5-1. "
-                        "The Judiciary reported that Chancellor Dewayne Thomas died "
-                        "on 16 September 2026, and that it expects the Governor to "
-                        "fill the seat by appointment until a special election, "
-                        "expected on 2 November 2027.",
-                "label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"}),
+                "name": "C. Louis Clifford IV",
+                "note": "Appointed by the Governor from 18 November 2026 to the "
+                        "seat left by the death of Chancellor J. Dewayne Thomas, "
+                        "whom the certified result of 3 November 2026 names as the "
+                        "only candidate for District 5-1. The appointment runs to 3 "
+                        "January 2028, when the person elected at a special election "
+                        "on 2 November 2027 takes office.",
+                "label": "Governor's announcement", "url": GOV_CLIFFORD}),
             (5, "District 5-2", "Crystal Wise Martin"),
             (5, "District 5-3", "Tametrice E. Hodges"),
             (5, "District 5-4", "Tiffany Grove"),
@@ -711,15 +722,20 @@ def elected_block(court, units, elected=None):
             fail("ELECTED_2027 %s: district %d %s is not on the 2027 map, or is "
                  "listed twice" % (court, d, seat))
         seats.add((d, seat))
-        if isinstance(who, dict):
+        if isinstance(who, dict) and "name" not in who:
             districts[d]["notes"].append(dict(who))
             continue
-        for n in [who] if isinstance(who, str) else who:
+        named = who["name"] if isinstance(who, dict) else who
+        for n in [named] if isinstance(named, str) else named:
             if not NAME_RE.match(n) or NOT_A_NAME.search(n) or people.get(n, d) != d:
                 fail("ELECTED_2027 %s district %d %s: %r is not a name, or is in "
                      "another district too" % (court, d, seat, n))
             people[n] = d
-        if isinstance(who, str):
+        if isinstance(who, dict):
+            districts[d]["members"].append({
+                "name": named, "seat": seat, "note": who["note"],
+                "source": {"label": who["label"], "url": who["url"]}})
+        elif isinstance(who, str):
             districts[d]["members"].append({"name": who, "seat": seat, "source": source})
         else:
             districts[d]["notes"].append({
@@ -1074,7 +1090,9 @@ def selftest():
     # runoff, one note. Invented names.
     cert = {"url": "https://example.test/cert.pdf", "certified": "2026-11-30", "seats": (
         (1, "Place 1", "Elected Person"), (1, "Place 2", ("First Runner", "Second Runner")),
-        (2, "Place 1", {"title": "t", "text": "x", "label": "l", "url": "https://example.test/n"}))}
+        (2, "Place 1", {"title": "t", "text": "x", "label": "l", "url": "https://example.test/n"}),
+        (2, "Place 2", {"name": "Appointed Person", "note": "how", "label": "l",
+                        "url": "https://example.test/a"}))}
     elect = {"chancery": cert, "circuit": cert}
     block = elected_block("chancery", {1, 2}, elect)
     assert block["districts"]["1"]["members"] == [
@@ -1083,12 +1101,17 @@ def selftest():
     note = block["districts"]["1"]["notes"][0]
     assert note["title"] == "Runoff" and "Place 2 was not decided" in note["text"] \
         and "between First Runner and Second Runner" in note["text"], note
-    assert block["districts"]["2"] == {"notes": [cert["seats"][2][2]]}, block
+    assert block["districts"]["2"] == {"members": [
+        {"name": "Appointed Person", "seat": "Place 2", "note": "how",
+         "source": {"label": "l", "url": "https://example.test/a"}}],
+        "notes": [cert["seats"][2][2]]}, block
     for label, seats in (
             ("a district the 2027 map does not carry", cert["seats"] + ((3, "Place 1", "A B"),)),
             ("a seat listed twice", cert["seats"] + ((1, "Place 1", "A B"),)),
-            ("an address where a name belongs", cert["seats"] + ((2, "Place 2", "P.O. Box 1"),)),
-            ("one person in two districts", cert["seats"] + ((2, "Place 2", "Elected Person"),)),
+            ("an address where a name belongs", cert["seats"] + ((2, "Place 3", "P.O. Box 1"),)),
+            ("one person in two districts", cert["seats"] + ((2, "Place 3", "Elected Person"),)),
+            ("an appointee in two districts", cert["seats"] + (
+                (1, "Place 3", dict(cert["seats"][3][2])),)),
             ("a 2027 district naming nobody", cert["seats"][:2])):
         expect_fail("ELECTED_2027 with %s" % label, elected_block, "chancery", {1, 2},
                     {"chancery": dict(cert, seats=seats)})
