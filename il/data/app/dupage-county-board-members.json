@@ -14,10 +14,10 @@
         "url": "https://www.dupagecounty.gov/government/county_board/childress.php"
       },
       {
-        "name": "Sam Tornatore",
-        "phone": "630-539-7100",
-        "email": "sam.tornatore@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/tornatore.php"
+        "name": "Melissa Villanueva",
+        "phone": "630-407-6066",
+        "email": "melissa.villanueva@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/villanueva.php"
       }
     ],
     "sourceUrl": "https://www.dupagecounty.gov/government/county_board/county_board_members/"
@@ -25,21 +25,21 @@
   "2": {
     "members": [
       {
-        "name": "Paula Deacon Garcia",
-        "phone": "630-921-9874",
-        "email": "paula.deacongarcia@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/garcia.php"
+        "name": "Christopher Espinoza",
+        "phone": "630-407-6068",
+        "email": "christopher.espinoza@dupagecounty.gov"
       },
       {
         "name": "Andrew Honig",
         "phone": "630-407-6032",
-        "email": "andrew.honig@dupagecounty.gov"
+        "email": "andrew.honig@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/honig.php"
       },
       {
-        "name": "Yeena Yoo",
-        "phone": "630-407-6053",
-        "email": "Yeena.Yoo@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/yoo.php"
+        "name": "Mary Rada Walters",
+        "phone": "630-407-6061",
+        "email": "mary.radawalters@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/walters.php"
       }
     ],
     "sourceUrl": "https://www.dupagecounty.gov/government/county_board/county_board_members/"
@@ -53,16 +53,15 @@
         "url": "https://www.dupagecounty.gov/government/county_board/evans.php"
       },
       {
-        "name": "Kari Galassi",
-        "phone": "630-407-6055",
-        "email": "kari.galassi@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/galassi.php"
+        "name": "Marcus King",
+        "phone": "630-407-6062",
+        "email": "marcus.king@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/king.php"
       },
       {
-        "name": "Brian Krajewski",
-        "phone": "630-697-5420",
-        "email": "brian.krajewski@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/krajewski.php"
+        "name": "Ericka Polanco-Webb",
+        "phone": "630-407-6063",
+        "email": "ericka.polancowebb@dupagecounty.gov"
       }
     ],
     "sourceUrl": "https://www.dupagecounty.gov/government/county_board/county_board_members/"
@@ -70,16 +69,16 @@
   "4": {
     "members": [
       {
-        "name": "Grant Eckhoff",
-        "phone": "630-407-6023",
-        "email": "grant.eckhoff@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/eckhoff.php"
-      },
-      {
         "name": "Lynn LaPlante",
         "phone": "630-407-6046",
         "email": "lynn.laplante@dupagecounty.gov",
         "url": "https://www.dupagecounty.gov/government/county_board/laplante.php"
+      },
+      {
+        "name": "Paula McGowen",
+        "phone": "630-407-6065",
+        "email": "paula.mcgowen@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/mcgowen.php"
       },
       {
         "name": "Mary FitzGerald Ozog",
@@ -93,12 +92,6 @@
   "5": {
     "members": [
       {
-        "name": "Sadia Covert",
-        "phone": "630-407-6023",
-        "email": "sadia.covert@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/covert.php"
-      },
-      {
         "name": "Dawn DeSart",
         "phone": "312-804-8688",
         "email": "dawn.desart@dupagecounty.gov",
@@ -108,12 +101,24 @@
         "name": "Saba Haider",
         "phone": "630-407-6031",
         "email": "saba.haider@dupagecounty.gov"
+      },
+      {
+        "name": "Ian Holzhauer",
+        "phone": "630-407-6064",
+        "email": "ian.holzhauer@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/holzhauer.php"
       }
     ],
     "sourceUrl": "https://www.dupagecounty.gov/government/county_board/county_board_members/"
   },
   "6": {
     "members": [
+      {
+        "name": "Jesse Gutierrez",
+        "phone": "630-407-6067",
+        "email": "jesse.gutierrez@dupagecounty.gov",
+        "url": "https://www.dupagecounty.gov/government/county_board/gutierrez.php"
+      },
       {
         "name": "Melissa Martinez",
         "phone": "630-407-6089",
@@ -125,12 +130,6 @@
         "phone": "630-407-6057",
         "email": "greg.schwarze@dupagecounty.gov",
         "url": "https://www.dupagecounty.gov/government/county_board/schwarze.php"
-      },
-      {
-        "name": "James Zay",
-        "phone": "630-407-6058",
-        "email": "james.zay@dupagecounty.gov",
-        "url": "https://www.dupagecounty.gov/government/county_board/zay.php"
       }
     ],
     "sourceUrl": "https://www.dupagecounty.gov/government/county_board/county_board_members/"
