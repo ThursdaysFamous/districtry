@@ -56,18 +56,22 @@ administrator share one, and it is carried on no judge, the rule this project
 keeps for a number shared by officials; a number a judge shares only with the
 judge's own staff is that judge's chambers line and is carried. Measured on
 2026-10-17: 35 of the 52 chancellors and 55 of the 59 circuit judges the lists
-print have a number of their own, and once CHANGES is applied 32 of 52 and 54
-of 59 carry one (each court's phone_floor holds about two thirds of that). A
+print have a number of their own, and once CHANGES was applied 32 of 52 and 54
+of 59 carried one (each court's phone_floor holds about two thirds of that). On
+the lists of 24 November 2026, which print the five judges CHANGES used to add,
+35 of 52 and 55 of 59 carry one. A
 number ships exactly as printed, "(601)359-0000" with no space.
 
-THE LISTS ARE OLDER THAN THE BENCH, SO FIVE CHANGES ARE APPLIED ON TOP, each from
-the court's own news or the Governor's own announcement, in CHANGES below. The
-chancery list was last updated fourteen months before this was written, and in
-that time one chancellor retired and was replaced (3rd), another retired and was
-replaced (10th), two died and were replaced (5th and 9th: until 2026-12-14 this
-file carried the two deaths and no successor, because the Governor's
-announcements of 13 and 16 November 2026 had not been read), and a circuit
-judge (21st) joined the Supreme Court and was replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
+THE LISTS FALL BEHIND THE BENCH, SO CHANGES SINCE A LIST WAS PRINTED ARE APPLIED
+ON TOP, each from the court's own news or the Governor's own announcement, in
+CHANGES below. IT IS EMPTY SINCE 2026-12-15: both lists were reprinted on 24
+November 2026 and print all five changes it carried. Until then the chancery
+list was dated 1 August 2025, and in that time one chancellor retired and was
+replaced (3rd), another retired and was replaced (10th), two died and were
+replaced (5th and 9th: until 2026-12-14 this file carried the two deaths and no
+successor, because the Governor's announcements of 13 and 16 November 2026 had
+not been read), and a circuit judge (21st) joined the Supreme Court and was
+replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
 EVERY RUN, and FAILS once the list has caught up: when the list's own date
 reaches the change, when the list no longer prints the person who left, or when
 it already prints the person who arrived. A failing entry is a list that has
@@ -111,6 +115,26 @@ scraper_common.require_robots_once with the same client the fetches send. The
 host dropped connections now and then on 2026-10-15, so requests are spaced three
 seconds apart and retried. Its certificate chain is complete (no pin needed,
 scripts/probe_incomplete_tls_chains.py, 2026-10-15). Four requests a run.
+
+THE HOST HAS REFUSED THIS CLIENT SINCE LATE NOVEMBER 2026, AND THE FILE IS THEN
+READ ONCE IN A BROWSER. courts.ms.gov answers HTTP 403 to this client on
+robots.txt and on every page, from GitHub's runners (the weekly runs of 27
+November, 4 December and 11 December 2026 stopped at the first fetch; the run of
+20 November succeeded) and from a cloud session (4 and 14 December). A refusal
+stops the fetch and is not worked around with another client. Adam chose on
+2026-12-14 to have the court's public pages read once in his own Chrome when a
+change is suspected, stopping at any challenge. The first such read was on
+2026-12-15 (02:15 UTC): the two appellate pages, both lists and the news page
+loaded with no challenge. Both lists read "Updated November 24, 2026" and still
+describe the districts before 1 January 2027; every name on all four pages was
+the name this file already carried, and the lists print a telephone of their own
+for four of the five judges CHANGES used to add (the fifth shares the 10th
+Chancery District's office line). Each list was read in the page with pdf.js by
+this file's rules (a "Judge" row, the name left of the Address column, the Phone
+column), which reproduced every telephone the file already carried; only the
+judges' names and Phone cells and the district headings left the browser. The
+shipped file was then edited to match by hand, so it is not this builder's
+output byte for byte until a run reaches the host again.
 
 The file carries no date of reading, so an unchanged source rebuilds byte for
 byte and the weekly job opens no pull request.
@@ -165,7 +189,7 @@ COURTS = {
                  "file": "chanjud.pdf", "word": "Chancery",
                  "maps": {"until-2027": "ms-chancery-court-districts.json",
                           "from-2027": "ms-chancery-court-districts-2027.json"},
-                 # 52 on the list of 1 August 2025, and 52 once CHANGES is applied.
+                 # 52 on the list of 24 November 2026.
                  "floor": 46,
                  # Judges carrying a number of their own: 32 on 2026-10-17
                  # (see the module docstring), floored at about two thirds.
@@ -183,52 +207,16 @@ APPELLATE_MAPS = {"supreme": "ms-supreme-court-districts.json",
                   "appeals": "ms-court-of-appeals-districts.json"}
 
 # The changes since the lists were printed, each from the court's own news or the
-# Governor's own announcement, read 2026-10-15. `out` and `in` are names exactly
-# as the list prints them (after tidy_name) and as the announcement names the new
-# judge; `effective` is the day the change took effect. The Governor announced
-# the appointments to the two chancellors' seats left by a death on 13 and 16
-# November 2026, read here on 2026-12-14, and ms/scripts/validate_sources.py
-# reads both newsrooms monthly for headlines after that day.
+# Governor's own announcement. An entry is {"court", "district", "out", "in" (or
+# None for a seat left empty), "effective", "note", "source": {"label", "url"}}:
+# `out` and `in` are names exactly as the list prints them (after tidy_name) and
+# as the announcement names the new judge; `effective` is the day the change took
+# effect. Empty since 2026-12-15: the lists of 24 November 2026 print the five
+# changes it carried (git history has them). ms/scripts/validate_sources.py reads
+# both newsrooms monthly for headlines after the last one reviewed.
 GOV_CLIFFORD = ("https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-"
                 "clifford-iv-chancellor-for-the-5th-chancery-court-district/")
-CHANGES = (
-    {"court": "chancery", "district": 3, "out": "Percy L. Lynchard Jr.",
-     "in": "Sabrina D. Howell", "effective": "2026-07-01",
-     "note": "Appointed by the Governor from 1 July 2026, after Chancellor Percy "
-             "L. Lynchard Jr. retired.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3145"}},
-    {"court": "chancery", "district": 10, "out": "Chase Ford Morgan",
-     "in": "Renee McBride Porter", "effective": "2026-08-17",
-     "note": "Appointed by the Governor from 17 August 2026, after Chancellor "
-             "Chase Ford Morgan retired.",
-     "source": {"label": "Governor's announcement",
-                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-renee-"
-                       "mcbride-porter-chancellor-for-the-10th-chancery-court-district/"}},
-    {"court": "chancery", "district": 5, "out": "Dewayne Thomas",
-     "in": "C. Louis Clifford IV", "effective": "2026-11-18",
-     "note": "Appointed by the Governor from 18 November 2026, after Chancellor "
-             "Dewayne Thomas died on 16 September 2026. The appointment runs to 3 "
-             "January 2028, when the person elected at a special election on 2 "
-             "November 2027 takes office.",
-     "source": {"label": "Governor's announcement", "url": GOV_CLIFFORD}},
-    {"court": "chancery", "district": 9, "out": "Vicki R. Barnes",
-     "in": "Penny B. Lawson", "effective": "2026-11-16",
-     "note": "Appointed by the Governor from 16 November 2026, after Chancellor "
-             "Vicki R. Barnes died on 27 September 2026.",
-     "source": {"label": "Governor's announcement",
-                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-penny-"
-                       "b-lawson-chancellor-for-the-9th-chancery-court-district-"
-                       "place-2/"}},
-    {"court": "circuit", "district": 21, "out": "Celeste Embrey Wilson",
-     "in": "Craig Treadway", "effective": "2026-09-01",
-     "note": "Appointed by the Governor from 1 September 2026, after Judge "
-             "Celeste Embrey Wilson joined the Mississippi Supreme Court.",
-     "source": {"label": "Governor's announcement",
-                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-craig-"
-                       "treadway-circuit-judge-for-the-21st-circuit-court-district-"
-                       "and-reopens-qualifying/"}},
-)
+CHANGES = ()
 
 # The chancellors and circuit judges elected on 3 November 2026 to the districts
 # as drawn from 1 January 2027, from the Secretary of State's certifications of
