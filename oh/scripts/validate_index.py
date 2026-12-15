@@ -95,13 +95,14 @@ MIN_REGISTER_LAYER = 8
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "oh-court-of-appeals", "us-house", "oh-senate", "county",
-    "school-district-unified", "oh-house", "zip-code", "county-subdivision",
-    "municipality", "police-station", "fire-station", "post-office",
+    "school-district-unified", "oh-house", "county-commissioner", "zip-code",
+    "county-subdivision", "municipality", "police-station", "fire-station",
+    "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
-    "district-search.json": (147, 147),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Ohio Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
+    "district-search.json": (158, 158),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district and county council district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Ohio Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Ohio outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (88 counties).
     "state-counties.json": (88, 88),  # The 88 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (15, 15),  # The 15 U.S. House districts, TIGERweb layer 4 (CD119), the map the sitting members were elected from in 2024, drawn until 3 January 2027.
@@ -109,6 +110,7 @@ GEOMETRY_FILES = {
     "oh-house-districts.json": (99, 99),  # The 99 Ohio House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower).
     "zip-index.json": (1224, 1224),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "oh-judicial-districts.json": (12, 12),  # The 12 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in oh/data/source/courts/oh-courts.txt.
+    "oh-council-districts.json": (11, 11),  # Cuyahoga County's 11 council districts, pre-built by oh/scripts/build_oh_council_districts.py through scripts/city_ward_maps.py from the county Board of Elections' map (Douglas-Peucker at 4 m; held to the Census outline of the county and the 2020 census), fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).

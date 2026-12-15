@@ -1314,8 +1314,8 @@ try {
   //         Court of Appeals divides Hinds by voting precinct, so its card
   //         names both districts, says which one takes the listed precincts,
   //         and names the judges of both. The chancery card names its
-  //         chancellors and the vacancy the court's news reported, with that
-  //         news as its link. The circuit card names its judges and says which
+  //         chancellors, and each change since the list was printed (an
+  //         appointee, or a vacancy) with its note and its source's link. The circuit card names its judges and says which
   //         counties its district takes in on 1 January 2027, worked out here
   //         from the two shipped circuit maps.
   //       - In Claiborne County, whose circuit district ends on 1 January
@@ -1417,11 +1417,13 @@ try {
       const cNames = namesOf("chancery", c.unit);
       const cNotes = cDistrict.notes || [];
       const cLinks = await hrefs(page, "ms-chancery-court");
-      check("ms-chancery-court names the Capitol's district, its chancellors and the vacancy the court's news reported, with that news as its link",
+      check("ms-chancery-court names the Capitol's district and its chancellors, and each change since the list was printed with its note and its source's link",
         ch.length === 1 && !cInfo.error && cNames.length > 0 &&
           cInfo.text.includes(`${ord(c.unit)} Chancery District`) &&
           cNames.every((n) => cInfo.text.includes(n)) &&
           cNotes.every((n) => cInfo.text.includes(n.text) && cLinks.includes(n.url)) &&
+          (cDistrict.members || []).filter((m) => m.source).every((m) =>
+            cInfo.text.includes(m.note) && cLinks.includes(m.source.url)) &&
           (judges.chancery.listUpdated ? /where these names come from/i.test(cInfo.text) : true),
         `features here=${ch.length} notes=${cNotes.length} ${cInfo.text.slice(0, 160)}`);
 

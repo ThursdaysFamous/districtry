@@ -328,6 +328,24 @@ PROVENANCE = [
         "source_url": "https://apps.dced.pa.gov/munstats-public/ReportInformation2.aspx?report=LocalOfficial_Excel",
         "note": "Every municipality's mayor and governing body from the Department of Community and Economic Development's list of local officials (its whole-state CSV export), names and titles only; rebuilt weekly by pa/scripts/build_pa_municipal_officials.py (update-pa-municipal-officials.yml).",
     },
+    {
+        "layer": "county-commissioner",
+        "app_file": "pa-council-districts.json",
+        "source_url": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Council_Districts/FeatureServer/0",
+        "note": "Allegheny County's 13 council districts from the county's own layer on ArcGIS Online, pre-built by pa/scripts/build_pa_council_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from pa-county-commissioners.json; the names on the cards come from that file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "pa-council-districts.json",
+        "source_url": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/ElectionGeography_public_38611594b4cf42ab8961883f0b8d1282/FeatureServer/2",
+        "note": "Erie County's 7 council districts from the county election office's Electoral Districts layer (its County Council records), pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "pa-council-districts.json",
+        "source_url": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024/FeatureServer/0",
+        "note": "Philadelphia's 10 City Council districts from the city's own Council_Districts_2024 layer, pre-built by the same builder into the same file.",
+    },
 ]
 
 # Pennsylvania's envelope, as index.html writes it for the ZIP layer

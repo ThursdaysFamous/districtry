@@ -158,7 +158,7 @@
   },
   "chancery": {
    "readFrom": "https://courts.ms.gov/trialcourts/chancerycourt/chanjud.pdf",
-   "listUpdated": "2025-08-01",
+   "listUpdated": "2026-11-24",
    "structure": "until-2027",
    "districts": {
     "1": {
@@ -194,11 +194,7 @@
       },
       {
        "name": "Sabrina D. Howell",
-       "note": "Appointed by the Governor from 1 July 2026, after Chancellor Percy L. Lynchard Jr. retired.",
-       "source": {
-        "label": "Mississippi Judiciary news",
-        "url": "https://courts.ms.gov/news/view_news_page.php?article=3145"
-       }
+       "phone": "(662)226-4080"
       },
       {
        "name": "Vicki B. Daniels",
@@ -231,13 +227,10 @@
       {
        "name": "Tiffany Grove",
        "phone": "(601)968-6547"
-      }
-     ],
-     "notes": [
+      },
       {
-       "text": "Chancellor Dewayne Thomas died on 16 September 2026. The court expects the Governor to fill the seat by appointment until a special election, expected on 2 November 2027; the Governor's office had announced no appointment by 15 October 2026.",
-       "label": "Mississippi Judiciary news",
-       "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"
+       "name": "C. Louis Clifford IV",
+       "phone": "(601)968-6551"
       }
      ]
     },
@@ -292,15 +285,12 @@
        "phone": "(662)334-2685"
       },
       {
+       "name": "Penny B. Lawson",
+       "phone": "(601)636-8327"
+      },
+      {
        "name": "Debra M. Giles",
        "phone": "(662)887-7070"
-      }
-     ],
-     "notes": [
-      {
-       "text": "Chancellor Vicki R. Barnes died on 27 September 2026. The Governor's office had announced no appointment to the seat by 15 October 2026.",
-       "label": "Mississippi Judiciary news",
-       "url": "https://courts.ms.gov/news/view_news_page.php?article=3166"
       }
      ]
     },
@@ -316,12 +306,7 @@
        "name": "Chad Smith"
       },
       {
-       "name": "Renee McBride Porter",
-       "note": "Appointed by the Governor from 17 August 2026, after Chancellor Chase Ford Morgan retired.",
-       "source": {
-        "label": "Governor's announcement",
-        "url": "https://governorreeves.ms.gov/governor-reeves-appoints-renee-mcbride-porter-chancellor-for-the-10th-chancery-court-district/"
-       }
+       "name": "Renee McBride Porter"
       }
      ]
     },
@@ -575,6 +560,15 @@
      "5": {
       "members": [
        {
+        "name": "C. Louis Clifford IV",
+        "seat": "District 5-1",
+        "note": "Appointed by the Governor from 18 November 2026 to the seat left by the death of Chancellor J. Dewayne Thomas, whom the certified result of 3 November 2026 names as the only candidate for District 5-1. The appointment runs to 3 January 2028, when the person elected at a special election on 2 November 2027 takes office.",
+        "source": {
+         "label": "Governor's announcement",
+         "url": "https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-clifford-iv-chancellor-for-the-5th-chancery-court-district/"
+        }
+       },
+       {
         "name": "Crystal Wise Martin",
         "seat": "District 5-2",
         "source": {
@@ -597,14 +591,6 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "District 5-1",
-        "text": "The certified result of 3 November 2026 names J. Dewayne Thomas, the only candidate on the ballot for District 5-1. The Judiciary reported that Chancellor Dewayne Thomas died on 16 September 2026, and that it expects the Governor to fill the seat by appointment until a special election, expected on 2 November 2027.",
-        "label": "Mississippi Judiciary news",
-        "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"
        }
       ]
      },
@@ -993,7 +979,7 @@
   },
   "circuit": {
    "readFrom": "https://courts.ms.gov/trialcourts/circuitcourt/cirjud.pdf",
-   "listUpdated": "2026-02-04",
+   "listUpdated": "2026-11-24",
    "structure": "until-2027",
    "districts": {
     "1": {
@@ -1292,11 +1278,7 @@
      "members": [
       {
        "name": "Craig Treadway",
-       "note": "Appointed by the Governor from 1 September 2026, after Judge Celeste Embrey Wilson joined the Mississippi Supreme Court.",
-       "source": {
-        "label": "Governor's announcement",
-        "url": "https://governorreeves.ms.gov/governor-reeves-appoints-craig-treadway-circuit-judge-for-the-21st-circuit-court-district-and-reopens-qualifying/"
-       }
+       "phone": "(662)469-8335"
       },
       {
        "name": "Gerald Chatham",

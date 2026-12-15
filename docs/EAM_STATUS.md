@@ -77,10 +77,10 @@ different thing from one it failed.
 | nm | **EAM·** | 33 | 33/33 | 132 | 138 | all | 26 | all | 10 of 14 levels |
 | nv | **EAM·** | 17 | 17/17 § | 60 | 69 | all | 22 | all | 11 of 14 levels |
 | ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 40 | all | 10 of 14 levels |
-| oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 16 | all | 8 of 14 levels |
+| oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 17 | all | 8 of 14 levels |
 | ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 23 | all | 10 of 14 levels |
 | or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 20 | all | 10 of 14 levels |
-| pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 18 | all | 11 of 14 levels |
+| pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 19 | all | 11 of 14 levels |
 | ri | **--M·** | — | — | 0 | 0 | — | 14 | all | 9 of 14 levels |
 | sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
 | sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
@@ -541,7 +541,7 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `oh-county-officials` accounts for every county in the state, which is what Examined rests on here: 85 of 88 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `oh-county-commissioners.json`, `oh-district-judges.json`, `oh-house-districts.json`, `oh-judicial-districts.json`, `oh-senate-districts.json`, `oh/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `oh-council-districts.json`, `oh-county-commissioners.json`, `oh-district-judges.json`, `oh-house-districts.json`, `oh-judicial-districts.json`, `oh-senate-districts.json`, `oh/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 85 of 88 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 103 units at 25,000+ name a governing body; unanswered: Akron city, Anderson township, Athens township, Austintown township, Avon Lake city, Barberton city, Batavia township, Bath township and 95 more
@@ -583,7 +583,7 @@ this instance is in maintenance.
 - **Examined by a statewide record:** `pa-county-officials` accounts for every county in the state, which is what Examined rests on here: 59 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
 - **Watched, not rewritten:** `pa/data/app/pa-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `pa-district-judges.json`, `pa-house-districts.json`, `pa-judicial-districts.json`, `pa-precincts.json`, `pa-senate-districts.json`, `pa/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `pa-council-districts.json`, `pa-district-judges.json`, `pa-house-districts.json`, `pa-judicial-districts.json`, `pa-precincts.json`, `pa-senate-districts.json`, `pa/data/app/population/`, `state-counties.json`
 - **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 59 of 67 counties name a governing body
   - **10. School boards elected by district** — open (required only where the state has the level)

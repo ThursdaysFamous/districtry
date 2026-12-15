@@ -250,7 +250,7 @@
             "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1"
           }
         ],
-        "people": "The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and the council districts are not drawn. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.",
+        "people": "The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and Cuyahoga's 11 council districts are drawn by the County Council District layer since 2026-12-14; Summit's are not, because its map draws two districts over the same ground in places. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.",
         "applies": "Ohio — statewide, all 88 counties."
       }
     },
@@ -291,10 +291,32 @@
       }
     },
     {
+      "id": "county-commissioner",
+      "label": "County Council District",
+      "group": "political",
+      "area_rank": 7,
+      "rank_note": "19 council districts in Cuyahoga (11) and Summit (8), the two charter counties, ranked after the Ohio House districts, which are larger on average",
+      "source": {
+        "answers": "The council district covering the point in Cuyahoga or Summit County, the member its voters elect, and the members the whole county elects.",
+        "boundary": [
+          {
+            "label": "The Cuyahoga County Board of Elections' County Council Districts 2021, effective 2022-2032, on ArcGIS Online, read 2026-12-14: 11 districts.",
+            "url": "https://services7.arcgis.com/GXM8JipKyc0m6HBi/arcgis/rest/services/County_Council_Districts_2021_effective_2022-2032/FeatureServer/0"
+          },
+          {
+            "label": "Summit County GIS's Summit County Council Districts, as of March 2023, on ArcGIS Online, read 2026-12-14: 8 districts.",
+            "url": "https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/County_Council_2023/FeatureServer/0"
+          }
+        ],
+        "people": "The member for each district, from the roster the County card reads (oh/data/app/oh-county-commissioners.json), each name and its district proved against the council's own page by oh/scripts/build_oh_county_commissioners.py. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% of the even share.",
+        "applies": "Ohio: Cuyahoga and Summit counties. Every other county elects its three commissioners countywide, so nothing is drawn there."
+      }
+    },
+    {
       "id": "zip-code",
       "label": "ZIP Code",
       "group": "geography",
-      "area_rank": 7,
+      "area_rank": 8,
       "rank_note": "1,233 ZIP Code Tabulation Areas inside Ohio (1,744 in the app's bounding box), drawn from a tile archive of the ones inside the state; the layer hides outside it",
       "source": {
         "answers": "The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.",
@@ -312,7 +334,7 @@
       "id": "county-subdivision",
       "label": "Township or City",
       "group": "geography",
-      "area_rank": 8,
+      "area_rank": 9,
       "rank_note": "1,607 records tiling the state, about 66 km2 of land on average, from TIGERweb, drawn from a mirrored tile archive",
       "source": {
         "answers": "The county subdivision containing the point (a township, or a place the Census counts as an area of its own) and its county, and whether it has a government of its own.",
@@ -330,7 +352,7 @@
       "id": "municipality",
       "label": "City or Village",
       "group": "geography",
-      "area_rank": 9,
+      "area_rank": 10,
       "rank_note": "923 incorporated cities and villages, drawn from a tile archive mirrored from TIGERweb",
       "source": {
         "answers": "The incorporated city or village containing the point, or that the point is outside every one.",
@@ -348,7 +370,7 @@
       "id": "police-station",
       "label": "Police Station",
       "group": "safety",
-      "area_rank": 10,
+      "area_rank": 11,
       "rank_note": "nearest police stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest police stations to the point, by straight-line distance, with each one's address.",
@@ -366,7 +388,7 @@
       "id": "fire-station",
       "label": "Fire & EMS Station",
       "group": "safety",
-      "area_rank": 11,
+      "area_rank": 12,
       "rank_note": "nearest fire and EMS stations by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest fire and EMS stations to the point, by straight-line distance, with each one's address.",
@@ -384,7 +406,7 @@
       "id": "post-office",
       "label": "Post Office",
       "group": "geography",
-      "area_rank": 12,
+      "area_rank": 13,
       "rank_note": "nearest post offices by straight-line distance — a point layer, ranked with the other nearest-N layers",
       "source": {
         "answers": "The three nearest post offices to the point, by straight-line distance, with each one's address.",
@@ -440,9 +462,9 @@
     "geometry": [
       {
         "file": "district-search.json",
-        "min_features": 147,
-        "max_features": 147,
-        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Ohio Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+        "min_features": 158,
+        "max_features": 158,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district and county council district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Ohio Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
       },
       {
         "file": "metro-outline.json",
@@ -485,6 +507,12 @@
         "min_features": 12,
         "max_features": 12,
         "note": "The 12 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in oh/data/source/courts/oh-courts.txt."
+      },
+      {
+        "file": "oh-council-districts.json",
+        "min_features": 11,
+        "max_features": 11,
+        "note": "Cuyahoga County's 11 council districts, pre-built by oh/scripts/build_oh_council_districts.py through scripts/city_ward_maps.py from the county Board of Elections' map (Douglas-Peucker at 4 m; held to the Census outline of the county and the 2020 census), fetched only when a reader switches the layer on."
       }
     ],
     "rosters": [
@@ -526,7 +554,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-oh-shell-v1",
+    "cache_name": "districtry-oh-shell-v2",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

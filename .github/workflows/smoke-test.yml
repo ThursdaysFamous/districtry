@@ -2187,9 +2187,11 @@ jobs:
       # map, and Maryland the council and commission districts of the 13
       # counties whose districts elect, ten of them from the State Board of
       # Elections' 2026 list of each precinct's district, which is checked
-      # against its record first; offline, the districts against their build
-      # record and the seats the names file lists, and the card's wording.
-      - name: PA, FL, AZ, NV, UT, WY, CO, AL and MD county boards, AL, CO, NV, UT, FL and MD commission districts, AZ supervisor districts and Alaska's borough officials and assembly districts match their records
+      # against its record first, and the council districts of Cuyahoga in
+      # Ohio and Allegheny, Erie and Philadelphia in Pennsylvania; offline, the
+      # districts against their build record and the seats the names file
+      # lists, and the card's wording.
+      - name: PA, FL, AZ, NV, UT, WY, CO, AL and MD county boards, AL, CO, NV, UT, FL and MD commission districts, OH and PA council districts, AZ supervisor districts and Alaska's borough officials and assembly districts match their records
         if: ${{ !cancelled() }}
         run: |
           python3 pa/scripts/build_pa_county_commissioners.py --check
@@ -2211,6 +2213,8 @@ jobs:
           python3 fl/scripts/build_fl_commission_districts.py --check
           python3 md/scripts/build_md_precinct_districts.py --check
           python3 md/scripts/build_md_commission_districts.py --check
+          python3 oh/scripts/build_oh_council_districts.py --check
+          python3 pa/scripts/build_pa_council_districts.py --check
 
       # Every Pennsylvania municipality's mayor and governing body, from the
       # state's list of local officials (refreshed weekly by

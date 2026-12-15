@@ -27,6 +27,14 @@
     "state house district",
     "pennsylvania house district"
    ]
+  },
+  "county-commissioner": {
+   "name": "County Council District",
+   "label": "County Council District",
+   "phrases": [
+    "county council district"
+   ],
+   "match": "name"
   }
  },
  "features": [
@@ -299,6 +307,36 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-75.19705,40.05257]},"properties":{"layer":"pa-house","id":"200","name":"State House District 200","bbox":[-75.21793,40.02732,-75.14668,40.08465]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-75.15979,40.04355]},"properties":{"layer":"pa-house","id":"201","name":"State House District 201","bbox":[-75.19313,40.0226,-75.14156,40.06444]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-75.06412,40.03791]},"properties":{"layer":"pa-house","id":"202","name":"State House District 202","bbox":[-75.08469,40.0216,-75.04074,40.05118]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.08806,40.04605]},"properties":{"layer":"pa-house","id":"203","name":"State House District 203","bbox":[-75.12883,40.03102,-75.06605,40.0636]}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.08806,40.04605]},"properties":{"layer":"pa-house","id":"203","name":"State House District 203","bbox":[-75.12883,40.03102,-75.06605,40.0636]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.23334,40.50772]},"properties":{"layer":"county-commissioner","id":"42003-1","name":"Allegheny County District 1","bbox":[-80.36091,40.4255,-79.98565,40.57551]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.91132,40.47215]},"properties":{"layer":"county-commissioner","id":"42003-10","name":"Allegheny County District 10","bbox":[-79.99332,40.40898,-79.83854,40.49262]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.92458,40.43229]},"properties":{"layer":"county-commissioner","id":"42003-11","name":"Allegheny County District 11","bbox":[-80.00052,40.36153,-79.89101,40.46066]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.04907,40.42874]},"properties":{"layer":"county-commissioner","id":"42003-12","name":"Allegheny County District 12","bbox":[-80.12064,40.3488,-79.98334,40.46561]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.02138,40.47012]},"properties":{"layer":"county-commissioner","id":"42003-13","name":"Allegheny County District 13","bbox":[-80.06624,40.40157,-79.91798,40.50819]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.0617,40.6135]},"properties":{"layer":"county-commissioner","id":"42003-2","name":"Allegheny County District 2","bbox":[-80.22898,40.52529,-79.92061,40.67494]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.9289,40.5558]},"properties":{"layer":"county-commissioner","id":"42003-3","name":"Allegheny County District 3","bbox":[-80.00396,40.46634,-79.81144,40.6733]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.16818,40.39735]},"properties":{"layer":"county-commissioner","id":"42003-4","name":"Allegheny County District 4","bbox":[-80.29621,40.31269,-80.04684,40.52741]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.06104,40.33132]},"properties":{"layer":"county-commissioner","id":"42003-5","name":"Allegheny County District 5","bbox":[-80.11834,40.28755,-79.99808,40.4043]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.97377,40.30829]},"properties":{"layer":"county-commissioner","id":"42003-6","name":"Allegheny County District 6","bbox":[-80.03841,40.25245,-79.8671,40.41067]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.77572,40.6315]},"properties":{"layer":"county-commissioner","id":"42003-7","name":"Allegheny County District 7","bbox":[-79.89003,40.40252,-79.68898,40.67171]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.74354,40.50322]},"properties":{"layer":"county-commissioner","id":"42003-8","name":"Allegheny County District 8","bbox":[-79.89963,40.35969,-79.70201,40.55183]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.82809,40.31783]},"properties":{"layer":"county-commissioner","id":"42003-9","name":"Allegheny County District 9","bbox":[-79.9713,40.19429,-79.77441,40.41591]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.1517,42.07488]},"properties":{"layer":"county-commissioner","id":"42049-1","name":"Erie County District 1","bbox":[-80.21199,42.02866,-80.0923,42.11712]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.03771,42.14291]},"properties":{"layer":"county-commissioner","id":"42049-2","name":"Erie County District 2","bbox":[-80.13888,42.09988,-80.00383,42.16296]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.09243,42.10047]},"properties":{"layer":"county-commissioner","id":"42049-3","name":"Erie County District 3","bbox":[-80.12739,42.05961,-80.03552,42.12166]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.02664,42.10972]},"properties":{"layer":"county-commissioner","id":"42049-4","name":"Erie County District 4","bbox":[-80.07613,42.07986,-79.99013,42.14469]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.95709,42.05328]},"properties":{"layer":"county-commissioner","id":"42049-5","name":"Erie County District 5","bbox":[-80.12603,41.99869,-79.76177,42.26939]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-79.83247,41.94207]},"properties":{"layer":"county-commissioner","id":"42049-6","name":"Erie County District 6","bbox":[-80.26617,41.84908,-79.61084,42.15551]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-80.35332,41.93745]},"properties":{"layer":"county-commissioner","id":"42049-7","name":"Erie County District 7","bbox":[-80.51949,41.84901,-80.04493,42.08449]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.15056,39.92503]},"properties":{"layer":"county-commissioner","id":"42101-1","name":"Philadelphia County District 1","bbox":[-75.17127,39.90526,-75.09383,39.99447]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.00139,40.09837]},"properties":{"layer":"county-commissioner","id":"42101-10","name":"Philadelphia County District 10","bbox":[-75.09674,40.04776,-74.95574,40.13793]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.18666,39.90209]},"properties":{"layer":"county-commissioner","id":"42101-2","name":"Philadelphia County District 2","bbox":[-75.26512,39.86748,-75.12969,39.95448]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.21204,39.95707]},"properties":{"layer":"county-commissioner","id":"42101-3","name":"Philadelphia County District 3","bbox":[-75.25168,39.91284,-75.17931,39.9778]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.20387,39.99268]},"properties":{"layer":"county-commissioner","id":"42101-4","name":"Philadelphia County District 4","bbox":[-75.28031,39.96047,-75.16687,40.08607]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.16679,39.9785]},"properties":{"layer":"county-commissioner","id":"42101-5","name":"Philadelphia County District 5","bbox":[-75.18899,39.94855,-75.12269,40.02065]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.02129,40.04701]},"properties":{"layer":"county-commissioner","id":"42101-6","name":"Philadelphia County District 6","bbox":[-75.11339,39.97438,-74.97468,40.08087]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.12189,40.00978]},"properties":{"layer":"county-commissioner","id":"42101-7","name":"Philadelphia County District 7","bbox":[-75.14608,39.97235,-75.06242,40.04318]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.16512,40.03706]},"properties":{"layer":"county-commissioner","id":"42101-8","name":"Philadelphia County District 8","bbox":[-75.23122,39.99395,-75.11274,40.09295]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-75.09426,40.04146]},"properties":{"layer":"county-commissioner","id":"42101-9","name":"Philadelphia County District 9","bbox":[-75.18968,40.02644,-75.06344,40.0847]}}
  ]
 }

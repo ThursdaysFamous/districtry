@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">12 layers — 4 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">13 layers — 5 political and legislative, 2 public safety, 1 schools, 5 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1242,6 +1242,18 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">oh-house-members.json, rebuilt weekly by CI from the House's own site (ohiohouse.gov): the member's name and party from the House's member directory, and the Statehouse office and telephone from each member's own page, as that page prints them. The House links an e-mail form for each member rather than printing an address, so none is shown. A seat the directory lists as vacant says so.</td>
                 <td data-label="Where it applies">Ohio — statewide, all 99 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Council District</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The council district covering the point in Cuyahoga or Summit County, the member its voters elect, and the members the whole county elects.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services7.arcgis.com/GXM8JipKyc0m6HBi/arcgis/rest/services/County_Council_Districts_2021_effective_2022-2032/FeatureServer/0" target="_blank" rel="noopener">The Cuyahoga County Board of Elections' County Council Districts 2021, effective 2022-2032, on ArcGIS Online, read 2026-12-14: 11 districts.</a></li>
+                    <li><a href="https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/County_Council_2023/FeatureServer/0" target="_blank" rel="noopener">Summit County GIS's Summit County Council Districts, as of March 2023, on ArcGIS Online, read 2026-12-14: 8 districts.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member for each district, from the roster the County card reads (oh/data/app/oh-county-commissioners.json), each name and its district proved against the council's own page by oh/scripts/build_oh_county_commissioners.py. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% of the even share.</td>
+                <td data-label="Where it applies">Ohio: Cuyahoga and Summit counties. Every other county elects its three commissioners countywide, so nothing is drawn there.</td>
               </tr>
             </tbody>
           </table>
@@ -1326,7 +1338,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 88 features, measured 2026-11-11. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and the council districts are not drawn. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.</td>
+                <td data-label="Who it names">The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and Cuyahoga's 11 council districts are drawn by the County Council District layer since 2026-12-14; Summit's are not, because its map draws two districts over the same ground in places. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.</td>
                 <td data-label="Where it applies">Ohio — statewide, all 88 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1463,7 +1475,7 @@ table.matrix code {
       "@id": "https://districtry.com/oh/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and the council districts are not drawn. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.",
+      "description": "Which county contains the point. The county's government, written down by hand on 2026-11-27 (re-read 2026-12-13) from each county's own website and proved against it on every build (oh/scripts/build_oh_county_commissioners.py). Eighty-six counties are governed by three commissioners, each elected by the whole county (Ohio Revised Code 305.01); 85 are named, and Lawrence (no county website names them) is not, its card saying why; Ashland and Holmes are named since 2026-12-13. Four pages were read by hand in a browser because the sites refuse this project's reader or fill themselves in with a program (Greene, Montgomery, Portage, Pike), and the card says so. Cuyahoga and Summit are governed by a charter's county executive and council; the executive and every council member are named (since 2026-12-13, each district member beside the district the council's page prints), and Cuyahoga's 11 council districts are drawn by the County Council District layer since 2026-12-14; Summit's are not, because its map draws two districts over the same ground in places. No weekly job re-reads the pages, so the card gives the date. The county's other elected officers are not named: gap oh-county-officials.",
       "url": "https://districtry.com/oh/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/oh/sources.html#catalog"
@@ -1522,6 +1534,33 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Ohio — statewide, all 99 districts"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/oh/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Council District",
+      "description": "The council district covering the point in Cuyahoga or Summit County, the member its voters elect, and the members the whole county elects. The member for each district, from the roster the County card reads (oh/data/app/oh-county-commissioners.json), each name and its district proved against the council's own page by oh/scripts/build_oh_county_commissioners.py. Every build of the map places each populated 2020 census block in its district and stops if the largest and smallest districts differ by more than 10% of the even share.",
+      "url": "https://districtry.com/oh/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/oh/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "The Cuyahoga County Board of Elections' County Council Districts 2021, effective 2022-2032, on ArcGIS Online, read 2026-12-14: 11 districts.",
+          "url": "https://services7.arcgis.com/GXM8JipKyc0m6HBi/arcgis/rest/services/County_Council_Districts_2021_effective_2022-2032/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Summit County GIS's Summit County Council Districts, as of March 2023, on ArcGIS Online, read 2026-12-14: 8 districts.",
+          "url": "https://services3.arcgis.com/3Ukh5HzAdI6WZ3KP/arcgis/rest/services/County_Council_2023/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Ohio: Cuyahoga and Summit counties. Every other county elects its three commissioners countywide, so nothing is drawn there"
       }
     },
     {
