@@ -201,7 +201,7 @@
             "url": "https://courts.ms.gov/appellatecourts/sc/scdistricts.php"
           }
         ],
-        "people": "ms-judge-roster.json, rebuilt weekly by CI from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site.",
+        "people": "ms-judge-roster.json, from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.",
         "applies": "Mississippi — statewide, all 3 districts."
       }
     },
@@ -237,7 +237,7 @@
             "url": "https://courts.ms.gov/appellatecourts/coa/coadistricts.php"
           }
         ],
-        "people": "ms-judge-roster.json, rebuilt weekly by CI from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site.",
+        "people": "ms-judge-roster.json, from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.",
         "applies": "Mississippi — statewide, all 5 districts."
       }
     },
@@ -259,7 +259,7 @@
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/SB/2700-2799/SB2768SG.htm"
           }
         ],
-        "people": "ms-judge-roster.json, from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. A weekly CI job reads the list; the court's website has refused that job since late November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15. It is dated 24 November 2026 and prints the four chancellors appointed in 2026. When a list falls behind the bench, the builder applies the changes this project confirmed from the court's own news and the Governor's announcements, each with its source, and fails once the list catches up; none is applied now. From 1 January 2027, while that list still describes the earlier districts, the card names the chancellors elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 51 named; five seats went to the runoff of 1 December 2026, and one names the chancellor the Governor appointed after the certified candidate's death, and the card says so), without telephones, which the certification does not print.",
+        "people": "ms-judge-roster.json, from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the four chancellors appointed in 2026. When a list falls behind the bench, the builder applies the changes this project confirmed from the court's own news and the Governor's announcements, each with its source, and fails once the list catches up; none is applied now. From 1 January 2027, while that list still describes the earlier districts, the card names the chancellors elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 51 named; five seats went to the runoff of 1 December 2026, and one names the chancellor the Governor appointed after the certified candidate's death, and the card says so), without telephones, which the certification does not print.",
         "applies": "Mississippi — statewide, all 20 districts."
       }
     },
@@ -281,7 +281,7 @@
             "url": "https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1544SG.htm"
           }
         ],
-        "people": "ms-judge-roster.json, from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. A weekly CI job reads the list; the court's website has refused that job since late November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15. It is dated 24 November 2026 and prints the one circuit judge appointed since the list before it. From 1 January 2027, while that list still describes the earlier districts, the card names the circuit judges elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 61 named; two seats went to the runoff of 1 December 2026), without telephones, which the certification does not print.",
+        "people": "ms-judge-roster.json, from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the one circuit judge appointed since the list before it. From 1 January 2027, while that list still describes the earlier districts, the card names the circuit judges elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 61 named; two seats went to the runoff of 1 December 2026), without telephones, which the certification does not print.",
         "applies": "Mississippi — statewide, all 23 districts (22 from 1 January 2027)."
       }
     },
@@ -743,7 +743,7 @@
       {
         "file": "ms-judge-roster.json",
         "min_keys": 1,
-        "note": "The judges of the four courts by district (ms/scripts/build_ms_judges.py), from the courts' own pages and the Judiciary's lists of chancellors and circuit judges, with the changes since each list's date that this project confirmed applied with their sources; refreshed weekly by update-ms-judges-roster.yml. One top-level key, courts, so the floor is 1; the builder holds every court's district count and the appellate seat counts exactly."
+        "note": "The judges of the four courts by district (ms/scripts/build_ms_judges.py), from the courts' own pages and the Judiciary's lists of chancellors and circuit judges, with the changes since each list's date that this project confirmed applied with their sources; refreshed weekly by update-ms-judges-roster.yml when the court's website serves it. One top-level key, courts, and a second, refused, while the website refuses that job, so the floor is 1; the builder holds every court's district count and the appellate seat counts exactly."
       }
     ]
   },

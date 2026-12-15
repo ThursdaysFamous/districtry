@@ -18740,6 +18740,7 @@ function initMississippiExplorer() {
         notes: d.notes || [],
         structure: e ? MS_COURT_MAP : c.structure || null,
         listUpdated: c.listUpdated || null,
+        refused: (roster || {}).refused || null,
         elected: e ? { certified: e.certified || null } : null,
         failed: false
       };
@@ -18790,6 +18791,20 @@ function initMississippiExplorer() {
   var MS_ROSTER_FAILED = "The list of judges did not load just now, so no one is " +
     "named here. The district above is still the answer for this point: it " +
     "comes from a file already in your browser.";
+
+  // How current the court's own pages are as this app holds them. The roster
+  // carries `refused` ({since, lastRead}) while the court's website turns the
+  // weekly reader away, and the builder's next run that reaches the host drops
+  // it (ms/scripts/build_ms_judges.py), so this sentence follows the file.
+  function msCourtChecked(refused) {
+    var since = msDate(refused && refused.since);
+    var read = msDate(refused && refused.lastRead);
+    return since && read
+      ? "This app tries to read it every week, but since " + since + " the " +
+        "court's website has turned the app's automated reader away. It was last " +
+        "read on " + read + ", by opening the court's public page in a browser."
+      : "This app checks it every week.";
+  }
 
   /* ---------- the two appellate courts ---------- */
   function msAppellateUnits(feature) {
@@ -18855,10 +18870,11 @@ function initMississippiExplorer() {
             "and it lists the judges of both districts."
         }]));
       }
-      var failed = false, named = false, missing = [];
+      var failed = false, named = false, missing = [], refused = null;
       result.units.forEach(function (u) {
         var bench = result.benches[u];
         if (!bench || bench.failed) { failed = true; return; }
+        refused = bench.refused;
         if (!bench.members.length) { missing.push(u); return; }
         named = true;
         wrap.appendChild(renderSectionLabel(split
@@ -18879,7 +18895,12 @@ function initMississippiExplorer() {
       rows.push({ label: "How the seats are filled", value: opts.seats });
       rows.push({ label: "The court", value: opts.bench });
       rows.push({ label: "Where this line comes from", value: opts.lines });
-      if (named) rows.push({ label: "Where these names come from", value: opts.list });
+      if (named) {
+        rows.push({
+          label: "Where these names come from",
+          value: opts.list + " " + msCourtChecked(refused)
+        });
+      }
       wrap.appendChild(renderFieldStack(rows));
       return wrap;
     };
@@ -18904,8 +18925,7 @@ function initMississippiExplorer() {
         "appeals from the whole state.",
       lines: "The Supreme Court's own page lists the counties in each district. " +
         "This app draws the district along those counties' lines.",
-      list: "The Supreme Court's own page of its justices, which this app checks " +
-        "every week."
+      list: "The Supreme Court's own page of its justices."
     }),
     primaryLink: function () {
       return { label: "Mississippi Supreme Court", url: "https://courts.ms.gov/appellatecourts/sc/sc.php" };
@@ -18933,8 +18953,7 @@ function initMississippiExplorer() {
         "and the voting precincts by which two districts divide each of ten " +
         "counties. This app draws the districts along the county lines, and draws " +
         "each of those ten counties on its own, naming both districts.",
-      list: "The Court of Appeals' own page of its judges, which this app checks " +
-        "every week."
+      list: "The Court of Appeals' own page of its judges."
     }),
     primaryLink: function () {
       return { label: "Mississippi Court of Appeals", url: "https://courts.ms.gov/appellatecourts/coa/coa.php" };
@@ -19089,13 +19108,13 @@ function initMississippiExplorer() {
           value: "The Secretary of State's certification of the election of 3 November " +
             "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name. " +
             "The State of Mississippi Judiciary's " + opts.list + " still describes the " +
-            "districts as they were before 1 January 2027, so it is not read here; " +
-            "this app checks it every week and names judges from it once it describes " +
-            "these districts."
+            "districts as they were before 1 January 2027, so its names are not used " +
+            "here. " + msCourtChecked(bench.refused) + " This app names judges from " +
+            "it once it describes these districts."
         } : {
           label: "Where these names come from",
           value: "The State of Mississippi Judiciary's " + opts.list +
-            (dated ? ", dated " + dated : "") + ", which this app checks every week." +
+            (dated ? ", dated " + dated : "") + ". " + msCourtChecked(bench.refused) +
             (changed ? " Changes since then that this app has confirmed are shown " +
               "above with their sources." : "")
         });
