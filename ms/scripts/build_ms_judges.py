@@ -136,8 +136,20 @@ judges' names and Phone cells and the district headings left the browser. The
 shipped file was then edited to match by hand, so it is not this builder's
 output byte for byte until a run reaches the host again.
 
-The file carries no date of reading, so an unchanged source rebuilds byte for
-byte and the weekly job opens no pull request.
+WHILE THE HOST REFUSES, THE FILE SAYS SO AND THE WEEKLY RUN ENDS QUIETLY (Adam,
+2026-12-15, "reword"). The shipped file carries a top-level `refused` stamp,
+{"since": the first refused weekly run, "lastRead": the day of the last read in
+a browser}, kept by hand, and the four court cards print both dates instead of
+saying the list is checked every week. A run that meets HTTP 403 with that stamp
+in the file prints a NOTE and leaves the file as it is (on_refusal), so the
+weekly job goes on trying and is green; a 403 with no stamp in the file stops
+the build, because the cards would then be claiming a weekly check that is not
+happening. A run that reaches the host writes the file without the stamp, so
+the pull request it opens is how anyone learns the court serves this client
+again, and the cards go back to "checks it every week".
+
+Apart from that stamp the file carries no date of reading, so an unchanged
+source rebuilds byte for byte and the weekly job opens no pull request.
 
 Usage:
     python3 ms/scripts/build_ms_judges.py                 # fetch and build
@@ -365,6 +377,35 @@ def fail(msg):
     raise SystemExit(1)
 
 
+class Refused(Exception):
+    """The host answered HTTP 403: an access decision, not an outage."""
+
+
+def stamp_problems(stamp):
+    """Problems with a roster's `refused` stamp; empty when it is sound."""
+    if (not isinstance(stamp, dict) or set(stamp) != {"since", "lastRead"}
+            or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)) for v in stamp.values())):
+        return ["refused is not {since, lastRead} as two ISO dates"]
+    return []
+
+
+def on_refusal(url, shipped):
+    """The host refused the fetch. A refusal never unpublishes what is shipped
+    (root CLAUDE.md), so where the shipped roster already says so on its cards
+    (its `refused` stamp) the run ends there, the file untouched. A refusal the
+    cards do not yet tell readers about stops the build, so a person adds the
+    stamp. Returns the NOTE line."""
+    stamp = (shipped or {}).get("refused")
+    if stamp is None or stamp_problems(stamp):
+        fail("%s answered HTTP 403 and the shipped roster carries no sound "
+             "`refused` stamp, so its cards still say the lists are checked every "
+             "week. Add \"refused\": {\"since\": <today>, \"lastRead\": <the last "
+             "day a read succeeded>} to the roster; do not retry with another "
+             "client" % url)
+    return ("NOTE — %s answered HTTP 403, as it has since %s; the shipped roster "
+            "(last read %s) is left as it is" % (url, stamp["since"], stamp["lastRead"]))
+
+
 def clean(s):
     return " ".join(html_module.unescape(str(s)).replace("\xa0", " ").split())
 
@@ -418,6 +459,8 @@ def fetch_all(save_dir=None):
                                     timeout=FETCH_TIMEOUT)
                 if resp.status_code >= 500:
                     last = "HTTP %d" % resp.status_code
+                elif resp.status_code == 403:
+                    raise Refused(url)
                 else:
                     resp.raise_for_status()
                     out[court] = resp.content
@@ -858,6 +901,10 @@ def check(payload, maps, appellate_maps, changes=CHANGES, elected=None):
     courts = payload.get("courts") or {}
     if set(courts) != set(COURTS):
         return ["courts are %s, not %s" % (sorted(courts), sorted(COURTS))]
+    if set(payload) - {"courts", "refused"}:
+        problems.append("top-level keys are %s" % sorted(payload))
+    if "refused" in payload:
+        problems += stamp_problems(payload["refused"])
     names = {}
     for court in ("supreme", "appeals"):
         spec, v = COURTS[court], courts[court]
@@ -1139,9 +1186,18 @@ def selftest():
     short = dict(appellate, supreme=appellate["supreme"][:-1])
     expect_fail("an appellate page one seat short", assemble, short, trial, all_maps,
                 appellate_maps, [swap, died], elect)
+    # A refusal ends the run quietly only where the shipped cards already say so.
+    stamp = {"since": "2026-11-27", "lastRead": "2026-12-15"}
+    assert "2026-12-15" in on_refusal("u", {"refused": stamp})
+    for shipped in (None, {}, {"refused": {"since": "November"}}):
+        expect_fail("a refusal the cards do not tell readers about", on_refusal, "u", shipped)
+    stamped = dict(payload, refused=stamp)
+    assert check(stamped, all_maps, appellate_maps, changes=[swap, died], elected=elect) == [], "stamp"
+    for bad in (dict(stamped, refused={"since": "x", "lastRead": "y"}), dict(payload, read="z")):
+        assert check(bad, all_maps, appellate_maps, changes=[swap, died], elected=elect), bad.keys()
     print("%s: selftest OK — appellate cells, the list's two lines per judge, an "
           "address refused as a name, map detection, every way a change goes stale, "
-          "the overlap and seat gates, the judges elected to the 2027 districts and every way that table goes wrong, a judge's own telephone and the shared one "
+          "the overlap and seat gates, a refusal with and without the roster's stamp, the judges elected to the 2027 districts and every way that table goes wrong, a judge's own telephone and the shared one "
           "carried on nobody, and check() catching a hand edit" % LABEL)
 
 
@@ -1184,7 +1240,15 @@ def main():
     if args.offline:
         raw = read_saved(args.offline)
     else:
-        raw = fetch_all(outside_repo(args.save) if args.save else None)
+        try:
+            raw = fetch_all(outside_repo(args.save) if args.save else None)
+        except Refused as exc:
+            shipped = None
+            if os.path.exists(OUT):
+                with open(OUT, encoding="utf-8") as fh:
+                    shipped = json.load(fh)
+            print("%s: %s" % (LABEL, on_refusal(str(exc), shipped)))
+            return
     appellate = {c: parse_appellate(raw[c], c) for c in ("supreme", "appeals")}
     trial = {}
     for c in ("chancery", "circuit"):

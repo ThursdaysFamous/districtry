@@ -1337,7 +1337,16 @@ try {
   //         district, says the names did not load, and names nobody.
   {
     const courtFile = (n) => JSON.parse(readFileSync(join(INSTANCE_DIR, "data", "app", n), "utf8"));
-    const judges = courtFile("ms-judge-roster.json").courts;
+    const judgeFile = courtFile("ms-judge-roster.json");
+    const judges = judgeFile.courts;
+    // What every court card must say about how current the court's pages are:
+    // the last-read date while the file carries the refusal stamp, the weekly
+    // check otherwise (msCourtChecked in ms/index.html).
+    const dmy = (iso) => new Date(`${iso}T12:00:00Z`).toLocaleDateString("en-GB",
+      { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+    const checkedSays = judgeFile.refused
+      ? `since ${dmy(judgeFile.refused.since)} the court's website has turned the app's automated reader away. It was last read on ${dmy(judgeFile.refused.lastRead)}`
+      : "This app checks it every week.";
     const maps = {
       supreme: courtFile("ms-supreme-court-districts.json"),
       appeals: courtFile("ms-court-of-appeals-districts.json"),
@@ -1440,6 +1449,11 @@ try {
           rInfo.text.includes("filled at the election of 3 November 2026"),
         `features here=${ci.length}/${ci27.length} want "${change}" ${rInfo.text.slice(0, 160)}`);
 
+      const unsaid = [["supreme", sInfo], ["appeals", aInfo], ["chancery", cInfo], ["circuit", rInfo]]
+        .filter(([, info]) => !info.text.includes(checkedSays)).map(([court]) => court);
+      check("each of the four court cards says the weekly check, or while the court's website refuses it, since when and when its pages were last read",
+        unsaid.length === 0, `want "${checkedSays}" missing on=${unsaid.join(",")}`);
+
       // Each judge the court's list prints a number of their own for shows it
       // on the card (read since 2026-10-17). The card writes hyphens as U+2011.
       const plain = (s) => s.replace(/\u2011/g, "-");
@@ -1528,7 +1542,8 @@ try {
         const others = nobody(info, court).filter((n) => !elected.includes(n));
         if (!elected.length || !elected.every((n) => info.text.includes(n)) || others.length ||
             !/elected on 3 november 2026 to the/i.test(info.text) || redrawn.test(info.text) ||
-            !/Secretary of State's certification/.test(info.text) || !links.includes(block.readFrom)) {
+            !/Secretary of State's certification/.test(info.text) || !links.includes(block.readFrom) ||
+            !info.text.includes(checkedSays)) {
           bad.push(`${court} ${unit}: elected=${elected.length} others=${others.slice(0, 2)} ${info.text.slice(0, 160)}`);
         }
       }

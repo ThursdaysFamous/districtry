@@ -276,11 +276,17 @@ re-reads the list and deletes the entry. `CHANGES` is empty since 2026-12-15: th
 November print the five changes it carried (four chancellors appointed in 2026, two of them after a
 chancellor's death, and one circuit judge). **THE COURT'S WEBSITE HAS REFUSED THIS PROJECT'S CLIENT
 SINCE LATE NOVEMBER 2026** (HTTP 403 on robots.txt and every page, from GitHub's runners and from a
-cloud session; the weekly job last succeeded on 20 November and has failed at its first fetch since).
+cloud session; the weekly job last succeeded on 20 November and was refused at its first fetch on 27
+November, 4 December and 11 December).
 The refusal is not worked around with another client. Adam chose on 2026-12-14 to have the court's
 public pages read once in his own Chrome when a change is suspected, stopping at any challenge; the
 builder's docstring records the first such read (2026-12-15) and how the shipped file was brought up
-to it. **THE PDF LISTS ALSO PRINT THE JUDGES'
+to it. **WHILE THE WEBSITE REFUSES, THE FILE CARRIES A `refused` STAMP AND THE CARDS PRINT IT** (Adam,
+2026-12-15, "reword"): `since`, the first refused weekly run, and `lastRead`, the day of the last
+browser read, moved by hand after each one. With the stamp all four court cards say since when the
+website has turned the reader away and when its pages were last read, and the weekly job ends with a
+note and leaves the file as it is; a 403 with no stamp in the file fails the job; a run that reaches
+the host writes the file without the stamp, and the cards say "checks it every week" again. **THE PDF LISTS ALSO PRINT THE JUDGES'
 STAFF, SOME WITH STREET ADDRESSES**: the parse reads each judge's name and, since 2026-10-17 on
 Adam's ruling that a number an official government source prints beside an official is published,
 the judge's own telephone, read by position from the list's Phone column so the fax beside it is
