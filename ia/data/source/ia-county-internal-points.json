@@ -30,13 +30,6 @@
    "name": "Johnson County",
    "slug": "johnson"
   },
-  "linn": {
-   "fips": "113",
-   "lat": 42.0760741,
-   "lng": -91.5962062,
-   "name": "Linn County",
-   "slug": "linn"
-  },
   "tama": {
    "fips": "171",
    "lat": 42.074848,

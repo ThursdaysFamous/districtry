@@ -1137,11 +1137,17 @@ def check_linn():
         sys.exit("check-county-district-numbering: FAIL -- Linn's disagreement "
                  "has moved: %s, against the recorded %s"
                  % (", ".join(disagree), ", ".join(LINN_DISAGREE)))
+    # 2026-12-14: Linn's auditor's office explained the five. Each straddles
+    # Districts 2 and 3 after annexations, with most voters in District 2
+    # (CR01 2,214 / 57, CR04 1,604 / 259; CR07, CR27 and Hiawatha 03 list 0
+    # in District 3), so each also votes in District 3's contest. The
+    # district lines did not move: the county's own district file matches
+    # this layer's three districts (IoU 0.989-0.999), which is the numbering
+    # witness in build_ia_supervisor_roster.py's NUMBERING_CHECKED.
     print("check-county-district-numbering: Linn -- %d of %d precinct(s) the "
           "county certifies in its District 3 land in this layer's district 3, "
-          "and %d land wholly inside its district 2 (%s). The layer's district "
-          "3 is a strict subset of the county's, so this is two plans and not "
-          "two numberings; Linn stays withheld."
+          "and %d land mostly inside its district 2 (%s): split precincts, "
+          "which the county confirmed on 2026-12-14, not a second plan."
           % (len(canvass) - len(disagree), len(canvass), len(disagree),
              ", ".join(disagree)))
 
