@@ -1424,7 +1424,6 @@ try {
           cNotes.every((n) => cInfo.text.includes(n.text) && cLinks.includes(n.url)) &&
           (cDistrict.members || []).filter((m) => m.source).every((m) =>
             cInfo.text.includes(m.note) && cLinks.includes(m.source.url)) &&
-          (cNotes.length > 0 || (cDistrict.members || []).some((m) => m.source)) &&
           (judges.chancery.listUpdated ? /where these names come from/i.test(cInfo.text) : true),
         `features here=${ch.length} notes=${cNotes.length} ${cInfo.text.slice(0, 160)}`);
 

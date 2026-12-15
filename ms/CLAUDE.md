@@ -269,13 +269,18 @@ not drawn either, so those cards list every judge of the district (gap `ms-court
 **THE JUDGES COME FROM THE JUDICIARY'S OWN LISTS, AND THE TRIAL-COURT LISTS TRAIL THE BENCH**
 (`ms/scripts/build_ms_judges.py`, weekly as a reviewed PR, `--selftest` and `--check` in CI). The
 Supreme Court's and the Court of Appeals' pages of their judges are HTML; the chancellors and circuit
-judges are two PDF lists, dated 1 August 2025 and 4 February 2026 when they were read on
-2026-10-15. Five changes since those dates, each from the court's own news or the Governor's own
-announcement, are applied on top (`CHANGES`): two chancellors replaced; two chancellors who died, in
-the 5th and 9th Chancery Districts, each replaced by the Governor's appointee (announced on 16 and 13
-November 2026 and read here on 2026-12-14; until then the cards said no appointment had been
-announced); and a circuit judge who joined the Supreme Court and was replaced. Every entry fails the build once the list catches up with
-it, and a person then re-reads the list and deletes the entry. **THE PDF LISTS ALSO PRINT THE JUDGES'
+judges are two PDF lists, both dated 24 November 2026 when they were read on 2026-12-15. A change
+since a list was printed, from the court's own news or the Governor's own announcement, is applied on
+top (`CHANGES`), and every entry fails the build once the list catches up with it, so a person
+re-reads the list and deletes the entry. `CHANGES` is empty since 2026-12-15: the lists of 24
+November print the five changes it carried (four chancellors appointed in 2026, two of them after a
+chancellor's death, and one circuit judge). **THE COURT'S WEBSITE HAS REFUSED THIS PROJECT'S CLIENT
+SINCE LATE NOVEMBER 2026** (HTTP 403 on robots.txt and every page, from GitHub's runners and from a
+cloud session; the weekly job last succeeded on 20 November and has failed at its first fetch since).
+The refusal is not worked around with another client. Adam chose on 2026-12-14 to have the court's
+public pages read once in his own Chrome when a change is suspected, stopping at any challenge; the
+builder's docstring records the first such read (2026-12-15) and how the shipped file was brought up
+to it. **THE PDF LISTS ALSO PRINT THE JUDGES'
 STAFF, SOME WITH STREET ADDRESSES**: the parse reads each judge's name and, since 2026-10-17 on
 Adam's ruling that a number an official government source prints beside an official is published,
 the judge's own telephone, read by position from the list's Phone column so the fax beside it is
