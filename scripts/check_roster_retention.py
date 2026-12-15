@@ -164,14 +164,6 @@ ACCEPTED_DROPS = {
         "Bremer withheld 2026-10-01 -- its own district numbering has not been "
         "measured against this layer's (3 district(s) at the base); its "
         "supervisors still appear on the County card",
-    "ia/data/app/ia-supervisor-members.json:069":
-        "Franklin withheld 2026-10-01 -- its own district numbering has not been "
-        "measured against this layer's (3 district(s) at the base); its "
-        "supervisors still appear on the County card",
-    "ia/data/app/ia-supervisor-members.json:113":
-        "Linn withheld 2026-10-01 -- its own district numbering has not been "
-        "measured against this layer's (3 district(s) at the base); its "
-        "supervisors still appear on the County card",
     # Roscommon's board page (roscommoncounty.net/202/Board-of-Commissioners),
     # read 2026-12-01 through the scraper's own robots gate, lists its five
     # commissioners as plain text with NO mailto and no address anywhere in

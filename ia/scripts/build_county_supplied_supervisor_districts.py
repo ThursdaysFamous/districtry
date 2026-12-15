@@ -221,6 +221,36 @@ COUNTIES = {
             "Belmond city": ["4", "5"],
         },
     },
+    "Franklin": {
+        "fips": "069",
+        "blocks": 1435,
+        "population": 10019,
+        "files": {},
+        "districts": 3,
+        # Printed in the legend of the county's own map, "Franklin County, IA
+        # Supervisor Districts, Effective February 22, 2022".
+        "witness": {"1": 3346, "2": 3325, "3": 3348},
+        "witness_cite": ("Franklin County's own map, 'Supervisor Districts, "
+                         "Effective February 22, 2022', legend populations"),
+        "source": "FRANKLIN-COUNTY-2026-PRIMARY-PRECINCTS",
+        "source_url": ("https://www.franklincountyia.gov/government/"
+                       "board_of_supervisors/index.php"),
+        "out": "franklin-supervisor-districts.geojson",
+        # The precincts entitled to vote in each district's contest in the
+        # certified 2 June 2026 primary (electionresults.iowa.gov, Franklin,
+        # election 126117, version 374876). District 3 was not on that ballot;
+        # the certified 5 November 2024 general (election 122357, version
+        # 355069) voted its contest in exactly these four precincts. Names are
+        # the precinct layer's own, which match the 2026 returns letter for
+        # letter (the 2024 returns add " - HD School" to the Hampton four).
+        "precincts": {
+            "1": ["Geneva/Ingham/East Mott", "Grant/Osceola", "Hamilton/Reeve",
+                  "Hampton 2", "Marion"],
+            "2": ["Hampton 1", "Hampton 3", "Hampton 4"],
+            "3": ["Oakland/Morgan/Lee", "Richland/Ross/West Fork", "West Mott",
+                  "Wisner/Scott"],
+        },
+    },
 }
 
 MIN_DISTRICT_BOX_PT2 = 5000   # legend swatches are far smaller
@@ -430,6 +460,31 @@ def pdf_districts(county, cfg, geo):
     return out
 
 
+PRECINCTS_PATH = os.path.join(REPO_ROOT, "data", "app", "ia-precincts.json")
+
+
+def precinct_districts(county, cfg, geo):
+    """A county whose districts are whole precincts: each district is the union
+    of the precincts its contest was voted in. Every precinct the layer draws
+    in the county must be named exactly once."""
+    shape, transform, unary_union = geo["shape"], geo["transform"], geo["unary_union"]
+    with open(PRECINCTS_PATH) as f:
+        feats = [x for x in json.load(f)["features"]
+                 if x["properties"].get("geoid") == "19" + cfg["fips"]]
+    by_name = {}
+    for x in feats:
+        name = x["properties"]["name"]
+        if name in by_name:
+            fail("%s: precinct %r is drawn twice" % (county, name))
+        by_name[name] = transform(geo["fwd"], shape(x["geometry"])).buffer(0)
+    named = [n for ns in cfg["precincts"].values() for n in ns]
+    if sorted(named) != sorted(by_name) or len(set(named)) != len(named):
+        fail("%s: the plan names precincts %s and the precinct layer draws %s"
+             % (county, sorted(named), sorted(by_name)))
+    return {k: unary_union([by_name[n] for n in ns]).buffer(0)
+            for k, ns in cfg["precincts"].items()}
+
+
 def fit_drawn(name, drawn, county, geo, crs=PLAN_CRS):
     """Bounding-box start, then affine least squares against the real outline.
 
@@ -629,6 +684,8 @@ def main():
         blocks = fetch_blocks(cfg)
         if county == "Jones":
             dist = jones_districts(geo)
+        elif "precincts" in cfg:
+            dist = precinct_districts(county, cfg, geo)
         else:
             crs = cfg.get("drawn_crs", PLAN_CRS)
             to_drawn = Transformer.from_crs("EPSG:4326", crs, always_xy=True)
@@ -641,8 +698,9 @@ def main():
                 to_p = Transformer.from_crs(crs, PLAN_CRS, always_xy=True)
                 dist = {k: transform(lambda x, y, z=None: to_p.transform(x, y), v).buffer(0)
                         for k, v in dist.items()}
-        if sorted(dist) != ["1", "2", "3", "4", "5"]:
-            fail("%s: districts %s, expected 1-5" % (county, sorted(dist)))
+        want = [str(i) for i in range(1, cfg.get("districts", 5) + 1)]
+        if sorted(dist) != want:
+            fail("%s: districts %s, expected %s" % (county, sorted(dist), want))
         shipped, pops, where = resolve(county, cfg, dist, blocks, geo)
         gate(county, cfg, pops, where)
         if "places" in cfg:

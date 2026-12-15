@@ -174,6 +174,30 @@ MIN_DISTRICTS = 16
 # are a second witness to the county page's own numbering, since a supervisor
 # must live in the district they hold and run for.
 NUMBERING_CHECKED = {
+    "Linn": {
+        "map": {"1": "1", "2": "2", "3": "3"},
+        "checked": "2026-12-14",
+        "witness": "the county's own district file (ElectionsCountySupervisorDistrict "
+                   "on Linn County's open-data portal, to which the auditor's "
+                   "office pointed this project on 2026-12-14) draws the same "
+                   "three districts under the same numbers: each overlaps this "
+                   "layer's same-numbered district at IoU 0.989 to 0.999. The "
+                   "five precincts that had looked like a second plan (Cedar "
+                   "Rapids 01, 04, 07, 27 and Hiawatha 03) straddle Districts 2 "
+                   "and 3 after annexations, the office wrote; the lines did "
+                   "not move",
+    },
+    "Franklin": {
+        "map": {"1": "1", "2": "2", "3": "3"},
+        "checked": "2026-12-14",
+        "witness": "this layer draws Franklin's 2022 plan from the precincts "
+                   "that voted in each district's contest (the certified 2 "
+                   "June 2026 primary for Districts 1 and 2, the 5 November "
+                   "2024 general for District 3), so each district's precincts "
+                   "lie wholly inside the same-numbered district; the county's "
+                   "board page names a district beside each supervisor and "
+                   "Richard Lukensmeyer ran in District 2's 2026 primary",
+    },
     "Howard": {
         "map": {"1": "1", "2": "2", "3": "3"},
         "checked": "2026-10-01",
@@ -745,6 +769,12 @@ CORRESPONDENCE_ROSTERS = {
 # county, and FAILS when the scraper keys the county's own page, because a page
 # the county publishes is re-read every week and these are not.
 RESULTS_ROSTERS = {
+    "Linn": {
+        "districts": {"1": "Kirsten Running-Marquardt", "2": "Sami Scheetz",
+                      "3": "Brandy Zumbach Meisheid"},
+        "evidence": "won 3 in the 2024 general; ran in 1 and 2 in the 2026 "
+                    "primary",
+    },
     "Adair": {
         "districts": {"1": "Matt Wedemeyer", "2": "Jodie Hoadley",
                       "3": "Jerry Walker", "4": "Nathan Ross Baier",
