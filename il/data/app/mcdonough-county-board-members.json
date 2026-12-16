@@ -6,15 +6,8 @@
         "name": "Larry Aurelio",
         "party": "R",
         "phone": "309-837-4999",
-        "termExpires": 2026
-      },
-      {
-        "email": "blakeleyfarms@gmail.com",
-        "name": "Eric Blakeley",
-        "party": "R",
-        "phone": "309-313-1393",
-        "role": "Chair",
-        "termExpires": 2026
+        "role": "Vice-Chair",
+        "termExpires": 2030
       },
       {
         "email": "kw-durkin@comcast.net",
@@ -24,18 +17,25 @@
         "termExpires": 2028
       },
       {
+        "email": "timothyfrier@gmail.com",
+        "name": "Tim Frier",
+        "party": "D",
+        "phone": "309-313-5678",
+        "termExpires": 2028
+      },
+      {
         "email": "elderahenderson@gmail.com",
         "name": "Allen Henderson",
         "party": "D",
         "phone": "309-387-3605",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "mdkirby63@hotmail.com",
         "name": "Michael Kirby",
         "party": "D",
         "phone": "309-833-3974",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "jraby29@gmail.com",
@@ -60,7 +60,7 @@
         "name": "Eric Chapman",
         "party": "R",
         "phone": "309-696-3523",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "ccook8907@gmail.com",
@@ -74,7 +74,7 @@
         "name": "David Cortelyou",
         "party": "R",
         "phone": "309-333-1452",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "jne6495@gmail.com",
@@ -95,14 +95,14 @@
         "name": "Travis Hiel",
         "party": "R",
         "phone": "309-775-3333",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "cmurph984@gmail.com",
         "name": "Clayton Murphy",
         "party": "R",
         "phone": "309-252-2595",
-        "termExpires": 2026
+        "termExpires": 2030
       }
     ],
     "sourceUrl": "http://mcg.mcdonough.il.us/members.html"
@@ -114,15 +114,15 @@
         "name": "Mike Cox",
         "party": "R",
         "phone": "309-255-0643",
-        "role": "Vice-Chair",
-        "termExpires": 2026
+        "role": "Chair",
+        "termExpires": 2030
       },
       {
         "email": "vlkipling3@gmail.com",
         "name": "Vicky Kipling",
         "party": "R",
         "phone": "309-333-3883",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "rjlitch22@gmail.com",
@@ -136,7 +136,7 @@
         "name": "Jarad Royer",
         "party": "R",
         "phone": "309-255-1564",
-        "termExpires": 2026
+        "termExpires": 2030
       },
       {
         "email": "smithfarms01@outlook.com",
