@@ -1018,9 +1018,9 @@ footer.site-footer a { color: var(--accent-deep); }
       <tbody>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 1</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 1"><span itemprop="name">Alexis E. Esparza</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 2</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 2"><span itemprop="name">Kamilah A. Bywaters</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
-      <tr><td>District 3</td><td class="who">Vacant</td><td></td><td></td></tr>
+      <tr itemscope itemtype="https://schema.org/Person"><td>District 3</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 3"><span itemprop="name">Natalia Jordan</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 4</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 4"><span itemprop="name">Eileen Eady</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
-      <tr itemscope itemtype="https://schema.org/Person"><td>District 5</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 5"><span itemprop="name">Brittney M. Miller</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7025180599">work (702) 518-0599</a></td></tr>
+      <tr itemscope itemtype="https://schema.org/Person"><td>District 5</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 5"><span itemprop="name">Brittney Miller</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7025180599">work (702) 518-0599</a></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 6</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 6"><span itemprop="name">Jovan A. Jackson</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7026955643">work (702) 695-5643</a></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 7</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 7"><span itemprop="name">C.H. Miller</span></td><td itemprop="affiliation">Democratic</td><td></td></tr>
       <tr itemscope itemtype="https://schema.org/Person"><td>District 8</td><td class="who"><meta itemprop="jobTitle" content="Assembly member, District 8"><span itemprop="name">Duy Nguyen</span></td><td itemprop="affiliation">Democratic</td><td><a href="tel:7252771570">work (725) 277-1570</a></td></tr>
@@ -1504,6 +1504,17 @@ footer.site-footer a { color: var(--accent-deep); }
         },
         {
           "@type": "OrganizationRole",
+          "@id": "https://districtry.com/nv/state-legislature.html#role-2-3-district-3",
+          "roleName": "Assembly member",
+          "namedPosition": "District 3",
+          "member": {
+            "@type": "Person",
+            "name": "Natalia Jordan",
+            "affiliation": "Democratic"
+          }
+        },
+        {
+          "@type": "OrganizationRole",
           "@id": "https://districtry.com/nv/state-legislature.html#role-2-4-district-4",
           "roleName": "Assembly member",
           "namedPosition": "District 4",
@@ -1520,7 +1531,7 @@ footer.site-footer a { color: var(--accent-deep); }
           "namedPosition": "District 5",
           "member": {
             "@type": "Person",
-            "name": "Brittney M. Miller",
+            "name": "Brittney Miller",
             "affiliation": "Democratic",
             "telephone": "(702) 518-0599"
           }
@@ -1975,7 +1986,10 @@ footer.site-footer a { color: var(--accent-deep); }
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "District 3"
+          "name": "District 3",
+          "item": {
+            "@id": "https://districtry.com/nv/state-legislature.html#role-2-3-district-3"
+          }
         },
         {
           "@type": "ListItem",
