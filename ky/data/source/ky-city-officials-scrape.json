@@ -3678,7 +3678,7 @@
     }
    ],
    "phone": "(859) 620-1852",
-   "population": "258",
+   "population": "144",
    "searchCounty": "Kenton",
    "sourceUrl": "https://kydlgweb.ky.gov/Cities/16_CityView.cfm?City_ID=132",
    "zip": "41051"
@@ -31347,10 +31347,8 @@
      "title": "City Attorney"
     },
     {
-     "email": "jgatlin@gatlinvoelker.com",
      "first": "Jack",
      "last": "Gatlin",
-     "phone": "(859) 781-9100",
      "title": "City Attorney"
     },
     {
@@ -41985,7 +41983,7 @@
  "source": {
   "counties": 120,
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-10",
+  "read": "2026-12-16",
   "url": "https://kydlgweb.ky.gov/Cities/16_CityHome.cfm"
  }
 }
