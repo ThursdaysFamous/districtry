@@ -20,10 +20,15 @@
     "url": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/2"
   },
   "3": {
-    "vacant": true,
-    "vacantWhy": "The Nevada Assembly's page for this seat reads Vacant.",
-    "sourceUrl": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/3",
-    "asOf": "2026-11-25"
+    "name": "Natalia Jordan",
+    "party": "Democratic",
+    "email": "Natalia.Jordan@asm.state.nv.us",
+    "capitolOffice": [
+      "Room 4114",
+      "Mail during session: c/o Nevada Assembly, 401 South Carson Street, Carson City, NV 89701-4747",
+      "(775) 684-8599"
+    ],
+    "url": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/3"
   },
   "4": {
     "name": "Eileen Eady",
@@ -36,7 +41,7 @@
     "url": "https://www.leg.state.nv.us/App/Legislator/A/Assembly/Current/4"
   },
   "5": {
-    "name": "Brittney M. Miller",
+    "name": "Brittney Miller",
     "party": "Democratic",
     "email": "Brittney.Miller@asm.state.nv.us",
     "phone": "work (702) 518-0599",
