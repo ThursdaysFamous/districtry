@@ -1,6 +1,6 @@
 {
  "askedAbout": {},
- "readOn": "2026-12-09",
+ "readOn": "2026-12-16",
  "source": {
   "countyPages": "https://www.kycourts.gov/Courts/County-Information/Pages/<County>.aspx",
   "courtOfAppeals": "https://www.kycourts.gov/Courts/Court-of-Appeals/Pages/default.aspx",
@@ -537,7 +537,7 @@
       "court": "Circuit Court",
       "division": 2,
       "name": "Michael O. Caperton",
-      "role": "Judge"
+      "role": "Chief Circuit Judge"
      },
      {
       "court": "Family Court",
@@ -1667,6 +1667,11 @@
      {
       "court": "District Court",
       "name": "Anthony Jones",
+      "role": "Judge"
+     },
+     {
+      "court": "District Court",
+      "name": "Faulkner.jpg",
       "role": "Judge"
      },
      {
