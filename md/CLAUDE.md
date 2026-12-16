@@ -78,9 +78,10 @@ proved on every build against the page it cites by `md/scripts/build_md_county_c
 through the shared council module (`md/data/app/md-county-commissioners.json`). Nineteen counties'
 own pages are cited; Baltimore County's and Charles's refused this project's reader, so their seats
 cite the Maryland State Archives' Maryland Manual; Kent's refused it and Somerset's robots.txt bars
-every reader, so theirs cite the State Archives' results of the 3 November 2026 election, as do the
-seats a county's page has not yet caught up with. Every note that cites the Archives credits them, as
-they ask. Calvert's board changes on 15 December 2026. County executives, the sheriff, the state's
+every reader, so theirs cite the State Archives' results of the 3 November 2026 election, as does the
+seat the Manual misspells (Baltimore County's District 4). Every note that cites the Archives credits
+them, as they ask. Re-read 2026-12-16: Calvert's new board, and every county page caught up with the
+2026 election. County executives, the sheriff, the state's
 attorney, the clerk of the circuit court and the register of wills are not named (gap
 `md-county-officials`). Baltimore City's County card points to the City card, which names its mayor
 and council.

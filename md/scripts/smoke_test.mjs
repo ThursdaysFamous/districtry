@@ -1090,7 +1090,7 @@ try {
   //    or Commission District layer draws, and the card says so; St.
   //    Mary's elects every seat countywide and says so on each; Kent's names
   //    come from the State Archives' 2026 results and the card credits them;
-  //    Calvert's board changes on 15 December 2026 and the card says so; and
+  //    Calvert names the board that took office on 15 December 2026; and
   //    Baltimore City, part of no county, points to the City card.
   {
     const counties = shipped("state-counties.json");
@@ -1110,10 +1110,10 @@ try {
         point: "39.20900,-76.06660",
         want: [/Maryland State Archives' results of the November 3, 2026 election/, /appointment since would not show/],
         perSeat: true, unwanted: [] },
-      { name: "the County card in Prince Frederick names Calvert's sitting board and says the board elected in November takes office on December 15",
+      { name: "the County card in Prince Frederick names Calvert's board, which took office on December 15, with no date sentence left",
         point: "38.54040,-76.58440",
-        want: [/December 15/, /At large/],
-        perSeat: true, unwanted: [] },
+        want: [/At large/],
+        perSeat: true, unwanted: [/December 15/, /names change/] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
