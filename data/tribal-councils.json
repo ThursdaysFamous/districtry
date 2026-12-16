@@ -68,7 +68,7 @@
      "role": "Tribal Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0080": {
    "source": "nation",
@@ -164,7 +164,7 @@
      "district": "Cattaraugus"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0120": {
    "source": "nation",
@@ -194,7 +194,7 @@
      "role": "Tribal Council Member at Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0125": {
    "source": "nation",
@@ -212,7 +212,7 @@
      "role": "Tribal Treasurer"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0140": {
    "source": "nation",
@@ -251,7 +251,7 @@
      "note": "the same page also spells it Connors"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0155": {
    "source": "nation",
@@ -285,7 +285,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0170": {
    "source": "nation",
@@ -315,7 +315,7 @@
      "role": "Treasurer"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0185": {
    "source": "nation",
@@ -350,7 +350,7 @@
      "email": "d.saulque@bentontribe.org"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0225": {
    "source": "nation",
@@ -383,7 +383,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0250": {
    "source": "nation",
@@ -418,7 +418,7 @@
      "email": "christina.miller@bigpinepaiute.org"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0265": {
    "source": "nation",
@@ -448,7 +448,7 @@
      "role": "Member-at-Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0275": {
    "source": "nation",
@@ -474,7 +474,7 @@
      "role": "Tribal Secretary"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0290": {
    "source": "nation",
@@ -504,7 +504,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0325": {
    "source": "nation",
@@ -534,7 +534,7 @@
      "role": "Councilmember"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0335": {
    "source": "nation",
@@ -592,7 +592,7 @@
      "email": "mildredholmes@boisforte-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0360": {
    "source": "nation",
@@ -625,7 +625,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0435": {
    "source": "nation",
@@ -656,7 +656,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0440": {
    "source": "nation",
@@ -694,7 +694,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0510": {
    "source": "nation",
@@ -754,7 +754,7 @@
      "district": "Off-Reservation"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0525": {
    "source": "nation",
@@ -784,7 +784,7 @@
      "role": "Executive Committee Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0540": {
    "source": "nation",
@@ -880,7 +880,7 @@
      "district": "Cattaraugus"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0575": {
    "source": "nation",
@@ -913,7 +913,7 @@
      "note": "the same page also describes this member as serving as Vice-Chairman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0635": {
    "source": "nation",
@@ -943,7 +943,8 @@
      "role": "Councilman-At-Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-08",
+   "carriedFrom": "2026-12-08"
   },
   "0690": {
    "source": "nation",
@@ -976,7 +977,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0695": {
    "source": "nation",
@@ -1053,7 +1054,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0760": {
    "source": "nation",
@@ -1144,7 +1145,7 @@
      "note": "Management and Budget Chair"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0780": {
    "source": "nation",
@@ -1174,7 +1175,7 @@
      "role": "Councilwoman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0820": {
    "source": "nation",
@@ -1294,7 +1295,7 @@
      "termEnds": "2027"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0940": {
    "source": "nation",
@@ -1354,7 +1355,7 @@
      "district": "Off-Reservation"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0955": {
    "source": "nation",
@@ -1384,7 +1385,7 @@
      "role": "Member at Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0965": {
    "source": "nation",
@@ -1443,7 +1444,7 @@
      "phone": "(208) 759-3100 ext. 1292"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "0975": {
    "source": "nation",
@@ -1519,7 +1520,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1055": {
    "source": "nation",
@@ -1557,7 +1558,7 @@
      "role": "Tribal Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1070": {
    "source": "nation",
@@ -1595,7 +1596,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1075": {
    "source": "nation",
@@ -1633,7 +1634,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1125": {
    "source": "nation",
@@ -1666,7 +1667,7 @@
      "district": "District II"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1135": {
    "source": "nation",
@@ -1735,7 +1736,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1260": {
    "source": "nation",
@@ -1768,7 +1769,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1280": {
    "source": "nation",
@@ -1806,7 +1807,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1310": {
    "source": "nation",
@@ -1923,7 +1924,7 @@
      "phone": "520-562-9756"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1340": {
    "source": "nation",
@@ -1953,7 +1954,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1370": {
    "source": "nation",
@@ -1991,7 +1992,7 @@
      "role": "Councilor"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1380": {
    "source": "nation",
@@ -2021,7 +2022,7 @@
      "role": "Tribal Representative"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1410": {
    "source": "nation",
@@ -2252,7 +2253,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1490": {
    "source": "nation",
@@ -2314,7 +2315,7 @@
      "email": "ccarpenter@hoopa-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1505": {
    "source": "nation",
@@ -2450,7 +2451,7 @@
      "district": "First Mesa Consolidated Villages"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1515": {
    "source": "nation",
@@ -2498,7 +2499,7 @@
      "phone": "707-472-2100 ext. 1408"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1545": {
    "source": "nation",
@@ -2562,7 +2563,7 @@
      "email": "Jonell.Tapija@hualapai-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1550": {
    "source": "nation",
@@ -2592,7 +2593,7 @@
      "role": "Sergeant-at-Arms"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1555": {
    "source": "nation",
@@ -2625,7 +2626,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1610": {
    "source": "nation",
@@ -2723,7 +2724,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1690": {
    "source": "nation",
@@ -2753,7 +2754,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1735": {
    "source": "nation",
@@ -2839,7 +2840,8 @@
      "termEnds": "Nov 2, 2027"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-08",
+   "carriedFrom": "2026-12-08"
   },
   "1775": {
    "source": "nation",
@@ -2869,7 +2871,7 @@
      "role": "Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1815": {
    "source": "nation",
@@ -2907,7 +2909,7 @@
      "role": "Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1825": {
    "source": "state-list",
@@ -3011,7 +3013,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1880": {
    "source": "nation",
@@ -3100,7 +3102,7 @@
      "role": "Tribal Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1915": {
    "source": "nation",
@@ -3138,7 +3140,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1940": {
    "source": "nation",
@@ -3171,7 +3173,7 @@
      "district": "District III"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "1963": {
    "source": "nation",
@@ -3284,7 +3286,7 @@
      "role": "Secretary/Treasurer"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2055": {
    "source": "nation",
@@ -3323,7 +3325,7 @@
      "email": "dawn.pendleton@lowersioux-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2070": {
    "source": "nation",
@@ -3377,7 +3379,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2085": {
    "source": "nation",
@@ -3407,7 +3409,7 @@
      "role": "Councilmember"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2130": {
    "source": "nation",
@@ -3434,7 +3436,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2150": {
    "source": "nation",
@@ -3479,7 +3481,7 @@
      "district": "Bradley District"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2175": {
    "source": "nation",
@@ -3525,7 +3527,7 @@
      "role": "Legislator"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2190": {
    "source": "nation",
@@ -3555,7 +3557,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2255": {
    "source": "nation",
@@ -3585,7 +3587,7 @@
      "role": "Tribal Representative"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2285": {
    "source": "nation",
@@ -3655,7 +3657,7 @@
      "note": "White Earth Reservation Secretary/Treasurer"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2300": {
    "source": "nation",
@@ -3754,7 +3756,7 @@
      "district": "Tucker"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2315": {
    "source": "nation",
@@ -3827,7 +3829,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2375": {
    "source": "nation",
@@ -3873,7 +3875,7 @@
      "role": "Councilmember"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2430": {
    "source": "nation",
@@ -4027,7 +4029,7 @@
      "email": "lesteryazzie@navajo-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2460": {
    "source": "nation",
@@ -4065,7 +4067,7 @@
      "role": "7th Council"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2475": {
    "source": "nation",
@@ -4107,7 +4109,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2495": {
    "source": "nation",
@@ -4137,7 +4139,7 @@
      "role": "Member at Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2535": {
    "source": "nation",
@@ -4233,7 +4235,7 @@
      "district": "Cattaraugus"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2560": {
    "source": "nation",
@@ -4297,7 +4299,7 @@
      "email": "khill@oneidanation.org"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2580": {
    "source": "nation",
@@ -4392,7 +4394,7 @@
      "phone": "760-891-3535"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2680": {
    "source": "nation",
@@ -4420,7 +4422,7 @@
      "name": "Thomas J. Cupis",
      "role": "Treasurer",
      "email": "Thomas.Cupis@pascuayaqui-nsn.gov",
-     "phone": "520.879.5009",
+     "phone": "520.883.5009",
      "phonesExtra": [
       "cell 520.780.0759"
      ]
@@ -4486,7 +4488,7 @@
      "phone": "520.883.5028"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2685": {
    "source": "nation",
@@ -4513,7 +4515,7 @@
      "role": "Tribal Council Member at Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2715": {
    "source": "nation",
@@ -4543,7 +4545,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2745": {
    "source": "nation",
@@ -4617,7 +4619,7 @@
      "role": "Member-at-Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2865": {
    "source": "nation",
@@ -4718,7 +4720,7 @@
      "role": "Member At Large"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2910": {
    "source": "nation",
@@ -4752,7 +4754,7 @@
      "role": "Council Person IV"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2925": {
    "source": "nation",
@@ -4790,7 +4792,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2980": {
    "source": "nation",
@@ -4852,7 +4854,7 @@
      "termEnds": "2028"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "2985": {
    "source": "nation",
@@ -4957,7 +4959,7 @@
      "email": "memberatlarge@quileutetribe.com"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3040": {
    "source": "nation",
@@ -5011,7 +5013,8 @@
      "role": "7th Councilwomen"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-08",
+   "carriedFrom": "2026-12-08"
   },
   "3075": {
    "source": "state-list",
@@ -5029,7 +5032,7 @@
      "role": "Assistant Chief"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3085": {
    "source": "nation",
@@ -5092,7 +5095,7 @@
      "termEnds": "July 2027"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3095": {
    "source": "nation",
@@ -5130,7 +5133,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3100": {
    "source": "nation",
@@ -5295,7 +5298,7 @@
      "email": "kathy.council@puliklatribe.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3220": {
    "source": "nation",
@@ -5333,7 +5336,7 @@
      "role": "Member-At-Large 3"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3250": {
    "source": "nation",
@@ -5384,7 +5387,7 @@
      "termEnds": "2029"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3280": {
    "source": "nation",
@@ -5460,7 +5463,7 @@
      "role": "Representative"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3320": {
    "source": "nation",
@@ -5494,7 +5497,7 @@
      "role": "Sub-Chief"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3340": {
    "source": "nation",
@@ -5547,7 +5550,7 @@
      "district": "Lehi District"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3355": {
    "source": "nation",
@@ -5645,7 +5648,7 @@
      "role": "Delegate"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3540": {
    "source": "nation",
@@ -5675,7 +5678,7 @@
      "role": "Business Committee Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3635": {
    "source": "nation",
@@ -5762,7 +5765,7 @@
      "phone": "906-440-8294"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3665": {
    "source": "nation",
@@ -5795,7 +5798,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3680": {
    "source": "nation",
@@ -5817,7 +5820,7 @@
      "role": "Secretary/Treasurer"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3735": {
    "source": "nation",
@@ -5855,7 +5858,7 @@
      "role": "Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3750": {
    "source": "nation",
@@ -5905,7 +5908,7 @@
      "note": "the council block lists this member with no term, unlike the others"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3780": {
    "source": "nation",
@@ -5940,7 +5943,7 @@
      "email": "gshipman@shoalwaterbay-nsn.gov"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3825": {
    "source": "nation",
@@ -5997,7 +6000,7 @@
      "email": "gwilbur@skokomish.org"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3855": {
    "source": "nation",
@@ -6035,7 +6038,8 @@
      "role": "Councilwoman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-08",
+   "carriedFrom": "2026-12-08"
   },
   "3860": {
    "source": "nation",
@@ -6085,7 +6089,7 @@
      "role": "Council"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3870": {
    "source": "nation",
@@ -6115,7 +6119,7 @@
      "role": "Sergeant of Arms"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3885": {
    "source": "state-list",
@@ -6148,7 +6152,7 @@
      "role": "Council Member II"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3955": {
    "source": "nation",
@@ -6247,7 +6251,7 @@
      "district": "Off-Reservation"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "3985": {
    "source": "nation",
@@ -6321,7 +6325,7 @@
      "role": "Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4015": {
    "source": "nation",
@@ -6359,7 +6363,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4045": {
    "source": "nation",
@@ -6441,7 +6445,7 @@
      "role": "Member At-Large, Lassen County"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4075": {
    "source": "nation",
@@ -6545,7 +6549,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4110": {
    "source": "nation",
@@ -6575,7 +6579,7 @@
      "role": "Tribal Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4130": {
    "source": "nation",
@@ -6608,7 +6612,7 @@
      "district": "Brighton"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4180": {
    "source": "nation",
@@ -6643,7 +6647,7 @@
      "email": "jjthompson@timbisha.com"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4200": {
    "source": "nation",
@@ -6829,7 +6833,7 @@
      "termEnds": "6/2027"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4255": {
    "source": "nation",
@@ -6863,7 +6867,7 @@
      "role": "Tribal Council"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4275": {
    "source": "nation",
@@ -6893,7 +6897,7 @@
      "role": "Council Member Seat #2"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4290": {
    "source": "nation",
@@ -6931,7 +6935,7 @@
      "role": "Board Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4300": {
    "source": "nation",
@@ -7026,7 +7030,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4405": {
    "source": "nation",
@@ -7072,7 +7076,7 @@
      "role": "Trustee"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4445": {
    "source": "nation",
@@ -7107,7 +7111,7 @@
      "phone": "(320) 564-6329"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4500": {
    "source": "nation",
@@ -7145,7 +7149,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4515": {
    "source": "nation",
@@ -7190,7 +7194,7 @@
      "email": "swilliams@wrpt.org"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4560": {
    "source": "nation",
@@ -7250,7 +7254,7 @@
      "district": "Off-Reservation"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4595": {
    "source": "nation",
@@ -7287,7 +7291,7 @@
      "district": "District III"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4625": {
    "source": "nation",
@@ -7351,7 +7355,7 @@
      "email": "ireta.frazier@winnebagotribe.com"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4665": {
    "source": "nation",
@@ -7411,7 +7415,7 @@
      "district": "Off-Reservation"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4690": {
    "source": "nation",
@@ -7491,7 +7495,7 @@
      "note": "Yakama name ‘Piyalaashanmay’"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4708": {
    "source": "nation",
@@ -7537,7 +7541,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4725": {
    "source": "nation",
@@ -7575,7 +7579,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4755": {
    "source": "nation",
@@ -7621,7 +7625,7 @@
      "role": "Councilman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4760": {
    "source": "nation",
@@ -7683,7 +7687,7 @@
      "email": "JamieEHolt@yuroktribe.nsn.us"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "4785": {
    "source": "nation",
@@ -7725,7 +7729,7 @@
      "role": "Councilwoman"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "9230": {
    "source": "nation",
@@ -7772,7 +7776,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   },
   "9260": {
    "source": "nation",
@@ -7814,7 +7818,7 @@
      "role": "Council Member"
     }
    ],
-   "read": "2026-12-08"
+   "read": "2026-12-16"
   }
  }
 }
