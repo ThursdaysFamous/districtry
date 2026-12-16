@@ -3268,6 +3268,66 @@ try {
         inApp.marked && !inApp.bar, JSON.stringify(inApp));
       await context.close();
     }
+    // A reader who was shown the bar and neither closed nor followed it is
+    // shown it once more on a later visit (Adam, 2026-12-16, "2 both"): a
+    // window that counts as a return visit. A reload of that window does not
+    // ask a third time.
+    {
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: PHONE, userAgent: ANDROID_UA });
+      await context.addInitScript(() => {
+        try {
+          if (!sessionStorage.getItem("__inviteSeeded")) {
+            sessionStorage.setItem("__inviteSeeded", "1");
+            localStorage.setItem("districtry-install-invite", "app-shown");
+            localStorage.setItem("districtry-seen", "1");
+          }
+        } catch (e) { /* reported below */ }
+      });
+      const page = await booted(context, VIEW, stubCounter);
+      const shown = await page.waitForSelector(".install-invite a.install-invite-go", { timeout: 10000 }).then(() => true, () => false);
+      const seen = await page.evaluate(() => localStorage.getItem("districtry-install-invite"));
+      const events = await installEvents(page);
+      check("an ignored app invitation is shown once more on a later visit, and recorded as the second time",
+        shown && seen === "app-shown-again" && events.join() === "install-invite/app-shown-again",
+        JSON.stringify({ shown, seen, events }));
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction((n) => !!window[n], EXPORTS_NAME, { timeout: BOOT_TIMEOUT });
+      await page.waitForTimeout(4500);
+      const third = await page.evaluate(() => !!document.querySelector(".install-invite"));
+      check("the app invitation is never shown a third time", !third, `shown=${third}`);
+      await context.close();
+    }
+    // INSIDE THE PLAY APP, A REVIEW IS ASKED FOR ONCE (Adam, 2026-12-16, "1
+    // bar and link"): each launch adds one to districtry-rate-ask, and the
+    // third launch shows a bar linking the Play listing. Seeded at 2, this
+    // launch is the third.
+    {
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: PHONE, userAgent: ANDROID_UA });
+      await context.addInitScript(() => {
+        try {
+          if (!sessionStorage.getItem("__rateSeeded")) {
+            sessionStorage.setItem("__rateSeeded", "1");
+            localStorage.setItem("districtry-rate-ask", "2");
+          }
+        } catch (e) { /* reported below */ }
+      });
+      const page = await booted(context, `${BASE}?ref=play#p=41.8825,-87.6285&l=cg`, stubCounter);
+      const shown = await page.waitForSelector(".install-invite a.install-invite-go", { timeout: 10000 }).then(() => true, () => false);
+      const bar = await page.evaluate(() => {
+        const el = document.querySelector(".install-invite");
+        const a = el && el.querySelector("a.install-invite-go");
+        return el ? { text: el.textContent, href: a && a.getAttribute("href") } : null;
+      });
+      const kept = await page.evaluate(() => localStorage.getItem("districtry-rate-ask"));
+      if (shown) await page.click(".install-invite-close");
+      const events = await installEvents(page);
+      check("the Play app's third launch asks once for a rating on Google Play, with no question first",
+        shown && !!bar && /Google Play/.test(bar.text) && !/\?/.test(bar.text) &&
+        bar.href === "https://play.google.com/store/apps/details?id=com.districtry.app" &&
+        kept === "asked" && events.join() === "install-invite/rate-shown,install-invite/rate-closed",
+        JSON.stringify({ shown, bar, kept, events }));
+      await context.close();
+    }
   }
 
   // 1m. INSIDE THE GOOGLE PLAY APP THE SUPPORT LINKS (AND, SINCE 2026-11-01,
