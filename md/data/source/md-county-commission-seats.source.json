@@ -2,71 +2,28 @@
  "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
  "pages": {
   "https://cc.howardcountymd.gov/council-members": {
-   "bytes": 88122,
+   "bytes": 90692,
    "client": "token",
    "final": "https://cc.howardcountymd.gov/council-members",
    "names": [
-    "Christiana Rigby"
+    "Cat Carter",
+    "Christiana Rigby",
+    "Janssen Evelyn",
+    "Jessica Enriquez Nichols",
+    "Kevin Chin"
    ],
-   "read": "2026-12-08",
-   "sha256": "a4d3c3fe26434dc679ab7f7de5762b4ad12d1586176b2351f22a63d6440a3b8c"
+   "read": "2026-12-16",
+   "sha256": "293cbf86cec786310b384b8519aee4e25a7eda1c109cac4faab70320846eda4a"
   },
   "https://msa.maryland.gov/msa/mdmanual/36loc/bco/elect/general/bco2026.html": {
-   "bytes": 29159,
+   "bytes": 29155,
    "client": "token",
    "final": "https://msa.maryland.gov/msa/mdmanual/36loc/bco/elect/general/bco2026.html",
    "names": [
     "Karson B. Kamenetz*"
    ],
-   "read": "2026-12-08",
-   "sha256": "cde07a82261a76e9848ef327f6acff37eff21356c6c79d4889b42177b94ea241"
-  },
-  "https://msa.maryland.gov/msa/mdmanual/36loc/ce/elect/general/ce2026.html": {
-   "bytes": 9272,
-   "client": "token",
-   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/ce/elect/general/ce2026.html",
-   "names": [
-    "Raymond Conger*",
-    "Wayne L. Tome, Sr.*"
-   ],
-   "read": "2026-12-08",
-   "sha256": "c49d769de3a80fb2cff764d17d4143d790b73ddfb1f20826366f3c2501884ed3"
-  },
-  "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html": {
-   "bytes": 11516,
-   "client": "token",
-   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/fr/elect/general/fr2026.html",
-   "names": [
-    "Christian Benford*",
-    "Jamie Shopland*",
-    "Louisa Conklin*",
-    "Tiffany Grant*"
-   ],
-   "read": "2026-12-08",
-   "sha256": "484164641b38f8ad09a41a27f1463d7f01056b215b4a65ba047451eba030e1d1"
-  },
-  "https://msa.maryland.gov/msa/mdmanual/36loc/ha/elect/general/ha2026.html": {
-   "bytes": 10747,
-   "client": "token",
-   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/ha/elect/general/ha2026.html",
-   "names": [
-    "Hunter Baker*"
-   ],
-   "read": "2026-12-08",
-   "sha256": "b4e013cfffc78806def2259a8cbcef5d0d63ee92e36e5e84d2e9e0a833fc47cc"
-  },
-  "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html": {
-   "bytes": 10005,
-   "client": "token",
-   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/how/elect/general/how2026.html",
-   "names": [
-    "Catherine (Cat) Carter*",
-    "Janssen E. Evelyn*",
-    "Jessica I. Nichols*",
-    "Kevin Chin*"
-   ],
-   "read": "2026-12-08",
-   "sha256": "5802de1b73e156a0fe03cd252a4b50e807518d983a90e6c2861689f046c19ab3"
+   "read": "2026-12-16",
+   "sha256": "4f552214effeb183c6bcf03b90879a6e7bba4db40fd1b14d67a11f6795a52412"
   },
   "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html": {
    "bytes": 7546,
@@ -77,18 +34,8 @@
     "John F. Price*",
     "Samuel Shoge*"
    ],
-   "read": "2026-12-08",
+   "read": "2026-12-16",
    "sha256": "772438bab994281fa90cd20e7d5affc834be31813c0a3866dbd33f8bcd8a2516"
-  },
-  "https://msa.maryland.gov/msa/mdmanual/36loc/qa/elect/general/qa2026.html": {
-   "bytes": 8561,
-   "client": "token",
-   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/qa/elect/general/qa2026.html",
-   "names": [
-    "Barry Donadio*"
-   ],
-   "read": "2026-12-08",
-   "sha256": "87c5ef81c75b98659ab2999ba49361c6a5af65eafb38f0a5e85ceee6ac2e971e"
   },
   "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html": {
    "bytes": 8543,
@@ -101,11 +48,11 @@
     "Eldon S. Willing*",
     "Randy Laird*"
    ],
-   "read": "2026-12-08",
+   "read": "2026-12-16",
    "sha256": "e70568b8d0b9e4b5a4ed471e8aab758eca3b31c76b0df3b657c583b13758bcb7"
   },
   "https://pgccouncil.us/27/The-Council": {
-   "bytes": 105173,
+   "bytes": 105159,
    "client": "token",
    "final": "https://pgccouncil.us/27/The-Council",
    "names": [
@@ -121,11 +68,11 @@
     "Timothy J. Adams",
     "Victor Ramirez"
    ],
-   "read": "2026-12-08",
-   "sha256": "dd3b8254fb123e277ea1c2b584b1f1353a43f81391fa463d6bce0ceb333d1b5c"
+   "read": "2026-12-16",
+   "sha256": "d8feaab67661bb144ebc53804f9c627c64c8e7dda1cb90ffa1fa72c72240410a"
   },
   "https://worcestermd.gov/commissioners": {
-   "bytes": 65918,
+   "bytes": 65940,
    "client": "token",
    "final": "https://worcestermd.gov/commissioners",
    "names": [
@@ -137,11 +84,11 @@
     "Louis H. Taylor",
     "Steve Green"
    ],
-   "read": "2026-12-08",
-   "sha256": "26ae17f0c6f1cafec256fa9676393173182b87ce208a0e7624c7c7573f42eb21"
+   "read": "2026-12-16",
+   "sha256": "2029ed2ded3589aeddac5ac8262b4008a869214ddf355c622594f046f299c12f"
   },
   "https://www.aacounty.org/county-council": {
-   "bytes": 31360,
+   "bytes": 33405,
    "client": "token",
    "final": "https://www.aacounty.org/county-council",
    "names": [
@@ -153,8 +100,8 @@
     "Nathan Volke",
     "Spencer Jones"
    ],
-   "read": "2026-12-08",
-   "sha256": "414b64db565fdf3f7c9535e4ad7cd69a958bec452058a5c6bd6916fa6a3c6d0e"
+   "read": "2026-12-16",
+   "sha256": "392e228f3a4c0fae43451c04868c93d4e6b0775e04f16d89c9a45157d4ee55b6"
   },
   "https://www.alleganygov.org/377/Board-of-County-Commissioners": {
    "bytes": 125215,
@@ -170,32 +117,32 @@
     "David J. Caporale",
     "William R. Atkinson"
    ],
-   "read": "2026-12-08",
+   "read": "2026-12-16",
    "sha256": "076323c8c66da3119919b48aa66b61076d1e8684f9e057ee80853811b503eee9"
   },
   "https://www.calvertcountymd.gov/140/Members": {
-   "bytes": 130465,
+   "bytes": 127936,
    "client": "token",
    "emails": [
-    "buddy.hance@calvertcountymd.gov",
     "catherine.grasso@calvertcountymd.gov",
-    "mark.cox@calvertcountymd.gov",
+    "judy.pedersen@calvertcountymd.gov",
+    "kenneth.lee@calvertcountymd.gov",
     "mike.hart@calvertcountymd.gov",
-    "todd.ireland@calvertcountymd.gov"
+    "patti.stueckler@calvertcountymd.gov"
    ],
    "final": "https://www.calvertcountymd.gov/140/Members",
    "names": [
     "Catherine M. Grasso",
-    "Earl F. \"Buddy\" Hance",
-    "Mark C. Cox, Sr.",
+    "Judith A. Pedersen",
+    "Kenneth B. Lee",
     "Mike Hart",
-    "Todd Ireland"
+    "Patti Stueckler"
    ],
-   "read": "2026-12-08",
-   "sha256": "54fefc9ade207c982641373b6766dd6dc31672dafb19a032da66ebced91b4a4c"
+   "read": "2026-12-16",
+   "sha256": "03124f04d86d2385c1f9115121946ed765b424d425d8eecb9687d921eb6cc95c"
   },
   "https://www.carolinemd.org/319/Meet-the-Commissioners": {
-   "bytes": 77453,
+   "bytes": 77776,
    "client": "token",
    "final": "https://www.carolinemd.org/319/Meet-the-Commissioners",
    "names": [
@@ -203,11 +150,11 @@
     "Larry C. Porter",
     "Michael A. Mann"
    ],
-   "read": "2026-12-08",
-   "sha256": "a8f0a3d021ee70b2d16a1cb7ee017191bf4b20561bfb9fec9590595dc792a879"
+   "read": "2026-12-16",
+   "sha256": "8313e4c3e74cc4e277246d558868b80975107702dd378b1fc0492dcd06641d10"
   },
   "https://www.carrollcountymd.gov/government/commissioners/": {
-   "bytes": 36835,
+   "bytes": 37315,
    "client": "token",
    "final": "https://www.carrollcountymd.gov/government/commissioners/",
    "names": [
@@ -217,25 +164,27 @@
     "Susan W. Krebs",
     "Tom Gordon III"
    ],
-   "read": "2026-12-08",
-   "sha256": "f88c9c20825dbe45cf025adfe55a27ef8e900a68b8991c23c7fabd8c4750f10c"
+   "read": "2026-12-16",
+   "sha256": "df79b2c8aa664ba7d7a630f55de045303bfe64f1baf93dc3becff7f5f151b9d7"
   },
   "https://www.cecilcountymd.gov/160/County-Council": {
-   "bytes": 132526,
+   "bytes": 132252,
    "client": "token",
    "final": "https://www.cecilcountymd.gov/160/County-Council",
    "names": [
     "Al Miller",
     "Bob Meffley",
-    "Dawn Branch"
+    "Dawn Branch",
+    "Ray Conger",
+    "Wayne L. Tome, Sr."
    ],
-   "read": "2026-12-08",
-   "sha256": "1cf8ef4bbf6a39938889d02744d98587d77cb629a8feed9f8b912e01951aa2e7"
+   "read": "2026-12-16",
+   "sha256": "c5661d721b0703587f40c077b9ccbb368988464684d047c9bb32e408ba62a707"
   },
   "https://www.dorchestermd.gov/298/Council-Council": {
-   "bytes": 97979,
+   "bytes": 98312,
    "client": "token",
-   "final": "https://www.dorchestermd.gov/298/Council-Council",
+   "final": "https://www.dorchestermd.gov/298/County-Council",
    "names": [
     "George L. Pfeffer, Jr.",
     "Mike Detmer",
@@ -243,23 +192,27 @@
     "Rob Kramer, Jr.",
     "Yvonne D. Penn"
    ],
-   "read": "2026-12-08",
-   "sha256": "acd2e7465f31bb69f3c54384b82c182fc1e8abb4bd83c9745c3bce5b59a1bdff"
+   "read": "2026-12-16",
+   "sha256": "33594cb7594632eeb8477f8c8846523d08b51d9ca1f6dc1ec184d448e936f320"
   },
   "https://www.frederickcountymd.gov/591/County-Council": {
-   "bytes": 140816,
+   "bytes": 132183,
    "client": "token",
    "final": "https://www.frederickcountymd.gov/591/County-Council",
    "names": [
+    "Christian Benford",
+    "Jamie Shopland",
     "Kavonté Duckett",
+    "Louisa Conklin",
     "Mason Carter",
-    "Renee Knapp"
+    "Renee Knapp",
+    "Tiffany Grant"
    ],
-   "read": "2026-12-08",
-   "sha256": "ecb52b028ee785ddcef1ff5817b5db2b523e6548ef03018dc0fe005db53c9f90"
+   "read": "2026-12-16",
+   "sha256": "94d3426622e15ef75392862fba2fc88ee338407061e195b6b9a99799a17cba84"
   },
   "https://www.garrettcountymd.gov/commissioners": {
-   "bytes": 225900,
+   "bytes": 225871,
    "client": "token",
    "final": "https://www.garrettcountymd.gov/commissioners",
    "names": [
@@ -267,23 +220,24 @@
     "Paul Edwards",
     "Ryan Savage"
    ],
-   "read": "2026-12-08",
-   "sha256": "629afbda955a2cca64000e39378037304b5b327d6033f2bf3aadd20e4faa9df9"
+   "read": "2026-12-16",
+   "sha256": "98ce32b2e6caabea0cb1a769278fdce203ef9e0ffbccdee4906e9f785ccaa0d4"
   },
   "https://www.harfordcountymd.gov/155/County-Council": {
-   "bytes": 164367,
+   "bytes": 164366,
    "client": "token",
    "final": "https://www.harfordcountymd.gov/155/County-Council",
    "names": [
     "Billy Boniface",
+    "Hunter Baker",
     "John B. Carl, Jr.",
     "Nolanda Robert",
     "Paula Etting",
     "Stephanie Flasch",
     "Tamie Wainwright"
    ],
-   "read": "2026-12-08",
-   "sha256": "b385b82e3ee7e88299385905c0db4d73f1361abea615c9b9a2284f471e94f48a"
+   "read": "2026-12-16",
+   "sha256": "ed12b3314086162f37be00ae6c66b2ec610879804b4f4bafb48ad7dfc1e46e67"
   },
   "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers": {
    "bytes": 100805,
@@ -323,8 +277,8 @@
     "2407777964",
     "2407777968"
    ],
-   "read": "2026-12-08",
-   "sha256": "816590d420945985040998d6911422c11cb9ccc3beb2af122cabd33520f60b50"
+   "read": "2026-12-16",
+   "sha256": "863123f8e86777965331349b05db82388d000dd5b69c81fd4708050c2b1ee106"
   },
   "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html": {
    "bytes": 9233,
@@ -340,7 +294,7 @@
     "Ruben Amaya",
     "Shawn McIntosh"
    ],
-   "read": "2026-12-08",
+   "read": "2026-12-16",
    "sha256": "1f0f28f96542f4138be00b31b70f1b23329da02801d0a51861869a64be089c9b"
   },
   "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html": {
@@ -354,24 +308,25 @@
     "McKayla Wilkes",
     "Ralph E. Patterson II"
    ],
-   "read": "2026-12-08",
+   "read": "2026-12-16",
    "sha256": "cebf5bf983b82d10b6b91ec3aee2ebcdbd2a41ef4a5f1f16a77d8dd78666aa2e"
   },
   "https://www.qac.org/617/Board-of-County-Commissioners": {
-   "bytes": 142675,
+   "bytes": 138787,
    "client": "token",
    "final": "https://www.qac.org/617/Board-of-County-Commissioners",
    "names": [
+    "Barry Donadio",
     "Chris Corchiarino",
     "J. Patrick McLaughlin",
     "Jack N. Wilson, Jr.",
     "James J. Moran"
    ],
-   "read": "2026-12-08",
-   "sha256": "b4220ec6bbe82bb26dd54e2469762640f20463adafcec4c26352c68028306ff9"
+   "read": "2026-12-16",
+   "sha256": "f136300ebf732e8853ffac773fa67884aa61ad9229a4ccb7ed7ce8412a8cf623"
   },
   "https://www.stmaryscountymd.gov/CSMC/": {
-   "bytes": 47799,
+   "bytes": 47795,
    "client": "token",
    "emails": [
     "eric.colvin@stmaryscountymd.gov",
@@ -388,11 +343,11 @@
     "Scott R. Ostrow",
     "Tom P. Phelan"
    ],
-   "read": "2026-12-08",
-   "sha256": "53174a654c94e874808b45250c073ec4980443a6b7ef020d4a83337475ed3439"
+   "read": "2026-12-16",
+   "sha256": "269cd75cb7159b6df4dbefe2bdc85c2518b93ee8bc6c30ef11c46c57daafe43c"
   },
   "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council": {
-   "bytes": 96934,
+   "bytes": 97306,
    "client": "token",
    "emails": [
     "plesher@talbotcountymd.gov"
@@ -405,11 +360,11 @@
     "Susan Delean-Botkin",
     "Wade Strickland"
    ],
-   "read": "2026-12-08",
-   "sha256": "41122fcfe0ecec3ff70d0897c2518374c1ddec042e872cedaa5bad5f34c5bd6c"
+   "read": "2026-12-16",
+   "sha256": "b650ae7f4f45bb118429a88712c753c80ca684f17d21da0b23a98eb88358919c"
   },
   "https://www.washco-md.net/county-commissioners/": {
-   "bytes": 355865,
+   "bytes": 356153,
    "client": "token",
    "emails": [
     "cburkett@washco-md.net",
@@ -431,11 +386,11 @@
     "2403132215",
     "2403132217"
    ],
-   "read": "2026-12-08",
-   "sha256": "2a0c78a61cdf1ec4e47db2b27cfdcebcbd78b2817dfb9ffb19c8cae63c2a0ede"
+   "read": "2026-12-16",
+   "sha256": "42f1f2f2f8b90d0be54426a15c0bdbfcbbe072c172618b4e026cb586ec893848"
   },
   "https://www.wicomicocounty.org/185/County-Council": {
-   "bytes": 115048,
+   "bytes": 115045,
    "client": "token",
    "emails": [
     "epatterson@wicomicocounty.org",
@@ -460,8 +415,8 @@
     "4434930653",
     "4435230084"
    ],
-   "read": "2026-12-08",
-   "sha256": "fb561081feeee6460907d56b6af9ece18d9a622787ee055ef230b5b65c44e274"
+   "read": "2026-12-16",
+   "sha256": "1376a88f24effbbcd957fe0191e3dc7f77188bd26b868fda4e32a36569785dc4"
   }
  }
 }

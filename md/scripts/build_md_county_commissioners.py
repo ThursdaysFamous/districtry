@@ -21,10 +21,12 @@ WHEN THE BOARDS ELECTED ON 3 NOVEMBER 2026 TAKE OFFICE, read 2026-12-08 on
 the counties' own pages where a page says: Howard's council page says new
 members "take office on the first Monday in December" (7 December 2026);
 Calvert's commissioners page quotes the law that its commissioners "take
-office the third Tuesday of December" (15 December 2026), so Calvert's card
-names the board that sits until then and says it changes on that day. No
-date was read for the other counties. Fourteen counties' pages already name
-every member the 3 November 2026 races chose.
+office the third Tuesday of December" (15 December 2026); its card named the
+board that sat until then and said so, and names the new board since a
+re-read of 2026-12-16. No date was read for the other counties. Fourteen
+counties' pages already named every member the 3 November 2026 races chose
+on 2026-12-08; the pages of Cecil, Frederick, Harford, Howard and Queen
+Anne's had caught up by 2026-12-16, so their seats cite them again.
 
 WHERE THE NAMES COME FROM, read 2026-12-08 with the districtry token (robots
 read first on every host, as scripts/robots_policy.py does):
@@ -33,9 +35,10 @@ read first on every host, as scripts/robots_policy.py does):
     the Maryland State Archives' results of that election instead
     (msa.maryland.gov/msa/mdmanual/36loc/<county>/elect/general/<county>2026.html,
     one page per county, robots.txt answers 404), and the county's note says
-    which seats: Cecil Districts 2 and 4; Frederick Districts 1, 2 and 3 and
-    one at-large seat; Harford District E; Howard Districts 1, 2, 4 and 5;
-    Queen Anne's District 3. Dorchester's page names its five members twice,
+    which seats: on 2026-12-08 Cecil Districts 2 and 4; Frederick Districts
+    1, 2 and 3 and one at-large seat; Harford District E; Howard Districts 1,
+    2, 4 and 5; Queen Anne's District 3. All five pages named those members
+    when re-read on 2026-12-16, so the seats cite the pages again. Dorchester's page names its five members twice,
     and the second list still names William V. Nichols for District 2; the
     first list names Yvonne D. Penn, whom the 2026 results name, and the
     seats follow it. Garrett's and Queen Anne's pages give no district beside
@@ -117,10 +120,11 @@ his name and the one his link sends to differ) and Daniel N. Young (his
 printed number's tel: link dials another). St. Mary's members' numbers are
 the county's main line with an extension each, which is the office's.
 
-RE-READ. Calvert's board changes on 15 December 2026; the pages that still
-name a replaced member should catch up within weeks, after which their seats
-should cite the county's page again. .github/workflows/watch-city-council-pages.yml
-re-reads every page weekly.
+RE-READ. Re-read 2026-12-16: Calvert's new board, and every county page
+that had not caught up with the 2026 election now has. Baltimore County's
+District 4 still cites the results, because the Maryland Manual still prints
+Kamanetz. .github/workflows/watch-city-council-pages.yml re-reads every page
+weekly.
 """
 
 import os
