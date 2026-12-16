@@ -231,7 +231,7 @@ function heldAnswers() {
 
 // a fresh page for one layer, with every other host answered from `held`;
 // `gaveUp` counts the held requests the page abandoned while comparing
-async function openPage(tag, held, referenceSet) {
+async function openPage(tag, held, referenceSet, rec) {
   const ctx = await browser.newContext({ serviceWorkers: "block" });
   const page = await ctx.newPage();
   const base = new URL(BASE).origin;
@@ -265,9 +265,24 @@ async function openPage(tag, held, referenceSet) {
   });
   if (referenceSet) {
     const body = JSON.stringify(referenceSet);
-    // only the whole-set envelope query; a point query is not answered here
+    // only the whole-set envelope query; a point query is answered below
     await page.route((u) => /PUMA_TAD_TAZ_UGA_ZCTA/.test(u.href) && /esriGeometryEnvelope/.test(decodeURIComponent(u.href)),
       (route) => route.fulfill({ body, contentType: "application/json" }));
+  }
+  // A mirrored layer's point query is answered with no features, so the file
+  // run reads the whole set the archive was built from (held above) and not
+  // today's server. The app takes an empty point answer as "ask the whole set"
+  // (queryFeatureAtSource), so this changes where the file run reads, never
+  // what it concludes. Without it, on 2026-12-16 the Census's newer town lines
+  // answered each point query and failed nc:municipality against an archive
+  // built in October, on a change that touched no boundary.
+  if (rec) {
+    const svc = rec.dataset ? null : new URL(rec.query);
+    await page.route((u) => svc
+      ? u.origin === svc.origin && u.pathname === svc.pathname && /esriGeometryPoint/.test(u.search)
+      : u.pathname.endsWith(`/resource/${rec.dataset}.geojson`) && /intersects\(/.test(decodeURIComponent(u.search)),
+    (route) => route.fulfill({ contentType: "application/json",
+      body: svc ? '{"features":[]}' : '{"type":"FeatureCollection","features":[]}' }));
   }
   return { ctx, page, state };
 }
@@ -567,7 +582,7 @@ try {
       }
       if (referenceSet) delete referenceSet.exceededTransferLimit;
       async function compare() {
-        const { ctx, page, state } = await openPage(tag, held, referenceSet);
+        const { ctx, page, state } = await openPage(tag, held, referenceSet, MIRROR[`${tag}:${id}`]);
         try {
           await page.goto(`${BASE}${tag}/`, { waitUntil: "domcontentloaded" });
           await page.waitForFunction(`!!(${FIND})`, null, { timeout: 60000 });
