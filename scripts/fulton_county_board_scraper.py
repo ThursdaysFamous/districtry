@@ -40,6 +40,7 @@ import datetime
 import json
 import re
 import sys
+from html import unescape
 from scraper_common import require_robots_once, UA_CIVIC_BOT  # noqa: E402  (shared machinery — do not fork)
 
 try:
@@ -78,10 +79,10 @@ YEAR_RE = re.compile(r"(20\d\d)")
 
 
 def text(fragment):
-    out = re.sub(r"(?is)<[^>]+>", " ", fragment or "")
-    for entity, char in (("&amp;", "&"), ("&nbsp;", " "), ("&#39;", "'"),
-                         ("&#038;", "&"), ("&rsquo;", "’"), ("&quot;", '"')):
-        out = out.replace(entity, char)
+    # Decode every HTML entity, numeric ones included: WordPress writes curly
+    # quotes as &#8220;/&#8221; (Donald "Ike" Hackett, Dec 2026), which a
+    # fixed list of named entities let through into the roster.
+    out = unescape(re.sub(r"(?is)<[^>]+>", " ", fragment or ""))
     return re.sub(r"\s+", " ", out).strip()
 
 
