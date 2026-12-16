@@ -21522,7 +21522,13 @@ function initConnecticutExplorer() {
         under the same key (scripts/build_landing_page.py takes both names and
         the address from this block), so a reader who closed or followed
         either invitation is not shown the other; only seeing this bar leaves
-        the front page's in place (Adam, 2026-10-20: a "no" stays closed). Not
+        the front page's in place (Adam, 2026-10-20: a "no" stays closed). A
+        reader who was shown the bar and neither closed it nor followed it is
+        shown it once more, on the first map a later visit opens (Adam,
+        2026-12-16, "2 both": 9 of 339 readers shown it followed it, 109 closed
+        it), recorded as DST_APP_INVITE_AGAIN; "a later visit" is a browser
+        window this block counted as `visit/return`, so a reload or another
+        state in the same window does not ask again. Not
         in the Play app, whose window carries the mark from
         engine/shared/play-app.txt. The listing's address carries a Play
         referrer naming this site and the map, so Google Play Console can say
@@ -21530,13 +21536,27 @@ function initConnecticutExplorer() {
         the website install offer returns on Android; the front page's
         generator then fails until its notice changes too.
 
+     2a. A REVIEW, asked inside the Play app only (Adam, 2026-12-16, "1 bar
+        and link"). Google's own review card can only be started by code in
+        the app's Android shell, never by the page it shows, and Google's
+        guide says an ask the developer words itself should link the Play
+        listing instead, which is what this bar does. Each launch of the Play
+        app adds one to DST_RATE_KEY in local storage; from the third launch,
+        once the reader has an answer on screen, one bar says that a rating
+        helps other people find districtry, with a link to the listing. It is
+        shown once (the key then holds DST_RATE_ASKED). It never asks first
+        whether the reader likes the app and never offers anything for a
+        rating: Google Play's policy forbids both. The About page carries a
+        standing link inside the Play app (scripts/build_about_page.py).
+
      3. THE COUNTS, by state and never by place: `app-install/<tag>` when the
         browser reports an install, `app-launch/<tag>` once per launch of the
         installed app (DST_APP_LAUNCH_KEY in session storage marks the window
         as counted), `install-invite/<what>` for the invitation: shown,
         accepted, declined or closed, tip-shown or tip-closed on an iPhone, and
-        app-shown, app-open or app-closed for the Google Play app
-        (test-shown, test-join and test-closed until 2026-11-08),
+        app-shown, app-shown-again, app-open or app-closed for the Google
+        Play app, and rate-shown, rate-open or rate-closed for the review
+        bar inside it (test-shown, test-join and test-closed until 2026-11-08),
         `share-in/<tag>` when a place shared into the installed app opened
         this app, and `app-shortcut/<tag>/<action>` when one of the installed
         app's long-press shortcuts did (both below). A launch is counted at
@@ -21591,6 +21611,11 @@ function initConnecticutExplorer() {
   var DST_ANDROID_APP_URL = "https://play.google.com/store/apps/details?id=com.districtry.app&referrer=utm_source%3Ddistrictry.com%26utm_campaign%3Dmap";
   var DST_APP_INVITE_SEEN = "app-shown";
   var DST_APP_INVITE_ANSWERED = "app-answered";
+  var DST_APP_INVITE_AGAIN = "app-shown-again";
+  var DST_RATE_KEY = "districtry-rate-ask";
+  var DST_RATE_ASKED = "asked";
+  var DST_RATE_AFTER_LAUNCHES = 3;
+  var DST_PLAY_LISTING_URL = "https://play.google.com/store/apps/details?id=com.districtry.app";
   var dstFramed = (function () {
     try { return window.top !== window.self; } catch (e) { return true; }
   })();
@@ -21626,17 +21651,24 @@ function initConnecticutExplorer() {
   function dstMarkInviteSeen(value) {
     try { window.localStorage.setItem(DST_INSTALL_INVITE_KEY, value); } catch (e) { /* private mode: it may show again */ }
   }
-  function dstAppInviteSeen() {
+  /* What the Android bar would be now: "first", "again" (shown before,
+     never answered, and this is a later visit), or "" for not at all. */
+  function dstAppInviteDue() {
     try {
       var seen = window.localStorage.getItem(DST_INSTALL_INVITE_KEY);
-      return seen === DST_APP_INVITE_SEEN || seen === DST_APP_INVITE_ANSWERED;
-    } catch (e) { return true; }
+      if (seen === DST_APP_INVITE_ANSWERED || seen === DST_APP_INVITE_AGAIN) return "";
+      if (seen === DST_APP_INVITE_SEEN) return dstVisit === "return" ? "again" : "";
+      return "first";
+    } catch (e) { return ""; }
+  }
+  function dstPlayApp() {
+    return document.documentElement.classList.contains("dst-play-app");
   }
   /* A browser on Android, outside the Play app, while the Play app is offered. */
   function dstOfferPlayApp() {
     return !!DST_ANDROID_APP_URL &&
       /\bAndroid\b/.test(window.navigator.userAgent || "") &&
-      !document.documentElement.classList.contains("dst-play-app");
+      !dstPlayApp();
   }
   /* An iPhone's own Safari. Other iOS browsers and in-app views name
      themselves in the user agent and put Share somewhere else, so the tip's
@@ -21671,9 +21703,10 @@ function initConnecticutExplorer() {
   /* Built through the DOM with textContent, the way every card is. `go` is
      the bar's one action, a button (onClick) or a link (href), or null for
      the iPhone's tip; `closedAs` is what closing it is counted as, and
-     `onClose`, when given, runs after. */
-  function dstShowInvite(label, text, go, closedAs, onClose) {
-    if (dstInviteBar || dstInstalledLaunch() || !dstIsPhone()) return false;
+     `onClose`, when given, runs after. `inApp` lets the review bar show in
+     the installed Play app, where every other invitation is pointless. */
+  function dstShowInvite(label, text, go, closedAs, onClose, inApp) {
+    if (dstInviteBar || (dstInstalledLaunch() && !inApp) || !dstIsPhone()) return false;
     var bar = document.createElement("aside");
     bar.className = "install-invite";
     bar.setAttribute("aria-label", label);
@@ -21721,6 +21754,23 @@ function initConnecticutExplorer() {
       }
     } catch (e) { dstVisit = null; /* storage blocked: count nothing */ }
     if (dstVisit) dstCountWhenReady("visit/" + dstVisit + "/" + METRO_BRAND.instanceTag);
+  }
+
+  /* A launch of the Play app, for the review bar: the first page of its
+     window, read before the launch count below marks the window. Not tied to
+     the standalone test, so the bar does not depend on how the app's window
+     reports its display mode. */
+  if (!dstFramed && dstPlayApp()) {
+    try {
+      if (!window.sessionStorage.getItem(DST_APP_LAUNCH_KEY)) {
+        window.sessionStorage.setItem(DST_APP_LAUNCH_KEY, "1");
+        var dstLaunches = window.localStorage.getItem(DST_RATE_KEY);
+        if (dstLaunches !== DST_RATE_ASKED) {
+          window.localStorage.setItem(DST_RATE_KEY, String((parseInt(dstLaunches, 10) || 0) + 1));
+        }
+        if (dstInstalledLaunch()) dstCountWhenReady("app-launch/" + METRO_BRAND.instanceTag);
+      }
+    } catch (e) { /* storage blocked: never asked */ }
   }
 
   if (dstInstalledLaunch()) {
@@ -21803,11 +21853,12 @@ function initConnecticutExplorer() {
     });
   }
 
-  if (!dstFramed && !dstInstalledLaunch() && dstOfferPlayApp() && !dstAppInviteSeen()) {
+  var dstAppInviteNow = dstFramed || dstInstalledLaunch() || !dstOfferPlayApp() ? "" : dstAppInviteDue();
+  if (dstAppInviteNow) {
     dstAfterFirstAnswer(function () {
-      if (dstAppInviteSeen()) return;
+      if (dstAppInviteDue() !== dstAppInviteNow) return;
       var shown = dstShowInvite("districtry’s Android app",
-        "districtry is on Google Play as an Android app.", {
+        "Get districtry’s free app on Google Play. It opens to the state you used last and takes places you share from Google Maps.", {
           text: "Get the app",
           href: DST_ANDROID_APP_URL,
           onClick: function () {
@@ -21819,8 +21870,33 @@ function initConnecticutExplorer() {
           }
         }, "app-closed", function () { dstMarkInviteSeen(DST_APP_INVITE_ANSWERED); });
       if (shown) {
-        dstMarkInviteSeen(DST_APP_INVITE_SEEN);
-        dstInviteEvent("app-shown");
+        dstMarkInviteSeen(dstAppInviteNow === "again" ? DST_APP_INVITE_AGAIN : DST_APP_INVITE_SEEN);
+        dstInviteEvent(dstAppInviteNow === "again" ? "app-shown-again" : "app-shown");
+      }
+    });
+  }
+
+  function dstRateDue() {
+    try {
+      var n = window.localStorage.getItem(DST_RATE_KEY);
+      return n !== DST_RATE_ASKED && (parseInt(n, 10) || 0) >= DST_RATE_AFTER_LAUNCHES;
+    } catch (e) { return false; }
+  }
+  if (!dstFramed && dstPlayApp() && dstRateDue()) {
+    dstAfterFirstAnswer(function () {
+      if (!dstRateDue()) return;
+      var shown = dstShowInvite("Rate districtry on Google Play",
+        "Rating districtry on Google Play helps other people find it.", {
+          text: "Rate it",
+          href: DST_PLAY_LISTING_URL,
+          onClick: function () {
+            dstInviteEvent("rate-open");
+            setTimeout(dstHideInvite, 0);
+          }
+        }, "rate-closed", null, true);
+      if (shown) {
+        try { window.localStorage.setItem(DST_RATE_KEY, DST_RATE_ASKED); } catch (e) { /* it may ask again */ }
+        dstInviteEvent("rate-shown");
       }
     });
   }

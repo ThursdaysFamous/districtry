@@ -1758,20 +1758,22 @@ def render_storage_paragraphs(apps):
                      "and no app offers that app any more, so the sentence about it would "
                      "be false: retire the front page's NOTICE with the offer" % key)
             if play:
-                lead = ("On a phone, the map makes an invitation only once: on Android, to get "
+                lead = ("On a phone, the map makes an invitation once: on Android, to get "
                         "districtry’s app on Google Play, and elsewhere, to add districtry to "
-                        "your home screen. An Android phone that was invited to the app’s test "
-                        "before it was published is asked once more, about the published app.")
+                        "your home screen. On Android, if you neither close the invitation to "
+                        "the app nor follow its link, it is shown once more on a later visit "
+                        "and never after that. An Android phone that was invited to the app’s "
+                        "test before it was published is asked about the published app too.")
                 if front:
                     lead += (" On Android the front door links the app too, until you close "
                              "that notice or follow its link. The map records the invitation it "
-                             "made in %s under %s, so it does not make it again. Closing either "
+                             "made in %s under %s, so it does not repeat it. Closing either "
                              "invitation to the app, or following its link, records that under "
                              "the same name, and then neither the map nor the front door shows "
                              "it again.")
                 else:
                     lead += (" It records the invitation it made in %s under %s, so it does "
-                             "not make it again.")
+                             "not repeat it.")
             else:
                 lead = ("On a phone, the map offers once to add districtry to your home screen. "
                         "It records that it has asked in %s under %s, so it does not ask again.")
@@ -1781,6 +1783,16 @@ def render_storage_paragraphs(apps):
                 # "The front door" heads a table cell; in the middle of this
                 # sentence it takes a small letter.
                 % esc(re.sub(r"^The ", "the ", joined(users))))
+        elif key == "districtry-rate-ask":
+            # Written only inside the Play app (engine install-app, 2026-12-16).
+            out.append(
+                "<p><strong>Asking for a rating.</strong> Inside districtry’s Android app "
+                "from Google Play, each time you open the app adds one to a number in %s "
+                "under %s. From the third time, the map shows one bar asking you to rate "
+                "the app on Google Play, and then the number is replaced by the word "
+                "%s so the bar is not shown again. This is on %s. It never leaves your "
+                "browser, and the website outside the app never writes it.</p>"
+                % (code(store), code(key), code("asked"), esc(joined(users))))
         elif key == "districtry-app-launch":
             out.append(
                 "<p><strong>A launch already counted.</strong> When you open the installed "
