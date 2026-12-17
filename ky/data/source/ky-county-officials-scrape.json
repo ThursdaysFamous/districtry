@@ -2648,7 +2648,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "JUDGEHARMON@CLAYCOUNTYKY.COM",
+     "email": "judgeharmon@claycountyky.com",
      "first": "Tommy",
      "last": "Harmon",
      "phone": "(606) 598-2071",
@@ -5205,7 +5205,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "bschneider@hendersonky.us",
+     "email": "bschneider@hendersonky.gov",
      "first": "Bradley L.",
      "last": "Schneider",
      "phone": "(270) 826-3971",
@@ -5745,7 +5745,7 @@
      "title": "County PVA"
     },
     {
-     "email": "bgoetti@jessamineco.com",
+     "email": "bgoetti@jessamineky.gov",
      "first": "Brian",
      "last": "Goettl",
      "phone": "(859) 885-3425",
@@ -5766,7 +5766,7 @@
      "title": "County Coroner"
     },
     {
-     "email": "tmeckstroth@jessamineco.com",
+     "email": "tmeckstroth@jessamineky.gov",
      "first": "Terry L.",
      "last": "Meckstroth",
      "phone": "(859) 885-4500",
@@ -5780,7 +5780,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "gmorgan@jessamineco.com",
+     "email": "gmorgan@jessamineky.gov",
      "first": "Gary E.",
      "last": "Morgan",
      "phone": "(859) 885-4500",
@@ -5794,7 +5794,7 @@
      "title": "County Clerk"
     },
     {
-     "email": "jsallee@jessamineco.com",
+     "email": "jsallee@jessamineky.gov",
      "first": "Jon",
      "last": "Sallee",
      "phone": "(859) 885-4558",
@@ -5808,21 +5808,21 @@
      "title": "County Magistrate"
     },
     {
-     "email": "ateater@jessamineco.com",
+     "email": "ateater@jessamineky.gov",
      "first": "Adam",
      "last": "Teater",
      "phone": "(859) 885-4500",
      "title": "County Magistrate"
     },
     {
-     "email": "tvaughan@jessamineco.com",
+     "email": "tvaughan@jessamineky.gov",
      "first": "Tim",
      "last": "Vaughan",
      "phone": "(859) 885-4500",
      "title": "County Magistrate"
     },
     {
-     "email": "dwest@jessamineco.com",
+     "email": "dwest@jessamineky.gov",
      "first": "David K.",
      "last": "West",
      "phone": "(859) 885-4500",
@@ -6360,7 +6360,7 @@
      "title": "County PVA"
     },
     {
-     "email": "chantz.mcpeek@yahoo.com",
+     "email": "kmcpeek@laurelcoky.gov",
      "first": "Katelin",
      "last": "McPeek",
      "phone": "(606) 864-4640",
@@ -8110,7 +8110,7 @@
      "title": "County Magistrate"
     },
     {
-     "email": "Curtis.dame@mcleancountyky.gov",
+     "email": "curtis.dame@mcleancountyky.gov",
      "first": "Curtis",
      "last": "Dame",
      "phone": "(270) 499-8277",
@@ -10314,13 +10314,6 @@
      "title": "Fiscal Court Clerk"
     },
     {
-     "email": "countyofrockcastleadm@windstream.net",
-     "first": "Vickie",
-     "last": "Miller",
-     "phone": "(606) 256-1293",
-     "title": "County Treasurer"
-    },
-    {
      "first": "Marvin",
      "last": "Owens",
      "phone": "(606) 758-9600",
@@ -10345,6 +10338,13 @@
      "last": "Rowe",
      "phone": "(606) 256-2730",
      "title": "County Attorney"
+    },
+    {
+     "email": "rockcastletreasurer@rockcastlecountyky.com",
+     "first": "Philip",
+     "last": "Stratton",
+     "phone": "(606) 256-1293",
+     "title": "County Treasurer"
     },
     {
      "first": "Shane",
@@ -12304,7 +12304,7 @@
  },
  "source": {
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-11",
+  "read": "2026-12-17",
   "url": "https://kydlgweb.ky.gov/Counties/16_CountyHome.cfm"
  }
 }
