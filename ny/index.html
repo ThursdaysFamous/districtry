@@ -12417,7 +12417,7 @@ function initNycExplorer() {
     "county",            // 62 counties statewide. Inside the city a county IS a borough, which the borough layer already answers with the city's own names.
     "nys-central-hs-district", // 3 central high school districts, each drawn OVER its own component districts — larger than the districts inside it, so it restacks beneath them and heads them in the hover list
     "nys-school-district", // 716 school districts statewide; the city's own 32 Community School Districts are a different concept and stay on their own layer
-    "library-district",  // 2 library districts in Sullivan County today, each larger than an average New York town, so this sits above the cities-and-towns layer. Most Sullivan towns have no library district and the layer says so rather than covering the county.
+    "library-district",  // 161 school-district libraries drawn as their school districts, plus Sullivan County's 2 library districts, each larger than an average New York town. Drawn just after the school-district layer, whose polygons most of these are, and above the cities-and-towns layer. Much of the state has no voter-elected library area drawn, and the layer says so rather than covering it.
     "municipality",      // 995 cities and towns, which tile the state; villages sit inside towns and are their own layer
     "county-supervisor", // The towns and cities of the counties whose county board IS their own supervisors sitting together, so a unit here is the same size as a unit of the cities-and-towns layer above it. It sits below that layer rather than beside it because it answers in two counties, not the whole state.
     "county-legislature", // 16 districts in Tompkins County today, each about half the area of an average New York town, so this sits between the cities-and-towns layer and the villages. The table grows one county at a time and only over counties that ELECT a legislature from districts: a board-of-supervisors county has no district to draw, because its seat is the town.
@@ -17239,6 +17239,66 @@ function initNycExplorer() {
   var loadSullivanCountyOutline = makeCached(function () {
     return fetchJSONWithRetry("data/app/sullivan-county-outline.json", {}, 2);
   });
+  /* Every New York library's board of trustees, as each library reported it
+   * to the State Library for 2025, from the State Education Department's reply
+   * to a records request (ny/scripts/build_ny_library_trustees.py). Keyed by
+   * NYSED's 12-digit institution code, and by NYPL / BPL / QPL for the three
+   * city systems, whose branches the city's dataset names by system. Read by
+   * the Library District card and the nearest-library card. */
+  var loadNyLibraryTrustees = makeCached(function () {
+    return fetchJSONWithRetry("data/app/ny-library-trustees.json", {}, 2);
+  });
+  // The point layer drops the leading zero of a code in one county in three
+  // ("62901700009" for 062901700009); the file is keyed by all twelve digits.
+  function nyLibraryCode(code) {
+    var s = code == null ? "" : String(code).replace(/\s+/g, "");
+    if (!/^\d{1,12}$/.test(s)) return null;
+    while (s.length < 12) s = "0" + s;
+    return s;
+  }
+  var NY_LIBRARY_CHOSEN = {
+    "public": "Elected by the voters.",
+    members: "Elected by the library association's members, not in a public election.",
+    appointed: "Appointed by the city, town, village or county government.",
+    other: "Chosen another way. The library's report explains how in a note the State did not send."
+  };
+  // The same four answers in a few words, for a collapsed board's heading.
+  var NY_LIBRARY_CHOSEN_SHORT = {
+    "public": "elected by the voters",
+    members: "elected by its members",
+    appointed: "appointed",
+    other: "chosen another way"
+  };
+  /* The board as the State's records give it: each trustee with their office
+   * and the term the report states. It says which year's report it is, because
+   * a trustee whose term has ended since may have been re-elected or replaced,
+   * and nothing newer than the 2025 report has been published for every
+   * library. Vacant seats and a filled seat the report names nobody for are
+   * counted, never filled in. */
+  function nyLibraryReportYear(data) {
+    return ((data && data.source) || {}).reportYear || null;
+  }
+  function nyLibraryBoardNote(record, year, chosen) {
+    return (chosen || NY_LIBRARY_CHOSEN[record.chosen] || "")
+      + " Trustees as the library reported them to the New York State Library"
+      + (year ? " for " + year : "") + "; a term that has ended since may have been renewed or filled by someone else.";
+  }
+  function nyLibraryBoardRows(record) {
+    var rows = (record.board || []).map(function (person) {
+      var row = { name: person.name };
+      if (person.office) row.badge = person.office;
+      if (person.to) row.note = "Term to " + person.to;
+      return row;
+    });
+    if (record.vacant) {
+      rows.push({ name: record.vacant === 1 ? "1 seat vacant" : record.vacant + " seats vacant" });
+    }
+    if (record.unnamed) {
+      rows.push({ name: record.unnamed === 1 ? "1 filled seat whose holder the report does not name"
+                                             : record.unnamed + " filled seats whose holders the report does not name" });
+    }
+    return rows;
+  }
   // Sliced from the same ny-counties.json the county card answers from, so a
   // point the card calls Sullivan is a point these layers are asked about.
   function sullivanCountyCoverage(point) {
@@ -17262,7 +17322,16 @@ function initNycExplorer() {
       query: function (point, seq) {
         return queryFeatureAt(opts.loader, point).then(function (feature) {
           if (!feature) return null;
-          return { seq: seq, name: (feature.properties || {}).name };
+          var result = { seq: seq, name: (feature.properties || {}).name };
+          if (!opts.boards) return result;
+          // A trustee file that fails to load leaves the card as it was,
+          // naming nobody, rather than failing the district.
+          return opts.boards().then(function (data) {
+            var code = ((data && data.sullivan) || {})[String(result.name)];
+            var record = code ? ((data && data.libraries) || {})[code] : null;
+            if (record) { result.board = record; result.boardYear = nyLibraryReportYear(data); }
+            return result;
+          }, function () { return result; });
         });
       },
       render: function (result) {
@@ -17271,7 +17340,15 @@ function initNycExplorer() {
         // the card header, and a body heading repeating it printed the name
         // twice (the smoke check caught it on the Monticello card).
         wrap.appendChild(renderBodyIntro({ note: opts.governed }));
-        wrap.appendChild(renderFieldStack([{ label: "Who holds the seats", value: opts.people }]));
+        if (result.board) {
+          wrap.appendChild(renderBodyIntro({
+            title: "Board of trustees of the " + result.board.name,
+            note: nyLibraryBoardNote(result.board, result.boardYear, "Elected by the voters of the district.")
+          }));
+          wrap.appendChild(renderPersonRows(nyLibraryBoardRows(result.board)));
+        } else {
+          wrap.appendChild(renderFieldStack([{ label: "Who holds the seats", value: opts.people }]));
+        }
         wrap.appendChild(renderBodyIntro({ note: SULLIVAN_CREDIT }));
         return wrap;
       },
@@ -17297,6 +17374,86 @@ function initNycExplorer() {
         + "own drawing disagree by a few metres."
     })]
   });
+  /* THE SCHOOL-DISTRICT LIBRARIES, statewide. A school district public
+   * library serves its school district and the district's voters elect its
+   * trustees, so its area IS the school district this app already ships
+   * (ny-school-districts.json) and nothing new is drawn. The builder decides
+   * which district each library is: the polygon containing the library's own
+   * point, and only where the State's code or its School District Location
+   * names the same district. Six association libraries whose area is a
+   * school district and whose report says the public elects the board are
+   * drawn the same way.
+   *
+   * SULLIVAN'S TWO ENTRIES COME FIRST, and that decides the little ground
+   * they share. Both are special legislative districts, never drawn here, but
+   * the builder measures up to 1.45% of a Sullivan library district also
+   * lying in a drawn school district (Mamakating against Port Jervis,
+   * Ellenville and Fallsburg). The dispatcher asks matching entries in table
+   * order, so there the Sullivan district answers; the builder refuses if that
+   * share grows past 2%. */
+  var loadNySchoolDistrictLibraries = makeCached(function () {
+    return Promise.all([loadNysSchoolDistricts(), loadNyLibraryTrustees()]).then(function (sets) {
+      var libraries = (sets[1] && sets[1].libraries) || {};
+      var byDistrict = {};
+      Object.keys(libraries).forEach(function (code) {
+        var district = libraries[code].schoolDistrict;
+        if (district) byDistrict[district] = code;
+      });
+      return {
+        type: "FeatureCollection",
+        features: ((sets[0] && sets[0].features) || []).filter(function (f) {
+          return byDistrict[String((f.properties || {}).SED_CODE_1)] !== undefined;
+        }).map(function (f) {
+          var code = byDistrict[String(f.properties.SED_CODE_1)];
+          return { type: "Feature", geometry: f.geometry,
+                   properties: { name: libraries[code].name, code: code,
+                                 schoolDistrict: f.properties.SCHOOLDIST } };
+        })
+      };
+    });
+  });
+  var schoolDistrictLibraryEntry = {
+    key: "school-district",
+    coverage: function (point) {
+      return loadNySchoolDistrictLibraries().then(function (geojson) {
+        return !!findFeatureContaining(geojson, point);
+      });
+    },
+    loadGeometry: loadNySchoolDistrictLibraries,
+    hoverName: function (feature) {
+      var name = (feature.properties || {}).name;
+      return name ? String(name) : null;
+    },
+    query: function (point, seq) {
+      return Promise.all([queryFeatureAt(loadNySchoolDistrictLibraries, point),
+                          loadNyLibraryTrustees()]).then(function (r) {
+        var props = (r[0] && r[0].properties) || null;
+        var record = props ? ((r[1] && r[1].libraries) || {})[props.code] : null;
+        if (!record) return null;
+        return { seq: seq, name: record.name, board: record, boardYear: nyLibraryReportYear(r[1]),
+                 schoolDistrict: props.schoolDistrict };
+      });
+    },
+    render: function (result) {
+      var wrap = cardEl("div", "card-flush");
+      wrap.appendChild(renderBodyIntro({
+        note: "A school district public library. It serves the school district, and the "
+          + "district's voters elect its trustees, usually at the school budget vote."
+      }));
+      wrap.appendChild(renderBodyIntro({
+        title: "Board of trustees",
+        note: nyLibraryBoardNote(result.board, result.boardYear,
+                                 "Elected by the voters of the school district.")
+      }));
+      wrap.appendChild(renderPersonRows(nyLibraryBoardRows(result.board)));
+      wrap.appendChild(renderBodyIntro({
+        note: "Area: the school district, from NYS Information Technology Services and the State "
+          + "Education Department. Trustees: the State Education Department."
+      }));
+      return wrap;
+    },
+    cardIdentifier: function (result) { return result.name || null; }
+  };
   registerCountyLayer({
     id: "library-district",
     group: "geography",
@@ -17304,15 +17461,17 @@ function initNycExplorer() {
     style: { color: "#00695C", weight: 1.5, fillColor: "#4DB6AC", fillOpacity: 0.05 },
     counties: [sullivanDistrictEntry({
       loader: loadSullivanLibraryDistricts,
+      boards: loadNyLibraryTrustees,
       governed: "A New York library district is a district corporation whose trustees are elected "
         + "by the voters of the district, which is why it has a boundary of its own rather than "
         + "following a town or a village.",
-      people: "Not named. Nothing Sullivan County or the state publishes names the trustees of a "
-        + "Sullivan library district, so this card names none rather than guessing.",
+      // Shown only when the trustee file fails to load: the State's records
+      // do name both boards, so the card says why it shows none.
+      people: "Not shown, because the list of trustees did not load. Reload the page to try again.",
       emptyNote: "Most Sullivan County towns have no library district, so a point in the county is "
         + "more often outside one than inside. Only two are published, covering about a fifth of "
         + "the county."
-    })]
+    }), schoolDistrictLibraryEntry]
   });
 
   /* ---------- COUNTY SUPERVISOR (board-of-supervisors counties) ----------
@@ -17882,6 +18041,11 @@ function initNycExplorer() {
             distanceLabel: s.distanceMi.toFixed(1) + " mi"
           };
         })));
+        // opts.after(result) -> a node or null: blocks a layer adds under the
+        // rows, about the places listed (New York's library boards). Optional;
+        // an instance that passes nothing renders exactly as before.
+        var tail = opts.after ? opts.after(result) : null;
+        if (tail) wrap.appendChild(tail);
         return wrap;
       },
       coverage: opts.coverage, // optional location-relevance test (see overlay-cards)
@@ -18287,8 +18451,13 @@ function initNycExplorer() {
     return Promise.all([
       loadSocrataGeoJSON("feuq-due4"),
       loadArcGISPaged(NYS_LIBRARIES_LAYER,
-        "LEGAL_NAME,POPULAR_NAME,PHYSADDRLINE1,PHYSCITY,PHYSZIPCD5,COUNTY_DESC")
+        "LEGAL_NAME,POPULAR_NAME,PHYSADDRLINE1,PHYSCITY,PHYSZIPCD5,COUNTY_DESC,SED_CODE"),
+      // The boards ride on the points. A trustee file that fails to load
+      // leaves the card listing libraries and no boards, never failing it.
+      loadNyLibraryTrustees().catch(function () { return null; })
     ]).then(function (sets) {
+      var boards = (sets[2] && sets[2].libraries) || {};
+      var boardYear = nyLibraryReportYear(sets[2]);
       var cityFeats = (sets[0] && sets[0].features) || [];
       var stateFeats = [];
       var raw = (sets[1] && sets[1].features) || [];
@@ -18309,11 +18478,26 @@ function initNycExplorer() {
             name: name ? titleCaseFacility(String(name)) : null,
             streetname: street ? titleCaseFacility(String(street)) : null,
             city: town ? titleCaseFacility(String(town)) : null,
-            zip: zip ? String(zip) : null
+            zip: zip ? String(zip) : null,
+            boardKey: nyLibraryCode(findPropCI(props, ["sed_code"]))
           }
         });
       }
-      return { type: "FeatureCollection", features: cityFeats.concat(stateFeats) };
+      // A city branch's board is its system's (NYPL, BPL or QPL), which is
+      // how the city dataset names it; the props are copied, never mutated,
+      // because the Socrata loader's cache is shared.
+      cityFeats = cityFeats.map(function (f) {
+        var props = {};
+        Object.keys(f.properties || {}).forEach(function (k) { props[k] = f.properties[k]; });
+        props.boardKey = findPropCI(props, ["system"]) ? String(findPropCI(props, ["system"])) : null;
+        return { type: "Feature", geometry: f.geometry, properties: props };
+      });
+      var all = cityFeats.concat(stateFeats);
+      all.forEach(function (f) {
+        var record = f.properties.boardKey ? boards[f.properties.boardKey] : null;
+        if (record) { f.properties.dxBoard = record; f.properties.dxBoardYear = boardYear; }
+      });
+      return { type: "FeatureCollection", features: all };
     });
   });
   function libraryAddress(p) {
@@ -18346,11 +18530,45 @@ function initNycExplorer() {
       var name = findPropCI(p, ["name"]);
       var system = findPropCI(p, ["system"]);
       var addr = libraryAddress(p);
+      var board = p.dxBoard;
       return {
         name: (name ? String(name) : "Library") + (system ? " (" + String(system) + ")" : ""),
         note: addr || undefined,
-        mapAddress: addr || undefined
+        mapAddress: addr || undefined,
+        // which board below is this library's, when the two names differ
+        lines: board ? [String(board.name).toLowerCase() === String(name || "").toLowerCase()
+          ? "Board of trustees: listed below."
+          : "Board of trustees: listed below, under the " + board.name + "."] : undefined
       };
+    },
+    // Each listed library's board, once per board: three city branches of one
+    // system share one board, so it prints once. Collapsed, because a city
+    // system's board is 19 to 40 people and three of them would bury the list.
+    after: function (result) {
+      var seen = {}, boards = [], year = null;
+      (result.items || []).forEach(function (s) {
+        var record = s.props.dxBoard;
+        if (record && !seen[s.props.boardKey]) {
+          seen[s.props.boardKey] = true;
+          boards.push(record);
+          year = s.props.dxBoardYear;
+        }
+      });
+      if (!boards.length) return null;
+      var frag = document.createDocumentFragment();
+      boards.forEach(function (record) {
+        var det = cardEl("details", "card-office-group card-row-b");
+        var summary = document.createElement("summary");
+        summary.appendChild(cardEl("span", null, "Board of the " + record.name
+          + (NY_LIBRARY_CHOSEN_SHORT[record.chosen] ? " (" + NY_LIBRARY_CHOSEN_SHORT[record.chosen] + ")" : "")));
+        summary.appendChild(cardDetailsHint());
+        det.appendChild(summary);
+        det.appendChild(renderBodyIntro({ note: nyLibraryBoardNote(record, year) }));
+        det.appendChild(renderPersonRows(nyLibraryBoardRows(record)));
+        frag.appendChild(det);
+      });
+      frag.appendChild(renderBodyIntro({ note: "Library boards: the State Education Department." }));
+      return frag;
     }
   });
 

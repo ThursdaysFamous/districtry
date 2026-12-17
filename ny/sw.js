@@ -89,6 +89,7 @@ const ROSTER_URLS = [
   "./data/app/tompkins-legislature-members.json",
   "./data/app/ny-supervisor-members.json",
   "./data/app/tribal-councils.json",
+  "./data/app/ny-library-trustees.json",
 ];
 /* ==== GENERATED:END sw-metro-config ==== */
 /* ==== METRO:END sw-config ==== */

@@ -15937,6 +15937,11 @@ function initOregonExplorer() {
             distanceLabel: s.distanceMi.toFixed(1) + " mi"
           };
         })));
+        // opts.after(result) -> a node or null: blocks a layer adds under the
+        // rows, about the places listed (New York's library boards). Optional;
+        // an instance that passes nothing renders exactly as before.
+        var tail = opts.after ? opts.after(result) : null;
+        if (tail) wrap.appendChild(tail);
         return wrap;
       },
       coverage: opts.coverage, // optional location-relevance test (see overlay-cards)

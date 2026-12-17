@@ -8684,6 +8684,12 @@ asked, and nothing changes on the map.
 
 ## Ask ny-nysl-library-trustees — New York State Library, Division of Library Development: the trustee names libraries already report
 
+> **SETTLED BY ANOTHER ROUTE 2026-12-16.** The operator sent a records request to the State
+> Education Department's records access office on 2026-12-05 (UTC), reference FL-CE-26/2223. It was
+> acknowledged 2026-12-07 and answered by a letter dated 2026-12-16 with the 2025 trustee
+> spreadsheet for every public and association library. Gap `ny-special-district-officials`
+> records what shipped from it.
+
 > **ASKED 2026-10-21 at 17:26 UTC**, from the operator's own mailbox, read off the sent folder by
 > the thread that drafts the letters. The sent copy, not the text below, is the record of what was
 > asked. A follow-up is due about 2026-11-11 if nothing has come back. Drafted 2026-10-21. To Amy Heebner, who leads the Technology, Reporting and Federal Aid Services Team

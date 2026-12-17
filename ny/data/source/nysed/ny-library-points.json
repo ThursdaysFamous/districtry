@@ -1,0 +1,6107 @@
+{
+ "_source": {
+  "publisher": "NYS Education Department, published by NYS Information Technology Services",
+  "layer": "https://nysgeohub.ny.gov/arcgis/rest/services/Education/NYS_Schools/MapServer/14",
+  "read": "2026-12-17",
+  "how": "One query, where=1=1, all fields, outSR=4326 (762 rows, no transfer limit). nysgeohub.ny.gov answers robots.txt with HTTP 404, read as no policy. The same NYSED records the app's library card reads at runtime from gisservices.its.ny.gov NYS_Schools FeatureServer/15, which this sandbox cannot reach; SED_CODE is NYSED's institution code and the join key on both.",
+  "fields": "SED_CODE, LEGAL_NAME, COUNTY_DESC, SDL_DESC (the school district the library sits in) and the point"
+ },
+ "libraries": [
+  {
+   "sed": "421501700303",
+   "name": "LIVERPOOL PUBLIC LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "LIVERPOOL CSD",
+   "lat": 43.102841,
+   "lng": -76.207993
+  },
+  {
+   "sed": "800000056479",
+   "name": "GALWAY PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "GALWAY CSD",
+   "lat": 43.017862,
+   "lng": -74.02749
+  },
+  {
+   "sed": "500301700097",
+   "name": "PALISADES FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SOUTH ORANGETOWN CSD",
+   "lat": 41.0116,
+   "lng": -73.916465
+  },
+  {
+   "sed": "020702700592",
+   "name": "ANGELICA FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "GENESEE VALLEY CSD",
+   "lat": 42.30684,
+   "lng": -78.019597
+  },
+  {
+   "sed": "431201700007",
+   "name": "NAPLES PUBLIC LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "NAPLES CSD",
+   "lat": 42.6148,
+   "lng": -77.402612
+  },
+  {
+   "sed": "800000056445",
+   "name": "WIDE AWAKE CLUB LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "FILLMORE CSD",
+   "lat": 42.467209,
+   "lng": -78.111797
+  },
+  {
+   "sed": "591301700003",
+   "name": "LIVINGSTON MANOR ROSCOE LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "Rockland CSD",
+   "lat": 41.93253,
+   "lng": -74.915428
+  },
+  {
+   "sed": "131500700001",
+   "name": "POUGHKEEPSIE PUBLIC LIBRARY DISTRICT",
+   "county": "DUTCHESS",
+   "sdl": "POUGHKEEPSIE CITY SD",
+   "lat": 41.700584,
+   "lng": -73.930227
+  },
+  {
+   "sed": "480102700007",
+   "name": "PATTERSON LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "CARMEL CSD",
+   "lat": 41.513352,
+   "lng": -73.602303
+  },
+  {
+   "sed": "661904700442",
+   "name": "PORT CHESTER-RYE BROOK PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "PORT CHESTER-RYE UFSD",
+   "lat": 41.003656,
+   "lng": -73.668578
+  },
+  {
+   "sed": "460901700001",
+   "name": "MEXICO PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "MEXICO CSD",
+   "lat": 43.459352,
+   "lng": -76.229409
+  },
+  {
+   "sed": "500301700014",
+   "name": "TAPPAN FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SOUTH ORANGETOWN CSD",
+   "lat": 41.021164,
+   "lng": -73.947688
+  },
+  {
+   "sed": "800000069093",
+   "name": "SKANEATELES LIBRARY ASSOCIATION",
+   "county": "ONONDAGA",
+   "sdl": "SKANEATELES CSD",
+   "lat": 42.945832,
+   "lng": -76.427562
+  },
+  {
+   "sed": "520302700063",
+   "name": "ROUND LAKE LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "SHENENDEHOWA CSD",
+   "lat": 42.936467,
+   "lng": -73.794561
+  },
+  {
+   "sed": "280410700003",
+   "name": "MINEOLA PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MINEOLA UFSD",
+   "lat": 40.744029,
+   "lng": -73.64659
+  },
+  {
+   "sed": "621201700002",
+   "name": "WOODSTOCK PUBLIC LIBRARY DISTRICT",
+   "county": "ULSTER",
+   "sdl": "ONTEORA CSD",
+   "lat": 42.039385,
+   "lng": -74.147194
+  },
+  {
+   "sed": "181101700009",
+   "name": "HAXTON MEMORIAL PUBLIC LIBRARY",
+   "county": "GENESEE",
+   "sdl": "OAKFIELD-ALABAMA CSD",
+   "lat": 43.066325,
+   "lng": -78.270214
+  },
+  {
+   "sed": "800000056276",
+   "name": "HUNTER PUBLIC LIBRARY",
+   "county": "GREENE",
+   "sdl": "HUNTER-TANNERSVILLE CSD",
+   "lat": 42.212955,
+   "lng": -74.218547
+  },
+  {
+   "sed": "010500700043",
+   "name": "COHOES PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "COHOES CITY SD",
+   "lat": 42.776904,
+   "lng": -73.701435
+  },
+  {
+   "sed": "500308700010",
+   "name": "PEARL RIVER PUBLIC LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "PEARL RIVER UFSD",
+   "lat": 41.05952,
+   "lng": -74.018372
+  },
+  {
+   "sed": "800000056311",
+   "name": "EARLVILLE FREE LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "SHERBURNE-EARLVILLE CSD",
+   "lat": 42.740171,
+   "lng": -75.544864
+  },
+  {
+   "sed": "800000056327",
+   "name": "RED JACKET COMMUNITY LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "MANCHESTER-SHORTSVILLE CSD (RED JACK",
+   "lat": 42.963212,
+   "lng": -77.229443
+  },
+  {
+   "sed": "600903700004",
+   "name": "GEORGE P. & SUSAN PLATT CADY LIBRARY",
+   "county": "TIOGA",
+   "sdl": "TIOGA CSD",
+   "lat": 42.022089,
+   "lng": -76.366201
+  },
+  {
+   "sed": "800000093575",
+   "name": "OTSELIC VALLEY PUBLIC LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "OTSELIC VALLEY CSD",
+   "lat": 42.649803,
+   "lng": -75.784982
+  },
+  {
+   "sed": "651503700006",
+   "name": "VILLAGE OF FAIR HAVEN PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "RED CREEK CSD",
+   "lat": 43.315126,
+   "lng": -76.703392
+  },
+  {
+   "sed": "800000056236",
+   "name": "CHAZY PUBLIC LIBRARY",
+   "county": "CLINTON",
+   "sdl": "CHAZY UFSD",
+   "lat": 44.885698,
+   "lng": -73.43623
+  },
+  {
+   "sed": "800000056016",
+   "name": "CLAVERACK FREE LIBRARY AND READING ROOM ASSOCIATION",
+   "county": "COLUMBIA",
+   "sdl": "TACONIC HILLS CSD",
+   "lat": 42.222996,
+   "lng": -73.735448
+  },
+  {
+   "sed": "470501700037",
+   "name": "EDMESTON FREE LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "EDMESTON CSD",
+   "lat": 42.697663,
+   "lng": -75.242216
+  },
+  {
+   "sed": "090201700006",
+   "name": "AUSABLE FORKS FREE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "AUSABLE VALLEY CSD",
+   "lat": 44.439372,
+   "lng": -73.678911
+  },
+  {
+   "sed": "800000056299",
+   "name": "MILFORD FREE LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "MILFORD CSD",
+   "lat": 42.590069,
+   "lng": -74.945511
+  },
+  {
+   "sed": "800000056272",
+   "name": "HEPBURN LIBRARY OF NORFOLK",
+   "county": "SAINT LAWRENCE",
+   "sdl": "NORWOOD-NORFOLK CSD",
+   "lat": 44.800771,
+   "lng": -74.990934
+  },
+  {
+   "sed": "570603700003",
+   "name": "DR. SANDOR AND BERTHE BENEDEK MEMORIAL LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "CAMPBELL-SAVONA CSD",
+   "lat": 42.287088,
+   "lng": -77.219051
+  },
+  {
+   "sed": "800000056338",
+   "name": "SHELTER ISLAND PUBLIC LIBRARY SOCIETY",
+   "county": "SUFFOLK",
+   "sdl": "SHELTER ISLAND UFSD",
+   "lat": 41.068547,
+   "lng": -72.33942
+  },
+  {
+   "sed": "800000064211",
+   "name": "LANSING COMMUNITY LIBRARY",
+   "county": "TOMPKINS",
+   "sdl": "LANSING CSD",
+   "lat": 42.537746,
+   "lng": -76.503113
+  },
+  {
+   "sed": "280213700042",
+   "name": "HENRY WALDINGER MEMORIAL LIBRARY",
+   "county": "NASSAU",
+   "sdl": "VALLEY STREAM 24 UFSD",
+   "lat": 40.663717,
+   "lng": -73.707159
+  },
+  {
+   "sed": "280214700005",
+   "name": "HEWLETT-WOODMERE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "HEWLETT-WOODMERE UFSD",
+   "lat": 40.633897,
+   "lng": -73.704453
+  },
+  {
+   "sed": "800000056302",
+   "name": "MOOERS FREE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "NORTHEASTERN CLINTON CSD",
+   "lat": 44.961289,
+   "lng": -73.586265
+  },
+  {
+   "sed": "660102700033",
+   "name": "MOUNT KISCO PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BEDFORD CSD",
+   "lat": 41.20677,
+   "lng": -73.727301
+  },
+  {
+   "sed": "800000084327",
+   "name": "BALLSTON COMMUNITY PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "BURNT HILLS-BALLSTON LAKE CSD",
+   "lat": 42.909554,
+   "lng": -73.890823
+  },
+  {
+   "sed": "800000093217",
+   "name": "MABEL D BLODGETT MEMORIAL LIBRARY",
+   "county": "YATES",
+   "sdl": "GORHAM-MIDDLESEX CSD (MARCUS WHITMAN",
+   "lat": 42.757936,
+   "lng": -77.225277
+  },
+  {
+   "sed": "800000093216",
+   "name": "BADENHAUSEN PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "BRASHER FALLS CSD",
+   "lat": 44.807832,
+   "lng": -74.774115
+  },
+  {
+   "sed": "800000093215",
+   "name": "MIDDLESEX PUBLIC LIBRARY",
+   "county": "YATES",
+   "sdl": "GORHAM-MIDDLESEX CSD (MARCUS WHITMAN",
+   "lat": 42.704725,
+   "lng": -77.271961
+  },
+  {
+   "sed": "240401700009",
+   "name": "BELMONT LITERARY & HISTORICAL SOCIETY FREE LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "GENESEO CSD",
+   "lat": 42.223602,
+   "lng": -78.035507
+  },
+  {
+   "sed": "620901700003",
+   "name": "STONE RIDGE LIBRARY DISTRICT",
+   "county": "ULSTER",
+   "sdl": "RONDOUT VALLEY CSD",
+   "lat": 41.84922,
+   "lng": -74.142771
+  },
+  {
+   "sed": "420807700009",
+   "name": "LAFAYETTE PUBLIC LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "LA FAYETTE CSD",
+   "lat": 42.89672,
+   "lng": -76.107202
+  },
+  {
+   "sed": "021601700011",
+   "name": "FRIENDSHIP FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "FRIENDSHIP CSD",
+   "lat": 42.206946,
+   "lng": -78.135382
+  },
+  {
+   "sed": "680601700003",
+   "name": "MODESTE BEDIENT MEMORIAL LIBRARY",
+   "county": "YATES",
+   "sdl": "PENN YAN CSD",
+   "lat": 42.599327,
+   "lng": -77.151122
+  },
+  {
+   "sed": "121701700005",
+   "name": "STAMFORD LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "STAMFORD CSD",
+   "lat": 42.409237,
+   "lng": -74.619015
+  },
+  {
+   "sed": "800000056281",
+   "name": "KEENE PUBLIC LIBRARY",
+   "county": "ESSEX",
+   "sdl": "KEENE CSD",
+   "lat": 44.265394,
+   "lng": -73.795612
+  },
+  {
+   "sed": "800000070815",
+   "name": "MAMAKATING LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "MONTICELLO CSD",
+   "lat": 41.576422,
+   "lng": -74.485307
+  },
+  {
+   "sed": "580505700039",
+   "name": "BAYPORT BLUE POINT PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "BAYPORT-BLUE POINT UFSD",
+   "lat": 40.743177,
+   "lng": -73.035573
+  },
+  {
+   "sed": "420411700000",
+   "name": "COMMUNITY LIBRARY OF DEWITT AND JAMESVILLE",
+   "county": "ONONDAGA",
+   "sdl": "JAMESVILLE-DEWITT CSD",
+   "lat": 43.020032,
+   "lng": -76.072102
+  },
+  {
+   "sed": "131601700003",
+   "name": "PLEASANT VALLEY LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "ARLINGTON CSD",
+   "lat": 41.743651,
+   "lng": -73.826023
+  },
+  {
+   "sed": "472506700004",
+   "name": "WORCESTER FREE LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "WORCESTER CSD",
+   "lat": 42.592096,
+   "lng": -74.748371
+  },
+  {
+   "sed": "181201700021",
+   "name": "HOLLWEDEL MEMORIAL PUBLIC LIBRARY OF PAVILION NY",
+   "county": "GENESEE",
+   "sdl": "PAVILION CSD",
+   "lat": 42.875503,
+   "lng": -78.02754
+  },
+  {
+   "sed": "800000056480",
+   "name": "HAMLIN PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "BROCKPORT CSD",
+   "lat": 43.296281,
+   "lng": -77.919678
+  },
+  {
+   "sed": "630801700013",
+   "name": "ROCKWELL FALLS PUBLIC LIBRARY",
+   "county": "WARREN",
+   "sdl": "HADLEY-LUZERNE CSD",
+   "lat": 43.318224,
+   "lng": -73.84146
+  },
+  {
+   "sed": "131500700004",
+   "name": "LAGRANGE ASSOCIATION LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "ARLINGTON CSD",
+   "lat": 41.67129,
+   "lng": -73.801088
+  },
+  {
+   "sed": "400900700118",
+   "name": "NORTH TONAWANDA PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "NORTH TONAWANDA CITY SD",
+   "lat": 43.051717,
+   "lng": -78.868097
+  },
+  {
+   "sed": "400301700145",
+   "name": "LEWISTON PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "LEWISTON-PORTER CSD",
+   "lat": 43.169114,
+   "lng": -79.037092
+  },
+  {
+   "sed": "020101700008",
+   "name": "ALMOND TWENTIETH CENTURY CLUB LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "ALFRED-ALMOND CSD",
+   "lat": 42.32085,
+   "lng": -77.737005
+  },
+  {
+   "sed": "400800700059",
+   "name": "NIAGARA FALLS PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "NIAGARA FALLS CITY SD",
+   "lat": 43.102386,
+   "lng": -79.05134
+  },
+  {
+   "sed": "800000056334",
+   "name": "SANBORN-PEKIN FREE LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "NIAGARA-WHEATFIELD CSD",
+   "lat": 43.136294,
+   "lng": -78.891883
+  },
+  {
+   "sed": "800000056342",
+   "name": "SOUTHEAST STEUBEN COUNTY LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "CORNING CITY SD",
+   "lat": 42.142297,
+   "lng": -77.047122
+  },
+  {
+   "sed": "43501700000",
+   "name": "ARCADE FREE LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "YORKSHIRE-PIONEER CSD",
+   "lat": 42.534234,
+   "lng": -78.427629
+  },
+  {
+   "sed": "50301700004",
+   "name": "WEEDSPORT FREE LIBRARY",
+   "county": "CAYUGA",
+   "sdl": "WEEDSPORT CSD",
+   "lat": 43.04788,
+   "lng": -76.555862
+  },
+  {
+   "sed": "50701700017",
+   "name": "AURORA FREE LIBRARY",
+   "county": "CAYUGA",
+   "sdl": "SOUTHERN CAYUGA CSD",
+   "lat": 42.75392,
+   "lng": -76.702039
+  },
+  {
+   "sed": "51301700003",
+   "name": "POWERS LIBRARY ASSOCIATION",
+   "county": "CAYUGA",
+   "sdl": "MORAVIA CSD",
+   "lat": 42.711063,
+   "lng": -76.41839
+  },
+  {
+   "sed": "51901700001",
+   "name": "SPRINGPORT FREE LIBRARY",
+   "county": "CAYUGA",
+   "sdl": "UNION SPRINGS CSD",
+   "lat": 42.842887,
+   "lng": -76.692115
+  },
+  {
+   "sed": "60201700034",
+   "name": "HAZELTINE PUBLIC LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "SOUTHWESTERN CSD AT JAMESTOWN",
+   "lat": 42.037969,
+   "lng": -79.284252
+  },
+  {
+   "sed": "60401700011",
+   "name": "SINCLAIRVILLE FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "CASSADAGA VALLEY CSD",
+   "lat": 42.264448,
+   "lng": -79.260205
+  },
+  {
+   "sed": "10100700039",
+   "name": "ALBANY PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "ALBANY CITY SD",
+   "lat": 42.6566,
+   "lng": -73.762116
+  },
+  {
+   "sed": "10201700003",
+   "name": "TOWN OF WESTERLO PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "BERNE-KNOX-WESTERLO CSD",
+   "lat": 42.515035,
+   "lng": -74.046005
+  },
+  {
+   "sed": "10306700004",
+   "name": "BETHLEHEM PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "BETHLEHEM CSD",
+   "lat": 42.619688,
+   "lng": -73.841206
+  },
+  {
+   "sed": "10605700087",
+   "name": "WILLIAM K. SANFORD TOWN LIBRARY",
+   "county": "ALBANY",
+   "sdl": "NORTH COLONIE CSD",
+   "lat": 42.726282,
+   "lng": -73.791872
+  },
+  {
+   "sed": "10802700005",
+   "name": "GUILDERLAND PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "GUILDERLAND CSD",
+   "lat": 42.700416,
+   "lng": -73.904875
+  },
+  {
+   "sed": "11003700005",
+   "name": "VOORHEESVILLE PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "VOORHEESVILLE CSD",
+   "lat": 42.658239,
+   "lng": -73.938844
+  },
+  {
+   "sed": "21102700003",
+   "name": "ESSENTIAL CLUB FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "CANASERAGA CSD",
+   "lat": 42.461927,
+   "lng": -77.775999
+  },
+  {
+   "sed": "22302700003",
+   "name": "CUBA CIRCULATING LIBRARY ASSOCIATION",
+   "county": "ALLEGANY",
+   "sdl": "CUBA-RUSHFORD CSD",
+   "lat": 42.217838,
+   "lng": -78.27429
+  },
+  {
+   "sed": "22601700093",
+   "name": "DAVID A. HOWE PUBLIC LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "WELLSVILLE CSD",
+   "lat": 42.121729,
+   "lng": -77.949276
+  },
+  {
+   "sed": "22902700016",
+   "name": "BOLIVAR FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "BOLIVAR-RICHBURG CSD",
+   "lat": 42.065282,
+   "lng": -78.167691
+  },
+  {
+   "sed": "22902700019",
+   "name": "GENESEE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "BOLIVAR-RICHBURG CSD",
+   "lat": 42.023746,
+   "lng": -78.210158
+  },
+  {
+   "sed": "30200700015",
+   "name": "BROOME COUNTY PUBLIC LIBRARY",
+   "county": "BROOME",
+   "sdl": "BINGHAMTON CITY SD",
+   "lat": 42.100247,
+   "lng": -75.906862
+  },
+  {
+   "sed": "30701700003",
+   "name": "FENTON FREE LIBRARY",
+   "county": "BROOME",
+   "sdl": "CHENANGO VALLEY CSD",
+   "lat": 42.14632,
+   "lng": -75.889131
+  },
+  {
+   "sed": "31401700000",
+   "name": "MARY WILCOX MEMORIAL LIBRARY",
+   "county": "BROOME",
+   "sdl": "WHITNEY POINT CSD",
+   "lat": 42.329267,
+   "lng": -75.969644
+  },
+  {
+   "sed": "31401700007",
+   "name": "LISLE FREE LIBRARY",
+   "county": "BROOME",
+   "sdl": "WHITNEY POINT CSD",
+   "lat": 42.35113,
+   "lng": -76.002728
+  },
+  {
+   "sed": "31501700003",
+   "name": "GEORGE F. JOHNSON MEMORIAL LIBRARY",
+   "county": "BROOME",
+   "sdl": "UNION-ENDICOTT CSD",
+   "lat": 42.098774,
+   "lng": -76.050849
+  },
+  {
+   "sed": "31502700075",
+   "name": "YOUR HOME PUBLIC LIBRARY",
+   "county": "BROOME",
+   "sdl": "JOHNSON CITY CSD",
+   "lat": 42.113278,
+   "lng": -75.949257
+  },
+  {
+   "sed": "31601700120",
+   "name": "VESTAL PUBLIC LIBRARY",
+   "county": "BROOME",
+   "sdl": "VESTAL CSD",
+   "lat": 42.087315,
+   "lng": -76.045631
+  },
+  {
+   "sed": "40302700003",
+   "name": "ALLEGANY PUBLIC LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "ALLEGANY - LIMESTONE CSD",
+   "lat": 42.092044,
+   "lng": -78.496761
+  },
+  {
+   "sed": "41101700003",
+   "name": "BLOUNT LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "FRANKLINVILLE CSD",
+   "lat": 42.338159,
+   "lng": -78.457256
+  },
+  {
+   "sed": "42302700003",
+   "name": "MEMORIAL LIBRARY OF LITTLE VALLEY",
+   "county": "CATTARAUGUS",
+   "sdl": "CATTARAUGUS-LITTLE VALLEY CSD",
+   "lat": 42.249037,
+   "lng": -78.797706
+  },
+  {
+   "sed": "42302700025",
+   "name": "CATTARAUGUS FREE LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "CATTARAUGUS-LITTLE VALLEY CSD",
+   "lat": 42.329682,
+   "lng": -78.868918
+  },
+  {
+   "sed": "42801700004",
+   "name": "TOWN OF COLLINS PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "GOWANDA CSD",
+   "lat": 42.495651,
+   "lng": -78.919158
+  },
+  {
+   "sed": "42801700009",
+   "name": "GOWANDA FREE LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "GOWANDA CSD",
+   "lat": 42.462556,
+   "lng": -78.936846
+  },
+  {
+   "sed": "43001700005",
+   "name": "RANDOLPH FREE LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "RANDOLPH CSD",
+   "lat": 42.162899,
+   "lng": -78.977018
+  },
+  {
+   "sed": "43200700021",
+   "name": "SALAMANCA PUBLIC LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "SALAMANCA CITY SD",
+   "lat": 42.157284,
+   "lng": -78.709432
+  },
+  {
+   "sed": "190401700004",
+   "name": "CATSKILL PUBLIC LIBRARY",
+   "county": "GREENE",
+   "sdl": "CATSKILL CSD",
+   "lat": 42.217897,
+   "lng": -73.864325
+  },
+  {
+   "sed": "190501700007",
+   "name": "HEERMANCE MEMORIAL LIBRARY",
+   "county": "GREENE",
+   "sdl": "COXSACKIE-ATHENS CSD",
+   "lat": 42.351516,
+   "lng": -73.797624
+  },
+  {
+   "sed": "190501700008",
+   "name": "D.R. EVARTS LIBRARY DISTRICT",
+   "county": "GREENE",
+   "sdl": "COXSACKIE-ATHENS CSD",
+   "lat": 42.261914,
+   "lng": -73.811964
+  },
+  {
+   "sed": "210402700005",
+   "name": "FRANKFORT FREE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "FRANKFORT-SCHUYLER CSD",
+   "lat": 43.036208,
+   "lng": -75.070576
+  },
+  {
+   "sed": "210502700003",
+   "name": "WELLER LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "CENTRAL VALLEY CSD AT ILION-MOHAWK",
+   "lat": 43.010583,
+   "lng": -75.007465
+  },
+  {
+   "sed": "210601700003",
+   "name": "FRANK J BASLOE LIBRARY OF HERKIMER NY",
+   "county": "HERKIMER",
+   "sdl": "HERKIMER CSD",
+   "lat": 43.02759,
+   "lng": -74.988612
+  },
+  {
+   "sed": "211103700012",
+   "name": "POLAND DISTRICT PUBLIC LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "POLAND CSD",
+   "lat": 43.22625,
+   "lng": -75.062098
+  },
+  {
+   "sed": "211901700023",
+   "name": "OLD FORGE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "TOWN OF WEBB UFSD",
+   "lat": 43.711364,
+   "lng": -74.973453
+  },
+  {
+   "sed": "61101700004",
+   "name": "FALCONER PUBLIC LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "FALCONER CSD",
+   "lat": 42.117477,
+   "lng": -79.199198
+  },
+  {
+   "sed": "61501700003",
+   "name": "ANDERSON - LEE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "SILVER CREEK CSD",
+   "lat": 42.542795,
+   "lng": -79.167753
+  },
+  {
+   "sed": "61700700057",
+   "name": "JAMES PRENDERGAST FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "JAMESTOWN CITY SD",
+   "lat": 42.098314,
+   "lng": -79.243606
+  },
+  {
+   "sed": "62201700001",
+   "name": "DARWIN R. BARKER LIBRARY ASSOCIATION",
+   "county": "CHAUTAUQUA",
+   "sdl": "FREDONIA CSD",
+   "lat": 42.440801,
+   "lng": -79.331259
+  },
+  {
+   "sed": "62301700035",
+   "name": "AHIRA HALL MEMORIAL LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "BROCTON CSD",
+   "lat": 42.388465,
+   "lng": -79.442887
+  },
+  {
+   "sed": "62401700003",
+   "name": "RIPLEY PUBLIC LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "RIPLEY CSD",
+   "lat": 42.265845,
+   "lng": -79.712553
+  },
+  {
+   "sed": "62601700052",
+   "name": "MINERVA FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "SHERMAN CSD",
+   "lat": 42.160982,
+   "lng": -79.594864
+  },
+  {
+   "sed": "62901700009",
+   "name": "PATTERSON LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "WESTFIELD CSD",
+   "lat": 42.320893,
+   "lng": -79.577877
+  },
+  {
+   "sed": "80201700005",
+   "name": "BAINBRIDGE FREE LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "BAINBRIDGE-GUILFORD CSD",
+   "lat": 42.293672,
+   "lng": -75.478945
+  },
+  {
+   "sed": "80601700005",
+   "name": "MOORE MEMORIAL LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "GREENE CSD",
+   "lat": 42.330052,
+   "lng": -75.771807
+  },
+  {
+   "sed": "81003700003",
+   "name": "SOUTH NEW BERLIN FREE LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "UNADILLA VALLEY CSD",
+   "lat": 42.530006,
+   "lng": -75.384456
+  },
+  {
+   "sed": "81200700005",
+   "name": "GUERNSEY MEMORIAL LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "NORWICH CITY SD",
+   "lat": 42.531379,
+   "lng": -75.525484
+  },
+  {
+   "sed": "81501700005",
+   "name": "OXFORD MEMORIAL LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "OXFORD ACAD & CSD",
+   "lat": 42.440666,
+   "lng": -75.596484
+  },
+  {
+   "sed": "82001700006",
+   "name": "SHERBURNE PUBLIC LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "SHERBURNE-EARLVILLE CSD",
+   "lat": 42.677874,
+   "lng": -75.497927
+  },
+  {
+   "sed": "82001700009",
+   "name": "SMYRNA PUBLIC LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "SHERBURNE-EARLVILLE CSD",
+   "lat": 42.687701,
+   "lng": -75.570315
+  },
+  {
+   "sed": "90201700002",
+   "name": "WELLS MEMORIAL LIBRARY ASSOCIATION",
+   "county": "CLINTON",
+   "sdl": "AUSABLE VALLEY CSD",
+   "lat": 44.338187,
+   "lng": -73.773574
+  },
+  {
+   "sed": "90201700003",
+   "name": "KEESEVILLE FREE LIBRARY ASSOC",
+   "county": "ESSEX",
+   "sdl": "AUSABLE VALLEY CSD",
+   "lat": 44.504384,
+   "lng": -73.480601
+  },
+  {
+   "sed": "90501700005",
+   "name": "ROUSES POINT DODGE MEMORIAL LIBRARY",
+   "county": "CLINTON",
+   "sdl": "NORTHEASTERN CLINTON CSD",
+   "lat": 44.990347,
+   "lng": -73.364379
+  },
+  {
+   "sed": "90501700033",
+   "name": "CHAMPLAIN MEMORIAL LIBRARY",
+   "county": "CLINTON",
+   "sdl": "NORTHEASTERN CLINTON CSD",
+   "lat": 44.98275,
+   "lng": -73.428944
+  },
+  {
+   "sed": "90901700004",
+   "name": "ELLENBURG SARAH MUNSIL FREE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "NORTHERN ADIRONDACK CSD",
+   "lat": 44.903861,
+   "lng": -73.804644
+  },
+  {
+   "sed": "91101700005",
+   "name": "PERU FREE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "PERU CSD",
+   "lat": 44.581588,
+   "lng": -73.524959
+  },
+  {
+   "sed": "91200700123",
+   "name": "PLATTSBURGH PUBLIC LIBRARY",
+   "county": "CLINTON",
+   "sdl": "PLATTSBURGH CITY SD",
+   "lat": 44.697156,
+   "lng": -73.455492
+  },
+  {
+   "sed": "110200700003",
+   "name": "CORTLAND FREE LIBRARY",
+   "county": "CORTLAND",
+   "sdl": "CORTLAND CITY SD",
+   "lat": 42.599697,
+   "lng": -76.178245
+  },
+  {
+   "sed": "110304700001",
+   "name": "LAMONT MEMORIAL LIBRARY",
+   "county": "CORTLAND",
+   "sdl": "MCGRAW CSD",
+   "lat": 42.596088,
+   "lng": -76.094442
+  },
+  {
+   "sed": "91402700003",
+   "name": "DANNEMORA FREE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "SARANAC CSD",
+   "lat": 44.71395,
+   "lng": -73.721321
+  },
+  {
+   "sed": "110701700007",
+   "name": "PHILLIPS FREE LIBRARY",
+   "county": "CORTLAND",
+   "sdl": "HOMER CSD",
+   "lat": 42.635692,
+   "lng": -76.178243
+  },
+  {
+   "sed": "110901700035",
+   "name": "PECK MEMORIAL LIBRARY",
+   "county": "CORTLAND",
+   "sdl": "MARATHON CSD",
+   "lat": 42.441043,
+   "lng": -76.033156
+  },
+  {
+   "sed": "120102700003",
+   "name": "ANDES PUBLIC LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "ANDES CSD",
+   "lat": 42.190575,
+   "lng": -74.781643
+  },
+  {
+   "sed": "120501700008",
+   "name": "CANNON FREE LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "DELHI CSD",
+   "lat": 42.274665,
+   "lng": -74.91862
+  },
+  {
+   "sed": "120501700010",
+   "name": "BOVINA PUBLIC LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "DELHI CSD",
+   "lat": 42.262615,
+   "lng": -74.78127
+  },
+  {
+   "sed": "120701700004",
+   "name": "FRANKLIN FREE LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "FRANKLIN CSD",
+   "lat": 42.338717,
+   "lng": -75.165847
+  },
+  {
+   "sed": "121401700022",
+   "name": "FAIRVIEW PUBLIC LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "MARGARETVILLE CSD",
+   "lat": 42.148625,
+   "lng": -74.649309
+  },
+  {
+   "sed": "121401700026",
+   "name": "SKENE MEMORIAL LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "MARGARETVILLE CSD",
+   "lat": 42.156796,
+   "lng": -74.529032
+  },
+  {
+   "sed": "121601700099",
+   "name": "SIDNEY MEMORIAL PUBLIC LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "SIDNEY CSD",
+   "lat": 42.315929,
+   "lng": -75.393308
+  },
+  {
+   "sed": "130200700019",
+   "name": "HOWLAND PUBLIC LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "BEACON CITY SD",
+   "lat": 41.505372,
+   "lng": -73.970854
+  },
+  {
+   "sed": "130502700015",
+   "name": "DOVER PLAINS LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "DOVER UFSD",
+   "lat": 41.647761,
+   "lng": -73.563345
+  },
+  {
+   "sed": "130801700024",
+   "name": "THE STAATSBURG LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "HYDE PARK CSD",
+   "lat": 41.850328,
+   "lng": -73.927876
+  },
+  {
+   "sed": "131101700007",
+   "name": "NORTHEAST MILLERTON LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "NORTHEAST CSD",
+   "lat": 41.953513,
+   "lng": -73.50716
+  },
+  {
+   "sed": "131101700021",
+   "name": "AMENIA FREE LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "NORTHEAST CSD",
+   "lat": 41.849989,
+   "lng": -73.555846
+  },
+  {
+   "sed": "131201700002",
+   "name": "PAWLING FREE LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "PAWLING CSD",
+   "lat": 41.563447,
+   "lng": -73.602313
+  },
+  {
+   "sed": "131301700000",
+   "name": "STANFORD FREE LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "PINE PLAINS CSD",
+   "lat": 41.869888,
+   "lng": -73.710651
+  },
+  {
+   "sed": "131301700009",
+   "name": "PINE PLAINS FREE LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "PINE PLAINS CSD",
+   "lat": 41.979259,
+   "lng": -73.656019
+  },
+  {
+   "sed": "131601700006",
+   "name": "BEEKMAN LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "ARLINGTON CSD",
+   "lat": 41.631005,
+   "lng": -73.692872
+  },
+  {
+   "sed": "131701700035",
+   "name": "TIVOLI FREE LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "RED HOOK CSD",
+   "lat": 42.058271,
+   "lng": -73.908556
+  },
+  {
+   "sed": "131701700039",
+   "name": "RED HOOK PUBLIC LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "RED HOOK CSD",
+   "lat": 41.993363,
+   "lng": -73.876802
+  },
+  {
+   "sed": "131801700003",
+   "name": "STARR LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "RHINEBECK CSD",
+   "lat": 41.926357,
+   "lng": -73.918153
+  },
+  {
+   "sed": "132101700005",
+   "name": "BLODGETT MEMORIAL LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "WAPPINGERS CSD",
+   "lat": 41.533821,
+   "lng": -73.902244
+  },
+  {
+   "sed": "140301700076",
+   "name": "AURORA TOWN PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "EAST AURORA UFSD",
+   "lat": 42.76823,
+   "lng": -78.614297
+  },
+  {
+   "sed": "140801700003",
+   "name": "CLARENCE PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "CLARENCE CSD",
+   "lat": 42.994801,
+   "lng": -78.641751
+  },
+  {
+   "sed": "141101700004",
+   "name": "BOSTON FREE LIBRARY",
+   "county": "ERIE",
+   "sdl": "SPRINGVILLE-GRIFFITH INST CSD",
+   "lat": 42.626161,
+   "lng": -78.732778
+  },
+  {
+   "sed": "141101700005",
+   "name": "THE HULBERT LIBRARY OF THE TOWN OF CONCORD ",
+   "county": "ERIE",
+   "sdl": "SPRINGVILLE-GRIFFITH INST CSD",
+   "lat": 42.510547,
+   "lng": -78.66573
+  },
+  {
+   "sed": "141301700003",
+   "name": "MARILLA FREE LIBRARY",
+   "county": "ERIE",
+   "sdl": "IROQUOIS CSD",
+   "lat": 42.840179,
+   "lng": -78.553624
+  },
+  {
+   "sed": "140701700009",
+   "name": "CHEEKTOWAGA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "CHEEKTOWAGA CSD",
+   "lat": 42.880637,
+   "lng": -78.719175
+  },
+  {
+   "sed": "141401700009",
+   "name": "ANGOLA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "EVANS-BRANT CSD (LAKE SHORE)",
+   "lat": 42.639077,
+   "lng": -79.027999
+  },
+  {
+   "sed": "141501700009",
+   "name": "GRAND ISLAND MEMORIAL LIBRARY",
+   "county": "ERIE",
+   "sdl": "GRAND ISLAND CSD",
+   "lat": 43.037126,
+   "lng": -78.955255
+  },
+  {
+   "sed": "141601700014",
+   "name": "HAMBURG PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "HAMBURG CSD",
+   "lat": 42.718898,
+   "lng": -78.829647
+  },
+  {
+   "sed": "142101700025",
+   "name": "NEWSTEAD PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "AKRON CSD",
+   "lat": 43.019889,
+   "lng": -78.501428
+  },
+  {
+   "sed": "142301700802",
+   "name": "ORCHARD PARK PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "ORCHARD PARK CSD",
+   "lat": 42.758963,
+   "lng": -78.746087
+  },
+  {
+   "sed": "142500700029",
+   "name": "CITY OF TONAWANDA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "TONAWANDA CITY SD",
+   "lat": 43.010797,
+   "lng": -78.87958
+  },
+  {
+   "sed": "151102700005",
+   "name": "LAKE PLACID PUBLIC LIBRARY",
+   "county": "ESSEX",
+   "sdl": "LAKE PLACID CSD",
+   "lat": 44.289181,
+   "lng": -73.985038
+  },
+  {
+   "sed": "151701700001",
+   "name": "PAINE MEMORIAL FREE LIBRARY",
+   "county": "ESSEX",
+   "sdl": "WILLSBORO CSD",
+   "lat": 44.364072,
+   "lng": -73.389954
+  },
+  {
+   "sed": "161201700074",
+   "name": "AKWESASNE LIB & CULTURAL CENTER",
+   "county": "FRANKLIN",
+   "sdl": "SALMON RIVER CSD",
+   "lat": 44.978864,
+   "lng": -74.693812
+  },
+  {
+   "sed": "161401700069",
+   "name": "SARANAC LAKE FREE LIBRARY",
+   "county": "FRANKLIN",
+   "sdl": "SARANAC LAKE CSD",
+   "lat": 44.327427,
+   "lng": -74.130369
+  },
+  {
+   "sed": "161501700008",
+   "name": "THE WEAD LIBRARY",
+   "county": "FRANKLIN",
+   "sdl": "MALONE CSD",
+   "lat": 44.851522,
+   "lng": -74.289324
+  },
+  {
+   "sed": "170500700045",
+   "name": "GLOVERSVILLE PUBLIC LIBRARY",
+   "county": "FULTON",
+   "sdl": "GLOVERSVILLE CITY SD",
+   "lat": 43.050565,
+   "lng": -74.342939
+  },
+  {
+   "sed": "170600700001",
+   "name": "JOHNSTOWN PUBLIC LIBRARY",
+   "county": "FULTON",
+   "sdl": "JOHNSTOWN CITY SD",
+   "lat": 43.004529,
+   "lng": -74.372239
+  },
+  {
+   "sed": "170901700037",
+   "name": "NORTHVILLE PUBLIC LIBRARY",
+   "county": "FULTON",
+   "sdl": "NORTHVILLE CSD",
+   "lat": 43.221728,
+   "lng": -74.174874
+  },
+  {
+   "sed": "180300700001",
+   "name": "RICHMOND MEMORIAL LIBRARY",
+   "county": "GENESEE",
+   "sdl": "BATAVIA CITY SD",
+   "lat": 42.997803,
+   "lng": -78.176835
+  },
+  {
+   "sed": "180701700099",
+   "name": "BYRON-BERGEN PUBLIC LIBRARY",
+   "county": "GENESEE",
+   "sdl": "BYRON-BERGEN CSD",
+   "lat": 43.084725,
+   "lng": -77.942254
+  },
+  {
+   "sed": "181001700841",
+   "name": "WOODWARD MEMORIAL LIBRARY",
+   "county": "GENESEE",
+   "sdl": "LE ROY CSD",
+   "lat": 42.976472,
+   "lng": -77.986902
+  },
+  {
+   "sed": "411501700001",
+   "name": "NEW HARTFORD PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "NEW HARTFORD CSD",
+   "lat": 43.061552,
+   "lng": -75.282775
+  },
+  {
+   "sed": "411701700021",
+   "name": "DIDYMUS THOMAS MEMORIAL LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "REMSEN CSD",
+   "lat": 43.328001,
+   "lng": -75.187406
+  },
+  {
+   "sed": "411800700003",
+   "name": "JERVIS PUBLIC LIBRARY ASSOCIATION INC.",
+   "county": "ONEIDA",
+   "sdl": "ROME CITY SD",
+   "lat": 43.218674,
+   "lng": -75.454102
+  },
+  {
+   "sed": "411902700003",
+   "name": "C W CLARK MEMORIAL LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "WATERVILLE CSD",
+   "lat": 42.93985,
+   "lng": -75.459454
+  },
+  {
+   "sed": "412000700007",
+   "name": "SHERRILL-KENWOOD FREE LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "SHERRILL CITY SD",
+   "lat": 43.069573,
+   "lng": -75.601614
+  },
+  {
+   "sed": "412201700035",
+   "name": "BARNEVELD FREE LIBRARY ASSOCIATION",
+   "county": "ONEIDA",
+   "sdl": "HOLLAND PATENT CSD",
+   "lat": 43.27502,
+   "lng": -75.189629
+  },
+  {
+   "sed": "412300700017",
+   "name": "UTICA PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "UTICA CITY SD",
+   "lat": 43.097226,
+   "lng": -75.238865
+  },
+  {
+   "sed": "412901700011",
+   "name": "ORISKANY PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "ORISKANY CSD",
+   "lat": 43.156943,
+   "lng": -75.332481
+  },
+  {
+   "sed": "420303700000",
+   "name": "SALINA FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "NORTH SYRACUSE CSD",
+   "lat": 43.10012,
+   "lng": -76.150232
+  },
+  {
+   "sed": "420401700003",
+   "name": "EAST SYRACUSE FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "EAST SYRACUSE-MINOA CSD",
+   "lat": 43.069499,
+   "lng": -76.073164
+  },
+  {
+   "sed": "420401700055",
+   "name": "MINOA LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "EAST SYRACUSE-MINOA CSD",
+   "lat": 43.076368,
+   "lng": -76.001644
+  },
+  {
+   "sed": "420501700030",
+   "name": "JORDAN BRAMLEY LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "JORDAN-ELBRIDGE CSD",
+   "lat": 43.065758,
+   "lng": -76.47101
+  },
+  {
+   "sed": "420501700035",
+   "name": "ELBRIDGE FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "JORDAN-ELBRIDGE CSD",
+   "lat": 43.036406,
+   "lng": -76.438133
+  },
+  {
+   "sed": "220301700011",
+   "name": "CROSBY PUBLIC LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "INDIAN RIVER CSD",
+   "lat": 44.199733,
+   "lng": -75.607124
+  },
+  {
+   "sed": "220401700060",
+   "name": "DEXTER FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "GENERAL BROWN CSD",
+   "lat": 44.007657,
+   "lng": -76.043727
+  },
+  {
+   "sed": "220701700001",
+   "name": "CAPE VINCENT COMMUNITY LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "THOUSAND ISLANDS CSD",
+   "lat": 44.127557,
+   "lng": -76.339678
+  },
+  {
+   "sed": "222000700018",
+   "name": "ROSWELL P. FLOWER MEMORIAL LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "WATERTOWN CITY SD",
+   "lat": 43.972972,
+   "lng": -75.910381
+  },
+  {
+   "sed": "222201700035",
+   "name": "CARTHAGE FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "CARTHAGE CSD",
+   "lat": 43.979635,
+   "lng": -75.609302
+  },
+  {
+   "sed": "230901700005",
+   "name": "LOWVILLE FREE LIBRARY",
+   "county": "LEWIS",
+   "sdl": "LOWVILLE ACAD & CSD",
+   "lat": 43.786663,
+   "lng": -75.493941
+  },
+  {
+   "sed": "240101700160",
+   "name": "AVON FREE LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "AVON CSD",
+   "lat": 42.909811,
+   "lng": -77.747334
+  },
+  {
+   "sed": "240801700035",
+   "name": "LIVONIA PUBLIC LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "LIVONIA CSD",
+   "lat": 42.822007,
+   "lng": -77.667503
+  },
+  {
+   "sed": "241001700001",
+   "name": "DANSVILLE PUBLIC LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "DANSVILLE CSD",
+   "lat": 42.56233,
+   "lng": -77.696429
+  },
+  {
+   "sed": "241101700003",
+   "name": "BELL MEMORIAL LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "DALTON-NUNDA CSD (KESHEQUA)",
+   "lat": 42.580558,
+   "lng": -77.941102
+  },
+  {
+   "sed": "250201700001",
+   "name": "CAZENOVIA PUBLIC LIBRARY SOCIETY",
+   "county": "MADISON",
+   "sdl": "CAZENOVIA CSD",
+   "lat": 42.929671,
+   "lng": -75.851956
+  },
+  {
+   "sed": "250201700056",
+   "name": "NEW WOODSTOCK FREE LIBRARY",
+   "county": "MADISON",
+   "sdl": "CAZENOVIA CSD",
+   "lat": 42.848003,
+   "lng": -75.855655
+  },
+  {
+   "sed": "250401700017",
+   "name": "MORRISVILLE PUBLIC LIBRARY",
+   "county": "MADISON",
+   "sdl": "MORRISVILLE-EATON CSD",
+   "lat": 42.898864,
+   "lng": -75.642645
+  },
+  {
+   "sed": "250701700001",
+   "name": "HAMILTON PUBLIC LIBRARY",
+   "county": "MADISON",
+   "sdl": "HAMILTON CSD",
+   "lat": 42.826461,
+   "lng": -75.542872
+  },
+  {
+   "sed": "250901700009",
+   "name": "CANASTOTA PUBLIC LIBRARY",
+   "county": "MADISON",
+   "sdl": "CANASTOTA CSD",
+   "lat": 43.078439,
+   "lng": -75.755486
+  },
+  {
+   "sed": "260101700035",
+   "name": "BRIGHTON MEMORIAL LIBRARY",
+   "county": "MONROE",
+   "sdl": "BRIGHTON CSD",
+   "lat": 43.126701,
+   "lng": -77.576171
+  },
+  {
+   "sed": "260501700055",
+   "name": "GREECE PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "GREECE CSD",
+   "lat": 43.25723,
+   "lng": -77.699309
+  },
+  {
+   "sed": "260901700035",
+   "name": "LIMA PUBLIC LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "HONEOYE FALLS-LIMA CSD",
+   "lat": 42.90564,
+   "lng": -77.614168
+  },
+  {
+   "sed": "260901700050",
+   "name": "TOWN OF MENDON PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "HONEOYE FALLS-LIMA CSD",
+   "lat": 42.953819,
+   "lng": -77.591864
+  },
+  {
+   "sed": "261001700003",
+   "name": "FARMERS LIBRARY COMPANY OF OGDEN",
+   "county": "MONROE",
+   "sdl": "SPENCERPORT CSD",
+   "lat": 43.170228,
+   "lng": -77.802767
+  },
+  {
+   "sed": "261101700000",
+   "name": "PARMA PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "HILTON CSD",
+   "lat": 43.287923,
+   "lng": -77.793205
+  },
+  {
+   "sed": "261201700003",
+   "name": "PENFIELD PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "PENFIELD CSD",
+   "lat": 43.137091,
+   "lng": -77.465485
+  },
+  {
+   "sed": "261600700040",
+   "name": "ROCHESTER PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "ROCHESTER CITY SD",
+   "lat": 43.154136,
+   "lng": -77.608226
+  },
+  {
+   "sed": "261600700041",
+   "name": "ROCHESTER PUBLIC LIBRARY LINCOLN BRA",
+   "county": "MONROE",
+   "sdl": "ROCHESTER CITY SD",
+   "lat": 43.180462,
+   "lng": -77.608381
+  },
+  {
+   "sed": "261801700032",
+   "name": "SEYMOUR LIBRARY",
+   "county": "MONROE",
+   "sdl": "BROCKPORT CSD",
+   "lat": 43.22074,
+   "lng": -77.929499
+  },
+  {
+   "sed": "262001700013",
+   "name": "SCOTTSVILLE FREE LIBRARY",
+   "county": "MONROE",
+   "sdl": "WHEATLAND-CHILI CSD",
+   "lat": 43.019907,
+   "lng": -77.749892
+  },
+  {
+   "sed": "270100700037",
+   "name": "AMSTERDAM FREE LIBRARY",
+   "county": "MONTGOMERY",
+   "sdl": "AMSTERDAM CITY SD",
+   "lat": 42.937634,
+   "lng": -74.190769
+  },
+  {
+   "sed": "270301700067",
+   "name": "CANAJOHARIE LIBRARY AND ART GALLERY",
+   "county": "MONTGOMERY",
+   "sdl": "CANAJOHARIE CSD",
+   "lat": 42.907356,
+   "lng": -74.572035
+  },
+  {
+   "sed": "270601700038",
+   "name": "FROTHINGHAM FREE LIBRARY",
+   "county": "MONTGOMERY",
+   "sdl": "FONDA-FULTONVILLE CSD",
+   "lat": 42.954631,
+   "lng": -74.376423
+  },
+  {
+   "sed": "271102700001",
+   "name": "MARGARET REANEY MEMORIAL LIBRARY",
+   "county": "MONTGOMERY",
+   "sdl": "OPPENHEIM-EPHRATAH-ST. JOHNSVILLE CSD",
+   "lat": 42.996962,
+   "lng": -74.676931
+  },
+  {
+   "sed": "280100700035",
+   "name": "GLEN COVE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "GLEN COVE CITY SD",
+   "lat": 40.863049,
+   "lng": -73.633152
+  },
+  {
+   "sed": "280201700003",
+   "name": "HEMPSTEAD PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "HEMPSTEAD UFSD",
+   "lat": 40.710367,
+   "lng": -73.622164
+  },
+  {
+   "sed": "280202700003",
+   "name": "UNIONDALE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "UNIONDALE UFSD",
+   "lat": 40.706263,
+   "lng": -73.593049
+  },
+  {
+   "sed": "280203700001",
+   "name": "EAST MEADOW PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "EAST MEADOW UFSD",
+   "lat": 40.719949,
+   "lng": -73.563335
+  },
+  {
+   "sed": "280204700003",
+   "name": "NORTH BELLMORE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "NORTH BELLMORE UFSD",
+   "lat": 40.68308,
+   "lng": -73.539702
+  },
+  {
+   "sed": "280205700003",
+   "name": "LEVITTOWN PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LEVITTOWN UFSD",
+   "lat": 40.723261,
+   "lng": -73.529697
+  },
+  {
+   "sed": "280206700358",
+   "name": "SEAFORD PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "SEAFORD UFSD",
+   "lat": 40.666855,
+   "lng": -73.48714
+  },
+  {
+   "sed": "280207700003",
+   "name": "BELLMORE MEMORIAL LIBRARY",
+   "county": "NASSAU",
+   "sdl": "BELLMORE UFSD",
+   "lat": 40.667715,
+   "lng": -73.527174
+  },
+  {
+   "sed": "280208700083",
+   "name": "ROOSEVELT PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ROOSEVELT UFSD",
+   "lat": 40.675651,
+   "lng": -73.58867
+  },
+  {
+   "sed": "280209700138",
+   "name": "FREEPORT MEMORIAL LIBRARY",
+   "county": "NASSAU",
+   "sdl": "FREEPORT UFSD",
+   "lat": 40.653407,
+   "lng": -73.587022
+  },
+  {
+   "sed": "280210700021",
+   "name": "BALDWIN PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "BALDWIN UFSD",
+   "lat": 40.652215,
+   "lng": -73.611253
+  },
+  {
+   "sed": "280211700141",
+   "name": "OCEANSIDE FREE LIBRARY",
+   "county": "NASSAU",
+   "sdl": "OCEANSIDE UFSD",
+   "lat": 40.641569,
+   "lng": -73.638512
+  },
+  {
+   "sed": "280212700013",
+   "name": "MALVERNE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MALVERNE UFSD",
+   "lat": 40.676106,
+   "lng": -73.671321
+  },
+  {
+   "sed": "280215700001",
+   "name": "PENINSULA PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LAWRENCE UFSD",
+   "lat": 40.616713,
+   "lng": -73.732188
+  },
+  {
+   "sed": "280216700007",
+   "name": "ELMONT PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ELMONT UFSD",
+   "lat": 40.707312,
+   "lng": -73.704715
+  },
+  {
+   "sed": "280217700323",
+   "name": "FRANKLIN SQUARE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "FRANKLIN SQUARE UFSD",
+   "lat": 40.707696,
+   "lng": -73.670951
+  },
+  {
+   "sed": "280218700325",
+   "name": "GARDEN CITY PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "GARDEN CITY UFSD",
+   "lat": 40.723737,
+   "lng": -73.638936
+  },
+  {
+   "sed": "280219700011",
+   "name": "EAST ROCKAWAY PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "EAST ROCKAWAY UFSD",
+   "lat": 40.642021,
+   "lng": -73.665744
+  },
+  {
+   "sed": "280220700339",
+   "name": "LYNBROOK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LYNBROOK UFSD",
+   "lat": 40.654184,
+   "lng": -73.674401
+  },
+  {
+   "sed": "280221700011",
+   "name": "ROCKVILLE CENTRE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ROCKVILLE CENTRE UFSD",
+   "lat": 40.664225,
+   "lng": -73.648292
+  },
+  {
+   "sed": "280221700012",
+   "name": "LAKEVIEW PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MALVERNE UFSD",
+   "lat": 40.673765,
+   "lng": -73.653221
+  },
+  {
+   "sed": "280223700361",
+   "name": "WANTAGH PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "WANTAGH UFSD",
+   "lat": 40.674108,
+   "lng": -73.511213
+  },
+  {
+   "sed": "280229700009",
+   "name": "NORTH MERRICK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "NORTH MERRICK UFSD",
+   "lat": 40.676473,
+   "lng": -73.568242
+  },
+  {
+   "sed": "280300700004",
+   "name": "LONG BEACH PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LONG BEACH CITY SD",
+   "lat": 40.588877,
+   "lng": -73.667472
+  },
+  {
+   "sed": "280403700015",
+   "name": "BRYANT LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ROSLYN UFSD",
+   "lat": 40.798249,
+   "lng": -73.646666
+  },
+  {
+   "sed": "280404700003",
+   "name": "PORT WASHINGTON PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "PORT WASHINGTON UFSD",
+   "lat": 40.831964,
+   "lng": -73.69677
+  },
+  {
+   "sed": "280406700015",
+   "name": "MANHASSET PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MANHASSET UFSD",
+   "lat": 40.793499,
+   "lng": -73.694729
+  },
+  {
+   "sed": "280407700068",
+   "name": "GREAT NECK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "GREAT NECK UFSD",
+   "lat": 40.799102,
+   "lng": -73.747706
+  },
+  {
+   "sed": "280410700010",
+   "name": "WILLISTON PARK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MINEOLA UFSD",
+   "lat": 40.757564,
+   "lng": -73.645001
+  },
+  {
+   "sed": "280501700032",
+   "name": "SEA CLIFF VILLAGE LIBRARY",
+   "county": "NASSAU",
+   "sdl": "NORTH SHORE CSD",
+   "lat": 40.849097,
+   "lng": -73.646539
+  },
+  {
+   "sed": "280502700012",
+   "name": "SYOSSET PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "SYOSSET CSD",
+   "lat": 40.798743,
+   "lng": -73.502145
+  },
+  {
+   "sed": "280503700019",
+   "name": "LOCUST VALLEY LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LOCUST VALLEY CSD",
+   "lat": 40.878212,
+   "lng": -73.590956
+  },
+  {
+   "sed": "280503700025",
+   "name": "BAYVILLE FREE LIBRARY",
+   "county": "NASSAU",
+   "sdl": "LOCUST VALLEY CSD",
+   "lat": 40.907599,
+   "lng": -73.566981
+  },
+  {
+   "sed": "280504700013",
+   "name": "PLAINVIEW-OLD BETHPAGE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "PLAINVIEW-OLD BETHPAGE CSD",
+   "lat": 40.774925,
+   "lng": -73.473196
+  },
+  {
+   "sed": "280506700007",
+   "name": "OYSTER BAY EAST NORWICH PUB LIBRARY",
+   "county": "NASSAU",
+   "sdl": "OYSTER BAY-EAST NORWICH CSD",
+   "lat": 40.872027,
+   "lng": -73.526679
+  },
+  {
+   "sed": "280515700021",
+   "name": "JERICHO PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "JERICHO UFSD",
+   "lat": 40.793628,
+   "lng": -73.535114
+  },
+  {
+   "sed": "280517700139",
+   "name": "HICKSVILLE FREE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "HICKSVILLE UFSD",
+   "lat": 40.761851,
+   "lng": -73.522982
+  },
+  {
+   "sed": "280518700023",
+   "name": "PLAINEDGE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "PLAINEDGE UFSD",
+   "lat": 40.708876,
+   "lng": -73.482313
+  },
+  {
+   "sed": "280521700005",
+   "name": "BETHPAGE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "BETHPAGE UFSD",
+   "lat": 40.742666,
+   "lng": -73.478203
+  },
+  {
+   "sed": "280522700025",
+   "name": "FARMINGDALE PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "FARMINGDALE UFSD",
+   "lat": 40.72856,
+   "lng": -73.460414
+  },
+  {
+   "sed": "280523700342",
+   "name": "MASSAPEQUA PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MASSAPEQUA UFSD",
+   "lat": 40.663868,
+   "lng": -73.456238
+  },
+  {
+   "sed": "310200700092",
+   "name": "FRICK COLLECTION (THE)",
+   "county": "NEW YORK",
+   "sdl": "NYC GEOG DIST 2",
+   "lat": 40.770952,
+   "lng": -73.967167
+  },
+  {
+   "sed": "321100700003",
+   "name": "HUNTINGTON FREE LIBRARY",
+   "county": "BRONX",
+   "sdl": "NYC GEOG DIST 11",
+   "lat": 40.839948,
+   "lng": -73.843599
+  },
+  {
+   "sed": "400301700015",
+   "name": "YOUNGSTOWN FREE LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "LEWISTON-PORTER CSD",
+   "lat": 43.250753,
+   "lng": -79.046835
+  },
+  {
+   "sed": "401301700035",
+   "name": "BARKER PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "BARKER CSD",
+   "lat": 43.329859,
+   "lng": -78.553213
+  },
+  {
+   "sed": "401501700003",
+   "name": "RANSOMVILLE FREE LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "WILSON CSD",
+   "lat": 43.232892,
+   "lng": -78.909509
+  },
+  {
+   "sed": "410401700022",
+   "name": "WOODGATE FREE LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "ADIRONDACK CSD",
+   "lat": 43.52095,
+   "lng": -75.15556
+  },
+  {
+   "sed": "411101700882",
+   "name": "CLAYVILLE LIBRARY ASSOCIATION",
+   "county": "ONEIDA",
+   "sdl": "SAUQUOIT VALLEY CSD",
+   "lat": 42.972266,
+   "lng": -75.249068
+  },
+  {
+   "sed": "520302700061",
+   "name": "CLIFTON PARK HALFMOON PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "SHENENDEHOWA CSD",
+   "lat": 42.858276,
+   "lng": -73.793168
+  },
+  {
+   "sed": "521200700005",
+   "name": "MECHANICVILLE DISTRICT PUBLIC LIBRAR",
+   "county": "SARATOGA",
+   "sdl": "MECHANICVILLE CITY SD",
+   "lat": 42.908819,
+   "lng": -73.683178
+  },
+  {
+   "sed": "521301700023",
+   "name": "BALLSTON SPA PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "BALLSTON SPA CSD",
+   "lat": 43.001733,
+   "lng": -73.848992
+  },
+  {
+   "sed": "521800700055",
+   "name": "SARATOGA SPRINGS PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "SARATOGA SPRINGS CITY SD",
+   "lat": 43.080932,
+   "lng": -73.783123
+  },
+  {
+   "sed": "522001700006",
+   "name": "STILLWATER PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "STILLWATER CSD",
+   "lat": 42.93745,
+   "lng": -73.65849
+  },
+  {
+   "sed": "522101700006",
+   "name": "WATERFORD PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "WATERFORD-HALFMOON UFSD",
+   "lat": 42.793945,
+   "lng": -73.675577
+  },
+  {
+   "sed": "541001700002",
+   "name": "MIDDLEBURGH LIBRARY",
+   "county": "SCHOHARIE",
+   "sdl": "MIDDLEBURGH CSD",
+   "lat": 42.598439,
+   "lng": -74.335401
+  },
+  {
+   "sed": "541102700006",
+   "name": "THE COMMUNITY LIBRARY",
+   "county": "SCHOHARIE",
+   "sdl": "COBLESKILL-RICHMONDVILLE CSD",
+   "lat": 42.6791,
+   "lng": -74.483327
+  },
+  {
+   "sed": "541201700003",
+   "name": "SCHOHARIE FREE LIBRARY ASSOCIATION",
+   "county": "SCHOHARIE",
+   "sdl": "SCHOHARIE CSD",
+   "lat": 42.662026,
+   "lng": -74.317697
+  },
+  {
+   "sed": "541401700035",
+   "name": "SHARON SPRINGS FREE LIBRARY",
+   "county": "SCHOHARIE",
+   "sdl": "SHARON SPRINGS CSD",
+   "lat": 42.791033,
+   "lng": -74.61987
+  },
+  {
+   "sed": "420701700059",
+   "name": "ONONDAGA FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "WESTHILL CSD",
+   "lat": 43.004834,
+   "lng": -76.181215
+  },
+  {
+   "sed": "420702700013",
+   "name": "SOLVAY PUBLIC LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "SOLVAY UFSD",
+   "lat": 43.057653,
+   "lng": -76.207052
+  },
+  {
+   "sed": "420901700003",
+   "name": "BALDWINSVILLE PUBLIC LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "BALDWINSVILLE CSD",
+   "lat": 43.159116,
+   "lng": -76.32935
+  },
+  {
+   "sed": "421902700003",
+   "name": "TULLY FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "TULLY CSD",
+   "lat": 42.797237,
+   "lng": -76.110174
+  },
+  {
+   "sed": "430300700022",
+   "name": "WOOD LIBRARY ASSOCIATION",
+   "county": "ONTARIO",
+   "sdl": "CANANDAIGUA CITY SD",
+   "lat": 42.89183,
+   "lng": -77.285032
+  },
+  {
+   "sed": "431301700020",
+   "name": "CLIFTON SPRINGS LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "PHELPS-CLIFTON SPRINGS CSD",
+   "lat": 42.963418,
+   "lng": -77.136891
+  },
+  {
+   "sed": "431401700021",
+   "name": "ALLENS HILL FREE LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "HONEOYE CSD",
+   "lat": 42.842436,
+   "lng": -77.51546
+  },
+  {
+   "sed": "431401700035",
+   "name": "HONEOYE PUBLIC LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "HONEOYE CSD",
+   "lat": 42.790229,
+   "lng": -77.514532
+  },
+  {
+   "sed": "440201700187",
+   "name": "CHESTER PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "CHESTER UFSD",
+   "lat": 41.339093,
+   "lng": -74.275849
+  },
+  {
+   "sed": "440301700003",
+   "name": "CORNWALL PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "CORNWALL CSD",
+   "lat": 41.441822,
+   "lng": -74.026003
+  },
+  {
+   "sed": "440901700003",
+   "name": "HIGHLAND FALLS LIBRARY",
+   "county": "ORANGE",
+   "sdl": "HIGHLAND FALLS CSD",
+   "lat": 41.370334,
+   "lng": -73.965061
+  },
+  {
+   "sed": "441201700009",
+   "name": "WOODBURY PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "MONROE-WOODBURY CSD",
+   "lat": 41.34717,
+   "lng": -74.127891
+  },
+  {
+   "sed": "441201700752",
+   "name": "MONROE FREE LIBRARY",
+   "county": "ORANGE",
+   "sdl": "MONROE-WOODBURY CSD",
+   "lat": 41.327608,
+   "lng": -74.188358
+  },
+  {
+   "sed": "441600700024",
+   "name": "NEWBURGH FREE LIBRARY",
+   "county": "ORANGE",
+   "sdl": "NEWBURGH CITY SD",
+   "lat": 41.503642,
+   "lng": -74.008426
+  },
+  {
+   "sed": "441903700023",
+   "name": "TUXEDO PARK LIBRARY",
+   "county": "ORANGE",
+   "sdl": "TUXEDO UFSD",
+   "lat": 41.193222,
+   "lng": -74.184914
+  },
+  {
+   "sed": "442111700025",
+   "name": "GREENWOOD LAKE PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "GREENWOOD LAKE UFSD",
+   "lat": 41.223355,
+   "lng": -74.295402
+  },
+  {
+   "sed": "442115700003",
+   "name": "FLORIDA PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "FLORIDA UFSD",
+   "lat": 41.331075,
+   "lng": -74.355118
+  },
+  {
+   "sed": "450101700003",
+   "name": "HOAG LIBRARY OF THE SWAN LIBRARY ASSOCIATION",
+   "county": "ORLEANS",
+   "sdl": "ALBION CSD",
+   "lat": 43.243563,
+   "lng": -78.194425
+  },
+  {
+   "sed": "450704700044",
+   "name": "COMMUNITY FREE LIBRARY",
+   "county": "ORLEANS",
+   "sdl": "HOLLEY CSD",
+   "lat": 43.225453,
+   "lng": -78.025086
+  },
+  {
+   "sed": "450801700054",
+   "name": "LEE-WHEDON MEMORIAL LIBRARY",
+   "county": "ORLEANS",
+   "sdl": "MEDINA CSD",
+   "lat": 43.217702,
+   "lng": -78.389494
+  },
+  {
+   "sed": "460102700003",
+   "name": "PARISH PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "ALTMAR-PARISH-WILLIAMSTOWN CSD",
+   "lat": 43.406101,
+   "lng": -76.126031
+  },
+  {
+   "sed": "460500700008",
+   "name": "FULTON PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "FULTON CITY SD",
+   "lat": 43.319629,
+   "lng": -76.415869
+  },
+  {
+   "sed": "460701700065",
+   "name": "HANNIBAL FREE LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "HANNIBAL CSD",
+   "lat": 43.322234,
+   "lng": -76.578666
+  },
+  {
+   "sed": "460801700007",
+   "name": "NORTHERN ONONDAGA PUBLIC LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "NORTH SYRACUSE CSD",
+   "lat": 43.190598,
+   "lng": -76.127162
+  },
+  {
+   "sed": "461300700004",
+   "name": "OSWEGO SCHOOL DISTRICT PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "OSWEGO CITY SD",
+   "lat": 43.456762,
+   "lng": -76.506347
+  },
+  {
+   "sed": "461801700005",
+   "name": "PULASKI PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "PULASKI CSD",
+   "lat": 43.570393,
+   "lng": -76.125799
+  },
+  {
+   "sed": "461901700010",
+   "name": "ANNIE PORTER AINSWORTH MEMORIAL LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "SANDY CREEK CSD",
+   "lat": 43.64379,
+   "lng": -76.086014
+  },
+  {
+   "sed": "462001700005",
+   "name": "PHOENIX PUBLIC LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "PHOENIX CSD",
+   "lat": 43.233226,
+   "lng": -76.292468
+  },
+  {
+   "sed": "470202700006",
+   "name": "GILBERTSVILLE FREE LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "GILBERTSVILLE-MOUNT UPTON CSD",
+   "lat": 42.471495,
+   "lng": -75.325484
+  },
+  {
+   "sed": "470801700009",
+   "name": "KINNEY MEMORIAL LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "COOPERSTOWN CSD",
+   "lat": 42.659962,
+   "lng": -75.045684
+  },
+  {
+   "sed": "471400700116",
+   "name": "HUNTINGTON MEMORIAL LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "ONEONTA CITY SD",
+   "lat": 42.454146,
+   "lng": -75.0644
+  },
+  {
+   "sed": "471701700000",
+   "name": "HARRIS MEMORIAL LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "COOPERSTOWN CSD",
+   "lat": 42.396218,
+   "lng": -75.174192
+  },
+  {
+   "sed": "471701700087",
+   "name": "VILLAGE LIBRARY OF COOPERSTOWN",
+   "county": "OTSEGO",
+   "sdl": "COOPERSTOWN CSD",
+   "lat": 42.700357,
+   "lng": -74.922141
+  },
+  {
+   "sed": "472202700007",
+   "name": "CHERRY VALLEY MEMORIAL LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "CHERRY VALLEY-SPRINGFIELD CSD",
+   "lat": 42.797805,
+   "lng": -74.750519
+  },
+  {
+   "sed": "480101700037",
+   "name": "MAHOPAC LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "MAHOPAC CSD",
+   "lat": 41.373665,
+   "lng": -73.730365
+  },
+  {
+   "sed": "480102700016",
+   "name": "KENT PUBLIC LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "CARMEL CSD",
+   "lat": 41.479257,
+   "lng": -73.669951
+  },
+  {
+   "sed": "480401700027",
+   "name": "JULIA L. BUTTERFIELD LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "HALDANE CSD",
+   "lat": 41.42075,
+   "lng": -73.955169
+  },
+  {
+   "sed": "480404700039",
+   "name": "ALICE CURTIS DESMOND AND HAMILTON FISH LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "GARRISON UFSD",
+   "lat": 41.376467,
+   "lng": -73.94243
+  },
+  {
+   "sed": "480503700035",
+   "name": "PUTNAM VALLEY FREE LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "PUTNAM VALLEY CSD",
+   "lat": 41.336395,
+   "lng": -73.874091
+  },
+  {
+   "sed": "480601700007",
+   "name": "BREWSTER PUBLIC LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "BREWSTER CSD",
+   "lat": 41.394236,
+   "lng": -73.617008
+  },
+  {
+   "sed": "490101700036",
+   "name": "STEPHENTOWN MEMORIAL LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "BERLIN CSD",
+   "lat": 42.550735,
+   "lng": -73.380748
+  },
+  {
+   "sed": "490101700038",
+   "name": "PETERSBURGH PUBLIC LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "BERLIN CSD",
+   "lat": 42.750237,
+   "lng": -73.342813
+  },
+  {
+   "sed": "490301700004",
+   "name": "NASSAU FREE LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "EAST GREENBUSH CSD",
+   "lat": 42.51531,
+   "lng": -73.608071
+  },
+  {
+   "sed": "490301700012",
+   "name": "EAST GREENBUSH COMMUNITY LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "EAST GREENBUSH CSD",
+   "lat": 42.61917,
+   "lng": -73.695596
+  },
+  {
+   "sed": "491401700007",
+   "name": "ARVILLA. E. DIVER MEMORIAL LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "HOOSIC VALLEY CSD",
+   "lat": 42.898461,
+   "lng": -73.585817
+  },
+  {
+   "sed": "490101700033",
+   "name": "GRAFTON COMMUNITY LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "BERLIN CSD",
+   "lat": 42.769058,
+   "lng": -73.453073
+  },
+  {
+   "sed": "491401700009",
+   "name": "VALLEY FALLS FREE LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "HOOSIC VALLEY CSD",
+   "lat": 42.898519,
+   "lng": -73.563041
+  },
+  {
+   "sed": "491700700207",
+   "name": "TROY PUBLIC LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "TROY CITY SD",
+   "lat": 42.727985,
+   "lng": -73.69209
+  },
+  {
+   "sed": "500101700043",
+   "name": "NEW CITY FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "CLARKSTOWN CSD",
+   "lat": 41.158321,
+   "lng": -73.988036
+  },
+  {
+   "sed": "500108700021",
+   "name": "NANUET PUBLIC LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "NANUET UFSD",
+   "lat": 41.089957,
+   "lng": -73.999721
+  },
+  {
+   "sed": "491302700003",
+   "name": "SAND LAKE TOWN LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "AVERILL PARK CSD",
+   "lat": 42.638206,
+   "lng": -73.541316
+  },
+  {
+   "sed": "500201700004",
+   "name": "ROSE MEMORIAL LIBRARY ASSOCIATION",
+   "county": "ROCKLAND",
+   "sdl": "HAVERSTRAW-STONY POINT CSD (NORTH RO",
+   "lat": 41.229207,
+   "lng": -73.985178
+  },
+  {
+   "sed": "500201700021",
+   "name": "TOMKINS COVE PUBLIC LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "HAVERSTRAW-STONY POINT CSD (NORTH RO",
+   "lat": 41.258244,
+   "lng": -73.983681
+  },
+  {
+   "sed": "500201700097",
+   "name": "HAVERSTRAW KINGS DAUGHTERS LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "HAVERSTRAW-STONY POINT CSD (NORTH RO",
+   "lat": 41.200979,
+   "lng": -74.005246
+  },
+  {
+   "sed": "500301700009",
+   "name": "PIERMONT LIBRARY DISTRICT",
+   "county": "ROCKLAND",
+   "sdl": "SOUTH ORANGETOWN CSD",
+   "lat": 41.041668,
+   "lng": -73.915902
+  },
+  {
+   "sed": "500304700005",
+   "name": "NYACK LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "NYACK UFSD",
+   "lat": 41.088812,
+   "lng": -73.918581
+  },
+  {
+   "sed": "500304700283",
+   "name": "VALLEY COTTAGE FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "NYACK UFSD",
+   "lat": 41.116056,
+   "lng": -73.941441
+  },
+  {
+   "sed": "500401700009",
+   "name": "SLOATSBURG PUBLIC LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SUFFERN CSD",
+   "lat": 41.156043,
+   "lng": -74.193592
+  },
+  {
+   "sed": "500401700011",
+   "name": "SUFFERN FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SUFFERN CSD",
+   "lat": 41.11346,
+   "lng": -74.137171
+  },
+  {
+   "sed": "500402700018",
+   "name": "FINKELSTEIN MEMORIAL LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "EAST RAMAPO CSD (SPRING VALLEY)",
+   "lat": 41.109845,
+   "lng": -74.046727
+  },
+  {
+   "sed": "510201700005",
+   "name": "CANTON FREE LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "CANTON CSD",
+   "lat": 44.595025,
+   "lng": -75.169145
+  },
+  {
+   "sed": "511101700000",
+   "name": "READING ROOM ASSOC OF GOUVERNEUR",
+   "county": "SAINT LAWRENCE",
+   "sdl": "GOUVERNEUR CSD",
+   "lat": 44.335028,
+   "lng": -75.466924
+  },
+  {
+   "sed": "511101700005",
+   "name": "RICHVILLE FREE LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "GOUVERNEUR CSD",
+   "lat": 44.413764,
+   "lng": -75.395574
+  },
+  {
+   "sed": "511602700006",
+   "name": "HEPBURN LIBRARY OF LISBON",
+   "county": "SAINT LAWRENCE",
+   "sdl": "LISBON CSD",
+   "lat": 44.725147,
+   "lng": -75.320783
+  },
+  {
+   "sed": "511901700001",
+   "name": "HEPBURN LIBRARY OF MADRID",
+   "county": "SAINT LAWRENCE",
+   "sdl": "MADRID-WADDINGTON CSD",
+   "lat": 44.748484,
+   "lng": -75.133846
+  },
+  {
+   "sed": "511901700003",
+   "name": "HEPBURN LIBRARY OF WADDINGTON",
+   "county": "SAINT LAWRENCE",
+   "sdl": "MADRID-WADDINGTON CSD",
+   "lat": 44.863814,
+   "lng": -75.203805
+  },
+  {
+   "sed": "512001700030",
+   "name": "MASSENA PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "MASSENA CSD",
+   "lat": 44.931119,
+   "lng": -74.891011
+  },
+  {
+   "sed": "510401700001",
+   "name": "CLIFTON COMMUNITY LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "CLIFTON-FINE CSD",
+   "lat": 44.22306,
+   "lng": -74.837027
+  },
+  {
+   "sed": "512300700060",
+   "name": "OGDENSBURG PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "OGDENSBURG CITY SD",
+   "lat": 44.699125,
+   "lng": -75.493233
+  },
+  {
+   "sed": "651501700005",
+   "name": "WOLCOTT CIVIC FREE LIBRARY",
+   "county": "WAYNE",
+   "sdl": "NORTH ROSE-WOLCOTT CSD",
+   "lat": 43.215504,
+   "lng": -76.814269
+  },
+  {
+   "sed": "651503700003",
+   "name": "RED CREEK FREE LIBRARY",
+   "county": "WAYNE",
+   "sdl": "RED CREEK CSD",
+   "lat": 43.247379,
+   "lng": -76.722609
+  },
+  {
+   "sed": "660101700214",
+   "name": "KATONAH VILLAGE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "KATONAH-LEWISBORO UFSD",
+   "lat": 41.258398,
+   "lng": -73.684972
+  },
+  {
+   "sed": "660102700035",
+   "name": "BEDFORD HILLS FREE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BEDFORD CSD",
+   "lat": 41.23584,
+   "lng": -73.700219
+  },
+  {
+   "sed": "660202700303",
+   "name": "CROTON FREE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "CROTON-HARMON UFSD",
+   "lat": 41.208124,
+   "lng": -73.879044
+  },
+  {
+   "sed": "660203700003",
+   "name": "HENDRICK HUDSON FREE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "HENDRICK HUDSON CSD",
+   "lat": 41.250405,
+   "lng": -73.946445
+  },
+  {
+   "sed": "660301700041",
+   "name": "TUCKAHOE PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "TUCKAHOE UFSD",
+   "lat": 40.952542,
+   "lng": -73.82589
+  },
+  {
+   "sed": "651501700007",
+   "name": "ROSE FREE LIBRARY",
+   "county": "WAYNE",
+   "sdl": "NORTH ROSE-WOLCOTT CSD",
+   "lat": 43.152843,
+   "lng": -76.878271
+  },
+  {
+   "sed": "550301700228",
+   "name": "WATKINS GLEN SCH DIST FREE PUB LIB",
+   "county": "SCHUYLER",
+   "sdl": "WATKINS GLEN CSD",
+   "lat": 42.371905,
+   "lng": -76.86616
+  },
+  {
+   "sed": "560501700003",
+   "name": "INTERLAKEN PUBLIC LIBRARY",
+   "county": "SENECA",
+   "sdl": "SOUTH SENECA CSD",
+   "lat": 42.617731,
+   "lng": -76.72532
+  },
+  {
+   "sed": "560501700004",
+   "name": "EDITH B FORD MEMORIAL LIBRARY",
+   "county": "SENECA",
+   "sdl": "SOUTH SENECA CSD",
+   "lat": 42.677157,
+   "lng": -76.822248
+  },
+  {
+   "sed": "561006700030",
+   "name": "WATERLOO LIBRARY & HISTORICAL SOC",
+   "county": "SENECA",
+   "sdl": "WATERLOO CSD",
+   "lat": 42.905806,
+   "lng": -76.860818
+  },
+  {
+   "sed": "570101700003",
+   "name": "ADDISON PUBLIC LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "ADDISON CSD",
+   "lat": 42.10457,
+   "lng": -77.233979
+  },
+  {
+   "sed": "570201700003",
+   "name": "HOWARD PUBLIC LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "AVOCA CSD",
+   "lat": 42.364304,
+   "lng": -77.50948
+  },
+  {
+   "sed": "570201700610",
+   "name": "AVOCA FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "AVOCA CSD",
+   "lat": 42.409975,
+   "lng": -77.421652
+  },
+  {
+   "sed": "570302700003",
+   "name": "DORMANN LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "BATH CSD",
+   "lat": 42.333353,
+   "lng": -77.324135
+  },
+  {
+   "sed": "570701700612",
+   "name": "WIMODAUGHSIAN FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "CANISTEO-GREENWOOD CSD",
+   "lat": 42.270973,
+   "lng": -77.606561
+  },
+  {
+   "sed": "571800700020",
+   "name": "HORNELL PUBLIC LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "HORNELL CITY SD",
+   "lat": 42.328142,
+   "lng": -77.657445
+  },
+  {
+   "sed": "572301700003",
+   "name": "PRATTSBURG FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "PRATTSBURGH CSD",
+   "lat": 42.522497,
+   "lng": -77.289234
+  },
+  {
+   "sed": "572901700011",
+   "name": "FRED AND HARRIET TAYLOR MEMORIAL LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "HAMMONDSPORT CSD",
+   "lat": 42.407824,
+   "lng": -77.223469
+  },
+  {
+   "sed": "573002700097",
+   "name": "WAYLAND FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "WAYLAND-COHOCTON CSD",
+   "lat": 42.567193,
+   "lng": -77.593234
+  },
+  {
+   "sed": "580101700006",
+   "name": "BABYLON PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "BABYLON UFSD",
+   "lat": 40.694985,
+   "lng": -73.325953
+  },
+  {
+   "sed": "580102700002",
+   "name": "WEST BABYLON PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "WEST BABYLON UFSD",
+   "lat": 40.709032,
+   "lng": -73.354045
+  },
+  {
+   "sed": "580103700019",
+   "name": "NORTH BABYLON PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "NORTH BABYLON UFSD",
+   "lat": 40.724625,
+   "lng": -73.322352
+  },
+  {
+   "sed": "580104700008",
+   "name": "LINDENHURST MEMORIAL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "LINDENHURST UFSD",
+   "lat": 40.682517,
+   "lng": -73.367695
+  },
+  {
+   "sed": "580105700003",
+   "name": "COPIAGUE MEMORIAL PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "COPIAGUE UFSD",
+   "lat": 40.66872,
+   "lng": -73.402466
+  },
+  {
+   "sed": "580107700021",
+   "name": "DEER PARK PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "DEER PARK UNION FREE SCHOOL",
+   "lat": 40.759961,
+   "lng": -73.322869
+  },
+  {
+   "sed": "580109700012",
+   "name": "WYANDANCH PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "WYANDANCH UFSD",
+   "lat": 40.748831,
+   "lng": -73.364323
+  },
+  {
+   "sed": "580201700021",
+   "name": "EMMA S. CLARK MEMORIAL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "THREE VILLAGE CSD",
+   "lat": 40.944922,
+   "lng": -73.11192
+  },
+  {
+   "sed": "580203700000",
+   "name": "COMSEWOGUE PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "BROOKHAVEN-COMSEWOGUE UFSD",
+   "lat": 40.923798,
+   "lng": -73.053252
+  },
+  {
+   "sed": "580205700005",
+   "name": "SACHEM PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SACHEM CSD",
+   "lat": 40.82297,
+   "lng": -73.081077
+  },
+  {
+   "sed": "580206700003",
+   "name": "PORT JEFFERSON FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "PORT JEFFERSON UFSD",
+   "lat": 40.946913,
+   "lng": -73.066498
+  },
+  {
+   "sed": "580211700003",
+   "name": "MIDDLE COUNTRY PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "MIDDLE COUNTRY CSD",
+   "lat": 40.864759,
+   "lng": -73.079959
+  },
+  {
+   "sed": "580212700293",
+   "name": "LONGWOOD PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "LONGWOOD CSD",
+   "lat": 40.882174,
+   "lng": -72.94399
+  },
+  {
+   "sed": "580224700021",
+   "name": "HYDE PARK LIBRARY DISTRICT",
+   "county": "DUTCHESS",
+   "sdl": "HYDE PARK CSD",
+   "lat": 41.790076,
+   "lng": -73.935871
+  },
+  {
+   "sed": "580235700007",
+   "name": "SOUTH COUNTRY LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SOUTH COUNTRY CSD",
+   "lat": 40.758186,
+   "lng": -72.94094
+  },
+  {
+   "sed": "580235700025",
+   "name": "BROOKHAVEN FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SOUTH COUNTRY CSD",
+   "lat": 40.773968,
+   "lng": -72.912021
+  },
+  {
+   "sed": "580301700005",
+   "name": "EAST HAMPTON LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "EAST HAMPTON UFSD",
+   "lat": 40.95811,
+   "lng": -72.19117
+  },
+  {
+   "sed": "580305700029",
+   "name": "JOHN JERMAIN MEMORIAL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SAG HARBOR UFSD",
+   "lat": 40.99749,
+   "lng": -72.296373
+  },
+  {
+   "sed": "580306700015",
+   "name": "MONTAUK LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "MONTAUK UFSD",
+   "lat": 41.038407,
+   "lng": -71.93942
+  },
+  {
+   "sed": "580403700099",
+   "name": "HUNTINGTON PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "HUNTINGTON UFSD",
+   "lat": 40.870504,
+   "lng": -73.43022
+  },
+  {
+   "sed": "580404700019",
+   "name": "NORTHPORT PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "NORTHPORT-EAST NORTHPORT UFSD",
+   "lat": 40.896015,
+   "lng": -73.337564
+  },
+  {
+   "sed": "580405700003",
+   "name": "HALF HOLLOW HILLS COMMUNITY LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "HALF HOLLOW HILLS CSD",
+   "lat": 40.80393,
+   "lng": -73.360343
+  },
+  {
+   "sed": "580406700005",
+   "name": "HARBORFIELDS PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "HARBORFIELDS CSD",
+   "lat": 40.871178,
+   "lng": -73.366883
+  },
+  {
+   "sed": "580410700008",
+   "name": "COMMACK PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "COMMACK UFSD",
+   "lat": 40.82901,
+   "lng": -73.293753
+  },
+  {
+   "sed": "580502700055",
+   "name": "ISLIP PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "ISLIP UFSD",
+   "lat": 40.726738,
+   "lng": -73.213722
+  },
+  {
+   "sed": "580503700003",
+   "name": "EAST ISLIP PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "EAST ISLIP UFSD",
+   "lat": 40.735723,
+   "lng": -73.173274
+  },
+  {
+   "sed": "580509700027",
+   "name": "WEST ISLIP PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "WEST ISLIP UFSD",
+   "lat": 40.697165,
+   "lng": -73.306542
+  },
+  {
+   "sed": "580601700002",
+   "name": "NORTH SHORE PUBLIC LIBRARY DISTRICT",
+   "county": "SUFFOLK",
+   "sdl": "SHOREHAM-WADING RIVER CSD",
+   "lat": 40.942247,
+   "lng": -72.867276
+  },
+  {
+   "sed": "580602700019",
+   "name": "RIVERHEAD FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "RIVERHEAD CSD",
+   "lat": 40.918552,
+   "lng": -72.669239
+  },
+  {
+   "sed": "580801700032",
+   "name": "SMITHTOWN SPECIAL LIBRARY DISTRICT",
+   "county": "SUFFOLK",
+   "sdl": "SMITHTOWN CSD",
+   "lat": 40.836671,
+   "lng": -73.159083
+  },
+  {
+   "sed": "580902700003",
+   "name": "WESTHAMPTON FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "WESTHAMPTON BEACH UFSD",
+   "lat": 40.809347,
+   "lng": -72.641596
+  },
+  {
+   "sed": "580905700005",
+   "name": "HAMPTON BAYS PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "HAMPTON BAYS UFSD",
+   "lat": 40.872993,
+   "lng": -72.520502
+  },
+  {
+   "sed": "581010700050",
+   "name": "FLOYD MEMORIAL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "GREENPORT UFSD",
+   "lat": 41.106115,
+   "lng": -72.362474
+  },
+  {
+   "sed": "581012700008",
+   "name": "CUTCHOGUE-NEW SUFFOLK FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "MATTITUCK-CUTCHOGUE UFSD",
+   "lat": 41.009086,
+   "lng": -72.485673
+  },
+  {
+   "sed": "581012700035",
+   "name": "MATTITUCK-LAUREL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "MATTITUCK-CUTCHOGUE UFSD",
+   "lat": 40.992286,
+   "lng": -72.530196
+  },
+  {
+   "sed": "590801700007",
+   "name": "SUNSHINE HALL FREE LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "ELDRED CSD",
+   "lat": 41.526217,
+   "lng": -74.883128
+  },
+  {
+   "sed": "590901700003",
+   "name": "LIBERTY PUBLIC LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "LIBERTY CSD",
+   "lat": 41.80271,
+   "lng": -74.746917
+  },
+  {
+   "sed": "591201700035",
+   "name": "DANIEL PIERCE LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "TRI-VALLEY CSD",
+   "lat": 41.848998,
+   "lng": -74.549268
+  },
+  {
+   "sed": "591302700002",
+   "name": "LIVINGSTON MANOR FREE LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "LIVINGSTON MANOR CSD",
+   "lat": 41.899238,
+   "lng": -74.830415
+  },
+  {
+   "sed": "591401700032",
+   "name": "ETHELBERT B. CRAWFORD PUBLIC LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "MONTICELLO CSD",
+   "lat": 41.655411,
+   "lng": -74.689403
+  },
+  {
+   "sed": "591502700002",
+   "name": "WESTERN SULLIVAN PUBLIC LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "SULLIVAN WEST CSD",
+   "lat": 41.780965,
+   "lng": -74.936337
+  },
+  {
+   "sed": "600801700014",
+   "name": "SPENCER PUBLIC LIBRARY",
+   "county": "TIOGA",
+   "sdl": "SPENCER-VAN ETTEN CSD",
+   "lat": 42.211107,
+   "lng": -76.492378
+  },
+  {
+   "sed": "610301700003",
+   "name": "THE SOUTHWORTH LIBRARY ASSOCIATION",
+   "county": "TOMPKINS",
+   "sdl": "DRYDEN CSD",
+   "lat": 42.490791,
+   "lng": -76.29905
+  },
+  {
+   "sed": "610501700084",
+   "name": "GROTON PUBLIC LIBRARY",
+   "county": "TOMPKINS",
+   "sdl": "GROTON CSD",
+   "lat": 42.590523,
+   "lng": -76.366767
+  },
+  {
+   "sed": "610600700023",
+   "name": "TOMPKINS COUNTY PUBLIC LIBRARY",
+   "county": "TOMPKINS",
+   "sdl": "ITHACA CITY SD",
+   "lat": 42.438225,
+   "lng": -76.498296
+  },
+  {
+   "sed": "610901700035",
+   "name": "NEWFIELD PUBLIC LIBRARY",
+   "county": "TOMPKINS",
+   "sdl": "NEWFIELD CSD",
+   "lat": 42.361865,
+   "lng": -76.591497
+  },
+  {
+   "sed": "620600700007",
+   "name": "KINGSTON LIBRARY",
+   "county": "ULSTER",
+   "sdl": "KINGSTON CITY SD",
+   "lat": 41.929721,
+   "lng": -74.010712
+  },
+  {
+   "sed": "620600700013",
+   "name": "TOWN OF ULSTER PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "KINGSTON CITY SD",
+   "lat": 41.954627,
+   "lng": -73.993887
+  },
+  {
+   "sed": "620600700067",
+   "name": "WEST HURLEY PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "ONTEORA CSD",
+   "lat": 42.00049,
+   "lng": -74.103919
+  },
+  {
+   "sed": "621101700009",
+   "name": "ELTING MEMORIAL LIBRARY",
+   "county": "ULSTER",
+   "sdl": "NEW PALTZ CSD",
+   "lat": 41.748317,
+   "lng": -74.084793
+  },
+  {
+   "sed": "621201700001",
+   "name": "OLIVE FREE LIBRARY ASSOCIATION",
+   "county": "ULSTER",
+   "sdl": "ONTEORA CSD",
+   "lat": 41.963815,
+   "lng": -74.275241
+  },
+  {
+   "sed": "621201700004",
+   "name": "PHOENICIA LIBRARY",
+   "county": "ULSTER",
+   "sdl": "ONTEORA CSD",
+   "lat": 42.083008,
+   "lng": -74.314761
+  },
+  {
+   "sed": "621601700005",
+   "name": "SAUGERTIES PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "SAUGERTIES CSD",
+   "lat": 42.077859,
+   "lng": -73.949343
+  },
+  {
+   "sed": "621801700005",
+   "name": "PLATTEKILL LIBRARY",
+   "county": "ULSTER",
+   "sdl": "WALLKILL CSD",
+   "lat": 41.664801,
+   "lng": -74.107981
+  },
+  {
+   "sed": "622002700011",
+   "name": "ELLENVILLE PUBLIC LIBRARY AND MUSEUM",
+   "county": "ULSTER",
+   "sdl": "ELLENVILLE CSD",
+   "lat": 41.718129,
+   "lng": -74.397292
+  },
+  {
+   "sed": "630202700000",
+   "name": "HORICON FREE PUBLIC LIBRARY",
+   "county": "WARREN",
+   "sdl": "NORTH WARREN CSD",
+   "lat": 43.676921,
+   "lng": -73.749507
+  },
+  {
+   "sed": "630300700091",
+   "name": "CRANDALL PUBLIC LIBRARY",
+   "county": "WARREN",
+   "sdl": "GLENS FALLS CITY SD",
+   "lat": 43.310716,
+   "lng": -73.645664
+  },
+  {
+   "sed": "630601700005",
+   "name": "TOWN OF JOHNSBURG LIBRARY",
+   "county": "WARREN",
+   "sdl": "JOHNSBURG CSD",
+   "lat": 43.697113,
+   "lng": -73.986227
+  },
+  {
+   "sed": "630801700011",
+   "name": "STONY CREEK FREE LIBRARY",
+   "county": "WARREN",
+   "sdl": "HADLEY-LUZERNE CSD",
+   "lat": 43.425742,
+   "lng": -73.930058
+  },
+  {
+   "sed": "622002700019",
+   "name": "CRAGSMOOR FREE LIBRARY",
+   "county": "ULSTER",
+   "sdl": "ELLENVILLE CSD",
+   "lat": 41.668882,
+   "lng": -74.386626
+  },
+  {
+   "sed": "640101700000",
+   "name": "ARGYLE FREE LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "ARGYLE CSD",
+   "lat": 43.238403,
+   "lng": -73.489496
+  },
+  {
+   "sed": "640601700001",
+   "name": "FORT EDWARD FREE LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "FORT EDWARD UFSD",
+   "lat": 43.269258,
+   "lng": -73.585259
+  },
+  {
+   "sed": "640701700192",
+   "name": "PEMBER LIBRARY & MUSEUM",
+   "county": "WASHINGTON",
+   "sdl": "GRANVILLE CSD",
+   "lat": 43.406206,
+   "lng": -73.262656
+  },
+  {
+   "sed": "640801700003",
+   "name": "EASTON LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "GREENWICH CSD",
+   "lat": 43.010878,
+   "lng": -73.54988
+  },
+  {
+   "sed": "640801700007",
+   "name": "GREENWICH FREE LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "GREENWICH CSD",
+   "lat": 43.091172,
+   "lng": -73.502141
+  },
+  {
+   "sed": "641610700003",
+   "name": "CAMBRIDGE PUBLIC LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "CAMBRIDGE CSD",
+   "lat": 43.027472,
+   "lng": -73.383903
+  },
+  {
+   "sed": "641701700015",
+   "name": "WHITEHALL FREE LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "WHITEHALL CSD",
+   "lat": 43.554523,
+   "lng": -73.400768
+  },
+  {
+   "sed": "650101700019",
+   "name": "NEWARK PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "NEWARK CSD",
+   "lat": 43.044615,
+   "lng": -77.097436
+  },
+  {
+   "sed": "650301700000",
+   "name": "CLYDE-SAVANNAH PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "CLYDE-SAVANNAH CSD",
+   "lat": 43.08771,
+   "lng": -76.867855
+  },
+  {
+   "sed": "650501700005",
+   "name": "LYONS PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "LYONS CSD",
+   "lat": 43.068815,
+   "lng": -76.990801
+  },
+  {
+   "sed": "650801700003",
+   "name": "ONTARIO PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "WAYNE CSD",
+   "lat": 43.222607,
+   "lng": -77.291344
+  },
+  {
+   "sed": "650901700003",
+   "name": "MACEDON PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "PALMYRA-MACEDON CSD",
+   "lat": 43.066834,
+   "lng": -77.307336
+  },
+  {
+   "sed": "650901700007",
+   "name": "PALMYRA COMMUNITY LIBRARY",
+   "county": "WAYNE",
+   "sdl": "PALMYRA-MACEDON CSD",
+   "lat": 43.062979,
+   "lng": -77.228256
+  },
+  {
+   "sed": "651201700003",
+   "name": "SODUS COMMUNITY  LIBRARY",
+   "county": "WAYNE",
+   "sdl": "SODUS CSD",
+   "lat": 43.23737,
+   "lng": -77.061692
+  },
+  {
+   "sed": "800000056284",
+   "name": "KIRBY FREE LIBRARY OF SALISBURY",
+   "county": "HERKIMER",
+   "sdl": "DOLGEVILLE CSD",
+   "lat": 43.14295,
+   "lng": -74.786883
+  },
+  {
+   "sed": "800000056289",
+   "name": "LODI WHITTIER LIBRARY",
+   "county": "SENECA",
+   "sdl": "SOUTH SENECA CSD",
+   "lat": 42.614217,
+   "lng": -76.822309
+  },
+  {
+   "sed": "800000056290",
+   "name": "CORNELIUS VANDERBILT WHITNEY LONG LAKE PUBLIC LIBRARY",
+   "county": "HAMILTON",
+   "sdl": "LONG LAKE CSD",
+   "lat": 43.97218,
+   "lng": -74.420865
+  },
+  {
+   "sed": "800000056291",
+   "name": "LOUISE ADELIA READ MEMORIAL LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "HANCOCK CSD",
+   "lat": 41.956026,
+   "lng": -75.280629
+  },
+  {
+   "sed": "800000056292",
+   "name": "LYONS FALLS LIBRARY",
+   "county": "LEWIS",
+   "sdl": "SOUTH LEWIS CSD",
+   "lat": 43.617,
+   "lng": -75.36052
+  },
+  {
+   "sed": "800000056294",
+   "name": "MAMARONECK PUBLIC LIBRARY DISTRICT",
+   "county": "WESTCHESTER",
+   "sdl": "MAMARONECK UFSD",
+   "lat": 40.949438,
+   "lng": -73.734119
+  },
+  {
+   "sed": "800000056296",
+   "name": "MARCELLUS FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "MARCELLUS CSD",
+   "lat": 42.985607,
+   "lng": -76.336516
+  },
+  {
+   "sed": "660402700087",
+   "name": "IRVINGTON PUBLIC LIBRARY GUITEAU FOUNDATION",
+   "county": "WESTCHESTER",
+   "sdl": "IRVINGTON UFSD",
+   "lat": 41.039377,
+   "lng": -73.872733
+  },
+  {
+   "sed": "660701700431",
+   "name": "LARCHMONT PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "MAMARONECK UFSD",
+   "lat": 40.927582,
+   "lng": -73.750873
+  },
+  {
+   "sed": "660809700005",
+   "name": "MOUNT PLEASANT PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "PLEASANTVILLE UFSD",
+   "lat": 41.13533,
+   "lng": -73.785953
+  },
+  {
+   "sed": "660900700009",
+   "name": "MOUNT VERNON PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "MT VERNON CITY SD",
+   "lat": 40.90993,
+   "lng": -73.83384
+  },
+  {
+   "sed": "661004700035",
+   "name": "CHAPPAQUA CENTRAL SCHOOL DISTRICT PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "CHAPPAQUA CSD",
+   "lat": 41.154991,
+   "lng": -73.773095
+  },
+  {
+   "sed": "661201700418",
+   "name": "NORTH CASTLE PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BYRAM HILLS CSD",
+   "lat": 41.126262,
+   "lng": -73.715144
+  },
+  {
+   "sed": "661301700003",
+   "name": "RUTH KEELER MEMORIAL LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "NORTH SALEM CSD",
+   "lat": 41.330097,
+   "lng": -73.597799
+  },
+  {
+   "sed": "661401700058",
+   "name": "OSSINING PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "OSSINING UFSD",
+   "lat": 41.164613,
+   "lng": -73.859983
+  },
+  {
+   "sed": "661500700030",
+   "name": "FIELD LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "PEEKSKILL CITY SD",
+   "lat": 41.290729,
+   "lng": -73.92235
+  },
+  {
+   "sed": "661601700000",
+   "name": "TOWN OF PELHAM PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "PELHAM UFSD",
+   "lat": 40.902414,
+   "lng": -73.814268
+  },
+  {
+   "sed": "661800700003",
+   "name": "RYE FREE READING ROOM",
+   "county": "WESTCHESTER",
+   "sdl": "RYE CITY SD",
+   "lat": 40.981505,
+   "lng": -73.684913
+  },
+  {
+   "sed": "662200700050",
+   "name": "WHITE PLAINS PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "WHITE PLAINS CITY SD",
+   "lat": 41.030355,
+   "lng": -73.769956
+  },
+  {
+   "sed": "662402700010",
+   "name": "JOHN C HART MEMORIAL LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "YORKTOWN CSD",
+   "lat": 41.330126,
+   "lng": -73.829302
+  },
+  {
+   "sed": "670201700123",
+   "name": "STEVENS MEMORIAL COMMUNITY LIBRARY",
+   "county": "WYOMING",
+   "sdl": "ATTICA CSD",
+   "lat": 42.86369,
+   "lng": -78.277042
+  },
+  {
+   "sed": "670401700011",
+   "name": "EAGLE FREE LIBRARY",
+   "county": "WYOMING",
+   "sdl": "LETCHWORTH CSD",
+   "lat": 42.579559,
+   "lng": -78.254743
+  },
+  {
+   "sed": "670401700177",
+   "name": "CORDELIA A. GREENE LIBRARY",
+   "county": "WYOMING",
+   "sdl": "LETCHWORTH CSD",
+   "lat": 42.631534,
+   "lng": -78.051588
+  },
+  {
+   "sed": "671501700135",
+   "name": "WARSAW PUBLIC LIBRARY",
+   "county": "WYOMING",
+   "sdl": "WARSAW CSD",
+   "lat": 42.742481,
+   "lng": -78.132266
+  },
+  {
+   "sed": "680601700006",
+   "name": "PENN YAN PUBLIC LIBRARY",
+   "county": "YATES",
+   "sdl": "PENN YAN CSD",
+   "lat": 42.664293,
+   "lng": -77.056207
+  },
+  {
+   "sed": "800000056081",
+   "name": "EAST FISHKILL PUBLIC LIBRARY DISTRICT",
+   "county": "DUTCHESS",
+   "sdl": "WAPPINGERS CSD",
+   "lat": 41.574368,
+   "lng": -73.806679
+  },
+  {
+   "sed": "800000056205",
+   "name": "PITTSFORD COMMUNITY LIBRARY",
+   "county": "MONROE",
+   "sdl": "PITTSFORD CSD",
+   "lat": 43.090471,
+   "lng": -77.513548
+  },
+  {
+   "sed": "800000056211",
+   "name": "ADAMS CENTER FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SOUTH JEFFERSON CSD",
+   "lat": 43.860979,
+   "lng": -76.006363
+  },
+  {
+   "sed": "800000056212",
+   "name": "ADAMS FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SOUTH JEFFERSON CSD",
+   "lat": 43.809469,
+   "lng": -76.024302
+  },
+  {
+   "sed": "800000056215",
+   "name": "AMAGANSETT FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "AMAGANSETT UFSD",
+   "lat": 40.975692,
+   "lng": -72.141285
+  },
+  {
+   "sed": "800000056220",
+   "name": "BEMUS POINT PUBLIC LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "BEMUS POINT CSD",
+   "lat": 42.159246,
+   "lng": -79.392702
+  },
+  {
+   "sed": "800000056221",
+   "name": "SALLY PLOOF HUNTER MEMORIAL LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "CARTHAGE CSD",
+   "lat": 44.01588,
+   "lng": -75.786587
+  },
+  {
+   "sed": "800000056222",
+   "name": "BOLTON FREE LIBRARY",
+   "county": "WARREN",
+   "sdl": "BOLTON CSD",
+   "lat": 43.554936,
+   "lng": -73.655332
+  },
+  {
+   "sed": "800000056224",
+   "name": "BRUNSWICK COMMUNITY LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "BRUNSWICK CSD (BRITTONKILL)",
+   "lat": 42.74556,
+   "lng": -73.576557
+  },
+  {
+   "sed": "800000056226",
+   "name": "CALDWELL-LAKE GEORGE LIBRARY",
+   "county": "WARREN",
+   "sdl": "LAKE GEORGE CSD",
+   "lat": 43.426684,
+   "lng": -73.711755
+  },
+  {
+   "sed": "800000056227",
+   "name": "EVANS MILLS PUBLIC LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "INDIAN RIVER CSD",
+   "lat": 44.088009,
+   "lng": -75.807536
+  },
+  {
+   "sed": "800000056228",
+   "name": "BERNE PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "BERNE-KNOX-WESTERLO CSD",
+   "lat": 42.624882,
+   "lng": -74.135483
+  },
+  {
+   "sed": "800000056229",
+   "name": "CALEDONIA LIBRARY ASSOCIATION",
+   "county": "LIVINGSTON",
+   "sdl": "CALEDONIA-MUMFORD CSD",
+   "lat": 42.972899,
+   "lng": -77.854243
+  },
+  {
+   "sed": "800000056231",
+   "name": "CENTER MORICHES FREE PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "CTR MORICHES UFSD",
+   "lat": 40.800474,
+   "lng": -72.788302
+  },
+  {
+   "sed": "800000056232",
+   "name": "CENTRAL ISLIP PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "CENTRAL ISLIP UFSD",
+   "lat": 40.795434,
+   "lng": -73.195134
+  },
+  {
+   "sed": "800000056233",
+   "name": "CENTRAL SQUARE LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "CENTRAL SQUARE CSD",
+   "lat": 43.284545,
+   "lng": -76.145772
+  },
+  {
+   "sed": "800000056235",
+   "name": "CHATEAUGAY MEMORIAL LIBRARY",
+   "county": "FRANKLIN",
+   "sdl": "CHATEAUGAY CSD",
+   "lat": 44.927222,
+   "lng": -74.078428
+  },
+  {
+   "sed": "800000056237",
+   "name": "COBURN FREE LIBRARY",
+   "county": "TIOGA",
+   "sdl": "OWEGO-APALACHIN CSD",
+   "lat": 42.105633,
+   "lng": -76.259013
+  },
+  {
+   "sed": "800000056239",
+   "name": "COHOCTON PUBLIC LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "WAYLAND-COHOCTON CSD",
+   "lat": 42.500356,
+   "lng": -77.494056
+  },
+  {
+   "sed": "800000056241",
+   "name": "COLONIAL LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "BOLIVAR-RICHBURG CSD",
+   "lat": 42.087863,
+   "lng": -78.153574
+  },
+  {
+   "sed": "800000056238",
+   "name": "COGSWELL FREE LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "SANDY CREEK CSD",
+   "lat": 43.574848,
+   "lng": -75.996318
+  },
+  {
+   "sed": "800000056242",
+   "name": "CONNETQUOT PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "CONNETQUOT CSD",
+   "lat": 40.758902,
+   "lng": -73.11774
+  },
+  {
+   "sed": "800000056243",
+   "name": "CONSTABLEVILLE LIBRARY",
+   "county": "LEWIS",
+   "sdl": "SOUTH LEWIS CSD",
+   "lat": 43.565402,
+   "lng": -75.42841
+  },
+  {
+   "sed": "800000056244",
+   "name": "CORINTH FREE LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "CORINTH CSD",
+   "lat": 43.24821,
+   "lng": -73.833937
+  },
+  {
+   "sed": "800000056247",
+   "name": "DEPOSIT FREE LIBRARY",
+   "county": "BROOME",
+   "sdl": "DEPOSIT CSD",
+   "lat": 42.061025,
+   "lng": -75.424983
+  },
+  {
+   "sed": "800000056248",
+   "name": "DODGE LIBRARY",
+   "county": "CLINTON",
+   "sdl": "BEEKMANTOWN CSD",
+   "lat": 44.820894,
+   "lng": -73.507652
+  },
+  {
+   "sed": "800000056249",
+   "name": "DUNDEE LIBRARY",
+   "county": "YATES",
+   "sdl": "DUNDEE CSD",
+   "lat": 42.524335,
+   "lng": -76.977197
+  },
+  {
+   "sed": "800000056250",
+   "name": "E.J. COTTRELL MEMORIAL LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "WAYLAND-COHOCTON CSD",
+   "lat": 42.553108,
+   "lng": -77.477128
+  },
+  {
+   "sed": "800000056251",
+   "name": "EAST HOUNSFIELD FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SACKETS HARBOR CSD",
+   "lat": 43.969473,
+   "lng": -75.985666
+  },
+  {
+   "sed": "800000056252",
+   "name": "EAST WILLISTON PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "EAST WILLISTON UFSD",
+   "lat": 40.756724,
+   "lng": -73.638987
+  },
+  {
+   "sed": "800000056254",
+   "name": "ELLICOTTVILLE MEMORIAL LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "ELLICOTTVILLE CSD",
+   "lat": 42.282747,
+   "lng": -78.674837
+  },
+  {
+   "sed": "800000056255",
+   "name": "ELLISBURG FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "BELLEVILLE HENDERSON CSD",
+   "lat": 43.734703,
+   "lng": -76.130882
+  },
+  {
+   "sed": "800000056256",
+   "name": "ELMA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "IROQUOIS CSD",
+   "lat": 42.822136,
+   "lng": -78.637133
+  },
+  {
+   "sed": "800000056259",
+   "name": "FAYETTEVILLE FREE LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "FAYETTEVILLE-MANLIUS CSD",
+   "lat": 43.025958,
+   "lng": -76.007113
+  },
+  {
+   "sed": "800000056261",
+   "name": "FISHERS ISLAND LIBRARY ASSOCIATION",
+   "county": "SUFFOLK",
+   "sdl": "FISHERS ISLAND UFSD",
+   "lat": 41.261516,
+   "lng": -72.014909
+  },
+  {
+   "sed": "800000056262",
+   "name": "FLUVANNA FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "BEMUS POINT CSD",
+   "lat": 42.120931,
+   "lng": -79.294228
+  },
+  {
+   "sed": "800000056263",
+   "name": "FORT HUNTER FREE LIBRARY",
+   "county": "MONTGOMERY",
+   "sdl": "FONDA-FULTONVILLE CSD",
+   "lat": 42.888981,
+   "lng": -74.222036
+  },
+  {
+   "sed": "800000056264",
+   "name": "FORT PLAIN FREE LIBRARY",
+   "county": "MONTGOMERY",
+   "sdl": "FORT PLAIN CSD",
+   "lat": 42.932212,
+   "lng": -74.622399
+  },
+  {
+   "sed": "800000056266",
+   "name": "MOUNTAIN TOP LIBRARY",
+   "county": "GREENE",
+   "sdl": "HUNTER-TANNERSVILLE CSD",
+   "lat": 42.195244,
+   "lng": -74.137513
+  },
+  {
+   "sed": "800000056267",
+   "name": "HARRISVILLE FREE LIBRARY",
+   "county": "LEWIS",
+   "sdl": "HARRISVILLE CSD",
+   "lat": 44.1488,
+   "lng": -75.316101
+  },
+  {
+   "sed": "800000056269",
+   "name": "HENDERSON FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "BELLEVILLE HENDERSON CSD",
+   "lat": 43.84619,
+   "lng": -76.180968
+  },
+  {
+   "sed": "800000056270",
+   "name": "HEPBURN LIBRARY OF EDWARDS",
+   "county": "SAINT LAWRENCE",
+   "sdl": "EDWARDS-KNOX CSD",
+   "lat": 44.327276,
+   "lng": -75.249323
+  },
+  {
+   "sed": "800000056271",
+   "name": "HEPBURN LIBRARY OF HERMON",
+   "county": "SAINT LAWRENCE",
+   "sdl": "HERMON-DEKALB CSD",
+   "lat": 44.467438,
+   "lng": -75.230021
+  },
+  {
+   "sed": "800000056273",
+   "name": "HEUVELTON FREE LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "HEUVELTON CSD",
+   "lat": 44.618692,
+   "lng": -75.407866
+  },
+  {
+   "sed": "800000056275",
+   "name": "HUDSON FALLS FREE LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "HUDSON FALLS CSD",
+   "lat": 43.303029,
+   "lng": -73.584598
+  },
+  {
+   "sed": "800000056278",
+   "name": "ILION FREE PUBLIC LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "CENTRAL VALLEY CSD AT ILION-MOHAWK",
+   "lat": 43.01384,
+   "lng": -75.039743
+  },
+  {
+   "sed": "800000056297",
+   "name": "MAXWELL MEMORIAL LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "WEST GENESEE CSD",
+   "lat": 43.039273,
+   "lng": -76.306296
+  },
+  {
+   "sed": "800000056298",
+   "name": "MENANDS PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "MENANDS UFSD",
+   "lat": 42.693518,
+   "lng": -73.729188
+  },
+  {
+   "sed": "800000056300",
+   "name": "MILLBROOK LIBRARY",
+   "county": "DUTCHESS",
+   "sdl": "MILLBROOK CSD",
+   "lat": 41.785591,
+   "lng": -73.692279
+  },
+  {
+   "sed": "800000056301",
+   "name": "MONTGOMERY FREE LIBRARY",
+   "county": "ORANGE",
+   "sdl": "VALLEY CSD (MONTGOMERY)",
+   "lat": 41.526224,
+   "lng": -74.236713
+  },
+  {
+   "sed": "800000056304",
+   "name": "MORTON MEMORIAL LIBRARY AND COMMUNITY HOUSE",
+   "county": "DUTCHESS",
+   "sdl": "RHINEBECK CSD",
+   "lat": 41.919019,
+   "lng": -73.95117
+  },
+  {
+   "sed": "800000056305",
+   "name": "MOUNT MORRIS LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "MT MORRIS CSD",
+   "lat": 42.723588,
+   "lng": -77.872428
+  },
+  {
+   "sed": "800000056307",
+   "name": "SENECA FALLS LIBRARY",
+   "county": "SENECA",
+   "sdl": "SENECA FALLS CSD",
+   "lat": 42.914309,
+   "lng": -76.79515
+  },
+  {
+   "sed": "800000056314",
+   "name": "NEW YORK MILLS PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "NY MILLS UFSD",
+   "lat": 43.103229,
+   "lng": -75.292784
+  },
+  {
+   "sed": "800000056316",
+   "name": "NORTH GREENBUSH PUBLIC LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "WYNANTSKILL UFSD",
+   "lat": 42.695532,
+   "lng": -73.640194
+  },
+  {
+   "sed": "800000056319",
+   "name": "POESTENKILL LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "AVERILL PARK CSD",
+   "lat": 42.689828,
+   "lng": -73.563595
+  },
+  {
+   "sed": "800000056320",
+   "name": "PORT JERVIS FREE LIBRARY",
+   "county": "ORANGE",
+   "sdl": "PORT JERVIS CITY SD",
+   "lat": 41.37627,
+   "lng": -74.691603
+  },
+  {
+   "sed": "800000056322",
+   "name": "PROSPECT FREE LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "HOLLAND PATENT CSD",
+   "lat": 43.300819,
+   "lng": -75.151834
+  },
+  {
+   "sed": "800000056318",
+   "name": "PIKE LIBRARY",
+   "county": "WYOMING",
+   "sdl": "LETCHWORTH CSD",
+   "lat": 42.555218,
+   "lng": -78.154318
+  },
+  {
+   "sed": "800000056324",
+   "name": "PURCHASE FREE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "HARRISON CSD",
+   "lat": 41.040725,
+   "lng": -73.714116
+  },
+  {
+   "sed": "800000056325",
+   "name": "QUOGUE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "QUOGUE UFSD",
+   "lat": 40.819052,
+   "lng": -72.599308
+  },
+  {
+   "sed": "800000056326",
+   "name": "RCS COMMUNITY LIBRARY",
+   "county": "ALBANY",
+   "sdl": "RAVENA-COEYMANS-SELKIRK CSD",
+   "lat": 42.472577,
+   "lng": -73.80773
+  },
+  {
+   "sed": "800000056328",
+   "name": "RENSSELAER PUBLIC LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "RENSSELAER CITY SD",
+   "lat": 42.643773,
+   "lng": -73.738868
+  },
+  {
+   "sed": "800000056329",
+   "name": "RODMAN PUBLIC LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SOUTH JEFFERSON CSD",
+   "lat": 43.849513,
+   "lng": -75.941261
+  },
+  {
+   "sed": "800000056330",
+   "name": "ROGERS MEMORIAL LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SOUTHAMPTON UFSD",
+   "lat": 40.88629,
+   "lng": -72.393356
+  },
+  {
+   "sed": "800000056331",
+   "name": "ROXBURY LIBRARY ASSOCIATION",
+   "county": "DELAWARE",
+   "sdl": "ROXBURY CSD",
+   "lat": 42.286721,
+   "lng": -74.56304
+  },
+  {
+   "sed": "800000056332",
+   "name": "RUSH PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "RUSH-HENRIETTA CSD",
+   "lat": 42.995419,
+   "lng": -77.646347
+  },
+  {
+   "sed": "800000056333",
+   "name": "RUSHFORD FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "CUBA-RUSHFORD CSD",
+   "lat": 42.392543,
+   "lng": -78.251721
+  },
+  {
+   "sed": "800000056335",
+   "name": "SAYVILLE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SAYVILLE UFSD",
+   "lat": 40.737722,
+   "lng": -73.086078
+  },
+  {
+   "sed": "800000056337",
+   "name": "SCHUYLERVILLE PUBLIC LIBRARY",
+   "county": "SARATOGA",
+   "sdl": "SCHUYLERVILLE CSD",
+   "lat": 43.100436,
+   "lng": -73.582852
+  },
+  {
+   "sed": "800000056340",
+   "name": "SOUTH HUNTINGTON PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SOUTH HUNTINGTON UFSD",
+   "lat": 40.822573,
+   "lng": -73.391274
+  },
+  {
+   "sed": "800000056344",
+   "name": "STEWART B. LANG MEMORIAL LIBRARY",
+   "county": "CAYUGA",
+   "sdl": "CATO-MERIDIAN CSD",
+   "lat": 43.169038,
+   "lng": -76.56996
+  },
+  {
+   "sed": "800000056345",
+   "name": "TAPPAN-SPAULDING MEMORIAL LIBRARY",
+   "county": "TIOGA",
+   "sdl": "NEWARK VALLEY CSD",
+   "lat": 42.223527,
+   "lng": -76.183091
+  },
+  {
+   "sed": "800000056346",
+   "name": "THERESA FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "INDIAN RIVER CSD",
+   "lat": 44.216093,
+   "lng": -75.799759
+  },
+  {
+   "sed": "800000056348",
+   "name": "TOWN OF CHESTER PUBLIC LIBRARY",
+   "county": "WARREN",
+   "sdl": "NORTH WARREN CSD",
+   "lat": 43.649891,
+   "lng": -73.803346
+  },
+  {
+   "sed": "800000056349",
+   "name": "TOWN OF GAINESVILLE PUBLIC LIBRARY",
+   "county": "WYOMING",
+   "sdl": "LETCHWORTH CSD",
+   "lat": 42.659904,
+   "lng": -78.083721
+  },
+  {
+   "sed": "800000056351",
+   "name": "TOWN OF TONAWANDA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "KENMORE-TONAWANDA UFSD",
+   "lat": 42.966665,
+   "lng": -78.86855
+  },
+  {
+   "sed": "800000056352",
+   "name": "TUPPER LAKE PUBLIC LIBRARY",
+   "county": "FRANKLIN",
+   "sdl": "TUPPER LAKE CSD",
+   "lat": 44.223811,
+   "lng": -74.466794
+  },
+  {
+   "sed": "800000056353",
+   "name": "UNADILLA PUBLIC LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "OTEGO-UNADILLA CSD",
+   "lat": 42.325435,
+   "lng": -75.315911
+  },
+  {
+   "sed": "800000056355",
+   "name": "VERNON PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "SHERRILL CITY SD",
+   "lat": 43.078582,
+   "lng": -75.539712
+  },
+  {
+   "sed": "800000056356",
+   "name": "VICTOR FARMINGTON LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "VICTOR CSD",
+   "lat": 42.982028,
+   "lng": -77.411219
+  },
+  {
+   "sed": "800000056358",
+   "name": "WADSWORTH LIBRARY",
+   "county": "LIVINGSTON",
+   "sdl": "GENESEO CSD",
+   "lat": 42.795633,
+   "lng": -77.814293
+  },
+  {
+   "sed": "800000056360",
+   "name": "WATERVILLE PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "WATERVILLE CSD",
+   "lat": 42.929097,
+   "lng": -75.378324
+  },
+  {
+   "sed": "800000056444",
+   "name": "WESTBURY MEMORIAL PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "WESTBURY UFSD",
+   "lat": 40.762222,
+   "lng": -73.583285
+  },
+  {
+   "sed": "800000056448",
+   "name": "YATES COMMUNITY LIBRARY",
+   "county": "ORLEANS",
+   "sdl": "LYNDONVILLE CSD",
+   "lat": 43.321709,
+   "lng": -78.389189
+  },
+  {
+   "sed": "800000056450",
+   "name": "B. ELIZABETH STRONG MEMORIAL LIBRARY",
+   "county": "LEWIS",
+   "sdl": "SOUTH LEWIS CSD",
+   "lat": 43.627551,
+   "lng": -75.409855
+  },
+  {
+   "sed": "800000056477",
+   "name": "ALEXANDER FINDLEY COMMUNITY LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "CLYMER CSD",
+   "lat": 42.123838,
+   "lng": -79.731769
+  },
+  {
+   "sed": "800000056478",
+   "name": "FALLSBURG  LIBRARY",
+   "county": "SULLIVAN",
+   "sdl": "FALLSBURG CSD",
+   "lat": 41.707756,
+   "lng": -74.629637
+  },
+  {
+   "sed": "800000056481",
+   "name": "SPRINGFIELD LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "CHERRY VALLEY-SPRINGFIELD CSD",
+   "lat": 42.82994,
+   "lng": -74.87373
+  },
+  {
+   "sed": "800000056482",
+   "name": "WADHAMS FREE LIBRARY",
+   "county": "ESSEX",
+   "sdl": "BOQUET VALLEY CSD",
+   "lat": 44.230103,
+   "lng": -73.46109
+  },
+  {
+   "sed": "800000056507",
+   "name": "CASTLETON PUBLIC LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "SCHODACK CSD",
+   "lat": 42.527455,
+   "lng": -73.75707
+  },
+  {
+   "sed": "800000057717",
+   "name": "HILLSIDE PUBLIC LIBRARY OF NEW HYDE PARK",
+   "county": "NASSAU",
+   "sdl": "NEW HYDE PARK-GARDEN CITY PARK UFSD",
+   "lat": 40.734431,
+   "lng": -73.688228
+  },
+  {
+   "sed": "800000058914",
+   "name": "MORRIS LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "MORRIS CSD",
+   "lat": 42.548932,
+   "lng": -75.243654
+  },
+  {
+   "sed": "800000059056",
+   "name": "ELWOOD LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "ELWOOD UFSD",
+   "lat": 40.839473,
+   "lng": -73.323204
+  },
+  {
+   "sed": "800000059302",
+   "name": "WATERVLIET PUBLIC LIBRARY",
+   "county": "ALBANY",
+   "sdl": "WATERVLIET CITY SD",
+   "lat": 42.726253,
+   "lng": -73.700405
+  },
+  {
+   "sed": "800000060055",
+   "name": "CHEMUNG COUNTY LIBRARY DISTRICT",
+   "county": "CHEMUNG",
+   "sdl": "ELMIRA CITY SD",
+   "lat": 42.09099,
+   "lng": -76.806075
+  },
+  {
+   "sed": "800000060106",
+   "name": "CLINTON COMMUNITY LIBRARY",
+   "county": "CLINTON",
+   "sdl": "CLINTON CSD",
+   "lat": 41.883795,
+   "lng": -73.804685
+  },
+  {
+   "sed": "800000063332",
+   "name": "KRISTINE MANN LIBRARY",
+   "county": "NEW YORK",
+   "sdl": "NYC GEOG DIST 2",
+   "lat": 40.750531,
+   "lng": -73.980068
+  },
+  {
+   "sed": "800000063531",
+   "name": "MARCH OF DIMES ARCHIVES",
+   "county": "WESTCHESTER",
+   "sdl": "WHITE PLAINS CITY SD",
+   "lat": 40.990294,
+   "lng": -73.744952
+  },
+  {
+   "sed": "800000069091",
+   "name": "MORTON MEMORIAL LIBRARY",
+   "county": "ULSTER",
+   "sdl": "ONTEORA CSD",
+   "lat": 42.134019,
+   "lng": -74.479483
+  },
+  {
+   "sed": "800000069092",
+   "name": "GOLD COAST PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "NORTH SHORE CSD",
+   "lat": 40.832214,
+   "lng": -73.625533
+  },
+  {
+   "sed": "800000075216",
+   "name": "POUND RIDGE LIBRARY DISTRICT",
+   "county": "WESTCHESTER",
+   "sdl": "BEDFORD CSD",
+   "lat": 41.2111,
+   "lng": -73.573792
+  },
+  {
+   "sed": "800000082803",
+   "name": "APALACHIN LIBRARY ASSOCIATION",
+   "county": "TIOGA",
+   "sdl": "OWEGO-APALACHIN CSD",
+   "lat": 42.068135,
+   "lng": -76.152068
+  },
+  {
+   "sed": "800000087023",
+   "name": "DUNKIRK PUBLIC LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "DUNKIRK CITY SD",
+   "lat": 42.479838,
+   "lng": -79.333137
+  },
+  {
+   "sed": "800000087084",
+   "name": "NEWFANE PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "NEWFANE CSD",
+   "lat": 43.281439,
+   "lng": -78.705604
+  },
+  {
+   "sed": "43200700073",
+   "name": "SENECA NATION LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "SALAMANCA CITY SD",
+   "lat": 42.15925,
+   "lng": -78.746898
+  },
+  {
+   "sed": "251400700005",
+   "name": "ONEIDA PUBLIC LIBRARY",
+   "county": "MADISON",
+   "sdl": "ONEIDA CITY SD",
+   "lat": 43.086471,
+   "lng": -75.646359
+  },
+  {
+   "sed": "620803700007",
+   "name": "HIGHLAND PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "HIGHLAND CSD",
+   "lat": 41.722191,
+   "lng": -73.967384
+  },
+  {
+   "sed": "580501700007",
+   "name": "BAY SHORE-BRIGHTWATERS PUB LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "BAY SHORE UFSD",
+   "lat": 40.713398,
+   "lng": -73.257748
+  },
+  {
+   "sed": "261701700004",
+   "name": "HENRIETTA PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "RUSH-HENRIETTA CSD",
+   "lat": 43.067967,
+   "lng": -77.617799
+  },
+  {
+   "sed": "121901700035",
+   "name": "WILLIAM B. OGDEN FREE LIBRARY",
+   "county": "DELAWARE",
+   "sdl": "WALTON CSD",
+   "lat": 42.169466,
+   "lng": -75.128058
+  },
+  {
+   "sed": "800000058324",
+   "name": "HAUPPAUGE PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "HAUPPAUGE UFSD",
+   "lat": 40.814928,
+   "lng": -73.19119
+  },
+  {
+   "sed": "440102700004",
+   "name": "MOFFAT LIBRARY OF WASHINGTONVILLE",
+   "county": "ORANGE",
+   "sdl": "WASHINGTONVILLE CSD",
+   "lat": 41.427917,
+   "lng": -74.167482
+  },
+  {
+   "sed": "472001700008",
+   "name": "RICHFIELD SPRINGS PUBLIC LIBRARY",
+   "county": "OTSEGO",
+   "sdl": "RICHFIELD SPRINGS CSD",
+   "lat": 42.853677,
+   "lng": -74.98901
+  },
+  {
+   "sed": "101401700003",
+   "name": "NORTH CHATHAM FREE LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "KINDERHOOK CSD",
+   "lat": 42.474377,
+   "lng": -73.632861
+  },
+  {
+   "sed": "800000056146",
+   "name": "PORT BYRON LIBRARY",
+   "county": "CAYUGA",
+   "sdl": "PORT BYRON CSD",
+   "lat": 43.036064,
+   "lng": -76.624384
+  },
+  {
+   "sed": "800000059407",
+   "name": "TOWN OF LAKE PLEASANT PUBLIC LIBRARY",
+   "county": "HAMILTON",
+   "sdl": "LAKE PLEASANT CSD",
+   "lat": 43.498105,
+   "lng": -74.367422
+  },
+  {
+   "sed": "530600700099",
+   "name": "SCHENECTADY COUNTY PUBLIC LIBRARY",
+   "county": "SCHENECTADY",
+   "sdl": "SCHENECTADY CITY SD",
+   "lat": 42.814638,
+   "lng": -73.937998
+  },
+  {
+   "sed": "441000700751",
+   "name": "THRALL PUBLIC LIBRARY DISTRICT OF MIDDLETOWN AND WALLKILL",
+   "county": "ORANGE",
+   "sdl": "MIDDLETOWN CITY SD",
+   "lat": 41.447133,
+   "lng": -74.420656
+  },
+  {
+   "sed": "42400700009",
+   "name": "OLEAN PUBLIC LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "OLEAN CITY SD",
+   "lat": 42.079211,
+   "lng": -78.432051
+  },
+  {
+   "sed": "141800700014",
+   "name": "LACKAWANNA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "LACKAWANNA CITY SD",
+   "lat": 42.826181,
+   "lng": -78.830925
+  },
+  {
+   "sed": "430700700033",
+   "name": "GENEVA PUBLIC LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "GENEVA CITY SD",
+   "lat": 42.868402,
+   "lng": -76.986266
+  },
+  {
+   "sed": "620600700065",
+   "name": "TOWN OF ESOPUS PORT EWEN FREE LIBRARY",
+   "county": "ULSTER",
+   "sdl": "KINGSTON CITY SD",
+   "lat": 41.909716,
+   "lng": -73.97567
+  },
+  {
+   "sed": "800000056288",
+   "name": "LITTLE FALLS PUBLIC LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "LITTLE FALLS CITY SD",
+   "lat": 43.045009,
+   "lng": -74.854081
+  },
+  {
+   "sed": "580224700047",
+   "name": "PATCHOGUE-MEDFORD LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "PATCHOGUE-MEDFORD UFSD",
+   "lat": 40.765295,
+   "lng": -73.013618
+  },
+  {
+   "sed": "580232700015",
+   "name": "MASTICS-MORICHES-SHIRLEY LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "WILLIAM FLOYD UFSD",
+   "lat": 40.782853,
+   "lng": -72.862692
+  },
+  {
+   "sed": "660401700079",
+   "name": "WARNER  LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "UFSD - TARRYTOWNS",
+   "lat": 41.080486,
+   "lng": -73.858153
+  },
+  {
+   "sed": "140201700010",
+   "name": "AMHERST PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "AMHERST CSD",
+   "lat": 43.015541,
+   "lng": -78.7807
+  },
+  {
+   "sed": "580512700099",
+   "name": "BRENTWOOD PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "BRENTWOOD UFSD",
+   "lat": 40.777971,
+   "lng": -73.24819
+  },
+  {
+   "sed": "500301700280",
+   "name": "BLAUVELT FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SOUTH ORANGETOWN CSD",
+   "lat": 41.059842,
+   "lng": -73.957297
+  },
+  {
+   "sed": "142801700005",
+   "name": "WEST SENECA PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "WEST SENECA CSD",
+   "lat": 42.835462,
+   "lng": -78.754639
+  },
+  {
+   "sed": "412902700075",
+   "name": "DUNHAM PUBLIC LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "WHITESBORO CSD",
+   "lat": 43.121031,
+   "lng": -75.289268
+  },
+  {
+   "sed": "43501700035",
+   "name": "DELEVAN-YORKSHIRE PUBLIC LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "YORKSHIRE-PIONEER CSD",
+   "lat": 42.491814,
+   "lng": -78.479203
+  },
+  {
+   "sed": "141901700040",
+   "name": "LANCASTER PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "LANCASTER CSD",
+   "lat": 42.900032,
+   "lng": -78.667846
+  },
+  {
+   "sed": "660301700001",
+   "name": "EASTCHESTER PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "EASTCHESTER UFSD",
+   "lat": 40.9572,
+   "lng": -73.811813
+  },
+  {
+   "sed": "662001700001",
+   "name": "SCARSDALE PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "SCARSDALE UFSD",
+   "lat": 40.997838,
+   "lng": -73.789643
+  },
+  {
+   "sed": "500301700011",
+   "name": "ORANGEBURG LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "SOUTH ORANGETOWN CSD",
+   "lat": 41.044814,
+   "lng": -73.946292
+  },
+  {
+   "sed": "10802700009",
+   "name": "ALTAMONT FREE LIBRARY",
+   "county": "ALBANY",
+   "sdl": "GUILDERLAND CSD",
+   "lat": 42.70088,
+   "lng": -74.03285
+  },
+  {
+   "sed": "800000056286",
+   "name": "LEWISBORO LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "KATONAH-LEWISBORO UFSD",
+   "lat": 41.276256,
+   "lng": -73.555586
+  },
+  {
+   "sed": "800000056295",
+   "name": "MANLIUS LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "FAYETTEVILLE-MANLIUS CSD",
+   "lat": 43.003624,
+   "lng": -75.984644
+  },
+  {
+   "sed": "800000056339",
+   "name": "SHELTER ROCK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "HERRICKS UFSD",
+   "lat": 40.762535,
+   "lng": -73.656342
+  },
+  {
+   "sed": "800000062771",
+   "name": "PINE BUSH AREA PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "PINE BUSH CSD",
+   "lat": 41.611113,
+   "lng": -74.300946
+  },
+  {
+   "sed": "280225700343",
+   "name": "MERRICK LIBRARY",
+   "county": "NASSAU",
+   "sdl": "MERRICK UFSD",
+   "lat": 40.661801,
+   "lng": -73.551128
+  },
+  {
+   "sed": "141201700009",
+   "name": "EDEN LIBRARY",
+   "county": "ERIE",
+   "sdl": "EDEN CSD",
+   "lat": 42.652148,
+   "lng": -78.889746
+  },
+  {
+   "sed": "280226700015",
+   "name": "ISLAND TREES PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ISLAND TREES UFSD",
+   "lat": 40.73626,
+   "lng": -73.498924
+  },
+  {
+   "sed": "660404700014",
+   "name": "HASTINGS-ON-HUDSON PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "HASTINGS-ON-HUDSON UFSD",
+   "lat": 40.995362,
+   "lng": -73.883753
+  },
+  {
+   "sed": "280222700011",
+   "name": "FLORAL PARK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "FLORAL PARK-BELLEROSE UFSD",
+   "lat": 40.725214,
+   "lng": -73.706306
+  },
+  {
+   "sed": "621001700055",
+   "name": "SARAH HULL HALLOCK FREE LIBRARY",
+   "county": "ULSTER",
+   "sdl": "MARLBORO CSD",
+   "lat": 41.659249,
+   "lng": -73.957912
+  },
+  {
+   "sed": "660405700017",
+   "name": "ARDSLEY PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "ARDSLEY UFSD",
+   "lat": 41.012293,
+   "lng": -73.844475
+  },
+  {
+   "sed": "220101700091",
+   "name": "MANNSVILLE FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SOUTH JEFFERSON CSD",
+   "lat": 43.712643,
+   "lng": -76.063869
+  },
+  {
+   "sed": "140101700001",
+   "name": "EWELL FREE LIBRARY",
+   "county": "ERIE",
+   "sdl": "ALDEN CSD",
+   "lat": 42.900508,
+   "lng": -78.493224
+  },
+  {
+   "sed": "410601700000",
+   "name": "CAMDEN LIBRARY ASSOC",
+   "county": "ONEIDA",
+   "sdl": "CAMDEN CSD",
+   "lat": 43.336982,
+   "lng": -75.746519
+  },
+  {
+   "sed": "660303700035",
+   "name": "BRONXVILLE PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BRONXVILLE UFSD",
+   "lat": 40.935886,
+   "lng": -73.830651
+  },
+  {
+   "sed": "660403700009",
+   "name": "DOBBS FERRY PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "DOBBS FERRY UFSD",
+   "lat": 41.013484,
+   "lng": -73.876875
+  },
+  {
+   "sed": "401201700004",
+   "name": "ROYALTON HARTLAND COMMUNITY LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "ROYALTON-HARTLAND CSD",
+   "lat": 43.211504,
+   "lng": -78.474938
+  },
+  {
+   "sed": "220401700004",
+   "name": "BROWNVILLE GLEN PARK LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "GENERAL BROWN CSD",
+   "lat": 44.00521,
+   "lng": -75.982834
+  },
+  {
+   "sed": "620901700007",
+   "name": "ROSENDALE PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "KINGSTON CITY SD",
+   "lat": 41.845562,
+   "lng": -74.076167
+  },
+  {
+   "sed": "800000056216",
+   "name": "BAITING HOLLOW FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "RIVERHEAD CSD",
+   "lat": 40.95791,
+   "lng": -72.734725
+  },
+  {
+   "sed": "800000056223",
+   "name": "BRIARCLIFF MANOR PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BRIARCLIFF MANOR UFSD",
+   "lat": 41.146579,
+   "lng": -73.824425
+  },
+  {
+   "sed": "800000056257",
+   "name": "ERWIN LIBRARY AND INSTITUTE",
+   "county": "ONEIDA",
+   "sdl": "ADIRONDACK CSD",
+   "lat": 43.483645,
+   "lng": -75.336296
+  },
+  {
+   "sed": "800000056265",
+   "name": "GORHAM FREE LIBRARY",
+   "county": "ORANGE",
+   "sdl": "GOSHEN CSD",
+   "lat": 42.799097,
+   "lng": -77.135359
+  },
+  {
+   "sed": "800000056285",
+   "name": "LAKEWOOD MEMORIAL LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "SOUTHWESTERN CSD AT JAMESTOWN",
+   "lat": 42.103574,
+   "lng": -79.327423
+  },
+  {
+   "sed": "800000056446",
+   "name": "WILLIAM H. BUSH MEMORIAL LIBARY",
+   "county": "LEWIS",
+   "sdl": "LOWVILLE ACAD & CSD",
+   "lat": 43.737973,
+   "lng": -75.468368
+  },
+  {
+   "sed": "151601700009",
+   "name": "WESTPORT LIBRARY ASSOCIATION",
+   "county": "ESSEX",
+   "sdl": "BOQUET VALLEY CSD",
+   "lat": 44.181955,
+   "lng": -73.434024
+  },
+  {
+   "sed": "151501700011",
+   "name": "TICONDEROGA PUBLIC LIBRARY",
+   "county": "ESSEX",
+   "sdl": "TICONDEROGA CSD",
+   "lat": 43.848959,
+   "lng": -73.42535
+  },
+  {
+   "sed": "60401700009",
+   "name": "MARY E. SEYMOUR MEMORIAL FREE LIB",
+   "county": "CHAUTAUQUA",
+   "sdl": "CASSADAGA VALLEY CSD",
+   "lat": 42.318905,
+   "lng": -79.356217
+  },
+  {
+   "sed": "430501700001",
+   "name": "BRISTOL LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "EAST BLOOMFIELD CSD",
+   "lat": 42.809765,
+   "lng": -77.395148
+  },
+  {
+   "sed": "671201700009",
+   "name": "PERRY PUBLIC LIBRARY",
+   "county": "WYOMING",
+   "sdl": "PERRY CSD",
+   "lat": 42.720281,
+   "lng": -77.999647
+  },
+  {
+   "sed": "221301700004",
+   "name": "LYME FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "LYME CSD",
+   "lat": 44.066029,
+   "lng": -76.127935
+  },
+  {
+   "sed": "550101700004",
+   "name": "MONTOUR FALLS MEMORIAL LIBRARY",
+   "county": "SCHUYLER",
+   "sdl": "ODESSA-MONTOUR CSD",
+   "lat": 42.345814,
+   "lng": -76.849427
+  },
+  {
+   "sed": "631201700010",
+   "name": "RICHARDS LIBRARY",
+   "county": "WARREN",
+   "sdl": "WARRENSBURG CSD",
+   "lat": 43.493922,
+   "lng": -73.77422
+  },
+  {
+   "sed": "600301700025",
+   "name": "CANDOR FREE LIBRARY",
+   "county": "TIOGA",
+   "sdl": "CANDOR CSD",
+   "lat": 42.232404,
+   "lng": -76.341173
+  },
+  {
+   "sed": "250301700005",
+   "name": "DERUYTER FREE LIBRARY",
+   "county": "MADISON",
+   "sdl": "DE RUYTER CSD",
+   "lat": 42.75898,
+   "lng": -75.884705
+  },
+  {
+   "sed": "210302700074",
+   "name": "MIDDLEVILLE FREE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "WEST CANADA VALLEY CSD",
+   "lat": 43.138934,
+   "lng": -74.968916
+  },
+  {
+   "sed": "20601700003",
+   "name": "ANDOVER FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "ANDOVER CSD",
+   "lat": 42.156161,
+   "lng": -77.795484
+  },
+  {
+   "sed": "60503700035",
+   "name": "SMITH MEMORIAL LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "CHAUTAUQUA LAKE CSD",
+   "lat": 42.208721,
+   "lng": -79.465613
+  },
+  {
+   "sed": "60503700062",
+   "name": "MAYVILLE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "CHAUTAUQUA LAKE CSD",
+   "lat": 42.251802,
+   "lng": -79.501156
+  },
+  {
+   "sed": "20801700003",
+   "name": "BELFAST PUBLIC LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "BELFAST CSD",
+   "lat": 42.341218,
+   "lng": -78.112249
+  },
+  {
+   "sed": "61601700014",
+   "name": "ASHVILLE FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "PANAMA CSD",
+   "lat": 42.095529,
+   "lng": -79.375014
+  },
+  {
+   "sed": "80101700007",
+   "name": "AFTON FREE LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "AFTON CSD",
+   "lat": 42.225324,
+   "lng": -75.528653
+  },
+  {
+   "sed": "60301700005",
+   "name": "MYERS MEMORIAL LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "FREWSBURG CSD",
+   "lat": 42.054809,
+   "lng": -79.157824
+  },
+  {
+   "sed": "221001700003",
+   "name": "HAY MEMORIAL LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "SACKETS HARBOR CSD",
+   "lat": 43.945795,
+   "lng": -76.119166
+  },
+  {
+   "sed": "511201700003",
+   "name": "HAMMOND FREE LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "HAMMOND CSD",
+   "lat": 44.449526,
+   "lng": -75.694333
+  },
+  {
+   "sed": "800000056217",
+   "name": "BANCROFT PUBLIC LIBRARY",
+   "county": "WASHINGTON",
+   "sdl": "SALEM CSD",
+   "lat": 43.172094,
+   "lng": -73.327889
+  },
+  {
+   "sed": "800000056268",
+   "name": "HAWN MEMORIAL LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "THOUSAND ISLANDS CSD",
+   "lat": 44.241737,
+   "lng": -76.088027
+  },
+  {
+   "sed": "800000056282",
+   "name": "KELLOGG FREE LIBRARY",
+   "county": "CORTLAND",
+   "sdl": "CINCINNATUS CSD",
+   "lat": 42.541911,
+   "lng": -75.901417
+  },
+  {
+   "sed": "800000056293",
+   "name": "MACSHERRY LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "ALEXANDRIA CSD",
+   "lat": 44.336411,
+   "lng": -75.907754
+  },
+  {
+   "sed": "800000056321",
+   "name": "PORTVILLE FREE LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "PORTVILLE CSD",
+   "lat": 42.038954,
+   "lng": -78.340402
+  },
+  {
+   "sed": "800000056323",
+   "name": "PULTENEY FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "HAMMONDSPORT CSD",
+   "lat": 42.526394,
+   "lng": -77.164626
+  },
+  {
+   "sed": "800000056350",
+   "name": "TOWN OF INLET PUBLIC LIBRARY",
+   "county": "HAMILTON",
+   "sdl": "INLET COMN SD",
+   "lat": 43.751291,
+   "lng": -74.794707
+  },
+  {
+   "sed": "800000058303",
+   "name": "ALFRED BOX OF BOOKS LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "ALFRED-ALMOND CSD",
+   "lat": 42.253708,
+   "lng": -77.790755
+  },
+  {
+   "sed": "800000082703",
+   "name": "NORWOOD PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "NORWOOD-NORFOLK CSD",
+   "lat": 44.752635,
+   "lng": -74.994824
+  },
+  {
+   "sed": "60701700003",
+   "name": "CLYMER-FRENCH CREEK FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "CLYMER CSD",
+   "lat": 42.02152,
+   "lng": -79.62978
+  },
+  {
+   "sed": "581005700008",
+   "name": "SOUTHOLD FREE LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "SOUTHOLD UFSD",
+   "lat": 41.064177,
+   "lng": -72.4291
+  },
+  {
+   "sed": "662300700041",
+   "name": "YONKERS PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "YONKERS CITY SD",
+   "lat": 40.936071,
+   "lng": -73.901334
+  },
+  {
+   "sed": "800000069094",
+   "name": "NINEVEH PUBLIC LIBRARY",
+   "county": "BROOME",
+   "sdl": "BINGHAMTON CITY SD",
+   "lat": 42.194039,
+   "lng": -75.60273
+  },
+  {
+   "sed": "50100700114",
+   "name": "SEYMOUR PUBLIC LIBRARY DISTRICT",
+   "county": "CAYUGA",
+   "sdl": "AUBURN CITY SD",
+   "lat": 42.92863,
+   "lng": -76.571283
+  },
+  {
+   "sed": "101300700011",
+   "name": "LIVINGSTON FREE LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "HUDSON CITY SD",
+   "lat": 42.143893,
+   "lng": -73.777275
+  },
+  {
+   "sed": "261501700003",
+   "name": "NEWMAN RIGA FREE LIBRARY",
+   "county": "MONROE",
+   "sdl": "CHURCHVILLE-CHILI CSD",
+   "lat": 43.104096,
+   "lng": -77.885294
+  },
+  {
+   "sed": "442101700019",
+   "name": "ALBERT WISNER PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "WARWICK VALLEY CSD",
+   "lat": 41.253387,
+   "lng": -74.347857
+  },
+  {
+   "sed": "662101700006",
+   "name": "SOMERS LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "SOMERS CSD",
+   "lat": 41.303055,
+   "lng": -73.714127
+  },
+  {
+   "sed": "43501700004",
+   "name": "KING MEMORIAL LIBRARY",
+   "county": "CATTARAUGUS",
+   "sdl": "YORKSHIRE-PIONEER CSD",
+   "lat": 42.413959,
+   "lng": -78.491733
+  },
+  {
+   "sed": "660102700001",
+   "name": "BEDFORD FREE LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "BEDFORD CSD",
+   "lat": 41.203495,
+   "lng": -73.643102
+  },
+  {
+   "sed": "800000056359",
+   "name": "WALLKILL PUBLIC LIBRARY",
+   "county": "ULSTER",
+   "sdl": "WALLKILL CSD",
+   "lat": 41.604713,
+   "lng": -74.181388
+  },
+  {
+   "sed": "190701700719",
+   "name": "GREENVILLE PUBLIC LIBRARY",
+   "county": "GREENE",
+   "sdl": "GREENVILLE CSD",
+   "lat": 42.416307,
+   "lng": -74.022817
+  },
+  {
+   "sed": "512902700019",
+   "name": "POTSDAM PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "POTSDAM CSD",
+   "lat": 44.66923,
+   "lng": -74.982635
+  },
+  {
+   "sed": "600601700013",
+   "name": "FRIENDS OF THE APALACHIN LIBRARY",
+   "county": "TIOGA",
+   "sdl": "OWEGO-APALACHIN CSD",
+   "lat": 42.068135,
+   "lng": -76.152068
+  },
+  {
+   "sed": "411101700003",
+   "name": "KIRKLAND TOWN LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "CLINTON CSD",
+   "lat": 43.047845,
+   "lng": -75.384273
+  },
+  {
+   "sed": "800000066592",
+   "name": "WILLIAMSTOWN LIBRARY",
+   "county": "OSWEGO",
+   "sdl": "ALTMAR-PARISH-WILLIAMSTOWN CSD",
+   "lat": 43.423571,
+   "lng": -75.887481
+  },
+  {
+   "sed": "800000087083",
+   "name": "ELLINGTON FARMAN LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "FALCONER CSD",
+   "lat": 42.217587,
+   "lng": -79.109273
+  },
+  {
+   "sed": "660407700000",
+   "name": "GREENBURGH PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "GREENBURGH CSD",
+   "lat": 41.042069,
+   "lng": -73.793875
+  },
+  {
+   "sed": "150203700011",
+   "name": "HAMMOND LIBRARY",
+   "county": "ESSEX",
+   "sdl": "CROWN POINT CSD",
+   "lat": 43.950773,
+   "lng": -73.426604
+  },
+  {
+   "sed": "200702700009",
+   "name": "RAQUETTE LAKE FREE LIBRARY",
+   "county": "HAMILTON",
+   "sdl": "RAQUETTE LAKE UFSD",
+   "lat": 43.813685,
+   "lng": -74.657574
+  },
+  {
+   "sed": "50701700031",
+   "name": "HAZARD LIBRARY ASSOCIATION",
+   "county": "CAYUGA",
+   "sdl": "SOUTHERN CAYUGA CSD",
+   "lat": 42.738504,
+   "lng": -76.618077
+  },
+  {
+   "sed": "210302700083",
+   "name": "NEWPORT FREE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "WEST CANADA VALLEY CSD",
+   "lat": 43.183001,
+   "lng": -75.012529
+  },
+  {
+   "sed": "150301700000",
+   "name": "ELIZABETHTOWN LIBRARY ASSOCIATION",
+   "county": "ESSEX",
+   "sdl": "BOQUET VALLEY CSD",
+   "lat": 44.214763,
+   "lng": -73.587651
+  },
+  {
+   "sed": "510501700000",
+   "name": "HEPBURN LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "COLTON-PIERREPONT CSD",
+   "lat": 44.553009,
+   "lng": -74.938987
+  },
+  {
+   "sed": "212001700003",
+   "name": "WEST WINFIELD FREE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "MOUNT MARKHAM CSD",
+   "lat": 42.884196,
+   "lng": -75.193592
+  },
+  {
+   "sed": "550101700006",
+   "name": "DUTTON S. PETERSON MEMORIAL LIBRARY",
+   "county": "SCHUYLER",
+   "sdl": "ODESSA-MONTOUR CSD",
+   "lat": 42.335953,
+   "lng": -76.789454
+  },
+  {
+   "sed": "151102700004",
+   "name": "W E M COOPER MEMORIAL PUBLIC LIBRARY",
+   "county": "ESSEX",
+   "sdl": "LAKE PLACID CSD",
+   "lat": 44.38899,
+   "lng": -73.816562
+  },
+  {
+   "sed": "212001700007",
+   "name": "BRIDGEWATER FREE LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "MOUNT MARKHAM CSD",
+   "lat": 42.883855,
+   "lng": -75.249587
+  },
+  {
+   "sed": "231101700004",
+   "name": "PORT LEYDEN COMMUNITY LIBRARY",
+   "county": "LEWIS",
+   "sdl": "SOUTH LEWIS CSD",
+   "lat": 43.582365,
+   "lng": -75.345265
+  },
+  {
+   "sed": "490101700015",
+   "name": "BERLIN FREE TOWN LIBRARY",
+   "county": "RENSSELAER",
+   "sdl": "BERLIN CSD",
+   "lat": 42.691514,
+   "lng": -73.372194
+  },
+  {
+   "sed": "150601700003",
+   "name": "KEENE VALLEY LIBRARY ASSOCIATION",
+   "county": "ESSEX",
+   "sdl": "KEENE CSD",
+   "lat": 44.190476,
+   "lng": -73.786267
+  },
+  {
+   "sed": "800000056218",
+   "name": "BEAVER FALLS LIBRARY",
+   "county": "LEWIS",
+   "sdl": "BEAVER RIVER CSD",
+   "lat": 43.886108,
+   "lng": -75.428608
+  },
+  {
+   "sed": "800000056245",
+   "name": "CROGHAN FREE LIBRARY",
+   "county": "LEWIS",
+   "sdl": "BEAVER RIVER CSD",
+   "lat": 43.894298,
+   "lng": -75.391877
+  },
+  {
+   "sed": "800000056274",
+   "name": "HILLVIEW FREE LIBRARY",
+   "county": "WARREN",
+   "sdl": "LAKE GEORGE CSD",
+   "lat": 43.481478,
+   "lng": -73.686805
+  },
+  {
+   "sed": "800000056246",
+   "name": "DEPAUVILLE FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "THOUSAND ISLANDS CSD",
+   "lat": 44.136321,
+   "lng": -76.072121
+  },
+  {
+   "sed": "800000056279",
+   "name": "JASPER FREE LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "JASPER-TROUPSBURG CSD",
+   "lat": 42.121591,
+   "lng": -77.503403
+  },
+  {
+   "sed": "800000056303",
+   "name": "MORRISTOWN PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "MORRISTOWN CSD",
+   "lat": 44.588937,
+   "lng": -75.650435
+  },
+  {
+   "sed": "800000056317",
+   "name": "ORLEANS PUBLIC LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "LA FARGEVILLE CSD",
+   "lat": 44.193448,
+   "lng": -75.966968
+  },
+  {
+   "sed": "800000056347",
+   "name": "THOUSAND ISLAND PARK LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "LA FARGEVILLE CSD",
+   "lat": 44.286988,
+   "lng": -76.026206
+  },
+  {
+   "sed": "800000056447",
+   "name": "WINDHAM PUBLIC LIBRARY",
+   "county": "GREENE",
+   "sdl": "WINDHAM-ASHLAND-JEWETT CSD",
+   "lat": 42.306907,
+   "lng": -74.252203
+  },
+  {
+   "sed": "580909700005",
+   "name": "THE HAMPTON LIBRARY OF BRIDGEHAMPTON",
+   "county": "SUFFOLK",
+   "sdl": "BRIDGEHAMPTON UFSD",
+   "lat": 40.937416,
+   "lng": -72.302162
+  },
+  {
+   "sed": "661100700436",
+   "name": "NEW ROCHELLE PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "NEW ROCHELLE CITY SD",
+   "lat": 40.909746,
+   "lng": -73.782487
+  },
+  {
+   "sed": "651402700003",
+   "name": "WILLIAMSON PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "WILLIAMSON CSD",
+   "lat": 43.231154,
+   "lng": -77.186445
+  },
+  {
+   "sed": "800000056508",
+   "name": "EAST ROCHESTER PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "EAST ROCHESTER UFSD",
+   "lat": 43.112673,
+   "lng": -77.485445
+  },
+  {
+   "sed": "800000056258",
+   "name": "FAIRPORT PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "FAIRPORT CSD",
+   "lat": 43.101094,
+   "lng": -77.442446
+  },
+  {
+   "sed": "260401700031",
+   "name": "GATES PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "GATES-CHILI CSD",
+   "lat": 43.15363,
+   "lng": -77.731072
+  },
+  {
+   "sed": "260401700542",
+   "name": "CHILI PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "GATES-CHILI CSD",
+   "lat": 43.101891,
+   "lng": -77.746287
+  },
+  {
+   "sed": "800000092420",
+   "name": "ARKPORT PUBLIC LIBRARY",
+   "county": "STEUBEN",
+   "sdl": "ARKPORT CSD",
+   "lat": 42.430191,
+   "lng": -77.697851
+  },
+  {
+   "sed": "800000056354",
+   "name": "VALATIE FREE LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "KINDERHOOK CSD",
+   "lat": 42.412498,
+   "lng": -73.682582
+  },
+  {
+   "sed": "800000056277",
+   "name": "HURLEY LIBRARY ",
+   "county": "ULSTER",
+   "sdl": "KINGSTON CITY SD",
+   "lat": 41.925345,
+   "lng": -74.063495
+  },
+  {
+   "sed": "421800700306",
+   "name": "FAIRMOUNT COMMUNITY LIBRARY",
+   "county": "ONONDAGA",
+   "sdl": "SYRACUSE CITY SD",
+   "lat": 43.044319,
+   "lng": -76.246931
+  },
+  {
+   "sed": "490501700007",
+   "name": "CHENEY LIBRARY ",
+   "county": "RENSSELAER",
+   "sdl": "HOOSICK FALLS CSD",
+   "lat": 42.90162,
+   "lng": -73.349023
+  },
+  {
+   "sed": "400400700011",
+   "name": "LOCKPORT PUBLIC LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "LOCKPORT CITY SD",
+   "lat": 43.171684,
+   "lng": -78.687754
+  },
+  {
+   "sed": "440601700019",
+   "name": "GOSHEN PUBLIC LIB & HISTORICAL SOC",
+   "county": "ORANGE",
+   "sdl": "GOSHEN CSD",
+   "lat": 41.409115,
+   "lng": -74.312687
+  },
+  {
+   "sed": "660501700005",
+   "name": "HARRISON PUBLIC LIBRARY",
+   "county": "WESTCHESTER",
+   "sdl": "HARRISON CSD",
+   "lat": 40.97087,
+   "lng": -73.712163
+  },
+  {
+   "sed": "800000051473",
+   "name": "RENSSELAERVILLE LIBRARY",
+   "county": "ALBANY",
+   "sdl": "GREENVILLE CSD",
+   "lat": 42.51595,
+   "lng": -74.1368
+  },
+  {
+   "sed": "800000056280",
+   "name": "JORDANVILLE PUBLIC LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "VAN HORNESVILLE-OWEN D. YOUNG CSD",
+   "lat": 42.915327,
+   "lng": -74.947243
+  },
+  {
+   "sed": "100501700007",
+   "name": "PHILMONT PUBLIC LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "TACONIC HILLS CSD",
+   "lat": 42.248719,
+   "lng": -73.650091
+  },
+  {
+   "sed": "800000056283",
+   "name": "KENNEDY FREE LIBRARY",
+   "county": "CHAUTAUQUA",
+   "sdl": "FALCONER CSD",
+   "lat": 42.158241,
+   "lng": -79.101921
+  },
+  {
+   "sed": "200401700065",
+   "name": "TOWN OF INDIAN LAKE PUBLIC LIBRARY",
+   "county": "HAMILTON",
+   "sdl": "INDIAN LAKE CSD",
+   "lat": 43.783504,
+   "lng": -74.271943
+  },
+  {
+   "sed": "261901700003",
+   "name": "WEBSTER PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "WEBSTER CSD",
+   "lat": 43.211411,
+   "lng": -77.460228
+  },
+  {
+   "sed": "142201700153",
+   "name": "TOWN OF NORTH COLLINS PUBLIC LIBRARY",
+   "county": "ERIE",
+   "sdl": "NORTH COLLINS CSD",
+   "lat": 42.59825,
+   "lng": -78.9366
+  },
+  {
+   "sed": "280231700035",
+   "name": "ISLAND PARK PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "ISLAND PARK UFSD",
+   "lat": 40.602206,
+   "lng": -73.656092
+  },
+  {
+   "sed": "411800700005",
+   "name": "WESTERN TOWN LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "ROME CITY SD",
+   "lat": 43.305191,
+   "lng": -75.383192
+  },
+  {
+   "sed": "611001700005",
+   "name": "ULYSSES PHILOMATHIC LIBRARY",
+   "county": "TOMPKINS",
+   "sdl": "TRUMANSBURG CSD",
+   "lat": 42.540739,
+   "lng": -76.658916
+  },
+  {
+   "sed": "500101700023",
+   "name": "WEST NYACK FREE LIBRARY",
+   "county": "ROCKLAND",
+   "sdl": "CLARKSTOWN CSD",
+   "lat": 41.098091,
+   "lng": -73.974092
+  },
+  {
+   "sed": "800000056240",
+   "name": "COLD SPRING HARBOR VILLAGE IMPROVEMENT SOCIETY LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "COLD SPRING HARBOR CSD",
+   "lat": 40.866203,
+   "lng": -73.460602
+  },
+  {
+   "sed": "580106700005",
+   "name": "AMITYVILLE PUBLIC LIBRARY",
+   "county": "SUFFOLK",
+   "sdl": "AMITYVILLE UFSD",
+   "lat": 40.679527,
+   "lng": -73.419077
+  },
+  {
+   "sed": "150901700017",
+   "name": "SHERMAN FREE LIBRARY",
+   "county": "ESSEX",
+   "sdl": "MORIAH CSD",
+   "lat": 44.047521,
+   "lng": -73.460108
+  },
+  {
+   "sed": "100902700003",
+   "name": "GERMANTOWN LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "GERMANTOWN CSD",
+   "lat": 42.137487,
+   "lng": -73.887138
+  },
+  {
+   "sed": "650701700003",
+   "name": "MARION PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "MARION CSD",
+   "lat": 43.143426,
+   "lng": -77.189071
+  },
+  {
+   "sed": "220909700004",
+   "name": "BELLEVILLE PHILOMATHEAN FREE LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "BELLEVILLE HENDERSON CSD",
+   "lat": 43.784,
+   "lng": -76.119268
+  },
+  {
+   "sed": "671002700004",
+   "name": "WYOMING FREE CIRCULATING LIBRARY",
+   "county": "WYOMING",
+   "sdl": "WYOMING CSD",
+   "lat": 42.822558,
+   "lng": -78.093586
+  },
+  {
+   "sed": "660402700000",
+   "name": "BERKSHIRE FREE LIBRARY",
+   "county": "TIOGA",
+   "sdl": "NEWARK VALLEY CSD",
+   "lat": 42.306589,
+   "lng": -76.186155
+  },
+  {
+   "sed": "621801700000",
+   "name": "GARDINER LIBRARY",
+   "county": "ULSTER",
+   "sdl": "NEW PALTZ CSD",
+   "lat": 41.678138,
+   "lng": -74.152677
+  },
+  {
+   "sed": "430501700005",
+   "name": "BLOOMFIELD PUBLIC LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "EAST BLOOMFIELD CSD",
+   "lat": 42.899595,
+   "lng": -77.431963
+  },
+  {
+   "sed": "280227700007",
+   "name": "WEST HEMPSTEAD PUBLIC LIBRARY",
+   "county": "NASSAU",
+   "sdl": "WEST HEMPSTEAD UFSD",
+   "lat": 40.695728,
+   "lng": -73.65423
+  },
+  {
+   "sed": "260803700168",
+   "name": "IRONDEQUOIT PUBLIC LIBRARY",
+   "county": "MONROE",
+   "sdl": "WEST IRONDEQUOIT CSD",
+   "lat": 43.211639,
+   "lng": -77.580913
+  },
+  {
+   "sed": "251601700003",
+   "name": "SULLIVAN FREE LIBRARY",
+   "county": "MADISON",
+   "sdl": "CHITTENANGO CSD",
+   "lat": 43.044115,
+   "lng": -75.86613
+  },
+  {
+   "sed": "211003700259",
+   "name": "DOLGEVILLE-MANHEIM PUBLIC LIBRARY",
+   "county": "HERKIMER",
+   "sdl": "DOLGEVILLE CSD",
+   "lat": 43.102917,
+   "lng": -74.769887
+  },
+  {
+   "sed": "800000056219",
+   "name": "BELDEN NOBLE MEMORIAL LIBRARY",
+   "county": "ESSEX",
+   "sdl": "WILLSBORO CSD",
+   "lat": 44.310787,
+   "lng": -73.352149
+  },
+  {
+   "sed": "800000056336",
+   "name": "SCHROON LAKE PUBLIC LIBRARY",
+   "county": "ESSEX",
+   "sdl": "SCHROON LAKE CSD",
+   "lat": 43.836977,
+   "lng": -73.759961
+  },
+  {
+   "sed": "800000084541",
+   "name": "GRINNELL PUBLIC LIBRARY DISTRICT",
+   "county": "DUTCHESS",
+   "sdl": "WAPPINGERS CSD",
+   "lat": 41.598403,
+   "lng": -73.918479
+  },
+  {
+   "sed": "800000084703",
+   "name": "REED MEMORIAL LIBRARY",
+   "county": "PUTNAM",
+   "sdl": "CARMEL CSD",
+   "lat": 41.421961,
+   "lng": -73.678116
+  },
+  {
+   "sed": "650801700001",
+   "name": "WALWORTH-SEELY PUBLIC LIBRARY",
+   "county": "WAYNE",
+   "sdl": "WAYNE CSD",
+   "lat": 43.134459,
+   "lng": -77.288948
+  },
+  {
+   "sed": "181302700099",
+   "name": "CORFU FREE LIBRARY",
+   "county": "GENESEE",
+   "sdl": "PEMBROKE CSD",
+   "lat": 42.959868,
+   "lng": -78.403417
+  },
+  {
+   "sed": "431301700035",
+   "name": "PHELPS LIBRARY",
+   "county": "ONTARIO",
+   "sdl": "PHELPS-CLIFTON SPRINGS CSD",
+   "lat": 42.960377,
+   "lng": -77.060429
+  },
+  {
+   "sed": "101300700007",
+   "name": "HUDSON AREA ASSOCIATION LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "HUDSON CITY SD",
+   "lat": 42.251361,
+   "lng": -73.785083
+  },
+  {
+   "sed": "220301700496",
+   "name": "BODMAN MEMORIAL LIBRARY",
+   "county": "JEFFERSON",
+   "sdl": "INDIAN RIVER CSD",
+   "lat": 44.157401,
+   "lng": -75.704399
+  },
+  {
+   "sed": "441301700001",
+   "name": "JOSEPHINE-LOUISE PUBLIC LIBRARY",
+   "county": "ORANGE",
+   "sdl": "VALLEY CSD (MONTGOMERY)",
+   "lat": 41.559811,
+   "lng": -74.189504
+  },
+  {
+   "sed": "621001700038",
+   "name": "MARLBORO FREE LIBRARY",
+   "county": "ULSTER",
+   "sdl": "MARLBORO CSD",
+   "lat": 41.602526,
+   "lng": -73.973069
+  },
+  {
+   "sed": "600101700065",
+   "name": "WAVERLY FREE LIBRARY",
+   "county": "TIOGA",
+   "sdl": "WAVERLY CSD",
+   "lat": 42.001672,
+   "lng": -76.541201
+  },
+  {
+   "sed": "190301700003",
+   "name": "CAIRO PUBLIC LIBRARY",
+   "county": "GREENE",
+   "sdl": "CAIRO-DURHAM CSD",
+   "lat": 42.301157,
+   "lng": -73.999686
+  },
+  {
+   "sed": "800000056039",
+   "name": "KINDERHOOK MEMORIAL LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "KINDERHOOK CSD",
+   "lat": 42.393976,
+   "lng": -73.697231
+  },
+  {
+   "sed": "800000059883",
+   "name": "ROELIFF JANSEN COMMUNITY LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "TACONIC HILLS CSD",
+   "lat": 42.167658,
+   "lng": -73.51791
+  },
+  {
+   "sed": "800000069095",
+   "name": "OSCEOLA PUBLIC LIBRARY",
+   "county": "LEWIS",
+   "sdl": "CAMDEN CSD",
+   "lat": 43.501055,
+   "lng": -75.722119
+  },
+  {
+   "sed": "401501700019",
+   "name": "WILSON COMMUNITY LIBRARY",
+   "county": "NIAGARA",
+   "sdl": "WILSON CSD",
+   "lat": 43.309366,
+   "lng": -78.827074
+  },
+  {
+   "sed": "412201700000",
+   "name": "HOLLAND PATENT FREE LIBRARY",
+   "county": "ONEIDA",
+   "sdl": "HOLLAND PATENT CSD",
+   "lat": 43.243191,
+   "lng": -75.253707
+  },
+  {
+   "sed": "22101700087",
+   "name": "WHITESVILLE PUBLIC LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "WHITESVILLE CSD",
+   "lat": 42.038013,
+   "lng": -77.767503
+  },
+  {
+   "sed": "81003700238",
+   "name": "NEW BERLIN LIBRARY",
+   "county": "CHENANGO",
+   "sdl": "UNADILLA VALLEY CSD",
+   "lat": 42.623794,
+   "lng": -75.33185
+  },
+  {
+   "sed": "22401700003",
+   "name": "SCIO FREE LIBRARY",
+   "county": "ALLEGANY",
+   "sdl": "SCIO CSD",
+   "lat": 42.173201,
+   "lng": -77.979566
+  },
+  {
+   "sed": "101001700004",
+   "name": "CHATHAM PUBLIC LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "CHATHAM CSD",
+   "lat": 42.361682,
+   "lng": -73.602123
+  },
+  {
+   "sed": "513102700003",
+   "name": "RUSSELL PUBLIC LIBRARY",
+   "county": "SAINT LAWRENCE",
+   "sdl": "EDWARDS-KNOX CSD",
+   "lat": 44.428936,
+   "lng": -75.150612
+  },
+  {
+   "sed": "101601700003",
+   "name": "NEW LEBANON LIBRARY",
+   "county": "COLUMBIA",
+   "sdl": "NEW LEBANON CSD",
+   "lat": 42.465682,
+   "lng": -73.394428
+  }
+ ]
+}
