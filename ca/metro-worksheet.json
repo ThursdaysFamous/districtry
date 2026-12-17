@@ -848,7 +848,7 @@
     ]
   },
   "sw": {
-    "cache_name": "district-explorer-shell-sf-v16",
+    "cache_name": "district-explorer-shell-sf-v17",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

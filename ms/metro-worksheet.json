@@ -748,7 +748,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-ms-shell-v10",
+    "cache_name": "districtry-ms-shell-v11",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

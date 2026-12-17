@@ -704,7 +704,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-mt-shell-v8",
+    "cache_name": "districtry-mt-shell-v9",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

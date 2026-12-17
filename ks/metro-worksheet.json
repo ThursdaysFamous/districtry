@@ -603,7 +603,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-ks-shell-v4",
+    "cache_name": "districtry-ks-shell-v5",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",
