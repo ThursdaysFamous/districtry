@@ -61,7 +61,10 @@ concurrency:
 jobs:
   tiles:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    # A week when the Census moves nearly every set changes every mirror
+    # record, so the card probe fetches every set again: on 2026-12-17 the
+    # weekly update's run stopped at the old 40 with the probe halfway through.
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
