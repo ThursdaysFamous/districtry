@@ -7704,8 +7704,7 @@
     },
     "name": "Village of Downers Grove",
     "office": {
-      "address": "850 Curtiss Street, Downers Grove IL 60515",
-      "phone": "630-434-5500"
+      "address": "850 Curtiss Street, Downers Grove IL 60515"
     },
     "sourceUrl": "https://dmmc-cog.org/wp-content/uploads/2026/05/Membership-Directory-25-26-5.12.2026.pdf",
     "url": "https://www.downers.us"
@@ -15482,7 +15481,6 @@
       },
       {
         "district": "Ward 2",
-        "email": "rlegner@leroy.org",
         "name": "Ron Legner",
         "role": "Alderman"
       },
