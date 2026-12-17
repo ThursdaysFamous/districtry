@@ -516,7 +516,7 @@ measured until the next run describes it.
 | instance | manifest entries | shipped `data/app` files | sources measured as blocking |
 |---|---|---|---|
 | il | 131 | 420 | 6 |
-| ny | 38 | 39 | 0 |
+| ny | 38 | 40 | 0 |
 | ca | 21 | 23 | 0 |
 | wi | 92 | 269 | 5 |
 | ia | 72 | 56 | 0 |
@@ -565,7 +565,7 @@ measured until the next run describes it.
 | ak | 20 | 18 | 0 |
 | vt | 21 | 16 | 0 |
 | wy | 31 | 19 | 0 |
-| **total** | **1651** | **1725** | **12** |
+| **total** | **1651** | **1726** | **12** |
 
 **378 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
