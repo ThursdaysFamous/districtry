@@ -809,7 +809,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-mo-shell-v30",
+    "cache_name": "districtry-mo-shell-v31",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",
