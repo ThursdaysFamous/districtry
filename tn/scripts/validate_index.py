@@ -107,7 +107,7 @@ GEOMETRY_FILES = {
     "district-search.json": (1072, 1072),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Tennessee Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Tennessee outline for the coverage wash (loadMetroOutline), dissolved from the 95-county fabric.
     "state-counties.json": (95, 95),  # The 95 counties — the instance's offline anchor layer and the ground the coverage tests use.
-    "congress-districts.json": (9, 9),  # The 9 U.S. House districts, TIGERweb layer 4 (CD119) — the map the sitting members were elected from, drawn until 3 January 2027.
+    "congress-districts.json": (9, 9),  # The 9 U.S. House districts, TIGERweb layer 0 (CD120), the map the November 2026 election used, drawn since 3 January 2027.
     "tn-senate-districts.json": (33, 33),  # The 33 Tennessee Senate districts.
     "tn-house-districts.json": (99, 99),  # The 99 Tennessee House districts.
     "tn-commission-districts.json": (859, 859),  # The 859 county commission districts in 95 counties, from the Comptroller of the Treasury's statewide layer (tn/scripts/build_tn_commission_districts.py).

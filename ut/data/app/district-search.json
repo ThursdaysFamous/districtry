@@ -46,10 +46,10 @@
   }
  },
  "features": [
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.58549,41.46014]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-114.04203,40.67739,-110.85183,42.0017]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.85476,38.19582]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-114.05289,36.99997,-109.8851,41.08925]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-109.99276,39.44104]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-111.91429,36.99766,-109.04157,41.00211]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-111.67146,39.67329]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-112.35447,39.03226,-110.85765,40.68706]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.05313,40.72022]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-112.26022,40.52517,-111.55319,40.92185]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.86224,41.49956]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-114.04203,40.76909,-111.04579,42.0017]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-110.20804,38.15255]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-114.05289,36.99766,-109.04157,41.37396]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-112.92773,39.69173]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-114.04998,38.50179,-111.24708,41.07689]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-113.24477,41.36114]},"properties":{"layer":"ut-senate","id":"1","name":"State Senate District 1","bbox":[-114.044,40.56334,-111.40155,42.00151]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-111.25034,41.79748]},"properties":{"layer":"ut-senate","id":"2","name":"State Senate District 2","bbox":[-112.16611,41.14103,-111.04579,42.0017]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-111.46658,41.06204]},"properties":{"layer":"ut-senate","id":"3","name":"State Senate District 3","bbox":[-112.01667,40.70847,-111.11239,41.43386]}},

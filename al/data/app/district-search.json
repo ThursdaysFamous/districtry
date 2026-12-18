@@ -46,13 +46,13 @@
   }
  },
  "features": [
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.91137,31.3061]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-88.41482,30.14442,-84.99943,31.77436]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.69025,32.05533]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-88.46443,30.56872,-84.88825,32.59593]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-87.97873,30.60511]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-88.43201,30.14442,-86.18688,31.52713]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-85.80556,31.83032]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-86.90894,30.99286,-84.88825,32.65833]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-85.8733,33.64888]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-86.5778,32.40984,-85.00102,34.52627]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-87.56247,33.86577]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-88.2745,33.00963,-85.51361,35.00803]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-87.07666,34.65428]},"properties":{"layer":"us-house","id":"5","name":"Congressional District 5","bbox":[-87.53102,34.2991,-85.58315,35.00267]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-86.55492,32.7854]},"properties":{"layer":"us-house","id":"6","name":"Congressional District 6","bbox":[-87.42199,32.30757,-85.85263,33.84324]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-87.79461,32.3895]},"properties":{"layer":"us-house","id":"7","name":"Congressional District 7","bbox":[-88.47323,31.50291,-86.39636,33.71115]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-86.60237,32.82678]},"properties":{"layer":"us-house","id":"6","name":"Congressional District 6","bbox":[-87.42199,32.30757,-85.87986,33.84324]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-87.67573,32.07697]},"properties":{"layer":"us-house","id":"7","name":"Congressional District 7","bbox":[-88.47323,31.11406,-86.66208,33.71115]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-87.79162,34.87403]},"properties":{"layer":"al-senate","id":"1","name":"State Senate District 1","bbox":[-88.20296,34.69726,-86.78358,35.00803]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-86.74979,34.78685]},"properties":{"layer":"al-senate","id":"2","name":"State Senate District 2","bbox":[-86.84609,34.66261,-86.60617,34.89803]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-86.90939,34.50761]},"properties":{"layer":"al-senate","id":"3","name":"State Senate District 3","bbox":[-87.1102,34.30469,-86.54975,34.74701]}},

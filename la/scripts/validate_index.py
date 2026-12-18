@@ -106,7 +106,7 @@ GEOMETRY_FILES = {
     "district-search.json": (245, 245),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Louisiana Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Louisiana outline for the coverage wash (loadMetroOutline), dissolved from the 64-parish fabric.
     "state-counties.json": (64, 64),  # The 64 parishes — the instance's offline anchor layer and the ground the coverage tests use.
-    "congress-districts.json": (6, 6),  # The 6 U.S. House districts, TIGERweb layer 4 (CD119), until 3 January 2027.
+    "congress-districts.json": (6, 6),  # The 6 U.S. House districts, TIGERweb layer 0 (CD120), the map the November 2026 election used, drawn since 3 January 2027.
     "la-senate-districts.json": (39, 39),  # The 39 Louisiana Senate districts.
     "la-house-districts.json": (105, 105),  # The 105 Louisiana House districts.
     "la-supreme-court-districts.json": (7, 7),  # The 7 Supreme Court districts Act 7 of 2024 enacted, from the Legislature's own shapefile (la/scripts/build_la_court_districts.py), each carrying its whole parishes and the parishes it shares.
