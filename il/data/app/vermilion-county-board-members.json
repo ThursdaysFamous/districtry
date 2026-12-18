@@ -38,7 +38,7 @@
         "email": "smiller@vercounty.org",
         "name": "Steve Miller",
         "party": "Republican",
-        "role": "Chairman",
+        "role": "Vice Chairman",
         "since": "2021"
       },
       {
@@ -63,10 +63,10 @@
         "since": "2024"
       },
       {
-        "email": "bhoag@vercounty.org",
-        "name": "Britny Hoag",
+        "email": "thill@vercounty.org",
+        "name": "Tonya Hill",
         "party": "Republican",
-        "since": "2022"
+        "since": "2026"
       },
       {
         "email": "tprunkard@vercounty.org",
@@ -84,17 +84,14 @@
   "4": {
     "members": [
       {
-        "email": "tmcfadden@vercounty.org",
-        "name": "Timothy McFadden",
-        "party": "Republican",
-        "role": "Vice Chairman",
-        "since": "2022"
-      },
-      {
         "email": "vmcfadden@vercounty.org",
         "name": "Vic McFadden",
         "party": "Republican",
         "since": "2025"
+      },
+      {
+        "name": "Vacant",
+        "party": "Republican"
       },
       {
         "email": "gwright@vercounty.org",
@@ -193,10 +190,10 @@
   "8": {
     "members": [
       {
-        "email": "rboyd@vercounty.org",
-        "name": "Robert Boyd",
+        "email": "dbrooks@vercounty.org",
+        "name": "Deonta Brooks",
         "party": "Democrat",
-        "since": "2008"
+        "since": "2026"
       },
       {
         "email": "pbutler@vercounty.org",
@@ -221,16 +218,17 @@
   "9": {
     "members": [
       {
+        "email": "dbrenneman@vercounty.org",
+        "name": "Diana Brenneman",
+        "party": "Democrat",
+        "since": "2026"
+      },
+      {
         "email": "jmcmahon@vercounty.org",
         "name": "James McMahon",
         "party": "Republican",
+        "role": "Chairman",
         "since": "2023"
-      },
-      {
-        "email": "nancy.okane@vercounty.org",
-        "name": "Nancy O’Kane",
-        "party": "Democrat",
-        "since": "2016"
       },
       {
         "email": "beckystark@vercounty.org",
