@@ -4,7 +4,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://andersoncountytn.gov/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 16,
   "domains": [
    "andersoncountytn.gov"
@@ -235,7 +235,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://bentoncountytn.gov/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "bentoncountytn.gov"
@@ -332,7 +332,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://blounttn.gov/835/Commissioners",
-  "readAt": "2026-10-26",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "blounttn.gov"
@@ -370,7 +370,8 @@
     },
     {
      "email": "nporter@blounttn.gov",
-     "name": "Neal Porter"
+     "name": "Neal Porter",
+     "phone": "865-755-4433"
     }
    ],
    "4": [
@@ -385,7 +386,8 @@
      "phone": "865-250-5423"
     },
     {
-     "vacant": true
+     "email": "gshelley@blounttn.gov",
+     "name": "Graham Shelley"
     }
    ],
    "5": [
@@ -434,7 +436,7 @@
      "email": "jjopling@blounttn.gov",
      "name": "Jeff Jopling",
      "phone": "865-719-9480",
-     "role": "Vice Chairman"
+     "role": "Chair Pro Tempore"
     }
    ],
    "9": [
@@ -444,7 +446,8 @@
     },
     {
      "email": "cblankenship@blounttn.gov",
-     "name": "Chip Blankenship"
+     "name": "Chip Blankenship",
+     "phone": "865-740-2392"
     }
    ],
    "10": [
@@ -459,15 +462,14 @@
      "phone": "865-221-7603"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47011": {
   "county": "Bradley County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://bradleycountytn.gov/county-government/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "bradleycountytn.gov"
@@ -558,7 +560,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://cannoncountytn.gov/county-commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "cannoncountytn.gov"
@@ -618,7 +620,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://cartercountytn.gov/government/commissioners.php",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "cartercountytn.gov"
@@ -752,7 +754,7 @@
     {
      "email": "kelly.collins@cartercountytn.gov",
      "name": "Kelly Collins",
-     "phone": "(423) 542-5776"
+     "phone": "(423) 297-3833"
     },
     {
      "email": "thomas.proffitt@cartercountytn.gov",
@@ -767,7 +769,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://cheathamcountytn.gov/commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 12,
   "domains": [
    "cheathamcountytn.gov"
@@ -858,7 +860,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://chestercountytn.org/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 12,
   "domains": [
    "chestercountytn.org"
@@ -943,7 +945,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://claibornecountytn.gov/countyoffices/county-commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "claibornecountytn.gov"
@@ -1156,7 +1158,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.cockecountytn.gov/county-legislative-body",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "cockecountytn.gov"
@@ -1265,7 +1267,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.coffeecountytn.gov/213/County-Commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "coffeecountytn.gov"
@@ -1559,14 +1561,15 @@
      "seat": "Position 2"
     }
    ]
-  }
+  },
+  "notRead": true
  },
  "47037": {
   "county": "Davidson County",
   "seatTitle": "Council Member",
   "bodyName": "Metro Council",
   "sourceUrl": "https://www.nashville.gov/departments/council/districts",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 40,
   "domains": [
    "nashville.gov"
@@ -1891,7 +1894,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.dekalbtennessee.com/county-commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "dekalbtennessee.com"
@@ -1988,7 +1991,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.dicksoncountytn.gov/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 12,
   "domains": [
    "dicksoncountytn.gov"
@@ -2083,7 +2086,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.dyercounty.com/elected-officials",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 20,
   "domains": [
    "dyercounty.com"
@@ -2188,7 +2191,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://fayettetn.us/county-boards-councils/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 19,
   "domains": [
    "fayettetn.us"
@@ -2324,7 +2327,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://fentresscountytn.gov/county-commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "fentresscountytn.gov"
@@ -2377,7 +2380,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://franklincotn.us/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 16,
   "domains": [
    "franklincotn.us",
@@ -2506,7 +2509,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://gilescountytn.gov/commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "gilescountytn.gov"
@@ -2636,7 +2639,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://hamblencountytn.gov/county-commission/",
-  "readAt": "2026-10-26",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "hamblencountytn.gov",
@@ -2742,15 +2745,14 @@
      "phone": "423-736-0580"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47065": {
   "county": "Hamilton County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.hamiltontn.gov/CountyCommission_Committees.aspx",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 11,
   "domains": [
    "hamiltontn.gov"
@@ -2926,14 +2928,15 @@
      "name": "Joseph D. Jenkins"
     }
    ]
-  }
+  },
+  "notRead": true
  },
  "47071": {
   "county": "Hardin County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.hardincogov.com/directory/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 20,
   "domains": [
    "hardincogov.com"
@@ -3049,7 +3052,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.hawkinscountytn.gov/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "hawkinscountytn.gov"
@@ -3131,7 +3134,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://henrycountytn.gov/government?tab=commissioners",
-  "readAt": "2026-10-28",
+  "readAt": "2026-12-18",
   "seats": 15,
   "domains": [
    "henrycountytn.gov",
@@ -3140,7 +3143,7 @@
   "districts": {
    "1": [
     {
-     "email": "James.Eichel@claytonhomes.com",
+     "email": "jeichel@gmail.com",
      "name": "James Eichel",
      "phone": "731-227-9592"
     },
@@ -3170,7 +3173,7 @@
      "phone": "731-336-0004"
     },
     {
-     "vacant": true
+     "unnamed": true
     }
    ],
    "3": [
@@ -3220,23 +3223,24 @@
      "phone": "731-644-2435"
     },
     {
+     "email": "randallper@gmail.com",
      "name": "Randall Perry",
      "phone": "731-707-5267"
     },
     {
+     "email": "joerice382@yahoo.com",
      "name": "Joe Rice",
      "phone": "731-363-5200"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47081": {
   "county": "Hickman County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://hickmancountytn.gov/government/commissioners",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "hickmancountytn.gov"
@@ -3333,7 +3337,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://jeffersoncountytn.gov/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "jeffersoncountytn.gov"
@@ -3410,7 +3414,7 @@
      "name": "Jason Bales"
     },
     {
-     "email": "JCcomm15@jeffersoncountytn.gov",
+     "email": "JCcomm22@jeffersoncountytn.gov",
      "name": "Aaron Loy",
      "role": "Parliamentarian"
     }
@@ -3557,7 +3561,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://lawrencecountytn.gov/government/commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "lawrencecountytn.gov"
@@ -3696,7 +3700,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://lincolncountytn.gov/county_directory/chairman_commission.php",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "lincolncountytn.gov"
@@ -3845,7 +3849,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://loudoncounty-tn.gov/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "loudoncounty-tn.gov"
@@ -3902,7 +3906,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.mcminncountytn.gov/county_commission_main.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "mcminncountytn.gov"
@@ -3972,7 +3976,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://maconcountytn.gov/government/county_commission/index.php",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 20,
   "domains": [
    "maconcountytn.gov"
@@ -4085,7 +4089,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.madisoncountytn.gov/154/County-Commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 25,
   "domains": [
    "madisoncountytn.gov"
@@ -4245,7 +4249,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://marioncountytn.net/leadership",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 15,
   "domains": [
    "marioncountytn.net"
@@ -4356,7 +4360,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.marshallcountytn.gov/county-commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "marshallcountytn.gov"
@@ -4636,14 +4640,15 @@
      "profileUrl": "https://www.maurycounty-tn.gov/190/Chad-Brothers"
     }
    ]
-  }
+  },
+  "notRead": true
  },
  "47123": {
   "county": "Monroe County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://monroetn.gov/board-of-county-commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "monroetn.gov"
@@ -4704,7 +4709,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://montgomerytn.gov/commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "montgomerytn.gov",
@@ -4881,7 +4886,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://morgancountytn.gov/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "morgancountytn.gov"
@@ -4897,6 +4902,7 @@
      "phone": "(865) 748-7244"
     },
     {
+     "email": "bearjacksonta@aol.com",
      "name": "Terry Jackson",
      "phone": "(865) 591-4021"
     }
@@ -4978,7 +4984,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.obioncountytn.gov/county_commission.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "obioncountytn.gov"
@@ -5116,7 +5122,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://polkcountytn.gov/county-commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 10,
   "domains": [
    "polkcountytn.gov"
@@ -5187,7 +5193,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://putnamcountytn.gov/county-commission",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "putnamcountytn.gov"
@@ -5320,7 +5326,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://roanecountytn.gov/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 15,
   "domains": [
    "roanecountytn.gov"
@@ -5408,7 +5414,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://maps.rutherfordcountytn.gov/server/rest/services/Election/Election_Commission/MapServer/5",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 21,
   "domains": [
    "rutherfordcountytn.gov"
@@ -5526,7 +5532,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://scottcounty.com/government/board-of-county-commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "scottcounty.com"
@@ -5604,7 +5610,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://seviercountytn.gov/government/county_officials/county_commissioners/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 25,
   "domains": [
    "seviercountytn.gov"
@@ -5764,7 +5770,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.stewartcogov.com/commissioners/commissioners.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 14,
   "domains": [
    "stewartcogov.com"
@@ -5850,7 +5856,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.scelect.org/electedofficials.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "sullivancountytn.gov",
@@ -5958,7 +5964,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://sumnercountytn.gov/government/county-commission/",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "sumnercountytn.gov"
@@ -5968,7 +5974,7 @@
     {
      "email": "jody.garrison@sumnercountytn.gov",
      "name": "Jody Garrison",
-     "phone": "615-644-4272",
+     "phone": "615-633-7858",
      "profileUrl": "https://sumnercountytn.gov/jody-garrison/"
     }
    ],
@@ -6162,7 +6168,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://tiptonco.com/government/legislative_body/index.php",
-  "readAt": "2026-10-26",
+  "readAt": "2026-12-18",
   "seats": 18,
   "domains": [
    "tiptonco.com"
@@ -6265,15 +6271,14 @@
      "phone": "901-299-9711"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47169": {
   "county": "Trousdale County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://trousdalecountytn.gov/government/local_government/county_commission.php",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 20,
   "domains": [
    "trousdalecountytn.gov"
@@ -6385,7 +6390,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.unicoicountytn.gov/boards_commissions.html",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 9,
   "domains": [
    "unicoicountytn.gov"
@@ -6450,7 +6455,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://unioncountytn.gov/county-commission/",
-  "readAt": "2026-10-26",
+  "readAt": "2026-12-18",
   "seats": 16,
   "domains": [
    "unioncountytn.gov"
@@ -6543,15 +6548,14 @@
      "phone": "(865) 216-4575"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47177": {
   "county": "Warren County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.warrencountytn.gov/government/county_commission/commissioners.php",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "warrencountytn.gov"
@@ -6706,7 +6710,7 @@
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.washingtoncountytn.org/208/County-Commission",
-  "readAt": "2026-10-26",
+  "readAt": "2026-12-18",
   "seats": 15,
   "domains": [
    "washingtoncountytn.org"
@@ -6833,15 +6837,14 @@
      "profileUrl": "https://www.washingtoncountytn.org/223/Mike-Masters"
     }
    ]
-  },
-  "notRead": true
+  }
  },
  "47187": {
   "county": "Williamson County",
   "seatTitle": "Commissioner",
   "bodyName": "County Commission",
   "sourceUrl": "https://www.williamsoncounty-tn.gov/m/directory/department?did=3",
-  "readAt": "2026-12-03",
+  "readAt": "2026-12-18",
   "seats": 24,
   "domains": [
    "williamsoncounty-tn.gov"
@@ -7214,6 +7217,7 @@
      "profileUrl": "https://www.wilsoncountytn.gov/Directory.aspx?EID=83"
     }
    ]
-  }
+  },
+  "notRead": true
  }
 }
