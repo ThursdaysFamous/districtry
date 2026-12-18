@@ -23,13 +23,13 @@ with none is a different election (a primary or a general), which these pages
 are not about.
 
 THE LIST PRINTS EACH CANDIDATE'S HOME ADDRESS, AND NOTHING HERE KEEPS IT. A
-candidate's row carries the name on the left and the Board's status in a
-column at the right ("Candidate", "Challenged"); the address is the next line
-down, in the name column, with nothing in the status column. A row is taken
-only where the status column has text, and only its name-column words are
-read, so the address line is never read into anything this writes. No address
-is printed in a log or an error message either: a line this cannot place is
-reported by its page and position.
+candidate's row carries the name on the left and the Board's status in a column
+at the right ("Candidate", "Challenged", "Removed", "Withdrawn"); the address
+is the next line down, in the name column, with nothing in the status column. A
+row is taken only where the status column has text, and only its name-column
+words are read, so the address line is never read into anything this writes. No
+address is printed in a log or an error message either: a line this cannot
+place is reported by its page and position.
 
 WHAT IS EMITTED: the election date from the list's title, the "Status as of"
 time, both URLs, and per office, in the list's order, its name, its "Vote for"
@@ -68,7 +68,9 @@ BLOB_PREFIX = "https://cboeprod.blob.core.usgovcloudapi.net/"
 LIST_NAME_RE = re.compile(r"Candidate(?:%20| )List_\d{8}", re.I)
 
 TITLE_RE = re.compile(r"Candidate Filings in Ballot Order,\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})")
-AS_OF_RE = re.compile(r"Status as of\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})\s*([AP]M)")
+# The 2026-12-10 list prints "Status as of 12/10/2026 10:41:36 A": the Board's
+# report cuts the M off, so it is optional; "A" and "P" can only mean a.m. and p.m.
+AS_OF_RE = re.compile(r"Status as of\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})\s*([AP])M?\b")
 MONTHS = {m: i for i, m in enumerate(
     "January February March April May June July August September October "
     "November December".split(), 1)}
@@ -152,7 +154,7 @@ def parse(pdf_bytes, url):
                 if as_of is None:
                     m = AS_OF_RE.search(whole)
                     if m:
-                        hour = int(m.group(4)) % 12 + (12 if m.group(7) == "PM" else 0)
+                        hour = int(m.group(4)) % 12 + (12 if m.group(7) == "P" else 0)
                         as_of = "%s-%02d-%02dT%02d:%s:%s" % (
                             m.group(3), int(m.group(1)), int(m.group(2)), hour,
                             m.group(5), m.group(6))

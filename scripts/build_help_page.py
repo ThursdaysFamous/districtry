@@ -14,9 +14,9 @@ reader, because a layer the app switched on would be counted as one a reader
 chose, so the page tells a reader to tick one and switches nothing on.
 
 ONE PAGE FOR EVERY STATE, at the root, because the map works the same way in
-all of them. Where an app differs (the Bulk Address Checker and the search by
-district name are Illinois's), the page says which app has it, and CHECK 2 below holds those
-sentences to the tree.
+all of them. Where an app differs (the Bulk Address Checker is Illinois's; the
+search by district name was until 2026-12-03, when every app gained it), the page
+says which app has it, and CHECK 2 below holds those sentences to the tree.
 
 NO PICTURES, DELIBERATELY. A screenshot of a card carries an officeholder's
 name, which goes out of date at the next election, and a picture of the map
@@ -96,7 +96,6 @@ LABELS = {
 # it, and the apps the page names.
 ONLY_IN = {
     "the Bulk Address Checker": ('id="batch-btn"', ["il"]),
-    "search by district name": ("DISTRICT_SEARCH_URL = \"", ["il"]),
 }
 
 
@@ -209,11 +208,24 @@ def body():
         <span class="ui">List them</span> to see them listed.</li>
       <li><strong>A link from Google Maps or Apple Maps</strong> can be pasted into the search
         box, and the map finds the place it points to.</li>
-      <li>In Illinois you can also search by district name, such as "33rd ward" or
-        "State Senate District 7".</li>
+      <li><strong>A district's name works too</strong>, such as "Congressional District 3" or
+        "State Senate District 7". Add a state's name to find its districts from any state's map,
+        such as "Texas Senate District 5" or "TX-5". In many states a city council district can be
+        found by its city and number, such as "Austin District 2", and in about twenty a county board
+        district by its county, such as "Dale County District 4". In Illinois, wards, police
+        districts, county board districts and school districts can be found by name too, such as
+        "33rd ward".</li>
+      <li><strong>The name of someone elected from a district</strong> works as well, such as
+        "Delia Ramirez", "Ramirez" or "Delia", and the map goes to their district. A first name lists
+        the people in the state whose map you are on before those in other states.</li>
+      <li><strong>The name of someone elected statewide</strong>, such as a governor or a U.S.
+        senator, shows the whole state and opens the list of everyone the state elects.</li>
+      <li>Press <span class="ui">Add to map</span> beside a district, or beside a person's name
+        to draw the district they were elected from, without picking a spot. Add up to 10 to see who represents each one and how much they
+        overlap, and share a link that names the districts, not an address.</li>
     </ul>
-    <p>If the place is in another state districtry covers, that state's map opens with the
-      place selected.</p>
+    <p>If the place or the person is in another state districtry covers, that state's map opens
+      and shows it there.</p>
   </section>
 
   <section id="choose">
@@ -246,6 +258,18 @@ def body():
       Press <span class="ui">Stats</span> on that card to list them, with how much of each lies
       inside, by people and by area.
       <span class="ui">Print or share</span> prints the list or saves it as a PDF.</p>
+    <p>To compare districts you already know by name, such as a ward and a police district,
+      you do not need an address:</p>
+    <ol>
+      <li>Type the first district's name in the search box, such as "Ward 33", or the name of
+        the person who represents it.</li>
+      <li>Press <span class="ui">Add to map</span> beside it. The map draws it, and its card
+        appears under "Your districts".</li>
+      <li>Add the next one the same way, up to 10. Under the cards, "How they overlap" says how
+        many people live in each pair and how much of each one's area the other covers.</li>
+      <li>Press <span class="ui">Copy link</span> to share the map with those districts on it.
+        The link names the districts, not an address.</li>
+    </ol>
   </section>
 
   <section id="share">

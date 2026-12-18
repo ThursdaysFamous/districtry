@@ -1,0 +1,204 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://www.apachecountyaz.gov/": {
+   "bytes": 343,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/apache-2026-11-28.txt",
+   "final": "https://www.apachecountyaz.gov/",
+   "names": [
+    "Alton Joe Shepherd",
+    "Joe Shirley Jr.",
+    "Nelson Davis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "763ad8e959708434d8f3d8df79b6e79dc140365f1e970edcd12c8098eeae0466"
+  },
+  "https://www.cochise.az.gov/514/Board-of-Supervisors": {
+   "bytes": 113010,
+   "client": "token",
+   "final": "https://www.cochise.az.gov/514/Board-of-Supervisors",
+   "names": [
+    "Frank Antenori",
+    "Kathleen Gomez",
+    "Tom Crosby"
+   ],
+   "read": "2026-12-06",
+   "sha256": "eb5a1efbad67f6781d94653f545cd8950546bc5a6848af52eef0f073bdc09660"
+  },
+  "https://www.coconino.az.gov/104/Board-of-Supervisors": {
+   "bytes": 574,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/coconino-2026-11-28.txt",
+   "final": "https://www.coconino.az.gov/104/Board-of-Supervisors",
+   "names": [
+    "Jeronimo Vasquez",
+    "Judy Begay",
+    "Lena Fowler",
+    "Patrice Horstman",
+    "Tammy Ontiveros"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7b8c7062b1639248224851095238dfe51514f72cde84477ad5ea0dca2060c0fc"
+  },
+  "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php": {
+   "bytes": 61851,
+   "client": "token",
+   "final": "https://www.gilacountyaz.gov/government/board_of_supervisors/index.php",
+   "names": [
+    "Steve Christensen",
+    "Tim R. Humphrey",
+    "Woody Cline"
+   ],
+   "read": "2026-12-06",
+   "sha256": "3057d65a094d0be89189fe4311dd73ed627212e4cf4e122ecd9aca99d6034ee2"
+  },
+  "https://www.graham.az.gov/191/Board-of-Supervisors": {
+   "bytes": 395,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/graham-2026-11-28.txt",
+   "final": "https://www.graham.az.gov/191/Board-of-Supervisors",
+   "names": [
+    "Clay Mack",
+    "John Howard",
+    "Paul David"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fb2a2cf3cddc0fcc67fd9b1840a6c6632fb82e3a22e720f625ec4df469c96932"
+  },
+  "https://www.greenlee.az.gov/board-of-supervisors/": {
+   "bytes": 161521,
+   "client": "token",
+   "final": "https://greenlee.az.gov/board-of-supervisors/",
+   "names": [
+    "David Gomez",
+    "Ron S. Campbell",
+    "William Wearne"
+   ],
+   "read": "2026-12-06",
+   "sha256": "5bb7cec533ca703a1211f90b77c9372c56e6d2a1be803d08d4a6cb66f4811046"
+  },
+  "https://www.lapazcountyaz.org/": {
+   "bytes": 114,
+   "client": "token",
+   "final": "https://www.lapazcountyaz.org/",
+   "names": [],
+   "read": "2026-12-06",
+   "sha256": "6dc9c7fc93bb488bb0520a6c780a8d3c0fb5486a4711aca49b4c53fac7393023"
+  },
+  "https://www.maricopa.gov/224/Board-of-Supervisors": {
+   "bytes": 208261,
+   "client": "token",
+   "final": "https://www.maricopa.gov/224/Board-of-Supervisors",
+   "names": [
+    "Debbie Lesko",
+    "Kate Brophy McGee",
+    "Mark Stewart",
+    "Steve Gallardo",
+    "Thomas Galvin"
+   ],
+   "read": "2026-12-06",
+   "sha256": "f4e2c693fa5b7c7f97d15298f8be468eabcce6a974c1b30a25da79bf310b9f94"
+  },
+  "https://www.mohave.gov/departments/board-of-supervisors/": {
+   "bytes": 238659,
+   "client": "token",
+   "final": "https://www.mohave.gov/departments/board-of-supervisors/",
+   "names": [
+    "Don Martin",
+    "Rich Lettman",
+    "Ron Gould",
+    "Sonny Borrelli",
+    "Travis Lingenfelter"
+   ],
+   "read": "2026-12-06",
+   "sha256": "56924f4fa2975c7ef124247c51027257de25cca5fb4510893ee533d91f63fc25"
+  },
+  "https://www.navajocountyaz.gov/493/Leadership": {
+   "bytes": 480,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/navajo-2026-11-28.txt",
+   "final": "https://www.navajocountyaz.gov/493/Leadership",
+   "names": [
+    "Alberto L. Peshlakai",
+    "Daryl Seymore",
+    "Dawnafe Whitesinger",
+    "Fern Benally",
+    "Jason E. Whiting"
+   ],
+   "read": "2026-11-28",
+   "sha256": "df2c8f5e2116670e3471c1d2df734f1936dc026c7473a02c7e3060b1b7ee61a7"
+  },
+  "https://www.pima.gov/": {
+   "bytes": 2035850,
+   "client": "token",
+   "final": "https://www.pima.gov/",
+   "names": [
+    "Andrés Cano",
+    "Jennifer Allen",
+    "Matt Heinz",
+    "Rex Scott",
+    "Steve Christy"
+   ],
+   "read": "2026-12-06",
+   "sha256": "238cdb638a0b5540fbea297ca5f8767dd338471fbcea9068c0c359deb0974daf"
+  },
+  "https://www.pinal.gov/374/Board-of-Supervisors": {
+   "bytes": 529,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/pinal-2026-11-28.txt",
+   "final": "https://www.pinal.gov/374/Board-of-Supervisors",
+   "names": [
+    "Jeff Serdy",
+    "Jeffrey McClure",
+    "Mike Goodman",
+    "Rich Vitiello",
+    "Stephen Q. Miller"
+   ],
+   "read": "2026-11-28",
+   "sha256": "112598a17af471eb0c095527d601b5f50c2aac97a64197b1878db52b40ac5737"
+  },
+  "https://www.santacruzcountyaz.gov/": {
+   "bytes": 362,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/santa-cruz-2026-11-28.txt",
+   "final": "https://www.santacruzcountyaz.gov/",
+   "names": [
+    "John Fanning",
+    "Luis Carlos Davis",
+    "Rudy Molera"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e838a412c51c39565247cc8407f3254bb177142c5295b50d983803def73704c1"
+  },
+  "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings": {
+   "bytes": 114334,
+   "client": "token",
+   "final": "https://www.yavapaiaz.gov/County-Government/Board-of-Supervisors-Meetings",
+   "names": [
+    "Brooks Compton",
+    "Chris Kuknyo",
+    "Dee Jenkins",
+    "Mary Mallory",
+    "Nikki Check"
+   ],
+   "read": "2026-12-06",
+   "sha256": "1eddc08d4b935a1650ecaab66ff87a0cdf074742e1a62802fafdf476376677c7"
+  },
+  "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members": {
+   "bytes": 1097,
+   "client": "hand",
+   "excerpt": "az/data/source/supervisors/yuma-2026-11-28.txt",
+   "final": "https://www.yumacountyaz.gov/government/board-of-supervisors/board-members",
+   "names": [
+    "Darren Simmons",
+    "Jonathan W. Lines",
+    "Lynne Pancrazi",
+    "Marco A. \"Tony\" Reyes",
+    "Martin Porchas"
+   ],
+   "read": "2026-11-28",
+   "sha256": "89c74ce1cb7f440f6d5fc0a630195147a62eb9052f042bd51db316d24df4439a"
+  }
+ }
+}

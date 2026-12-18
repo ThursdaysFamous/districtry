@@ -1,0 +1,1084 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/": {
+   "bytes": 375854,
+   "client": "token",
+   "emails": [
+    "epinter@adamscountyco.gov",
+    "jduranmullica@adamscountyco.gov",
+    "khenson@adamscountyco.gov",
+    "lbaca@adamscountyco.gov",
+    "sodorisio@adamscountyco.gov"
+   ],
+   "final": "https://adamscountyco.gov/our-county/elected-officials/board-of-county-commissioners/",
+   "names": [
+    "Emma Pinter",
+    "Julie Duran Mullica",
+    "Kathy Henson",
+    "Lynn Baca",
+    "Steve O'Dorisio"
+   ],
+   "phones": [
+    "7205236865",
+    "7205236866",
+    "7205236867"
+   ],
+   "read": "2026-12-01",
+   "sha256": "0ca5a603d49f4d2455731698b399366031cadf1431708bec212d376368439367"
+  },
+  "https://alamosacounty.org/195/Board-of-County-Commissioners": {
+   "bytes": 102011,
+   "client": "token",
+   "emails": [
+    "avanry@alamosacounty.org",
+    "llaske@alamosacounty.org",
+    "vheersink@alamosacounty.org"
+   ],
+   "final": "https://alamosacounty.org/195/Board-of-County-Commissioners",
+   "names": [
+    "Arlan Van Ry",
+    "Lori Laske",
+    "Vern Heersink"
+   ],
+   "phones": [
+    "7195875172",
+    "7195875173",
+    "7195875174"
+   ],
+   "read": "2026-12-01",
+   "sha256": "4a2907fd3d7cd99722c8668691f4db8e54fba30adcc75dfa1d61456e300770ce"
+  },
+  "https://bentcounty.colorado.gov/government/commissioners": {
+   "bytes": 418,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/bent-county-2026-12-01.txt",
+   "final": "https://bentcounty.colorado.gov/government/commissioners",
+   "names": [
+    "Alan Stump",
+    "Jennifer Scofield",
+    "Phil Hemphill"
+   ],
+   "read": "2026-12-01",
+   "sha256": "838d404ac106670712dffe6910a11ae26b6c7a57300d4c1deff360b50c32c026"
+  },
+  "https://bouldercounty.gov/government/elected-officials/": {
+   "bytes": 161687,
+   "client": "token",
+   "final": "https://bouldercounty.gov/government/elected-officials/",
+   "names": [
+    "Ashley Stolzmann",
+    "Claire Levy",
+    "Marta Loachamin"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f12c64573119fed85560529a9e70e0e79c3126e8c9f3208120d9497570049a56"
+  },
+  "https://chaffeecounty.org/government/county_commissioners.php": {
+   "bytes": 598,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/chaffee-county-2026-12-01.txt",
+   "final": "https://chaffeecounty.org/government/county_commissioners.php",
+   "names": [
+    "David Armstrong",
+    "Gina Lucrezi",
+    "P. T. Wood"
+   ],
+   "read": "2026-12-01",
+   "sha256": "728c135fb4f037603edb1c34b49e04a2480ba7db76ec292206370b4e3f9d1298"
+  },
+  "https://co.routt.co.us/103/County-Commissioners": {
+   "bytes": 107615,
+   "client": "token",
+   "emails": [
+    "asalinas@co.routt.co.us",
+    "smacys@co.routt.co.us",
+    "tredmond@co.routt.co.us"
+   ],
+   "final": "https://co.routt.co.us/103/County-Commissioners",
+   "names": [
+    "Angelica Salinas",
+    "Sonja Macys",
+    "Tim Redmond"
+   ],
+   "read": "2026-12-01",
+   "sha256": "100adec650ec3f6b596ce7f820d588229afd00e70e442c7b2278f3c86900bbae"
+  },
+  "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf": {
+   "bytes": 3804176,
+   "client": "token",
+   "final": "https://coloradosos.gov/pubs/elections/Results/2024/2024BiennialAbstract.pdf",
+   "names": [
+    "R.J. Jolly",
+    "Rick Pelton",
+    "Ronald R. Smith"
+   ],
+   "read": "2026-12-01",
+   "sha256": "68f9513cced12bf82b651bae9bc641e594ac0b5441670306eb07b9a158ed23f5"
+  },
+  "https://conejoscounty.colorado.gov/contacts": {
+   "bytes": 521,
+   "client": "hand",
+   "emails": [
+    "dgarcia@co.conejos.co.us",
+    "jbaroz@co.conejos.co.us",
+    "mitchell@co.conejos.co.us"
+   ],
+   "excerpt": "co/data/source/councils/conejos-county-2026-12-01.txt",
+   "final": "https://conejoscounty.colorado.gov/contacts",
+   "names": [
+    "Delfino Garcia",
+    "Joseph Baroz",
+    "Mitchell Jarvies"
+   ],
+   "read": "2026-12-01",
+   "sha256": "213a0fd614479264b74fe66ebacb3f4289e010b62aedfc5cef04262496592a9c"
+  },
+  "https://county.pueblo.org/board-county-commissioners-office/miles-lucero": {
+   "bytes": 66539,
+   "client": "token",
+   "final": "https://county.pueblo.org/board-county-commissioners-office/miles-lucero",
+   "names": [
+    "Miles Lucero"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1ee9e6089a0cc418c6679716957e29c11bd5a78d4f9d84a751f4729aa835b199"
+  },
+  "https://county.pueblo.org/board-county-commissioners-office/paula-mcpheeters": {
+   "bytes": 67229,
+   "client": "token",
+   "final": "https://county.pueblo.org/board-county-commissioners-office/paula-mcpheeters",
+   "names": [
+    "Paula McPheeters"
+   ],
+   "read": "2026-12-01",
+   "sha256": "0dc99f7a2444e28ee5d81647626f90145cc76beed40fcbd3a1fdc1045410c9a9"
+  },
+  "https://county.pueblo.org/board-county-commissioners-office/zach-swearingen": {
+   "bytes": 68161,
+   "client": "token",
+   "final": "https://county.pueblo.org/board-county-commissioners-office/zach-swearingen",
+   "names": [
+    "Zach Swearingen"
+   ],
+   "phones": [
+    "7195836536"
+   ],
+   "read": "2026-12-01",
+   "sha256": "5549930ba9c73512e8f45db6fb2dd87e6ff986a3038872d856b51fc703ef1da8"
+  },
+  "https://crowleycounty.colorado.gov/government-offices/administration": {
+   "bytes": 415,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/crowley-county-2026-12-01.txt",
+   "final": "https://crowleycounty.colorado.gov/government-offices/administration",
+   "names": [
+    "Roy Elliott",
+    "Terry McMillian",
+    "Vicki Powell"
+   ],
+   "read": "2026-12-01",
+   "sha256": "3d275e43efe86f28ab765a06ea65eb41b9884311350ca3dc5efa0c9d19b9cc28"
+  },
+  "https://custercounty-co.gov/government/board-of-commissioners/": {
+   "bytes": 269250,
+   "client": "token",
+   "emails": [
+    "bill@custercounty-co.gov",
+    "lucas@custercounty-co.gov",
+    "paul@custercounty-co.gov"
+   ],
+   "final": "https://custercounty-co.gov/government/board-of-commissioners/",
+   "names": [
+    "Bill Canda",
+    "Lucas Epp",
+    "Paul Vogelsong"
+   ],
+   "phones": [
+    "7193711699",
+    "7193719267",
+    "7199670099"
+   ],
+   "read": "2026-12-01",
+   "sha256": "31cb591a02f8544b1a19cd2dce7795aaa88525df5c2ce7276672fe1a5db1da2d"
+  },
+  "https://dolocnty.colorado.gov/commissioners": {
+   "bytes": 558,
+   "client": "hand",
+   "emails": [
+    "eric.stiasny@dolorescountyco.gov",
+    "phyllis.davis@dolorescountyco.gov"
+   ],
+   "excerpt": "co/data/source/councils/dolores-county-2026-12-01.txt",
+   "final": "https://dolocnty.colorado.gov/commissioners",
+   "names": [
+    "Eric Stiasny",
+    "Linda Yellowman",
+    "Phyllis Davis"
+   ],
+   "read": "2026-12-01",
+   "sha256": "26758931bac97604c396234b2fca036d21df2063a69870ca71f0310b405472dc"
+  },
+  "https://elbertcounty-co.gov/256/Commissioners": {
+   "bytes": 119297,
+   "client": "token",
+   "emails": [
+    "byron.mcdaniel@elbertcounty-co.gov",
+    "dallas.schroeder@elbertcounty-co.gov",
+    "mike.buck@elbertcounty-co.gov"
+   ],
+   "final": "https://elbertcounty-co.gov/256/Commissioners",
+   "names": [
+    "Byron McDaniel",
+    "Dallas Schroeder",
+    "Mike Buck"
+   ],
+   "read": "2026-12-01",
+   "sha256": "00843721ad4fecdefe36965ff213e0f4208aef0c72f5e3030c7f4d26d69a5156"
+  },
+  "https://fremontcountyco.gov/commissioners/board-county-commissioners": {
+   "bytes": 47848,
+   "client": "token",
+   "final": "https://fremontcountyco.gov/commissioners/board-county-commissioners",
+   "names": [
+    "Debbie Bell",
+    "Dwayne McFall",
+    "Kevin Grantham"
+   ],
+   "read": "2026-12-01",
+   "sha256": "394f9241a44e69236dbdc3947f84c0e737a8633e5a0fd72a0a016764659eee7d"
+  },
+  "https://gilpincounty.colorado.gov/elected-officials/board-of-county-commissioners": {
+   "bytes": 792,
+   "client": "hand",
+   "emails": [
+    "jaiken@gilpincounty.org",
+    "sberumen@gilpincounty.org",
+    "shollingsworth@gilpincounty.org"
+   ],
+   "excerpt": "co/data/source/councils/gilpin-county-2026-12-01.txt",
+   "final": "https://gilpincounty.colorado.gov/elected-officials/board-of-county-commissioners",
+   "names": [
+    "Jeff Aiken",
+    "Sandy Hollingsworth",
+    "Susan Berumen"
+   ],
+   "read": "2026-12-01",
+   "sha256": "eb4220a99d9a6a125b102b7b198358746fab8ead20b3b69e2bac777cd96736c3"
+  },
+  "https://gunnisoncounty.org/127/County-Commissioners": {
+   "bytes": 108992,
+   "client": "token",
+   "emails": [
+    "eksmith@gunnisoncounty.org",
+    "jhouck@gunnisoncounty.org",
+    "ldaniels@gunnisoncounty.org"
+   ],
+   "final": "https://gunnisoncounty.org/127/County-Commissioners",
+   "names": [
+    "Jonathan Houck",
+    "Laura Puckett Daniels",
+    "Liz Smith"
+   ],
+   "phones": [
+    "3032503954",
+    "9702759625"
+   ],
+   "read": "2026-12-01",
+   "sha256": "ae090a73ed32ae630b0d1d0b9975907a52494a585ac09c286fda62ed71e9eb67"
+  },
+  "https://hinsdalecounty.colorado.gov/county-commissioners-3": {
+   "bytes": 806,
+   "client": "hand",
+   "emails": [
+    "district1@hinsdalecountycolorado.us",
+    "district2@hinsdalecountycolorado.us",
+    "district3@hinsdalecountycolorado.us"
+   ],
+   "excerpt": "co/data/source/councils/hinsdale-county-2026-12-01.txt",
+   "final": "https://hinsdalecounty.colorado.gov/county-commissioners-3",
+   "names": [
+    "Greg Levine",
+    "Kristine Borchers",
+    "Robert Hurd"
+   ],
+   "read": "2026-12-01",
+   "sha256": "4c528067669ff501779ec2f10089aeb825a182758b013e96437f1e68b15122cd"
+  },
+  "https://huerfano.us/board-of-county-commissioners/": {
+   "bytes": 94916,
+   "client": "token",
+   "emails": [
+    "jim@huerfano.us",
+    "karl@huerfano.us",
+    "mitch@huerfano.us"
+   ],
+   "final": "https://huerfano.us/board-of-county-commissioners/",
+   "names": [
+    "Jim Chamberlain",
+    "Karl Sporleder",
+    "Mitchell Wardell"
+   ],
+   "read": "2026-12-01",
+   "sha256": "82fbc06e0a521099b801d42c8ba03b8c0f2dacc862b4df0e439a1271681a4a23"
+  },
+  "https://jacksoncounty.colorado.gov/commissioners": {
+   "bytes": 567,
+   "client": "hand",
+   "emails": [
+    "ccorkle@jacksoncountyco.gov",
+    "rdrinkwine@jacksoncountyco.gov",
+    "twattenberg@jacksoncountyco.gov"
+   ],
+   "excerpt": "co/data/source/councils/jackson-county-2026-12-01.txt",
+   "final": "https://jacksoncounty.colorado.gov/commissioners",
+   "names": [
+    "Coby Corkle",
+    "David \"Ty\" Wattenberg",
+    "Ronald F. Drinkwine"
+   ],
+   "read": "2026-12-01",
+   "sha256": "18e35a87ab30fce860868f2dc10a2a1149600afb9d858c0542e5e357c2a9d509"
+  },
+  "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners": {
+   "bytes": 469,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/kiowa-county-2026-12-01.txt",
+   "final": "https://kiowacounty.colorado.gov/government/elected-officials/kiowa-county-commissioners",
+   "names": [
+    "Donald Oswald",
+    "Howard \"Butch\" Robertson",
+    "Michael Lening"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7c1cb35c6db3f31d58a26308e9266c3ee1c4b39ea8badbcc29f91b48eb248669"
+  },
+  "https://kitcarsoncounty.colorado.gov/kcc-commissioners/county-commissioners": {
+   "bytes": 733,
+   "client": "hand",
+   "emails": [
+    "dave.hornung@kitcarsoncounty.org",
+    "rodeosmart@aol.com",
+    "stan.hitchcock@kitcarsoncounty.org"
+   ],
+   "excerpt": "co/data/source/councils/kit-carson-county-2026-12-01.txt",
+   "final": "https://kitcarsoncounty.colorado.gov/kcc-commissioners/county-commissioners",
+   "names": [
+    "Cory Wall",
+    "Dave Hornung",
+    "Stan Hitchcock"
+   ],
+   "phones": [
+    "7193433550",
+    "7193490033",
+    "7193495655"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e230d1c9836841ed77fc2694856c67d9f00d4e05f69d38f58bc647741dd61f34"
+  },
+  "https://lakecountyco.gov/297/Board-of-County-Commissioners": {
+   "bytes": 107705,
+   "client": "token",
+   "final": "https://lakecountyco.gov/297/Board-of-County-Commissioners",
+   "names": [
+    "Andy Lee",
+    "Elsa Tharp",
+    "Matt Bullock"
+   ],
+   "read": "2026-12-01",
+   "sha256": "048c3ce266f1016d82c1c8fac719c709ecdb4ef8f00bba6eb6d30096ed393203"
+  },
+  "https://lasanimascounty.colorado.gov/commissioners": {
+   "bytes": 696,
+   "client": "hand",
+   "emails": [
+    "felix.lopez@lasanimascounty.org",
+    "robert.lucero@lasanimascounty.org",
+    "tony.hass@lasanimascounty.org"
+   ],
+   "excerpt": "co/data/source/councils/las-animas-county-2026-12-01.txt",
+   "final": "https://lasanimascounty.colorado.gov/commissioners",
+   "names": [
+    "Felix M. Lopez",
+    "Robert A. Lucero",
+    "Tony C. Hass"
+   ],
+   "phones": [
+    "7198452592",
+    "7198452593",
+    "7198452595"
+   ],
+   "read": "2026-12-01",
+   "sha256": "fa45e5e90caccde5e2bd253efc5f575be36a51b0ad458a714e84d844ad0586e2"
+  },
+  "https://lincolncounty.colorado.gov/county-commissioners": {
+   "bytes": 584,
+   "client": "hand",
+   "emails": [
+    "robert.safranek@lincolncountyco.us",
+    "terry.jaques@lincolncountyco.us",
+    "wayne.ewing@lincolncountyco.us"
+   ],
+   "excerpt": "co/data/source/councils/lincoln-county-2026-12-01.txt",
+   "final": "https://lincolncounty.colorado.gov/county-commissioners",
+   "names": [
+    "Robert Safranek",
+    "Terry Jaques",
+    "Wayne Ewing"
+   ],
+   "phones": [
+    "7193018319",
+    "7197400615",
+    "7197402032"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e8a1e61d5c20bb1a5e1e424e3267a315548f1d0ab9c3b35a705a92a0a4ef84a3"
+  },
+  "https://moffatcounty.colorado.gov/government/elected-officials/county-commissioners": {
+   "bytes": 702,
+   "client": "hand",
+   "emails": [
+    "dbroom@moffatcounty.net",
+    "mvillard@moffatcounty.net",
+    "tbohrer@moffatcounty.net"
+   ],
+   "excerpt": "co/data/source/councils/moffat-county-2026-12-01.txt",
+   "final": "https://moffatcounty.colorado.gov/government/elected-officials/county-commissioners",
+   "names": [
+    "Donald Broom",
+    "Melody Villard",
+    "Tony Bohrer"
+   ],
+   "phones": [
+    "9708249112",
+    "9708249115",
+    "9708249155"
+   ],
+   "read": "2026-12-01",
+   "sha256": "336e6570ebf0d384add93cc6bc657f5e854d87e51b793cd1e822fe945cadef54"
+  },
+  "https://montezumacounty.gov/board-of-county-commissioners/": {
+   "bytes": 568650,
+   "client": "token",
+   "final": "https://montezumacounty.gov/board-of-county-commissioners/",
+   "names": [
+    "Gerald Koppenhafer",
+    "Jim Candelaria",
+    "Kent Lindsay"
+   ],
+   "phones": [
+    "9705601471",
+    "9707490262",
+    "9709142563"
+   ],
+   "read": "2026-12-01",
+   "sha256": "224cacae60212513f0e392f04260a6f57c3fef255ef9fa34d0658ea1948a4391"
+  },
+  "https://montrosecounty.net/172/County-Commissioners": {
+   "bytes": 112925,
+   "client": "token",
+   "emails": [
+    "cgibson@montrosecounty.net",
+    "kcopeland@montrosecounty.net",
+    "spond@montrosecounty.net"
+   ],
+   "final": "https://montrosecounty.net/172/County-Commissioners",
+   "names": [
+    "Caryn Gibson",
+    "Kirstin Copeland",
+    "Sean Pond"
+   ],
+   "phones": [
+    "9702524530",
+    "9702524531",
+    "9702524532",
+    "9706500981",
+    "9709017353",
+    "9709751829"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e40b3bab5eb892de54c5596fdfd11dbdbe83b6381e4e42bf6a189b8ec097fc29"
+  },
+  "https://morgancounty.colorado.gov/commissioners": {
+   "bytes": 571,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/morgan-county-2026-12-01.txt",
+   "final": "https://morgancounty.colorado.gov/commissioners",
+   "names": [
+    "Jon Becker",
+    "Kelvin Bernhardt",
+    "Tim Malone"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b229dc8e59b3a50d04333e621e55ff1ef4739cfcac3e293be57ea87b2e926f92"
+  },
+  "https://oterocounty.colorado.gov/commissioners": {
+   "bytes": 699,
+   "client": "hand",
+   "emails": [
+    "jbaldwin@oterogov.org",
+    "roquist@oterogov.org",
+    "tknabenshue@oterogov.org"
+   ],
+   "excerpt": "co/data/source/councils/otero-county-2026-12-01.txt",
+   "final": "https://oterocounty.colorado.gov/commissioners",
+   "names": [
+    "Jim Baldwin",
+    "Rob Oquist",
+    "Tim Knabenshue"
+   ],
+   "phones": [
+    "7192414331",
+    "7194681629",
+    "7194688044"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8794fa041a3d35f28111b64a8aeacc39045ef30587a62dd4c72bb118ec185aff"
+  },
+  "https://ouraycountyco.gov/122/Board-of-County-Commissioners": {
+   "bytes": 781,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/ouray-county-2026-12-01.txt",
+   "final": "https://ouraycountyco.gov/122/Board-of-County-Commissioners",
+   "names": [
+    "Jake Niece",
+    "Lynn Padgett",
+    "Michelle Nauer"
+   ],
+   "phones": [
+    "9703188204",
+    "9703189208",
+    "9703189582"
+   ],
+   "read": "2026-12-01",
+   "sha256": "d866d3630abf021f755ebb7d41544e6ca390ae16084c87688a36abfd8db69d65"
+  },
+  "https://parkco.us/174/County-Commissioners": {
+   "bytes": 97849,
+   "client": "token",
+   "final": "https://www.parkcountyco.gov/174/County-Commissioners",
+   "names": [
+    "Amy Mitchell",
+    "Dave Wissel",
+    "Jason Gemmer"
+   ],
+   "phones": [
+    "7198364209",
+    "7198364210",
+    "7198364211",
+    "7198380340",
+    "7198395787",
+    "7198399527"
+   ],
+   "read": "2026-12-01",
+   "sha256": "93a205848250870f7bf586a905c3a4093ab168c6efcb57c49cba6585b25d904c"
+  },
+  "https://phillipscounty.colorado.gov/biographies": {
+   "bytes": 719,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/phillips-county-2026-12-01.txt",
+   "final": "https://phillipscounty.colorado.gov/biographies",
+   "names": [
+    "Garold Roberts",
+    "Terry L Hofmeister",
+    "Tom Timm"
+   ],
+   "read": "2026-12-01",
+   "sha256": "161f310facc7550e8b857442ea812cc88a72331de815910c972aa5d0b3f6f0b1"
+  },
+  "https://pitkincounty.com/342/Board-of-County-Commissioners": {
+   "bytes": 128131,
+   "client": "token",
+   "emails": [
+    "francie.jacober@pitkincounty.com",
+    "greg.poschman@pitkincounty.com",
+    "jeffrey.woodruff@pitkincounty.com",
+    "patti.clapper@pitkincounty.com"
+   ],
+   "final": "https://pitkincounty.com/342/Board-of-County-Commissioners",
+   "names": [
+    "Francie Jacober",
+    "Greg Poschman",
+    "Jeffrey Woodruff",
+    "Patti Clapper",
+    "Ted Mahon"
+   ],
+   "phones": [
+    "9703097997",
+    "9703793702",
+    "9703799511",
+    "9706189274",
+    "9707100649"
+   ],
+   "read": "2026-12-01",
+   "sha256": "4c3566446a3d6746df70103ce7efee0285ee413bf1ec63ef6a7f344c2ddeb6a3"
+  },
+  "https://riograndecounty.colorado.gov/elected-officials/commissioners": {
+   "bytes": 415,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/rio-grande-county-2026-12-01.txt",
+   "final": "https://riograndecounty.colorado.gov/elected-officials/commissioners",
+   "names": [
+    "Gene Glover",
+    "Scott Deacon",
+    "Tyler Ratzlaff"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1b3058f2ae4594902ae600bad992baec500deafd1d17a547f93c0088e73dae97"
+  },
+  "https://saguachecounty.colorado.gov/commissioners": {
+   "bytes": 713,
+   "client": "hand",
+   "emails": [
+    "lmarron@saguachecounty-co.gov",
+    "lthompson@saguachecounty-co.gov",
+    "tmccracken@saguachecounty-co.gov"
+   ],
+   "excerpt": "co/data/source/councils/saguache-county-2026-12-01.txt",
+   "final": "https://saguachecounty.colorado.gov/commissioners",
+   "names": [
+    "Liza Marron",
+    "Lynne Thompson",
+    "Tom McCracken"
+   ],
+   "phones": [
+    "7192211822",
+    "7192211881",
+    "7199378423"
+   ],
+   "read": "2026-12-01",
+   "sha256": "fd5266e7890a632765633fd904acd936f51a47ab866992ac958b9569cf338d23"
+  },
+  "https://sanjuancounty.colorado.gov/county-government": {
+   "bytes": 392,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/san-juan-county-2026-12-01.txt",
+   "final": "https://sanjuancounty.colorado.gov/county-government",
+   "names": [
+    "Austin Lashley",
+    "Pete Maisel",
+    "Scott Fetchenhier"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f2569cf5e792d752227ca0390fecbec4d53b27ec1724743447d6872f72887a81"
+  },
+  "https://sanmiguelcountyco.gov/279/Board-of-County-Commissioners": {
+   "bytes": 117223,
+   "client": "token",
+   "final": "https://sanmiguelcountyco.gov/279/Board-of-County-Commissioners",
+   "names": [
+    "Anne Brown",
+    "Galena Gleason",
+    "Lance Waring"
+   ],
+   "read": "2026-12-01",
+   "sha256": "72c79af00c4d13693f76339ecfc745bbf683851085862842fa87b3f115146c1d"
+  },
+  "https://sedgwickcounty.colorado.gov/elected-officials/commissioners": {
+   "bytes": 499,
+   "client": "hand",
+   "emails": [
+    "dtobin@sedgwickcountygov.net",
+    "jfryar@sedgwickcountygov.net",
+    "rberges@sedgwickcountygov.net"
+   ],
+   "excerpt": "co/data/source/councils/sedgwick-county-2026-12-01.txt",
+   "final": "https://sedgwickcounty.colorado.gov/elected-officials/commissioners",
+   "names": [
+    "Darrin Tobin",
+    "John Fryar",
+    "Ronald Berges"
+   ],
+   "read": "2026-12-01",
+   "sha256": "c4ff1f24694957f5b587b82e1443e9d266827928b8c1d500fcdf9b7f725891e2"
+  },
+  "https://summitcountyco.gov/government/county_commissioners/index.php": {
+   "bytes": 77489,
+   "client": "token",
+   "final": "https://summitcountyco.gov/government/county_commissioners/index.php",
+   "names": [
+    "Eric Mamula",
+    "Nina Waters",
+    "Tamara Pogue"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7d892ba6d2a4d5a1365c80782a1684c6b624c982f8ba616b0281894c630021c4"
+  },
+  "https://tellercounty.gov/Board-of-County-Commissioners-BOCC": {
+   "bytes": 111218,
+   "client": "token",
+   "final": "https://tellercounty.gov/Board-of-County-Commissioners-BOCC",
+   "names": [
+    "Bob Campbell",
+    "Dan Williams",
+    "Erik Stone"
+   ],
+   "read": "2026-12-01",
+   "sha256": "eea10c9751311ba646571a2282ba1642a6b0f2cb1491c12e979d1f220628546f"
+  },
+  "https://washingtoncounty.colorado.gov/washington-county-commissioners": {
+   "bytes": 578,
+   "client": "hand",
+   "emails": [
+    "brandyward@co.washington.co.us",
+    "gjefferson@co.washington.co.us",
+    "sramey@co.washington.co.us"
+   ],
+   "excerpt": "co/data/source/councils/washington-county-2026-12-01.txt",
+   "final": "https://washingtoncounty.colorado.gov/washington-county-commissioners",
+   "names": [
+    "Brandy Ward",
+    "Gisele Jefferson",
+    "Scott Ramey"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1b4e1bdf73413c90391e154436710e4cf589712a6cc3f07070c4296c3a60ae0d"
+  },
+  "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php": {
+   "bytes": 664,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/arapahoe-county-2026-12-01.txt",
+   "final": "https://www.arapahoeco.gov/your_county/board_of_county_commissioners/index.php",
+   "names": [
+    "Carrie Warren-Gully",
+    "Jeff Baker",
+    "Jessica Campbell",
+    "Leslie Summey",
+    "Rhonda Fields"
+   ],
+   "read": "2026-12-01",
+   "sha256": "185c08265f0c6f7e8d73000eeaf9846aff10ab7c94671646fca129546f4b038e"
+  },
+  "https://www.archuletacounty.gov/county-government/elected-offices/board-of-county-commissioners/": {
+   "bytes": 348493,
+   "client": "token",
+   "final": "https://www.archuletacounty.gov/county-government/elected-offices/board-of-county-commissioners/",
+   "names": [
+    "John Ranson",
+    "Veronica Medina",
+    "Warren Brown"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8f9044a011f1f55532be1eefeb9899ae99da62698c5c27a5c5aba7eebddefe07"
+  },
+  "https://www.bacacountyco.gov/government/county-commissioners/": {
+   "bytes": 97056,
+   "client": "token",
+   "emails": [
+    "rchenoweth@bacacountyco.gov",
+    "sfreed@bacacountyco.gov",
+    "tbishop@bacacountyco.gov"
+   ],
+   "final": "https://www.bacacountyco.gov/government/county-commissioners/",
+   "names": [
+    "Race Chenoweth",
+    "Shiloh Freed",
+    "Troy Bishop"
+   ],
+   "phones": [
+    "7193423003",
+    "7193531789",
+    "7195631129"
+   ],
+   "read": "2026-12-01",
+   "sha256": "18a5b8828d2d94e3c1a466e4370c027b8365120d4171c5b8f00570ea76e27fcc"
+  },
+  "https://www.clearcreekcounty.us/321/Meet-the-Commissioners": {
+   "bytes": 112667,
+   "client": "token",
+   "emails": [
+    "gmarlin@clearcreekcounty.us",
+    "jhartmanball@clearcreekcounty.us",
+    "rlloyd@clearcreekcounty.us"
+   ],
+   "final": "https://www.clearcreekcounty.us/321/Meet-the-Commissioners",
+   "names": [
+    "George Marlin",
+    "Jodie Hartman-Ball",
+    "Rebecca Lloyd"
+   ],
+   "phones": [
+    "3039490980",
+    "9709688428",
+    "9709688429"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1fb41fb19d6b8fd7197fb60df5fd8a89d15b900ce826248834a2916d031592b0"
+  },
+  "https://www.co.grand.co.us/203/Board-of-County-Commissioners": {
+   "bytes": 94117,
+   "client": "token",
+   "final": "https://www.co.grand.co.us/203/Board-of-County-Commissioners",
+   "names": [
+    "Edward Raegner",
+    "Merrit Linke",
+    "Randy George"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8f5fe43c04548ead54936900c7927daec4244aea9ee03a3b902e9f7aaebbac9d"
+  },
+  "https://www.costillacounty.gov/board-commissioners": {
+   "bytes": 491,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/costilla-county-2026-12-01.txt",
+   "final": "https://www.costillacounty.gov/board-commissioners",
+   "names": [
+    "Lorraine \"Lorrie\" Quintana",
+    "Robert Espinoza",
+    "Steven Romero"
+   ],
+   "read": "2026-12-01",
+   "sha256": "44a12bf5768e2501e6a50cc7429b201cf08f7b603aaad84d165887ddd75ef0e8"
+  },
+  "https://www.deltacountyco.gov/36/Commissioners": {
+   "bytes": 119153,
+   "client": "token",
+   "emails": [
+    "cfuller@deltacountyco.gov",
+    "mlane@deltacountyco.gov",
+    "wkoontz@deltacountyco.gov"
+   ],
+   "final": "https://www.deltacountyco.gov/36/Commissioners",
+   "names": [
+    "Craig Fuller",
+    "Mike Lane",
+    "Wendell Koontz"
+   ],
+   "phones": [
+    "9708742111",
+    "9708742112",
+    "9708742113"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8a7d940bcacd8c12d4dc62d94baf772ede02fba13bce982d64d403fadcb52f95"
+  },
+  "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/": {
+   "bytes": 162549,
+   "client": "token",
+   "emails": [
+    "gteal@douglasco.gov"
+   ],
+   "final": "https://www.douglasco.gov/board-county-commissioners/transparency/elected-officials/",
+   "names": [
+    "Abe Laydon",
+    "George Teal",
+    "Kevin Van Winkle"
+   ],
+   "phones": [
+    "3038195936"
+   ],
+   "read": "2026-12-01",
+   "sha256": "badbef1bf93d2283ba5b56088273501162be8d1a5191a5802a2d6807bc22d202"
+  },
+  "https://www.eaglecounty.us/government/county_commissioners/index.php": {
+   "bytes": 132430,
+   "client": "token",
+   "emails": [
+    "jeanne.mcqueeney@eaglecounty.us",
+    "matt.scherr@eaglecounty.us",
+    "tom.boyd@eaglecounty.us"
+   ],
+   "final": "https://www.eaglecounty.us/government/county_commissioners/index.php",
+   "names": [
+    "Jeanne McQueeney",
+    "Matt Scherr",
+    "Tom Boyd"
+   ],
+   "phones": [
+    "9703288615",
+    "9703288625",
+    "9704710635"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b8d809ecadaabf889287ab29935969df3189bf621f3a621be9c8b877401624ff"
+  },
+  "https://www.elpasoco.com/elected-officials/": {
+   "bytes": 224500,
+   "client": "token",
+   "final": "https://www.elpasoco.com/elected-officials/",
+   "names": [
+    "Bill Wysong",
+    "Carrie Geitner",
+    "Cory Applegate",
+    "Holly Williams",
+    "Lauren Nelson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "555177f2024cbabcff29469f511bef7a81d35503a62ff48fc27fd010f9243152"
+  },
+  "https://www.garfieldcountyco.gov/board-commissioners": {
+   "bytes": 225912,
+   "client": "token",
+   "final": "https://www.garfieldcountyco.gov/board-commissioners/",
+   "names": [
+    "Mike Samson",
+    "Perry Will",
+    "Tom Jankovsky"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f27c06331ac40970ce385108d65015239d1c23b54631883a889f40c4aa18ed5b"
+  },
+  "https://www.jeffco.us/2075/Meet-the-Commissioners": {
+   "bytes": 99543,
+   "client": "token",
+   "final": "https://www.jeffco.us/2075/Meet-the-Commissioners",
+   "names": [
+    "Andy Kerr",
+    "Lesley Dahlkemper",
+    "Rachel Zenzinger"
+   ],
+   "read": "2026-12-01",
+   "sha256": "a46b555a112d3cb9f271e61c8bc9d96d9592ba6167a8d3f726aa1052c9cc740f"
+  },
+  "https://www.larimer.gov/bocc": {
+   "bytes": 718,
+   "client": "hand",
+   "emails": [
+    "jkefalas@larimer.org",
+    "jshadduckmcnally@larimer.org",
+    "kstephens@larimer.org"
+   ],
+   "excerpt": "co/data/source/councils/larimer-county-2026-12-01.txt",
+   "final": "https://www.larimer.gov/bocc",
+   "names": [
+    "Jody Shadduck-McNally",
+    "John Kefalas",
+    "Kristin Stephens"
+   ],
+   "phones": [
+    "9704987001",
+    "9704987002",
+    "9704987003"
+   ],
+   "read": "2026-12-01",
+   "sha256": "a398cdd0c4a25ebad07ce8ae7b19faea1c92e171454b90bec49b29f0ee67f79d"
+  },
+  "https://www.logancountyco.gov/180/Logan-County-Commissioners": {
+   "bytes": 121772,
+   "client": "token",
+   "final": "https://www.logancountyco.gov/180/Logan-County-Commissioners",
+   "names": [
+    "Jim Santomaso",
+    "Jim Yahn",
+    "Mike Brownell"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f35b7b089eb1972e726f2f8b65fe023626f79fb629f542d27d198cdf79ff57f4"
+  },
+  "https://www.lpcgov.org/departments/board_of_county_commissioners/index.php": {
+   "bytes": 154138,
+   "client": "token",
+   "final": "https://www.lpcgov.org/departments/board_of_county_commissioners/index.php",
+   "names": [
+    "Elizabeth Philbrick",
+    "Marsha Porter-Norton",
+    "Matt Salka"
+   ],
+   "read": "2026-12-01",
+   "sha256": "b802463e83be7f0fca8577730b82df62c768810b48e123f76146b9befaf077a9"
+  },
+  "https://www.mesacounty.us/departments-and-services/commissioners": {
+   "bytes": 43948,
+   "client": "token",
+   "final": "https://www.mesacounty.us/departments-and-services/commissioners",
+   "names": [
+    "Bobbie Daniel",
+    "Cody Davis",
+    "JJ Fletcher"
+   ],
+   "read": "2026-12-01",
+   "sha256": "c626c0f54386663929d9e88d179a578535dc8ca179dfb6894bdef1e3fc212384"
+  },
+  "https://www.mineralcountycolorado.com/commissioners": {
+   "bytes": 768,
+   "client": "hand",
+   "emails": [
+    "comm.dist1@mincocolo.com",
+    "comm.dist2@mincocolo.com"
+   ],
+   "excerpt": "co/data/source/councils/mineral-county-2026-12-01.txt",
+   "final": "https://www.mineralcountycolorado.com/commissioners",
+   "names": [
+    "R. Scott Lamb",
+    "Ramona Weber",
+    "Zeke Ward"
+   ],
+   "phones": [
+    "7195889541",
+    "7198493542",
+    "7198495590"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e8df2f82dcf26ee7023b497472c6979d2620d85498f1edf222dd48afcca7f883"
+  },
+  "https://www.prowersco.gov/departments/commissioners": {
+   "bytes": 347507,
+   "client": "token",
+   "emails": [
+    "rcook@prowerscounty.net",
+    "rstagner@prowerscounty.net",
+    "tharmon@prowerscounty.net"
+   ],
+   "final": "https://www.prowersco.gov/departments/commissioners",
+   "names": [
+    "Roger Stagner",
+    "Ron Cook",
+    "Ty Harmon"
+   ],
+   "phones": [
+    "7196881446",
+    "7196882681",
+    "7196911704"
+   ],
+   "read": "2026-12-01",
+   "sha256": "be6ada73332b669bb565e829bf4d61cdfae9e82066d3d3d0c2246c1ecacedd46"
+  },
+  "https://www.rbc.us/government/county_commissioners/index.php": {
+   "bytes": 188806,
+   "client": "token",
+   "emails": [
+    "callie.scritchfield@rbc.us",
+    "doug.overton@rbc.us"
+   ],
+   "final": "https://www.rbc.us/government/county_commissioners/index.php",
+   "names": [
+    "Callie Scritchfield",
+    "Doug Overton",
+    "Jennifer O'Hearon"
+   ],
+   "phones": [
+    "9708789433",
+    "9708789437",
+    "9708789678"
+   ],
+   "read": "2026-12-01",
+   "sha256": "23d59e6a38d3a5329d17e3395e8a39b2342473f9cf04802638243c1bfc4a17d9"
+  },
+  "https://www.weld.gov/Government/Elected-Officials/County-Commissioners": {
+   "bytes": 187345,
+   "client": "token",
+   "final": "https://www.weld.gov/Government/Elected-Officials/County-Commissioners",
+   "names": [
+    "Jason Maxey",
+    "Kevin Ross",
+    "Lynette Peppler",
+    "Perry Buck",
+    "Scott James"
+   ],
+   "read": "2026-12-01",
+   "sha256": "a862895d932a50ea4e5b98843f0c8b92fde2d4d734eaabb791555bcc523634b5"
+  },
+  "https://yumacounty.net/commissioners/": {
+   "bytes": 235676,
+   "client": "token",
+   "final": "https://yumacounty.net/commissioners/",
+   "names": [
+    "Adam Gates",
+    "Mike Leerar",
+    "Scott Weaver"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e8fe59ce658e1c8fd5d3615ef7bd915646d91f97c25f6474cb720cf89f50e06c"
+  }
+ }
+}

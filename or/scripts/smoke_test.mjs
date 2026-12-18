@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "44.93809,-123.03013"; // Oregon State Capitol, 900 Court Street NE, Salem, Marion County
-const OFFLINE = ["county", "us-house", "or-senate", "or-house"];
-const EXPECT_DISTRICT = { "county": "Marion County", "us-house": "6", "or-senate": "11", "or-house": "21" };
+const OFFLINE = ["county", "us-house", "or-senate", "or-house", "or-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Marion County", "us-house": "6", "or-senate": "11", "or-house": "21", "or-judicial-district": "3rd Judicial District", "voting-precinct": "Precinct 310" };
 const NEGATIVE_POINT = "44.95000,-124.40000"; // The Pacific about 30 km off Lincoln City — outside Oregon and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Oregon), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Oregon";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 17;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "OregonExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's and Conservation District's coverage is inOregon, so they
+// hide on the Pacific; the anchors declare no coverage() test and take the
+// honest "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct", "conservation-district"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -675,7 +676,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -837,6 +842,7 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
@@ -886,6 +892,27 @@ try {
         props: { GEOID: "4100002", NAME: "Harney County Union High School District 1J", STATE: "41", LOGRADE: "09", HIGRADE: "12" },
         want: [/Harney County Union High School District 1J/, /Grade 9 to grade 12/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4104792737", NAME: "Salem CCD", BASENAME: "Salem", STATE: "41", COUNTY: "047", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Salem/, /Marion County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Salem CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4104792737", NAME: "Salem CCD", BASENAME: "Salem", STATE: "41", COUNTY: "047", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Salem/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4104792737", NAME: "Salem CCD", BASENAME: "Salem", STATE: "41", COUNTY: "047", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Salem/, /Marion County/],
+        reject: [/Government/]
       }
     ];
 
@@ -973,6 +1000,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Salem CCD, Marion County
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Salem/, /Marion County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1171,6 +1222,95 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("18 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (or-precincts.json, since 2026-11-29):
+  //       - At Portland City Hall the card names the precinct the shipped file
+  //         puts there, by number, whose map it is, the date the county last
+  //         edited its layer, and links the Secretary of State's ballot drop
+  //         box locator.
+  //       - On the Oregon State University campus in Corvallis no precinct is
+  //         drawn (Benton County publishes no precinct map that was found),
+  //         and the card says which counties the map draws.
+  {
+    const precincts = shipped("or-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Multnomah's outline
+    // 5.1 km from its edge (302 m inside precinct 3303), and Benton's 1.7 km
+    const CITY_HALL = "45.51494,-122.67917";
+    const CORVALLIS = "44.56380,-123.28100";
+    const hits = propsAt(precincts, CITY_HALL);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CITY_HALL}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card at Portland City Hall names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "41051" && !!unit.number && !!unit.edited &&
+        text.includes("Precinct " + unit.number) &&
+        /Multnomah County's layer of its precinct splits/.test(text) &&
+        /last edited its precinct layer on/.test(text) && text.includes(unit.edited.slice(0, 4)) &&
+        /No one to public office/.test(text) &&
+        /Find a ballot drop box, from the Secretary of State/.test(link.text) &&
+        link.href.includes("sos.oregon.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${CORVALLIS}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Corvallis is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, CORVALLIS).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /16 of Oregon's 36 counties/.test(none.text || "") && /county clerk/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
+  }
+  // 12. CONSERVATION DISTRICT, THE DEPARTMENT OF AGRICULTURE'S MAP OF ZONES
+  //     AND ITS DIRECTORY (or-conservation-districts.json and
+  //     or-conservation-directors.json, since 2026-12-06):
+  //       - At Portland City Hall the card names the district and zone the
+  //         shipped map puts there, the director of that zone as the
+  //         directory prints the name, the directory, the note that the 2026
+  //         election's results come in its January 2027 update, and the
+  //         department's word that the map is not the zones' legal description.
+  //       - At a point in Portland that the map leaves in no district (the
+  //         builder's own `outside` point) the card says so and names the places
+  //         the map leaves out.
+  {
+    const zones = shipped("or-conservation-districts.json");
+    const boards = shipped("or-conservation-directors.json");
+    const CITY_HALL = "45.51500,-122.67900";
+    const NOWHERE = "45.61430,-122.68370";
+    const hits = propsAt(zones, CITY_HALL);
+    const zone = hits[0] || {};
+    const board = boards[zone.district] || { members: [] };
+    const seat = board.members.find((m) => m.seat === "Zone " + zone.zone) || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CITY_HALL}&layers=conservation-district`);
+    const info = await cardText(page, "conservation-district");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    check("the Conservation District card at Portland City Hall names the district, the zone and that zone's director",
+      !info.error && hits.length === 1 && !!zone.districtName && !!seat.name &&
+        text.includes(zone.districtName) && text.includes("This point is in zone " + zone.zone + ".") &&
+        text.includes(seat.name) && /this point's zone/.test(text) && /SWCD Directory/.test(text) &&
+        /January 2027 update/.test(text) && /not their legal description/.test(text),
+      `zone=${zone.key} seat=${seat.name} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${NOWHERE}&layers=conservation-district`);
+    const none = await cardText(page, "conservation-district");
+    check("a point in Portland the map leaves out is in no district, and the card names the places left out",
+      propsAt(zones, NOWHERE).length === 0 && !none.error &&
+        /No soil and water conservation district covers this point/.test(none.text || "") &&
+        /a few parts of Portland and Gresham/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

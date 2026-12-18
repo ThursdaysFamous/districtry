@@ -77,6 +77,7 @@ Usage:
     python3 ia/scripts/build_ia_county_officers.py --check
 """
 
+import datetime
 import json
 import os
 import re
@@ -180,6 +181,131 @@ MAX_DIVERGENCES = 12
 DIVERGENCE_RESOLVED = {
     ("Sac", "sheriff"): ("isac", "https://www.saccountyiowa.gov/sheriff"),
 }
+
+# ISAC NAMES A SUPERVISOR-ELECT BEFORE THE TERM STARTS. After the 3 November
+# 2026 general election ISAC put the District 1 winner in Taylor's table in place
+# of the member who still holds the seat, so the County card named him early and
+# the district roster could not find him on the county's page (it stopped the
+# weekly supervisor run from 14 Nov). Keyed (county, name ISAC prints) -> who
+# serves until `until`, the day the entry stops applying and the build fails so
+# that someone retires it. Party is ISAC's own, as this file shipped it for that
+# person until 7 Nov 2026. Not every newcomer is early: Pottawattamie's Mark
+# Shoemaker took office on 17 Nov 2026, because he replaced an appointee
+# (pottcounty-ia.gov news, 18 Nov), so he is not here. Check the county's own
+# page before adding an entry.
+SUPERVISOR_ELECT = {
+    ("Taylor", "Rick Cabbage"): {
+        "serving": "Ronald Fitzgerald", "party": "R", "until": "2027-01-01",
+        "witness": "taylorcounty.iowa.gov: the board page names Ronald Fitzgerald "
+                   "for District 1 and the 24 Nov 2026 agenda still heads District 1 "
+                   "with him; the certified 2026 general (electionresults.iowa.gov/"
+                   "IA/Taylor/127164) elects Rick Cabbage in District 1 for the term "
+                   "that begins in January 2027",
+    },
+}
+
+
+# A BOARD ISAC LISTS AT AN ILLEGAL SIZE KEEPS THE BOARD LAST SHIPPED (Adam,
+# 2026-12-01: "Keep"). On 2026-11-27 ISAC listed 6 supervisor rows for Carroll,
+# one of them the county's sheriff, and 4 for Crawford. That is the directory
+# being wrong about a board, not the board changing, so the last board that
+# passed every gate is carried with `supervisorsLastRead`, the day it was last
+# read, the way build_ia_county_chair.py carries a chair. Carried only for
+# MAX_CARRY_DAYS and never across 1 January: Iowa supervisors' terms start in
+# January, so a board read before then is not a claim about the board after.
+# Only the illegal-size failure carries; a size that disagrees with the
+# district geometry stays withheld, because there the map may be what moved.
+MAX_CARRY_DAYS = 60
+BOARD_FIELDS = ("supervisors", "boardPhone", "supervisorPlan", "supervisorSeats",
+                "supervisorSource")
+
+
+def last_read_date(geoid, sups):
+    """The day the weekly refresh last shipped exactly this board, or None.
+
+    Used only for a board carried for the first time, whose record carries no
+    stamp of its own: newest first, the first refresh commit whose copy of the
+    file names these same supervisors for this county. Every board in such a
+    refresh had just been read from ISAC and passed the gates. The date is the
+    commit's, which can be a few days after the read, never before it.
+    """
+    import subprocess  # noqa: PLC0415
+    rel = os.path.relpath(OUT, REPO_ROOT)
+    want = sorted(m.get("name") for m in sups or [])
+
+    def git(*args):
+        return subprocess.run(["git"] + list(args), capture_output=True,
+                              text=True, check=True, cwd=REPO_ROOT).stdout
+
+    try:
+        log = git("log", "-20", "--format=%H %cs",
+                  "--grep=^Update IA county officer roster", "--", rel)
+        for line in log.splitlines():
+            sha, day = line.split()
+            then = (json.loads(git("show", "%s:./%s" % (sha, rel))).get(geoid) or {})
+            if sorted(m.get("name") for m in then.get("supervisors") or []) == want:
+                return day
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        return None
+    return None
+
+
+def carry_board(was, today, fallback_read):
+    """(fields to ship, None) for a carried board, or (None, why it is not)."""
+    was = was or {}
+    sups = was.get("supervisors") or []
+    if len(sups) not in LEGAL_BOARD_SIZES:
+        return None, "no legal board was shipped before"
+    stamp = was.get("supervisorsLastRead") or fallback_read
+    try:
+        read = datetime.date.fromisoformat(stamp)
+        now = datetime.date.fromisoformat(today)
+    except (TypeError, ValueError):
+        return None, "no date says when the board was last read"
+    if read.year < now.year:
+        return None, "1 January has passed since it was read on %s" % stamp
+    age = (now - read).days
+    if age > MAX_CARRY_DAYS:
+        return None, "last read %d days ago, past the %d-day limit" % (age, MAX_CARRY_DAYS)
+    out = {k: was[k] for k in BOARD_FIELDS if k in was}
+    out["supervisorsLastRead"] = stamp
+    return out, None
+
+
+CARRY_BOARD_CASES = [
+    ("Carroll: carried, stamped from the last refresh", "2026-12-01", "2026-11-15",
+     {"supervisors": [{"name": n} for n in "ABCDE"], "boardPhone": "1"}, True),
+    ("already carried: keeps its own stamp", "2026-12-08", None,
+     {"supervisors": [{"name": n} for n in "ABC"], "supervisorsLastRead": "2026-11-15"},
+     True),
+    ("61 days old: dropped", "2027-01-15", None,
+     {"supervisors": [{"name": n} for n in "ABC"], "supervisorsLastRead": "2026-11-15"},
+     False),
+    ("across 1 January: dropped", "2027-01-02", "2026-12-30",
+     {"supervisors": [{"name": n} for n in "ABC"]}, False),
+    ("nothing legal shipped before: dropped", "2026-12-01", "2026-11-15",
+     {"supervisorsWithheld": "x"}, False),
+    ("no date at all: dropped", "2026-12-01", None,
+     {"supervisors": [{"name": n} for n in "ABC"]}, False),
+]
+
+
+def seat_serving_members(county, sups, today):
+    """Swap a supervisor-elect ISAC already lists for the member still serving.
+    Returns (rows, keys used). Raises once an entry's date has passed."""
+    out, used = [], set()
+    for r in sups:
+        key = (county, r["name"])
+        pin = SUPERVISOR_ELECT.get(key)
+        if pin:
+            if today >= pin["until"]:
+                raise RuntimeError(
+                    "SUPERVISOR_ELECT[%r] ran until %s and the new term has begun -- "
+                    "drop the entry" % (key, pin["until"]))
+            r = dict(r, name=pin["serving"], party=pin["party"])
+            used.add(key)
+        out.append(r)
+    return out, used
 
 
 def expand_party(code, county, office):
@@ -746,8 +872,30 @@ def selftest():
         if got != want:
             bad.append("%s -> %r, wanted %r" % (label, got, want))
         print("  %-4s %s" % ("OK" if got == want else "FAIL", label))
+    # the supervisor-elect swap: before its date the serving member ships with
+    # the party pinned for them; on its date the build refuses
+    rows = [{"name": "Jack Beggs", "party": "R"}, {"name": "Rick Cabbage", "party": "R"}]
+    got, used = seat_serving_members("Taylor", rows, "2026-11-25")
+    want = ([{"name": "Jack Beggs", "party": "R"},
+             {"name": "Ronald Fitzgerald", "party": "R"}], {("Taylor", "Rick Cabbage")})
+    try:
+        seat_serving_members("Taylor", rows, "2027-01-01")
+        expired = "no refusal"
+    except RuntimeError:
+        expired = "refused"
+    for label, g, w in (("supervisor-elect swapped for the serving member", (got, used), want),
+                        ("supervisor-elect entry refuses on its date", expired, "refused")):
+        if g != w:
+            bad.append("%s -> %r, wanted %r" % (label, g, w))
+        print("  %-4s %s" % ("OK" if g == w else "FAIL", label))
+    for label, today, fallback, was, want in CARRY_BOARD_CASES:
+        got = carry_board(was, today, fallback)[0] is not None
+        if got != want:
+            bad.append("%s -> %r, wanted %r" % (label, got, want))
+        print("  %-4s %s" % ("OK" if got == want else "FAIL", label))
     total = (len(DISPLAY_CASES) + len(PARTY_JOIN_CASES)
-             + len(SUPERVISOR_ADDRESS_CASES) + len(own))
+             + len(SUPERVISOR_ADDRESS_CASES) + len(own) + 2
+             + len(CARRY_BOARD_CASES))
     if bad:
         sys.exit("build-ia-county-officers --selftest: FAIL — %d case(s): %s"
                  % (len(bad), "; ".join(bad)))
@@ -826,7 +974,10 @@ def main():
     scraped_emails = unwitnessed = carried_emails = dropped_emails = 0
     page_emails = 0
     pins_used = set()
+    elects_used = set()
+    today = datetime.date.today().isoformat()
     withheld_detail = []
+    carried_boards = 0
     # Every name this build strips a leading honorific from, printed so the
     # edit is reviewable rather than silent -- it changes a NAME, and a name
     # here is also the key ia-county-board-chairs.json joins on.
@@ -998,7 +1149,9 @@ def main():
             filled[key] += 1
 
         # ---- supervisors: two independent gates, both must pass
-        sups = [r for r in rows if r["office"] == SUPERVISOR_OFFICE]
+        sups, used = seat_serving_members(
+            county, [r for r in rows if r["office"] == SUPERVISOR_OFFICE], today)
+        elects_used |= used
         seats = seats_by_geoid.get(geoid)
         reason = None
         if len(sups) not in LEGAL_BOARD_SIZES:
@@ -1092,6 +1245,20 @@ def main():
                       file=sys.stderr)
                 reason = None
 
+        if reason and len(sups) not in LEGAL_BOARD_SIZES:
+            was = prior.get(geoid) or {}
+            kept, why = carry_board(
+                was, today, None if was.get("supervisorsLastRead")
+                else last_read_date(geoid, was.get("supervisors")))
+            if kept:
+                entry.update(kept)
+                carried_boards += 1
+                print("  CARRIED   %-13s %d supervisor(s) last read %s (%s)"
+                      % (county, len(kept["supervisors"]),
+                         kept["supervisorsLastRead"], reason), file=sys.stderr)
+                reason = None
+            else:
+                print("  NOT CARRIED %-11s %s" % (county, why), file=sys.stderr)
         if reason:
             entry["supervisorsWithheld"] = reason
             withheld += 1
@@ -1177,6 +1344,12 @@ def main():
             "DIVERGENCE_RESOLVED pins %s, but those sources no longer disagree -- "
             "drop the pin" % (stale_pins,))
 
+    stale_elects = sorted(set(SUPERVISOR_ELECT) - elects_used)
+    if stale_elects:
+        raise RuntimeError(
+            "SUPERVISOR_ELECT names %s, but ISAC no longer lists them -- drop the "
+            "entry" % (stale_elects,))
+
     emails = sum(1 for v in directory.values() for k, _ in OFFICES
                  if isinstance(v.get(k), dict) and v[k].get("email"))
     phones = sum(1 for v in directory.values() for k, _ in OFFICES
@@ -1237,6 +1410,9 @@ def main():
               file=sys.stderr)
     for line in withheld_detail:
         print("  supervisors withheld: %s" % line, file=sys.stderr)
+    if carried_boards:
+        print("  %d board(s) carried from the last shipped file (CARRIED lines "
+              "above)" % carried_boards, file=sys.stderr)
 
     # An address on a domain that cannot receive mail is a contact a reader
     # gets no bounce from; the withhold list drops it and keeps the name,

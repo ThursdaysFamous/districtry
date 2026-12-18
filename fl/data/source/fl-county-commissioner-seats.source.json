@@ -1,0 +1,955 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://alachuacounty.us/Depts/BOCC": {
+   "bytes": 99847,
+   "client": "token",
+   "final": "https://alachuacounty.us/Depts/BOCC/Pages/BOCC.aspx",
+   "names": [
+    "Anna Prizzia",
+    "Charles \"Chuck\" Chestnut, IV",
+    "Ken Cornell",
+    "Mary Alford",
+    "Tina Certain"
+   ],
+   "read": "2026-12-09",
+   "sha256": "ed5dbf567e79668ee7cca1766d625f85efb59db410eedd3432b0e7c8ffb99365"
+  },
+  "https://bradfordcountyfl.gov/county-commisisoners/": {
+   "bytes": 90523,
+   "client": "token",
+   "final": "https://bradfordcountyfl.gov/county-commisisoners/",
+   "names": [
+    "Carolyn Spooner",
+    "Chris Dougherty",
+    "Diane Andrews",
+    "Jason Bennett",
+    "Tom Germano"
+   ],
+   "read": "2026-12-09",
+   "sha256": "1201aaba407d3d05bb483e5fdd88fb2a8fb8ea2ddc1cabcf56221cc133f69794"
+  },
+  "https://charlottecountyfl.gov/commission-office/": {
+   "bytes": 70567,
+   "client": "token",
+   "final": "https://charlottecountyfl.gov/commission-office/",
+   "names": [
+    "Bill Truex",
+    "Joe Tiseo",
+    "John M. Fleming",
+    "Ken Doherty",
+    "Kim Amontree"
+   ],
+   "read": "2026-12-09",
+   "sha256": "0d0d32a5be80d47825b7333d2d21d75f7d9e17cc1a6df9d3b5ca8c11691ae8af"
+  },
+  "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners": {
+   "bytes": 186848,
+   "client": "token",
+   "final": "https://cms.leoncountyfl.gov/Government/County-Commission/Meet-Your-Commissioners",
+   "names": [
+    "Bill Proctor",
+    "Brian Welch",
+    "Carolyn D. Cummings",
+    "Christian Caban",
+    "David T. O'Keefe",
+    "Nick Maddox",
+    "Rick Minor"
+   ],
+   "read": "2026-12-09",
+   "sha256": "1065c773e28a66b373be33f96975c7afa03e91411a609839e5ab17f5c7ca9ee6"
+  },
+  "https://desotobocc.com/315/Commissioners": {
+   "bytes": 186887,
+   "client": "token",
+   "final": "https://desotobocc.com/315/Commissioners",
+   "names": [
+    "Elton Langford",
+    "Jerod Gross",
+    "Judy Schaefer",
+    "Steve Hickox"
+   ],
+   "read": "2026-12-09",
+   "sha256": "e2f3df17e8b6ca716a07baf3c946ac417423487b52abe5dbff3227ae90149861"
+  },
+  "https://discover.pbc.gov/countycommissioners/Pages/default.aspx": {
+   "bytes": 114162,
+   "client": "token",
+   "final": "https://discover.pbc.gov/countycommissioners/Pages/default.aspx",
+   "names": [
+    "Bobby Powell Jr.",
+    "Erica Whitfield",
+    "Joel G. Flores",
+    "Katherine M. Waldron",
+    "Marci Woodward",
+    "Maria G. Marino",
+    "Maria Sachs"
+   ],
+   "read": "2026-12-09",
+   "sha256": "4c0c9a8731fc6d1cd43e2dc9bc249d70d0fa6ed03480f91883ca63d5f6049e51"
+  },
+  "https://dixievotes.gov/about-us/your-elected-officials/": {
+   "bytes": 234014,
+   "client": "token",
+   "final": "https://dixievotes.gov/about-us/your-elected-officials/",
+   "names": [],
+   "read": "2026-12-09",
+   "sha256": "4a9ac82e89eec8c0048085a40b2b41aa4fd8fa2c5fd87e311ab862a0d2616063"
+  },
+  "https://gilchrist.fl.us/board-of-county-commissioners/": {
+   "bytes": 78786,
+   "client": "token",
+   "final": "https://gilchrist.fl.us/board-of-county-commissioners/",
+   "names": [
+    "Cody NesSmith",
+    "Darrell Smith",
+    "Kenrick Thomas",
+    "Sharon A Langford",
+    "Tommy Langford"
+   ],
+   "read": "2026-12-09",
+   "sha256": "bfd2450f9148f26894f4b41eace7184d08da271a1591439028eb4f01f4e3bc01"
+  },
+  "https://hamiltoncountyfl.com/board-of-county-commissioners/": {
+   "bytes": 79864,
+   "client": "token",
+   "final": "https://hamiltoncountyfl.com/board-of-county-commissioners/",
+   "names": [
+    "James Howell",
+    "Jimmy Murphy",
+    "Josh Altman",
+    "Richie McCoy",
+    "Travis Erixton"
+   ],
+   "read": "2026-12-09",
+   "sha256": "ffcb677ecf06c71a44392d3cd5dbe2f8d4f6dfc23353299c2be422ef4097e3e4"
+  },
+  "https://hcfl.gov/government/board-of-county-commissioners": {
+   "bytes": 123779,
+   "client": "token",
+   "final": "https://hcfl.gov/government/board-of-county-commissioners",
+   "names": [
+    "Aileen Rodriguez",
+    "Chris Boles",
+    "Christine Miller",
+    "Gwen Myers",
+    "Harry Cohen",
+    "Ken Hagan",
+    "Neil Manimala"
+   ],
+   "read": "2026-12-09",
+   "sha256": "399c0f6a8619b16c3217e5c52fa2335b9b923555fd3775a3eb5170475d98f2da"
+  },
+  "https://highlandsfl.gov/county_commissioners/index.php": {
+   "bytes": 154787,
+   "client": "token",
+   "final": "https://highlandsfl.gov/county_commissioners/index.php",
+   "names": [
+    "Chris Campbell",
+    "Don Elwell",
+    "Frank Youngman",
+    "Kevin Roberts",
+    "Scott Kirouac"
+   ],
+   "read": "2026-12-09",
+   "sha256": "ba5402d1984931655088c9b26e32ed272b99e2d067f92f92d2c80f4c39b8ceea"
+  },
+  "https://holmescountyfla.com/board-of-county-commissioners/": {
+   "bytes": 68710,
+   "client": "token",
+   "final": "https://holmescountyfla.com/board-of-county-commissioners/",
+   "names": [
+    "Clint Erickson",
+    "Earl Stafford",
+    "Mitch Johnson",
+    "Wilmer Stafford"
+   ],
+   "read": "2026-12-09",
+   "sha256": "99c5d637ce2750fba06e1adcf723c8bf98c9ac6f4a68ace569064c15455999b2"
+  },
+  "https://indianriver.gov/government/board_of_county_commissioners/index.php": {
+   "bytes": 97380,
+   "client": "token",
+   "final": "https://indianriver.gov/government/board_of_county_commissioners/index.php",
+   "names": [
+    "Deryl Loar",
+    "Jennifer Pippin",
+    "Joe Earman",
+    "Laura Moss",
+    "Susan Adams"
+   ],
+   "read": "2026-12-09",
+   "sha256": "9e728312adf350d3e55a56f7721b0482d8be7c3a826df8a70388c3d549a98764"
+  },
+  "https://jacksoncountyfl.gov/jackson-county-commissioners/": {
+   "bytes": 59760,
+   "client": "token",
+   "final": "https://jacksoncountyfl.gov/government/jackson-county-commissioners/",
+   "names": [
+    "Donnie Branch",
+    "Jamey Westbrook",
+    "Paul Donofro Jr.",
+    "Peter Sonny Fortunato",
+    "Willie Spires"
+   ],
+   "read": "2026-12-09",
+   "sha256": "ab18ac86358f82a048b9bbfeee257b9c89c6cbfd5a745ee0d711262f1f943f66"
+  },
+  "https://jeffersoncountyfl.gov/board-of-county-commissioners/": {
+   "bytes": 190614,
+   "client": "token",
+   "final": "https://jeffersoncountyfl.gov/board-of-county-commissioners/",
+   "names": [
+    "Austin Hosford",
+    "Ben White",
+    "Gene Hall",
+    "J.T. Surles",
+    "Jessica Gramling"
+   ],
+   "read": "2026-12-09",
+   "sha256": "13f52564b62a29c2b69e6f463476c3964289558bd7ddefc93f6288b421766235"
+  },
+  "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/": {
+   "bytes": 102994,
+   "client": "token",
+   "final": "https://lafayettecountyfl.org/our-county/board-of-county-commissioners/",
+   "names": [
+    "Andrew Branche",
+    "Anthony Adams",
+    "Lance Lamb",
+    "Lisa Walker",
+    "Mason Byrd"
+   ],
+   "read": "2026-12-09",
+   "sha256": "236634cb7e5038311657fb646fad6961e3146687efbe1e1da1ebe25c5d88a05a"
+  },
+  "https://levycounty.org/212/Board-of-County-Commissioners": {
+   "bytes": 103328,
+   "client": "token",
+   "final": "https://levycounty.org/212/Board-of-County-Commissioners",
+   "names": [
+    "Charlie Kennedy",
+    "Desiree Mills",
+    "Johnny Hiers",
+    "Matt Lemery"
+   ],
+   "read": "2026-12-09",
+   "sha256": "da4ba56c7b213d955a57894cc0e45ecdf74957b2680c3c52e098d7cd0d857fda"
+  },
+  "https://libertycountyfl.org/county-commissioners/": {
+   "bytes": 89903,
+   "client": "token",
+   "final": "https://libertycountyfl.org/county-commissioners/",
+   "names": [
+    "Derrick Arnold",
+    "Dewayne Branch",
+    "Doyle Brown",
+    "Hannah Casseaux",
+    "Jim Johnson"
+   ],
+   "read": "2026-12-09",
+   "sha256": "c21554aad90b2620969c7839ee6840bbdb3ffe84898c70a1f55e75a4dd907078"
+  },
+  "https://madisoncountyfl.com/meet-your-commissioners/": {
+   "bytes": 141367,
+   "client": "token",
+   "final": "https://madisoncountyfl.com/our-county/meet-your-commissioners/",
+   "names": [
+    "Alfred Martin",
+    "Donnie Waldrep",
+    "Rick Davis",
+    "Ronnie Moore"
+   ],
+   "read": "2026-12-09",
+   "sha256": "51f1790453c909294b2cad6d342a0305c1c3adb85f0930ada376f83539f33ef8"
+  },
+  "https://monroecounty-fl.gov/": {
+   "bytes": 164329,
+   "client": "token",
+   "final": "https://monroecounty-fl.gov/",
+   "names": [
+    "Craig Cates",
+    "David Rice",
+    "Holly Merrill Raschein",
+    "Jim Scholl",
+    "Michelle Lincoln"
+   ],
+   "read": "2026-12-09",
+   "sha256": "c360b1552dc9a4e73c25527b6e30bfa2336e74ae39f0de7c2ca8943138004b9a"
+  },
+  "https://myescambia.com/elected-officials/commissioners": {
+   "bytes": 81668,
+   "client": "token",
+   "final": "https://myescambia.com/elected-officials/commissioners",
+   "names": [
+    "Joe Vinson",
+    "Lumon May",
+    "Mike Kohler",
+    "Steve Stroberger",
+    "Steven Barry"
+   ],
+   "read": "2026-12-09",
+   "sha256": "e9bde16fe604e227d40ea17b84fbc29361efbe3e2ca2ab0ca13e60cd0c953536"
+  },
+  "https://myokaloosa.com/board-county-commissioners": {
+   "bytes": 48799,
+   "client": "token",
+   "final": "https://myokaloosa.com/board-county-commissioners",
+   "names": [
+    "Carolyn Ketchel",
+    "Drew Palmer",
+    "Paul Mixon",
+    "Sherri Cox",
+    "Trey Goodwin"
+   ],
+   "read": "2026-12-09",
+   "sha256": "5488c232366c4ca5fb4aaa795fab560ec8915c670305e58c0328e8ceb8b3dedd"
+  },
+  "https://ocfl.net/BoardofCommissioners.aspx": {
+   "bytes": 49702,
+   "client": "token",
+   "final": "https://ocfl.net/BoardofCommissioners.aspx",
+   "names": [
+    "Johanna López",
+    "Kamia Brown",
+    "Kelly Martinez Semrad",
+    "Michael \"Mike\" Scott",
+    "Nicole H. Wilson",
+    "Patricia Rumph",
+    "Tiffany Moore Russell",
+    "Victor \"Vic\" Torres"
+   ],
+   "read": "2026-12-09",
+   "sha256": "416494fb3d1ef8e4eb8d5dc9c5001bb4e72b43ec8ad61a20eacb5d8001c756a1"
+  },
+  "https://pinellas.gov/pinellas-county-board-of-county-commissioners/": {
+   "bytes": 294456,
+   "client": "token",
+   "final": "https://pinellas.gov/pinellas-county-board-of-county-commissioners/",
+   "names": [
+    "Chris Latvala",
+    "Chris Scherer",
+    "Dave Eggers",
+    "Kathleen Peters",
+    "René Flowers",
+    "Tim Hughes",
+    "Vince Nowicki"
+   ],
+   "read": "2026-12-09",
+   "sha256": "b3b4e6cae32c468e921372026a64374aaa542c564fdcc07a632501656a3ddcce"
+  },
+  "https://suwanneecountyfl.gov/county-commissioners/": {
+   "bytes": 105833,
+   "client": "token",
+   "final": "https://suwanneecountyfl.gov/county-commissioners/",
+   "names": [
+    "Don Hale",
+    "Franklin White",
+    "Leo Mobley",
+    "Shea DeLoach",
+    "Travis Land"
+   ],
+   "read": "2026-12-09",
+   "sha256": "85d0465649f85c41c11f2b6a44ab56e099ec907875901e43b273446aee812f6e"
+  },
+  "https://taylorcountygov.com/government/county_commissioners/index.php": {
+   "bytes": 40395,
+   "client": "token",
+   "final": "https://taylorcountygov.com/government/county_commissioners/index.php",
+   "names": [
+    "Jamie English",
+    "Michael Newman",
+    "Thomas Demps",
+    "Wendy Slaughter"
+   ],
+   "read": "2026-12-09",
+   "sha256": "beaea6ac807186ffa13122c8be21e9760fcd4b99e83d6e1dc37671ca29fa7dad"
+  },
+  "https://unionflvotes.com/resources/union-county-commissioners/": {
+   "bytes": 125005,
+   "client": "token",
+   "final": "https://unionflvotes.com/resources/union-county-commissioners/",
+   "names": [
+    "Channing Dobbs",
+    "Donna Jackson",
+    "Mac Johns",
+    "Melissa McNeal",
+    "Willie Croft"
+   ],
+   "read": "2026-12-09",
+   "sha256": "2bd13126ff749731beb8931b6a642997ef91c3c49f16f75743d6dfa974a907e1"
+  },
+  "https://votebakerfl.gov": {
+   "bytes": 36492,
+   "client": "token",
+   "final": "https://votebakerfl.gov",
+   "names": [],
+   "read": "2026-12-09",
+   "sha256": "56cb929e2a2cf4f1747a949cf1ee0d21405f21f40acac4f30ec2864b37a18a6d"
+  },
+  "https://voteseminole.gov/elections/elected-officials/": {
+   "bytes": 181194,
+   "client": "token",
+   "final": "https://voteseminole.gov/elections/elected-officials/",
+   "names": [
+    "Andria Herr",
+    "Bob Dallari",
+    "Charline Lorraine Santos",
+    "Jay Zembower",
+    "Lee Constantine"
+   ],
+   "read": "2026-12-09",
+   "sha256": "cc86ceda57b1db5c1a8ef2bda687e64d9185ce9748a0798471ec3235822c469a"
+  },
+  "https://washingtonfl.com/our-county/board-of-commissioners/": {
+   "bytes": 95217,
+   "client": "token",
+   "final": "https://washingtonfl.com/our-county/board-of-commissioners/",
+   "names": [
+    "Ashlynn Marquez",
+    "David Corbin",
+    "Joey Brock",
+    "Leigh (Lee) Cope",
+    "Wesley Griffin"
+   ],
+   "read": "2026-12-09",
+   "sha256": "a31464dade4bb8e2131d03162badfa01d16edcb058e6a6b383b8bfd60480a828"
+  },
+  "https://www.baycountyfl.gov/305/County-Commissioners": {
+   "bytes": 115929,
+   "client": "token",
+   "final": "https://www.baycountyfl.gov/305/County-Commissioners",
+   "names": [
+    "Clair Pease",
+    "Daniel Raffield",
+    "Doug Crosby",
+    "Robert Carroll",
+    "Scott Duvall"
+   ],
+   "read": "2026-12-09",
+   "sha256": "d6c55856e9b84c1a273603b3a385500d22362de91dfb7766210b02a31b8bef42"
+  },
+  "https://www.browardvotes.gov/candidates/elected-officials": {
+   "bytes": 611123,
+   "client": "token",
+   "final": "https://browardvotes.gov/candidates/elected-officials",
+   "names": [
+    "Alexandra P. Davis",
+    "Hazelle Rogers",
+    "Michael I. Udine",
+    "Nan H. Rich",
+    "Steven Anthony Geller"
+   ],
+   "read": "2026-12-09",
+   "sha256": "bcc1f2974f6380cc2afd1433f685f3bfb3e03430830ab2df642765cd2b223d54"
+  },
+  "https://www.calhouncountyfl.gov/government/": {
+   "bytes": 179124,
+   "client": "token",
+   "final": "https://www.calhouncountyfl.gov/government/",
+   "names": [
+    "Ben Hall",
+    "Chad Bailey",
+    "Darryl O'Bryan",
+    "Lance Clemons",
+    "Scott Monlyn"
+   ],
+   "read": "2026-12-09",
+   "sha256": "4f9bd4297c3f5d81211ab4a7e3a53a3cf2f4bbb4d36913ee69cd5d6d58798e63"
+  },
+  "https://www.citruscounty.gov/government/county_commissioners/index.php": {
+   "bytes": 93155,
+   "client": "token",
+   "final": "https://www.citruscounty.gov/government/county_commissioners/index.php",
+   "names": [
+    "Holli Herndon",
+    "Holly L. Davis",
+    "Janet Barek",
+    "Jeff Kinnard",
+    "Stacey Worthington"
+   ],
+   "read": "2026-12-09",
+   "sha256": "c55a73eeaa83d6c589d95fbf47102a150c6dfe8b0c62f137aaadea9fcf288003"
+  },
+  "https://www.claycountygov.com/government/board-of-county-commissioners": {
+   "bytes": 421,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/clay-2026-11-28.txt",
+   "final": "https://www.claycountygov.com/government/board-of-county-commissioners",
+   "names": [
+    "Betsy Condon",
+    "Jim Renninger",
+    "John Sgromolo",
+    "Kristen Burke",
+    "Leroy Edwards"
+   ],
+   "read": "2026-11-28",
+   "sha256": "aa5cc09320a57b23f11c902dc80bea7fdb75e1bd4cf83b763b954882cc38f408"
+  },
+  "https://www.collier.gov/Collier-County/Board-of-County-Commissioners": {
+   "bytes": 127323,
+   "client": "token",
+   "final": "https://www.collier.gov/Collier-County/Board-of-County-Commissioners",
+   "names": [
+    "Burt L. Saunders",
+    "Chris Hall",
+    "Dan Kowal",
+    "Rick LoCastro",
+    "William L. McDaniel, Jr."
+   ],
+   "read": "2026-12-09",
+   "sha256": "2315ad1ac84addefaa72c77a1eea7281126e08bfcfa894c9dccf2c61e086a671"
+  },
+  "https://www.columbiacountyfla.com/CountyCommissioners.aspx": {
+   "bytes": 42944,
+   "client": "token",
+   "final": "https://www.columbiacountyfla.com/CountyCommissioners.aspx",
+   "names": [
+    "Chris Dicks",
+    "Clint Pittman",
+    "Kevin Parnell",
+    "Robbie Hollingsworth",
+    "Tim Murphy"
+   ],
+   "read": "2026-12-09",
+   "sha256": "16c9384a440d080a4883e8f934dfeaa71d8e6a157d036e20afc9dadd4fc6cde3"
+  },
+  "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners": {
+   "bytes": 138790,
+   "client": "token",
+   "final": "https://www.flaglercounty.gov/Government/Board-of-County-Commissioners",
+   "names": [
+    "Andy Dance",
+    "Kim Carney",
+    "Leann Pennington",
+    "Pam Richardson",
+    "Theresa Pontieri"
+   ],
+   "read": "2026-12-09",
+   "sha256": "c6853c69aca64ab33e29d7c444d5000796c0113e68abc6d912551dd6dfff5030"
+  },
+  "https://www.franklincountyflorida.com/county-government/board-of-commissioners/": {
+   "bytes": 76684,
+   "client": "token",
+   "final": "https://www.franklincountyflorida.com/county-government/board-of-commissioners/",
+   "names": [
+    "Anthony Croom, Jr.",
+    "Cheryl K. Sanders",
+    "Jessica Varnes Ward",
+    "Ottice D. Amison",
+    "Ricky Jones"
+   ],
+   "read": "2026-12-09",
+   "sha256": "cde73ac40225f59fa53a6d0ce2454b18bd6787df4c13d0d750d13e6b8f813ebc"
+  },
+  "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners": {
+   "bytes": 481,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/gadsden-2026-11-28.txt",
+   "final": "https://www.gadsdencountyfl.gov/commission/board-of-county-commissioners",
+   "names": [
+    "Brown, Michael",
+    "Green, Ronterious \"Ron\"",
+    "Hinson, Eric",
+    "Simpkins, Alonzetta",
+    "Wood, Shawn"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4353f200a11fd781fdd7411d2f2cb25983edc49e5f1d706f2ac2bf4659c2aa1a"
+  },
+  "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners": {
+   "bytes": 1848189,
+   "client": "token",
+   "final": "https://www.gulfcounty-fl.gov/county_government/board_of_county_commissioners",
+   "names": [
+    "Jack Husband",
+    "Phillip McCroan",
+    "Randy Pridgeon",
+    "Sandy Quinn",
+    "Spike McLemore"
+   ],
+   "read": "2026-12-09",
+   "sha256": "1a359eb416c7a9a3ee18e7530fa0d9d87c279abaa9dcf950970a275b41b4a967"
+  },
+  "https://www.hardeecountyfl.gov/government/district-commissioners/": {
+   "bytes": 156238,
+   "client": "token",
+   "final": "https://www.hardeecountyfl.gov/government/district-commissioners/",
+   "names": [
+    "Donald Chancey",
+    "Kenny Miller",
+    "Noey Flores",
+    "Russell Melendy",
+    "Tim Wells"
+   ],
+   "read": "2026-12-09",
+   "sha256": "8659f4f0b1e3a592d6ac19c68c7941edf8aa3ebec31fd3ce7ea112e73bd0fa26"
+  },
+  "https://www.hendryfla.net/government/county_commission/index.php": {
+   "bytes": 62710,
+   "client": "token",
+   "final": "https://www.hendryfla.net/government/county_commission/index.php",
+   "names": [
+    "Emma Byrd",
+    "Emory \"Rowdy\" Howard",
+    "Michael Atkinson",
+    "Mitchell Wills",
+    "Ramon Iglesias"
+   ],
+   "read": "2026-12-09",
+   "sha256": "b7f0561df5dfc713c8092a945a259316adeb8ae50963893343ed3a07ac8f8402"
+  },
+  "https://www.hernandocounty.us/county-government/board-of-county-commissioners/": {
+   "bytes": 99260,
+   "client": "token",
+   "final": "https://www.hernandocounty.us/county-government/board-of-county-commissioners/",
+   "names": [
+    "Jeff Holcomb",
+    "John Allocco",
+    "Kathryn Birren",
+    "Ryan Amsler",
+    "Steve Champion"
+   ],
+   "read": "2026-12-09",
+   "sha256": "fde0994c66f08ac66fc311c73725545b3ef0d52136f8702d466db4ffbfedd7d4"
+  },
+  "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners": {
+   "bytes": 632,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/lake-2026-11-28.txt",
+   "final": "https://www.lakecountyfl.gov/309/Board-of-County-Commissioners",
+   "names": [
+    "Anthony Sabatini",
+    "Kirby Smith",
+    "Leslie Campione",
+    "Sean M. Parks",
+    "Timothy Morris"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7dfeb474d8b6561ed3be1cd753979eb57456a3a00d1466a5daf96cf6b89f49f3"
+  },
+  "https://www.leefl.gov/bocc": {
+   "bytes": 702,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/lee-2026-11-28.txt",
+   "final": "https://www.leefl.gov/bocc",
+   "names": [
+    "Amanda Cochran",
+    "Brian Hamman",
+    "Cecil Pendergrass",
+    "David Mulicka",
+    "Kevin Ruane"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3a5be3f8214eacbb7c19684099944c901fac0c55e5e1c67140ce07bc57b3a838"
+  },
+  "https://www.marionfl.org/my-commissioners": {
+   "bytes": 658,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/marion-2026-11-28.txt",
+   "final": "https://www.marionfl.org/my-commissioners",
+   "names": [
+    "Craig Curry",
+    "Jeff Bairstow",
+    "Matt McClain",
+    "Michelle Stone",
+    "Mike Crimi"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6f51082391e2813489dcfb3050998864e66c372949da3e4ae4d9e3699ba93f63"
+  },
+  "https://www.martin.fl.us/Commissioners": {
+   "bytes": 106794,
+   "client": "token",
+   "final": "https://www.martin.fl.us/Commissioners",
+   "names": [
+    "Christopher Collins",
+    "Edward V. Ciampi",
+    "Eileen Vargas",
+    "J. Blake Capps",
+    "Sarah Heard"
+   ],
+   "read": "2026-12-09",
+   "sha256": "5efc251c4ef57da7524aaa92b5f06b2ed62cb8b90c43930d2a8f87f39420c81e"
+  },
+  "https://www.miamidade.gov/global/government/commission/home.page": {
+   "bytes": 781,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/miami-dade-2026-11-28.txt",
+   "final": "https://www.miamidade.gov/global/government/commission/home.page",
+   "names": [
+    "Anthony Rodriguez",
+    "Danielle Cohen Higgins",
+    "Juan Carlos \"JC\" Bermudez",
+    "Keon Hardemon",
+    "Kionne L. McGhee",
+    "Marleine Bastien",
+    "Micky Steinberg",
+    "Natalie Milian Orbis",
+    "Oliver G. Gilbert, III",
+    "Raquel A. Regalado",
+    "René Garcia",
+    "Roberto J. Gonzalez",
+    "Vicki L. Lopez"
+   ],
+   "read": "2026-11-28",
+   "sha256": "addc396132f36235896dd9477b3b116e530d7d4437423a042a5cda3440888231"
+  },
+  "https://www.miamidade.gov/global/government/mayor/home.page": {
+   "bytes": 243,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/miami-dade-mayor-2026-11-28.txt",
+   "final": "https://www.miamidade.gov/global/government/mayor/home.page",
+   "names": [
+    "Daniella Levine Cava"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cb0df34f8d81d36158005f3f6acd94f69c398d40cfeb32ad276fbea2bd8c5d84"
+  },
+  "https://www.myglades.com/commissioners/index.php": {
+   "bytes": 696,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/glades-2026-11-28.txt",
+   "final": "https://www.myglades.com/commissioners/index.php",
+   "names": [
+    "Hattie Taylor",
+    "Jefferson Barnes",
+    "Jeffrey Patterson",
+    "Jerry Sapp",
+    "Tim Stanley"
+   ],
+   "read": "2026-11-28",
+   "sha256": "49b1c3cbeddb14eab6cbd414f55611a8a74fa9b4f082d1f948b12dc74ba7b4fd"
+  },
+  "https://www.mymanatee.org/government/government-information/board-of-county-commissioners": {
+   "bytes": 137476,
+   "client": "token",
+   "final": "https://www.mymanatee.org/government/government-information/board-of-county-commissioners",
+   "names": [
+    "Amanda Ballard",
+    "Bob McCann",
+    "Elizabeth Arnold",
+    "George Kruse",
+    "Mike Rahn",
+    "Tal Siddique",
+    "Tara Poulton"
+   ],
+   "read": "2026-12-09",
+   "sha256": "d837d2ab12e24e25aea589dddaf508b1c783f26ab60bd7397766dbb07f39d003"
+  },
+  "https://www.mywakulla.com/meet_your_commissioners/index.php": {
+   "bytes": 55226,
+   "client": "token",
+   "final": "https://www.mywakulla.com/meet_your_commissioners/index.php",
+   "names": [
+    "Carrie Hughes",
+    "Fred Nichols",
+    "Josh Lawhon",
+    "Ralph Thomas",
+    "Valerie Russell"
+   ],
+   "read": "2026-12-09",
+   "sha256": "3496c3b47cd85126214762ca785ec575f30fe0ed0bc34d7a01c65914107e137f"
+  },
+  "https://www.mywaltonfl.gov/112/Commissioners": {
+   "bytes": 105258,
+   "client": "token",
+   "final": "https://www.mywaltonfl.gov/112/Commissioners",
+   "names": [
+    "Dan Curry",
+    "Jim Bagby",
+    "Tony Anderson",
+    "Warren Whitaker"
+   ],
+   "read": "2026-12-09",
+   "sha256": "b9ba65b4434c394cd973ddaf6453f9595e4ac848a87283a81ae7e99275136d20"
+  },
+  "https://www.nassaucountyfl.com/95/Meet-the-Commissioners": {
+   "bytes": 127165,
+   "client": "token",
+   "final": "https://www.nassaucountyfl.com/95/Meet-the-Commissioners",
+   "names": [
+    "A.M. \"Hupp\" Huppmann",
+    "Alyson R. McCullough",
+    "Jeff Gray",
+    "John F. Martin",
+    "Klynt A. Farmer"
+   ],
+   "read": "2026-12-09",
+   "sha256": "045419ce3f66ade809f9ec5f20fb654a90d0c65d6b596d49ac5076a8c129c8f5"
+  },
+  "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners": {
+   "bytes": 854,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/okeechobee-2026-11-28.txt",
+   "final": "https://www.okeechobeecountyfl.gov/government/board-of-county-commissioners",
+   "names": [
+    "Bradley Goodbread",
+    "David Hazellief",
+    "Frank DeCarlo",
+    "Michael Sumner",
+    "Terry Burroughs"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cc5e8d2cbce9078cd6d557b20e12942610fa80025233871c1e753cf4c4fcf412"
+  },
+  "https://www.osceola.org/Government/Board-of-County-Commissioners": {
+   "bytes": 145580,
+   "client": "token",
+   "final": "https://www.osceola.org/Government/Board-of-County-Commissioners",
+   "names": [
+    "Brandon Arrington",
+    "Mary Downey",
+    "Peggy Choudhry",
+    "Ricky Booth",
+    "Viviana Janer"
+   ],
+   "read": "2026-12-09",
+   "sha256": "58717c778da506015e4ce270ab95b59ea8c2be89ee32dceb82401ed125b293cf"
+  },
+  "https://www.pascocountyfl.gov/government/county_commissioners/index.php": {
+   "bytes": 195404,
+   "client": "token",
+   "final": "https://www.pascocountyfl.gov/government/county_commissioners/index.php",
+   "names": [
+    "Jack Mariano",
+    "Kathryn Starkey",
+    "Lisa Yeager",
+    "Ron Oakley",
+    "Seth Weightman"
+   ],
+   "read": "2026-12-09",
+   "sha256": "79bf0b9fabf86f3716adaf924a65373a4a8c04803d2e6ac411b934adf80382ea"
+  },
+  "https://www.polkfl.gov/about/board-of-county-commissioners/": {
+   "bytes": 602748,
+   "client": "token",
+   "final": "https://www.polkfl.gov/about/board-of-county-commissioners/",
+   "names": [
+    "Becky Troutman",
+    "Bill Braswell",
+    "Michael Scott",
+    "Omar Arroyo",
+    "Rick Wilson"
+   ],
+   "read": "2026-12-09",
+   "sha256": "c9bc667c11a6ce3fb0c3ab122db0cd3060bf5086968619f3d1e813329bba210b"
+  },
+  "https://www.putnam-fl.gov/": {
+   "bytes": 325755,
+   "client": "token",
+   "final": "https://www.putnam-fl.gov/",
+   "names": [
+    "JR Newbold",
+    "Josh Alexander",
+    "Larry Harvey",
+    "Leota Wilkinson",
+    "Walton Pellicer"
+   ],
+   "read": "2026-12-09",
+   "sha256": "cd73a89f12acbcaf5ef94ff506bb3dcfc4bbb6f6fd17a1287410b9562bdbc6c6"
+  },
+  "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners": {
+   "bytes": 122178,
+   "client": "token",
+   "final": "https://www.santarosa.fl.gov/444/Board-of-County-Commissioners",
+   "names": [
+    "Bobby Burkett",
+    "Colten Wright",
+    "Dean Light",
+    "Jeff Ates",
+    "Rhett Rowell"
+   ],
+   "read": "2026-12-09",
+   "sha256": "f6ad5a74289f236af35db6f7c35cce88cf9a7e7e1a5712604d1a3918bc5c22ec"
+  },
+  "https://www.scgov.net/government/county-commission-bcc": {
+   "bytes": 733,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/sarasota-2026-11-28.txt",
+   "final": "https://www.scgov.net/government/county-commission-bcc",
+   "names": [
+    "Jim DeNiro",
+    "Mark Smith",
+    "Ron Cutsinger",
+    "Teresa Mast",
+    "Tom Knight"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a66d0887aaa6911590e4a5c82b0a75735f3ffc74fd88610cb6d58037b21b384f"
+  },
+  "https://www.sjcfl.us/departments/board-of-county-commissioners/": {
+   "bytes": 261449,
+   "client": "token",
+   "final": "https://www.sjcfl.us/departments/board-of-county-commissioners/",
+   "names": [
+    "Ann Taylor",
+    "Christian Whitehurst",
+    "Clay Murphy",
+    "Krista Joseph",
+    "Martin Pyszczymuka"
+   ],
+   "read": "2026-12-09",
+   "sha256": "92b85657d2a42c4ef513407ce269861c80496adaf71188bd24424d3312d95675"
+  },
+  "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners": {
+   "bytes": 446,
+   "client": "hand",
+   "excerpt": "fl/data/source/commissioners/st-lucie-2026-11-28.txt",
+   "final": "https://www.stlucieco.gov/departments-and-services/board-of-county-commissioners",
+   "names": [
+    "Cathy Townsend",
+    "Erin Lowry",
+    "James Clasby",
+    "Jean Eddy Leroy",
+    "Larry Leet"
+   ],
+   "read": "2026-11-28",
+   "sha256": "76cbad3005d551a29718c5701db76099ce4213e74d3dc6bafaafe5667522e7d8"
+  },
+  "https://www.sumtercountyfl.gov/67/About-the-Commissioners": {
+   "bytes": 80421,
+   "client": "token",
+   "final": "https://www.sumtercountyfl.gov/67/About-the-Commissioners",
+   "names": [
+    "Andrew Bilardello",
+    "Debora K. Butterfield",
+    "Don Wiley",
+    "Jeffrey A. Bogue",
+    "Todd Coon"
+   ],
+   "read": "2026-12-09",
+   "sha256": "57e3d4cefde20412706c3f43230bc5e2d1f620b648ba12051746b60f4739f948"
+  },
+  "https://www.volusia.org/government/county-council/": {
+   "bytes": 66478,
+   "client": "token",
+   "final": "https://www.volusia.org/government/county-council/",
+   "names": [
+    "Danny Robins",
+    "David Santiago",
+    "Don Dempsey",
+    "Jake Johansson",
+    "Jeff Brower",
+    "Matt Reinhart",
+    "Troy Kent"
+   ],
+   "read": "2026-12-09",
+   "sha256": "3812effbee6a294c7c87e66680012aac18b0728ff463bf2022073642ff94811e"
+  },
+  "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials": {
+   "bytes": 166210,
+   "client": "token",
+   "final": "https://www.votebrevard.gov/Voter-Information/Contact-Your-Elected-Officials/County-Government-Officials",
+   "names": [
+    "Kim Adkinson",
+    "Micah Loyd",
+    "Rob Feltner",
+    "Thad Altman",
+    "Tyler Sirois"
+   ],
+   "read": "2026-12-09",
+   "sha256": "0ba0508f1c4b6f4a7cdbf0bd329bb5fdb7ea0b5e1eb16051d0c5933ac9a64dc9"
+  }
+ }
+}

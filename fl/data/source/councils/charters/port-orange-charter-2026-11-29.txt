@@ -1,0 +1,8 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/fl/port_orange/codes/code_of_ordinances?nodeId=PTICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+CHARTER
+Sec. 5.05. - Council districts; adjustments of districts.
+(a) Number of districts. There shall be four (4) city council districts pending subsequent changes by the districting commission established in section 5.05(b).
+(b) ... After the division of the city into districts, one, but not more than two, council members shall reside in and qualify from each district, but shall be elected from the city at large.
+The mayor shall be an elector of the city elected to a four-year term by the electors of the city, except as otherwise provided in this charter.

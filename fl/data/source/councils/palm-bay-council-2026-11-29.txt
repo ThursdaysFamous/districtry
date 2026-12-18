@@ -1,0 +1,11 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+URL: https://www.palmbayfl.gov/government/mayor-city-council (served at https://www.palmbayfl.gov/government/city-departments-f-to-z/legislative/mayor-city-council)
+(This app's reader: robots.txt and the page both answer HTTP 403, measured 2026-11-29.)
+"The City Council is comprised of the following five (5) members:"
+Mayor Medina / "Mayor Rob Medina has been a resident of Palm Bay ..." / Email: MayorRobMedina@palmbayfl.gov / Term Begins: November 2024 / Term Expires: November 2028
+Deputy Mayor Jaffe / Email: seat5@palmbayfl.gov / Term Begins: November 2026 / Term Expires: November 2030
+Councilman Hammer / Email: seat2@palmbayfl.gov / Term Begins: November 2024 / Term Expires: November 2028
+Councilman Langevin / Email: seat3@palmbayfl.gov / Term Begins: November 2024 / Term Expires: November 2028
+Councilman Johnson / "Kenny Johnson is a lifelong Brevard County resident ..." / Email: seat4@palmbayfl.gov / Term Begins: November 2026 / Term Expires: November 2030
+Every member's contact block prints the same telephone, (321) 952-3414 (the council office's line).
+The page prints only the surname of Jaffe, Hammer and Langevin.

@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "38.97864,-76.49077"; // Maryland State House, 100 State Circle, Annapolis, Anne Arundel County
-const OFFLINE = ["county", "us-house", "md-senate", "md-house"];
-const EXPECT_DISTRICT = { "county": "Anne Arundel County", "us-house": "3", "md-senate": "30", "md-house": "30A" };
+const OFFLINE = ["county", "us-house", "md-senate", "md-house", "md-appellate-circuit", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Anne Arundel County", "us-house": "3", "md-senate": "30", "md-house": "30A", "md-appellate-circuit": "5th Appellate Judicial Circuit", "voting-precinct": "Precinct 06-001" };
 const NEGATIVE_POINT = "38.35000,-74.95000"; // The Atlantic about 15 km east of Ocean City — outside Maryland and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here (control: the State Capitol returns Maryland), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any of the other batch-3 states' outlines. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maryland";
-const EXPECT_LAYERS = 10;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MarylandExplorer";
@@ -676,7 +676,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -838,13 +842,15 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2401600", NAME: "Annapolis city", BASENAME: "Annapolis", STATE: "24", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Annapolis\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Annapolis\ city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council, Ward 1/, /How the seats are elected/, /elected by Ward 1/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
@@ -871,7 +877,8 @@ try {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2499999", NAME: "Nowhere borough", BASENAME: "Nowhere", STATE: "24", LSADC: "21", FUNCSTAT: "A" },
-        want: [/Nowhere borough/],
+        want: [/Nowhere borough/, /Not named here/,
+          /Baltimore, Frederick, Gaithersburg, Rockville,\s+Bowie, Hagerstown, Annapolis, College Park, Salisbury and Laurel/],
         reject: [/local government over this point/]
       },
       {
@@ -880,6 +887,27 @@ try {
         props: { GEOID: "2400060", NAME: "Anne Arundel County Public Schools", STATE: "24" },
         want: [/Anne Arundel County Public Schools/],
         reject: []
+      },
+      {
+        name: "an election district names itself and its county and says it has no government",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "2400390468", NAME: "District 6", BASENAME: "6", STATE: "24", COUNTY: "003", LSADC: "28", FUNCSTAT: "N" },
+        want: [/District 6/, /Anne Arundel County/, /legal areas\s+with no functioning government/, /outside a city, town or village the county governs/],
+        reject: [/Baltimore city/]
+      },
+      {
+        name: "Baltimore city says it is an independent city whose own government governs",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "2451090000", NAME: "Baltimore city", BASENAME: "Baltimore", STATE: "24", COUNTY: "510", LSADC: "25", FUNCSTAT: "F" },
+        want: [/Baltimore city/, /independent city, outside every county/, /City, Town or Village card names it/],
+        reject: [/legal areas/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "2400390468", NAME: "District 6", BASENAME: "6", STATE: "24", COUNTY: "003", LSADC: "28", FUNCSTAT: "S" },
+        want: [/District 6/, /Anne Arundel County/],
+        reject: [/Government/]
       }
     ];
 
@@ -954,6 +982,32 @@ try {
   }
 
 
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in District 6, Anne Arundel
+  //     County, and 39.29040,-76.61220 is in Baltimore city (FUNCSTAT F)
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/District 6/, /Anne Arundel County/, /legal areas\s+with no functioning government/]],
+      ["Baltimore", "39.29040,-76.61220", [/Baltimore city/, /independent city/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
+
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
   //    point query cannot be filtered server-side — and over a land border it
@@ -1027,24 +1081,253 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap md-county-officials), so the card must name the
-  //    county, say how a Maryland county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS
+  //    AND SAYS HOW ITS SEATS ARE ELECTED (md-county-commissioners.json, since
+  //    2026-12-08). Every name is read from the shipped roster for the county
+  //    the shipped county file puts the point in, so the fixture moves with a
+  //    rebuild; each point was measured inside its county in that file on
+  //    2026-12-08. Anne Arundel elects by district, which the County Council
+  //    or Commission District layer draws, and the card says so; St.
+  //    Mary's elects every seat countywide and says so on each; Kent's names
+  //    come from the State Archives' 2026 results and the card credits them;
+  //    Calvert names the board that took office on 15 December 2026; and
+  //    Baltimore City, part of no county, points to the City card.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
+    const roster = shipped("md-county-commissioners.json");
+    const whole = /elected by the whole county/g;
+    const cases = [
+      { name: "the County card at the State House names Anne Arundel's seven council members by district and says the district layer draws them",
+        point: POINT,
+        want: [/Council, District 1/, /Council, District 7/, /Each district's own voters elect its council member/,
+          /County Council or Commission District layer draws Anne Arundel County's districts/, /Other county officials/],
+        unwanted: [whole, /does not draw/] },
+      { name: "the County card in Leonardtown names St. Mary's commissioners, its elected president first, each elected by the whole county",
+        point: "38.29120,-76.63550",
+        want: [/Commissioner, District 1/, /President/, /All five commissioners are elected by the whole county/],
+        perSeat: true, unwanted: [] },
+      { name: "the County card in Chestertown names Kent's commissioners from the State Archives' 2026 results and credits the Archives",
+        point: "39.20900,-76.06660",
+        want: [/Maryland State Archives' results of the November 3, 2026 election/, /appointment since would not show/],
+        perSeat: true, unwanted: [] },
+      { name: "the County card in Prince Frederick names Calvert's board, which took office on December 15, with no date sentence left",
+        point: "38.54040,-76.58440",
+        want: [/At large/],
+        perSeat: true, unwanted: [/December 15/, /names change/] },
+    ];
+    for (const c of cases) {
+      const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
+      const present = c.unwanted.filter((re) => { re.lastIndex = 0; return re.test(text); });
+      // a board the whole county elects: one "elected by the whole county" per seat, except a seat
+      // named "At large", which the card does not repeat it for
+      const seatsSaid = (text.match(whole) || []).length;
+      const needSaid = board.seats.filter((s) => s.name && !/at large/i.test(s.seat)).length;
+      const perSeatOk = !c.perSeat || seatsSaid >= needSaid;
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && names.length > 0 && missing.length === 0 &&
+        present.length === 0 && perSeatOk,
+        `file=${at.NAME} missing=${missing} unwanted=${present} wholeCountySeats=${seatsSaid}/${needSaid} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // Baltimore City is part of no county: its County card names no board
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=39.29040,-76.61220&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("the County card in Baltimore City says it is part of no county and points to the City card",
+        !info.error && /independent of every county/.test(text) && /City, Town or Village card names them/.test(text) &&
+          !/Other county officials/.test(text),
+        `text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
     const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (p) => {
+      await p.route("**/data/app/md-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected county council/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card still names the county, and names nobody, when the county board file fails",
+      !info.error && /Anne Arundel County/.test(text) && /did not load, so no name is shown/.test(text) && !/Gavin Buckley/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 9b. THE COUNTY COUNCIL OR COMMISSION DISTRICT LAYER DRAWS THE 13 COUNTIES
+  //     WHOSE DISTRICTS ELECT (md-commission-districts.json, since
+  //     2026-12-09). The district at each point, whose map it is and the
+  //     member's name are read from the shipped files, so the fixture moves
+  //     with a rebuild.
+  //       - At the State House (Anne Arundel, from the state's precincts), and
+  //         at build_md_commission_districts.py's own `inside` points for
+  //         Montgomery and Frederick (own maps, with members elected by the
+  //         whole county too), Prince George's (precincts, with at-large
+  //         members), Harford (lettered districts) and Somerset, the card
+  //         names the district and its own member alone, and whose map the
+  //         line is drawn from.
+  //       - In Calvert County, whose whole electorate elects every
+  //         commissioner, and in Baltimore City, part of no county, the layer
+  //         hides and stays on.
+  {
+    const districts = shipped("md-commission-districts.json");
+    const roster = shipped("md-county-commissioners.json");
+    for (const point of [POINT, "39.01029,-77.16999", "39.35294,-77.52175", "39.06462,-76.88350",
+                         "39.38312,-76.28958", "38.16041,-75.67737"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      // the county's note, which the card prints as where the names come from,
+      // can name other districts' members (Frederick's and Harford's name the
+      // seats that cite the State Archives)
+      const said = String(board.note || "") + String(board.current || "");
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name && !said.includes(s.name))
+        .map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Council or Commission District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Calvert County, whose whole electorate elects every commissioner", "38.53691,-76.55366"],
+                                  ["in Baltimore City, part of no county", "39.28397,-76.62049"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Council or Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
+  }
+
+  // 10. THE TEN CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND THE DISTRICTS OR WARDS OF SIX OF THEM ARE DRAWN
+  //     (md-city-councils.json and md-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each district point is
+  //     300 m or more inside its district on the map it is drawn from
+  //     (city_ward_maps --check holds it there).
+  //       - The City card at the State House, in Annapolis, names the mayor
+  //         and all 8 aldermen and says the City Council District layer draws
+  //         the city's wards; in Baltimore it names all 16, the Council
+  //         President among them; in Gaithersburg it names all 6 and says the
+  //         page was read once by hand; in Frederick it names all 8 and says
+  //         this app does not draw the city's districts yet.
+  //       - The district card in each of the six drawn cities names the
+  //         district's or ward's own members alone (one, or two where the city
+  //         elects two) and says which seats the whole city elects.
+  //       - In Columbia, which no city governs, no district is drawn, and the
+  //         card says which cities it draws.
+  {
+    const wards = shipped("md-city-wards.json");
+    const councils = shipped("md-city-councils.json");
+    const BALTIMORE = "39.28396,-76.61622";
+    const ANNAPOLIS = "38.97609,-76.49158";
+    const BOWIE = "38.96949,-76.73822";
+    const COLLEGE_PARK = "38.97948,-76.92576";
+    const LAUREL = "39.09684,-76.84442";
+    const SALISBURY = "38.37910,-75.58370";
+    const FREDERICK = "39.43853,-77.41169";
+    const GAITHERSBURG = "39.14860,-77.19513";
+    const COLUMBIA = "39.20115,-76.85905";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "2401600", word: "Annapolis city", count: 9,
+        want: [/City Council District layer draws Annapolis's wards/, /Council, Ward 1/,
+          /elected by Ward 1/, /elected by the whole city/], reject: [/read once by hand/] },
+      { point: BALTIMORE, geoid: "2404000", word: "Baltimore city", count: 16,
+        want: [/City Council District layer draws Baltimore's districts/, /Council President/,
+          /Council, District 14/, /independent city/], reject: [/read once by hand/, /Council, Council President/] },
+      { point: GAITHERSBURG, geoid: "2431175", word: "Gaithersburg city", count: 6,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/] },
+      { point: FREDERICK, geoid: "2430325", word: "Frederick city", count: 8,
+        want: [/does not draw Frederick's districts yet/, /Council, District 5/],
+        reject: [/read once by hand/, /City Council District layer draws/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: BALTIMORE, geoid: "2404000", label: "District 11", word: "Baltimore", members: 1,
+        whole: /Elected by the whole city\s*The mayor and the Council President\. The City card names them\./ },
+      { point: ANNAPOLIS, geoid: "2401600", label: "Ward 1", word: "Annapolis", members: 1,
+        whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ },
+      { point: BOWIE, geoid: "2408775", label: "District 2", word: "Bowie", members: 1,
+        whole: /Elected by the whole city\s*The mayor and two councilmembers\. The City card names them\./ },
+      { point: COLLEGE_PARK, geoid: "2418750", label: "District 3", word: "College Park", members: 2,
+        whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ },
+      { point: LAUREL, geoid: "2445900", label: "Ward 1", word: "Laurel", members: 2,
+        whole: /Elected by the whole city\s*The mayor and one councilmember\. The City card names them\./ },
+      { point: SALISBURY, geoid: "2469925", label: "District 2", word: "Salisbury", members: 1,
+        whole: /Elected by the whole city\s*The mayor\. The City card names the mayor\./ }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own ${c.members === 1 ? "member" : "members"} alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === c.members && own.length === c.members &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          c.whole.test(text) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${COLUMBIA}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in Columbia is in no drawn district, and the card says which cities it draws",
+      propsAt(wards, COLUMBIA).length === 0 && propsAt(wards, FREDERICK).length === 0 &&
+        propsAt(wards, GAITHERSBURG).length === 0 && !none.error &&
+        /not in a council district or ward this map draws/.test(none.text || "") &&
+        /Baltimore, Bowie, College Park and Salisbury and the wards of\s+Annapolis and Laurel/.test(none.text || "") &&
+        /Frederick included/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
     await context.close();
   }
 } finally {

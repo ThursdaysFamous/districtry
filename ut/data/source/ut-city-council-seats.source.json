@@ -1,0 +1,1057 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://clearfield.city/government/city-council/": {
+   "bytes": 276624,
+   "client": "token",
+   "emails": [
+    "dakota.wurth@clearfieldcityut.gov",
+    "danielle.king@clearfieldcityut.gov",
+    "karece.thompson@clearfieldcityut.gov",
+    "mark.shepherd@clearfieldcityut.gov",
+    "megan.ratchford@clearfieldcityut.gov",
+    "nike.peterson@clearfieldcityut.gov"
+   ],
+   "final": "https://clearfield.city/government/city-council/",
+   "names": [
+    "Dakota Wurth",
+    "Danielle King",
+    "Karece Thompson",
+    "Mark Shepherd",
+    "Megan Ratchford",
+    "Nike Peterson"
+   ],
+   "phones": [
+    "3853835600",
+    "4075907505",
+    "7176765212",
+    "8013320323",
+    "8015400348",
+    "8017218498"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c8bdb811454e5f553f58d1bb55a478500637c158781d924e8d58c43ace706ae5"
+  },
+  "https://eaglemountain.gov/government/mayor-city-council/": {
+   "bytes": 344577,
+   "client": "token",
+   "emails": [
+    "bwright@eaglemountain.gov",
+    "cwhiting@eaglemountain.gov",
+    "mclark@eaglemountain.gov",
+    "rwood@eaglemountain.gov",
+    "zhuish@eaglemountain.gov"
+   ],
+   "final": "https://eaglemountain.gov/government/mayor-city-council/",
+   "names": [
+    "Brett Wright",
+    "Craig Whiting",
+    "Jared Gray",
+    "Melissa Clark",
+    "Rich Wood",
+    "Zachory Huish"
+   ],
+   "phones": [
+    "8013579156",
+    "8016348855",
+    "8016439728",
+    "8017896603",
+    "8018794642"
+   ],
+   "read": "2026-11-28",
+   "sha256": "80e9eae21d45fead61c6183562604286622a707d02a04e72ea0e615ffddca930"
+  },
+  "https://orem.gov/citycouncil/": {
+   "bytes": 164580,
+   "client": "token",
+   "emails": [
+    "ckillpack@orem.gov",
+    "cmuhlestein@orem.gov",
+    "jgale@orem.gov",
+    "jlambson@orem.gov",
+    "kamccandless@orem.gov",
+    "lmillett@orem.gov",
+    "qmecham@orem.gov"
+   ],
+   "final": "https://orem.gov/citycouncil/",
+   "names": [
+    "Chris Killpack",
+    "Crystal Muhlestein",
+    "Jeff Lambson",
+    "Jenn Gale",
+    "Karen McCandless",
+    "LaNae Millett",
+    "Quinn Mecham"
+   ],
+   "phones": [
+    "8013683852",
+    "8014201505",
+    "8017874306",
+    "8018368733"
+   ],
+   "read": "2026-11-28",
+   "sha256": "005672195931f581e6888c4665c956b6f62bfe64e9353daa5112c721ebbadc5f"
+  },
+  "https://sandy.utah.gov/about-mayor-zoltanski": {
+   "bytes": 321339,
+   "client": "token",
+   "final": "https://sandy.utah.gov/about-mayor-zoltanski",
+   "names": [
+    "Monica Zoltanski"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8d9270004821c50951f082fd40e36ba2a3dfcbe39b48cd35be94b77a0d903ca7"
+  },
+  "https://sandy.utah.gov/sandy-city-council": {
+   "bytes": 418266,
+   "client": "token",
+   "emails": [
+    "adekeyzer@sandy.utah.gov",
+    "astroud@sandy.utah.gov",
+    "bchristensen@sandy.utah.gov",
+    "bdsousa@sandy.utah.gov",
+    "csharkey@sandy.utah.gov",
+    "knicholl@sandy.utah.gov",
+    "mhouseman@sandy.utah.gov"
+   ],
+   "final": "https://sandy.utah.gov/sandy-city-council",
+   "names": [
+    "Aaron Dekeyzer",
+    "Alison Stroud",
+    "Brooke Christensen",
+    "Brooke D'Sousa",
+    "Cyndi Sharkey",
+    "Kris Nicholl",
+    "Marci Houseman"
+   ],
+   "phones": [
+    "8013003059",
+    "8014490246",
+    "8015560616",
+    "8019436002"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bdcf79a5e8fcb1db33055c1b6191aa0e34e211b62472a9ef1090bbc0a9dd6e70"
+  },
+  "https://sslc.gov/160/City-Council": {
+   "bytes": 182697,
+   "client": "token",
+   "final": "https://sslc.gov/160/City-Council",
+   "names": [
+    "Clarissa Williams",
+    "Corey Thomas",
+    "Irvin Jones",
+    "Joy Glad",
+    "Nick Mitchell",
+    "Ray deWolfe",
+    "Sharla Bynum"
+   ],
+   "phones": [
+    "3856661315",
+    "5058792457",
+    "8013476939",
+    "8017558015",
+    "8018034127",
+    "8018357694",
+    "8019951487"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a9c5e7e10874cee0a1c7d8672c34d89a73b21f600b01240bf0d7b613dac3a87a"
+  },
+  "https://sslc.gov/292/Mayors-Office": {
+   "bytes": 112777,
+   "client": "token",
+   "final": "https://sslc.gov/292/Mayors-Office",
+   "names": [
+    "Cherie Wood"
+   ],
+   "read": "2026-11-28",
+   "sha256": "29263c39ebd8704454ca2f3f11c929196a8f599bbf97092ca305a7238e9d0aba"
+  },
+  "https://washingtonutah.gov/government/mayorcouncil": {
+   "bytes": 35501,
+   "client": "token",
+   "final": "https://washingtonutah.gov/government/mayorcouncil",
+   "names": [
+    "Brett Henderson",
+    "Craig Coats",
+    "Kimberly Casperson",
+    "Kurt Ivie",
+    "Troy Belliston"
+   ],
+   "read": "2026-11-28",
+   "sha256": "208486f043de4e37146abc1ff8e56cf9c5ce64e413f111b05eca443fa953a45e"
+  },
+  "https://washingtonutah.gov/government/mayorcouncil/Mayor": {
+   "bytes": 35051,
+   "client": "token",
+   "emails": [
+    "mayorstaheli@washingtonutah.gov"
+   ],
+   "final": "https://washingtonutah.gov/government/mayorcouncil/Mayor",
+   "names": [
+    "Kress Staheli"
+   ],
+   "read": "2026-11-28",
+   "sha256": "87d40efd8c80f4a29ef829d65cd01cf1659b95b52f6622d2a8ecc75cd91d2554"
+  },
+  "https://www.americanfork.gov/678/Mayor-City-Council": {
+   "bytes": 151092,
+   "client": "token",
+   "emails": [
+    "ctaylor@americanfork.gov",
+    "ejohn@americanfork.gov",
+    "tholley@americanfork.gov"
+   ],
+   "final": "https://www.americanfork.gov/678/Mayor-City-Council",
+   "names": [
+    "Clark Taylor",
+    "Ernie John",
+    "Tim Holley"
+   ],
+   "read": "2026-11-28",
+   "sha256": "50ecb03dbd2503bad90aec14d11da01fa3b69b922fa379b6e0dfacc10a1dbce0"
+  },
+  "https://www.americanfork.gov/AgendaCenter/ViewFile/Minutes/_10272026-2307": {
+   "bytes": 218075,
+   "client": "token",
+   "final": "https://www.americanfork.gov/AgendaCenter/ViewFile/Minutes/_10272026-2307",
+   "names": [
+    "Bradley J. Frost",
+    "Ryan Hunter",
+    "Staci Carroll"
+   ],
+   "read": "2026-11-28",
+   "sha256": "659eaf4fb01377cc729959583bcc5be2151d57b1e5a92e3cc209ecec7ca6df5c"
+  },
+  "https://www.bountiful.gov/172/Mayor-City-Council": {
+   "bytes": 100231,
+   "client": "token",
+   "final": "https://www.bountiful.gov/172/Mayor-City-Council",
+   "names": [
+    "Beth Child",
+    "Dan Bell",
+    "Kate Bradshaw",
+    "Matt Murri",
+    "Millie Segura Bahr",
+    "Richard Higginson"
+   ],
+   "phones": [
+    "8015108210",
+    "8015545173",
+    "8015999017",
+    "8017121638",
+    "8018967388",
+    "8019351409"
+   ],
+   "read": "2026-11-28",
+   "sha256": "88ac605a08298978dc8b3003290994719dbf1ad1dc0e1db80c5a3aef079b02cb"
+  },
+  "https://www.cedarcityut.gov/141/Meet-the-Mayor": {
+   "bytes": 117101,
+   "client": "token",
+   "final": "https://www.cedarcityut.gov/141/Meet-the-Mayor",
+   "names": [
+    "Steve Nelson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c6e0a5c0a28df9710a9f6a6edf31f18429b8057e823192420d53560543c4790e"
+  },
+  "https://www.cedarcityut.gov/149/Meet-the-Council": {
+   "bytes": 107571,
+   "client": "token",
+   "final": "https://www.cedarcityut.gov/149/Meet-the-Council",
+   "names": [
+    "Carter Wilkey",
+    "Phil Schmidt",
+    "R. Scott Phillips",
+    "Robert Cox",
+    "Waldo Galan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "138ef1d4740d99877a59a600430e0031e7d370ca9f0eab97e1e5d72aab226259"
+  },
+  "https://www.cottonwoodheights.utah.gov/your-government/elected-officials": {
+   "bytes": 1166,
+   "client": "hand",
+   "excerpt": "ut/data/source/councils/cottonwood-heights-council-2026-11-28.txt",
+   "final": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+   "names": [
+    "Ellen Birrell",
+    "Gay Lynn Bennion",
+    "Matt Holton",
+    "Shawn Newell",
+    "Suzanne Hyland"
+   ],
+   "phones": [
+    "3859105942",
+    "8013003068",
+    "8019447086",
+    "8019447087",
+    "8019447089"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b0a1809aff75f21e1ca858f303dbd636305e12896c9447aa4c8cc086a33a0945"
+  },
+  "https://www.draperutah.gov/city-government/mayor-and-council/": {
+   "bytes": 72771,
+   "client": "token",
+   "final": "https://www.draperutah.gov/city-government/mayor-and-council/",
+   "names": [
+    "Bryn Heather Johnson",
+    "Fred Lowry",
+    "Kathryn Dahlin",
+    "Mike Green",
+    "Tasha Lowery",
+    "Troy Walker"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fa9d7dc1321466242d4cee41eba6abfa77b622bd0402459ef011950dfa4548f0"
+  },
+  "https://www.herriman.gov/city-council": {
+   "bytes": 80777,
+   "client": "token",
+   "emails": [
+    "jhenderson@herriman.gov",
+    "mayorpalmer@herriman.gov",
+    "mbasham@herriman.gov",
+    "tanderson@herriman.gov",
+    "thodges@herriman.gov"
+   ],
+   "final": "https://www.herriman.gov/city-council",
+   "names": [
+    "Jared Henderson",
+    "Lorin Palmer",
+    "Matt Basham",
+    "Teddy Hodges",
+    "Terrah Anderson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7b733fea504b6383e0f79bd7d316c868344a5868153058da8beef38d752e8963"
+  },
+  "https://www.holladayut.gov/government/mayor_and_council/mayor.php": {
+   "bytes": 64115,
+   "client": "token",
+   "emails": [
+    "pfotheringham@holladayut.gov"
+   ],
+   "final": "https://www.holladayut.gov/government/mayor_and_council/mayor.php",
+   "names": [
+    "Paul Fotheringham"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6b76c9ebcb25429de32d8cec40f9df2585137ff42d146ec3e0d35470f23a1559"
+  },
+  "https://www.holladayut.gov/government/mayor_and_council/new_page.php": {
+   "bytes": 63006,
+   "client": "token",
+   "emails": [
+    "dquinn@holladayut.gov",
+    "dsundwall@holladayut.gov",
+    "egray@holladayut.gov",
+    "mdurham@holladayut.gov"
+   ],
+   "final": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+   "names": [
+    "David Sundwall",
+    "Drew Quinn",
+    "Emily Gray",
+    "Matt Durham",
+    "Natalie Bradley"
+   ],
+   "phones": [
+    "8016335753",
+    "8017553477",
+    "8018606130",
+    "8019990781"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4ca30248e0bed424062f87702bcba75d5b26b137c76e8ee6b02ca1a71e3e9566"
+  },
+  "https://www.kaysville.gov/337/Mayor-City-Council": {
+   "bytes": 116852,
+   "client": "token",
+   "final": "https://www.kaysville.gov/337/Mayor-City-Council",
+   "names": [
+    "Abbigayle Hunt",
+    "John Swan Adams",
+    "Joshua McBride",
+    "Mike Blackham",
+    "Nate Jackson",
+    "Tamara Tran"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d7b064ceb9aa70fe9d5cc0be2e4997ab3c01c9ceac4ec4eda0cf5ee5b74d004c"
+  },
+  "https://www.kearns.utah.gov/168/City-Council": {
+   "bytes": 122285,
+   "client": "token",
+   "final": "https://www.kearns.utah.gov/168/City-Council",
+   "names": [
+    "Chrystal Butterfield",
+    "Jesse Valdez",
+    "Lorrin P. Colby Jr.",
+    "Lyndsay Longtin",
+    "Patrick Schaeffer"
+   ],
+   "phones": [
+    "3854634471",
+    "3854634568",
+    "3854635465",
+    "3858558375",
+    "3858873682"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c815bafd100f36eb4797893a1e06e13ed61ee376a71a59a5c8082687fda367ab"
+  },
+  "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json": {
+   "bytes": 7247,
+   "client": "token",
+   "emails": [
+    "bedmondson@laytoncityutah.gov",
+    "cmorris@laytoncityutah.gov",
+    "dthomas@laytoncityutah.gov",
+    "mkolendrianos@laytoncityutah.gov",
+    "zbloxham@laytoncityutah.gov"
+   ],
+   "final": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json",
+   "names": [
+    "Bettina Smith Edmondson",
+    "Clint Morris",
+    "Dave Thomas",
+    "Mike Kolendrianos",
+    "Zach Bloxham"
+   ],
+   "phones": [
+    "3858952248",
+    "8014991860",
+    "8017214420",
+    "8017251928",
+    "8018144280"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6d95b41bfc9b88b8bd96a4227eedb45b99ee887e54419133427cf55633776d02"
+  },
+  "https://www.laytoncityutah.gov/LC/Content/JSON/Mayor.json": {
+   "bytes": 2493,
+   "client": "token",
+   "emails": [
+    "jpetro@laytoncityutah.gov"
+   ],
+   "final": "https://www.laytoncityutah.gov/LC/Content/JSON/Mayor.json",
+   "names": [
+    "Joy Petro"
+   ],
+   "phones": [
+    "8015449612"
+   ],
+   "read": "2026-11-28",
+   "sha256": "88b10496022c22f74ff56dff857f31e3c5a34394d6c3ee4008288383ac0211f2"
+  },
+  "https://www.lehi-ut.gov/government/mayor-and-council/": {
+   "bytes": 79643,
+   "client": "token",
+   "final": "https://www.lehi-ut.gov/government/mayor-and-council/",
+   "names": [
+    "Emily Lockhart",
+    "Heather Newall",
+    "James Harrison",
+    "Michelle Stallings",
+    "Paul Binns",
+    "Rachel Freeman"
+   ],
+   "phones": [
+    "3852012274",
+    "3855496567",
+    "8013100803",
+    "8013419133",
+    "8016364846",
+    "8019013710"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dc61a17bb02f0fe444abb629d8c595c841a871bbef82a304add85cbfb989109d"
+  },
+  "https://www.loganutah.gov/government/city_council/index.php": {
+   "bytes": 56289,
+   "client": "token",
+   "emails": [
+    "ernesto.lopez@loganutah.gov",
+    "jfsimmonds@comcast.net",
+    "katie.lee.koven@loganutah.gov",
+    "melissa.dahle@loganutah.gov",
+    "mike.johnson@loganutah.gov"
+   ],
+   "final": "https://www.loganutah.gov/government/city_council/index.php",
+   "names": [
+    "Ernesto Lopez",
+    "Jeannie F. Simmonds",
+    "Katie Lee-Koven",
+    "Melissa Dahle",
+    "Mike Johnson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6639279a128fd9b5aea2ee728cc972c2e52cc5af159a4ed783b0b7886a86507a"
+  },
+  "https://www.loganutah.gov/government/mayor_s_office/index.php": {
+   "bytes": 52288,
+   "client": "token",
+   "emails": [
+    "mark.anderson@loganutah.gov"
+   ],
+   "final": "https://www.loganutah.gov/government/mayor_s_office/index.php",
+   "names": [
+    "Mark A. Anderson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e64693ebc9ed54c8c8eb06fc90259295eb6ec0423687150069aee97b33662489"
+  },
+  "https://www.magna.utah.gov/171/City-Council": {
+   "bytes": 109890,
+   "client": "token",
+   "final": "https://www.magna.utah.gov/171/City-Council",
+   "names": [
+    "Jeff Larson",
+    "Megan Olsen",
+    "Michael H. Jensen",
+    "Steve Prokopis",
+    "Terry George"
+   ],
+   "phones": [
+    "3854992345",
+    "3859101811",
+    "3859106792",
+    "3859107990",
+    "8015504338"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fdfe23dce637789e59aa3dfd45d9fa3507fb9146d3b0c93b5eef81b7b1e9b70d"
+  },
+  "https://www.midvale.utah.gov/government/city_council.php": {
+   "bytes": 121659,
+   "client": "token",
+   "emails": [
+    "bbillings@midvaleut.gov",
+    "bbrown@midvaleut.gov",
+    "dmikolash@midvaleut.gov",
+    "hrobinson@midvaleut.gov",
+    "pglover@midvaleut.gov"
+   ],
+   "final": "https://www.midvale.utah.gov/government/city_council.php",
+   "names": [
+    "Bonnie Billings",
+    "Bryant Brown",
+    "Denece Mikolash",
+    "Heidi Robinson",
+    "Paul Glover"
+   ],
+   "phones": [
+    "3852462867",
+    "8013471804",
+    "8015606234",
+    "8015615773",
+    "8015733638"
+   ],
+   "read": "2026-11-28",
+   "sha256": "91047f35f71ae4881c9db7805dc1f4584a1b7c18b5da277275bc27ff6837b70b"
+  },
+  "https://www.midvale.utah.gov/government/mayor.php": {
+   "bytes": 103913,
+   "client": "token",
+   "emails": [
+    "dgettel@midvaleut.gov"
+   ],
+   "final": "https://www.midvale.utah.gov/government/mayor.php",
+   "names": [
+    "Dustin Gettel"
+   ],
+   "phones": [
+    "3852463574"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1b0dd4a6d83a74c534c70b6d9d5fa5ed2889137724f84b25fed38b2efd4ccde0"
+  },
+  "https://www.millcreekut.gov/180/City-Council": {
+   "bytes": 99739,
+   "client": "token",
+   "emails": [
+    "buipi@millcreekut.gov",
+    "cjackson@millcreekut.gov",
+    "nhandy@millcreekut.gov",
+    "scatten@millcreekut.gov",
+    "tdesirant@millcreekut.gov"
+   ],
+   "final": "https://www.millcreekut.gov/180/City-Council",
+   "names": [
+    "Bev Uipi",
+    "Cheri Jackson",
+    "Nicole Handy",
+    "Silvia Catten",
+    "Thom DeSirant"
+   ],
+   "phones": [
+    "8012142701",
+    "8012142702",
+    "8012142703",
+    "8012142704",
+    "8012142705"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3ca2bca4d451f5a099a33784324d37fa4bdc1d8e77159f1c6a4345126983db7d"
+  },
+  "https://www.murray.utah.gov/113/Mayors-Biography": {
+   "bytes": 94511,
+   "client": "token",
+   "final": "https://www.murray.utah.gov/113/Mayors-Biography",
+   "names": [
+    "Brett A. Hales"
+   ],
+   "read": "2026-11-28",
+   "sha256": "86cae84fd1c974013465fc215b78dd6e41197bfd3c4c6ad338f74596dc3b4705"
+  },
+  "https://www.murray.utah.gov/683/Council-Members": {
+   "bytes": 112376,
+   "client": "token",
+   "final": "https://www.murray.utah.gov/683/Council-Members",
+   "names": [
+    "Adam Hock",
+    "Clark Bullen",
+    "Diane Turner",
+    "Pam Cotter",
+    "Paul Pickett Acevedo"
+   ],
+   "phones": [
+    "8015418364",
+    "8015571346",
+    "8016356382",
+    "8017182017",
+    "8017430911"
+   ],
+   "read": "2026-11-28",
+   "sha256": "272b8c56843036e753acef0d29750add8f6119d7806b89009a39b7d294a0a43e"
+  },
+  "https://www.ogdencity.gov/157/City-Council-Members": {
+   "bytes": 124117,
+   "client": "token",
+   "final": "https://www.ogdencity.gov/157/City-Council-Members",
+   "names": [
+    "Alicia Washington",
+    "Dave Graf",
+    "Flor Lopez",
+    "Jeremy Peterson",
+    "Ken Richey",
+    "Kevin Lundell",
+    "Richard Hyer"
+   ],
+   "phones": [
+    "3852442305",
+    "3852805786",
+    "8013901480",
+    "8014582685",
+    "8015898626",
+    "8016867600",
+    "9706906050"
+   ],
+   "read": "2026-11-28",
+   "sha256": "abbbe22addab2790b42c6430e9a343436a94302cbf12a3d47b1a12ecfa3d5687"
+  },
+  "https://www.ogdencity.gov/169/Mayor": {
+   "bytes": 109532,
+   "client": "token",
+   "final": "https://www.ogdencity.gov/169/Mayor",
+   "names": [
+    "Ben Nadolski"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6e6d2887921615b0f6d33ac9c6766ad524b4608ca550fa1e2ea2304cc2ef1686"
+  },
+  "https://www.pgcityutah.gov/government/mayor_council.php": {
+   "bytes": 96643,
+   "client": "token",
+   "emails": [
+    "clemone@pgcityutah.gov",
+    "dandersen@pgcityutah.gov",
+    "dphillips@pgcityutah.gov",
+    "srogers@pgcityutah.gov",
+    "twilliams@pgcityutah.gov"
+   ],
+   "final": "https://www.pgcityutah.gov/government/mayor_council.php",
+   "names": [
+    "Cyd LeMone",
+    "Dianna Andersen",
+    "Dustin Phillips",
+    "Eric Jensen",
+    "Steve Rogers",
+    "Todd Williams"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3a94a5dbb9d2ba116329f623448731ce01dbedd260ddd89cc7bb0765eb2284c6"
+  },
+  "https://www.provo.gov/1292/About-Mayor-Judkins": {
+   "bytes": 133357,
+   "client": "browser",
+   "emails": [
+    "marsha@provo.gov"
+   ],
+   "final": "https://www.provo.gov/1292/About-Mayor-Judkins",
+   "names": [
+    "Marsha Judkins"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1bc1afa4753408df8f301fc8cf88a629dd30882390ba10f9b727c22bf23479da"
+  },
+  "https://www.provo.gov/434/City-Council": {
+   "bytes": 154538,
+   "client": "browser",
+   "final": "https://www.provo.gov/434/City-Council",
+   "names": [
+    "Becky Bogdin",
+    "Craig Christensen",
+    "Gary Garrett",
+    "Jeff Whitlock",
+    "Katrice MacKay",
+    "Rachel Whipple",
+    "Travis Hoban"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e201c1b0f27d65a1af3bde43cf1d608c3d85da888d183c552ddf08bf6a7f9813"
+  },
+  "https://www.rivertonutah.gov/government/city-council/index.php": {
+   "bytes": 54931,
+   "client": "token",
+   "emails": [
+    "ajohnson@rivertonutah.gov",
+    "apierucci@rivertonutah.gov",
+    "shaymond@rivertonutah.gov",
+    "ssmith@rivertonutah.gov",
+    "tmcdougal@rivertonutah.gov"
+   ],
+   "final": "https://www.rivertonutah.gov/government/city-council/index.php",
+   "names": [
+    "Alexander Johnson",
+    "Andy Pierucci",
+    "Shannon Smith",
+    "Spencer Haymond",
+    "Troy McDougal"
+   ],
+   "phones": [
+    "8013815757",
+    "8019319933",
+    "8019990195"
+   ],
+   "read": "2026-11-28",
+   "sha256": "024db52b1ee5a6ee7d376db7fb182b3603325e46406070500ba89d7f3c8c2b96"
+  },
+  "https://www.rivertonutah.gov/government/mayor/index.php": {
+   "bytes": 51721,
+   "client": "token",
+   "emails": [
+    "tburoker@rivertonutah.gov"
+   ],
+   "final": "https://www.rivertonutah.gov/government/mayor/index.php",
+   "names": [
+    "Tish Buroker"
+   ],
+   "read": "2026-11-28",
+   "sha256": "921fa8ee241411e68c9704c56e26de45e4f9de9185ad84f838eb9d36205256c3"
+  },
+  "https://www.royutah.gov/government/city_council.php": {
+   "bytes": 65380,
+   "client": "token",
+   "final": "https://www.royutah.gov/government/city_council.php",
+   "names": [
+    "Alexis Jackson",
+    "Ann Jackson",
+    "Bryon Saxton",
+    "Diane Wilson",
+    "Janel Hulbert",
+    "Jason Sphar"
+   ],
+   "read": "2026-11-28",
+   "sha256": "94c7bad3be92f70be9129976f58eb94c40bc1d298c59fd1ebb99007d92125cfd"
+  },
+  "https://www.saratogasprings-ut.gov/437/Mayor-City-Council": {
+   "bytes": 140137,
+   "client": "token",
+   "final": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council",
+   "names": [
+    "Audrey Barton",
+    "Chris Carn",
+    "Edon Davenport",
+    "Emma Wilson",
+    "Lance Wadman",
+    "Robert Taylor"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9f9b5b8b65608abd46d653a65a97cb9afeb1b371108515d38663a788e67e2af5"
+  },
+  "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php": {
+   "bytes": 192921,
+   "client": "token",
+   "emails": [
+    "austin.anderson@sgcityutah.gov",
+    "dannielle.larkin@sgcityutah.gov",
+    "michelle.tanner@sgcityutah.gov",
+    "natalie.larsen@sgcityutah.gov",
+    "steve.kemp@sgcityutah.gov"
+   ],
+   "final": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php",
+   "names": [
+    "Austin Anderson",
+    "Dannielle Larkin",
+    "Michelle Tanner",
+    "Natalie Larsen",
+    "Steve Kemp"
+   ],
+   "phones": [
+    "4352291743",
+    "4352565177",
+    "4353137007",
+    "4356199411",
+    "4356199971"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6b97fa775d72435b52ff86db4ffe451ed902d0c8483fcedcabacaec4211fe5af"
+  },
+  "https://www.sgcityutah.gov/government/mayor_and_council/mayor_jimmie_hughes.php": {
+   "bytes": 175157,
+   "client": "token",
+   "final": "https://www.sgcityutah.gov/government/mayor_and_council/mayor_jimmie_hughes.php",
+   "names": [
+    "Jimmie Hughes"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fe36e28c1864d3721d5caeade0c803405a256d32e9addd0f2a4688ebe55e46fe"
+  },
+  "https://www.sjc.utah.gov/241/City-Council": {
+   "bytes": 123160,
+   "client": "token",
+   "final": "https://www.sjc.utah.gov/241/City-Council",
+   "names": [
+    "Dawn R. Ramsey",
+    "Donald J. Shelton",
+    "Jason T. McGuire",
+    "Kathie L. Johnson",
+    "Patrick Harris",
+    "Tamara Zander"
+   ],
+   "read": "2026-11-28",
+   "sha256": "75a6baee7e112d027c93cebc68afddd11dc5999fe3edf03343147f3d9a0b79ea"
+  },
+  "https://www.slc.gov/council/contact-us/": {
+   "bytes": 66932,
+   "client": "token",
+   "emails": [
+    "alejandro.puy@slc.gov",
+    "chris.wharton@slc.gov",
+    "dan.dugan@slc.gov",
+    "erika.carlsen@slc.gov",
+    "jnp@slc.gov",
+    "sarah.young@slc.gov",
+    "victoria.petro@slc.gov"
+   ],
+   "final": "https://www.slc.gov/council/contact-us/",
+   "names": [
+    "Alejandro Puy",
+    "Chris Wharton",
+    "Dan Dugan",
+    "Erika Carlsen",
+    "Jennifer Napier-Pearce",
+    "Sarah Young",
+    "Victoria Petro"
+   ],
+   "phones": [
+    "8015357715",
+    "8015357723",
+    "8015357726",
+    "8015357781",
+    "8015357782",
+    "8015357784",
+    "8015357786"
+   ],
+   "read": "2026-11-28",
+   "sha256": "910709c98ecd48f5b603c93963d301e8b9efbe4ff44ccbeea0796bde052fabbb"
+  },
+  "https://www.slc.gov/mayor/": {
+   "bytes": 63909,
+   "client": "token",
+   "final": "https://www.slc.gov/mayor/",
+   "names": [
+    "Erin Mendenhall"
+   ],
+   "read": "2026-11-28",
+   "sha256": "767f3ea78602ec15c9f634c1c7f49af5cf3578e23b28eaf8e98e9e9245430964"
+  },
+  "https://www.spanishfork.gov/council-and-administration/mayor-and-council/": {
+   "bytes": 50495,
+   "client": "token",
+   "emails": [
+    "jcardon@spanishfork.gov",
+    "koyler@spanishfork.gov",
+    "ltooke@spanishfork.gov",
+    "mikem@spanishfork.gov",
+    "sbeck@spanishfork.gov",
+    "smarshall@spanishfork.gov"
+   ],
+   "final": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/",
+   "names": [
+    "Jesse Cardon",
+    "Kevin Oyler",
+    "Landon Tooke",
+    "Mike Mendenhall",
+    "Shane Marshall",
+    "Stacy Beck"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1e334b51ff41d4254162ef2ea27d216be032a862235b5c2c309758dc6ff32dbb"
+  },
+  "https://www.springvilleutah.gov/government/": {
+   "bytes": 57001,
+   "client": "token",
+   "final": "https://www.springvilleutah.gov/government/",
+   "names": [
+    "Jake Smith",
+    "Karen Ellingson",
+    "Logan Millsap",
+    "Matt Packard",
+    "Mike Snelson",
+    "Mindi Wright"
+   ],
+   "read": "2026-11-28",
+   "sha256": "61aaa8fb2c75aa9850bef89f66279fdf98b94620e1417910f29e10bc650400b5"
+  },
+  "https://www.syracuseut.gov/258/City-Council": {
+   "bytes": 150802,
+   "client": "token",
+   "final": "https://www.syracuseut.gov/258/City-Council",
+   "names": [
+    "Abraham Pollard",
+    "Andrea Brown",
+    "Brett Cragun",
+    "Dave Maughan",
+    "Julie Robertson",
+    "Paul Watson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1d44bae0411b4e6ef4ca58b809b39837dabe3afd634b8a3500f02ed0a3138191"
+  },
+  "https://www.taylorsvilleut.gov/government/elected-officials/council": {
+   "bytes": 1875,
+   "client": "hand",
+   "emails": [
+    "abarbieri@taylorsvilleut.gov",
+    "ccochran@taylorsvilleut.gov",
+    "eburgess@taylorsvilleut.gov",
+    "mharker@taylorsvilleut.gov",
+    "rknudsen@taylorsvilleut.gov"
+   ],
+   "excerpt": "ut/data/source/councils/taylorsville-council-2026-11-28.txt",
+   "final": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+   "names": [
+    "Anna Barbieri",
+    "Bob Knudsen",
+    "Curt Cochran",
+    "Ernest Burgess",
+    "Meredith Harker"
+   ],
+   "phones": [
+    "8015058471",
+    "8015736502",
+    "8015998923",
+    "8016544482",
+    "8018154130"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2397c516ce026df15f53b344e4495d3fb205e0ba975e0b403d51a06e4c8ac04b"
+  },
+  "https://www.taylorsvilleut.gov/government/elected-officials/mayor": {
+   "bytes": 1875,
+   "client": "hand",
+   "excerpt": "ut/data/source/councils/taylorsville-council-2026-11-28.txt",
+   "final": "https://www.taylorsvilleut.gov/government/elected-officials/mayor",
+   "names": [
+    "Kristie S. Overson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2397c516ce026df15f53b344e4495d3fb205e0ba975e0b403d51a06e4c8ac04b"
+  },
+  "https://www.tooelecity.gov/Documents/Agendas&Minutes/CityCouncil/2026/Minutes/11.04.2026_CCMinutes.pdf": {
+   "bytes": 3286719,
+   "client": "token",
+   "final": "https://files.tooelecity.gov/Documents/Agendas&Minutes/CityCouncil/2026/Minutes/11.04.2026_CCMinutes.pdf",
+   "names": [
+    "Dave McCall"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ed854ba1bedf082bdb8586b16f54755a1f8fedc6000a5015c08467a8f8cbcb85"
+  },
+  "https://www.tooelecity.gov/government/elected_officials.php": {
+   "bytes": 122313,
+   "client": "token",
+   "emails": [
+    "ehansen@tooelecity.gov",
+    "jbrady@tooelecity.gov",
+    "jgossett@tooelecity.gov",
+    "mgochis@tooelecity.gov",
+    "mmanzione@tooelecity.gov"
+   ],
+   "final": "https://www.tooelecity.gov/government/elected_officials.php",
+   "names": [
+    "Ed Hansen",
+    "Jon Gossett",
+    "Justin Brady",
+    "Maresa Manzione",
+    "Melodi Gochis"
+   ],
+   "phones": [
+    "4358309611",
+    "4358417836",
+    "8016356871",
+    "8018567548"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dc6ff97870d598e0c4e210d349d96fdf0bc3879d319c5e844987337618b21b00"
+  },
+  "https://www.westjordan.utah.gov/citycouncil/councilmembers/": {
+   "bytes": 485316,
+   "client": "token",
+   "final": "https://www.westjordan.utah.gov/citycouncil/councilmembers/",
+   "names": [
+    "Annette Harris",
+    "Bob Bedore",
+    "Chad Lamb",
+    "Jessica Wignall",
+    "Kayleen Whitelock",
+    "Kent Shelton",
+    "Zach Jacob"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4857ac986ea64ecab544371eb5e614a06917f6db05dbd62f29ccdb7c4df0ae3d"
+  },
+  "https://www.westjordan.utah.gov/mayor/": {
+   "bytes": 447368,
+   "client": "token",
+   "final": "https://www.westjordan.utah.gov/mayor/",
+   "names": [
+    "Dirk Burton"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bbf5198401a63f241003fa539b5337e5d1a93ebf37a57187698130f1860b6736"
+  },
+  "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php": {
+   "bytes": 159487,
+   "client": "token",
+   "final": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php",
+   "names": [
+    "Cindy Wood",
+    "Don Christensen",
+    "Karen Lang",
+    "Lars Nordfelt",
+    "Scott Harmon",
+    "Tom Huynh",
+    "William Whetstone"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2cb4f50610103a2b330daee9b97b0f7b9691bcadb3fda5ee92ff0b0706cd66e2"
+  }
+ }
+}

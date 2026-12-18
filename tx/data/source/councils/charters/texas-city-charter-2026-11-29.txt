@@ -1,0 +1,5 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://codelibrary.amlegal.com/codes/texascity/latest/texascity_tx/0-0-0-142
+(codelibrary.amlegal.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+ARTICLE II. GOVERNING BODY
+The governing body of the City of Texas City shall be a commission composed of the mayor and six commissioners to be known as the Commission of the City of Texas City. The mayor an[d] two (2) commissioners, called "at-large commissioners," shall be elected by a vote from the qualified voters from the entire city, and each of the four commissioners called "district commissioners" shall be elected by a vote from the qualified voters within their respective districts.

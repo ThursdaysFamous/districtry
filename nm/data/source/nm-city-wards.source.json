@@ -1,0 +1,149 @@
+{
+ "districts_per_geoid": {
+  "3501780": 6,
+  "3502000": 9,
+  "3512150": 4,
+  "3516420": 4,
+  "3532520": 6,
+  "3563460": 6,
+  "3564930": 5,
+  "3570500": 4
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 44,
+  "sha256": "a0cb0c042c5e0c29be3367564ee849395316f3bf9ecffbf40e9dd42964c3eeb6"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "79fe42dc3c456f2500e6dc6d1df48d573f1d536788572cda50125f1b09c3f861",
+ "sources": {
+  "3501780": {
+   "city": "Alamogordo",
+   "covers_place_pct": 99.2,
+   "field": "DISTRICTNUM",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "945fd3023356c6975d4f1d0f39b1c4b99ec40a747ce3ef2b7e79c02386c5fced"
+   },
+   "item": "178f4c4eff144d2ca533b93759492430",
+   "layer": "https://services1.arcgis.com/tZhkGVr1gXGPSz0S/arcgis/rest/services/Administrative_base/FeatureServer/5",
+   "layer_edited": "2026-10-03T08:21:37Z",
+   "outside_place_pct": 1.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "3502000": {
+   "city": "Albuquerque",
+   "covers_place_pct": 99.9,
+   "field": "DISTRICTNUMBER",
+   "fingerprint": {
+    "districts": 9,
+    "sha256": "ca304fb7c41561a8b8a7ce9b86f7657fbddd5f6872203df3e84ef1f7d502b439"
+   },
+   "item": null,
+   "layer": "https://plagisweb.cabq.gov/agismaps/rest/services/agis/City_Council_Districts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 9,
+   "where": "1=1"
+  },
+  "3512150": {
+   "city": "Carlsbad",
+   "covers_place_pct": 99.8,
+   "field": "ID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3a93de1c3ca0a60ee2ee21b46aaa3776e7194693379571a47bdd3830b2981ac4"
+   },
+   "item": "6bb8f89d49814239a52655ff6fdfd9c4",
+   "layer": "https://services1.arcgis.com/4ii5mmz1d3LIlzwY/arcgis/rest/services/Council_Wards/FeatureServer/0",
+   "layer_edited": "2026-08-17T15:24:27Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "3516420": {
+   "city": "Clovis",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "ee8cab55043f31c32ae5a69be012b78b771982c87b6526409fbbefd7a82644fa"
+   },
+   "item": "e94a3082896646058a1f1882a77568d3",
+   "layer": "https://services1.arcgis.com/CZidbxjza1rSdynU/arcgis/rest/services/City_Commission_Zones/FeatureServer/0",
+   "layer_edited": "2026-07-29T21:07:04Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "3532520": {
+   "city": "Hobbs",
+   "covers_place_pct": 99.9,
+   "field": "DistNum",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "6ca474897fd690a8d91d64c99a31ec773d9fce9d3d83b2442387f737aff8bb19"
+   },
+   "item": "df39e669589e4eaea5bc64f145535444",
+   "layer": "https://services2.arcgis.com/cs2FQW0DKPgoFXGy/arcgis/rest/services/City_Commission_Districts_gdb/FeatureServer/0",
+   "layer_edited": "2026-06-03T23:46:08Z",
+   "outside_place_pct": 3.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "3563460": {
+   "city": "Rio Rancho",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "dcb3296a0f5344dd8890345be91d37c4d0760f9ec2b435444f31f1f1adee1bd8"
+   },
+   "item": "ffc055a23527411cb6ebcd2ab754359e",
+   "layer": "https://services2.arcgis.com/KQGAxSQd2SGmmuxN/arcgis/rest/services/E1_Districts_for_Lookup/FeatureServer/1",
+   "layer_edited": "2026-04-27T18:09:37Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "3564930": {
+   "city": "Roswell",
+   "covers_place_pct": 99.6,
+   "field": "WARD_NO",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "b5a1bd93063627833e8eee3812eae4a8ba226403621ecc450f61af786192dd27"
+   },
+   "item": "80615f989e3c40b0ab3105791eee0e37",
+   "layer": "https://services6.arcgis.com/I7MpuerrA39ZTFsX/arcgis/rest/services/City_of_Roswell_Political_Boundaries/FeatureServer/3",
+   "layer_edited": "2023-04-13T17:12:08Z",
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "3570500": {
+   "city": "Santa Fe",
+   "covers_place_pct": 99.9,
+   "field": "CouncilDis",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "63f87b6b141239bd120d35a01a502d1f2045f6a815e2b141f8a9758f6daa51a5"
+   },
+   "item": "2747466acaff41a9b9c3058626109419",
+   "layer": "https://gis.santafenm.gov/server/rest/services/Who_is_My_Councilor_MIL1/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}

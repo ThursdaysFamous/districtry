@@ -1,0 +1,47 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because wallawallawa.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.wallawallawa.gov/government/city-council
+
+Mayor Gustavo Reyna
+AT-LARGE, POSITION 3
+Email: greyna@wallawallawa.gov
+Elected 11/2021
+Current Term Expires 12/31/2029
+
+Mayor Pro Tempore Steve Moss
+AT-LARGE, POSITION 7
+Email: smoss@wallawallawa.gov
+Elected 11/2015; re-elected 11/2019; re-elected 11/2023
+Current Term Expires 12/31/2027
+
+Councilmember Rodney Outlaw - Central Ward
+CENTRAL WARD, POSITION 2
+Email: routlaw@wallawallawa.gov
+Elected 11/2025
+Current Term Expires 12/31/2029
+
+Councilmember Rick Eskil - South Ward
+SOUTH WARD, POSITION 1
+Email: reskil@wallawallawa.gov
+Elected 11/2021
+Current Term Expires 12/31/2029
+
+Councilmember Monte A. Willis - East Ward
+EAST WARD, POSITION 4
+Email: mwillis@wallawallawa.gov
+Elected 11/2023 for East Ward
+Current Term Expires 12/31/2027
+
+Councilmember Jeffrey Robinson - West Ward
+WEST WARD, POSITION 5
+Email: jrobinson@wallawallawa.gov
+Elected 11/2023 for the West Ward
+Current Term Expires 12/31/2027
+
+Councilmember Emily Brown
+AT-LARGE, POSITION 6
+Email: ebrown@wallawallawa.gov
+Current Term Expires 12/31/2027
+Appointed February 25, 2026
+
+City Councilmembers are elected by Walla Walla city voters for four-year terms. The City is divided into four wards: Central, South, East and West with three members elected at-large. The Mayor and Mayor Pro-Tem are selected by the City Council for a two-year term.

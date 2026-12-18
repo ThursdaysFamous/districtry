@@ -1,0 +1,679 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://hagerstownmd.org/133/Meet-the-Mayor": {
+   "bytes": 97398,
+   "client": "token",
+   "emails": [
+    "bmcintire@hagerstownmd.org"
+   ],
+   "final": "https://hagerstownmd.org/133/Meet-the-Mayor",
+   "names": [
+    "William B. McIntire"
+   ],
+   "read": "2026-11-28",
+   "sha256": "13ae22e53ca0c25fed41af3e527ccb05a35bcc18332cb3ab715b29ad2c9c0422"
+  },
+  "https://hagerstownmd.org/134/Meet-the-City-Council": {
+   "bytes": 113650,
+   "client": "token",
+   "emails": [
+    "canderson@hagerstownmd.org",
+    "ebell@hagerstownmd.org",
+    "kaleshire@hagerstownmd.org",
+    "sflaherty@hagerstownmd.org",
+    "tburnett@hagerstownmd.org"
+   ],
+   "final": "https://hagerstownmd.org/134/Meet-the-City-Council",
+   "names": [
+    "Caroline Anderson",
+    "Erika Bell",
+    "Kristin B. Aleshire",
+    "Sean Flaherty",
+    "Tiara Burnett"
+   ],
+   "read": "2026-11-28",
+   "sha256": "94ae87b429d6dae5a8e96e83ec3379d7bbf1d821755595a4c7c7fe7cec87a96f"
+  },
+  "https://laurelmd.gov/1493/Office-of-the-City-Council": {
+   "bytes": 90012,
+   "client": "token",
+   "emails": [
+    "asimmons@laurel.md.us",
+    "bsmith@laurel.md.us",
+    "jkole@laurel.md.us",
+    "jmills@laurel.md.us",
+    "kclark@laurel.md.us"
+   ],
+   "final": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+   "names": [
+    "Adrian G. Simmons",
+    "Brencis D. Smith",
+    "James Kole",
+    "Jeffrey Mills",
+    "Kyla Clark"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7add75cc5becb489a232ce9a5a4a73564fa6d066d87417fe2f2e88673756b550"
+  },
+  "https://laurelmd.gov/295/Office-of-the-Mayor": {
+   "bytes": 87851,
+   "client": "token",
+   "final": "https://laurelmd.gov/295/Office-of-the-Mayor",
+   "names": [
+    "Keith R. Sydnor"
+   ],
+   "read": "2026-11-28",
+   "sha256": "660aadb32f30cc635fcfe5802ca72e3583ff3dde218cbcce1a7b0edd681f754e"
+  },
+  "https://salisbury.md/citizen-services/city-council": {
+   "bytes": 73146,
+   "client": "token",
+   "emails": [
+    "ajackson@salisbury.md",
+    "amblake@salisbury.md",
+    "mgregory@salisbury.md",
+    "mholland@salisbury.md",
+    "sdashiell@salisbury.md"
+   ],
+   "final": "https://salisbury.md/citizen-services/city-council",
+   "names": [
+    "Angela M. Blake",
+    "April R. Jackson",
+    "Melissa D. Holland",
+    "Michele R. Gregory",
+    "Sharon C. Dashiell"
+   ],
+   "phones": [
+    "4107267638",
+    "4436674581",
+    "4436674666",
+    "4438804356",
+    "4439441479"
+   ],
+   "read": "2026-11-28",
+   "sha256": "134c6982ef71e1ea0bed3050ca845e58c0706c0d2e261dd64f68a5a21cb1e947"
+  },
+  "https://salisbury.md/mayors-office": {
+   "bytes": 74745,
+   "client": "token",
+   "emails": [
+    "rtaylor@salisbury.md"
+   ],
+   "final": "https://salisbury.md/mayors-office",
+   "names": [
+    "Randolph J. Taylor"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bc9dc9db3e0624a00303783bfe2dcc139d186609c5fd391b08f907dde31e56a6"
+  },
+  "https://www.annapolis.gov/483/City-Council": {
+   "bytes": 131125,
+   "client": "token",
+   "emails": [
+    "aldallsup-johnson@annapolis.gov",
+    "aldcontee@annapolis.gov",
+    "aldhuntley@annapolis.gov",
+    "aldoneill@annapolis.gov",
+    "aldsavidge@annapolis.gov",
+    "aldschandelmeier@annapolis.gov",
+    "aldsmith-brown@annapolis.gov",
+    "aldthorp@annapolis.gov"
+   ],
+   "final": "https://www.annapolis.gov/483/City-Council",
+   "names": [
+    "Brooks Schandelmeier",
+    "Diesha Contee",
+    "Frank Thorp",
+    "Harry Huntley",
+    "Janice Elaine Allsup-Johnson",
+    "Jared Littmann",
+    "Karma O'Neill",
+    "Keanuú Smith-Brown",
+    "Robert Savidge"
+   ],
+   "phones": [
+    "4102798807",
+    "4105283109",
+    "4109198393",
+    "4109964983",
+    "4432540726",
+    "4433339577",
+    "4436942723",
+    "4439061361"
+   ],
+   "read": "2026-11-28",
+   "sha256": "99906dbbc29633a2f00cf107c5e8bb406f77ceb7589646fd683bb35a943530eb"
+  },
+  "https://www.baltimorecity.gov/city-council/antonio-glover-district-13": {
+   "bytes": 150138,
+   "client": "token",
+   "emails": [
+    "antonio.glover@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/antonio-glover-district-13",
+   "names": [
+    "Antonio Glover"
+   ],
+   "phones": [
+    "4103964829"
+   ],
+   "read": "2026-11-28",
+   "sha256": "eb0779c4a51e582399240ed43df3727ba2d052c9857c601d7e636f727f9115bd"
+  },
+  "https://www.baltimorecity.gov/city-council/jermaine-jones-district-12": {
+   "bytes": 150371,
+   "client": "token",
+   "emails": [
+    "jermaine.jones@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/jermaine-jones-district-12",
+   "names": [
+    "Jermaine Jones"
+   ],
+   "phones": [
+    "4103964811"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4a1587d77b62775e121445b9d9116089dadb0276eca2400e0d39b8e0c9be62d8"
+  },
+  "https://www.baltimorecity.gov/city-council/john-t-bullock-district-9": {
+   "bytes": 152414,
+   "client": "token",
+   "emails": [
+    "john.bullock@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/john-t-bullock-district-9",
+   "names": [
+    "John T. Bullock"
+   ],
+   "phones": [
+    "4103964815"
+   ],
+   "read": "2026-11-28",
+   "sha256": "263914f175cf219372ee12df99e5a86caa562d0e25f49669020e2d0aa2917a99"
+  },
+  "https://www.baltimorecity.gov/city-council/mark-parker-district-1": {
+   "bytes": 149266,
+   "client": "token",
+   "emails": [
+    "mark.parker@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/mark-parker-district-1",
+   "names": [
+    "Mark Parker"
+   ],
+   "phones": [
+    "4103964821"
+   ],
+   "read": "2026-11-28",
+   "sha256": "60f567788efccaec05485fd07ed8865107993bd21016467fcf8d8a80cef54895"
+  },
+  "https://www.baltimorecity.gov/city-council/members-and-committees/city-council-members": {
+   "bytes": 182122,
+   "client": "token",
+   "final": "https://www.baltimorecity.gov/city-council/members-and-committees/city-council-members",
+   "names": [
+    "Danielle McCray",
+    "Mark Conway"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f656bca528e1c33c0dd385197cbb47e94505cb6b7b091d54df9134dce946d7ec"
+  },
+  "https://www.baltimorecity.gov/city-council/odette-ramos-district-14": {
+   "bytes": 151910,
+   "client": "token",
+   "emails": [
+    "odette.ramos@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/odette-ramos-district-14",
+   "names": [
+    "Odette Ramos"
+   ],
+   "phones": [
+    "4103964814"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d12cfcc6664e5f3373b40a58d158b32ec56878cd608a6d3cf3abd96e0f6f167f"
+  },
+  "https://www.baltimorecity.gov/city-council/paris-gray-district-8": {
+   "bytes": 150292,
+   "client": "token",
+   "emails": [
+    "paris.gray@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/paris-gray-district-8",
+   "names": [
+    "Paris Gray"
+   ],
+   "phones": [
+    "4103964818"
+   ],
+   "read": "2026-11-28",
+   "sha256": "04df640006a0a65bd83e14af9faf50317e1eaa976fcec10f8bf793ed97d51a0d"
+  },
+  "https://www.baltimorecity.gov/city-council/phylicia-porter-district-10": {
+   "bytes": 150414,
+   "client": "token",
+   "emails": [
+    "phylicia.porter@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/phylicia-porter-district-10",
+   "names": [
+    "Phylicia Porter"
+   ],
+   "phones": [
+    "4103964822"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4f08eadb974435aefcfc03d9c21512b8b0698ae7ad66a73fc7ed30380eebd1e0"
+  },
+  "https://www.baltimorecity.gov/city-council/ryan-dorsey-district-3": {
+   "bytes": 150016,
+   "client": "token",
+   "emails": [
+    "ryan.dorsey@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/ryan-dorsey-district-3",
+   "names": [
+    "Ryan Dorsey"
+   ],
+   "phones": [
+    "4103964812"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b85285e82df01a712f36cd9aa90b31bc2418045907d28017df8fa12a1286bd10"
+  },
+  "https://www.baltimorecity.gov/city-council/sharon-green-middleton-district-6": {
+   "bytes": 150188,
+   "client": "token",
+   "emails": [
+    "sharon.middleton@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/sharon-green-middleton-district-6",
+   "names": [
+    "Sharon Green Middleton"
+   ],
+   "phones": [
+    "4103964832"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c67740d0559be9515b054bafacad0661fb6340b82b48e23539bbf18f5b6b2330"
+  },
+  "https://www.baltimorecity.gov/city-council/staff/isaac-yitzy-schleifer-district-5": {
+   "bytes": 150731,
+   "client": "token",
+   "emails": [
+    "isaac.schleifer@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/staff/isaac-yitzy-schleifer-district-5",
+   "names": [
+    "Isaac \"Yitzy\" Schleifer"
+   ],
+   "phones": [
+    "4103964819"
+   ],
+   "read": "2026-11-28",
+   "sha256": "026d7745aa521a9a53980ee67b9a9864a0bb2d584d0fd1cbef612c1aac692060"
+  },
+  "https://www.baltimorecity.gov/city-council/staff/james-torrence-district-7": {
+   "bytes": 150724,
+   "client": "token",
+   "emails": [
+    "james.torrence@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/staff/james-torrence-district-7",
+   "names": [
+    "James Torrence"
+   ],
+   "phones": [
+    "4103964810"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0f96b2e23dec5203c9c7f8c1b56975214484293b9fcb0abebc8ca578b672ddf8"
+  },
+  "https://www.baltimorecity.gov/city-council/zac-blanchard-district-11": {
+   "bytes": 150216,
+   "client": "token",
+   "emails": [
+    "zachary.blanchard@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/zac-blanchard-district-11",
+   "names": [
+    "Zac Blanchard"
+   ],
+   "phones": [
+    "4103964816"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9781e4e2043956df0c98a6a4641b4206ba270786f50a5d077339f97b0514c42e"
+  },
+  "https://www.baltimorecity.gov/city-council/zeke-cohen-council-president": {
+   "bytes": 150227,
+   "client": "token",
+   "emails": [
+    "zeke.cohen@baltimorecity.gov"
+   ],
+   "final": "https://www.baltimorecity.gov/city-council/zeke-cohen-council-president",
+   "names": [
+    "Zeke Cohen"
+   ],
+   "phones": [
+    "4103964804"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d2fff8ba3221a7ebf725e1a9cd656d759c9a5f03a77f0efd976758de131c0967"
+  },
+  "https://www.baltimorecity.gov/mayor": {
+   "bytes": 198995,
+   "client": "token",
+   "final": "https://www.baltimorecity.gov/mayor",
+   "names": [
+    "Brandon M. Scott"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d46f83489e1c8337a4cbc5dbb286c41006bad5c5f8372229bc0cc8ba0bab82f0"
+  },
+  "https://www.cityofbowie.org/2520/Zipporah-Miller-District-1-Councilmember": {
+   "bytes": 96540,
+   "client": "token",
+   "emails": [
+    "zmiller@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2520/Zipporah-Miller-District-1-Councilmember",
+   "names": [
+    "Zipporah Miller"
+   ],
+   "read": "2026-11-28",
+   "sha256": "46747fd96eadcb854fd62ff2fef2a46bac6cddb1fa538b90653051ef388440d4"
+  },
+  "https://www.cityofbowie.org/2524/Michael-Estve-Mayor": {
+   "bytes": 97303,
+   "client": "token",
+   "emails": [
+    "mesteve@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2524/Michael-Estve-Mayor",
+   "names": [
+    "Michael Estève"
+   ],
+   "read": "2026-11-28",
+   "sha256": "536b310255e35193d77c3269d380d1b45bddc13e476c7975bce78fa0970b17ab"
+  },
+  "https://www.cityofbowie.org/2525/Dufour-WoolfleyMayor-Pro-Tem-District-2-": {
+   "bytes": 97454,
+   "client": "token",
+   "emails": [
+    "dwoolfley@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2525/Dufour-WoolfleyMayor-Pro-Tem-District-2-",
+   "names": [
+    "Dufour Woolfley"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9d85fa099089bc41364e9bc5e3e193aa30139ae9b276f2629fae91c823454ac8"
+  },
+  "https://www.cityofbowie.org/2526/Roxy-Ndebumadu-District-4-Councilmember": {
+   "bytes": 98548,
+   "client": "token",
+   "emails": [
+    "rndebumadu@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2526/Roxy-Ndebumadu-District-4-Councilmember",
+   "names": [
+    "Roxy Ndebumadu"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ae5b41f8e30d8637c05538fcd9eaea2c67d520d46dd539c08191cab67c072ce2"
+  },
+  "https://www.cityofbowie.org/2762/Clinton-Truesdale-Sr-District-3-Councilm": {
+   "bytes": 98269,
+   "client": "token",
+   "emails": [
+    "ctruesdale@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2762/Clinton-Truesdale-Sr-District-3-Councilm",
+   "names": [
+    "Clinton Truesdale, Sr."
+   ],
+   "read": "2026-11-28",
+   "sha256": "e8cfc444217f60fb2e4b74c62466db55925efb4b4803d5d561eb627acd2eda26"
+  },
+  "https://www.cityofbowie.org/2881/Wanda-Rogers-At-Large-Councilmember": {
+   "bytes": 100681,
+   "client": "token",
+   "emails": [
+    "wrogers@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2881/Wanda-Rogers-At-Large-Councilmember",
+   "names": [
+    "Wanda Rogers"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c1cf5a4db8db18a679c3907b494f1cd1398bb0048628ffc9075a664acfeea2db"
+  },
+  "https://www.cityofbowie.org/2926/Dennis-Brady-At-Large-Councilmember": {
+   "bytes": 99262,
+   "client": "token",
+   "emails": [
+    "dbrady@cityofbowie.org"
+   ],
+   "final": "https://www.cityofbowie.org/2926/Dennis-Brady-At-Large-Councilmember",
+   "names": [
+    "Dennis Brady"
+   ],
+   "read": "2026-11-28",
+   "sha256": "012823006ebff07a424a83558baab18f7fdd43545274374844b4d6ed996d657f"
+  },
+  "https://www.cityoffrederickmd.gov/122/City-Council": {
+   "bytes": 106968,
+   "client": "token",
+   "emails": [
+    "cdiaz@cityoffrederickmd.gov",
+    "dshackelford@cityoffrederickmd.gov",
+    "jadkins@cityoffrederickmd.gov",
+    "knash@cityoffrederickmd.gov",
+    "ltaylor@cityoffrederickmd.gov",
+    "pbrehm@cityoffrederickmd.gov",
+    "shempelirani@cityoffrederickmd.gov"
+   ],
+   "final": "https://www.cityoffrederickmd.gov/122/City-Council",
+   "names": [
+    "César Díaz",
+    "Derek Shackelford",
+    "Joe Adkins",
+    "Katie Nash",
+    "Libby Taylor",
+    "Peter Brehm",
+    "Sarah Hempel Irani"
+   ],
+   "read": "2026-11-28",
+   "sha256": "722d072fb9fe346f32a6bd122b6f96538bb12f1aed2e0030e2cf9aaf08e5bea6"
+  },
+  "https://www.cityoffrederickmd.gov/520/Office-of-the-Mayor": {
+   "bytes": 104196,
+   "client": "token",
+   "final": "https://www.cityoffrederickmd.gov/520/Office-of-the-Mayor",
+   "names": [
+    "Michael O'Connor"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c286680e988f55eaf37effa33b18a0f51f276d841034f7c666a9f79cf312fd4d"
+  },
+  "https://www.collegeparkmd.gov/27/Mayor-Council": {
+   "bytes": 155543,
+   "client": "token",
+   "emails": [
+    "ahew@collegeparkmd.gov",
+    "dmitchell@collegeparkmd.gov",
+    "doates@collegeparkmd.gov",
+    "fkabir@collegeparkmd.gov",
+    "hsimmons@collegeparkmd.gov",
+    "jhernandez@collegeparkmd.gov",
+    "kjordan@collegeparkmd.gov",
+    "mmackie@collegeparkmd.gov",
+    "rranker@collegeparkmd.gov"
+   ],
+   "final": "https://www.collegeparkmd.gov/27/Mayor-Council",
+   "names": [
+    "Alan Y. Hew",
+    "Daniel Oates",
+    "Denise Mitchell",
+    "Holly Simmons",
+    "Jacob T. Hernandez",
+    "Kelly Jordan",
+    "Maria E. Mackie",
+    "Ray Ranker",
+    "S.M. Fazlul Kabir"
+   ],
+   "phones": [
+    "2026033634",
+    "2028158277",
+    "2028681687",
+    "2029619599",
+    "2029930395",
+    "2404789752",
+    "2406363584",
+    "2409724236",
+    "3012336857"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9fc8c57374a755c743d000e0352a715d514db923ee4fff9cce12b6113586144c"
+  },
+  "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies": {
+   "bytes": 1047,
+   "client": "hand",
+   "emails": [
+    "jim.mcnulty@gaithersburgmd.gov",
+    "lisa.henderson@gaithersburgmd.gov",
+    "neil.harris@gaithersburgmd.gov",
+    "robert.wu@gaithersburgmd.gov",
+    "yamil.hernandez@gaithersburgmd.gov"
+   ],
+   "excerpt": "md/data/source/councils/gaithersburg-2026-11-28.txt",
+   "final": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies",
+   "names": [
+    "Alyssa Krumlauf",
+    "Jim McNulty",
+    "Lisa Henderson",
+    "Neil Harris",
+    "Robert T. Wu",
+    "Yamil Hernández"
+   ],
+   "read": "2026-11-28",
+   "sha256": "eb2e582f110f9eba7d74b55074d39626299b418f48605a92d2425f01c8c8637a"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/adam-van-grack/": {
+   "bytes": 203884,
+   "client": "token",
+   "emails": [
+    "avangrack@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/adam-van-grack/",
+   "names": [
+    "Adam Van Grack"
+   ],
+   "phones": [
+    "2403148292"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cf31d78554610500072fe3613340f076c161e1ceca195ed78f476326860d512e"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/barry-jackson/": {
+   "bytes": 284139,
+   "client": "token",
+   "emails": [
+    "bjackson@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/barry-jackson/",
+   "names": [
+    "Barry Jackson"
+   ],
+   "phones": [
+    "2403148295"
+   ],
+   "read": "2026-11-28",
+   "sha256": "138f9e5beac17a7f4a5610e2a9d8e299688092b8d70ac48a19dbacd17eeae53d"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/david-myles/": {
+   "bytes": 283169,
+   "client": "token",
+   "emails": [
+    "dmyles@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/david-myles/",
+   "names": [
+    "David Myles"
+   ],
+   "phones": [
+    "2403148294"
+   ],
+   "read": "2026-11-28",
+   "sha256": "64fc7462e8f4335d8ff29711508756e0accce054fa72af975340b9a4b5f524e4"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/izola-shaw/": {
+   "bytes": 284237,
+   "client": "token",
+   "emails": [
+    "ishaw@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/izola-shaw/",
+   "names": [
+    "Izola (Zola) Shaw"
+   ],
+   "phones": [
+    "2403148297"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f5cf0bb23443d0f6ebfc77324b4916f2ce5090fc528428c0fead649f42bec33f"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/kate-fulton/": {
+   "bytes": 282820,
+   "client": "token",
+   "emails": [
+    "kfulton@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/kate-fulton/",
+   "names": [
+    "Kate Fulton"
+   ],
+   "phones": [
+    "2403148293"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a36482bd9cd1357d20e6ac3de085cd0b45836701e9989ea8e9ff2ac97fdd6eb5"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/marissa-valeri/": {
+   "bytes": 283752,
+   "client": "token",
+   "emails": [
+    "mvaleri@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/marissa-valeri/",
+   "names": [
+    "Marissa Valeri"
+   ],
+   "phones": [
+    "2403148296"
+   ],
+   "read": "2026-11-28",
+   "sha256": "eb3f4b45a858a8e4f98563b308127ca0d510f13c686ff7860b1e9489c1d7ee0a"
+  },
+  "https://www.rockvillemd.gov/government/mayor-and-council/monique-ashton/": {
+   "bytes": 287002,
+   "client": "token",
+   "emails": [
+    "mashton@rockvillemd.gov"
+   ],
+   "final": "https://www.rockvillemd.gov/government/mayor-and-council/monique-ashton/",
+   "names": [
+    "Monique Ashton"
+   ],
+   "phones": [
+    "2403148291"
+   ],
+   "read": "2026-11-28",
+   "sha256": "360963994c9e5c5a5f95191a2affc3acef2954573c2dc1b60114f27658523315"
+  }
+ }
+}

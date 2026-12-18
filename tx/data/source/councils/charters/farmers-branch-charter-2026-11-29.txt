@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/farmers_branch/codes/code_of_ordinances?nodeId=PTICH_ARTIITHCO
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+ARTICLE II. - THE COUNCIL
+The mayor shall be elected by the voters from the City at large in the manner provided in Article VII, for a term of three years or until a successor has been elected and takes office as provided in Section 2.
+The five Councilmembers shall be elected by the voters residing in a particular district, Districts 1 through 5, respectively, in the manner provided in Article VII, for a term of three years or until their successors have been elected and take office as provided in Section 2.

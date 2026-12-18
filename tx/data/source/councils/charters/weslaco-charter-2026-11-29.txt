@@ -1,0 +1,9 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/weslaco/codes/code_of_ordinances?nodeId=PTICH_ARTVCICOMAET
+(library.municode.com answers this project's reader with HTTP 403.)
+
+Weslaco city charter, article V (City Commission, Mayor, etc.):
+The City of Weslaco shall be divided into four (4) single-member districts for the purpose of electing one (1) city commissioner from each single-member district and two at large.
+Candidates for city commission shall have resided in the district from which he or she seeks election for at least six (6) months prior to the date of the election.
+The position of mayor and two (2) city commissioners shall be elected at-large by the voters of the City of Weslaco and shall have resided in the City of Weslaco six (6) months prior to date of election.
+The elections after November 2020 shall be four (4) single-member districts and two (2) at-large members.

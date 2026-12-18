@@ -87,21 +87,23 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 8
+MIN_REGISTER_LAYER = 10
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
 # count above — this per-id list is the direct module-loss guard. Emitted in
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
-    "tx-senate", "us-house", "tx-house", "county", "school-district-unified",
-    "zip-code", "school-district-elementary", "school-district-secondary",
-    "municipality", "tribal-government", "police-station", "fire-station",
-    "post-office",
+    "tx-court-of-appeals", "tx-senate", "us-house", "tx-house", "county",
+    "county-commissioner", "school-district-unified", "zip-code",
+    "school-district-elementary", "school-district-secondary",
+    "county-subdivision", "voting-precinct", "municipality", "city-ward",
+    "tribal-government", "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (606, 606),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district, city council district and county commissioner precinct at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Texas Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Texas outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (254 counties).
     "state-counties.json": (254, 254),  # The 254 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (38, 38),  # The 38 U.S. House districts, TIGERweb layer 0 (CD120), the map the November 2026 election used, drawn since 3 January 2027.
@@ -109,6 +111,10 @@ GEOMETRY_FILES = {
     "tx-house-districts.json": (150, 150),  # The 150 Texas House districts, TIGERweb layer 2 (2026 State Legislative Districts - Lower).
     "zip-index.json": (1985, 1985),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (6, 6),  # Texas's tribal land (scripts/build_tribal_areas.py) — three reservations and three pieces of off-reservation trust land, held by three nations. The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-12; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
+    "tx-judicial-districts.json": (15, 15),  # The 15 pieces of the courts of appeals districts, each the counties the same courts share, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in tx/data/source/courts/tx-courts.txt.
+    "tx-city-wards.json": (267, 267),  # The council districts of 45 cities (267 in all, Victoria's two super districts among them), pre-built by tx/scripts/build_tx_city_wards.py through scripts/city_ward_maps.py from each city's or county's own map (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "tx-commissioner-precincts.json": (120, 120),  # The commissioner precincts of the 30 counties whose maps were read and pass the 2020 census check (120 in all), pre-built by tx/scripts/build_tx_commissioner_precincts.py through scripts/city_ward_maps.py from each county's own map or a city's or council of governments' map of its county (Douglas-Peucker at 4 m; each map held to the Census outline of its county and to the 2020 census), fetched only when a reader switches the layer on.
+    "tx-precincts.json": (9614, 9614),  # Every Texas voting precinct, pre-built by tx/scripts/build_tx_precincts.py through scripts/statewide_precincts.py from the Texas Legislative Council's statewide precinct file for the 2026 primary election (Douglas-Peucker at 16 m, because none of 4, 8 and 12 m keeps the file at or under 2.5 MB gzipped; a 6,000-point agreement gate, measured 99.93% with zero overlaps; an exact 9,614 count). 18.7 MB, 4.77 MB gzipped, so the map and the card read the vector-tile archive built from it, and the whole file is fetched only by the comparison tools or where the browser cannot draw tiles.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -116,9 +122,13 @@ ROSTER_FILES = {
     "congress-roster.json": 38,  # U.S. House (TX) roster, refreshed weekly by update-tx-congress-roster.yml.
     "tx-senate-members.json": 31,  # Texas Senate roster from the Senate's own member pages (senate.texas.gov), one record per district, refreshed weekly.
     "tx-house-members.json": 150,  # Texas House roster from the House's own member pages (house.texas.gov), one record per district, refreshed weekly.
+    "tx-county-officials.json": 254,  # The county judge of each of the 254 counties, keyed by county GEOID, from the by-county listing in the Texas Office of Court Administration's judicial directory (tx/scripts/build_tx_county_officials.py, checked weekly by update-tx-county-officials.yml). One seat per county: a name, a vacancy the directory states, or a county whose entry lists no county court. The four commissioners are not in the file. Nothing in it depends on the day it was built, so a weekly run that reads the same file changes nothing.
+    "tx-county-commissioners.json": 226,  # The four commissioners of each county read so far, keyed by county GEOID, from each county's own website, largest county first (tx/scripts/build_tx_county_commissioners.py, read weekly by update-tx-county-commissioners.yml). Each record names its source page and the date its four names were first read in that form; a county whose page cannot be read keeps its last record. Counties not read are not in the file.
+    "tx-city-councils.json": 119,  # The mayor and council or commission of each of Texas's 119 cities and towns of 25,000 people or more, keyed by Census place id, written down from each one's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the 24 hand-read cities by tx/WATCH.md. Network-first: a new member must reach a returning visitor at once.
     "tribal-councils.json": 3,  # The councils of Texas's three nations, each from its own page (the Alabama-Coushatta, the Kickapoo Traditional Tribe of Texas and the Ysleta del Sur Pueblo), keyed by the Census AIANNH code of their land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "statewide-officials.json": 5,  # The officers Texas elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from tx/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
+    "tx-district-judges.json": 15,  # The chief justice and justices of each of the 15 courts of appeals, keyed by court (the 15th's district is the whole state), 82 read 2026-11-28 from each court's own justices page into tx/data/source/courts/tx-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at
@@ -413,7 +423,7 @@ def main():
         "LAYER_AREA_RANK + LAYER_SIDEBAR_RANK cover all %d ids, no inline datasets, %d well-formed "
         "METRO_EXPLORERS entries, all data/app files present and cached in "
         "exactly one sw.js list, %d dispatched counties, and a coverage ring whose %d "
-        "counties match the shipped county layer exactly%s"
+        "counties match the shipped county layer and the county roster exactly%s"
         % (n, len(EXPECT_LAYER_IDS), n_metros, n_counties, n_ring,
            "" if n_sourced is None else
            ", sources page linked and covering all %d layers" % n_sourced)
@@ -728,18 +738,22 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
     same shape, closed this after seven counties sat greyed out for two days
     with every gate in the repo green; Iowa carried the identical hole.
 
-    ONE COMPARAND, THE COUNTY GEOMETRY. This instance ships no county roster
-    yet (gap tx-county-officials), so state-counties.json, which draws the 254
-    counties, is the only file enumerating the counties its cards answer for,
-    the shape the instances without a county roster have always used. The
-    ring and the geometry must name the same counties: the wash may not grey
-    out a county whose card answers, and may not promise one the app cannot
-    draw. When a county roster ships, hold the ring to it as well, the way
-    Iowa and West Virginia do.
+    TWO COMPARANDS, AND THE ROSTER IS THE STRICTER. Until 2026-11-16 this
+    instance shipped no county roster, so state-counties.json, which draws the
+    254 counties, was the only file enumerating the counties its cards answer
+    for. tx-county-officials.json now carries one record per county (its
+    county judge, from the state courts office's judicial directory), and the
+    County card reads it for every county the map draws. So the ring, the
+    geometry and the roster must name the same counties, the way Iowa's and
+    West Virginia's do: the wash may not grey out a county whose card
+    answers, may not promise one the app cannot draw, and a county the map
+    draws with no record would have its card say "the list did not load",
+    which is false of a file that loaded.
     """
     outline_py = os.path.join(repo_root, "scripts", "build_metro_outline.py")
     counties_path = os.path.join(app_dir, "state-counties.json")
-    for path in (outline_py, counties_path):
+    roster_path = os.path.join(app_dir, "tx-county-officials.json")
+    for path in (outline_py, counties_path, roster_path):
         if not os.path.exists(path):
             fail("%s not found — the coverage-ring/county check cannot run"
                  % os.path.relpath(path, repo_root))
@@ -781,6 +795,24 @@ def check_coverage_ring_tracks_counties(repo_root, app_dir):
              "the county was added to the ring too early."
              % ("ies are" if len(promised) > 1 else "y is", ", ".join(promised)))
 
+    with open(roster_path, encoding="utf-8") as f:
+        roster = json.load(f)
+    named = set()
+    for key in roster:
+        if len(key) != 5 or not key.isdigit() or not key.startswith("48"):
+            fail("tx-county-officials.json has a key that is not a Texas county "
+                 "GEOID: %r" % key)
+            return 0
+        named.add(key[-3:])
+    unnamed = sorted(drawn - named)
+    if unnamed:
+        fail("count%s the map draws with no record in tx-county-officials.json, so "
+             "the County card would say the list did not load: %s"
+             % ("ies" if len(unnamed) > 1 else "y", ", ".join(unnamed)))
+    orphaned = sorted(named - drawn)
+    if orphaned:
+        fail("tx-county-officials.json carries a record for count%s the map does "
+             "not draw: %s" % ("ies" if len(orphaned) > 1 else "y", ", ".join(orphaned)))
     return len(in_ring)
 
 

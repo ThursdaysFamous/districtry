@@ -1,0 +1,336 @@
+{
+ "districts_per_geoid": {
+  "2903160": 4,
+  "2911242": 6,
+  "2913600": 4,
+  "2915670": 6,
+  "2924778": 9,
+  "2931276": 8,
+  "2935000": 4,
+  "2938000": 6,
+  "2941348": 4,
+  "2942032": 4,
+  "2946586": 4,
+  "2960788": 5,
+  "2964082": 10,
+  "2964550": 4,
+  "2965000": 14,
+  "2970000": 4,
+  "2975220": 3,
+  "2978442": 3,
+  "2979820": 8
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 110,
+  "sha256": "36598886f885b9fcb0f44aa502c99d539b74694487ce4ae97a18b189d73a9246"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "541e808e5b1d2b083af8d6de1fe2543714cca6403d860936169e08504152f4bf",
+ "sources": {
+  "2903160": {
+   "city": "Ballwin",
+   "covers_place_pct": 99.5,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "bbfd67919b63b1d64a5abe1fba1676bbc9ddc2e7f7036751139cc1eab0753820"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 1.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "municipality='City of Ballwin'"
+  },
+  "2911242": {
+   "city": "Cape Girardeau",
+   "covers_place_pct": 99.2,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "bb9ca231d214ff4ea27b966d87a416795d6ff1e0ef16b38cfdeae16c7ef66f0e"
+   },
+   "item": "ce3d1dae63fa4d10a4702603e01d55cb",
+   "layer": "https://services3.arcgis.com/iGXvjlKTUcBWNV3d/arcgis/rest/services/Boundaries_Dataset/FeatureServer/40",
+   "layer_edited": "2025-05-08T14:40:03Z",
+   "outside_place_pct": 4.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "2913600": {
+   "city": "Chesterfield",
+   "covers_place_pct": 99.9,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f9a528309a7557691c1b1de6e1babe3ce939ce6e0f3dcd1c5fa167117245869b"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "municipality='City of Chesterfield'"
+  },
+  "2915670": {
+   "city": "Columbia",
+   "covers_place_pct": 99.8,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "d5f1e120bf634fa88b01f4d31a064b37974b67ecb2ac9dae50045ba24a46486d"
+   },
+   "item": null,
+   "layer": "https://gis.gocolumbiamo.com/arcgis/rest/services/View_Services/Wards/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "2924778": {
+   "city": "Florissant",
+   "covers_place_pct": 99.8,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 9,
+    "sha256": "2e1f539419837f037baac563f59d76d90f99e638d866f9b59781c1ce3a90a0b9"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 9,
+   "where": "municipality='City of Florissant'"
+  },
+  "2931276": {
+   "city": "Hazelwood",
+   "covers_place_pct": 99.7,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "ec8e401ed1cac98a0e21ea14a5fc23c68dba526fb1fec60e61176b674058caf4"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 1.1,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "municipality='City of Hazelwood'"
+  },
+  "2935000": {
+   "city": "Independence",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "515139f746ea10e5f2fd64a6ec82540ca98e8fce54739846a5dc37d1c142616d"
+   },
+   "item": "75b4208e845a4c209679d2c9bb3d6be0",
+   "layer": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2938000": {
+   "city": "Kansas City",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "186312a2696bf45f60e0648f91833f36580cf835e5673dad45d7e1816992f180"
+   },
+   "item": null,
+   "layer": "https://maps2.kcmo.org/kcgis/rest/services/Data_Layers/Council_Districts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "2941348": {
+   "city": "Lee's Summit",
+   "covers_place_pct": 99.9,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "1087beccb4cf01b7c1ad1bf87bc3aa38651e06f28428a2c456c293791b78c9c5"
+   },
+   "item": null,
+   "layer": "https://maps.cityofls.net/arcgis/rest/services/City_Officials/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2942032": {
+   "city": "Liberty",
+   "covers_place_pct": 99.5,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e67b7dba54cc72c18876153758d85580a96d7423a183d188df8ed05c08686470"
+   },
+   "item": "fb8deaebdc9245ed836d78fe6c8e8b3f",
+   "layer": "https://services.arcgis.com/70vcD5tpfNSJmyxA/arcgis/rest/services/CityWards/FeatureServer/0",
+   "layer_edited": "2026-06-30T12:45:25Z",
+   "outside_place_pct": 1.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2946586": {
+   "city": "Maryland Heights",
+   "covers_place_pct": 99.5,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "d45a3e2eb96e427c7ac67bc3f11987c9045c7fbc6bdc3c449b2c8846a01df74e"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "municipality='City of Maryland Heights'"
+  },
+  "2960788": {
+   "city": "Raytown",
+   "covers_place_pct": 99.6,
+   "field": "Wards",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "64cb3b0ee1f5b217d09f2959d07374cc7ca454f81e547c4509d1e222c0ed468c"
+   },
+   "item": "5fe4469e823147729e475f0958d0c62c",
+   "layer": "https://services.arcgis.com/uvK9g9FYIeMv0hlB/arcgis/rest/services/Zoning_Wards_WFL1/FeatureServer/0",
+   "layer_edited": "2026-09-08T13:58:02Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "OBJECTID<>1"
+  },
+  "2964082": {
+   "city": "St. Charles",
+   "covers_place_pct": 99.3,
+   "field": "WardNum",
+   "fingerprint": {
+    "districts": 10,
+    "sha256": "30745c379dd902f041c8437e83505a0a225b8110d197fde3bee68e8763f8fbbd"
+   },
+   "item": "124d3ff544454796be06fbc2d8c24947",
+   "layer": "https://services.arcgis.com/p44fQSGBTnSRR4hh/arcgis/rest/services/Wards_2022/FeatureServer/0",
+   "layer_edited": "2026-11-19T19:25:42Z",
+   "outside_place_pct": 4.4,
+   "part_records_joined": 0,
+   "records": 10,
+   "where": "WardNum IS NOT NULL"
+  },
+  "2964550": {
+   "city": "St. Joseph",
+   "covers_place_pct": 99.6,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "040d8240ff4b3874fd12235d605a65f946b586c3117edce871ae58d9efd8a8e4"
+   },
+   "item": "a33e75bb89fc4bd5979706c2e2965f23",
+   "layer": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/City_Council_Map_WFL1/FeatureServer/1",
+   "layer_edited": "2025-12-02T22:55:08Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2965000": {
+   "city": "St. Louis",
+   "covers_place_pct": 100.0,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 14,
+    "sha256": "c6a39a3b1b7d0574b554853cf2efbaa243baea8174ac07934f1e595c28fa65be"
+   },
+   "item": "ab62c03b1c6f453c97d1c385b6106e96",
+   "layer": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Census_2020___2021_Wards_v2/FeatureServer/0",
+   "layer_edited": "2025-12-09T19:55:13Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 14,
+   "where": "1=1"
+  },
+  "2970000": {
+   "city": "Springfield",
+   "covers_place_pct": 99.6,
+   "field": "ZONE_NUM",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "cff92c92406ad7221ae7b5137372d41a92f0c91d5c9a9266fffd5228779b9b0e"
+   },
+   "item": "37fdd26be00c45c0b05077f3f1509b80",
+   "layer": "https://services1.arcgis.com/aOss8CrQf3pARS5q/arcgis/rest/services/City_Council_Zones/FeatureServer/3",
+   "layer_edited": "2026-07-27T19:44:08Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "2975220": {
+   "city": "University City",
+   "covers_place_pct": 99.8,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "61d3e506946d73fdb152f9d7d87a7774b18c9e8f66611473ed458ed276a3d487"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "municipality='City of University City'"
+  },
+  "2978442": {
+   "city": "Wentzville",
+   "covers_place_pct": 98.6,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "5efad42c3b9a7dcffdf1059900acecc309e06b6a7720fc9b0c00fb1ed148e78f"
+   },
+   "item": "d7e3d77ebf344ede8c16e23621a13c1a",
+   "layer": "https://services2.arcgis.com/PhrOBa64VhLxWQwF/arcgis/rest/services/City_Wards_March_2026/FeatureServer/31",
+   "layer_edited": "2026-10-22T14:22:15Z",
+   "outside_place_pct": 5.1,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "2979820": {
+   "city": "Wildwood",
+   "covers_place_pct": 99.8,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "ae15c0ef3400194f89806da56070c1191d0a8f6c5001711ba37000a47f678a12"
+   },
+   "item": "16d1e1f4a04245ebb7171539e9b0fca5",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/Municipality_Wards_Jan2026/FeatureServer/0",
+   "layer_edited": "2026-02-18T20:36:55Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "municipality='City of Wildwood'"
+  }
+ }
+}

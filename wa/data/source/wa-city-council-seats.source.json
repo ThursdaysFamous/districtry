@@ -1,0 +1,1633 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://bellevuewa.gov/": {
+   "bytes": 95868,
+   "client": "token",
+   "final": "https://bellevuewa.gov/",
+   "names": [
+    "Bhargava resigned his council seat this week"
+   ],
+   "read": "2026-11-28",
+   "sha256": "380266c9171aa118b292e73d74209140ca2574599fc12cf3578c512b70f84daa"
+  },
+  "https://bellevuewa.gov/city-government/city-council/councilmembers": {
+   "bytes": 96882,
+   "client": "token",
+   "final": "https://bellevuewa.gov/city-government/city-council/councilmembers",
+   "names": [
+    "Claire Sumadiwirya",
+    "Dave Hamilton",
+    "Jared Nieuwenhuis",
+    "Lynne Robinson",
+    "Mo Malakoutian",
+    "Naren Briar"
+   ],
+   "read": "2026-11-28",
+   "sha256": "875ce09b84dbf9ea13e0f68b42949f42d58ae52be22b60d6b58ab5364ad3bbe9"
+  },
+  "https://cityoflacey.org/government/lacey-city-council/": {
+   "bytes": 211532,
+   "client": "token",
+   "emails": [
+    "andy.ryder@cityoflacey.org",
+    "carolyn.cox@cityoflacey.org",
+    "kim.sauer@cityoflacey.org",
+    "lenny.greenstein@cityoflacey.org",
+    "malcolm.miller@cityoflacey.org",
+    "maren.turner@cityoflacey.org",
+    "ryan.siu@cityoflacey.org"
+   ],
+   "final": "https://cityoflacey.org/government/lacey-city-council/",
+   "names": [
+    "Andy Ryder",
+    "Carolyn Cox",
+    "Kim Sauer",
+    "Lenny Greenstein",
+    "Malcolm Miller",
+    "Maren Turner",
+    "Ryan Siu"
+   ],
+   "phones": [
+    "3604812762",
+    "3605225176",
+    "3605225192",
+    "3605225194",
+    "3605225196",
+    "3608656543",
+    "3608846919"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2117fd7c20188249a2c51778b6237319907d318cca8ff0e78c68b110795b5916"
+  },
+  "https://cityoflakewood.us/city-council/": {
+   "bytes": 240686,
+   "client": "token",
+   "final": "https://cityoflakewood.us/city-council/",
+   "names": [
+    "Ellen Talbo",
+    "J. Trestin Lauricella",
+    "Mike Brandstetter",
+    "Patti Belle",
+    "Paul Bocchi",
+    "Philip Lindholm",
+    "Ryan Pearson"
+   ],
+   "phones": [
+    "2534016825",
+    "2539702296"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08d956893cfe648d2128b01ee8e7b32b08ac08f3ada9d12affdfcc8053b829b7"
+  },
+  "https://cob.org/gov/council": {
+   "bytes": 421640,
+   "client": "token",
+   "final": "https://cob.org/gov/council",
+   "names": [
+    "Dan Hammill",
+    "Edwin “Skip” Williams",
+    "Hannah Stone",
+    "Hollie Huthman",
+    "Jace Cotton",
+    "Lisa Anderson",
+    "Michael Lilliquist"
+   ],
+   "read": "2026-11-28",
+   "sha256": "317e443fb847c3f1553a1775ff967b50d8ce6a6c8e29120090bf993693a80eff"
+  },
+  "https://cob.org/gov/mayor": {
+   "bytes": 286145,
+   "client": "token",
+   "final": "https://cob.org/gov/mayor",
+   "names": [
+    "Kim Lund"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d502e96fcca1522fcd814b529f01a80e0dfb0b1234610c1e36e1d838c4ce752d"
+  },
+  "https://my.spokanecity.org/citycouncil/members/": {
+   "bytes": 1448,
+   "client": "hand",
+   "emails": [
+    "bwilkerson@spokanecity.org",
+    "kklitzke@spokanecity.org",
+    "ktelis@spokanecity.org",
+    "mcathcart@spokanecity.org",
+    "pdillon@spokanecity.org",
+    "sdixit@spokanecity.org",
+    "zzappone@spokanecity.org"
+   ],
+   "excerpt": "wa/data/source/councils/spokane-council-2026-11-28.txt",
+   "final": "https://my.spokanecity.org/citycouncil/members/",
+   "names": [
+    "Betsy Wilkerson",
+    "Kate Telis",
+    "Kitty Klitzke",
+    "Michael Cathcart",
+    "Paul Dillon",
+    "Sarah Dixit",
+    "Zack Zappone"
+   ],
+   "read": "2026-11-28",
+   "sha256": "06f7bb14b1642954613c41e6a11644b2ecf6041f4caf46b09c61be2f2027b699"
+  },
+  "https://my.spokanecity.org/mayor/": {
+   "bytes": 1448,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/spokane-council-2026-11-28.txt",
+   "final": "https://my.spokanecity.org/mayor/",
+   "names": [
+    "Lisa Brown"
+   ],
+   "read": "2026-11-28",
+   "sha256": "06f7bb14b1642954613c41e6a11644b2ecf6041f4caf46b09c61be2f2027b699"
+  },
+  "https://mylongview.com/497/City-Council": {
+   "bytes": 123007,
+   "client": "token",
+   "final": "https://mylongview.com/497/City-Council",
+   "names": [
+    "Chris Bryant",
+    "Erik Halvorson",
+    "Kalei LaFave",
+    "Keith Young",
+    "Mike Claxton",
+    "Ruth Kendall",
+    "Wayne Nichols"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1391e5782b81f2bf964bdb63f111bba66c82fa91d6d7ff137ae322564f0a0e86"
+  },
+  "https://tacoma.gov/government/departments/city-council/": {
+   "bytes": 748563,
+   "client": "token",
+   "final": "https://tacoma.gov/government/departments/city-council/",
+   "names": [
+    "Anders Ibsen"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ef34a763bec9a536091dfd699e653c3f2570babbc1989639490bd20f4445b852"
+  },
+  "https://tacoma.gov/profile/council-member-jamika-scott/": {
+   "bytes": 720263,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-jamika-scott/",
+   "names": [
+    "Jamika Scott"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b885e5ee7be370f87c4192e0c61554e6c33b4b668171f4b31490c6d76ee7f3ae"
+  },
+  "https://tacoma.gov/profile/council-member-john-hines/": {
+   "bytes": 730527,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-john-hines/",
+   "names": [
+    "John Hines"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3a3aca1220d7afe11a314f1c5731d0d53f3335df2995923806b329e6ce09affc"
+  },
+  "https://tacoma.gov/profile/council-member-kristina-walker/": {
+   "bytes": 723871,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-kristina-walker/",
+   "names": [
+    "Kristina Walker"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1a0476e8ed28222a6a56b3dce33d8465f15af75517e1601b14587f1231fba83b"
+  },
+  "https://tacoma.gov/profile/council-member-latasha-palmer/": {
+   "bytes": 719638,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-latasha-palmer/",
+   "names": [
+    "Latasha Palmer"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b468d0fa647191cce4505392c3d6bb2c3a2adc2769699f614999d731b03e6810"
+  },
+  "https://tacoma.gov/profile/council-member-olgy-diaz/": {
+   "bytes": 722827,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-olgy-diaz/",
+   "names": [
+    "Olgy Diaz"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f46ea346c1bcd121f3d8d40f6befec36cf63d9b1100da587eae79c0473a29ac2"
+  },
+  "https://tacoma.gov/profile/council-member-sandesh-sadalge/": {
+   "bytes": 720368,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-sandesh-sadalge/",
+   "names": [
+    "Sandesh Sadalge"
+   ],
+   "read": "2026-11-28",
+   "sha256": "954fd0060134ec66b10602bbd4317d87b1607dc020a0771c2b577846bc567e9c"
+  },
+  "https://tacoma.gov/profile/council-member-sarah-rumbaugh/": {
+   "bytes": 722626,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/council-member-sarah-rumbaugh/",
+   "names": [
+    "Sarah Rumbaugh"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a4d8309dbfbab0f23e4b954faf142a238dd5a8bd96cc801c36707f863431b175"
+  },
+  "https://tacoma.gov/profile/deputy-mayor-chanjolee-joe-bushnell/": {
+   "bytes": 722660,
+   "client": "token",
+   "final": "https://tacoma.gov/profile/deputy-mayor-chanjolee-joe-bushnell/",
+   "names": [
+    "Chanjolee \"Joe\" Bushnell"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3b6a32da1adefd62138ff6c62f29d5f15db65e61f9e627742e51cba186226913"
+  },
+  "https://www.auburnwa.gov/city_hall/city_councilmembers": {
+   "bytes": 201113,
+   "client": "token",
+   "final": "https://www.auburnwa.gov/city_hall/city_councilmembers",
+   "names": [
+    "Brian Lott",
+    "Cheryl Rakes",
+    "Clinton Taylor",
+    "Hanan Amer",
+    "Kate Baldwin",
+    "Lisa Stirgus",
+    "Tracy Taylor-Turner"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cbafadcfe977a38061598df83190dc87565ea50ae7ebfcd5d4e6b20ac37e3f27"
+  },
+  "https://www.auburnwa.gov/city_hall/mayor": {
+   "bytes": 206194,
+   "client": "token",
+   "final": "https://www.auburnwa.gov/city_hall/mayor",
+   "names": [
+    "Nancy Backus"
+   ],
+   "phones": [
+    "2539313041"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2b699904118c7bc0270e8c617f4fa3d21f764c02ad8b346cce26f8c295bdc6ac"
+  },
+  "https://www.bothellwa.gov/261/City-Council": {
+   "bytes": 277714,
+   "client": "token",
+   "final": "https://www.bothellwa.gov/261/City-Council",
+   "names": [
+    "Amanda Dodd",
+    "Brittany Miles",
+    "Carston Curd",
+    "Jenne Alderks",
+    "Mason Thompson",
+    "Prasad Anguluri",
+    "Rami Al-Kabra"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b6aebac48a2d9f138ffce5a59c9fc4433438a5b6d3034ff2ba2c9ccc103ca343"
+  },
+  "https://www.bremertonwa.gov/1415/District-6": {
+   "bytes": 137556,
+   "client": "token",
+   "emails": [
+    "anna.mockler@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1415/District-6",
+   "names": [
+    "Anna Mockler"
+   ],
+   "phones": [
+    "3608393363"
+   ],
+   "read": "2026-11-28",
+   "sha256": "28f252c0d05fa9802f79484a938395880a03a4d04950aea31c739d41cf4c17f2"
+  },
+  "https://www.bremertonwa.gov/1435/District-1": {
+   "bytes": 137923,
+   "client": "token",
+   "emails": [
+    "jennifer.chamberlin@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1435/District-1",
+   "names": [
+    "Jennifer Chamberlin"
+   ],
+   "phones": [
+    "3608399833"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2e4f5358c1885073dad2c54453d7a45e50638ab89f3db96430e90aae95cab7b4"
+  },
+  "https://www.bremertonwa.gov/1437/District-2": {
+   "bytes": 137599,
+   "client": "token",
+   "emails": [
+    "denise.frey@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1437/District-2",
+   "names": [
+    "Denise Frey"
+   ],
+   "phones": [
+    "3608399601"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fa2f62b9ffeb2ccd3a458db85d3e4c610d413e6aecf00cfcad8b664d555e2206"
+  },
+  "https://www.bremertonwa.gov/1438/District-3": {
+   "bytes": 133490,
+   "client": "token",
+   "emails": [
+    "christy.cammarata@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1438/District-3",
+   "names": [
+    "Christy Cammarata"
+   ],
+   "phones": [
+    "3608399911"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3fef5f3f5099a5e3847f3d561b5dcbb8e2eb428e208aebd58dfbdd85052c8016"
+  },
+  "https://www.bremertonwa.gov/1439/District-4": {
+   "bytes": 138246,
+   "client": "token",
+   "emails": [
+    "jane.rebelowski@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1439/District-4",
+   "names": [
+    "Jane Rebelowski"
+   ],
+   "phones": [
+    "3608396584"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bbeaa389cdfdb09d74570113b5a460ebb6cb448e48c3bdbcc265e77fc371664e"
+  },
+  "https://www.bremertonwa.gov/1440/District-5": {
+   "bytes": 137170,
+   "client": "token",
+   "emails": [
+    "michael.goodnow@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1440/District-5",
+   "names": [
+    "Michael Goodnow"
+   ],
+   "phones": [
+    "3608399910"
+   ],
+   "read": "2026-11-28",
+   "sha256": "23e840b4a0b38b0a5bb481aef132f2bbfa0743167e0f1f9605e8563242d1e64d"
+  },
+  "https://www.bremertonwa.gov/1441/District-7": {
+   "bytes": 138423,
+   "client": "token",
+   "emails": [
+    "rick.tift@bremertonwa.gov"
+   ],
+   "final": "https://www.bremertonwa.gov/1441/District-7",
+   "names": [
+    "Rick Tift"
+   ],
+   "phones": [
+    "5645461565"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b272889676c932f60724b4fdb2be9873ef051ac1961d58c0c359edb44b1fae02"
+  },
+  "https://www.bremertonwa.gov/194/Mayor": {
+   "bytes": 124096,
+   "client": "token",
+   "emails": [
+    "greg.wheeler@ci.bremerton.wa.us"
+   ],
+   "final": "https://www.bremertonwa.gov/194/Mayor-Greg-Wheeler",
+   "names": [
+    "Greg Wheeler"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d2f716d1843f32cdd0d1d543039098546081f9c7743a157f5a0d229e701a1237"
+  },
+  "https://www.burienwa.gov/city_hall/city_council": {
+   "bytes": 126339,
+   "client": "token",
+   "final": "https://www.burienwa.gov/city_hall/city_council",
+   "names": [
+    "Alex Andrade",
+    "Hugo Garcia",
+    "Kevin Schilling",
+    "Patricia Hudson",
+    "Rocco DeVito",
+    "Sam Méndez",
+    "Sarah Moore"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0d95e52741c0f58b4bec0fa1c12b33f202040ec9bfd6f84c3339b46968de7e8d"
+  },
+  "https://www.ci.tumwater.wa.us/government/mayor-city-council": {
+   "bytes": 1628,
+   "client": "hand",
+   "emails": [
+    "ajefferson@ci.tumwater.wa.us",
+    "bweedon@ci.tumwater.wa.us",
+    "eswarthout@ci.tumwater.wa.us",
+    "jcathey@ci.tumwater.wa.us",
+    "kvonholtz@ci.tumwater.wa.us",
+    "ldahlhoff@ci.tumwater.wa.us",
+    "msullivan@ci.tumwater.wa.us",
+    "pagabi@ci.tumwater.wa.us"
+   ],
+   "excerpt": "wa/data/source/councils/tumwater-council-2026-11-28.txt",
+   "final": "https://www.ci.tumwater.wa.us/government/mayor-city-council",
+   "names": [
+    "Angela Jefferson",
+    "Brandon Weedon",
+    "Eileen Swarthout",
+    "Joan Cathey",
+    "Kelly Von Holtz",
+    "Leatta Dahlhoff",
+    "Meghan Sullivan",
+    "Peter Agabi"
+   ],
+   "read": "2026-11-28",
+   "sha256": "734d0b6a6f73245e67026510fcdb2e823a796048aee490862576d6a1fc4682f7"
+  },
+  "https://www.cityofcamas.us/citycouncil/page/ward-information": {
+   "bytes": 89383,
+   "client": "token",
+   "final": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+   "names": [
+    "Jennifer Senescu",
+    "John Nohr",
+    "John Svilarich",
+    "Mahsa Eshghi",
+    "Marilyn Boerke",
+    "Martin Elzingre",
+    "Tim Hein"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3124b673bb34625619ef26f8e7fa45559f4eb9f5a62cd6137cf364277727f50e"
+  },
+  "https://www.cityofcamas.us/mayor": {
+   "bytes": 76297,
+   "client": "token",
+   "final": "https://www.cityofcamas.us/mayor/page/mayor-steve-hogan",
+   "names": [
+    "Steve Hogan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a48f4403249c104e1a94b3adeaa9a0d3d4e739ad898944392d36c318a0cef124"
+  },
+  "https://www.cityofml.com/Directory.aspx?DID=24": {
+   "bytes": 111283,
+   "client": "token",
+   "emails": [
+    "dmyers@cityofml.com",
+    "dskaug@cityofml.com",
+    "dswartz@cityofml.com",
+    "jdavis@cityofml.com",
+    "jgraves@cityofml.com",
+    "mfancher@cityofml.com",
+    "vlombardi@cityofml.com"
+   ],
+   "final": "https://www.cityofml.com/m/directory/department?did=24",
+   "names": [
+    "David Skaug",
+    "Don Myers",
+    "Dustin Swartz",
+    "Jeremy Davis",
+    "Joel Graves",
+    "Mark Fancher",
+    "Victor Lombardi"
+   ],
+   "phones": [
+    "5097643762",
+    "5097643763",
+    "5097643764",
+    "5097643765",
+    "5097643766",
+    "5097643767",
+    "5097643768"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5b8b99e80cc32e208d7891766b5dd8df761558528b8dda663ca8dafa8c5ac319"
+  },
+  "https://www.cityofup.com/252/City-Council": {
+   "bytes": 103179,
+   "client": "token",
+   "emails": [
+    "acunningham@cityofup.com",
+    "dmccluskey@cityofup.com",
+    "ewood@cityofup.com",
+    "fboykin@cityofup.com",
+    "jfigueroa@cityofup.com",
+    "mgrassi@cityofup.com",
+    "stanflemming@cityofup.com"
+   ],
+   "final": "https://www.cityofup.com/252/City-Council",
+   "names": [
+    "Alecia Cunningham",
+    "Denise McCluskey",
+    "Edward Wood",
+    "Frank Boykin",
+    "Javier Figueroa",
+    "Melanie Grassi",
+    "Stan Flemming"
+   ],
+   "phones": [
+    "2533185843",
+    "2536775707",
+    "2536827379"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9cff19dc31d2f9b581be58ec451c4e24a221ba1f6b3d3114bf3bef972925abae"
+  },
+  "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/": {
+   "bytes": 275459,
+   "client": "token",
+   "final": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/",
+   "names": [
+    "Anne McEnerny-Ogle",
+    "Bart Hansen",
+    "Diana H. Perez",
+    "Erik Paulsen",
+    "Kim D. Harless",
+    "Sarah J. Fox",
+    "Ty Stober"
+   ],
+   "read": "2026-11-28",
+   "sha256": "db22c016d929aa1487d2622cb054919b73d66d5406bb353cc8c6499915afa7ad"
+  },
+  "https://www.desmoineswa.gov/177": {
+   "bytes": 103741,
+   "client": "token",
+   "final": "https://www.desmoineswa.gov/177/City-Council",
+   "names": [
+    "Gene Achziger",
+    "Harry Steinmetz",
+    "JC Harris",
+    "Jeremy Nutting",
+    "Pierre Blosse",
+    "Robyn Desimone",
+    "Yoshiko Grace Matsui"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9afb549058ef12d279d2c3825ba8ecbcaa3a1e40edd0bec7d3b495e5e5062c9b"
+  },
+  "https://www.edmondswa.gov/government/city_council": {
+   "bytes": 120676,
+   "client": "token",
+   "final": "https://www.edmondswa.gov/government/city_council",
+   "names": [
+    "Chris Eck",
+    "Erika Barnett",
+    "Jenna Nand",
+    "Michelle Dotsch",
+    "Susan Paine",
+    "Vivian Olson",
+    "Will Chen"
+   ],
+   "read": "2026-11-28",
+   "sha256": "21eb566adcc985c896b9e986ec5205cd75e162eb0652c038d1057be289760a0b"
+  },
+  "https://www.edmondswa.gov/government/mayor": {
+   "bytes": 118867,
+   "client": "token",
+   "final": "https://www.edmondswa.gov/cms/one.aspx?pageId=17238708",
+   "names": [
+    "Mike Rosen"
+   ],
+   "phones": [
+    "4257710246"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fa7a166971a833ea89533fa9e0a78a8133cb22aed84aaa2cc533c5a489539f6a"
+  },
+  "https://www.everettwa.gov/1132/About-Mayor-Franklin": {
+   "bytes": 98012,
+   "client": "browser",
+   "final": "https://www.everettwa.gov/1132/About-Mayor-Franklin",
+   "names": [
+    "Cassie Franklin"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c6b44770dcc653f94e6147f30ff3750ece7d567e8be85f16b40b0350ac331af1"
+  },
+  "https://www.everettwa.gov/2944/Paula-Rhyne---District-2": {
+   "bytes": 159987,
+   "client": "browser",
+   "emails": [
+    "prhyne@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/2944/Paula-Rhyne---District-2",
+   "names": [
+    "Paula Rhyne"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08786f7ad5b9c6bcf9cd90996fe95a59673e84c758a87151ff8c6bc11de450ed"
+  },
+  "https://www.everettwa.gov/3020/Judy-Tuohy---At-Large": {
+   "bytes": 163608,
+   "client": "browser",
+   "emails": [
+    "jtuohy@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3020/Judy-Tuohy---At-Large",
+   "names": [
+    "Judy Tuohy"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f354db9a8e5ae2ad725483554cdfec47da52c7d7f7ee526b61223c7a0590dc01"
+  },
+  "https://www.everettwa.gov/3053/Erica-Weir---District-1": {
+   "bytes": 157374,
+   "client": "browser",
+   "emails": [
+    "edweir@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3053/Erica-Weir---District-1",
+   "names": [
+    "Erica Weir"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2443b7e37f2149c329e4e3bd26d9f9ebbc536835b4cb74e03cc42cd7209cc056"
+  },
+  "https://www.everettwa.gov/3057/Don-Schwab---District-3": {
+   "bytes": 158574,
+   "client": "browser",
+   "emails": [
+    "dschwab@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3057/Don-Schwab---District-3",
+   "names": [
+    "Don Schwab"
+   ],
+   "read": "2026-11-28",
+   "sha256": "02e2cca462860467ba90e05cdb88c5abfcca6a625ab0f20e4668440dbc33fb91"
+  },
+  "https://www.everettwa.gov/3058/Luis-Burbano---District-4": {
+   "bytes": 156963,
+   "client": "browser",
+   "emails": [
+    "lburbano@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3058/Luis-Burbano---District-4",
+   "names": [
+    "Luis Burbano"
+   ],
+   "read": "2026-11-28",
+   "sha256": "905895c7727363e2407b0618ba09eca7dcd661a5aed355b5a1c881ee54d0ed38"
+  },
+  "https://www.everettwa.gov/3059/Ben-Zarlingo---District-5": {
+   "bytes": 159832,
+   "client": "browser",
+   "emails": [
+    "bzarlingo@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3059/Ben-Zarlingo---District-5",
+   "names": [
+    "Ben Zarlingo"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e5f5abf7e1b913b395026dc54d3e472fe809518583e70afe7ac7e2b8026f01a4"
+  },
+  "https://www.everettwa.gov/3060/Scott-Bader---At-Large": {
+   "bytes": 162380,
+   "client": "browser",
+   "emails": [
+    "sbader@everettwa.gov"
+   ],
+   "final": "https://www.everettwa.gov/3060/Scott-Bader---At-Large",
+   "names": [
+    "Scott Bader"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6604d377c10b38e00b332b18d125bfbda78b7303d651d47612c651ac711466e9"
+  },
+  "https://www.federalwaywa.gov/city-council": {
+   "bytes": 67450,
+   "client": "token",
+   "final": "https://www.federalwaywa.gov/city-council",
+   "names": [
+    "Jack Walsh",
+    "Les Sessoms",
+    "Linda Kochmar",
+    "Lydia Assefa-Dawson",
+    "Martin Moore",
+    "Melissa Hamilton",
+    "Susan Honda"
+   ],
+   "read": "2026-11-28",
+   "sha256": "11f983aac23316bd093e6010d24402920657f97583e91d95fd03fe66f393e5d7"
+  },
+  "https://www.federalwaywa.gov/mayors-office": {
+   "bytes": 68639,
+   "client": "token",
+   "emails": [
+    "jim.ferrell@federalwaywa.gov"
+   ],
+   "final": "https://www.federalwaywa.gov/mayors-office",
+   "names": [
+    "Jim Ferrell"
+   ],
+   "read": "2026-11-28",
+   "sha256": "24c1e61fd76f53df07826f8d14be5cbcfac70a4dabe2efee3909d81c4cf343f2"
+  },
+  "https://www.go2kennewick.com/531/City-Council": {
+   "bytes": 121853,
+   "client": "token",
+   "emails": [
+    "brad.beauchamp@ci.kennewick.wa.us",
+    "brad.klippert@ci.kennewick.wa.us",
+    "chuck.torelli@ci.kennewick.wa.us",
+    "jason.mcshane@ci.kennewick.wa.us",
+    "jim.millbauer@ci.kennewick.wa.us",
+    "john.trumbo@ci.kennewick.wa.us",
+    "loren.anderson@ci.kennewick.wa.us"
+   ],
+   "final": "https://www.go2kennewick.com/531/City-Council",
+   "names": [
+    "Brad Beauchamp",
+    "Brad Klippert",
+    "Chuck Torelli",
+    "Jason McShane",
+    "Jim Millbauer",
+    "John Trumbo",
+    "Loren Anderson"
+   ],
+   "phones": [
+    "5093086556",
+    "5098731378",
+    "5098731398",
+    "5098731415",
+    "5098731443",
+    "5098731530",
+    "5098731536"
+   ],
+   "read": "2026-11-28",
+   "sha256": "05e024fc90f62704c63441678178fd35ad981fe8b22c113db55538ee0235ba66"
+  },
+  "https://www.issaquahwa.gov/527/Members": {
+   "bytes": 100341,
+   "client": "browser",
+   "final": "https://www.issaquahwa.gov/527/Members",
+   "names": [
+    "Erika Boyd",
+    "Kelly Jiang",
+    "Kevin Nichols",
+    "Lindsey Walsh",
+    "Mark Mullet",
+    "Paul Adair",
+    "Russell Joe",
+    "Tola Marts"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9c715770a665f2a1adfe00fad8b40a62b19c2fd51c476b04c402015d6532aa3a"
+  },
+  "https://www.kentwa.gov/government/kent-city-council": {
+   "bytes": 1768,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/kent-council-2026-11-28.txt",
+   "final": "https://www.kentwa.gov/government/kent-city-council",
+   "names": [
+    "Bill Boyce",
+    "John Boyd",
+    "Marli Larimer",
+    "Satwinder Kaur",
+    "Sharn Shoker",
+    "Toni Troutner",
+    "Zandria Michaud"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cca71a96bcafd9d894cf260a93529ec16912f36f3bbe2cf673067c6249a87c02"
+  },
+  "https://www.kentwa.gov/government/kent-mayor": {
+   "bytes": 1768,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/kent-council-2026-11-28.txt",
+   "final": "https://www.kentwa.gov/government/kent-mayor",
+   "names": [
+    "Dana Ralph"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cca71a96bcafd9d894cf260a93529ec16912f36f3bbe2cf673067c6249a87c02"
+  },
+  "https://www.kirklandwa.gov/Government/City-Council": {
+   "bytes": 152711,
+   "client": "token",
+   "emails": [
+    "afalcone@kirklandwa.gov",
+    "johnt@kirklandwa.gov",
+    "jpascal@kirklandwa.gov",
+    "kcurtis@kirklandwa.gov",
+    "prems@kirklandwa.gov"
+   ],
+   "final": "https://www.kirklandwa.gov/Government/City-Council",
+   "names": [
+    "Amy Falcone",
+    "Jay Arnold",
+    "John Tymczyszyn",
+    "Jon Pascal",
+    "Kelli Curtis",
+    "Neal Black",
+    "Shilpa Prem"
+   ],
+   "phones": [
+    "4255873526",
+    "4255873530",
+    "4255873532",
+    "4255873535",
+    "4255873544"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1bbe0e51949b2569613ac45b33a4b13bf556ee9a11fcbf498982586635d45b7e"
+  },
+  "https://www.lakestevenswa.gov/65/Mayor": {
+   "bytes": 93463,
+   "client": "token",
+   "final": "https://www.lakestevenswa.gov/65/Mayor",
+   "names": [
+    "Kurt Hilt"
+   ],
+   "read": "2026-11-28",
+   "sha256": "755fcfcb96355d81c4c5f7dc61a740f2a90c0e4f1ae2f47273b4d9ec8beba6cf"
+  },
+  "https://www.lakestevenswa.gov/Directory.aspx?DID=10": {
+   "bytes": 107307,
+   "client": "token",
+   "emails": [
+    "ajorstad@lakestevenswa.gov",
+    "bmcmanus@lakestevenswa.gov",
+    "kshipman@lakestevenswa.gov",
+    "npackard@lakestevenswa.gov",
+    "rdonoghue@lakestevenswa.gov",
+    "saraya@lakestevenswa.gov",
+    "tedwards@lakestevenswa.gov"
+   ],
+   "final": "https://www.lakestevenswa.gov/m/directory/department?did=10",
+   "names": [
+    "Anji Jorstad",
+    "Brian McManus",
+    "Kymm Shipman",
+    "Nathan Packard",
+    "Ryan Donoghue",
+    "Sabina Araya",
+    "Tosha Edwards"
+   ],
+   "phones": [
+    "4254073147",
+    "4255304315",
+    "4255304637",
+    "4256222940",
+    "4258701767",
+    "4258794929",
+    "4259036771"
+   ],
+   "read": "2026-11-28",
+   "sha256": "db496300ee54b20ac168c4b2dabc5e59720e0726878f384cb9e1e3bc549b36fd"
+  },
+  "https://www.lynnwoodwa.gov/Government/City-Council": {
+   "bytes": 103067,
+   "client": "token",
+   "final": "https://www.lynnwoodwa.gov/Government/City-Council",
+   "names": [
+    "Bryce Owings",
+    "Chelsea Wright",
+    "David Parshall",
+    "Derica Escamilla",
+    "Isabel Mata",
+    "Nick Coelho",
+    "Robert Leutwyler"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e275344476a157ae439cacd7ad6c954788a5fb55f7f49b354e8af3ec31766b6c"
+  },
+  "https://www.lynnwoodwa.gov/Government/Mayor-George-Hurst": {
+   "bytes": 93277,
+   "client": "token",
+   "final": "https://www.lynnwoodwa.gov/Government/Mayor-George-Hurst",
+   "names": [
+    "George Hurst"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cafea3226d2aa7d347ca356042cbb31560f24c87805fedb55f656c73224b0d7d"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/danap.php": {
+   "bytes": 54394,
+   "client": "token",
+   "emails": [
+    "dana.parnello@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/danap.php",
+   "names": [
+    "Dana Parnello"
+   ],
+   "read": "2026-11-28",
+   "sha256": "14da6b14280891efa9483c96ad528c10379a578c9bac33bb49a6f2d2b70ff0b4"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/didem_pierson.php": {
+   "bytes": 54087,
+   "client": "token",
+   "emails": [
+    "didem.pierson@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/didem_pierson.php",
+   "names": [
+    "Didem Pierson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dc61240ebc701bcb6885671e6953eef3910133d79d9a63502081dd50d80235d6"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/john_herbert.php": {
+   "bytes": 52209,
+   "client": "token",
+   "emails": [
+    "john.herbert@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/john_herbert.php",
+   "names": [
+    "John Herbert"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8f48844d98a7da626c890bb633630df41bf827f572ef575630850c10780d94f2"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/les_burberry.php": {
+   "bytes": 54409,
+   "client": "token",
+   "emails": [
+    "leslie.burberry@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/les_burberry.php",
+   "names": [
+    "Les Burberry"
+   ],
+   "read": "2026-11-28",
+   "sha256": "88dfba303304cc58be4d6c827e6a8ad7cbbf983f21c2a60dff4738f58e2abb46"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/seank.php": {
+   "bytes": 54695,
+   "client": "token",
+   "emails": [
+    "sean.kelly@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/seank.php",
+   "names": [
+    "Sean P. Kelly"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c3aa7a6246691a40b6da65b3cfd9b70472c5a9abd5b611d8156992305411a81a"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/syd_dawson.php": {
+   "bytes": 53883,
+   "client": "token",
+   "emails": [
+    "syd.dawson@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/syd_dawson.php",
+   "names": [
+    "Syd Dawson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5ff092701e8426c7114fd00ba9ddfd0df93ba64e6a42eee628e4c2311c49ed41"
+  },
+  "https://www.maplevalleywa.gov/government/city_council/council_members/victoria_schroff.php": {
+   "bytes": 53674,
+   "client": "token",
+   "emails": [
+    "victoria.schroff@maplevalleywa.gov"
+   ],
+   "final": "https://www.maplevalleywa.gov/government/city_council/council_members/victoria_schroff.php",
+   "names": [
+    "Victoria Schroff"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8edd536a60b09edfca937156b89fc6f27127a54fd06156b0d4a6bc499943ae6c"
+  },
+  "https://www.marysvillewa.gov/187/Office-of-the-Mayor": {
+   "bytes": 94641,
+   "client": "token",
+   "emails": [
+    "jnehring@marysvillewa.gov"
+   ],
+   "final": "https://www.marysvillewa.gov/187/Office-of-the-Mayor",
+   "names": [
+    "Jon Nehring"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ef83cac896ee9634ecd3d2c83e5d6c171c4e86d733e784fd456d9167822c1863"
+  },
+  "https://www.marysvillewa.gov/264/City-Council": {
+   "bytes": 101729,
+   "client": "token",
+   "emails": [
+    "dperkins@marysvillewa.gov",
+    "knorton@marysvillewa.gov",
+    "krichards@marysvillewa.gov",
+    "mjames@marysvillewa.gov",
+    "mstevens@marysvillewa.gov",
+    "pcondyles@marysvillewa.gov",
+    "smuller@marysvillewa.gov"
+   ],
+   "final": "https://www.marysvillewa.gov/264/City-Council",
+   "names": [
+    "Dan Perkins",
+    "Kamille Norton",
+    "Kelly Richards",
+    "Mark A. James",
+    "Michael A. Stevens",
+    "Peter Condyles",
+    "Stephen C. Muller"
+   ],
+   "phones": [
+    "3603638795",
+    "3606181526",
+    "3609263399",
+    "4252388212",
+    "4255016578",
+    "4259710030"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4c31c619139c0d4729b13e300d627072ee1b5093d5bcf3a66600d516ae9d18ee"
+  },
+  "https://www.mercerisland.gov/citycouncil": {
+   "bytes": 101374,
+   "client": "token",
+   "emails": [
+    "craig.reynolds@mercerisland.gov",
+    "daniel.becker@mercerisland.gov",
+    "david.rosenbaum@mercerisland.gov",
+    "julie.hsieh@mercerisland.gov",
+    "lisa.anderl@mercerisland.gov",
+    "ted.weinberg@mercerisland.gov",
+    "wendy.weiker@mercerisland.gov"
+   ],
+   "final": "https://www.mercerisland.gov/citycouncil",
+   "names": [
+    "Craig Reynolds",
+    "Daniel Becker",
+    "David Rosenbaum",
+    "Julie Hsieh",
+    "Lisa Anderl",
+    "Ted Weinberg",
+    "Wendy Weiker"
+   ],
+   "phones": [
+    "2062757991",
+    "2062757992",
+    "2062757993",
+    "2062757994",
+    "2062757995",
+    "2062757996",
+    "2062757997"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dbb1536504c1603050214e83bbf3f879043543309fbe6a17bbff857f15263239"
+  },
+  "https://www.mountvernonwa.gov/91/Mayor": {
+   "bytes": 98759,
+   "client": "token",
+   "final": "https://www.mountvernonwa.gov/91/Mayor",
+   "names": [
+    "Peter Donovan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "783c6661b6f6551e81e93f4d41156d5ebaafa81054730eea6386804314804c55"
+  },
+  "https://www.mountvernonwa.gov/98/City-Council": {
+   "bytes": 129852,
+   "client": "token",
+   "final": "https://www.mountvernonwa.gov/98/City-Council",
+   "names": [
+    "Andrew Vander Stoep",
+    "Demi Daman",
+    "Hannah Oliver",
+    "Mary Hudson",
+    "Melissa Beaton",
+    "Navor Tercero",
+    "Randy West"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3ff9502f5ed2ee906023efb5b454caedf89d71c1a616190eaa599d0746e3ba27"
+  },
+  "https://www.olympiawa.gov/government/city_council___mayor/index.php": {
+   "bytes": 175584,
+   "client": "token",
+   "emails": [
+    "cgilman@ci.olympia.wa.us",
+    "dmadrone@ci.olympia.wa.us",
+    "dpayne@ci.olympia.wa.us",
+    "kgreen@ci.olympia.wa.us",
+    "pberendt@ci.olympia.wa.us",
+    "rvanderp@ci.olympia.wa.us",
+    "yhuynh@ci.olympia.wa.us"
+   ],
+   "final": "https://www.olympiawa.gov/government/city_council___mayor/index.php",
+   "names": [
+    "Clark Gilman",
+    "Dani Madrone",
+    "Dontae Payne",
+    "Kelly Green",
+    "Paul Berendt",
+    "Robert Vanderpool",
+    "Yến Huỳnh"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cb88c3253a04345bc4e4a73e02c05a7cd76ee3cb7821fbf8827e361ca7fd9580"
+  },
+  "https://www.pasco-wa.gov/122/City-Council": {
+   "bytes": 99496,
+   "client": "token",
+   "final": "https://www.pasco-wa.gov/122/City-Council",
+   "names": [
+    "Abel Campos",
+    "Calixto Hernandez",
+    "Charles Grimm",
+    "David Milne",
+    "Joe Cotta",
+    "Leo Perales",
+    "Mark A. Figueroa"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5bd6a2abea6b776e9296d70c6399762694e5c7cc52b5ffe295121bee5a25aec8"
+  },
+  "https://www.pullman-wa.gov/government/city_council/index.php": {
+   "bytes": 120090,
+   "client": "token",
+   "final": "https://www.pullman-wa.gov/government/city_council/index.php",
+   "names": [
+    "Fejeran, Eric",
+    "MacDonald, Bryan",
+    "Parks, Ann",
+    "Tawny Szumlas",
+    "Trevor Vance",
+    "Weller, Nathan",
+    "Wright, Pat"
+   ],
+   "phones": [
+    "5093383191",
+    "5093383192",
+    "5093383193",
+    "5093383194",
+    "5093383195",
+    "5093383196",
+    "5093383197"
+   ],
+   "read": "2026-11-28",
+   "sha256": "996d670155154523e7e64a8d3215932e0477e8040a13c59e7864544154355f21"
+  },
+  "https://www.pullman-wa.gov/government/mayor.php": {
+   "bytes": 79761,
+   "client": "token",
+   "final": "https://www.pullman-wa.gov/government/mayor.php",
+   "names": [
+    "Francis A. Benjamin"
+   ],
+   "phones": [
+    "5093383316"
+   ],
+   "read": "2026-11-28",
+   "sha256": "da4c3a6961f73dd756c0a9824c8e8cdf4b231e302a7d7933f62c3b0a2d8e322d"
+  },
+  "https://www.puyallupwa.gov/633/Meet-the-Council": {
+   "bytes": 105375,
+   "client": "token",
+   "final": "https://www.puyallupwa.gov/633/Meet-the-Council",
+   "names": [
+    "Dean Johnson",
+    "Dennis King",
+    "Jim Kastama",
+    "Lauren Adler",
+    "Lindsay Smolko",
+    "Renne Gilliam"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7520653df72fc0e4ec79bacced5b4a3e4c03caac6ef4adbc4db810fbcce178b8"
+  },
+  "https://www.puyallupwa.gov/669/Mayor---Ned-Witting": {
+   "bytes": 110000,
+   "client": "token",
+   "final": "https://www.puyallupwa.gov/669/Mayor---Ned-Witting",
+   "names": [
+    "Ned Witting"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b180dd739a149f81eb4bf3a30002e4342f7aaee59715ba535b6f5b0d1343bb26"
+  },
+  "https://www.redmond.gov/189/City-Council": {
+   "bytes": 142889,
+   "client": "token",
+   "emails": [
+    "anuevacamina@redmond.gov",
+    "jforsythe@redmond.gov",
+    "msoni@redmond.gov",
+    "mstuart@redmond.gov",
+    "sparsi@redmond.gov",
+    "vkritzer@redmond.gov",
+    "vprakriya@redmond.gov"
+   ],
+   "final": "https://www.redmond.gov/189/City-Council",
+   "names": [
+    "Angie Nuevacamina",
+    "Jessica Forsythe",
+    "Melissa Stuart",
+    "Menka Soni",
+    "Sayna Parsi",
+    "Vanessa Kritzer",
+    "Vivek Prakriya"
+   ],
+   "phones": [
+    "4253057206",
+    "4253059892",
+    "4253801324",
+    "4255565845",
+    "4255565846",
+    "4255881619",
+    "4255886550"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6803b52599b6a5b48d0767a2632ee9105d2fda6964bbb294cc7a88133ebf8c87"
+  },
+  "https://www.redmond.gov/284/Office-of-the-Mayor": {
+   "bytes": 135277,
+   "client": "token",
+   "final": "https://www.redmond.gov/284/Office-of-the-Mayor",
+   "names": [
+    "Angela Birney"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c7e67fae2a2300aa8023bb3258b0514b021cabefada8ff1add93d24a83050d6f"
+  },
+  "https://www.rentonwa.gov/Government/City-Council": {
+   "bytes": 113564,
+   "client": "token",
+   "final": "https://www.rentonwa.gov/Government/City-Council",
+   "names": [
+    "Carmen Rivera",
+    "Ed Prince",
+    "James Alberson, Jr.",
+    "Kim-Khánh Văn",
+    "Ruth Pérez",
+    "Ryan McIrvin",
+    "Valerie O’Halloran"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0133fc7701128ed7239f43ff68f61f66b533faf17a40cebcba5213bd80f54cfb"
+  },
+  "https://www.rentonwa.gov/Government/Mayor-Armondo-Pavone": {
+   "bytes": 119903,
+   "client": "token",
+   "final": "https://www.rentonwa.gov/Government/Mayor",
+   "names": [
+    "Armondo Pavone"
+   ],
+   "read": "2026-11-28",
+   "sha256": "49e939d7e7799784a0d76b5a881691adc1772252afa5d8efc5650e9022e282e1"
+  },
+  "https://www.richlandwa.gov/government/city-leadership/city-council": {
+   "bytes": 1175,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/richland-council-2026-11-28.txt",
+   "final": "https://www.richlandwa.gov/government/city-leadership/city-council",
+   "names": [
+    "Jhoanna Jones",
+    "Kurt Maier",
+    "Pat Holten",
+    "Ryan Whitten",
+    "Shayne VanDyke",
+    "Theresa Richardson",
+    "Todd Samuel"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6a6d10a1e050905c70be21941af5e20dbeb3ed76d5dfa555bf1382e066d86034"
+  },
+  "https://www.sammamish.us/government/city-council/": {
+   "bytes": 56957,
+   "client": "token",
+   "emails": [
+    "alam@sammamish.us",
+    "dtreen@sammamish.us",
+    "jamato@sammamish.us",
+    "ktreen@sammamish.us",
+    "mboyer@sammamish.us",
+    "pstuart@sammamish.us",
+    "ro'farrell@sammamish.us"
+   ],
+   "final": "https://www.sammamish.us/government/city-council/",
+   "names": [
+    "Amy Lam",
+    "Debbie Treen",
+    "Josh Amato",
+    "Kent Treen",
+    "Michael Boyer",
+    "Pam Stuart",
+    "Roisin O'Farrell"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9823219587fa4ff786a7a894f9007d07294277221e965028dd9099ebd27f907d"
+  },
+  "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers": {
+   "bytes": 115319,
+   "client": "token",
+   "emails": [
+    "babdullahi@seatacwa.gov",
+    "ckonya@seatacwa.gov",
+    "jlovell@seatacwa.gov",
+    "jvinson@seatacwa.gov",
+    "megal@seatacwa.gov",
+    "pkwon@seatacwa.gov",
+    "snegusse@seatacwa.gov"
+   ],
+   "final": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers",
+   "names": [
+    "Bedria Abdullahi",
+    "Caitlin Konya",
+    "James W. Lovell",
+    "Joe Vinson",
+    "Mohamed Egal",
+    "Peter Kwon",
+    "Senayet Negusse"
+   ],
+   "phones": [
+    "2064188033",
+    "2064372973",
+    "2065861915",
+    "2066772858",
+    "2066774239",
+    "2067710414",
+    "2069601466"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d45a45ca2792e3a2cc4fd9ba7f8e0021603443af3de3b8479d956696db5ba9c2"
+  },
+  "https://www.seattle.gov/council/members": {
+   "bytes": 75601,
+   "client": "token",
+   "emails": [
+    "alexismercedes.rinck@seattle.gov",
+    "dan.strauss@seattle.gov",
+    "dionne.foster@seattle.gov",
+    "eddie.lin@seattle.gov",
+    "joy.hollingsworth@seattle.gov",
+    "maritza.rivera@seattle.gov",
+    "nilu.jenks@seattle.gov",
+    "rob.saka@seattle.gov",
+    "robert.kettle@seattle.gov"
+   ],
+   "final": "https://www.seattle.gov/council/members",
+   "names": [
+    "Alexis Mercedes Rinck",
+    "Dan Strauss",
+    "Dionne Foster",
+    "Eddie Lin",
+    "Joy Hollingsworth",
+    "Maritza Rivera",
+    "Nilu Jenks",
+    "Rob Saka",
+    "Robert Kettle"
+   ],
+   "phones": [
+    "2066848801",
+    "2066848802",
+    "2066848803",
+    "2066848804",
+    "2066848805",
+    "2066848806",
+    "2066848807",
+    "2066848808",
+    "2066848809"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7ba54b071d94ce182d7e3b303e7eeb1f3a191f6118431aaddbcf0f44f6cd3a22"
+  },
+  "https://www.seattle.gov/mayor": {
+   "bytes": 41196,
+   "client": "token",
+   "final": "https://www.seattle.gov/mayor",
+   "names": [
+    "Katie B. Wilson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a8c6299bfde585535be3324932cad6046d8d3af3e7e7ae5b767e423577bf9be8"
+  },
+  "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council": {
+   "bytes": 1422,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/shoreline-council-2026-11-28.txt",
+   "final": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council",
+   "names": [
+    "Annette Ademasu",
+    "Betsy Robertson",
+    "Chris Roberts",
+    "Eben Pobee",
+    "Keith Scully",
+    "Laura Mork",
+    "Valerie Snider"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6d539c79497b4daadeb195f77ea16322e569cfc846bb6e578da9392e29500cd2"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=17": {
+   "bytes": 87886,
+   "client": "token",
+   "emails": [
+    "mkelly@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=17",
+   "names": [
+    "Mike Kelly"
+   ],
+   "phones": [
+    "5097205066"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b21c9bfb157cfc42c4c9a93f5ff0d4455fa89c4e9ed7106ed9794b9d48ae42bc"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=18": {
+   "bytes": 88882,
+   "client": "token",
+   "emails": [
+    "jyaeger@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=18",
+   "names": [
+    "Jessica Yaeger"
+   ],
+   "phones": [
+    "5097205064"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b3dfc2d6dada821264a8f40944a692501deb598596fb7748e87f0eda7822f2ff"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=19": {
+   "bytes": 90530,
+   "client": "token",
+   "emails": [
+    "amerkel@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=19",
+   "names": [
+    "Al Merkel"
+   ],
+   "phones": [
+    "5097205062",
+    "5098280097"
+   ],
+   "read": "2026-11-28",
+   "sha256": "41c7f6e9c6c91d346919e09eea657798a60700206a82f3fb255d5c588515073f"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=20": {
+   "bytes": 88751,
+   "client": "token",
+   "emails": [
+    "bwick@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=20",
+   "names": [
+    "Ben Wick"
+   ],
+   "phones": [
+    "5097205065"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7ca11fbc6fa68222129ad5bc7a898211cdf374bd6e79e78eb37a6c2ad3b43c82"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=21": {
+   "bytes": 88312,
+   "client": "token",
+   "emails": [
+    "phaley@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=21",
+   "names": [
+    "Pam Haley"
+   ],
+   "phones": [
+    "5097205060"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0a76ef81f9c7c5e40a78a5b91b8e91b31093cdb1b3fe18d9628ff82389e15006"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=22": {
+   "bytes": 88908,
+   "client": "token",
+   "emails": [
+    "thattenburg@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=22",
+   "names": [
+    "Tim Hattenburg"
+   ],
+   "phones": [
+    "5097205063"
+   ],
+   "read": "2026-11-28",
+   "sha256": "34c7e5b16d72e5daa2007a9376f4013f1d991fce5853674932d0d4b0aa3624f8"
+  },
+  "https://www.spokanevalleywa.gov/directory.aspx?EID=23": {
+   "bytes": 88721,
+   "client": "token",
+   "emails": [
+    "lpadden@spokanevalleywa.gov"
+   ],
+   "final": "https://www.spokanevalleywa.gov/m/directory/employee?eid=23",
+   "names": [
+    "Laura Padden"
+   ],
+   "phones": [
+    "5097205061"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6467e2fd3133a7c3fc54b3f39d3b07284b4dfbef2c46ea8fbe51eb64ec12d358"
+  },
+  "https://www.wallawallawa.gov/government/city-council": {
+   "bytes": 1707,
+   "client": "hand",
+   "emails": [
+    "ebrown@wallawallawa.gov",
+    "greyna@wallawallawa.gov",
+    "jrobinson@wallawallawa.gov",
+    "mwillis@wallawallawa.gov",
+    "reskil@wallawallawa.gov",
+    "routlaw@wallawallawa.gov",
+    "smoss@wallawallawa.gov"
+   ],
+   "excerpt": "wa/data/source/councils/walla-walla-council-2026-11-28.txt",
+   "final": "https://www.wallawallawa.gov/government/city-council",
+   "names": [
+    "Emily Brown",
+    "Gustavo Reyna",
+    "Jeffrey Robinson",
+    "Monte A. Willis",
+    "Rick Eskil",
+    "Rodney Outlaw",
+    "Steve Moss"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b34712d518947971b9c2f87198296bca04283abce41cc0acd57b15a9c4ccf80c"
+  },
+  "https://www.wenatcheewa.gov/government/mayor-s-office/meet-the-mayor": {
+   "bytes": 1623,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/wenatchee-council-2026-11-28.txt",
+   "final": "https://www.wenatcheewa.gov/government/mayor-s-office/meet-the-mayor",
+   "names": [
+    "Mike Poirier"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d1825824a8570600c9ec6a9e688c6d1a71a905ecc735eaae2bd7be67c437b935"
+  },
+  "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members": {
+   "bytes": 1623,
+   "client": "hand",
+   "excerpt": "wa/data/source/councils/wenatchee-council-2026-11-28.txt",
+   "final": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+   "names": [
+    "Charlie Atkinson",
+    "Doug Miller",
+    "Jose Luis Cuevas",
+    "Linda Herald",
+    "Mayra Navarro Gomez",
+    "Top Rojanasthien",
+    "Travis Hornby"
+   ],
+   "phones": [
+    "5094233916",
+    "5094295729",
+    "5096700309",
+    "5096706750",
+    "5096794805",
+    "5098811256",
+    "5098886270"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d1825824a8570600c9ec6a9e688c6d1a71a905ecc735eaae2bd7be67c437b935"
+  },
+  "https://www.yakimawa.gov/council": {
+   "bytes": 93408,
+   "client": "token",
+   "final": "https://www.yakimawa.gov/council/",
+   "names": [
+    "Felisa Gonzalez",
+    "Juliet Potrykus",
+    "Leo Roy",
+    "Matt Brown",
+    "Patricia Byers",
+    "Reedy Berg",
+    "Rick Glenn"
+   ],
+   "read": "2026-11-28",
+   "sha256": "28617ea1b668106170afb69382b02a6586fc5428d3c6a96c9271da9ffa12d8bf"
+  }
+ }
+}

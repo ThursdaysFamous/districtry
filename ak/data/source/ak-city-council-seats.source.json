@@ -1,0 +1,133 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://juneau.org/assembly/assembly-members": {
+   "bytes": 1080638,
+   "client": "token",
+   "emails": [
+    "beth.weldon@juneau.gov",
+    "ella.adkison@juneau.gov",
+    "gregory.smith@juneau.gov",
+    "joyce.niven@juneau.gov",
+    "maureen.hall@juneau.gov",
+    "mila.cosgrove@juneau.gov",
+    "nano.brooks@juneau.gov",
+    "neil.steininger@juneau.gov",
+    "paul.kelly@juneau.gov"
+   ],
+   "final": "https://juneau.org/assembly/assembly-members",
+   "names": [
+    "Beth Weldon",
+    "Ella Adkison",
+    "Greg Smith",
+    "Joyce Niven",
+    "Maureen Hall",
+    "Mila Cosgrove",
+    "Nano Brooks",
+    "Neil Steininger",
+    "Paul Roy Kelly"
+   ],
+   "phones": [
+    "3123159291",
+    "9072090799",
+    "9072403447",
+    "9073289724",
+    "9075008567",
+    "9077237515"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2aa489930f93562d0669535cc683058656d48643ad191746984a46746c9b1d98"
+  },
+  "https://www.fairbanks.gov/city-council": {
+   "bytes": 159432,
+   "client": "token",
+   "final": "https://www.fairbanks.gov/city-council",
+   "names": [
+    "Aaron Lojewski",
+    "Crystal Tidwell",
+    "Jerry Cleworth",
+    "John Ringstad",
+    "Sue Sprinkle",
+    "Valerie Therrien"
+   ],
+   "phones": [
+    "9073880272",
+    "9074526461",
+    "9074601376",
+    "9074601916",
+    "9075902026",
+    "9079781766"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8867861ba71270718fbf223608a2db38b87d514cac0173bef6b717f95cf32094"
+  },
+  "https://www.fairbanks.gov/mayors-office": {
+   "bytes": 157569,
+   "client": "token",
+   "final": "https://www.fairbanks.gov/mayors-office",
+   "names": [
+    "Mindy O'Neall"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c841fcd4fc248a3d3060034ce6dddc1ebe24372d495bb3f685561e66d9593e18"
+  },
+  "https://www.muni.org/_includes_/published/catalogue.json": {
+   "bytes": 212231,
+   "client": "token",
+   "emails": [
+    "daniel.volland@anchorageak.gov",
+    "donald.handeland@anchorageak.gov",
+    "erin.baldwin.day@anchorageak.gov",
+    "george.martinez2@anchorageak.gov",
+    "janice.park@anchorageak.gov",
+    "jared.d.goecker@anchorageak.gov",
+    "kameron.perez-verdia@anchorageak.gov",
+    "keith.mccormick@anchorageak.gov",
+    "sydney.scout@anchorageak.gov",
+    "yarrow.silvers@anchorageak.gov",
+    "zac.johnson@anchorageak.gov"
+   ],
+   "final": "https://www.muni.org/_includes_/published/catalogue.json",
+   "names": [
+    "Anna Brawley",
+    "Daniel Volland",
+    "Donald Handeland",
+    "Erin Baldwin Day",
+    "George Martinez",
+    "Janice Park",
+    "Jared Goecker",
+    "Kameron Perez-Verdia",
+    "Keith McCormick",
+    "Sydney Scout",
+    "Yarrow Silvers",
+    "Zac Johnson"
+   ],
+   "phones": [
+    "9072060753",
+    "9072291504",
+    "9072294908",
+    "9072681173",
+    "9073434113",
+    "9073434115",
+    "9073434116",
+    "9073434117",
+    "9073434118",
+    "9073434119",
+    "9073434120",
+    "9073434121"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9db1f8f715e1a956d044640a0f1f13684d50788eda3f46069fef8922a3705c1e"
+  },
+  "https://www.muni.org/departments/mayors_office/index.php": {
+   "bytes": 251067,
+   "client": "token",
+   "final": "https://www.muni.org/departments/mayors_office/index.php",
+   "names": [
+    "Suzanne LaFrance"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1c714e681fa4e60cafe05a0b2204f51ee63095c4d8ef7ee142af38e8ff355f19"
+  }
+ }
+}

@@ -4,17 +4,18 @@
       "board": [
         {
           "email": "donr19@aol.com",
-          "name": "Donald Rients",
+          "name": "Donald Reints",
           "phone": "(309) 394-2610",
           "role": "President"
         }
       ],
       "comptrollerCode": "102/010/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
-          "email": "murphy_paul_r@cat.com",
+          "email": "pmurphy60a@yahoo.com",
           "name": "Paul Murphy",
+          "phone": "(309) 264-0001",
           "role": "Treas./Admin."
         }
       ],
@@ -127,23 +128,23 @@
       "office": {}
     },
     "Dana Fire District": {
-      "comptrollerCode": "050/020/06",
-      "filedFor": "2025",
-      "filesIn": "LaSalle",
-      "heads": [
+      "board": [
         {
           "email": "sadey63@yahoo.com",
           "name": "Karl Moore",
           "phone": "(815) 970-3129",
-          "role": "C.E.O."
+          "role": "President"
         },
         {
           "email": "msnyder_58@yahoo.com",
           "name": "Michael Snyder",
           "phone": "(815) 257-9085",
-          "role": "C.F.O."
+          "role": "Treasurer"
         }
       ],
+      "comptrollerCode": "050/020/06",
+      "filedFor": "2026",
+      "filesIn": "LaSalle",
       "kind": "fire",
       "office": {}
     },
@@ -196,7 +197,7 @@
     },
     "El Paso District Library": {
       "comptrollerCode": "102/015/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
           "name": "Carla Skare",
@@ -252,7 +253,7 @@
         }
       ],
       "comptrollerCode": "102/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "library",
       "office": {
         "address": "202 S Main",
@@ -339,7 +340,7 @@
         }
       ],
       "comptrollerCode": "064/100/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "McLean",
       "kind": "fire",
       "office": {}
@@ -353,17 +354,19 @@
           "role": "President"
         },
         {
-          "name": "Kim Baird",
-          "phone": "(815) 342-0967",
+          "name": "Abby Michaels",
+          "phone": "(309) 726-1501",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "064/110/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "McLean",
       "kind": "fire",
       "office": {
-        "email": "kbaird@hudsonfire.org"
+        "address": "502 N. Broadway",
+        "city": "Hudson IL 61748",
+        "email": "Amichaels@hudsonfire.org"
       }
     },
     "IL Prairie Library District": {
@@ -422,7 +425,7 @@
         }
       ],
       "comptrollerCode": "102/060/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "heads": [
         {
           "email": "springer@mtco.com",
@@ -456,7 +459,7 @@
         }
       ],
       "comptrollerCode": "102/063/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "fire",
       "office": {}
     },
@@ -532,8 +535,14 @@
     "Spring Bay Fire District": {
       "board": [
         {
-          "name": "Rober Reason",
+          "name": "Robert Reason",
           "role": "President"
+        },
+        {
+          "email": "mwarner8621@gmail.com",
+          "name": "John Schaer",
+          "phone": "(309) 822-8770",
+          "role": "Treasurer"
         },
         {
           "name": "Ron Craig",
@@ -541,18 +550,10 @@
         }
       ],
       "comptrollerCode": "102/080/06",
-      "filedFor": "2025",
-      "heads": [
-        {
-          "name": "John Schaer",
-          "role": "Accountant"
-        }
-      ],
+      "filedFor": "2026",
       "kind": "fire",
       "office": {
-        "address": "310 Missouri St",
-        "city": "East Peoria IL 61611",
-        "phone": "(309) 822-8770"
+        "phone": "(309) 645-9616"
       }
     },
     "Washburn Fire District": {
@@ -584,7 +585,7 @@
       "office": {}
     }
   },
-  "generated": "2026-11-10T03:54:21Z",
+  "generated": "2026-12-15T15:53:19Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"

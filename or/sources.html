@@ -1178,7 +1178,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 4 political and legislative, 2 public safety, 3 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">17 layers — 5 political and legislative, 2 public safety, 3 schools, 7 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1187,7 +1187,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">5 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1205,6 +1205,17 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">congress-roster.json, rebuilt weekly by CI from the public-domain unitedstates/congress-legislators dataset — including each member's district office and Washington office.</td>
                 <td data-label="Where it applies">Oregon — statewide, all 6 districts.</td>
+              </tr>
+              <tr id="layer-or-judicial-district">
+                <th scope="row"><span class="layer-name">Judicial District</span><code>or-judicial-district</code></th>
+                <td data-label="What it answers">The judicial district covering the point, its counties, and the circuit judges the Oregon Judicial Department lists for it.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://www.oregonlegislature.gov/bills_laws/ors/ors003.html" target="_blank" rel="noopener">Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following ORS 3.012, which names each district's counties, read 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">Each district's presiding judge and circuit judges are named from the Oregon Judicial Department's judges list, read 2026-11-27 with this project's own client through the list's own address and kept as text in or/data/source/courts/or-courts.txt; a seat the list names Vacant shows as vacant, and the fetch stops unless each district's seats match ORS 3.012. No weekly job re-reads the list, so the card gives the date. How judges are chosen is from the Oregon Constitution, Article VII (Amended), section 1.</td>
+                <td data-label="Where it applies">Oregon — statewide, all 36 counties.</td>
               </tr>
               <tr id="layer-or-senate">
                 <th scope="row"><span class="layer-name">Oregon Senate District</span><code>or-senate</code></th>
@@ -1328,7 +1339,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1347,6 +1358,17 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER YET. No list of Oregon's county officers was read in this pass, so the card says how the county is governed and names nobody. Recorded as gap or-county-officials.</td>
                 <td data-label="Where it applies">Oregon — statewide, all 36 counties.</td>
               </tr>
+              <tr id="layer-conservation-district">
+                <th scope="row"><span class="layer-name">Conservation District</span><code>conservation-district</code></th>
+                <td data-label="What it answers">The soil and water conservation district and zone covering the point, and the directors on its board.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0" target="_blank" rel="noopener">Oregon Department of Agriculture: Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones, layer 0 (Soil Water Conservation District Zones), 188 records read 2026-12-06: 185 zones of 45 districts (Clatsop's zone 2 in two records) and two areas the map excludes from the Linn and Marion districts, which are left out. Pre-built by or/scripts/build_or_conservation_districts.py and shipped with the app. Licence &quot;Public&quot;; the department says the map is a drawing of the zones and not their legal description. 4,214,908 of Oregon's 4,237,256 people (2020 census) are in a zone.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">or-conservation-directors.json: each district's directors, seat by seat (Zone 1 to 5, At Large 1 and 2), with the year each term ends, each officer's office and whether the board appointed the director until the next election, read from the department's SWCD Directory (a PDF updated 30 November 2026, read 2026-12-06) by or/scripts/build_or_conservation_directors.py: 45 boards, 275 seats, 19 vacant. The directory says the results of the November 2026 election will be shown in its January 2027 update, and the card says so. The directory also prints offices, staff, telephone numbers and e-mail addresses; the card carries none of them and links the directory.</td>
+                <td data-label="Where it applies">Oregon: statewide, all 45 districts.</td>
+              </tr>
               <tr id="layer-zip-code">
                 <th scope="row"><span class="layer-name">ZIP Code</span><code>zip-code</code></th>
                 <td data-label="What it answers">The ZIP Code Tabulation Area covering the point — the Census Bureau's areal approximation of the USPS delivery routes sharing a ZIP code, not a postal boundary.</td>
@@ -1357,6 +1379,43 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Oregon. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code.</td>
+              </tr>
+              <tr id="layer-county-subdivision">
+                <th scope="row"><span class="layer-name">Census County Division</span><code>county-subdivision</code></th>
+                <td data-label="What it answers">The census county division containing the point, and its county.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 212 features for Oregon, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Oregon has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.</td>
+                <td data-label="Where it applies">Oregon — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The election precinct containing the point, as its county numbers or names it, in the 16 counties whose own precinct map was found (Multnomah, Washington, Clackamas, Lane, Marion, Jackson, Deschutes, Douglas, Yamhill, Polk, Klamath, Clatsop, Tillamook, Union, Crook and Hood River); in the other 20 counties the card says which counties the map draws.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0" target="_blank" rel="noopener">Multnomah County's precinct split layer, &quot;Elections_PrecinctSplits_2024&quot;, published by the account Multnomah County Maps; 300 splits joined into 110 precincts. Last edited 2026-10-27. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/LX1Oq2Zzv8CmxRHo/arcgis/rest/services/ElectionGeography_public/FeatureServer/1" target="_blank" rel="noopener">Washington County's election geography layer, &quot;ElectionGeography_public&quot; (layer 1), published by the account Washington County, Oregon; 245 records joined into 145 precincts. Last edited 2025-02-10. No licence is named.</a></li>
+                    <li><a href="https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Voter_Precincts/FeatureServer/0" target="_blank" rel="noopener">Clackamas County's voter precinct layer, &quot;Voter Precincts&quot;, published by Clackamas County GIS (CCGIS); 119 precincts (its two records numbered 0, Oswego Lake and the Willamette, are not read). Last edited 2026-09-24. The county gives it as is, with no warranty.</a></li>
+                    <li><a href="https://services3.arcgis.com/NbWCmkRTtvyr63CT/arcgis/rest/services/Election_Precinct__Public/FeatureServer/0" target="_blank" rel="noopener">Lane County's election precinct layer, &quot;Election_Precinct__Public&quot;, published by the Lane Geographic Data Consortium (LGDC); 66 precincts. Last edited 2026-10-27. No licence is named.</a></li>
+                    <li><a href="https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/ElectionPrecincts/FeatureServer/0" target="_blank" rel="noopener">Marion County's election precinct layer, &quot;Election Precincts&quot;, published by the account Marion County Oregon; 118 precincts. Last edited 2026-08-28. The county calls it open data, not a legal record or survey.</a></li>
+                    <li><a href="https://jcportal.jacksoncountyor.gov/server/rest/services/AdministrativeBoundary/Voting_Precincts/MapServer/0" target="_blank" rel="noopener">Jackson County's voting precinct layer, &quot;Voting_Precincts&quot; on the county's own map server; 57 records joined into 50 precincts. It asks for credit to Jackson County Elections and Jackson County GIS in any work derived from its data, which the card gives.</a></li>
+                    <li><a href="https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Voting_Precinct/FeatureServer/0" target="_blank" rel="noopener">Deschutes County's voting precinct layer, &quot;Voting Precinct&quot;, published by the account Deschutes County; 56 records joined into 50 precincts. Last edited 2026-11-27. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DCOR_Precinct_2021/FeatureServer/114" target="_blank" rel="noopener">Douglas County's precinct layer, &quot;DCOR_Precinct_2021&quot; (layer 114), published by the account Douglas County, OR, and described as the precincts from the 2020 redistricting; 29 precincts. Last edited 2022-02-22. No licence is named.</a></li>
+                    <li><a href="https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Election_Precincts/FeatureServer/0" target="_blank" rel="noopener">Yamhill County's election precinct layer, &quot;Election Precincts&quot;, published by the account Yamhill County; 23 precincts. Last edited 2026-09-10. No licence is named.</a></li>
+                    <li><a href="https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Precinct/FeatureServer/0" target="_blank" rel="noopener">Polk County's precinct layer, &quot;Precinct&quot; in the Klop_core folder of the county's own map server; 17 records joined into 16 precincts. Its On-Line Data License Agreement allows read-only access over the internet where Polk's disclaimer is shown, which the card prints word for word.</a></li>
+                    <li><a href="https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Precincts/FeatureServer/1" target="_blank" rel="noopener">Klamath County's voting precinct layer, &quot;County Voting Precincts&quot; in KC_Precincts, from the Klamath County GIS Department; 52 records joined into 45 precincts. Last edited 2022-09-16. Its terms say: For Reference Only.</a></li>
+                    <li><a href="https://services8.arcgis.com/l89P2qlKPxgrFDLw/arcgis/rest/services/Political_boundaries/FeatureServer/1" target="_blank" rel="noopener">Clatsop County's precinct layer, &quot;Precincts&quot; in Political_boundaries, published by the account Clatsop County Oregon GIS; 53 records joined into 25 precincts. Last edited 2026-08-11. The county's disclaimer says it is not responsible for errors or misuse.</a></li>
+                    <li><a href="https://services3.arcgis.com/JnnlTIrcZLzs7d68/arcgis/rest/services/Voting_Precincts/FeatureServer/0" target="_blank" rel="noopener">Tillamook County's voting precinct layer, &quot;Voting Precincts&quot;, published by the account Tillamook County AGOL; 29 precincts. Last edited 2023-08-30. No licence is named.</a></li>
+                    <li><a href="https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Precincts/FeatureServer/0" target="_blank" rel="noopener">Union County's voter precinct layer, &quot;Voter Precincts&quot;, published by the Union County account that also publishes the county's zoning, tax code and clerk layers, and used in the county's own Clerk map; 19 precincts. Last edited 2023-10-18. No licence is named.</a></li>
+                    <li><a href="https://gis.crookcountyor.gov/server/rest/services/OpenData/Boundary_Group/MapServer/0" target="_blank" rel="noopener">Crook County's precinct layer, layer 0 of OpenData/Boundary_Group on the county's own map server; 17 precincts. The county gives it with no warranty, for reference.</a></li>
+                    <li><a href="https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Voting_Precincts_Configured/FeatureServer/0" target="_blank" rel="noopener">Hood River County's voting precinct layer, &quot;Voting Precincts&quot;, published by the account Hood River County GIS; 13 precincts. Last edited 2026-03-16. No licence is named.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Oregon — 16 of the 36 counties (82.8% of the 2020 population).</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1445,6 +1504,28 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-or-judicial-district",
+      "identifier": "or-judicial-district",
+      "name": "Judicial District",
+      "description": "The judicial district covering the point, its counties, and the circuit judges the Oregon Judicial Department lists for it. Each district's presiding judge and circuit judges are named from the Oregon Judicial Department's judges list, read 2026-11-27 with this project's own client through the list's own address and kept as text in or/data/source/courts/or-courts.txt; a seat the list names Vacant shows as vacant, and the fetch stops unless each district's seats match ORS 3.012. No weekly job re-reads the list, so the card gives the date. How judges are chosen is from the Oregon Constitution, Article VII (Amended), section 1.",
+      "url": "https://districtry.com/or/sources.html#layer-or-judicial-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following ORS 3.012, which names each district's counties, read 2026-11-27.",
+          "url": "https://www.oregonlegislature.gov/bills_laws/ors/ors003.html"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon — statewide, all 36 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/or/sources.html#dataset-or-senate",
       "identifier": "or-senate",
       "name": "Oregon Senate District",
@@ -1485,6 +1566,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Oregon — statewide, all 36 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-conservation-district",
+      "identifier": "conservation-district",
+      "name": "Conservation District",
+      "description": "The soil and water conservation district and zone covering the point, and the directors on its board. or-conservation-directors.json: each district's directors, seat by seat (Zone 1 to 5, At Large 1 and 2), with the year each term ends, each officer's office and whether the board appointed the director until the next election, read from the department's SWCD Directory (a PDF updated 30 November 2026, read 2026-12-06) by or/scripts/build_or_conservation_directors.py: 45 boards, 275 seats, 19 vacant. The directory says the results of the November 2026 election will be shown in its January 2027 update, and the card says so. The directory also prints offices, staff, telephone numbers and e-mail addresses; the card carries none of them and links the directory.",
+      "url": "https://districtry.com/or/sources.html#layer-conservation-district",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Oregon Department of Agriculture: Framework map service ODA_AdminBounds_SoilWaterConservationDistrict_Zones, layer 0 (Soil Water Conservation District Zones), 188 records read 2026-12-06: 185 zones of 45 districts (Clatsop's zone 2 in two records) and two areas the map excludes from the Linn and Marion districts, which are left out. Pre-built by or/scripts/build_or_conservation_districts.py and shipped with the app. Licence \"Public\"; the department says the map is a drawing of the zones and not their legal description. 4,214,908 of Oregon's 4,237,256 people (2020 census) are in a zone.",
+          "url": "https://maps.oda.oregon.gov/arcgis/rest/services/Framework/ODA_AdminBounds_SoilWaterConservationDistrict_Zones/MapServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon: statewide, all 45 districts"
       }
     },
     {
@@ -1573,6 +1676,125 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Oregon. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-county-subdivision",
+      "identifier": "county-subdivision",
+      "name": "Census County Division",
+      "description": "The census county division containing the point, and its county. NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Oregon has no township governments, so outside a city or town the county governs. The card names the division and its county and says it governs nobody.",
+      "url": "https://districtry.com/or/sources.html#layer-county-subdivision",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 212 features for Oregon, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/or/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The election precinct containing the point, as its county numbers or names it, in the 16 counties whose own precinct map was found (Multnomah, Washington, Clackamas, Lane, Marion, Jackson, Deschutes, Douglas, Yamhill, Polk, Klamath, Clatsop, Tillamook, Union, Crook and Hood River); in the other 20 counties the card says which counties the map draws. NO OFFICEHOLDER, and none is missing. A precinct elects nobody — it is an election-administration unit, not a district with a representative — so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/or/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/or/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Multnomah County's precinct split layer, \"Elections_PrecinctSplits_2024\", published by the account Multnomah County Maps; 300 splits joined into 110 precincts. Last edited 2026-10-27. No licence is named.",
+          "url": "https://services5.arcgis.com/x7DNZL1YqNQVNykA/arcgis/rest/services/Elections_PrecinctSplits_2024/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Washington County's election geography layer, \"ElectionGeography_public\" (layer 1), published by the account Washington County, Oregon; 245 records joined into 145 precincts. Last edited 2025-02-10. No licence is named.",
+          "url": "https://services1.arcgis.com/LX1Oq2Zzv8CmxRHo/arcgis/rest/services/ElectionGeography_public/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Clackamas County's voter precinct layer, \"Voter Precincts\", published by Clackamas County GIS (CCGIS); 119 precincts (its two records numbered 0, Oswego Lake and the Willamette, are not read). Last edited 2026-09-24. The county gives it as is, with no warranty.",
+          "url": "https://services3.arcgis.com/I2eWXOndpF9m8oKC/arcgis/rest/services/Voter_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Lane County's election precinct layer, \"Election_Precinct__Public\", published by the Lane Geographic Data Consortium (LGDC); 66 precincts. Last edited 2026-10-27. No licence is named.",
+          "url": "https://services3.arcgis.com/NbWCmkRTtvyr63CT/arcgis/rest/services/Election_Precinct__Public/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Marion County's election precinct layer, \"Election Precincts\", published by the account Marion County Oregon; 118 precincts. Last edited 2026-08-28. The county calls it open data, not a legal record or survey.",
+          "url": "https://services1.arcgis.com/sYGZnQPdJ0azuLyn/arcgis/rest/services/ElectionPrecincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Jackson County's voting precinct layer, \"Voting_Precincts\" on the county's own map server; 57 records joined into 50 precincts. It asks for credit to Jackson County Elections and Jackson County GIS in any work derived from its data, which the card gives.",
+          "url": "https://jcportal.jacksoncountyor.gov/server/rest/services/AdministrativeBoundary/Voting_Precincts/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Deschutes County's voting precinct layer, \"Voting Precinct\", published by the account Deschutes County; 56 records joined into 50 precincts. Last edited 2026-11-27. No licence is named.",
+          "url": "https://services1.arcgis.com/znO8Hz1SuVVohYhZ/arcgis/rest/services/Voting_Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Douglas County's precinct layer, \"DCOR_Precinct_2021\" (layer 114), published by the account Douglas County, OR, and described as the precincts from the 2020 redistricting; 29 precincts. Last edited 2022-02-22. No licence is named.",
+          "url": "https://services6.arcgis.com/nxEeSkbuddqUS9zv/arcgis/rest/services/DCOR_Precinct_2021/FeatureServer/114"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Yamhill County's election precinct layer, \"Election Precincts\", published by the account Yamhill County; 23 precincts. Last edited 2026-09-10. No licence is named.",
+          "url": "https://services6.arcgis.com/toubSXwoan3LMhOW/arcgis/rest/services/Election_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Polk County's precinct layer, \"Precinct\" in the Klop_core folder of the county's own map server; 17 records joined into 16 precincts. Its On-Line Data License Agreement allows read-only access over the internet where Polk's disclaimer is shown, which the card prints word for word.",
+          "url": "https://maps.co.polk.or.us/arcserv2/rest/services/Klop_core/Precinct/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Klamath County's voting precinct layer, \"County Voting Precincts\" in KC_Precincts, from the Klamath County GIS Department; 52 records joined into 45 precincts. Last edited 2022-09-16. Its terms say: For Reference Only.",
+          "url": "https://services.arcgis.com/H6Mh1bySxR4oHx6x/arcgis/rest/services/KC_Precincts/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Clatsop County's precinct layer, \"Precincts\" in Political_boundaries, published by the account Clatsop County Oregon GIS; 53 records joined into 25 precincts. Last edited 2026-08-11. The county's disclaimer says it is not responsible for errors or misuse.",
+          "url": "https://services8.arcgis.com/l89P2qlKPxgrFDLw/arcgis/rest/services/Political_boundaries/FeatureServer/1"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Tillamook County's voting precinct layer, \"Voting Precincts\", published by the account Tillamook County AGOL; 29 precincts. Last edited 2023-08-30. No licence is named.",
+          "url": "https://services3.arcgis.com/JnnlTIrcZLzs7d68/arcgis/rest/services/Voting_Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Union County's voter precinct layer, \"Voter Precincts\", published by the Union County account that also publishes the county's zoning, tax code and clerk layers, and used in the county's own Clerk map; 19 precincts. Last edited 2023-10-18. No licence is named.",
+          "url": "https://services8.arcgis.com/2u6YTNFrXNL3rusb/arcgis/rest/services/Precincts/FeatureServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Crook County's precinct layer, layer 0 of OpenData/Boundary_Group on the county's own map server; 17 precincts. The county gives it with no warranty, for reference.",
+          "url": "https://gis.crookcountyor.gov/server/rest/services/OpenData/Boundary_Group/MapServer/0"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "Hood River County's voting precinct layer, \"Voting Precincts\", published by the account Hood River County GIS; 13 precincts. Last edited 2026-03-16. No licence is named.",
+          "url": "https://services7.arcgis.com/xtfQPw7zwSRPkcfN/arcgis/rest/services/Voting_Precincts_Configured/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Oregon — 16 of the 36 counties (82.8% of the 2020 population)"
       }
     },
     {
@@ -1709,7 +1931,7 @@ table.matrix code {
       <a href="https://github.com/sponsors/ThursdaysFamous" target="_blank" rel="noopener">💛 Support this project</a>
       <a href="faq.html">Common questions</a>
       <a href="../privacy.html">Privacy</a>
-      <a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+      <a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
       <a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">View source on GitHub</a>
       <!-- ==== ENGINE:BEGIN footer-byline ==== -->
       <!-- ONE copy of the author byline, for every page that is not the app.

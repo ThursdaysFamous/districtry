@@ -1,0 +1,219 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://citycouncil.cityofomaha.org/councilmembers": {
+   "bytes": 618,
+   "client": "hand",
+   "excerpt": "ne/data/source/councils/omaha-2026-11-27.txt",
+   "final": "https://citycouncil.cityofomaha.org/councilmembers",
+   "names": [
+    "Aimee Melton",
+    "Brinker Harding",
+    "Danny Begley",
+    "Don Rowe",
+    "LaVonya Goodwin",
+    "Pete Festersen",
+    "Ron Hug"
+   ],
+   "read": "2026-11-27",
+   "sha256": "2634eeccd0c75972d261f2b65f981c27c26a8c07fd025efb333f97fcdfb6d894"
+  },
+  "https://www.bellevue.net/426/City-Council": {
+   "bytes": 91596,
+   "client": "token",
+   "final": "https://www.bellevue.net/426/City-Council",
+   "names": [
+    "Don Preister",
+    "Jerry McCaw",
+    "Julie Collins",
+    "Kathy Welch",
+    "Rich Casey",
+    "Thomas Burns"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2f0461df62388383e649ee3c329eaebd1a425fe6e63848313ac1feb023ead2d5"
+  },
+  "https://www.bellevue.net/490/THE-Mayor": {
+   "bytes": 86078,
+   "client": "token",
+   "final": "https://www.bellevue.net/490/THE-Mayor",
+   "names": [
+    "Rusty Hike"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3a24632305750ca0995650d5b98666539164a5aa2a862cb9b692f529f0bc0658"
+  },
+  "https://www.cityofhastings.org/government/city-officials/city-council/city-council-1st-ward.html": {
+   "bytes": 42623,
+   "client": "token",
+   "final": "https://www.cityofhastings.org/government/city-officials/city-council/city-council-1st-ward.html",
+   "names": [
+    "Michael Anderson",
+    "Steven Huntley"
+   ],
+   "read": "2026-11-28",
+   "sha256": "70997967502eb423badd398bab49908bf07e05d0bec1ea3d889baa9b1fc908a5"
+  },
+  "https://www.cityofhastings.org/government/city-officials/city-council/city-council-2nd-ward.html": {
+   "bytes": 41747,
+   "client": "token",
+   "final": "https://www.cityofhastings.org/government/city-officials/city-council/city-council-2nd-ward.html",
+   "names": [
+    "Brad Consbruck",
+    "Lawrence Consbruck"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3c79595b770d26c4edce82dc61d7f6066072f49d81ca0cf639942b6d047a9734"
+  },
+  "https://www.cityofhastings.org/government/city-officials/city-council/city-council-3rd-ward.html": {
+   "bytes": 42880,
+   "client": "token",
+   "final": "https://www.cityofhastings.org/government/city-officials/city-council/city-council-3rd-ward.html",
+   "names": [
+    "Maggie Esch",
+    "Marc Rowan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "82445b52bdde1850a83f65357c72d4851568f3336e83e6f787fbf9ca204c20d3"
+  },
+  "https://www.cityofhastings.org/government/city-officials/city-council/city-council-4th-ward.html": {
+   "bytes": 42572,
+   "client": "token",
+   "final": "https://www.cityofhastings.org/government/city-officials/city-council/city-council-4th-ward.html",
+   "names": [
+    "Brian Hoffman",
+    "Matt Fong"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dc15c14f4703d8dbf5f6d62fd184d89a091a55c41a083b8669b5b686ff38f91e"
+  },
+  "https://www.cityofhastings.org/mayor/": {
+   "bytes": 39903,
+   "client": "token",
+   "final": "https://www.cityofhastings.org/mayor/",
+   "names": [
+    "Jay Beckby"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dd1d05259ef18db1bfba8a8aa250a7d0c984e05605f6a459b33a50ccdc948ffa"
+  },
+  "https://www.cityofkearney.org/706/City-Council-Members": {
+   "bytes": 114815,
+   "client": "token",
+   "final": "https://www.cityofkearney.org/706/City-Council-Members",
+   "names": [
+    "Jonathan Nikkila",
+    "Kurt Schmidt",
+    "Pete Kotsiopulos",
+    "Randy Buschkoetter",
+    "Tami James Moore"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a0b7399b4e04e94a166cc521a682816b53c731f5b6114922ec9ea67a35dc01b8"
+  },
+  "https://www.cityofomaha.org/": {
+   "bytes": 618,
+   "client": "hand",
+   "excerpt": "ne/data/source/councils/omaha-2026-11-27.txt",
+   "final": "https://www.cityofomaha.org/",
+   "names": [
+    "John Ewing Jr."
+   ],
+   "read": "2026-11-27",
+   "sha256": "2634eeccd0c75972d261f2b65f981c27c26a8c07fd025efb333f97fcdfb6d894"
+  },
+  "https://www.fremontne.gov/29/City-Council": {
+   "bytes": 93535,
+   "client": "token",
+   "final": "https://www.fremontne.gov/29/City-Council",
+   "names": [
+    "Blair Horner",
+    "Dev Sookram",
+    "James Vaughan",
+    "Jeff Peterson",
+    "Lori Lathrop",
+    "Mark Jensen",
+    "Paul Von Behren",
+    "Sally Ganem",
+    "TJ Marsh"
+   ],
+   "phones": [
+    "4027078081",
+    "4027194036",
+    "4027203537",
+    "4027277801",
+    "4028129534",
+    "4029091016",
+    "4029269527",
+    "4029365690",
+    "4029366140"
+   ],
+   "read": "2026-11-28",
+   "sha256": "08d83cf4452d04ebfa1974e67b23df629fdbbb1232e46c47107aafae65772c5c"
+  },
+  "https://www.grand-island.com/page/city-council": {
+   "bytes": 1859739,
+   "client": "token",
+   "final": "https://www.grand-island.com/page/city-council",
+   "names": [
+    "Chuck Haase",
+    "Doug Brown",
+    "Doug Lanfear",
+    "Jack Sheard",
+    "Jason Conley",
+    "Maggie Mendoza",
+    "Mark Stelk",
+    "Mike Paulick",
+    "Mitch Nickerson",
+    "Ryan O'Neill"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6788bd9e71db4a3f1df7bcc6dcdff72f07808ea38ea86d1116b723d44bc3c646"
+  },
+  "https://www.grand-island.com/page/mayor-roger-steele": {
+   "bytes": 1826085,
+   "client": "token",
+   "final": "https://www.grand-island.com/page/mayor-roger-steele",
+   "names": [
+    "Roger Steele"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dd5aad11c782faafda579917fa670d9425bb007802abd6d6bc3d2560f7e9ed33"
+  },
+  "https://www.lincoln.ne.gov/City/City-Council/Council-Members": {
+   "bytes": 111495,
+   "client": "token",
+   "emails": [
+    "bshobe@lincoln.ne.gov",
+    "bweber@lincoln.ne.gov",
+    "jbowers@lincoln.ne.gov",
+    "jpcarlson@lincoln.ne.gov",
+    "swashington@lincoln.ne.gov",
+    "tbeckius@lincoln.ne.gov",
+    "tduden@lincoln.ne.gov"
+   ],
+   "final": "https://www.lincoln.ne.gov/City/City-Council/Council-Members",
+   "names": [
+    "Bennie Shobe",
+    "Brodey Weber",
+    "James Michael Bowers",
+    "Justin P. Carlson",
+    "Sändra Washington",
+    "Tom Beckius",
+    "Tom Duden"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7b7bbef8d97ee5e882dc23eabf4632eaf776be48fc15360d4e46e32112a499fe"
+  },
+  "https://www.lincoln.ne.gov/City/Mayor": {
+   "bytes": 87551,
+   "client": "token",
+   "final": "https://www.lincoln.ne.gov/City/Mayor",
+   "names": [
+    "Leirion Gaylor Baird"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a11c2317d51e73c34b43e39384863d39959e2978c8a50b6b889dc47a36767305"
+  }
+ }
+}

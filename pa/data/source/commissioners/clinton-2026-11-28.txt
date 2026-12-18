@@ -1,0 +1,14 @@
+Read by hand in Adam's Chrome on 2026-11-28 (Claude in Chrome, one page, read by eye).
+Page: https://www.clintoncountypa.gov/government/commissioners
+Why: the county's website answers this project's reader with HTTP 403 (measured 2026-11-28).
+Excerpt (the page's text as shown):
+
+Government
+Commissioners
+2024 - 2028
+
+James Russo, Chairman
+Jeff Snyder, Vice Chairman
+Angela Harding, Commissioner
+
+The Board of County Commissioners is comprised of three elected officials which serve a four year term.

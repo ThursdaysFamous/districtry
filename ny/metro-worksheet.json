@@ -7,6 +7,9 @@
   "frames": {
     "nyc": ["borough-boundaries.json"]
   },
+  "district_search": {
+    "file": "district-search.json"
+  },
   "zip_search": {
     "file": "zip-index.json",
     "layers": [
@@ -41,7 +44,7 @@
       "description": "Tap the map or search a New York address: county, town, school and judicial district, and in the city Council district and community board. Free, no login.",
       "og_title": "New York district lookup — districtry New York",
       "og_description": "Click the map or search any New York address to see every civic district that covers it, and who represents you.",
-      "og_image_alt": "districtry New York — a map of New York with the question: which districts cover this point, and who represents you?",
+      "og_image_alt": "districtry New York — every district that covers a point, and who represents it.",
       "twitter_title": "New York district lookup — districtry New York",
       "twitter_description": "See every civic district that covers a New York address, and who represents you."
     },
@@ -859,7 +862,7 @@
           "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/15"
         }
       ],
-        "people": "No roster is joined. A library has no elected officeholder, and neither publisher carries a telephone number, which is a gap at the source rather than something the card withholds.",
+        "people": "Each listed library's board of trustees, as the library reported it to the New York State Library for 2025, sent by the State Education Department in answer to records request FL-CE-26/2223 \u2014 every kind of board, each labelled by how it is chosen: elected by the voters, elected by the library association's members, appointed by a local government, or chosen another way. A city branch shows its system's board. Neither location publisher carries a telephone number.",
         "applies": "All of New York State."
       }
     },
@@ -958,17 +961,21 @@
       "label": "Library District",
       "group": "geography",
       "area_rank": 5,
-      "rank_note": "2 library districts in Sullivan County today, each larger than an average New York town, so this sits above the cities-and-towns layer. Most Sullivan towns have no library district and the layer says so rather than covering the county.",
+      "rank_note": "161 school-district libraries drawn as their school districts, plus Sullivan County's 2 library districts, each larger than an average New York town. Drawn just after the school-district layer, whose polygons most of these are, and above the cities-and-towns layer. Much of the state has no voter-elected library area drawn, and the layer says so rather than covering it.",
       "source": {
-        "answers": "Which library district contains the point, where one does. Only two are published in Sullivan County, covering about a fifth of it, so a point in the county is more often outside a library district than inside one.",
+        "answers": "Which library whose trustees the voters elect serves the point, and who those trustees are. Statewide, a school district public library serves its school district, so those 161 libraries are drawn as their districts; in Sullivan County the county's 2 published library districts are drawn too. The 77 other voter-elected boards (49 special legislative district libraries and 28 others) have no published area yet, so they appear only on the Library card.",
         "boundary": [
           {
             "label": "Sullivan County's own Special Districts map service, layer 11, credited by the county to its Real Property Services office and its ITS GIS Program \u2014 the register's per-municipality pieces unioned by district name and shipped with the app.",
             "url": "https://gis.sullivanny.us/arcgis/rest/services/Special_Districts/MapServer/11"
+          },
+          {
+            "label": "School-district libraries: the same NYS Schools school-district layer the School District card answers from (NYS Information Technology Services, from State Education Department input), one district per library. Which district is the one containing the library's own point in NYSED's library layer, kept only where NYSED's code or its School District Location names the same district.",
+            "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/18"
           }
         ],
-        "people": "No roster is joined. A New York library district's trustees are elected by the voters of the district, and nothing Sullivan County or the state publishes names them.",
-        "applies": "Sullivan County. The other 61 counties are not in this layer yet."
+        "people": "Each board of trustees as the library reported it to the New York State Library for 2025 (Section 10 of the Annual Report), sent by the State Education Department on 2026-12-16 in answer to records request FL-CE-26/2223: names, offices and term dates, with vacant seats counted. The card says which year's report it is, because terms that ended since may have been renewed or filled.",
+        "applies": "Every school district in New York State whose public library's trustees the voters elect (161), and Sullivan County's 2 library districts."
       }
     },
     {
@@ -1009,6 +1016,12 @@
   },
   "data_files": {
     "geometry": [
+      {
+        "file": "district-search.json",
+        "min_features": 239,
+        "max_features": 239,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'New York Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+      },
       {
         "file": "metro-outline.json",
         "min_features": 1,
@@ -1148,10 +1161,15 @@
         "file": "tribal-councils.json",
         "min_keys": 4,
         "note": "The council of every New York nation whose council is carried, keyed by the Census AIANNH code of its land (the Seneca Nation's three territories are three keys) — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first."
+      },
+      {
+        "file": "ny-library-trustees.json",
+        "min_keys": 4,
+        "note": "Every New York public and association library's board of trustees as each library reported it to the State Library for 2025, sent by the State Education Department in answer to records request FL-CE-26/2223 and built by ny/scripts/build_ny_library_trustees.py from the committed workbook. Keyed by NYSED's 12-digit institution code (and NYPL, BPL, QPL for the city systems); a school-district library carries the code of the school district it is drawn as. Read by the Library District and Library cards."
       }]
   },
   "sw": {
-    "cache_name": "nyc-district-explorer-shell-v25",
+    "cache_name": "nyc-district-explorer-shell-v27",
     "shell_urls": [
       "./",
       "./icons/app/apple-touch-icon.png",

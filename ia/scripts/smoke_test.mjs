@@ -640,8 +640,17 @@ try {
   //      gives a `supervisorSource`; with none left, drop the two rows and say
   //      so here, because the sentence then renders for nobody.
   //
-  //      BOTH BRANCHES, for the reason 2a4 already gives. Humboldt must name a
-  //      supervisor AND carry the county-named sentence; Wright, whose names
+  //      Humboldt left on 2026-12-01: the statewide directory listed its five
+  //      supervisors, matching its five districts, and the weekly update took
+  //      the board from there. No county carries a `supervisorSource` after
+  //      that, so the two Humboldt rows are dropped and the county-named
+  //      sentence renders for nobody. The same update found the directory
+  //      listing six names for Carroll (its sheriff filed as a supervisor) and
+  //      four for Crawford, and the builder carries each county's last shipped
+  //      board (supervisorsLastRead); each takes a row that must name a
+  //      carried supervisor and must not say "Not shown".
+  //
+  //      BOTH BRANCHES, for the reason 2a4 already gives. Wright, whose names
   //      come from the statewide directory, must name one with NO
   //      county-named sentence; and Marshall, the anchor county, comes from the
   //      statewide directory like the other 95 and must name a supervisor with
@@ -654,10 +663,11 @@ try {
   {
     const context = await browser.newContext({ serviceWorkers: "block" });
     for (const [lat, lng, county, want, absent, why] of [
-      [42.77700, -94.20700, "Humboldt County", "Named by the county",
-       null, "Humboldt, named by the county's own page"],
-      [42.77700, -94.20700, "Humboldt County", "Rick Pedersen",
-       null, "Humboldt names a supervisor from the county's own page"],
+      // Points measured inside each county against state-counties.json, 2026-12-01.
+      [42.06580, -94.86700, "Carroll County", "Michael Andersen",
+       "Not shown", "Carroll, carried from the last shipped board"],
+      [42.01780, -95.35530, "Crawford County", "Craig Dozark",
+       "Not shown", "Crawford, carried from the last shipped board"],
       [42.73160, -93.73270, "Wright County", "Dean Kluss",
        "Named by the county", "Wright, from the statewide directory"],
       [42.04940, -92.90710, "Marshall County", "Supervisor",
@@ -674,7 +684,7 @@ try {
       check(`county board, ${why}`,
         info.text.includes(want), info.text.slice(0, 200));
       if (absent) {
-        check(`county board, ${why} — no county-named sentence`,
+        check(`county board, ${why} — does not say "${absent}"`,
           !info.text.includes(absent), info.text.slice(0, 200));
       }
       await page.close();
@@ -946,7 +956,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -1002,9 +1016,11 @@ try {
   }
   // ---- Tribal Government. The Winnebago Tribe's land crosses from Nebraska, so its card names the
   // council from the tribe's own page and says the census count covers the
-  // whole reservation; the Meskwaki site answers with a challenge page, so its
-  // card must say why it names nobody. Points are shapely's representative point
-  // for the part of each shipped parcel inside the state (2026-10-10).
+  // whole reservation. The Meskwaki site answers this project's reader with a
+  // challenge page, so its council was read once by hand in a web browser on
+  // 2026-11-25; its card names every member the councils file carries and says
+  // how the names were read. Points are shapely's representative point for the
+  // part of each shipped parcel inside the state (2026-10-10).
   {
     const context = await browser.newContext({ serviceWorkers: "block" });
     const fieldsOf = (page) => page.$$eval("#card-tribal-government .card-field",
@@ -1027,12 +1043,14 @@ try {
           w.by("Population").indexOf("under 1% of it lies in Iowa") !== -1 &&
           !w.by("Why no names"),
           JSON.stringify(w.text.slice(0, 200)));
+    const meskwaki = (JSON.parse(readFileSync(new URL("../data/app/tribal-councils.json", import.meta.url), "utf8"))["3280"] || {}).roster || [];
     const m = await at("41.98186,-92.65608");
-    check("the Meskwaki Settlement names the tribe and says why no council member is named",
+    check("the Meskwaki Settlement names the tribe's whole council and says the names were read by hand",
           m.by("Tribal government") === "Sac & Fox Tribe of the Mississippi in Iowa" &&
-          m.by("Why no names").indexOf("not worked around") !== -1 &&
-          /\d{4}-\d{2}-\d{2}/.test(m.by("Why no names")),
-          JSON.stringify(m.by("Why no names").slice(0, 120)));
+          meskwaki.length === 7 && meskwaki.every((x) => m.text.indexOf(x.name) !== -1) &&
+          m.text.indexOf("read by hand in a web browser") !== -1 &&
+          !m.by("Why no names"),
+          `council=${meskwaki.length} ${JSON.stringify(m.text.slice(0, 200))}`);
     const off = await at(POINT);
     check("a point off tribal land is told so in the layer's own words",
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("4 tribal areas") !== -1,
@@ -1087,6 +1105,25 @@ try {
           none.text.indexOf("MARSHALLTOWN LIBRARY") === -1 && none.pins === 0 &&
           none.link === "Find your polling place now",
           JSON.stringify(none).slice(0, 300));
+  }
+
+  // MAP THESE DISTRICTS (engine compare-stats): a link naming a city ward
+  // draws it. The ward layer is dispatched per city and the district index
+  // names no county for it, which until 2026-12-04 left every Iowa ward
+  // (and Chicago's) undrawn with "could not load this district's boundary".
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#d=cw.Ames-1`);
+    await page.waitForFunction(() => document.querySelector("path.chosen-outline") ||
+      /could not load/.test((document.querySelector(".chosen-block") || {}).textContent || ""), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+    const ward = await page.evaluate(() => ({
+      names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+      outlines: document.querySelectorAll("path.chosen-outline").length,
+      failed: /could not load/.test((document.querySelector(".chosen-block") || {}).textContent || ""),
+    }));
+    check("a link naming a city ward (d=) draws that ward",
+      ward.names.join() === "Ames Ward 1" && ward.outlines === 1 && !ward.failed, JSON.stringify(ward));
+    await context.close();
   }
 } finally {
   await browser.close();

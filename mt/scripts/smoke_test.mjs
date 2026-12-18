@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "46.58566,-112.01822"; // Montana State Capitol, 1301 East 6th Avenue, Helena, Lewis and Clark County
-const OFFLINE = ["county", "us-house", "mt-senate", "mt-house"];
-const EXPECT_DISTRICT = { "county": "Lewis and Clark County", "us-house": "2", "mt-senate": "41", "mt-house": "82" };
+const OFFLINE = ["county", "us-house", "mt-senate", "mt-house", "mt-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Lewis and Clark County", "us-house": "2", "mt-senate": "41", "mt-house": "82", "mt-judicial-district": "1st Judicial District", "voting-precinct": "PRECINCT 13" };
 const NEGATIVE_POINT = "49.15000,-107.00000"; // Saskatchewan, Canada, north of the Montana line — outside Montana and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Montana State Capitol returns Montana), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Montana";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 19;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MontanaExplorer";
@@ -112,6 +112,27 @@ function propsAt(fc, point) {
     const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
     return polys.some((rings) => rings.reduce((acc, ring) => acc !== inRing(lng, lat, ring), false));
   }).map((f) => f.properties);
+}
+// A point inside a feature: of a 19 x 19 grid over its box, the point nearest
+// the box's middle that propsAt places in it (a county's middle can fall
+// outside its own outline).
+function pointIn(feature) {
+  const fc = { features: [feature] };
+  const g = feature.geometry;
+  const coords = g.coordinates.flat(g.type === "Polygon" ? 1 : 2);
+  const box = coords.reduce(([x0, x1, y0, y1], [x, y]) =>
+    [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)],
+  [Infinity, -Infinity, Infinity, -Infinity]);
+  let best = null, bestD = Infinity;
+  for (let i = 1; i < 20; i++) {
+    for (let j = 1; j < 20; j++) {
+      const p = `${(box[2] + (box[3] - box[2]) * j / 20).toFixed(5)},` +
+        `${(box[0] + (box[1] - box[0]) * i / 20).toFixed(5)}`;
+      const d = (i - 10) ** 2 + (j - 10) ** 2;
+      if (d < bestD && propsAt(fc, p).length) { best = p; bestD = d; }
+    }
+  }
+  return best;
 }
 function shipped(name) {
   return JSON.parse(readFileSync(join(INSTANCE_DIR, "data", "app", name), "utf8"));
@@ -680,7 +701,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -840,27 +865,31 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3035600", NAME: "Helena city", BASENAME: "Helena", STATE: "30", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Helena city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Helena city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /How the seats are elected/, /elected by the whole city/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3000700", NAME: "Alberton town", BASENAME: "Alberton", STATE: "30", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Alberton town/, /Incorporated town — a general-purpose local government/, /Not named here/],
+        want: [/Alberton town/, /Incorporated town — a general-purpose local government/, /Not named here/,
+          /Billings, Missoula, Great Falls, Bozeman, Butte-Silver Bow and Helena/],
         reject: [/Incorporated city/]
       },
       {
         name: "Butte-Silver Bow names itself a city and a county in one consolidated government",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3011397", NAME: "Butte-Silver Bow (balance)", BASENAME: "Butte-Silver Bow", STATE: "30", LSADC: "00", FUNCSTAT: "F" },
-        want: [/Butte-Silver Bow/, /a city and a county in one consolidated government/],
-        reject: [/Incorporated city/, /inactive government/]
+        want: [/Butte-Silver Bow/, /a city and a county in one consolidated government/,
+          /Chief Executive/, /Commissioner, District 1/, /elected by the whole of Butte-Silver Bow/],
+        reject: [/Incorporated city/, /inactive government/, /Not named here/]
       },
       {
         name: "an inactive town says it is not a working government and who governs there",
@@ -896,6 +925,27 @@ try {
         props: { GEOID: "3013830", NAME: "Helena High School District", STATE: "30", LOGRADE: "09", HIGRADE: "12" },
         want: [/Helena High School District/, /Grade 9 to grade 12/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Helena/, /Lewis and Clark County/, /no one is elected from it/, /no township governments/, /outside a city or town the county governs/],
+        reject: [/Helena CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Helena/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3004991722", NAME: "Helena CCD", BASENAME: "Helena", STATE: "30", COUNTY: "049", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Helena/, /Lewis and Clark County/],
+        reject: [/Government/]
       }
     ];
 
@@ -983,6 +1033,30 @@ try {
   }
 
 
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Helena CCD, Lewis and Clark
+  //     County (TIGERweb's layer 1, read 2026-11-27, which the archive is
+  //     mirrored from). An archive that stopped being read would send the
+  //     click to the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Helena/, /Lewis and Clark County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
+
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
   //    point query cannot be filtered server-side — and over a land border it
@@ -1056,25 +1130,137 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap mt-county-officials), so the card must name the
-  //    county and say how a Montana county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election on the Secretary
+  //    of State's results site (mt-county-commissioners.json, keyed by county
+  //    GEOID). Four points, each measured 2026-11-30 inside its county on the
+  //    shipped county file: the Capitol (Lewis and Clark, elected countywide
+  //    with seats named for districts), Hardin (45.7319,-107.6123, Big Horn,
+  //    elected by district), Cut Bank (48.6330,-112.3261, Glacier, whose seats
+  //    the results tell apart by election only, shown as "Commissioner") and
+  //    Butte (46.0038,-112.5348, Silver Bow, whose council is on the City
+  //    Council District card and has no record here). Who sits on each board
+  //    is read from the shipped files, so the fixture moves with a rebuild;
+  //    what is asserted is that the card names every one of them, marks each
+  //    seat whose term ends on December 31, 2026, says where the names come
+  //    from and who votes for each seat, and still says the other county
+  //    officers are not named.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /clerk and recorder/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const boards = shipped("mt-county-commissioners.json");
+    const cases = [
+      ["the Capitol", POINT, /elected by the whole county, so all three represent this point/],
+      ["Hardin", "45.7319,-107.6123", /elected by the voters of one district/],
+      ["Cut Bank", "48.6330,-112.3261", /Every commissioner is elected by the whole county, so all three/],
+    ];
+    for (const [where, point, voters] of cases) {
+      const at = propsAt(counties, point)[0] || {};
+      const board = boards[at.GEOID] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+      const changing = board.seats.filter((s) => s.changes).length;
+      // the seat notes only: the "From January 2027" row says the phrase too
+      const marks = (text.match(/· term ends December 31, 2026/g) || []).length;
+      const want = [/Board of County Commissioners/i, /Secretary of State's election results/,
+        /appointed in their place/, /From January 2027/, voters,
+        /Other county officials/, /None of them is named here yet/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County card at ${where} names every commissioner, marks the seats changing on January 1, 2027 and says who votes for each seat`,
+        !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length >= 3 &&
+          unnamed.length === 0 && marks === changing && changing > 0 && missing.length === 0,
+        `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const at = propsAt(counties, "46.0038,-112.5348")[0] || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=46.0038,-112.5348&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("the County card in Butte points to the City Council District card for Butte-Silver Bow's council and names no board",
+        !info.error && at.GEOID === "30093" && !boards["30093"] &&
+          /Council of Commissioners/.test(text) && /City Council District card/.test(text) &&
+          !/Where these names come from/.test(text) && !/No commissioner for this county/.test(text),
+        `geoid=${at.GEOID} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+  }
+
+  // 9c. A SEAT HELD BY AN APPOINTEE. The first seat the shipped file marks
+  //     appointed (scripts/county_appointees.py) is opened at a point inside
+  //     its county, and the County card must name the appointee and mark the
+  //     seat appointed, with the date where the file carries one. Read from
+  //     the file, so the fixture moves with a rebuild; a file with no
+  //     appointee has nothing to show here.
+  {
+    const counties = shipped("state-counties.json");
+    const boards = shipped("mt-county-commissioners.json");
+    const [geoid, seat] = Object.entries(boards).filter(([g]) => !g.startsWith("_"))
+      .flatMap(([g, b]) => (b.seats || []).filter((s) => s.source).map((s) => [g, s]))[0] || [];
+    if (!seat) {
+      check("no seat in the shipped file is held by an appointee, so no card shows one", true, "");
+    } else {
+      const feature = counties.features.find((f) => f.properties.GEOID === geoid);
+      const point = feature && pointIn(feature);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = plain(info.text);
+      const mark = seat.appointed ? `appointed ${longDate(seat.appointed)}` : "appointed";
+      check(`the County card in ${boards[geoid].county} names ${seat.name}, appointed to ${seat.seat}, and marks the seat appointed`,
+        !info.error && !!point && text.includes(seat.name) && text.includes(mark) &&
+          /A seat marked appointed/.test(text),
+        `point=${point} mark=${mark} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER DISTRICT CARD names the district and the
+  //     commissioner the County card's file lists for that county and
+  //     district number, in the six counties elected by district. Two points:
+  //     Hardin (above, Big Horn County) and a point in Madison County
+  //     District 1 (45.12416,-112.11924, the district's shapely
+  //     representative point on the shipped file, about 11 km inside its edge
+  //     and inside Madison County on the shipped county file, measured
+  //     2026-12-03), whose card also says the county's voters chose a board of
+  //     five. The district and name are read from the shipped files, so the
+  //     fixture moves with a rebuild. At the Capitol, in a county elected
+  //     countywide, no district is drawn and the card says why.
+  {
+    const districts = shipped("mt-commission-districts.json");
+    const boards = shipped("mt-county-commissioners.json");
+    for (const [where, point, extra] of [["Hardin", "45.7319,-107.6123", null],
+      ["Madison County", "45.12416,-112.11924", /chose a board of five commissioners/]]) {
+      const at = propsAt(districts, point)[0] || {};
+      const board = Object.values(boards).find((b) => b && b.county === at.county) || { seats: [] };
+      const seat = board.seats.find((s) => s.seat === `District ${at.seat}`) || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const want = [/drawn here to within 4 metres/, /Montana State Library's map of county commissioner districts/,
+        /The voters of this district alone/, /Where this name comes from/].concat(extra ? [extra] : []);
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County Commissioner District card at ${where} names the district and its commissioner`,
+        !info.error && !!at.label && text.includes(at.label) && !!seat.name && text.includes(seat.name) &&
+          text.includes(at.county) && missing.length === 0,
+        `district=${at.label} name=${seat.name} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check("the County Commissioner District card at the Capitol, in a county elected countywide, draws no district and says why",
+        !info.error && propsAt(districts, POINT).length === 0 &&
+          /No county commissioner district is drawn at this point/.test(text),
+        `text=${text.slice(0, 200)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are
@@ -1177,6 +1363,97 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("14 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND BILLINGS' AND MISSOULA'S WARDS AND BUTTE-SILVER BOW'S DISTRICTS
+  //     ARE DRAWN (mt-city-councils.json and mt-city-wards.json, since
+  //     2026-11-28). The ward at each point and every name are read from the
+  //     shipped files, so the fixture moves with a rebuild. Each ward point is
+  //     600 m or more inside its ward on the map it is drawn from
+  //     (city_ward_maps --check holds it there).
+  //       - The City or Town card at the Capitol, in Helena, names all 5 and
+  //         says nothing of wards; in Billings it names all 11 and says the
+  //         City Council District layer draws its wards; in Butte-Silver Bow
+  //         it names the chief executive and the 12 commissioners and says
+  //         the whole of Butte-Silver Bow elects the chief executive; in
+  //         Bozeman it says the page was read once by hand.
+  //       - The ward card in Billings and in Missoula names the ward's two
+  //         members alone and says the whole city elects the mayor; in
+  //         Butte-Silver Bow it names the district's one commissioner and says
+  //         the whole of Butte-Silver Bow elects the chief executive.
+  //       - In Great Falls no ward is drawn, and the ward card says why.
+  {
+    const wards = shipped("mt-city-wards.json");
+    const councils = shipped("mt-city-councils.json");
+    const BILLINGS = "45.79208,-108.51280";
+    const MISSOULA = "46.86325,-114.00059";
+    const BUTTE = "45.98981,-112.52402";
+    const BOZEMAN = "45.68392,-111.05755";
+    const GREAT_FALLS = "47.50252,-111.29997";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "3035600", word: "Helena city", count: 5,
+        want: [/elected by the whole city/], reject: [/this point is in/] },
+      { point: BILLINGS, geoid: "3006550", word: "Billings city", count: 11,
+        want: [/City Council District layer draws Billings's wards|City Council District layer draws Billings' wards/, /Council Member, Ward 1/], reject: [] },
+      { point: BUTTE, geoid: "3011397", word: "Butte-Silver Bow", count: 13,
+        want: [/Chief Executive/, /elected by the whole of Butte-Silver Bow/, /Commissioner, District 1/,
+          /City Council District layer draws Butte-Silver Bow's districts/], reject: [/elected by the whole city/] },
+      { point: BOZEMAN, geoid: "3008950", word: "Bozeman city", count: 5,
+        want: [/read once by hand in a web browser/, /Commissioner, Deputy Mayor/], reject: [/this point is in/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City or Town card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: BILLINGS, geoid: "3006550", label: "Ward 1", word: "Billings", own: 2,
+        whole: /Elected by the whole city\s*The mayor\./, drawn: "City of Billings' own map of its wards" },
+      { point: MISSOULA, geoid: "3050200", label: "Ward 3", word: "Missoula", own: 2,
+        whole: /Elected by the whole city\s*The mayor\./, drawn: "City of Missoula's own map of its wards" },
+      { point: BUTTE, geoid: "3011397", label: "District 7", word: "Butte-Silver Bow", own: 1,
+        whole: /Elected by the whole of Butte-Silver Bow\s*The chief executive\./,
+        drawn: "Butte-Silver Bow's own map of its commissioner districts" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === c.own &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          c.whole.test(text) && text.includes(c.drawn),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${GREAT_FALLS}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in Great Falls is in no drawn ward, and the ward card says Great Falls elects at large",
+      propsAt(wards, GREAT_FALLS).length === 0 && !none.error &&
+        /not in a council ward or commissioner district this map draws/.test(none.text || "") &&
+        /Great Falls, Bozeman and Helena elect every member by the whole city/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

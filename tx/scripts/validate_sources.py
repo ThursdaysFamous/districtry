@@ -167,6 +167,33 @@ PROVENANCE = [
     },
     {
         "layer": "county",
+        "app_file": "tx-county-officials.json",
+        "source_url": "https://www.txcourts.gov/judicial-data/judicial-directory/",
+        "note": (
+            "Each county's judge, from the by-county listing in the Texas "
+            "Office of Court Administration's judicial directory. The page "
+            "links the listing, whose address changes with each revision; "
+            "tx/scripts/build_tx_county_officials.py follows that link weekly "
+            "(update-tx-county-officials.yml). The file read on 2026-11-16 is "
+            "dated 20 May 2026 and names a county judge in 253 of 254 counties."
+        ),
+    },
+    {
+        "layer": "county",
+        "app_file": "tx-county-commissioners.json",
+        "source_url": "https://cp4.harriscountytx.gov/Connect/Commissioners-Court",
+        "note": (
+            "The four commissioners of each listed county, read from that "
+            "county's own website, largest county first: twelve counties when "
+            "this was written (2026-11-17). This entry checks the largest, "
+            "Harris County's court page; tx/scripts/build_tx_county_commissioners.py "
+            "reads every listed county's page weekly "
+            "(update-tx-county-commissioners.yml), and that job's last step "
+            "fails when any county's page could not be read."
+        ),
+    },
+    {
+        "layer": "county",
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": (
@@ -174,6 +201,62 @@ PROVENANCE = [
             "counties by tx/scripts/build_metro_outline.py. "
             "Its --check is offline and holds the shipped file to one INSIDE "
             "anchor per county plus OUTSIDE anchors over the state line."
+        ),
+    },
+    {
+        "layer": "tx-court-of-appeals",
+        "app_file": "tx-judicial-districts.json",
+        "source_url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.22.htm",
+        "note": "Texas's 15 courts of appeals districts, dissolved from the 254 counties by scripts/build_state_courts.py from Texas Government Code 22.201 (excerpt in tx/data/source/courts/tx-courts.txt, read 2026-11-28); counties two districts share are their own pieces, and the 15th's district is the whole state.",
+    },
+    {
+        "layer": "tx-court-of-appeals",
+        "app_file": "tx-district-judges.json",
+        "source_url": "https://www.txcourts.gov/about-texas-courts/courts-of-appeals/",
+        "note": "The chief justice and justices of all 15 courts of appeals, read from each court's justices page on txcourts.gov by scripts/build_state_courts.py --fetch tx, which stops if a court names more justices than Texas Government Code 22.216 sets or fewer than 85% of them. The monthly re-read is a row in tx/WATCH.md.",
+    },    {
+        "layer": "city-ward",
+        "app_file": "tx-city-wards.json",
+        "source_url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0",
+        "note": (
+            "The council districts of 45 cities, each from the city's or its "
+            "county's own map (tx/scripts/build_tx_city_wards.py names each "
+            "layer; the link is Houston's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the cities to draw from "
+            "tx/data/source/tx-city-council-seats.json; the quarterly --watch "
+            "row in tx/WATCH.md compares each city's map with the fingerprint "
+            "recorded when the shipped file was built."
+        ),
+    },
+    {
+        "layer": "county-commissioner",
+        "app_file": "tx-commissioner-precincts.json",
+        "source_url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+        "note": (
+            "The commissioner precincts of 30 counties, each from the county's "
+            "own map or a city's or council of governments' map of it "
+            "(tx/scripts/build_tx_commissioner_precincts.py names each "
+            "layer; the link is Harris County's), pre-built through "
+            "scripts/city_ward_maps.py, which takes the counties to draw from "
+            "tx/data/app/tx-county-commissioners.json and stops a county whose "
+            "2020 census populations differ by more than 10% across its "
+            "precincts; the quarterly --watch row in tx/WATCH.md compares each "
+            "map with the fingerprint recorded when the shipped file was built. "
+            "The names on the cards come from tx-county-commissioners.json, "
+            "which its own weekly job refreshes."
+        ),
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "tx-precincts.json",
+        "source_url": "https://data.capitol.texas.gov/dataset/precincts",
+        "note": (
+            "The Texas Legislative Council's statewide precinct file for the "
+            "2026 primary election (Precincts26P.zip, Creative Commons "
+            "Attribution, credited on the card), listed on this dataset page "
+            "and read by tx/scripts/build_tx_precincts.py, which stops when "
+            "the page lists a newer edition or the file's SHA-256 changes; "
+            "the --watch row in tx/WATCH.md runs after each election."
         ),
     },
 ]

@@ -2,13 +2,12 @@
   "1": {
     "members": [
       {
-        "name": "Katie Deane-Schlottman",
-        "city": "Joliet",
-        "phone": "708-516-0495",
-        "email": "kdeaneschlottman@willcounty.gov",
+        "name": "Debbie Militello",
+        "city": "Channahon",
+        "phone": "815-715-1703",
+        "email": "dmilitello@willcounty.gov",
         "committees": [
-          "Capital Improvements & IT",
-          "Public Health & Safety"
+          "Coming Soon"
         ]
       },
       {
@@ -28,13 +27,12 @@
   "2": {
     "members": [
       {
-        "name": "Judy Ogalla",
-        "city": "Monee",
-        "phone": "708-710-3701",
-        "email": "jogalla@willcounty.gov",
+        "name": "Bob Howard",
+        "city": "Beecher",
+        "phone": "708-772-0834",
+        "email": "rhoward@willcounty.gov",
         "committees": [
-          "Vice Chair - Legislative",
-          "Land Use & Development"
+          "Coming Soon"
         ]
       },
       {
@@ -55,6 +53,7 @@
     "members": [
       {
         "name": "Daniel J. Butler",
+        "role": "Republican Leader",
         "city": "Frankfort",
         "phone": "708-805-0156",
         "email": "dbutler@willcounty.gov",
@@ -84,18 +83,16 @@
   "4": {
     "members": [
       {
-        "name": "Steve Balich",
-        "city": "Homer Glen",
-        "phone": "815-557-7196",
-        "email": "sbalich@willcounty.gov",
+        "name": "Sheri Boniecki",
+        "city": "Lockport",
+        "phone": "331-318-4010",
+        "email": "sboniecki@willcounty.gov",
         "committees": [
-          "Public Works & Transportation",
-          "Capital Improvements"
+          "Coming Soon"
         ]
       },
       {
         "name": "Jim Richmond",
-        "role": "Republican Leader",
         "city": "Mokena",
         "phone": "708-308-3205",
         "email": "jrichmond@willcounty.gov",
@@ -123,7 +120,6 @@
       },
       {
         "name": "Sherry Williams",
-        "role": "Democratic Leader",
         "city": "Crest Hill",
         "phone": "815-354-7291",
         "email": "swilliams@willcounty.gov",
@@ -217,21 +213,21 @@
   "9": {
     "members": [
       {
-        "name": "Raquel Mitchell",
-        "city": "Bolingbrook",
-        "phone": "630-936-9578",
-        "email": "rmitchell@willcounty.gov",
-        "committees": [
-          "Public Health & Safety"
-        ]
-      },
-      {
         "name": "Destinee Ortiz",
         "city": "Romeoville",
         "email": "dortiz@willcounty.gov",
         "committees": [
           "Public Health & Safety",
           "Land Use & Development"
+        ]
+      },
+      {
+        "name": "Alex Zapien",
+        "city": "Romeoville",
+        "phone": "815-838-0380",
+        "email": "azapien@willcounty.gov",
+        "committees": [
+          "Coming Soon"
         ]
       }
     ],
@@ -253,6 +249,7 @@
       },
       {
         "name": "Kelly Hickey",
+        "role": "Democratic Leader",
         "city": "Naperville",
         "email": "khickey@willcounty.gov",
         "committees": [
@@ -270,15 +267,6 @@
   "11": {
     "members": [
       {
-        "name": "Elnalyn Costa",
-        "city": "Bolingbrook",
-        "email": "ecosta@willcounty.gov",
-        "committees": [
-          "Capital Improvements",
-          "Public Health & Safety"
-        ]
-      },
-      {
         "name": "Jacqueline Traynere",
         "city": "Bolingbrook",
         "phone": "630-240-9178",
@@ -288,6 +276,14 @@
           "Chair - Ad Hoc Ordinance",
           "Finance",
           "Executive"
+        ]
+      },
+      {
+        "name": "Sheldon L. Watts",
+        "city": "Bolingbrook",
+        "email": "swatts@willcounty.gov",
+        "committees": [
+          "Coming Soon"
         ]
       }
     ],

@@ -96,6 +96,12 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "ak-precincts.json",
+        "source_url": "https://www.elections.alaska.gov/doc/maps/AK_Election_Precincts_2023Final.zip",
+        "note": "Every Alaska precinct, from the Division of Elections' 2023 Final Proclamation Plan Precinct Shapefiles on its District and Precinct Maps page; pre-built by ak/scripts/build_ak_precincts.py through scripts/statewide_precincts.py, whose --watch reads the listing and the file and compares them with the fingerprint recorded when the shipped file was built (quarterly row in ak/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -149,6 +155,24 @@ PROVENANCE = [
         "app_file": "metro-outline.json",
         "source_url": STATE_COUNTY,
         "note": "The state outline for the coverage wash, dissolved from the 30 boroughs and census areas by ak/scripts/build_metro_outline.py. Its --check is offline and holds the shipped file to one INSIDE anchor per county plus OUTSIDE anchors over the state line.",
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "ak-city-wards.json",
+        "source_url": "https://services2.arcgis.com/Ce3DhLRthdwbHlfF/ArcGIS/rest/services/AssemblyDistrict_Links/FeatureServer/0",
+        "note": "Anchorage's 6 assembly districts, from the Municipality of Anchorage GIS office's map in ArcGIS Online, pre-built by ak/scripts/build_ak_city_wards.py through scripts/city_ward_maps.py, which takes the cities to draw from ak/data/source/ak-city-council-seats.json; the quarterly --watch row in ak/WATCH.md compares the map's fingerprint recorded at the build. The names on the cards come from the city's own pages, and ak/scripts/build_ak_city_councils.py is what notices one of those changing.",
+    },
+    {
+        "layer": "assembly-district",
+        "app_file": "ak-assembly-districts.json",
+        "source_url": "https://services.arcgis.com/ba4DH9pIcqkXJVfl/arcgis/rest/services/Assembly_Districts_view/FeatureServer/0",
+        "note": "The Kenai Peninsula Borough's 9 assembly districts from the borough's own map in ArcGIS Online, pre-built by ak/scripts/build_ak_assembly_districts.py through scripts/city_ward_maps.py, which takes the boroughs to draw from ak/data/source/ak-borough-assembly-seats.json and stops a borough whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in ak/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from ak-borough-officials.json, and ak/scripts/build_ak_borough_officials.py is what notices one of those changing.",
+    },
+    {
+        "layer": "assembly-district",
+        "app_file": "ak-assembly-districts.json",
+        "source_url": "https://maps.matsugov.us/map/rest/services/OpenData/Administrative_AssemblyDistricts/FeatureServer/0",
+        "note": "The Matanuska-Susitna Borough's 7 assembly districts from the borough's own map on its own server, whose licence asks for the citation the card prints, pre-built by the same builder into the same file.",
     },
 ]
 

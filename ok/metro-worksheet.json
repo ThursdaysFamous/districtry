@@ -23,6 +23,9 @@
     "minLng": -103.15,
     "maxLng": -94.3
   },
+  "district_search": {
+    "file": "district-search.json"
+  },
   "brand": {
     "app_name": "districtry Oklahoma",
     "product_name": "districtry",
@@ -288,7 +291,7 @@
             "url": "https://oklahoma.gov/content/dam/ok/en/elections/rosters/officer-roster-2024.pdf"
           }
         ],
-        "people": "No judge is named yet; recorded as gap ok-judicial-district-judges. The roster names each judge beside their home town, which this project never copies. The card links the roster.",
+        "people": "Each office's judge is named from the State Election Board's roster of March 2025 (names only, never the home town it prints beside each), with the Governor's appointments since then from the Judicial Nominating Commission's list (okjnc.com); where the 2026 election chose someone else, that person is named as taking office in January 2027, from the Election Board's April 2026 candidate list and its official results, which turn away this project's reader and were read once by hand in a browser on 25 November 2026. Built offline by ok/scripts/build_ok_district_judges.py into ok-district-judges.json; there is no weekly refresh, so the card gives the date. The courts' own directory (oscn.net) asks automated readers to stay out and was not the source.",
         "applies": "Oklahoma — statewide, all 77 counties."
       }
     },
@@ -567,6 +570,12 @@
   "data_files": {
     "geometry": [
       {
+        "file": "district-search.json",
+        "min_features": 449,
+        "max_features": 449,
+        "note": "The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Oklahoma Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through."
+      },
+      {
         "file": "metro-outline.json",
         "min_features": 1,
         "max_features": 1,
@@ -675,6 +684,11 @@
         "note": "The mayor and council of each of the 16 cities above 25,000 people, keyed by Census place id, written down from each city's own pages (Muskogee's from its election results and news reports) and proved against them by ok/scripts/build_ok_city_councils.py, whose --check holds the file to its seats file, its record of every page read and the drawn wards. Every page it cites is re-read weekly (watch-city-council-pages.yml, listed in the North Carolina worksheet because one root workflow belongs to one instance), which opens a tracking issue when a name or a contact has gone from its page and never edits the file; the seats file is changed by hand (ok/WATCH.md)."
       },
       {
+        "file": "ok-district-judges.json",
+        "min_keys": 26,
+        "note": "Who holds each of the 75 district judge offices, keyed by judicial district, and who takes the office in January 2027 where the 2026 election chose someone else: the State Election Board's March 2025 roster, the Governor's appointments since then from the Judicial Nominating Commission's list, and the Election Board's April 2026 candidate list and official 2026 results (read once by hand in a browser on 2026-11-25, because the results site refuses this project's reader). Built offline from ok/data/source/courts/ by ok/scripts/build_ok_district_judges.py, whose --check runs inside build_ok_judicial_districts.py --check; no weekly job. Network-first: a corrected list must reach a returning visitor at once."
+      },
+      {
         "file": "coverage-gaps.json",
         "min_keys": 0,
         "note": "The recorded gaps this instance ships with, rendered by the data-gaps panel."
@@ -682,7 +696,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-ok-shell-v5",
+    "cache_name": "districtry-ok-shell-v9",
     "shell_urls": [
       "./",
       "./icons/apple-touch-icon.png",

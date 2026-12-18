@@ -502,6 +502,13 @@ try {
         info.text.slice(0, 70)
       );
     }
+    // The two court cards name their judges from mi-judges.json, merged onto
+    // the boundaries by the loader: one judge each at the Capitol is the witness.
+    for (const [id, judge] of [["mi-court-of-appeals", "Michael F. Gadola"], ["mi-circuit-court", "Rosemarie E. Aquilina"]]) {
+      const names = await page.evaluate((cid) =>
+        [...document.querySelectorAll("#card-" + cid + " .card-person-name")].map((n) => n.textContent), id);
+      check(`${id} card names its judges (${judge})`, names.includes(judge), names.slice(0, 3).join(", ") || "(none)");
+    }
     await context.close();
   }
 
@@ -652,7 +659,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -1445,7 +1456,7 @@ try {
         pill === "District 1", `pill=${JSON.stringify(pill)}`);
       check("Cass District 1 names the commissioner its board page names",
         /Thomas Langley/.test(text), text.slice(0, 200));
-      check("Cass District 1 carries the address only its committees page publishes",
+      check("Cass District 1 carries the address its own district page publishes",
         mailtos.indexOf("mailto:thomasl@cassco.org") !== -1, JSON.stringify(mailtos));
       await page.close();
     }
@@ -1523,11 +1534,11 @@ try {
   // Community's from two measurements by one publisher (BIA's National LAR
   // covering its interior point as "L'Anse Ontonagon", and exactly one BIA
   // seat point inside the Census L'Anse Reservation), so this check is what
-  // proves a reader standing there is told a government at all. It also
-  // covers the ROSTER_BLOCKED wording, which Wisconsin's own check cannot:
-  // this nation's host answers some requests with a managed challenge, which
-  // is an access control and is never worked around, and the card has to say
-  // that rather than go quiet. The point is shapely's representative point for
+  // proves a reader standing there is told a government at all. The nation's
+  // site answers this project's reader with a managed challenge, so its
+  // council was read once by hand in a web browser on 2026-11-25; the card
+  // names every member the councils file carries for this land and says how
+  // the names were read. The point is shapely's representative point for
   // the shipped area, verified interior against the file's own even-odd
   // reading (2026-10-01).
   {
@@ -1547,16 +1558,14 @@ try {
     // would be naming a government that is filed nowhere
     const land = by("Land") === "Ontonagon Reservation";
     const seat = by("Seat of government") === "Baraga, MI";
-    const why = by("Why no names");
-    const whyOk = why.indexOf("managed challenge") !== -1 &&
-                  why.indexOf("not worked around") !== -1 &&
-                  /\d{4}-\d{2}-\d{2}/.test(why);
-    const noRoster = card.text.indexOf("Council member") === -1;
-    const ok = nation && land && seat && whyOk && noRoster;
-    check("the Ontonagon Reservation names the Keweenaw Bay Indian Community and says why no council member",
+    const council = (JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/tribal-councils.json"), "utf8"))["2580"] || {}).roster || [];
+    const named = council.length === 12 && council.every((m) => card.text.indexOf(m.name) !== -1);
+    const byHand = card.text.indexOf("read by hand in a web browser") !== -1 && !by("Why no names");
+    const ok = nation && land && seat && named && byHand;
+    check("the Ontonagon Reservation names the Keweenaw Bay Indian Community, its whole council, and that the names were read by hand",
           ok, `nation=${nation} land=${JSON.stringify(by("Land"))} ` +
               `seat=${JSON.stringify(by("Seat of government"))} ` +
-              `why=${JSON.stringify(why.slice(0, 90))}`);
+              `council=${council.length} named=${named} byHand=${byHand}`);
 
     const page2 = await booted(
       context, `${BASE}#point=${POINT}&layers=tribal-government`);

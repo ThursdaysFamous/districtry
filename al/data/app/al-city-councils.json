@@ -1,0 +1,1722 @@
+{
+ "0100820": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's seven wards.",
+  "name": "Alabaster",
+  "note": "As listed on the City of Alabaster's own website, from its City Council page and the mayor's directory entry.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Scott Brakefield",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cityofalabaster.com/directory.aspx?EID=11"
+   },
+   {
+    "byWard": true,
+    "name": "Mike Myers",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Ellis",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Stacy Rakestraw",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Greg Farrell",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jamie Cole",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Jamia James",
+    "role": "Council Member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Kerri Pate",
+    "role": "Council Member",
+    "seat": "Ward 7",
+    "sourceUrl": "https://cityofalabaster.com/161/City-Council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "0102956": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five districts.",
+  "name": "Athens",
+  "note": "As listed on the City of Athens' own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "William R. \"Ronnie\" Marks",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.athensalabama.us/279/Mayor"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Seibert",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.athensalabama.us/226/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Allen Creasy",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.athensalabama.us/226/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "James Lucas",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.athensalabama.us/226/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Dana Henry",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.athensalabama.us/226/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Amy Golden",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.athensalabama.us/226/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0103076": {
+  "body": "City Council",
+  "how": "The city's notice of its 25 August 2026 election says the voters elect the mayor and one council member for each of the city's eight wards.",
+  "name": "Auburn",
+  "note": "As listed on the City of Auburn's own website, on its Council Members page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "randers@auburnal.gov",
+    "name": "Ron Anders, Jr.",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/"
+   },
+   {
+    "byWard": true,
+    "email": "ctaylor@auburnal.gov",
+    "name": "Connie Fitch Taylor",
+    "phone": "(334) 704-3970",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "kmilenkovitch@auburnal.gov",
+    "name": "Kirsten Milenkovitch",
+    "phone": "(334) 748-3979",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "bwitten@auburnal.gov",
+    "name": "Beth Witten",
+    "phone": "(334) 740-8575",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "tadams@auburnal.gov",
+    "name": "Tyler Adams",
+    "phone": "(334) 748-3198",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "smoreman@auburnal.gov",
+    "name": "Sonny Moreman",
+    "phone": "(334) 748-3075",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "bparsons@auburnal.gov",
+    "name": "Bob Parsons",
+    "phone": "(334) 704-3657",
+    "role": "Council Member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "mcoblentz@auburnal.gov",
+    "name": "Max Coblentz",
+    "phone": "(334) 748-2920",
+    "role": "Council Member",
+    "seat": "Ward 7",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "tdawson@auburnal.gov",
+    "name": "Tommy Dawson",
+    "phone": "(334) 559-3021",
+    "role": "Council Member",
+    "seat": "Ward 8",
+    "sourceUrl": "https://www.auburnal.gov/city-council/council-members/",
+    "ward": "8"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "0105980": {
+  "body": "City Council",
+  "how": "The council's page says it is made up of seven members from each of the city's seven council districts.",
+  "name": "Bessemer",
+  "note": "As listed on the City of Bessemer's own website, from its City Council page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Louise Alexander",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://bessemeral.org/government/mayors-office"
+   },
+   {
+    "byWard": true,
+    "name": "Jarvis Collier",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Chester W Porter",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Cynthia S. Donald",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Donna Thigpen",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Kelvin D. Eades",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Valerie Williams",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Cleo King",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://bessemeral.org/government/government-city-council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0107000": {
+  "body": "City Council",
+  "how": "The council's members page names one member for each of the city's nine council districts, and the council's page says the nine council members are elected to four-year terms.",
+  "name": "Birmingham",
+  "note": "As listed on the City of Birmingham's own website, from the council's members page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Randall L. Woodfin",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.birminghamal.gov/government/mayors-office"
+   },
+   {
+    "byWard": true,
+    "email": "clinton.woods@birminghamal.gov",
+    "name": "Clinton P. Woods",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "hunter.williams@birminghamal.gov",
+    "name": "Hunter Williams",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "joshua.vasa@birminghamal.gov",
+    "name": "Josh Vasa",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "brian.gunn@birminghamal.gov",
+    "name": "Brian Gunn",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "darrell.oquinn@birminghamal.gov",
+    "name": "Darrell O'Quinn",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "crystal.smitherman@birminghamal.gov",
+    "name": "Crystal N. Smitherman",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "wardine.alexander@birminghamal.gov",
+    "name": "Wardine T. Alexander",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "sonja.smith@birminghamal.gov",
+    "name": "Sonja Q. Smith",
+    "role": "Council Member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "latonya.tate@birminghamal.gov",
+    "name": "LaTonya A. Tate",
+    "role": "Council Member",
+    "seat": "District 9",
+    "sourceUrl": "https://www.birminghamal.gov/government/city-council/council/council-districts-members",
+    "ward": "9"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0119648": {
+  "body": "City Council",
+  "how": "The city's council page says the city government consists of an elected mayor and seven council members elected by council district.",
+  "name": "Daphne",
+  "note": "As listed on the City of Daphne's own website, from its Meet Your City Council page and the Office of the Mayor page. Each member's e-mail address is the district's own mailbox.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Robin LeJeune",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.daphneal.com/208/Office-of-the-Mayor"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict1@daphneal.com",
+    "name": "Tommie Conaway",
+    "phone": "251-379-7057",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict2@daphneal.com",
+    "name": "Steve Olen",
+    "phone": "251-327-1002",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict3@daphneal.com",
+    "name": "Joel Coleman",
+    "phone": "251-263-1042",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict4@daphneal.com",
+    "name": "Oliver Roberts",
+    "phone": "251-776-3855",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict5@daphneal.com",
+    "name": "Stephanie Messinger",
+    "phone": "251-620-1113",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict6@daphneal.com",
+    "name": "Benjamin Hughes",
+    "phone": "251-689-9249",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "councildistrict7@daphneal.com",
+    "name": "Jennifer Green",
+    "phone": "251-263-1066",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.daphneal.com/400/Meet-Your-City-Council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0120104": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five districts.",
+  "name": "Decatur",
+  "note": "As listed on the City of Decatur's own website: its City Council page fills itself in from the city's published catalogue, which is what was read, and the mayor's page.",
+  "page": "https://www.decatur-al.gov/government/mayor_city_council/city_council.php",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kent Lawrence",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.decatur-al.gov/government/mayor_city_council/mayors_office.php"
+   },
+   {
+    "byWard": true,
+    "email": "tadkins@decatur-al.gov",
+    "name": "Terrance Adkins",
+    "phone": "(256) 341-4781",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "kpike@decatur-al.gov",
+    "name": "Kyle Dukes Pike",
+    "phone": "(256) 341-4782",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "cmcmasters@decatur-al.gov",
+    "name": "Carlton McMasters",
+    "phone": "(256) 341-4783",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "pwerstler@decatur-al.gov",
+    "name": "Pam Werstler",
+    "phone": "(256) 341-4784",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "bbullard@decatur-al.gov",
+    "name": "Barry Bullard",
+    "phone": "(256) 341-4785",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.decatur-al.gov/_includes_/published/catalogue.json",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0121184": {
+  "body": "City Commission",
+  "how": "The city's own map of its commission districts names one commissioner for each of six districts.",
+  "name": "Dothan",
+  "note": "The city's website did not answer on 28 November 2026, so the commissioners' names are from the city's own map of its commission districts, last edited in December 2025.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "unnamed": "Not named here: the city's website did not answer on 28 November 2026, and the city's map of its commission districts names the district commissioners only."
+   },
+   {
+    "byWard": true,
+    "name": "Kevin Dorsey",
+    "role": "Commissioner",
+    "seat": "District 1",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Aristotle Kirkland",
+    "role": "Commissioner",
+    "seat": "District 2",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Bradley Bedwell",
+    "role": "Commissioner",
+    "seat": "District 3",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "John Ferguson",
+    "role": "Commissioner",
+    "seat": "District 4",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Gantt Pierce",
+    "role": "Commissioner",
+    "seat": "District 5",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "David Crutchfield",
+    "role": "Commissioner",
+    "seat": "District 6",
+    "sourceUrl": "https://services.arcgis.com/UXN4FGWBfn79LLPC/arcgis/rest/services/DistrictsCommissioners/FeatureServer/0/query?where=1%3D1&outFields=RepNameD%2CPolitName&returnGeometry=false&f=json",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0124184": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five districts.",
+  "name": "Enterprise",
+  "note": "As listed on the City of Enterprise's own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "William E. Cooper",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.enterpriseal.gov/government/mayor.php"
+   },
+   {
+    "byWard": true,
+    "name": "Sonya Wheeler Rich",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.enterpriseal.gov/government/city_council.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Casey Mack",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.enterpriseal.gov/government/city_council.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Greg Padgett",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.enterpriseal.gov/government/city_council.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Scotty Johnson",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.enterpriseal.gov/government/city_council.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Todd Walz",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.enterpriseal.gov/government/city_council.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0126896": {
+  "body": "City Council",
+  "how": "The city's administration page names one council member for each of the city's six districts.",
+  "name": "Florence",
+  "note": "As listed on the City of Florence's own website, on its administration page. The number it prints beside the mayor is the office's, printed again as the page's contact number.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rtyler@florenceal.org",
+    "name": "Ron Tyler",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://florenceal.org/administration/"
+   },
+   {
+    "byWard": true,
+    "email": "ksimmons@florenceal.org",
+    "name": "Kaytrina P. Simmons",
+    "phone": "(256) 760-6401",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jhendrix@florenceal.org",
+    "name": "Jackie Hendrix",
+    "phone": "(256) 760-6402",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "adickson@florenceal.org",
+    "name": "Alisa Dickson",
+    "phone": "(256) 760-6403",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jbowling@florenceal.org",
+    "name": "Josh Bowling",
+    "phone": "(256) 760-6404",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "tspence@florenceal.org",
+    "name": "Thomas Spence",
+    "phone": "(256) 760-6405",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "cking@florenceal.org",
+    "name": "Chapel King",
+    "phone": "(256) 760-6406",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://florenceal.org/administration/",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0128696": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's seven districts.",
+  "name": "Gadsden",
+  "note": "As listed on the City of Gadsden's own website, from its City Council page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Craig Ford",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofgadsden.com/127/Mayors-Office"
+   },
+   {
+    "byWard": true,
+    "name": "LaMont Kyle",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Smith",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Larry Avery",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Kent Back",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Linda Riggins Aaron",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Renay Stokes-Reeves",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Robinson",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.cityofgadsden.com/101/City-Council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0135800": {
+  "body": "City Council",
+  "how": "The city's page says each of its four wards elects one councilor, and the mayor presides over the five-member council as its president.",
+  "name": "Homewood",
+  "note": "As listed on the City of Homewood's own website, on its Mayor and Council page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jennifer.andress@homewoodal.org",
+    "name": "Jennifer Andress",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofhomewood.com/mayor---council"
+   },
+   {
+    "byWard": true,
+    "email": "paul.simmons@homewoodal.org",
+    "name": "Paul S. Simmons II",
+    "role": "Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cityofhomewood.com/mayor---council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "nick.sims@homewoodal.org",
+    "name": "Nick Sims",
+    "role": "Councilor",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityofhomewood.com/mayor---council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "chris.lane@homewoodal.org",
+    "name": "Chris Lane",
+    "role": "Councilor",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityofhomewood.com/mayor---council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "winslow.armstead@homewoodal.org",
+    "name": "Winslow Armstead",
+    "role": "Councilor",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.cityofhomewood.com/mayor---council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "0135896": {
+  "body": "City Council",
+  "how": "The city's Elections page says the council has seven at-large members, and the council's page gives each a numbered place.",
+  "name": "Hoover",
+  "note": "As listed on the City of Hoover's own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Nicholas C. Derzis",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.hooveralabama.gov/172/Mayor-Nicholas-C-Derzis"
+   },
+   {
+    "byWard": false,
+    "name": "Robin Schultz",
+    "role": "Council Member",
+    "seat": "Place 1",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Gene Smith",
+    "role": "Council Member",
+    "seat": "Place 2",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Ashley Lovell",
+    "role": "Council Member",
+    "seat": "Place 3",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Khristi Driver",
+    "role": "Council Member",
+    "seat": "Place 4",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Derrick Murphy",
+    "role": "Council Member",
+    "seat": "Place 5",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Casey Middlebrooks",
+    "role": "Council Member",
+    "seat": "Place 6",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   },
+   {
+    "byWard": false,
+    "name": "Steve McClinton",
+    "role": "Council Member",
+    "seat": "Place 7",
+    "sourceUrl": "https://www.hooveralabama.gov/1029/City-Council-and-Electronic-Bulletin-Boa"
+   }
+  ]
+ },
+ "0137000": {
+  "body": "City Council",
+  "how": "The council's own page says it is made up of five members, representing five distinct geographic districts of the city.",
+  "name": "Huntsville",
+  "note": "As listed on the City of Huntsville's own website, from the council's About page and the Mayor's Office page.",
+  "page": "https://www.huntsvilleal.gov/government/city-council/",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Tommy Battle",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/mayors-office/"
+   },
+   {
+    "byWard": true,
+    "email": "michelle.watkins@huntsvilleal.gov",
+    "name": "Michelle Watkins",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "david.little@huntsvilleal.gov",
+    "name": "David Little",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "jennie.robinson@huntsvilleal.gov",
+    "name": "Jennie Robinson",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "bill.kling@huntsvilleal.gov",
+    "name": "Bill Kling",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "john.meredith@huntsvilleal.gov",
+    "name": "John Meredith",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.huntsvilleal.gov/government/city-council/city-council-us/",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0145784": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's seven districts.",
+  "name": "Madison",
+  "note": "As listed on the City of Madison's own website, from its City Council page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ranae Bartlett",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.madisonal.gov/172/Mayors-Office"
+   },
+   {
+    "byWard": true,
+    "name": "Maura Wroblewski",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "David Bier",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Billie Goodson",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Michael McKay",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Alice Lessmann",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Erica White",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Kenneth Jackson",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.madisonal.gov/217/City-Council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0150000": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's seven council districts.",
+  "name": "Mobile",
+  "note": "As listed on the City of Mobile's own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Spiro Cheriogotis",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofmobile.gov/government/mayor/"
+   },
+   {
+    "byWard": true,
+    "name": "Cory Penn",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Samantha Ingram",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "C.J. Small",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ben Reynolds",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Beau Fleming",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Josh Woods",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Gina Gregory",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.cityofmobile.gov/government/city-council/",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0151000": {
+  "body": "City Council",
+  "how": "The city's council page says the mayor and the council are elected by the people to four-year terms, the current one from 2023 to 2027, and names one member for each of nine districts.",
+  "name": "Montgomery",
+  "note": "As listed on the City of Montgomery's own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steven L. Reed",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/mayor-s-office/mayor-steven-reed"
+   },
+   {
+    "byWard": true,
+    "email": "egrimes@montgomeryal.gov",
+    "name": "Ed Grimes",
+    "phone": "334-544-0248",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jbeard@montgomeryal.gov",
+    "name": "Julie Turner Beard",
+    "phone": "(334) 868-7196",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Johnnie Chambers Sankey",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "friley@montgomeryal.gov",
+    "name": "Franetta Delayne Riley",
+    "phone": "(334) 414-5305",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "cccalhoun@montgomeryal.gov",
+    "name": "Cornelius \"CC\" Calhoun",
+    "phone": "334-399-3360",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "omitchell@montgomeryal.gov",
+    "name": "Oronde K. Mitchell",
+    "phone": "334-221-5975",
+    "role": "Council Member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "aszymanski@montgomeryal.gov",
+    "name": "Andrew Szymanski",
+    "phone": "(334) 209-4757",
+    "role": "Council Member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "gpruitt@montgomeryal.gov",
+    "name": "Glen O. Pruitt, Jr.",
+    "phone": "334-300-3611",
+    "role": "Council Member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "cjinright@montgomeryal.gov",
+    "name": "Charles W. Jinright",
+    "phone": "334-625-2097",
+    "role": "Council Member",
+    "seat": "District 9",
+    "sourceUrl": "https://www.montgomeryal.gov/government/city-government/city-council",
+    "ward": "9"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0155200": {
+  "body": "City Council",
+  "how": "The city's page says the city is divided into five council districts, each electing one resident to the council, in a nonpartisan election every four years.",
+  "name": "Northport",
+  "note": "As listed on the City of Northport's own website, on its Mayor and City Council page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dphillips@northportal.gov",
+    "name": "Dale Phillips",
+    "phone": "205-394-1476",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "tsmith@northportal.gov",
+    "name": "Turnley Smith",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "wwashington@northportal.gov",
+    "name": "Woodrow Washington III",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "jconger@northportal.gov",
+    "name": "Jaime Conger",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jdykes@northportal.gov",
+    "name": "Jamie Dykes",
+    "role": "Council Member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "dhigdon@northportal.gov",
+    "name": "Danny Higdon",
+    "role": "Council Member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.northportal.gov/220/Mayor-City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0157048": {
+  "body": "City Council",
+  "how": "The council's page says the city is divided into five districts, with a council member elected to represent each, and labels them wards. The council elects its President and President Pro Tempore.",
+  "name": "Opelika",
+  "note": "As listed on the City of Opelika's own website, from its City Council page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eddie Smith",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.opelika-al.gov/202/Mayors-Office"
+   },
+   {
+    "byWard": true,
+    "name": "George Allen",
+    "role": "Council Member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.opelika-al.gov/406/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Janataka Hughley-Holmes",
+    "role": "Council Member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.opelika-al.gov/406/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Leigh Whatley",
+    "role": "Council Member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.opelika-al.gov/406/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Chuck Beams",
+    "role": "Council Member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.opelika-al.gov/406/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Todd Rauch",
+    "role": "Council Member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www.opelika-al.gov/406/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "0159472": {
+  "body": "City Council",
+  "how": "The city's council page says the five-member council is the mayor and four council members, and names one member at large and one for each of three districts.",
+  "name": "Phenix City",
+  "note": "As listed on the City of Phenix City's own website, on its City Council page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eddie N. Lowe",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://phenixcityal.gov/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jasponica G. Florence",
+    "role": "Council Member",
+    "seat": "At large",
+    "sourceUrl": "https://phenixcityal.gov/government/city-council/"
+   },
+   {
+    "byWard": true,
+    "name": "Steve Bailey",
+    "role": "Council Member",
+    "seat": "District 1",
+    "sourceUrl": "https://phenixcityal.gov/government/city-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Vickey C. Green",
+    "role": "Council Member",
+    "seat": "District 2",
+    "sourceUrl": "https://phenixcityal.gov/government/city-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Arthur L. Day, Jr.",
+    "role": "Council Member",
+    "seat": "District 3",
+    "sourceUrl": "https://phenixcityal.gov/government/city-council/",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "0162328": {
+  "body": "City Council",
+  "how": "The council's page names one councilor for each of the city's seven districts.",
+  "name": "Prattville",
+  "note": "As listed on the City of Prattville's own website, from its City Council page and the mayor's page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Bill Gillespie, Jr.",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://prattvilleal.gov/mayor/"
+   },
+   {
+    "byWard": true,
+    "email": "wade.newman@prattvilleal.gov",
+    "name": "Wade Newman",
+    "phone": "334-320-9804",
+    "role": "Councilor",
+    "seat": "District 1",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "marcus.jackson@prattvilleal.gov",
+    "name": "Marcus Jackson",
+    "phone": "334-721-4292",
+    "role": "Councilor",
+    "seat": "District 2",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "john.chambers@prattvilleal.gov",
+    "name": "John Chambers",
+    "phone": "334-224-4605",
+    "role": "Councilor",
+    "seat": "District 3",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "tommy.merrick@prattvilleal.gov",
+    "name": "Tommy Merrick",
+    "phone": "334-296-3008",
+    "role": "Councilor",
+    "seat": "District 4",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "michael.whaley@prattvilleal.gov",
+    "name": "Michael Whaley",
+    "phone": "334-239-1748",
+    "role": "Councilor",
+    "seat": "District 5",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "robert.strichik@prattvilleal.gov",
+    "name": "Robert Strichik",
+    "phone": "334-657-4408",
+    "role": "Councilor",
+    "seat": "District 6",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "thea.langley@prattvilleal.gov",
+    "name": "Thea Langley",
+    "phone": "334-224-8605",
+    "role": "Councilor",
+    "seat": "District 7",
+    "sourceUrl": "https://prattvilleal.gov/city-council/",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0176944": {
+  "body": "City Council",
+  "how": "The city's elections page says the elections for mayor and the five council positions are nonpartisan and at large.",
+  "name": "Trussville",
+  "note": "As listed on the City of Trussville's own website, from its City Council page and the Mayor's Office page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "bshort@trussville.org",
+    "name": "Ben Short",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://trussville.org/government/mayors-office/"
+   },
+   {
+    "byWard": false,
+    "email": "janderson@trussville.org",
+    "name": "Jaime Anderson",
+    "phone": "(318) 294-5976",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://trussville.org/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "kimberly.farr@trussville.gov",
+    "name": "Kimberly Farr",
+    "phone": "(205) 706-7717",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://trussville.org/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ben.horton@trussville.gov",
+    "name": "Ben Horton",
+    "phone": "(732) 403-5628",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://trussville.org/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "brian.jackson@trussville.gov",
+    "name": "Brian Jackson",
+    "phone": "(205) 587-5543",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://trussville.org/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "jim.miller@trussville.gov",
+    "name": "Jim Miller",
+    "phone": "cell (205) 852-4179",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://trussville.org/government/city-council/"
+   }
+  ]
+ },
+ "0177256": {
+  "body": "City Council",
+  "how": "The council's page names one councilor for each of the city's seven districts. District 5 is vacant, and the city has posted notice of a special election to fill it.",
+  "name": "Tuscaloosa",
+  "note": "As listed on the City of Tuscaloosa's own website, from its City Council page, each district's page and the mayor's page.",
+  "page": "https://www.tuscaloosa.com/citycouncil",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Walt Maddox",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tuscaloosa.com/government/mayor"
+   },
+   {
+    "byWard": true,
+    "email": "joseph.eatmon@tuscaloosa.com",
+    "name": "Joseph Eatmon",
+    "role": "Councilor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "rhoward@tuscaloosa.com",
+    "name": "Raevan Howard",
+    "role": "Councilor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "rhenry@tuscaloosa.com",
+    "name": "Richard Henry",
+    "role": "Councilor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "lbusby@tuscaloosa.com",
+    "name": "Lee Busby",
+    "role": "Councilor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-4",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "role": "Councilor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil",
+    "vacant": true,
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "jfaile@tuscaloosa.com",
+    "name": "John Faile",
+    "role": "Councilor",
+    "seat": "District 6",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-6",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "clanier@tuscaloosa.com",
+    "name": "Cassius Lanier",
+    "role": "Councilor",
+    "seat": "District 7",
+    "sourceUrl": "https://www.tuscaloosa.com/citycouncil/district-7",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0178552": {
+  "body": "City Council",
+  "how": "The city's elections page says all councilors are elected at large, citywide, each to a numbered place. The mayor is also the council's president.",
+  "name": "Vestavia Hills",
+  "note": "As listed on the City of Vestavia Hills' own website, on its City Leadership page.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "acurry@vhal.org",
+    "name": "Ashley C. Curry",
+    "phone": "205.978.0130",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://vhal.org/government/city-leadership-2/"
+   },
+   {
+    "byWard": false,
+    "email": "rweaver@vhal.org",
+    "name": "Rusty Weaver",
+    "phone": "205.957.7427",
+    "role": "Councilor",
+    "seat": "Place 1",
+    "sourceUrl": "https://vhal.org/government/city-leadership-2/"
+   },
+   {
+    "byWard": false,
+    "email": "kcook@vhal.org",
+    "name": "Kimberly Cook",
+    "phone": "205.807.0503",
+    "role": "Councilor",
+    "seat": "Place 2",
+    "sourceUrl": "https://vhal.org/government/city-leadership-2/"
+   },
+   {
+    "byWard": false,
+    "email": "mvercher@vhal.org",
+    "name": "Michael Vercher",
+    "phone": "205.842.2397",
+    "role": "Councilor",
+    "seat": "Place 3",
+    "sourceUrl": "https://vhal.org/government/city-leadership-2/"
+   },
+   {
+    "byWard": false,
+    "email": "apilcher@vhal.org",
+    "name": "Ali Pilcher",
+    "phone": "205.842.1133",
+    "role": "Councilor",
+    "seat": "Place 4",
+    "sourceUrl": "https://vhal.org/government/city-leadership-2/"
+   }
+  ]
+ }
+}

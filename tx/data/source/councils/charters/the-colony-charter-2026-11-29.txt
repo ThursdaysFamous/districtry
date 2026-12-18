@@ -1,0 +1,5 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/the_colony/codes/code_of_ordinances?nodeId=PTICH_CHIITHCOCOMEQURU
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+CHAPTER II. - THE CITY COUNCIL: ITS COMPOSITION, MEMBER QUALIFICATIONS AND RULES
+(a) Four (4) members of the city council, places 3, 4, 5 and 6, shall be residents of and elected by the qualified voters of single-member geographical districts of the city, as such districts may from time to time be determined by the city council and created and described by ordinance. Places 1 and 2 and the mayor shall be elected by the qualified voters of the entire city, commonly known as at-large.

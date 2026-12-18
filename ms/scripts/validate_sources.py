@@ -512,18 +512,23 @@ LAWS_REVIEWED = {
 # The court's news page lists its 15 latest articles, about seven weeks of them
 # on 2026-10-16. Every article numbered from 3098 (1 August 2025, the date of
 # the older of the two trial lists) to COURT_NEWS_REVIEWED was read by number on
-# 2026-10-15 or 2026-10-16 (3172 was "File not found"), and three of them are
-# sources in build_ms_judges.py's CHANGES.
+# 2026-10-15 or 2026-10-16 (3172 was "File not found" then), and three of them
+# were sources in build_ms_judges.py's CHANGES. The headlines of 3172 to 3184
+# were read on 2026-12-15 in Adam's Chrome, because the host has refused this
+# client since late November 2026 (build_ms_judges.py's docstring): two report
+# the swearing-in of the chancellors appointed to the 5th and 9th Districts,
+# whom the lists of 24 November 2026 print, and none reports another change.
 COURT_NEWS = "https://courts.ms.gov/news/news.php"
 COURT_NEWS_ARTICLE = "https://courts.ms.gov/news/view_news_page.php?article=%d"
-COURT_NEWS_REVIEWED = 3171
+COURT_NEWS_REVIEWED = 3184
 # The Governor fills a judge's vacancy by appointment and announces it in the
 # newsroom, four or five releases a page. Every headline dated from January
 # 2024 to GOVERNOR_NEWS_REVIEWED was read (26 pages, 2026-10-15; page 1 again
-# 2026-10-16), and two are sources in CHANGES.
+# 2026-10-16; pages 1 to 3 on 2026-12-14, back to 2026-10-16), and four are
+# sources in CHANGES.
 GOVERNOR_NEWS = "https://governorreeves.ms.gov/newsroom/"
 GOVERNOR_NEWS_PAGE = "https://governorreeves.ms.gov/newsroom/paged-2/%d/"
-GOVERNOR_NEWS_REVIEWED = "2026-10-15"
+GOVERNOR_NEWS_REVIEWED = "2026-12-08"
 GOVERNOR_NEWS_PAGES = 6
 JUDGE_WORD = re.compile(r"\b(judges?|chancellors?|justices?|chancery|circuit|court)\b", re.I)
 COURT_CHANGE = re.compile(r"\b(died|dies|death|passed away|retire[sd]?|retiring|resign\w*"

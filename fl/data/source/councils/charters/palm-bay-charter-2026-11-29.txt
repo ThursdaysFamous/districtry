@@ -1,0 +1,12 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+URL: https://codelibrary.amlegal.com/codes/palmbay/latest/palmbay_fl/0-0-0-181 and https://codelibrary.amlegal.com/codes/palmbay/latest/palmbay_fl/0-0-0-314
+(codelibrary.amlegal.com answers this app's reader with HTTP 403 while its robots.txt allows the path, measured 2026-11-29; the city charter as American Legal Publishing prints it.)
+Section 3.02 CITY COUNCIL; COMPOSITION.
+"There shall be a five (5) member council consisting of a mayor and four (4) other members, who shall be electors of the city."
+Section 5.02 QUALIFICATIONS.
+"Candidates for the office of city council shall be a resident of the city and shall have been for at least two (2) years immediately preceding the election, shall be a registered voter residing at a city address, ..."
+Section 5.04 ELECTIONS.
+"5.041 Councilmembers. A councilmember shall be elected to a specific seat on the council. The councilmember shall be elected by receiving the highest vote total of the votes cast in the election for a designated council seat. ..."
+Section 5.06 ELECTION DISTRICTS (VOTING PRECINCTS).
+"5.061 Number of precincts. The city shall be divided into voting precincts. The boundaries of such precincts shall correspond with the boundaries of the county voting precincts."
+(No section ties a seat to a part of the city.)

@@ -1,0 +1,64 @@
+{
+ "districts_per_geoid": {
+  "42003": 13,
+  "42049": 7,
+  "42101": 10
+ },
+ "fetched": "2026-12-14",
+ "fingerprint": {
+  "districts": 30,
+  "sha256": "77ee7bb2cab8b1bf32cf67315fca84bb02094d2ad081a4e718e0627deeaa7244"
+ },
+ "places_layer": "pa/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "87b7a1733bc444f2c8d9c2e180787f18503c430b4528076658cb34b6928e5d4d",
+ "sources": {
+  "42003": {
+   "city": "Allegheny County",
+   "covers_place_pct": 100.0,
+   "field": "District",
+   "fingerprint": {
+    "districts": 13,
+    "sha256": "80c9fe42eaf62bf5db3f65241bdc1477d90f285c5e65769b09d98d5b69e6a24b"
+   },
+   "item": "d1e98be0250147c99974b27ed7140ddc",
+   "layer": "https://services1.arcgis.com/vdNDkVykv9vEWFX4/arcgis/rest/services/Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-02-24T18:15:23Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 13,
+   "where": "1=1"
+  },
+  "42049": {
+   "city": "Erie County",
+   "covers_place_pct": 51.3,
+   "field": "districtid",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "f4a664f1b167b3c5d02f838af38788898f6a615bab7c9a2cc7857315b88abfb2"
+   },
+   "item": "2334f8e0cef949fa88b4838c3fabfbab",
+   "layer": "https://services8.arcgis.com/15sffEBrvVwNdaNA/arcgis/rest/services/ElectionGeography_public_38611594b4cf42ab8961883f0b8d1282/FeatureServer/2",
+   "layer_edited": "2026-12-10T12:35:15Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "electedoffice = 'County Council'"
+  },
+  "42101": {
+   "city": "Philadelphia County",
+   "covers_place_pct": 100.0,
+   "field": "district",
+   "fingerprint": {
+    "districts": 10,
+    "sha256": "5bbe90769cb3d30cb16756216c55deeb1c37ddfe2fd144d7fc4a1ef2ae22d45e"
+   },
+   "item": "1ba5a5d68f4a4c75806e78b1d9245924",
+   "layer": "https://services.arcgis.com/fLeGjb7u4uXqeF9q/arcgis/rest/services/Council_Districts_2024/FeatureServer/0",
+   "layer_edited": "2026-12-12T01:57:15Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 10,
+   "where": "1=1"
+  }
+ }
+}

@@ -30,8 +30,8 @@ STRING. The sentence above said "several sites in this fleet" for ten days
 (it landed 2026-09-02) without naming one. scripts/probe_user_agents.py asks each host the same page
 four ways — each stack with UA_ROSTER_BOT and with UA_CHROME_WIN_126 plus
 UA_HINTS_CHROME_126 — and writes user-agent-measurements.json. Measured
-2026-09-12 across 354 hosts, of which 259 are reached by a browser-string
-caller, 125 of them measured or re-measured since — 61 on 2026-09-13 at the page a
+2026-09-12 across 364 hosts, of which 274 are reached by a browser-string
+caller, 135 of them measured or re-measured since — 61 on 2026-09-13 at the page a
 scraper reads rather than the directory above it, four county GIS services on
 2026-09-15, www.cpsboe.org on 2026-09-23, when the Chicago school board roster
 began reading it, www.scottcoil.gov on 2026-10-15 for Scott County's
@@ -43,18 +43,18 @@ www.greenvillenc.gov, www.rockymountnc.gov, www.garnernc.gov,
 www.wilsonnc.org and www.brokenarrowok.gov on 2026-10-16 for Arkansas's,
 South Carolina's, Tennessee's, North Carolina's and Oklahoma's city
 councils, and perrycountyil.gov on 2026-10-20 for Perry County's
-commissioners, and www.kossuthcounty.iowa.gov on 2026-10-26 for Kossuth's supervisors, on the stdlib stack only: 256 serve UA_ROSTER_BOT a full page, 46 refuse it and answer the
+commissioners, and www.kossuthcounty.iowa.gov on 2026-10-26 for Kossuth's supervisors, on the stdlib stack only, and seven Texas county hosts on 2026-11-17 for their commissioners (tx/scripts/tx_commissioners_browser_rung.py), and www.stpetersmo.net on 2026-11-28 for St. Peters's Board of Aldermen, and seven Colorado city hosts on 2026-11-28 for their councils (co/scripts/build_co_city_councils.py), and three Utah city hosts on 2026-11-28 for their councils (ut/scripts/build_ut_city_councils.py), and nine Washington city hosts on 2026-11-28 for their councils (wa/scripts/build_wa_city_councils.py), and two Arizona city hosts on 2026-11-28 for their councils (az/scripts/build_az_city_councils.py), and www.maine.gov, somersetcounty-me.org and washingtoncountymaine.com on 2026-11-30 for Maine's county commissioners (me/scripts/build_me_county_commissioners.py): 258 serve UA_ROSTER_BOT a full page, 65 refuse it and answer the
 browser string, and 9 refuse the `requests` STACK while serving the same token
 on the stdlib client, so on those a browser string is credited with a fix the
 stack made. (The first sweep read 203: 37 hosts had been probed at the first
 half of a URL split across two string literals, and 23 more at a directory a
 page sat under; not one re-probe moved a host INTO a refusal.) Per file
 (`probe_user_agents.py --inventory` prints this tally, re-derived from the tree
-and the artifact rather than remembered): 54 files send a browser string; 4
+and the artifact rather than remembered): 61 files send a browser string; 4
 of them reach only hosts that serve the token a full page, 21 more reach no
 host that refuses the token (one or more answered nothing or refused the
-`requests` stack), and 29 reach at least one host that refuses it -- and 267 of
-the 357 measured hosts are still reached by such a caller. The pair 101/62 that
+`requests` stack), and 36 reach at least one host that refuses it -- and 311 of
+the 401 measured hosts are still reached by such a caller. The pair 101/62 that
 stood here until 2026-10-01 was the state before SIXTY scrapers were switched
 off a Chrome string onto our own token in one change: every page each of them
 fetches was re-read with the token on that file's own HTTP stack and answered in
@@ -603,6 +603,61 @@ def fetch(url, headers, timeout=60, attempts=5, retry_after_cap=30.0, verify=Non
             time.sleep(2.0 * (attempt + 1))
     raise RuntimeError("failed to fetch %s after %d attempts: %s"
                        % (url, attempts, last))
+
+
+def name_case(raw):
+    """Title-case a canvass name without inventing punctuation.
+
+    The canvasses print names in capitals ("DAVID DL MCCLEARY"). Casing them is
+    unavoidable; adding periods, expanding initials or guessing an internal
+    capital is not, so none of that happens here. "Mc" is the one exception and
+    it is a rule rather than a guess: McCleary, never Mccleary. Prefixes this
+    file cannot decide (De-, Van-, O') are left alone deliberately — Adams's own
+    2018 canvass carries a DEMOSS whom local reporting spells DeMoss, and
+    guessing which is right is exactly the error the honesty rules forbid.
+    """
+    out = []
+    for word in str(raw).split():
+        parts = []
+        for piece in word.split("-"):
+            if not piece:
+                parts.append(piece)
+                continue
+            # QUOTED NICKNAMES keep their quotes and still get cased on the
+            # LETTERS: Williamson's canvass prints JAMES "JIM" MARLO, and
+            # capitalize() on a token whose first character is a quote lowercases
+            # the whole thing — "jim". The quotes are peeled off, the inside is
+            # cased by the rules below, and they are put back exactly as printed.
+            lead = ""
+            trail = ""
+            while piece and not piece[0].isalnum():
+                lead += piece[0]
+                piece = piece[1:]
+            while piece and not piece[-1].isalnum():
+                trail = piece[-1] + trail
+                piece = piece[:-1]
+            if not piece:
+                parts.append(lead + trail)
+                continue
+            up = piece.upper()
+            if len(up) > 3 and up.startswith("MC"):
+                parts.append(lead + "Mc" + up[2:].capitalize() + trail)
+            elif len(piece) == 1:
+                parts.append(lead + up + trail)
+            elif len(up) == 2 and not set(up) & set("AEIOUY"):
+                # RUN-TOGETHER INITIALS, which this county actually publishes:
+                # District 6 is "DAVID DL MCCLEARY" in the general canvass and
+                # "DAVID D.L. MCCLEARY" in the primary. Capitalising it as a
+                # word gives "Dl", which reads as a name and is not one. A
+                # two-letter token with no vowel is initials; one with a vowel
+                # (Jo, Al, Ed) is a name and is left alone. The periods the
+                # primary prints are NOT added back — the seating canvass is
+                # what this row cites, and punctuation is not ours to invent.
+                parts.append(lead + up + trail)
+            else:
+                parts.append(lead + piece.capitalize() + trail)
+        out.append("-".join(parts))
+    return " ".join(out)
 
 
 # --- Did anything move besides the timestamp? -------------------------------

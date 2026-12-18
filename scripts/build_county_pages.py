@@ -78,6 +78,7 @@ import glob
 import json
 import os
 import re
+import unicodedata
 import subprocess
 import sys
 import urllib.parse
@@ -509,8 +510,9 @@ INSTANCES = [
     # concept path is the county's government, Kentucky's shape, and every
     # record names its own body. The City of St. Louis belongs to no county and
     # gets no page: the roster names its Board of Aldermen's president and none
-    # of its fourteen ward aldermen (gap mo-st-louis-aldermen), and a page whose
-    # whole content is one name is the thin shape these pages refuse.
+    # of its fourteen ward aldermen (the City card names them, from the city's
+    # own pages), and a page whose whole content is one name is the thin shape
+    # these pages refuse.
     # `district_layer` is the map layer, which is not the concept path here.
     dict(tag="mo", state="Missouri", concept="county-government",
          index_page="county-government.html",
@@ -593,6 +595,253 @@ INSTANCES = [
          index_provenance="each name the winner of that seat's most recent "
                           "election on the Georgia Secretary of State's official "
                           "results site, dated to it"),
+    # NEW MEXICO NAMES ELECTION WINNERS, from the Secretary of State's
+    # Election Statistics Data Hub (the 2022 and 2024 generals), with the
+    # seats on the 3 November 2026 ballot marked as changing on 1 January
+    # 2027 (Adam's "names now" of 2026-11-30). Los Alamos's record names its
+    # own body, a county council. A county whose districts the app draws opens
+    # the County Commission District layer; every other opens the County layer
+    # (its record carries `cta_layers`). `district_word` is empty because a
+    # seat is named as the results name it: "District 3", "At large".
+    dict(tag="nm", state="New Mexico", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All New Mexico boards of county commissioners",
+         app_name="districtry New Mexico", app_url="https://districtry.com/nm/",
+         district_word="", member_word="Commissioner",
+         adapters=("nm_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the New Mexico Secretary of "
+                          "State's election records, dated to it"),
+    # IDAHO NAMES ELECTION WINNERS too, from the Secretary of State's Elections
+    # Database (the 2022 and 2024 generals; Ada County's 2024 races from the
+    # county's own official results), with Districts 1 and 2, on the
+    # 3 November 2026 ballot, marked as changing in January 2027 (Adam's
+    # "names now" of 2026-11-30). Every commissioner is elected by the whole
+    # county, so no district is drawn and every page opens the County layer.
+    dict(tag="id", state="Idaho", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Idaho boards of county commissioners",
+         app_name="districtry Idaho", app_url="https://districtry.com/id/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("id_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Idaho Secretary of State's "
+                          "election records, dated to it"),
+    # MAINE NAMES ELECTION WINNERS too, from the Secretary of State's county
+    # commissioner tabulations of the 2022 and 2024 generals, except four
+    # seats held by appointees whom the Governor's notice or the county's own
+    # page names; the seats on the 3 November 2026 ballot are marked as
+    # changing on 1 January 2027 (Adam's "names now" of 2026-11-30). Each
+    # commissioner is elected by one district, which the County Commissioner
+    # District layer draws in every county (since 2026-12-02), so every page
+    # opens that layer and lists the towns each district tabulated.
+    dict(tag="me", state="Maine", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Maine boards of county commissioners",
+         app_name="districtry Maine", app_url="https://districtry.com/me/",
+         district_word="", member_word="Commissioner",
+         adapters=("me_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Maine Secretary of State's "
+                          "results, dated to it, or the appointee a government "
+                          "source names in their place"),
+    # MONTANA NAMES ELECTION WINNERS too, from the Secretary of State's results
+    # of the 2020, 2022 and 2024 generals (a seat filled on 3 November 2026 to
+    # finish a term names that winner), with each seat on the 2026 ballot for
+    # a full term marked as changing on 1 January 2027 (Adam's "names now" of
+    # 2026-11-30). Most counties elect every commissioner countywide; six
+    # elect by district, which the app does not draw, so every page opens the
+    # County layer. Butte-Silver Bow's council is named on the city card and
+    # has no page here. Anaconda-Deer Lodge's record names its own body.
+    dict(tag="mt", state="Montana", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Montana boards of county commissioners",
+         app_name="districtry Montana", app_url="https://districtry.com/mt/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("mt_commissioners",),
+         index_provenance="each name the winner of that seat's most recent "
+                          "general election in the Montana Secretary of State's "
+                          "election results, dated to it"),
+    # NEVADA NAMES TODAY'S COMMISSIONERS from each county's own page (Adam's
+    # "names now" of 2026-11-30), every name proved against it; the winners of
+    # 3 November 2026 take office on 4 January 2027. Clark and Washoe elect by
+    # district, which the app does not draw, and ten counties' pages do not say,
+    # so every page opens the County layer. Carson City's board is the City
+    # card's and has no page here.
+    dict(tag="nv", state="Nevada", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Nevada boards of county commissioners",
+         app_name="districtry Nevada", app_url="https://districtry.com/nv/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("nv_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read"),
+    # UTAH NAMES TODAY'S COMMISSIONS AND COUNCILS from each county's own page
+    # (Adam's "names now" of 2026-11-30), every name proved against it. 22
+    # counties are governed by a three-member commission, Grand by a commission
+    # of seven and six by a council, so the concept is the county's
+    # government, Missouri's shape, and each page is titled for its own body.
+    # Grand and Salt Lake elect some members by district, which the app does
+    # not draw, so every page opens the County layer.
+    dict(tag="ut", state="Utah", concept="county-government",
+         index_page="county-government.html",
+         heading="%(county)s County Commission",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commission",
+         phrase="county commission or council", index_label="County governments",
+         all_label="All Utah county commissions and councils",
+         app_name="districtry Utah", app_url="https://districtry.com/ut/",
+         district_word="", member_word="Member",
+         cta_layers="county",
+         adapters=("ut_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read"),
+    # WYOMING NAMES TODAY'S COMMISSIONERS from each county's own page (Adam's
+    # "names now" of 2026-11-30), every name proved against it; Crook's and
+    # Natrona's pages were read once by hand. No county's page says whether
+    # the whole county or a district's voters elect its commissioners, so
+    # every page opens the County layer.
+    dict(tag="wy", state="Wyoming", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Wyoming boards of county commissioners",
+         app_name="districtry Wyoming", app_url="https://districtry.com/wy/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("wy_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read"),
+    # COLORADO NAMES TODAY'S COMMISSIONERS from each county's own page
+    # (Adam's "names now" of 2026-11-30), every name proved against it; 26
+    # counties' pages were read once by hand, and Cheyenne's names come from
+    # the Secretary of State's 2024 abstract because no county site was found.
+    # Denver and Broomfield have no board (the City card names their councils)
+    # and no page. Commissioners are elected countywide where the page says so
+    # and the app draws no commissioner districts, so every page opens the
+    # County layer.
+    dict(tag="co", state="Colorado", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         page_title_short="%(county)s commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Colorado boards of county commissioners",
+         app_name="districtry Colorado", app_url="https://districtry.com/co/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("co_commissioners",),
+         index_provenance="each name from the county's own website, with the "
+                          "day it was read (Cheyenne's from the state's directory)"),
+    # ALABAMA NAMES EVERY COUNTY'S COMMISSION (Adam's "County sites, checked
+    # by results" of 2026-12-01): each county's own page where one could be
+    # read, and the Secretary of State's precinct results in the 24 counties
+    # with no readable page and for every seat a 3 November 2026 race
+    # replaced. Alabama's commissioners took office on 11 November 2026, so no
+    # page says January. No commission district is drawn, so every page opens
+    # the County layer.
+    dict(tag="al", state="Alabama", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Commission",
+         page_title="%(county)s County Commission",
+         page_title_short="%(county)s commission",
+         phrase="county commission", index_label="County commissions",
+         all_label="All Alabama county commissions",
+         app_name="districtry Alabama", app_url="https://districtry.com/al/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("al_commissioners",),
+         index_provenance="each name from the county's own website, or from the "
+                          "Secretary of State's election results where no county "
+                          "page could be read or a 2026 race replaced the name, "
+                          "with the day it was read"),
+    # MARYLAND NAMES EVERY COUNTY'S COUNCIL OR BOARD OF COMMISSIONERS (Adam's
+    # "names now" of 2026-11-30, built 2026-12-08): each county's own page
+    # where one could be read, and the Maryland State Archives (its Maryland
+    # Manual, or its results of the 3 November 2026 election) where a county's
+    # page refused this project's reader or still names someone that election
+    # replaced. Eleven counties are governed by a council and twelve by
+    # commissioners, so the concept is the county's government, Utah's
+    # shape, and each page is titled for its own body. A county whose
+    # districts the County Council or Commission District layer draws opens
+    # that layer too; the others open the County layer.
+    dict(tag="md", state="Maryland", concept="county-government",
+         index_page="county-government.html",
+         heading="%(county)s County Council",
+         page_title="%(county)s County Council",
+         page_title_short="%(county)s council",
+         phrase="county council or board of commissioners", index_label="County governments",
+         all_label="All Maryland county councils and boards of commissioners",
+         app_name="districtry Maryland", app_url="https://districtry.com/md/",
+         district_word="", member_word="Member",
+         cta_layers="county",
+         adapters=("md_county_boards",),
+         index_provenance="each name from the county's own website, or from the "
+                          "Maryland State Archives where no county page could be "
+                          "read or a 2026 race replaced the name, with the day it "
+                          "was read"),
+    # CALIFORNIA'S SUPERVISORS, on Adam's "merge" of 2026-11-17. Every county
+    # elects its board by district, and the app draws supervisorial districts
+    # only in San Francisco, so every other county's page opens the County
+    # layer (its record carries `cta_layers`). San Francisco's board is the
+    # City and County's one legislature, read from the city's own open data;
+    # its record names its own body.
+    dict(tag="ca", state="California", concept="county-supervisor",
+         index_page="county-supervisor.html",
+         heading="%(county)s County Board of Supervisors",
+         page_title="%(county)s County Supervisors",
+         phrase="board of supervisors", index_label="Boards of supervisors",
+         all_label="All California boards of supervisors",
+         app_name="districtry California", app_url="https://districtry.com/ca/",
+         district_word="District", member_word="Supervisor",
+         district_layer="supervisor-district",
+         adapters=("ca_supervisors",),
+         index_provenance="each name as the California Secretary of State's "
+                          "yearly California Roster lists it, and San "
+                          "Francisco's from the city's own open data"),
+    # TEXAS'S COMMISSIONERS COURTS, on Adam's "merge" of 2026-11-17: the county
+    # judge, elected countywide, and four commissioners, one per precinct. A
+    # county gets a page once its commissioners are read from its own website;
+    # the judge comes from the state courts office's directory.
+    dict(tag="tx", state="Texas", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Commissioners Court",
+         page_title="%(county)s County Commissioners Court",
+         phrase="commissioners court", index_label="Commissioners courts",
+         all_label="All Texas commissioners courts",
+         app_name="districtry Texas", app_url="https://districtry.com/tx/",
+         district_word="Precinct", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("tx_commissioners_courts",),
+         index_provenance="each county judge as the Texas Office of Court "
+                          "Administration's judicial directory lists them, and "
+                          "each commissioner as the county's own website names "
+                          "them"),
     # NEW YORK IS THE FIRST INSTANCE WHOSE COUNTIES DO NOT ALL HAVE A BODY
     # THESE PAGES CAN BE ABOUT, which is why its `phrase` names one form
     # rather than the county tier: a county legislature is elected from
@@ -637,8 +886,100 @@ INSTANCES = [
 # while it is dark, with a NOT_COUNTY_BOARDS entry saying so, and its go-live
 # moves it into INSTANCES with the page wording beside it and drops that
 # entry; the adapter does not change. South Carolina was the first, and moved
-# at its go-live; none is held today.
-HELD_INSTANCES = []
+# at its go-live. A LIVE instance may be held too, while its names ship on the
+# app's card and its pages wait for their own change: Ohio, since 2026-11-27.
+HELD_INSTANCES = [
+    # OHIO'S COMMISSIONERS ARE ELECTED BY THE WHOLE COUNTY (Ohio Revised Code
+    # 305.01), three in each of 86 counties, so every page is the at-large
+    # shape. The names are each county's own website, written down by hand on
+    # 2026-11-27 and proved against it, the file the app's County card reads.
+    # Cuyahoga and Summit, governed by charters, get no page (the adapter says
+    # why). HELD 2026-11-27 although Ohio is live: the names reach the County
+    # card first and the pages follow as their own change, the order Texas's
+    # took on 2026-11-17 (names in #2058-#2068, pages in #2069). Moving this
+    # entry into INSTANCES needs oh/county-commissioner.html written first, and
+    # NAMES_NOBODY entries for the five counties the adapter leaves nameless
+    # (Ashland, Holmes, Lawrence, Cuyahoga, Summit; each reason is in
+    # oh/data/source/oh-county-commissioner-seats.json).
+    dict(tag="oh", state="Ohio", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of commissioners", index_label="Boards of commissioners",
+         all_label="All Ohio boards of county commissioners",
+         app_name="districtry Ohio", app_url="https://districtry.com/oh/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("oh_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # PENNSYLVANIA'S COMMISSIONERS ARE ELECTED TOGETHER BY THE WHOLE COUNTY
+    # (Pennsylvania Constitution, Article IX, section 4), three in each of 60
+    # counties, so every page is the at-large shape. The names are each
+    # county's own website, written down by hand on 2026-11-28 and proved
+    # against it, the file the app's County card reads. The seven home rule
+    # counties, governed by councils, get no page (the adapter says why). HELD
+    # 2026-11-28, the order Ohio took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs pa/county-commissioner.html
+    # written first, and NAMES_NOBODY entries for the nine counties the adapter
+    # leaves nameless (Columbia, Jefferson and the seven home rule counties;
+    # each reason is in pa/data/source/pa-county-commissioner-seats.json).
+    dict(tag="pa", state="Pennsylvania", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of commissioners", index_label="Boards of commissioners",
+         all_label="All Pennsylvania boards of county commissioners",
+         app_name="districtry Pennsylvania", app_url="https://districtry.com/pa/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("pa_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # FLORIDA'S BOARDS ARE ELECTED BY THE WHOLE COUNTY IN SOME COUNTIES AND BY
+    # DISTRICT IN OTHERS (Florida Statutes, section 124.011), and since
+    # 2026-12-06 each seat says which only where a page read says so, so a page
+    # lists the members seat by seat. The names are each county's own website
+    # (Brevard's, Broward's, Seminole's and Union's from their supervisor of
+    # elections), written down on 2026-11-28 and 2026-12-06 and proved against
+    # it, the file the app's County card reads. HELD 2026-11-28, the order Ohio
+    # and Pennsylvania took: the names reach the County card first. Moving this
+    # entry into INSTANCES needs fl/county-commissioner.html written first, a
+    # heading_for entry for the boards with another name (Volusia's County
+    # Council, Jacksonville's City Council) and NAMES_NOBODY entries for the
+    # three counties the adapter leaves nameless (Orange, Baker and Dixie; each
+    # reason is in fl/data/source/fl-county-commissioner-seats.json).
+    dict(tag="fl", state="Florida", concept="county-commissioner",
+         index_page="county-commissioner.html",
+         heading="%(county)s County Board of County Commissioners",
+         page_title="%(county)s County Commissioners",
+         phrase="board of county commissioners", index_label="Boards of county commissioners",
+         all_label="All Florida boards of county commissioners",
+         app_name="districtry Florida", app_url="https://districtry.com/fl/",
+         district_word="", member_word="Commissioner",
+         cta_layers="county",
+         adapters=("fl_commissioners",),
+         index_provenance="each name as the county's own website lists it"),
+    # ARIZONA'S SUPERVISORS ARE EACH ELECTED BY ONE DISTRICT'S VOTERS (Arizona
+    # Revised Statutes 11-213), and since 2026-12-06 each seat names its
+    # district where the county's page does, so a page lists the members seat
+    # by seat. The names are each county's own website, written down on
+    # 2026-11-28 and 2026-12-06 and proved against it, the file the app's
+    # County card reads. HELD 2026-11-28, the order Ohio,
+    # Pennsylvania and Florida took: the names reach the County card first.
+    # Moving this entry into INSTANCES needs az/board-of-supervisors.html
+    # written first and NAMES_NOBODY entries for Greenlee and La Paz (each
+    # reason is in az/data/source/az-county-supervisor-seats.json).
+    dict(tag="az", state="Arizona", concept="county-supervisor",
+         index_page="board-of-supervisors.html",
+         heading="%(county)s County Board of Supervisors",
+         page_title="%(county)s County Supervisors",
+         phrase="board of supervisors", index_label="Boards of supervisors",
+         all_label="All Arizona boards of supervisors",
+         app_name="districtry Arizona", app_url="https://districtry.com/az/",
+         district_word="", member_word="Supervisor",
+         cta_layers="county",
+         adapters=("az_supervisors",),
+         index_provenance="each name as the county's own website lists it"),
+]
 
 
 def heading_of(inst, county, rec=None):
@@ -3128,8 +3469,8 @@ def mo_county_bodies(inst):
                         "which this app has not checked against the precinct "
                         "records the county's elections use, so near the line, "
                         "check with the county clerk.")
-            if any(p.get("byStreet") for p in props):
-                # drawn from the clerk's own precinct report, so the sentence
+            if any(p.get("byStreet") or p.get("precinctsOnly") for p in props):
+                # drawn from the clerk's own precinct list, so the sentence
                 # above would be false; the Census's 2020 precinct lines are
                 # what this app cannot vouch for
                 cta_note = ("Opens the map with the county and commission district "
@@ -3138,6 +3479,22 @@ def mo_county_bodies(inst):
                             "the Census Bureau's 2020 precinct lines, which may be "
                             "older than the county's own, so near the line, check "
                             "with the county clerk.")
+            if any(p.get("source") == "ballot" for p in props):
+                # drawn from the county's own precinct layer, which records each
+                # precinct's district, so "not checked against the precinct
+                # records" would be false
+                cta_note = ("Opens the map with the county and commission district "
+                            "layers on. The district lines are the county's own "
+                            "precinct layer's record of the district each precinct "
+                            "votes in, as this app last read it, so near the line, "
+                            "check with the county clerk.")
+            if any(p.get("approximate") for p in props):
+                # the county itself says its line differs from the precincts
+                cta_note = ("Opens the map with the county and commission district "
+                            "layers on. The district line is approximate: it is drawn "
+                            "from the county's list of the precincts in each district, "
+                            "and the county wrote that its own line is slightly "
+                            "different, so near the line, check with the county clerk.")
         else:
             cta_layers = "county"
             cta_note = ("Opens the map with the county layer on, whose card lists "
@@ -4116,6 +4473,1416 @@ def wv_commissions(inst):
     return out, problems, nameless, [path], note
 
 
+OH_LEDE = ("%%(county)s County's board has three commissioners, each elected "
+           "by the voters of the whole county to a four-year term (Ohio Revised "
+           "Code 305.01). These are the members the county's own website lists, "
+           "read %(how)son %(date)s. One seat was on the ballot on 3 November "
+           "2026, and its winner takes office on 1 January 2027, so one of these "
+           "names may change then.")
+OH_DESC = "%d commissioners elected by the whole county"
+OH_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above is listed "
+                 "on the county's own website,\n"
+                 "read on the date above and not on a schedule, so a commissioner "
+                 "who took office since may not appear yet and that website is the "
+                 "current word.")
+OH_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this board; "
+               "the board has no districts, because every commissioner is elected "
+               "countywide.")
+OH_MONTHS = ("January", "February", "March", "April", "May", "June", "July",
+             "August", "September", "October", "November", "December")
+
+
+def _hand_read_boards(inst, filename, state, total, role, entry, seats=None,
+                      is_board=None):
+    """The shared reader for a state whose county boards are ONE file keyed by
+    county GEOID, each record one county's board as its own website names it
+    and proved against that page by the state's builder: Ohio, Pennsylvania,
+    Florida and Arizona. Each adapter says what differs: the file, the
+    state's county count, the members' role, `seats` where the law fixes the
+    board's size, `is_board` where some records name another kind of body, and
+    `entry(rec, how, date)`, the page's wording and its at-large claim.
+
+    A county whose record names nobody is nameless and must have a
+    NAMES_NOBODY entry; a record missing its county, its read date, the fixed
+    number of members or an http(s) source page is a problem."""
+    path = os.path.join(app_data(inst["tag"]), filename)
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != total:
+        problems.append("%s carries %d counties, not %s's %d"
+                        % (filename, len(records), state, total))
+    for geoid, rec in sorted(records.items()):
+        name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
+        m = re.match(r"^(\d{4})-(\d{2})-(\d{2})$", rec.get("read") or "")
+        if not name or not m:
+            problems.append("%s %r carries no county or no read date" % (filename, geoid))
+            continue
+        members = [{"name": n.strip(), "role": role}
+                   for n in rec.get("members") or []
+                   if isinstance(n, str) and n.strip()]
+        link = (rec.get("sourceUrl") or "").strip()
+        if not members or (is_board and not is_board(rec)):
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("%s %s County names no %s" % (inst["tag"], name, inst["phrase"]))
+            nameless.add(name)
+            continue
+        if (seats and len(members) != seats) or not link.startswith(("https://", "http://")):
+            problems.append("%s %s County lists %d members or no source page"
+                            % (inst["tag"], name, len(members)))
+            continue
+        date = "%d %s %s" % (int(m.group(3)), OH_MONTHS[int(m.group(2)) - 1],
+                             m.group(1))
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        out[name] = {"members": members, "structure": None, "verified": rec["read"],
+                     "sourceUrl": link, "sourceDocument": None, "seats": len(members),
+                     "slug": county_slug(name), "disclaimer": OH_DISCLAIMER,
+                     "index_note": "", "source_file": path}
+        out[name].update(entry(rec, how, date))
+    return out, problems, nameless, path
+
+
+def oh_commissioners(inst):
+    """Ohio: ONE file keyed by county GEOID ("39001"), each record one county's
+    government as its own website names it
+    (oh/scripts/build_oh_county_commissioners.py), the file the app's County
+    card reads.
+
+    AT LARGE, AND CLAIMED: Ohio Revised Code 305.01 elects every commissioner
+    by the whole county, so every page is one list.
+
+    CUYAHOGA AND SUMMIT GET NO PAGE. Each is governed by a charter's county
+    executive and a county council elected mostly by district, and the map
+    draws neither council's districts, so the file names only the executive
+    and Summit's at-large members; a page about a board of commissioners
+    would be about a body those counties do not have. They are nameless here,
+    as are the three counties whose record names nobody."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "oh-county-commissioners.json", "Ohio", 88, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": OH_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": OH_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
+    note = ("%d of Ohio's 88 counties, every name from the county's own website"
+            % len(out))
+    return out, problems, nameless, [path], note
+
+
+PA_LEDE = ("%%(county)s County's board has three commissioners, all elected "
+           "together by the voters of the whole county for four years "
+           "(Pennsylvania Constitution, Article IX, section 4). These are the "
+           "members the county's own website lists, read %(how)son %(date)s. "
+           "They were elected in 2023, and the next election is in November 2027.")
+PA_CTA_NOTE = OH_CTA_NOTE
+
+
+def pa_commissioners(inst):
+    """Pennsylvania: ONE file keyed by county GEOID ("42001"), each record one
+    county's government as its own website names it
+    (pa/scripts/build_pa_county_commissioners.py), the file the app's County
+    card reads.
+
+    AT LARGE, AND CLAIMED: Article IX, section 4 of the state constitution
+    elects all three commissioners by the whole county, so every page is one
+    list.
+
+    THE SEVEN HOME RULE COUNTIES GET NO PAGE. Each is governed by a council,
+    elected in five of them partly or wholly by district, which the map does
+    not draw; a page about a board of commissioners would be about a body
+    those counties do not have. They are nameless here, as are Columbia and
+    Jefferson, whose websites give only surnames."""
+    out, problems, nameless, path = _hand_read_boards(
+        inst, "pa-county-commissioners.json", "Pennsylvania", 67, "Commissioner",
+        lambda rec, how, date: {
+            "at_large": True, "claims_at_large": True,
+            "lede": PA_LEDE % {"how": how, "date": date}, "desc": OH_DESC,
+            "cta_note": PA_CTA_NOTE, "index_note": ", elected countywide"},
+        seats=3, is_board=lambda rec: rec.get("kind") == "commissioners")
+    note = ("%d of Pennsylvania's 67 counties, every name from the county's own "
+            "website" % len(out))
+    return out, problems, nameless, [path], note
+
+
+AZ_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Each supervisor is elected by the voters of one "
+           "supervisorial district (Arizona Revised Statutes 11-213).")
+AZ_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+AZ_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat's district.")
+
+
+def az_supervisors(inst):
+    """Arizona: the board of supervisors of each of the 15 counties, seat by
+    seat, in the shape nv_commissioners reads, from
+    az/scripts/build_az_county_supervisors.py (since 2026-12-06, through
+    scripts/city_councils.py). Every supervisor is elected by one district
+    (11-213), and each seat names its district where the county's page does;
+    Greenlee's page names none and La Paz names nobody."""
+    return _council_file_bodies(
+        inst, "az-county-supervisors.json", AZ_LEDE, AZ_STANDFIRST, AZ_DESC, "page",
+        "%d of Arizona's 15 counties, every name from the county's own website")
+
+
+FL_LEDE = ("These are the members of the %%(heading)s that the county's own website, "
+           "or its supervisor of elections', lists, read %(how)son %(date)s. Each seat "
+           "says who elects it where a page read says so: depending on the county, the "
+           "whole county or a district's own voters (Florida Statutes, section 124.011).")
+FL_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+FL_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat's district.")
+
+
+def fl_commissioners(inst):
+    """Florida: the governing board of each of the 67 counties, seat by seat,
+    in the shape nv_commissioners reads, from
+    fl/scripts/build_fl_county_commissioners.py (since 2026-12-06, through
+    scripts/city_councils.py), the file the app's County card reads. A board
+    is the Board of County Commissioners, Volusia's County Council or, for
+    Duval, Jacksonville's mayor and City Council. Each seat says who elects it
+    only where a page read says so; Baker and Dixie name nobody, and Orange's
+    seats name nobody until its page shows the board sworn in on 8 December
+    2026."""
+    return _council_file_bodies(
+        inst, "fl-county-commissioners.json", FL_LEDE, FL_STANDFIRST, FL_DESC, "page",
+        "%d of Florida's 67 counties, every name from the county's own website or its "
+        "supervisor of elections")
+
+
+CA_SOURCE_LABEL = "the California Secretary of State's California Roster"
+CA_LEDE = ("%%(county)s County's board of supervisors has %%(districts)d "
+           "members, each elected from one of the county's supervisorial "
+           "districts. These are the supervisors the California Secretary of "
+           "State's %(edition)d California Roster lists for the county. The "
+           "Roster is printed once a year, and this edition is dated %(date)s, "
+           "so a supervisor who took office since then is not listed yet.")
+CA_STANDFIRST = ("Every member of the %(heading)s, as the California Secretary "
+                 "of State's California Roster lists them.")
+CA_DESC = ("Who represents you on the %(head)s — %(named)d supervisors across "
+           "%(districts)d districts, from the Secretary of State's roster.")
+CA_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above is "
+                 "listed by the California Secretary of State,\n"
+                 "whose California Roster is printed once a year, so a "
+                 "supervisor who took office since may not appear yet and the "
+                 "county's own website is the current word.")
+CA_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this "
+               "board. The map does not draw supervisorial districts outside "
+               "San Francisco yet, so it cannot show which district an address "
+               "is in.")
+CA_SF_SOURCE_URL = "https://data.sfgov.org/d/hcgx-vtsb"
+CA_SF_LEDE = ("San Francisco's city and county are one government, and its "
+              "Board of Supervisors is that government's legislature: "
+              "%(districts)d supervisors, each elected from one district. These "
+              "are the names DataSF's Current Supervisor Districts dataset "
+              "gives, the same list the map's San Francisco supervisor card "
+              "reads.")
+CA_SF_STANDFIRST = ("Every member of the %(heading)s, from the City and County "
+                    "of San Francisco's own open data.")
+CA_SF_DESC = ("Who represents you on the %(head)s — %(named)d supervisors across "
+              "%(districts)d districts, from San Francisco's own open data.")
+CA_SF_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                    "It never guesses at who holds a seat: every name above is "
+                    "published by the City and County of San Francisco,\n"
+                    "and the list is re-read every week.")
+CA_SF_CTA_NOTE = ("Opens the map with the supervisor district and county layers "
+                  "on. Search your address or ZIP, or tap your location.")
+
+
+def ca_supervisors(inst):
+    """California: TWO files. ca-county-officials.json is keyed by county
+    GEOID ("06001"), each record one county's board of supervisors as the
+    Secretary of State's yearly California Roster lists it
+    (ca/scripts/build_ca_county_officials.py), the file the app's County card
+    reads; it leaves San Francisco out, because the city and county are one
+    government whose board the app names from the city's own open data, in
+    sf-supervisor-members.json (ca/scripts/build_sf_supervisor_roster.py),
+    keyed by district number.
+
+    EVERY CALIFORNIA COUNTY ELECTS ITS SUPERVISORS BY DISTRICT, and the Roster
+    gives each seat its district, so every page is the districted shape. The
+    app draws no supervisorial district outside San Francisco, so those pages
+    open the County layer, whose card lists the board, and say why; San
+    Francisco's opens the supervisor district layer the app does draw.
+
+    THE ROSTER IS PRINTED ONCE A YEAR, so the lede names its edition and date
+    and the disclaimer says a supervisor who took office since may not appear
+    yet. San Francisco's list is re-read every week."""
+    path = os.path.join(app_data(inst["tag"]), "ca-county-officials.json")
+    sf_path = os.path.join(app_data(inst["tag"]), "sf-supervisor-members.json")
+    out, problems, nameless = {}, [], set()
+    records = _read(path)
+    if len(records) != 57:
+        problems.append("ca-county-officials.json carries %d counties, not the "
+                        "57 California counties outside San Francisco"
+                        % len(records))
+    for geoid, rec in sorted(records.items()):
+        county = (rec.get("county") or "").strip()
+        name = re.sub(r"\s+County$", "", county)
+        body = (rec.get("body") or "").strip()
+        link = (rec.get("sourceUrl") or "").strip()
+        when = _mn_date(rec.get("fileDate"))
+        edition = rec.get("edition")
+        if not name or name == county or not body or not when or not edition \
+                or not link.startswith("https://") \
+                or rec.get("kind") != "supervisors":
+            problems.append("ca-county-officials.json %r carries no county, no "
+                            "body, no file date, no edition, no https source or "
+                            "a body that is not a board of supervisors" % geoid)
+            continue
+        if name == "San Francisco":
+            problems.append("ca-county-officials.json names San Francisco, whose "
+                            "board this page reads from sf-supervisor-members.json")
+            continue
+        districts, labels = [], set()
+        for seat in rec.get("seats") or []:
+            label = str(seat.get("district") or "").strip()
+            if not label.isdigit() or label in labels:
+                problems.append("ca %s County carries a seat with no district "
+                                "number, or two seats in one district" % name)
+                continue
+            labels.add(label)
+            person = (seat.get("name") or "").strip()
+            if seat.get("vacant"):
+                districts.append(district(label, vacancies=1))
+            elif person:
+                districts.append(district(label, [{"name": person}]))
+            else:
+                districts.append(district(label))
+        districts.sort(key=lambda d: district_sort_key(d["label"]))
+        if not _count_named(districts, []):
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("ca %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        entry = {"districts": districts,
+                 "sourceUrl": link, "source_label": CA_SOURCE_LABEL,
+                 "extras": [], "skipped": [], "slug": county_slug(name),
+                 "at_large": False, "source_file": path,
+                 "cta_layers": "county",
+                 "lede": CA_LEDE % {"edition": int(edition), "date": when},
+                 "standfirst": CA_STANDFIRST, "desc": CA_DESC,
+                 "disclaimer": CA_DISCLAIMER, "cta_note": CA_CTA_NOTE}
+        if body != "%s County Board of Supervisors" % name:
+            entry["heading"] = entry["page_title"] = body
+        out[name] = entry
+    sf = _read(sf_path)
+    districts = []
+    for label, rec in sorted(sf.items(), key=lambda kv: district_sort_key(kv[0])):
+        person = (rec.get("name") or "").strip() if isinstance(rec, dict) else ""
+        if not label.isdigit():
+            problems.append("sf-supervisor-members.json key %r is not a district "
+                            "number" % label)
+            continue
+        districts.append(district(label, [{"name": person}] if person else ()))
+    if not _count_named(districts, []):
+        problems.append("sf-supervisor-members.json names nobody")
+    else:
+        out["San Francisco"] = {
+            "districts": districts,
+            "sourceUrl": CA_SF_SOURCE_URL,
+            "source_label": "DataSF's Current Supervisor Districts dataset",
+            "extras": [], "skipped": [], "slug": county_slug("San Francisco"),
+            "at_large": False, "source_file": sf_path,
+            "heading": "San Francisco Board of Supervisors",
+            "page_title": "San Francisco Board of Supervisors",
+            "lede": CA_SF_LEDE, "standfirst": CA_SF_STANDFIRST,
+            "desc": CA_SF_DESC, "disclaimer": CA_SF_DISCLAIMER,
+            "cta_note": CA_SF_CTA_NOTE}
+    note = ("%d of California's 58 counties, the boards outside San Francisco "
+            "from the Secretary of State's California Roster and San "
+            "Francisco's from its own open data" % len(out))
+    return out, problems, nameless, [path, sf_path], note
+
+
+TX_JUDGE_LABEL = "the Texas Office of Court Administration's judicial directory"
+TX_LEDE = ("%(county)s County is governed by its commissioners court: the county "
+           "judge, elected by the whole county, who presides, and four "
+           "commissioners, each elected from one of the county's four "
+           "commissioner precincts.")
+TX_STANDFIRST = ("Every member of the %(heading)s: the county judge from the "
+                 "Texas courts office's directory, and the commissioners from "
+                 "the county's own website.")
+TX_DESC = ("Who sits on the %(head)s — the county judge and %(named)d "
+           "commissioners, from the state courts office and the county's "
+           "website.")
+TX_DESC_NO_JUDGE = ("Who sits on the %(head)s — %(named)d commissioners, from "
+                    "the county's own website.")
+TX_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: the county judge above "
+                 "is listed by the Texas Office of Court Administration and "
+                 "each commissioner by the county's own website,\n"
+                 "and the directory's date is printed above, so a judge who "
+                 "took office since may not appear yet.")
+TX_STANDFIRST_NO_JUDGE = ("The commissioners of the %(heading)s, from the "
+                          "county's own website. The Texas courts office's "
+                          "directory names no county judge for this county.")
+TX_DISCLAIMER_NO_JUDGE = ("districtry is an independent, unofficial civic "
+                          "reference.\n"
+                          "It never guesses at who holds a seat: each "
+                          "commissioner above is listed by the county's own "
+                          "website,\n"
+                          "and no county judge is listed because the Texas "
+                          "Office of Court Administration's directory names "
+                          "none.")
+TX_CTA_NOTE = ("Opens the map with the county layer on. Its card lists this "
+               "court. The map does not draw commissioner precincts yet, so it "
+               "cannot show which precinct an address is in.")
+
+
+def tx_commissioners_courts(inst):
+    """Texas: TWO files, both keyed by county GEOID ("48001") and both read by
+    the app's County card. tx-county-commissioners.json carries the four
+    commissioners of each county whose own website this project reads
+    (tx/scripts/build_tx_county_commissioners.py), each record dated to the
+    day its names were first read; tx-county-officials.json carries every
+    county's judge from the Texas Office of Court Administration's judicial
+    directory (tx/scripts/build_tx_county_officials.py), dated to the
+    directory's own file.
+
+    A PAGE PER COUNTY WHOSE COMMISSIONERS ARE READ, AND NO OTHER. A county
+    whose commissioners are not read would get a page naming one member of a
+    five-member court, which answers nobody who searches for that court, so
+    those counties have no page and the County card names their judge alone.
+
+    THE JUDGE IS ELECTED COUNTYWIDE AND THE COMMISSIONERS BY PRECINCT, so the
+    judge is a section of its own above the four precincts. Uvalde's entry in
+    the directory has no county court row, and its page says the directory
+    names no judge rather than leaving the section out silently. The app
+    draws no commissioner precinct, so every page opens the County layer and
+    says why."""
+    path = os.path.join(app_data(inst["tag"]), "tx-county-commissioners.json")
+    judges_path = os.path.join(app_data(inst["tag"]), "tx-county-officials.json")
+    out, problems, nameless = {}, [], set()
+    judges = _read(judges_path)
+    if len(judges) != 254:
+        problems.append("tx-county-officials.json carries %d counties, not "
+                        "Texas's 254" % len(judges))
+    for geoid, rec in sorted(_read(path).items()):
+        county = (rec.get("county") or "").strip()
+        name = re.sub(r"\s+County$", "", county)
+        link = (rec.get("sourceUrl") or "").strip()
+        read = _mn_date(rec.get("asOf"))
+        if not name or name == county or not read \
+                or not link.startswith("https://"):
+            problems.append("tx-county-commissioners.json %r carries no county, "
+                            "no read date or no https source" % geoid)
+            continue
+        jrec = judges.get(geoid) or {}
+        if (jrec.get("county") or "").strip() != county \
+                or jrec.get("kind") != "commissioners-court":
+            problems.append("tx %s County is in tx-county-commissioners.json and "
+                            "not as a commissioners court in "
+                            "tx-county-officials.json" % name)
+            continue
+        jdate = _mn_date(jrec.get("fileDate"))
+        jlink = (jrec.get("sourceUrl") or "").strip()
+        if not jdate or not jlink.startswith("https://"):
+            problems.append("tx-county-officials.json %r carries no file date or "
+                            "no https source" % geoid)
+            continue
+        judge = [(s.get("name") or "").strip() for s in jrec.get("seats") or []
+                 if s.get("seat") == "County Judge" and s.get("countywide") is True]
+        judge = [j for j in judge if j]
+        if len(judge) > 1:
+            problems.append("tx %s County's directory entry names %d county "
+                            "judges" % (name, len(judge)))
+            continue
+        districts, labels = [], set()
+        for seat in rec.get("seats") or []:
+            label = str(seat.get("number") or "").strip()
+            if label not in ("1", "2", "3", "4") or label in labels:
+                problems.append("tx %s County carries a seat that is not one of "
+                                "precincts 1 to 4, or two seats in one" % name)
+                continue
+            labels.add(label)
+            person = (seat.get("name") or "").strip()
+            if seat.get("vacant"):
+                districts.append(district(label, vacancies=1))
+            elif person:
+                districts.append(district(label, [{"name": person}]))
+            else:
+                districts.append(district(label))
+        districts.sort(key=lambda d: district_sort_key(d["label"]))
+        if len(districts) != 4:
+            problems.append("tx %s County lists %d commissioner precincts, not "
+                            "four" % (name, len(districts)))
+            continue
+        if not _count_named(districts, []):
+            if _nobody_key(inst, name) not in NAMES_NOBODY:
+                problems.append("tx %s County names no commissioner" % name)
+            nameless.add(name)
+            continue
+        extras = ([("county-judge", "County Judge", [{"name": judge[0]}])]
+                  if judge else [])
+        source = ('The county judge: <a href="%s" rel="noopener" '
+                  'target="_blank">%s</a>, in its file dated %s. '
+                  % (esc(jlink), esc(TX_JUDGE_LABEL), esc(jdate))
+                  if judge else "")
+        # readOnce: read by hand once, because the weekly check does not read
+        # that site (tx-county-commissioners-read-once.json)
+        source += ('The commissioners: <a href="%s" rel="noopener" '
+                   'target="_blank">%s County\'s own website</a>, %s.'
+                   % (esc(link), esc(name),
+                      "read once on %s, because this project's weekly check does "
+                      "not read that site, and not re-read every week" % esc(read)
+                      if rec.get("readOnce") is True else
+                      "first read on %s and re-read every week" % esc(read)))
+        entry = {"districts": districts, "extras": extras, "skipped": [],
+                 "slug": county_slug(name), "at_large": False,
+                 "source_file": path, "source_html": source,
+                 "cta_layers": "county",
+                 "lede": TX_LEDE,
+                 "standfirst": TX_STANDFIRST if judge else TX_STANDFIRST_NO_JUDGE,
+                 "desc": TX_DESC if judge else TX_DESC_NO_JUDGE,
+                 "disclaimer": TX_DISCLAIMER if judge else TX_DISCLAIMER_NO_JUDGE,
+                 "cta_note": TX_CTA_NOTE}
+        if not judge:
+            entry["closing"] = ["The Texas Office of Court Administration's "
+                                "judicial directory, dated %s, names no county "
+                                "judge for %s County." % (jdate, name)]
+        body = (jrec.get("body") or "").strip()
+        if body != "%s County Commissioners Court" % name:
+            problems.append("tx-county-officials.json calls %s County's body %r"
+                            % (name, body))
+            continue
+        out[name] = entry
+    note = ("%d of Texas's 254 counties, the county judge from the Office of "
+            "Court Administration's judicial directory and the commissioners "
+            "from the county's own website" % len(out))
+    return out, problems, nameless, [path, judges_path], note
+
+
+def _appointee_note(seat):
+    """The date line for a seat a government source names as held by an
+    appointee (Maine's APPOINTED table; scripts/county_appointees.py for New
+    Mexico, Idaho and Montana): the seat carries `source`, `sourceUrl` and
+    perhaps `appointed` in place of an election."""
+    when = _mn_date(seat.get("appointed")) if seat.get("appointed") else ""
+    return ("Appointed %s, after the elected member left (%s)."
+            % ("on " + when if when else "to the seat", seat["source"]))
+
+
+def _appointee_sources(appointed):
+    """One sentence per appointed seat for the page's source line."""
+    return "".join(' %s\'s appointee is named by <a href="%s" rel="noopener" '
+                   'target="_blank">%s</a>.'
+                   % (esc(seat["seat"]), esc(seat["sourceUrl"]), esc(seat["source"]))
+                   for seat in appointed)
+
+
+NM_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the New Mexico Secretary of State's election records, each dated to "
+           "that election, except a seat marked appointed, held by the person the "
+           "Governor appointed after the elected member left. Election winners are "
+           "not a list the county keeps up to date: a member who has left since, "
+           "and anyone appointed in their place, may not be shown.")
+NM_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
+                 "general election, from the New Mexico Secretary of State's "
+                 "election records, or, for an appointed member, the Governor's "
+                 "notice of appointment.")
+NM_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from New Mexico's election records.")
+NM_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in the New Mexico Secretary of State's records or was "
+                 "named by the Governor's notice as appointed,\nand this page "
+                 "dates each name rather than claiming the seat is still held.")
+NM_RECORDS_URL = "https://electionstats.sos.nm.gov/"
+_NM_NUM = ("no", "one", "two", "three", "four", "five", "six", "seven")
+
+
+def _nm_ballot(ballot):
+    """{"District 1": 1, "At large": 2} as the card's nmBallotWords writes it."""
+    parts = []
+    for label in sorted(ballot or {}):
+        n = int(ballot[label])
+        if label.startswith("District"):
+            parts.append(label)
+        elif label == "At large":
+            parts.append("one seat elected at large" if n == 1 else
+                         "%s seats elected at large" % _NM_NUM[n])
+        else:
+            parts.append(label.replace("At-large", "at-large"))
+    if len(parts) < 2:
+        return "".join(parts)
+    return ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def nm_commissioners(inst):
+    """New Mexico: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, party?,
+    election, changes?, note?}, whether the app draws its districts (`drawn`)
+    and the seats on the 3 November 2026 ballot (`ballot2026`)
+    (nm/scripts/build_nm_county_commissioners.py).
+
+    Seats are grouped by label, because Los Alamos and Union elect several in
+    one "At large" contest. A seat whose term ends on 31 December 2026 says
+    so beside its election date, and the page closes with the seats on the
+    2026 ballot, whose winners take office on 1 January 2027."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "nm-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("nm-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        council = rec.get("body") == "County Council"
+        groups = {}
+        for seat in seats:
+            groups.setdefault(seat.get("seat") or "Board seat", []).append(seat)
+        districts, appointed = [], []
+        for label, group in groups.items():
+            members = []
+            for seat in group:
+                when = _mn_date(seat.get("election"))
+                if not (seat.get("name") or "").strip() or not (when or seat.get("source")):
+                    problems.append("nm %s County %r names %r with no election "
+                                    "date" % (name, label, seat.get("name")))
+                    continue
+                if seat.get("source"):
+                    note = _appointee_note(seat)
+                    appointed.append(seat)
+                else:
+                    note = "Elected %s." % when
+                if seat.get("changes"):
+                    note += " Term ends December 31, 2026."
+                if seat.get("note"):
+                    note += " " + seat["note"]
+                member = {"name": seat["name"].strip(), "elected": note}
+                if seat.get("party"):
+                    member["party"] = seat["party"]
+                members.append(member)
+            districts.append(district(label, members))
+        if not _count_named(districts, []):
+            problems.append("nm %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        who = "councilors" if council else "commissioners"
+        closing = [rec["note"]] if rec.get("note") else []
+        ballot = _nm_ballot(rec.get("ballot2026"))
+        if ballot:
+            one = sum(int(n) for n in (rec.get("ballot2026") or {}).values()) == 1
+            closing.append("The %s elected on November 3, 2026, for %s, %s office "
+                           "on January 1, 2027, in place of each seat above whose "
+                           "term ends December 31, 2026. %s not named here until "
+                           "then." % (who[:-1] if one else who, ballot,
+                                      "takes" if one else "take",
+                                      "The winner is" if one else "They are"))
+        if rec.get("drawn"):
+            cta_layers = None
+            cta_note = ("Opens the map with the county and County Commission "
+                        "District layers on. Each district is drawn from the "
+                        "Secretary of State's map of county commission "
+                        "districts; near a line, the county clerk can say which "
+                        "district an address votes in.")
+        else:
+            cta_layers = "county"
+            cta_note = ("Opens the map with the county layer on, whose card "
+                        "lists this %s from the same records. %s"
+                        % ("council" if council else "board",
+                           "Every member is elected by the whole county."
+                           if not any(d["label"].startswith("District") for d in districts)
+                           and not any(l.startswith("District") for l in (rec.get("ballot2026") or {}))
+                           else "The Secretary of State's map does not draw this "
+                                "county's commission districts."))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "New Mexico Secretary of State's Election Statistics Data "
+                       "Hub</a>, read on %s, with each member's own election "
+                       "dated beside their name." % (esc(NM_RECORDS_URL), esc(asof)))
+        source_html += _appointee_sources(appointed)
+        # Doña Ana's page is dona-ana.html: no other path in the repo is
+        # outside ASCII, and a URL with an n-tilde is percent-encoded anyway
+        ascii_name = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+        entry = {"districts": districts, "extras": [], "skipped": [],
+                 "slug": county_slug(ascii_name), "at_large": False,
+                 "source_file": path,
+                 "lede": esc(NM_LEDE), "standfirst": NM_STANDFIRST,
+                 "desc": NM_DESC, "disclaimer": NM_DISCLAIMER,
+                 "cta_note": cta_note, "source_html": source_html,
+                 "closing": closing}
+        if council:
+            entry["heading"] = "%s County Council" % name
+            entry["page_title"] = "%s County Council" % name
+            entry["member_word"] = "Councilor"
+        if cta_layers:
+            entry["cta_layers"] = cta_layers
+        out[name] = entry
+    note = ("%d of New Mexico's 33 counties, every seat named from the Secretary "
+            "of State's election records or the Governor's notice of an appointee, "
+            "%d with commission districts drawn"
+            % (len(out), sum(1 for r in out.values() if not r.get("cta_layers"))))
+    return out, problems, nameless, [path], note
+
+
+ID_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the Idaho Secretary of State's election records (Ada County's 2024 "
+           "races from the county's own official results), each dated to that "
+           "election, except a seat marked appointed, held by someone who took it "
+           "after the elected member left. Election winners are not a list the "
+           "county keeps up to date: a commissioner who has left since, and anyone "
+           "appointed in their place, may not be shown.")
+ID_STANDFIRST = ("Who won each seat on the %(heading)s at its most recent "
+                 "general election, from the Idaho Secretary of State's "
+                 "election records, or, for an appointed member, the Governor's "
+                 "notice or the county's own website.")
+ID_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Idaho's election records.")
+ID_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Idaho's official results or was named by a "
+                 "government source as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
+ID_RECORDS_URL = "https://canvass.sos.idaho.gov/"
+
+
+def id_commissioners(inst):
+    """Idaho: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, party?,
+    election, changes?} for Districts 1 to 3, and the seats on the
+    3 November 2026 ballot (`ballot2026`)
+    (id/scripts/build_id_county_commissioners.py).
+
+    A seat whose term ends in January 2027 says so beside its election date,
+    and the page closes with the seats on the 2026 ballot."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "id-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("id-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts, appointed = [], []
+        for seat in seats:
+            when = _mn_date(seat.get("election"))
+            if not (seat.get("name") or "").strip() or not (when or seat.get("source")):
+                problems.append("id %s County %r names %r with no election date"
+                                % (name, seat.get("seat"), seat.get("name")))
+                continue
+            if seat.get("source"):
+                note = _appointee_note(seat)
+                appointed.append(seat)
+            else:
+                note = "Elected %s." % when
+            if seat.get("changes"):
+                note += " Term ends January 2027."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            districts.append(district(seat.get("seat") or "Board seat", [member]))
+        if not _count_named(districts, []):
+            problems.append("id %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        changing = sorted(rec.get("ballot2026") or {})
+        closing = ["Each seat is numbered by a commissioner district, but every "
+                   "commissioner is elected by the whole county."]
+        if changing:
+            one = len(changing) == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for %s, "
+                           "%s office in January 2027, in place of each seat above "
+                           "whose term ends then. %s not named here until then."
+                           % ("" if one else "s",
+                              changing[0] if one else
+                              ", ".join(changing[:-1]) + " and " + changing[-1],
+                              "takes" if one else "take",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Idaho Secretary of State's Elections Database</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(ID_RECORDS_URL), esc(asof)))
+        if name == "Ada":
+            source_html += (" Ada County's 2024 races, which that database does "
+                            "not carry, are from the county's own official results.")
+        source_html += _appointee_sources(appointed)
+        out[name] = {"districts": districts, "extras": [], "skipped": [],
+                     "slug": county_slug(name), "at_large": False,
+                     "source_file": path,
+                     "lede": esc(ID_LEDE), "standfirst": ID_STANDFIRST,
+                     "desc": ID_DESC, "disclaimer": ID_DISCLAIMER,
+                     "cta_note": ("Opens the map with the county layer on, whose "
+                                  "card lists this board from the same records."),
+                     "source_html": source_html, "closing": closing}
+    note = ("%d of Idaho's 44 counties, every seat named from the state's "
+            "election records or a government source naming its appointee" % len(out))
+    return out, problems, nameless, [path], note
+
+
+ME_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2022 or November 2024, in "
+           "the Maine Secretary of State's results, each dated to that election, "
+           "except a seat marked appointed, held by the person appointed after "
+           "the elected member left. Election winners are not a list the county "
+           "keeps up to date: a commissioner who has left since, and anyone "
+           "appointed in their place, may not be shown.")
+ME_STANDFIRST = ("Who holds each seat on the %(heading)s, from the Maine "
+                 "Secretary of State's election results and, for an appointed "
+                 "member, the Governor's notice or the county's own website.")
+ME_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Maine's election results.")
+ME_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Maine's official results or was named by a "
+                 "government source as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
+ME_RECORDS_URL = ("https://www.maine.gov/sos/elections-voting/election-results-data/"
+                  "election-results-2024")
+
+
+def me_towns(seat):
+    """'Durham, Greene and part of Lewiston', as the app's card prints it."""
+    parts = list(seat.get("towns") or []) + ["part of %s" % t for t in seat.get("partOf") or []]
+    if not parts:
+        return "no town tabulated"
+    return parts[0] if len(parts) == 1 else ", ".join(parts[:-1]) + " and " + parts[-1]
+
+
+def me_commissioners(inst):
+    """Maine: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, a `seats` list of {seat, name, towns, partOf,
+    party?, election | appointed + source, writeIn?, changes?} and the seats
+    on the 3 November 2026 ballot (`ballot2026`)
+    (me/scripts/build_me_county_commissioners.py).
+
+    A seat whose term ends on December 31, 2026 says so beside its date, and
+    the page closes with each district's towns and the seats on the 2026
+    ballot."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "me-county-commissioners.json")
+    doc = _read(path)
+    asof = _mn_date((doc.get("_source") or {}).get("read"))
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        name = (rec.get("county") or "").strip()
+        if name.endswith(" County"):
+            name = name[:-len(" County")]
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("me-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts, appointed = [], []
+        for seat in seats:
+            if seat.get("source"):
+                note = _appointee_note(seat)
+                appointed.append(seat)
+            else:
+                when = _mn_date(seat.get("election"))
+                if not when:
+                    problems.append("me %s County %r names %r with no election date"
+                                    % (name, seat.get("seat"), seat.get("name")))
+                    continue
+                note = ("Elected as a declared write-in %s." if seat.get("writeIn")
+                        else "Elected %s.") % when
+            if not (seat.get("name") or "").strip():
+                problems.append("me %s County %r names nobody" % (name, seat.get("seat")))
+                continue
+            if seat.get("changes"):
+                note += " Term ends December 31, 2026."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            districts.append(district(seat.get("seat") or "Board seat", [member]))
+        if not _count_named(districts, []):
+            problems.append("me %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        changing = list(rec.get("ballot2026") or [])
+        closing = ["Each commissioner is elected by the voters of one district, "
+                   "which the map's County Commissioner District layer draws. "
+                   "The towns the Secretary of State counted in each district's "
+                   "latest election are below; where a town is split between "
+                   "districts, the county can say which one an address is in."]
+        closing += ["%s: %s." % (seat.get("seat"), me_towns(seat)) for seat in seats]
+        if changing:
+            one = len(changing) == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for %s, "
+                           "%s office on January 1, 2027, in place of each seat above "
+                           "whose term ends December 31, 2026. %s not named here "
+                           "until then."
+                           % ("" if one else "s",
+                              changing[0] if one else
+                              ", ".join(changing[:-1]) + " and " + changing[-1],
+                              "takes" if one else "take",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Maine Secretary of State's election results</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(ME_RECORDS_URL), esc(asof)))
+        source_html += _appointee_sources(appointed)
+        out[name] = {"districts": districts, "extras": [], "skipped": [],
+                     "slug": county_slug(name), "at_large": False,
+                     "source_file": path,
+                     "lede": esc(ME_LEDE), "standfirst": ME_STANDFIRST,
+                     "desc": ME_DESC, "disclaimer": ME_DISCLAIMER,
+                     "cta_note": ("Opens the map with the county and county "
+                                  "commissioner district layers on. The district's "
+                                  "card names its commissioner from the same records."),
+                     "source_html": source_html, "closing": closing}
+    note = ("%d of Maine's 16 counties, every seat named from the state's "
+            "election results or a government source naming its appointee" % len(out))
+    return out, problems, nameless, [path], note
+
+
+MT_LEDE = ("These are the people who won each seat on the %(heading)s at its "
+           "most recent general election, in November 2020, 2022 or 2024, in the "
+           "Montana Secretary of State's election results, each dated to that "
+           "election; a seat filled on November 3, 2026, to finish a term names "
+           "the winner of that race, and a seat marked appointed is held by someone "
+           "who took it after the elected member left. Election winners are not a "
+           "list the county keeps up to date: a commissioner who has left since, "
+           "and anyone appointed in their place, may not be shown.")
+MT_STANDFIRST = ("Who won each seat on the %(heading)s, from the Montana "
+                 "Secretary of State's election results, or, for an appointed "
+                 "member, the county's own website.")
+MT_DESC = ("Who won each seat on the %(heading)s at its most recent general "
+           "election, from Montana's election results.")
+MT_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above won an "
+                 "election in Montana's official results or was named by the "
+                 "county's own website as appointed,\nand this page dates each "
+                 "name rather than claiming the seat is still held.")
+MT_RECORDS_URL = "https://electionresults.mt.gov/ResultsList.aspx"
+MT_NUMBER = {3: "three", 5: "five"}
+
+
+def mt_commissioners(inst):
+    """Montana: ONE file keyed by county GEOID, each record carrying the
+    county's name, its `body`, `elected` (countywide | byDistrict),
+    `elected2026`, `districts`, `ballot2026` (full-term seats on the 2026
+    ballot, or null where the state's 2026 results carry none of the county's
+    own races) and a `seats` list of {seat, name, election, party?, finish? |
+    finished?, changes?} (mt/scripts/build_mt_county_commissioners.py).
+
+    A seat whose term ends on December 31, 2026 says so beside its date; the
+    page closes with who votes for each seat and what changes in January."""
+    data_dir = app_data(inst["tag"])
+    path = os.path.join(data_dir, "mt-county-commissioners.json")
+    doc = _read(path)
+    meta = doc.get("_source") or {}
+    asof = _mn_date(meta.get("read"))
+    spelling = meta.get("spelling") or {}
+    workbook = meta.get("workbook") or {}
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        if geoid.startswith("_"):
+            continue
+        full = (rec.get("county") or "").strip()
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        seats = rec.get("seats") or []
+        if not name or not seats:
+            problems.append("mt-county-commissioners.json %r carries no county "
+                            "or no seats" % geoid)
+            continue
+        districts, appointed = [], []
+        for seat in seats:
+            when = _mn_date(seat.get("election"))
+            if not (when or seat.get("source")) or not (seat.get("name") or "").strip():
+                problems.append("mt %s County %r names %r with no election date"
+                                % (name, seat.get("seat"), seat.get("name")))
+                continue
+            if seat.get("source"):
+                note = _appointee_note(seat)
+                appointed.append(seat)
+            else:
+                note = "Elected %s%s." % (when, ", to finish a term"
+                                          if seat.get("finish") or seat.get("finished") else "")
+            if seat.get("changes"):
+                note += " Term ends December 31, 2026."
+            member = {"name": seat["name"].strip(), "elected": note}
+            if seat.get("party"):
+                member["party"] = seat["party"]
+            label = seat.get("seat") or "Board seat"
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
+            if same:
+                # results that name no lasting district give every seat one
+                # label; one section holds them, so no anchor or @id repeats
+                same[0]["members"].append(member)
+                same[0]["label"] = _seats_label(label)
+            else:
+                districts.append(district(label, [member]))
+        if not _count_named(districts, []):
+            problems.append("mt %s County names nobody" % name)
+            nameless.add(name)
+            continue
+        size = MT_NUMBER.get(len(seats), str(len(seats)))
+        if rec.get("elected") == "byDistrict":
+            closing = ["Each commissioner is elected by the voters of one district, "
+                       "which the map's County Commissioner District layer draws."]
+        elif rec.get("districts"):
+            closing = ["A commissioner must live in the district the seat is named "
+                       "for, but every commissioner is elected by the whole county, "
+                       "so all %s represent every address in it." % size]
+        else:
+            closing = ["Every commissioner is elected by the whole county, so all "
+                       "%s represent every address in it." % size]
+        if rec.get("elected2026") == "byDistrict":
+            closing.append("The race on the November 3, 2026, ballot was on the "
+                           "ballots of only part of the county, so the seat it fills "
+                           "answers to one district from January 2027.")
+        changing = rec.get("ballot2026")
+        if changing is None:
+            closing.append("The Secretary of State's results for the November 3, "
+                           "2026, election do not include this county's own races, "
+                           "so this page cannot say which seats change hands on "
+                           "January 1, 2027.")
+        elif changing:
+            one = changing == 1
+            closing.append("The commissioner%s elected on November 3, 2026, for a "
+                           "full term %s office on January 1, 2027, in place of %s "
+                           "above whose term ends December 31, 2026. %s not named "
+                           "here until then."
+                           % ("" if one else "s", "takes" if one else "take",
+                              "the seat" if one else "each seat",
+                              "The winner is" if one else "They are"))
+        source_html = ('Source: <a href="%s" rel="noopener" target="_blank">the '
+                       "Montana Secretary of State's election results</a>, read on "
+                       "%s, with each member's own election dated beside their "
+                       "name." % (esc(MT_RECORDS_URL), esc(asof)))
+        if full in workbook:
+            book = workbook[full]
+            source_html += (' The %s, races are read from <a href="%s" rel="noopener" '
+                            'target="_blank">the precinct-by-precinct results</a> '
+                            "the Secretary of State publishes for that election, "
+                            "because the results site's page for this county did "
+                            "not load." % (esc(_mn_date(book.get("election")) or ""),
+                                           esc(book.get("url") or "")))
+        spelled = [s["name"] for s in seats if s.get("name") in spelling]
+        if spelled:
+            url = spelling[spelled[0]].get("url") or ""
+            source_html += (' The spelling of %s is the county\'s own, from <a href="%s" '
+                            'rel="noopener" target="_blank">its commissioners\' page</a>.'
+                            % (esc(" and ".join([", ".join(spelled[:-1]), spelled[-1]])
+                                   if len(spelled) > 1 else spelled[0]), esc(url)))
+        source_html += _appointee_sources(appointed)
+        entry = {"districts": districts, "extras": [], "skipped": [],
+                 "slug": county_slug(name), "at_large": False,
+                 "source_file": path,
+                 "lede": esc(MT_LEDE), "standfirst": MT_STANDFIRST,
+                 "desc": MT_DESC, "disclaimer": MT_DISCLAIMER,
+                 "cta_note": ("Opens the map with the county layer on, whose "
+                              "card lists this board from the same records."),
+                 "source_html": source_html, "closing": closing}
+        if rec.get("elected") == "byDistrict":
+            # the six counties the County Commissioner District layer draws
+            # (mt/scripts/build_mt_commission_districts.py DRAWN)
+            entry["cta_layers"] = "county-commissioner,county"
+            entry["cta_note"] = ("Opens the map with the county and county commissioner "
+                                 "district layers on. The district's card names its "
+                                 "commissioner from the same records.")
+        if rec.get("body") == "County Commissioners":
+            # Anaconda-Deer Lodge, a consolidated city and county, by its own name
+            entry["heading"] = "Anaconda-%s County Commissioners" % name
+            # 60 characters is a search result's title; this one drops "County"
+            entry["page_title"] = "Anaconda-%s Commissioners" % name
+        out[name] = entry
+    note = ("%d of Montana's 56 counties, every seat named from the state's "
+            "election results or the county's own website naming its appointee "
+            "(Butte-Silver Bow's council is on the city card)" % len(out))
+    return out, problems, nameless, [path], note
+
+
+NV_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Commissioners elected on November 3, 2026, "
+           "take office on January 4, 2027, so some of these names change then.")
+NV_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+NV_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat and who elects it.")
+NV_DISCLAIMER = ("districtry is an independent, unofficial civic reference.\n"
+                 "It never guesses at who holds a seat: every name above is on the "
+                 "county's own website,\nand this page says when that page was read.")
+
+
+def nv_commissioners(inst):
+    return _council_file_bodies(
+        inst, "nv-county-commissioners.json", NV_LEDE, NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Nevada's 17 counties, every name from the county's own website "
+        "(Carson City's board is on the City card)")
+
+
+UT_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Members elected on November 3, 2026, take "
+           "office in January 2027, so some of these names change then.")
+UT_STANDFIRST = "Who sits on the %(heading)s, from the county's own website."
+UT_DESC = ("Who sits on the %(heading)s, from the county's own website, with each "
+           "seat and who elects it.")
+
+
+def ut_commissioners(inst):
+    """Utah: the commission or council of each of the 29 counties, in the
+    shape nv_commissioners reads, from ut/scripts/build_ut_county_commissioners.py.
+    A council's page is titled "<county> County Council", a commission's
+    "<county> County Commissioners"."""
+    return _council_file_bodies(
+        inst, "ut-county-commissioners.json", UT_LEDE, UT_STANDFIRST, UT_DESC, "page",
+        "%d of Utah's 29 counties, every name from the county's own website",
+        titles=True)
+
+
+WY_LEDE = ("These are the members of the %%(heading)s that the county's own website "
+           "lists, read %(how)son %(date)s. Commissioners elected on November 3, 2026, "
+           "take office in January 2027, so some of these names change then.")
+
+
+def wy_commissioners(inst):
+    """Wyoming: the board of county commissioners of each of the 23 counties, in
+    the shape nv_commissioners reads, from wy/scripts/build_wy_county_commissioners.py."""
+    return _council_file_bodies(
+        inst, "wy-county-commissioners.json", WY_LEDE, NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Wyoming's 23 counties, every name from the county's own website")
+
+
+CO_STATE_DIRECTORY = {
+    # county name -> where its names come from, for a county with no website
+    # of its own found (co/scripts/build_co_county_commissioners.py says why)
+    "Cheyenne": "the Colorado Secretary of State's 2024 Biennial Abstract, published "
+                "in June 2025",
+}
+
+
+def co_commissioners(inst):
+    """Colorado: the board of county commissioners of each of the 62 counties
+    outside Denver and Broomfield, in the shape nv_commissioners reads, from
+    co/scripts/build_co_county_commissioners.py. A county in CO_STATE_DIRECTORY
+    says that source instead of the county's own website."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "co-county-commissioners.json", WY_LEDE, NV_STANDFIRST, NV_DESC,
+        "commissioners page",
+        "%d of Colorado's 62 counties outside Denver and Broomfield, every name from "
+        "the county's own website but Cheyenne's")
+    for name, source in CO_STATE_DIRECTORY.items():
+        rec = out.get(name)
+        if rec is None:
+            problems.append("co: %s County has no page, so CO_STATE_DIRECTORY no longer "
+                            "describes the file" % name)
+            continue
+        if "the county's own" not in rec["source_html"]:
+            problems.append("co: %s County's source line no longer reads as the county's "
+                            "own page" % name)
+        rec["source_html"] = rec["source_html"].replace("the county's own commissioners page",
+                                                        esc(source))
+        rec["lede"] = rec["lede"].replace(esc("that the county's own website lists"),
+                                          esc("that %s lists" % source))
+        rec["standfirst"] = rec["standfirst"].replace("the county's own website", source)
+        # the search result's description has 155 characters, so it names the
+        # directory without its date
+        rec["desc"] = rec["desc"].replace("the county's own website",
+                                          "the Colorado Secretary of State's directory")
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is in "
+                             "the Colorado Secretary of State's 2024 abstract,\nand this page "
+                             "says when that abstract was read.")
+    return out, problems, nameless, paths, note
+
+
+AL_RESULTS = {
+    # a results excerpt's address (al/scripts/build_al_county_commissioners.py
+    # RESULTS) -> the general election it is
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2022-11/2022%20General%20Precinct%20Level%20Results.zip": "November 8, 2022",
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip": "November 5, 2024",
+    "https://www.sos.alabama.gov/sites/default/files/election-data/2026-11/2026GeneralElectionPrecinctResults.zip": "November 3, 2026",
+}
+AL_SITE = "the county's own website"
+AL_STATE = "the Alabama Secretary of State's election results"
+
+
+def al_commissioners(inst):
+    """Alabama: the county commission of each of the 67 counties, in the shape
+    nv_commissioners reads, from al/scripts/build_al_county_commissioners.py.
+    A seat cites the county's own page or the Secretary of State's precinct
+    results of the general election that seat was last on (AL_RESULTS), so
+    each page says which, seat by seat. Commissioners elected on 3 November
+    2026 took office on 11 November, so no page says January."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "al-county-commissioners.json",
+        "These are the members of the %%(heading)s that the county's own website lists, "
+        "read %(how)son %(date)s.", NV_STANDFIRST, NV_DESC, "commissioners page",
+        "%d of Alabama's 67 counties, each name from the county's own website or the "
+        "Secretary of State's election results")
+    doc = _read(os.path.join(app_data(inst["tag"]), "al-county-commissioners.json"))
+    for rec_in in doc.values():
+        full = rec_in.get("name") or ""
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        rec = out.get(name)
+        if rec is None:
+            continue
+        groups = []
+        for seat in rec_in.get("seats") or []:
+            url = seat.get("sourceUrl")
+            hit = [g for g in groups if g[0] == url]
+            if hit:
+                hit[0][1].append(seat.get("seat") or "")
+            else:
+                groups.append((url, [seat.get("seat") or ""]))
+        pages = [u for u, _ in groups if u not in AL_RESULTS]
+        bad = [u for u, _ in groups if not u or not u.startswith("https://")]
+        if bad:
+            problems.append("al: %s County cites a seat source that is not an https address"
+                            % name)
+            continue
+        date = _mn_date(rec_in.get("read"))
+        by_hand = (" once by hand in a browser, because the site is closed to this "
+                   "project's automated reader," if rec_in.get("readByHand") else "")
+
+        def link(url):
+            if url in AL_RESULTS:
+                text = "the Secretary of State's results of the %s, general election" % (
+                    AL_RESULTS[url])
+            elif len(pages) == 1:
+                text = "the county's own commissioners page"
+            else:
+                text = "the county's own page"
+            return '<a href="%s" rel="noopener" target="_blank">%s</a>' % (esc(url), esc(text))
+
+        if len(groups) == 1:
+            rec["source_html"] = "Source: %s, read%s on %s." % (link(groups[0][0]), by_hand,
+                                                                esc(date))
+        else:
+            rec["source_html"] = "Sources: %s. Read%s on %s." % (
+                "; ".join("%s for %s" % (link(u), esc(_al_list(labels))) for u, labels in groups),
+                by_hand, esc(date))
+        where = (AL_SITE if not any(u in AL_RESULTS for u, _ in groups)
+                 else AL_STATE if not pages else AL_SITE + " and " + AL_STATE)
+        rec["lede"] = esc("These are the members of the %%(heading)s, as %s list%s them, "
+                          "read on %s. Commissioners elected on November 3, 2026, took "
+                          "office on November 11, 2026."
+                          % (where, "s" if where == AL_SITE else "", date))
+        rec["standfirst"] = "Who sits on the %%(heading)s, from %s." % where
+        # a search result shows about 155 characters, so the mixed sentence
+        # names the state's results more briefly here
+        rec["desc"] = ("Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % where.replace(AL_STATE, "the state's election results")
+                       if pages and where != AL_SITE else
+                       "Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % where)
+        located = {AL_SITE: "on " + AL_SITE, AL_STATE: "in " + AL_STATE}.get(
+            where, "on %s or in %s" % (AL_SITE, AL_STATE))
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is %s,"
+                             "\nand this page says when %s read." % (
+                                 located, "each was" if " or " in located else "it was"))
+        if not pages:
+            # where the names come from, and that an appointee would not show
+            rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
+    return out, problems, nameless, paths, note
+
+
+MD_SITE = "the county's own website"
+MD_STATE = "the Maryland State Archives"
+
+
+def _md_source(url):
+    """What a Maryland seat's page is: the State Archives' results of the
+    3 November 2026 election, its Maryland Manual, or the county's own page."""
+    if url.startswith(("https://msa.maryland.gov/", "https://www.msa.maryland.gov/")):
+        return "results" if "/elect/general/" in url else "manual"
+    return "page"
+
+
+def md_county_boards(inst):
+    """Maryland: the council or board of commissioners of each of the 23
+    counties, in the shape nv_commissioners reads, from
+    md/scripts/build_md_county_commissioners.py. A seat cites the county's own
+    page, the State Archives' Maryland Manual or its 2026 results, so each page
+    says which, seat by seat, and carries the county's own note, which credits
+    the Archives as they ask and says when a board changes."""
+    out, problems, nameless, paths, note = _council_file_bodies(
+        inst, "md-county-commissioners.json",
+        "These are the members of the %%(heading)s that the county's own website lists, "
+        "read %(how)son %(date)s.", NV_STANDFIRST, NV_DESC, "page",
+        "%d of Maryland's 23 counties, each name from the county's own website or the "
+        "Maryland State Archives", titles=True)
+    doc = _read(os.path.join(app_data(inst["tag"]), "md-county-commissioners.json"))
+    for rec_in in doc.values():
+        full = rec_in.get("name") or ""
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        rec = out.get(name)
+        if rec is None:
+            continue
+        groups = []
+        for seat in rec_in.get("seats") or []:
+            url = seat.get("sourceUrl") or ""
+            hit = [g for g in groups if g[0] == url]
+            if hit:
+                hit[0][1].append(seat.get("seat") or "")
+            else:
+                groups.append((url, [seat.get("seat") or ""]))
+        if any(not u.startswith("https://") for u, _ in groups):
+            problems.append("md: %s County cites a seat source that is not an https address"
+                            % name)
+            continue
+        date = _mn_date(rec_in.get("read"))
+        texts = {"page": "the county's own page",
+                 "manual": "the Maryland State Archives' Maryland Manual",
+                 "results": ("the Maryland State Archives' results of the November 3, 2026, "
+                             "general election")}
+
+        def link(url):
+            return '<a href="%s" rel="noopener" target="_blank">%s</a>' % (
+                esc(url), esc(texts[_md_source(url)]))
+
+        if len(groups) == 1:
+            rec["source_html"] = "Source: %s, read on %s." % (link(groups[0][0]), esc(date))
+        else:
+            rec["source_html"] = "Sources: %s. Read on %s." % (
+                "; ".join("%s for %s" % (link(u), esc(_al_list(labels))) for u, labels in groups),
+                esc(date))
+        kinds = {_md_source(u) for u, _ in groups}
+        where = (MD_SITE if kinds == {"page"} else MD_STATE if "page" not in kinds
+                 else MD_SITE + " and " + MD_STATE)
+        rec["lede"] = esc("These are the members of the %%(heading)s, as %s list%s them, "
+                          "read on %s." % (where, "s" if where == MD_SITE else "", date))
+        rec["standfirst"] = "Who sits on the %%(heading)s, from %s." % where
+        # the search snippet holds 155 characters; Queen Anne's ran to 163 with both sources named
+        rec["desc"] = ("Who sits on the %%(heading)s, from %s, with each seat and who elects it."
+                       % (where if where == MD_STATE else where.replace(MD_STATE, "the State Archives")))
+        located = {MD_SITE: "on " + MD_SITE, MD_STATE: "in the records of " + MD_STATE}.get(
+            where, "on %s or in the records of %s" % (MD_SITE, MD_STATE))
+        rec["disclaimer"] = ("districtry is an independent, unofficial civic reference.\n"
+                             "It never guesses at who holds a seat: every name above is %s,"
+                             "\nand this page says when %s read." % (
+                                 located, "each was" if " or " in located else "it was"))
+        # Maryland's district layer is "County Council or Commission District"
+        # and eleven of the boards are councils, so its own words replace the
+        # shared ones for a county the layer draws
+        drawn = "The map's County Commission District layer draws the commission districts."
+        if drawn in rec["closing"]:
+            word = "council member" if "Council" in (rec_in.get("body") or "") else "commissioner"
+            rec["closing"][rec["closing"].index(drawn)] = (
+                "The map's County Council or Commission District layer draws the districts.")
+            rec["cta_note"] = ("Opens the map with the county and county council or commission "
+                               "district layers on. The district's card names its %s from the "
+                               "same file." % word)
+        # where the names come from, the Archives' credit, and when a board changes
+        rec["closing"].extend(rec_in[k] for k in ("note", "current") if rec_in.get(k))
+    return out, problems, nameless, paths, note
+
+
+def _al_list(labels):
+    labels = list(labels)
+    return labels[0] if len(labels) == 1 else ", ".join(labels[:-1]) + " and " + labels[-1]
+
+
+def _seats_label(label):
+    """The heading over two or more seats that share one label: "Commissioners",
+    but "At Large" stays as it is (Utah's Grand and Colorado's Weld each have two)."""
+    return label if label.lower().replace("-", " ").startswith("at large") else label + "s"
+
+
+def _council_file_bodies(inst, filename, lede, standfirst, desc, page_word, note_fmt,
+                         titles=False):
+    """Nevada, Utah, Wyoming, Colorado and Alabama: ONE file keyed by county GEOID, each record one county's board
+    of county commissioners as its own page names it, in the shared council
+    shape (`name`, `body`, `how`, `read`, `readByHand`?, `wardsDrawn`?, and
+    `seats` of {seat, name | unnamed, byWard, byUnknown?, email?, phone?,
+    phonesExtra?, sourceUrl}), written by nv/scripts/build_nv_county_commissioners.py
+    through scripts/city_councils.py, the file the app's County card reads.
+
+    Each seat is a section; the seats of a county whose page names no district
+    ("Commissioner") share one. The page closes with the county's own sentence
+    on who elects each seat, and Carson City, whose board is the City card's,
+    has no record and no page."""
+    path = os.path.join(app_data(inst["tag"]), filename)
+    doc = _read(path)
+    out, problems, nameless = {}, [], set()
+    for geoid, rec in sorted(doc.items()):
+        full = (rec.get("name") or "").strip()
+        name = full[:-len(" County")] if full.endswith(" County") else full
+        seats = rec.get("seats") or []
+        date = _mn_date(rec.get("read"))
+        if not name or not seats or not date:
+            problems.append("%s %r carries no county, no seats or no read date"
+                            % (filename, geoid))
+            continue
+        districts = []
+        for seat in seats:
+            label = seat.get("seat") or "Board seat"
+            member = {"name": (seat.get("name") or "").strip()} if seat.get("name") else None
+            if member:
+                for key in ("email", "phone", "phonesExtra"):
+                    if seat.get(key):
+                        member[key] = seat[key]
+            same = [d for d in districts if d["label"] in (label, _seats_label(label))]
+            if same and member:
+                same[0]["members"].append(member)
+                same[0]["label"] = _seats_label(label)
+            else:
+                # a seat no page names carries the reason the card gives
+                districts.append(district(label, [member] if member else [],
+                                          note=None if member else seat.get("unnamed")))
+        if not _count_named(districts, []):
+            problems.append("%s %s County names nobody" % (inst["tag"], name))
+            nameless.add(name)
+            continue
+        how = "by hand in a browser " if rec.get("readByHand") else ""
+        closing = [rec.get("how") or ""]
+        if rec.get("wardsDrawn") is False:
+            closing.append("This site has no map of the districts; the county's election "
+                           "office can say which district an address is in.")
+        urls = []
+        for seat in seats:
+            if seat.get("sourceUrl") and seat["sourceUrl"] not in [u for u, _ in urls]:
+                urls.append((seat["sourceUrl"], seat.get("seat") or ""))
+        if len(urls) == 1:
+            where = ('<a href="%s" rel="noopener" target="_blank">the county\'s own '
+                     "%s</a>" % (esc(urls[0][0]), page_word))
+        else:
+            where = ("the county's own page for each seat (%s)"
+                     % ", ".join('<a href="%s" rel="noopener" target="_blank">%s</a>'
+                                 % (esc(u), esc(label)) for u, label in urls))
+        source_html = "Source: %s, read %son %s." % (
+            where, "once by hand in a browser, because the site is closed to this "
+            "project's automated reader, " if how else "", esc(date))
+        body = (rec.get("body") or "").strip()
+        heading = ("%s %s" % (full, body[len("County "):]) if body.startswith("County ")
+                   else "%s %s" % (full, body))
+        out[name] = {"districts": districts, "extras": [], "skipped": [],
+                     "slug": county_slug(name), "at_large": False, "source_file": path,
+                     "heading": heading,
+                     "lede": esc(lede % {"how": how, "date": date}),
+                     "standfirst": standfirst, "desc": desc,
+                     "disclaimer": NV_DISCLAIMER,
+                     "cta_note": ("Opens the map with the county layer on, whose card "
+                                  "lists this board from the same file."),
+                     "source_html": source_html, "closing": [c for c in closing if c]}
+        if rec.get("wardsDrawn") is not False and any(s.get("byWard") for s in seats):
+            # a county the County Commission District layer draws (Alabama's
+            # and Colorado's, <tag>/scripts/build_<tag>_commission_districts.py);
+            # an undrawn one carries `wardsDrawn: false` and the sentence above
+            out[name]["closing"].append("The map's County Commission District layer "
+                                        "draws the commission districts.")
+            out[name]["cta_layers"] = "county-commissioner,county"
+            out[name]["cta_note"] = ("Opens the map with the county and county commission "
+                                     "district layers on. The district's card names its "
+                                     "commissioner from the same file.")
+        if titles:
+            out[name]["page_title"] = "%s County %s" % (
+                name, "Council" if "Council" in body else "Commissioners")
+    return out, problems, nameless, [path], note_fmt % len(out)
+
+
 # Every adapter returns (counties, problems, nameless, paths_read, note):
 #   counties    {county name: record} — the pages to write.
 #   problems    anything that should fail the build, in words.
@@ -4141,7 +5908,23 @@ ADAPTERS = {"il_districted": il_districted, "il_at_large": il_at_large,
             "mo_county_bodies": mo_county_bodies,
             "va_local_bodies": va_local_bodies,
             "wv_commissions": wv_commissions,
+            "oh_commissioners": oh_commissioners,
+            "pa_commissioners": pa_commissioners,
+            "fl_commissioners": fl_commissioners,
+            "az_supervisors": az_supervisors,
             "ga_commissioners": ga_commissioners,
+            "nm_commissioners": nm_commissioners,
+            "id_commissioners": id_commissioners,
+            "me_commissioners": me_commissioners,
+            "mt_commissioners": mt_commissioners,
+            "nv_commissioners": nv_commissioners,
+            "ut_commissioners": ut_commissioners,
+            "wy_commissioners": wy_commissioners,
+            "co_commissioners": co_commissioners,
+            "al_commissioners": al_commissioners,
+            "md_county_boards": md_county_boards,
+            "ca_supervisors": ca_supervisors,
+            "tx_commissioners_courts": tx_commissioners_courts,
             "ny_supervisors": ny_supervisors,
             "ny_legislature": ny_legislature}
 
@@ -4991,7 +6774,7 @@ h1 {
 <a href="../">Back to the map</a>
 <a href="../sources.html">Sources &amp; data layers</a>
 %(faq_link)s<a href="../../privacy.html">Privacy</a>
-<a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+<a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
 </p>
 %(byline)s
 </main>
@@ -5389,24 +7172,6 @@ def check_workflows(read_by_instance):
 # are the wrong home for it. Nobody has to remember, and nothing is generated
 # from a guess about a shape nobody has looked at.
 NOT_COUNTY_BOARDS = {
-    # CALIFORNIA'S SUPERVISORS ARE COUNTY BOARDS, AND THEIR PAGES ARE HELD. The
-    # County card has named them since 2026-11-16 under Adam's rule that names
-    # added to an existing card ship once the checks pass; a county page is a
-    # new page, and his instruction for this job is one "merge" per state
-    # before any is published. So this entry is a hold and not a verdict: the
-    # change that adds California's county pages writes the adapter, lists it
-    # in INSTANCES and drops this entry. That adapter also has to read San
-    # Francisco's board from sf-supervisor-members.json, because this file
-    # leaves that county to the city's own roster.
-    "ca/data/app/ca-county-officials.json": dict(
-        date="2026-11-16",
-        reason="the boards of supervisors of California's 57 counties outside "
-               "San Francisco, from the Secretary of State's California "
-               "Roster. These ARE county boards. Their county pages are held "
-               "until Adam says \"merge\" for California's pages, so no "
-               "adapter reads the file yet; the change that adds the pages "
-               "drops this entry.",
-    ),
     "mn/data/app/mn-swcd-supervisors.json": dict(
         date="2026-10-26",
         reason="the elected supervisors of Minnesota's 88 soil and water "
@@ -5502,13 +7267,6 @@ NOT_COUNTY_BOARDS = {
                "These pages are one per county board; a township is a "
                "different government below the county, and the app names its "
                "trustee and board on its own Township card.",
-    ),
-    "ca/data/app/sf-supervisor-members.json": dict(
-        date="2026-09-13",
-        reason="San Francisco's Board of Supervisors is a CITY council that "
-               "happens to be called a board of supervisors — the city and the "
-               "county are one government. It has no county siblings to index "
-               "beside, so these pages have no shape to put it in.",
     ),
 }
 
@@ -5946,7 +7704,12 @@ def main():
         read_by_instance[inst_key(inst)] = {os.path.basename(p) for p in paths}
     problems += check_workflows(read_by_instance)
     problems += check_dial_rule()
-    reg_problems, candidates = check_registration(all_paths)
+    # A HELD INSTANCE'S ROSTER IS READ BY ITS ADAPTER TOO, though nothing
+    # renders it: since Arizona's moved to the shared council shape
+    # (2026-12-06), its records name people the way a rendered roster's do,
+    # and without its adapter's paths here it read as a roster nothing reads.
+    held_paths = [p for inst in HELD_INSTANCES for p in load_instance(inst)[3]]
+    reg_problems, candidates = check_registration(all_paths + held_paths)
     problems += reg_problems
     for key, rec in sorted(NAMES_NOBODY.items()):
         if key not in nameless_keys:

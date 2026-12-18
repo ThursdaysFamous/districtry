@@ -1,0 +1,378 @@
+{
+ "5613150": {
+  "body": "City Council",
+  "how": "The voters of each of the city's three wards elect three of the nine councilors, each for four years (the city's City Council page). The mayor and vice mayor are councilors, each listed with the ward that elected them.",
+  "name": "Casper",
+  "note": "As listed on the City of Casper's own website, from its Mayor and City Council page.",
+  "page": "https://www.casperwy.gov/government/city_council/index.php",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "rpacheco@casperwy.gov",
+    "name": "Ray Pacheco",
+    "phone": "(307) 258-1226",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kgamroth@casperwy.gov",
+    "name": "Kyle Gamroth",
+    "phone": "(307) 439-4069",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "apollock@casperwy.gov",
+    "name": "Amber Pollock",
+    "phone": "(307) 215-1912",
+    "role": "City Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "gjensen@casperwy.gov",
+    "name": "Gena Jensen",
+    "phone": "(307) 251-5830",
+    "role": "City Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "psweeney@casperwy.gov",
+    "name": "Pat Sweeney",
+    "phone": "(307) 259-2145",
+    "role": "City Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mlarson@casperwy.gov",
+    "name": "Matt Larson",
+    "phone": "(307) 462-1583",
+    "role": "City Councilor",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mbond@casperwy.gov",
+    "name": "Michael Bond",
+    "phone": "(307) 259-9521",
+    "role": "City Councilor",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mmcintosh@casperwy.gov",
+    "name": "Michael McIntosh",
+    "phone": "(307) 217-6957",
+    "role": "City Councilor",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "bhaskins@casperwy.gov",
+    "name": "Brandy Haskins",
+    "phone": "(307) 258-0523",
+    "role": "City Councilor",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.casperwy.gov/government/city_council/index.php",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5613900": {
+  "body": "City Council",
+  "how": "The voters of each of the city's three wards elect three of the nine council members, for staggered four-year terms, and the whole city elects the mayor for four years (the city's City Council page).",
+  "name": "Cheyenne",
+  "note": "As listed on the City of Cheyenne's own website, from the page it keeps for each council member and for the mayor.",
+  "page": "https://www.cheyennecity.org/Your-Government/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Patrick Collins",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/Mayor"
+   },
+   {
+    "byWard": true,
+    "email": "jwhite@cheyennecity.org",
+    "name": "Jeff White",
+    "role": "City Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Jeff-White-Ward-I",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "lwolfe@cheyennecity.org",
+    "name": "Lawrence Wolfe",
+    "role": "City Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Larry-Wolfe-Ward-I",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "playbourn@cheyennecity.org",
+    "name": "Pete Laybourn",
+    "role": "City Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Pete-Laybourn-Ward-I",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "kemmons@cheyennecity.org",
+    "name": "Kathy Emmons",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Kathy-Emmons-Ward-II",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mrinne@cheyennecity.org",
+    "name": "Mark Rinne",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Mark-Rinne-Ward-II",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "tsegrave@cheyennecity.org",
+    "name": "Tom Segrave",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Tom-Segrave-Ward-II",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "maldrich@cheyennecity.org",
+    "name": "Michelle Aldrich",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Michelle-Aldrich-Ward-III",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kesquibel@cheyennecity.org",
+    "name": "Ken Esquibel",
+    "phone": "307-637-6360",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Ken-Esquibel-Ward-III",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mmoody@cheyennecity.org",
+    "name": "Mark Moody",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Mark-Moody-Ward-III",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5631855": {
+  "body": "City Council",
+  "how": "The voters of each of the city's three wards elect two of the six council members, each for four years, and the whole city elects the mayor (the city's 2026 election page and each member's page).",
+  "name": "Gillette",
+  "note": "As listed on the City of Gillette's own website, from the page it keeps for each council member and for the mayor.",
+  "page": "https://www.gillettewy.gov/Government/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Shay Lundvall",
+    "phone": "(307) 228-0164",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.gillettewy.gov/Government/Mayor-Shay-Lundvall"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Smith",
+    "phone": "(307) 689-7777",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-One-Chris-Smith",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jim West",
+    "phone": "(307) 257-5090",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-One-Jim-West",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jack Clary",
+    "phone": "(307) 228-4917",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Jack-Clary",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Tim Carsrud",
+    "phone": "(307) 257-4648",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Tim-Carsrud",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Heidi Gross",
+    "phone": "(307) 363-0097",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Heidi-Gross",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Nathan McLeland",
+    "phone": "(307) 228-4784",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Nathan-McLeland",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "Ward",
+  "wardsDrawn": false
+ },
+ "5645050": {
+  "body": "City Council",
+  "how": "The voters of each of the city's three wards elect three of the nine council members, for overlapping four-year terms, and every two years the council chooses a mayor and vice mayor from among its members (the city's City Council Members page).",
+  "name": "Laramie",
+  "note": "As listed on the City of Laramie's own website, from its City Council Members page.",
+  "page": "https://www.cityoflaramie.org/208/Members",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "email": "sacumbie@cityoflaramie.org",
+    "name": "Sharon Cumbie",
+    "phone": "307-460-1533",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mrichardson@cityoflaramie.org",
+    "name": "Micah Richardson",
+    "phone": "307-223-5710",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "wbowling@cityoflaramie.org",
+    "name": "William Bowling",
+    "phone": "307-460-1450",
+    "role": "City Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jfried@cityoflaramie.org",
+    "name": "Jim Fried",
+    "phone": "307-460-1412",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mvigil@cityoflaramie.org",
+    "name": "Melanie Vigil",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "bnewman@cityoflaramie.org",
+    "name": "Brandon Newman",
+    "phone": "785-592-0681",
+    "role": "City Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "eodoherty@cityoflaramie.org",
+    "name": "Erin O'Doherty",
+    "phone": "307-399-1309",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mlockhart@cityoflaramie.org",
+    "name": "Matt Lockhart",
+    "phone": "307-761-2254",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jshumway@cityoflaramie.org",
+    "name": "Joe Shumway",
+    "phone": "307-760-6191",
+    "role": "City Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityoflaramie.org/208/Members",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "Ward",
+  "wardsDrawn": false
+ }
+}

@@ -1,0 +1,343 @@
+{
+ "2302795": {
+  "body": "City Council",
+  "how": "The whole city elects all nine councilors, three each November for three years. Right after each November election the council chooses one of its members as Council Chair for the year, who serves as mayor (the City Council page, read on 2026-11-28).",
+  "name": "Bangor",
+  "note": "As listed on the City of Bangor's own website, from its staff directory's list of the City Council.",
+  "page": "https://bangormaine.gov/446/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "daniel.carson@bangormaine.gov",
+    "name": "Daniel Carson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "michael.beck@bangormaine.gov",
+    "name": "Michael Beck",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "anthony.cote@bangormaine.gov",
+    "name": "Anthony Cote",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "terry.dinkins@bangormaine.gov",
+    "name": "Terry Dinkins",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "susan.faloon@bangormaine.gov",
+    "name": "Susan Faloon",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "susan.hawes@bangormaine.gov",
+    "name": "Susan Hawes",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "wayne.mallar@bangormaine.gov",
+    "name": "Wayne Mallar",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "joseph.pratt@bangormaine.gov",
+    "name": "Joseph Pratt",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   },
+   {
+    "byWard": false,
+    "email": "angela.walker@bangormaine.gov",
+    "name": "Angela Walker",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://bangormaine.gov/Directory.aspx?DID=9"
+   }
+  ]
+ },
+ "2338740": {
+  "body": "City Council",
+  "how": "The voters of each of the city's seven wards elect one councilor, and the whole city elects the mayor. In the city's official results of the 7 November 2023 election, each ward's council contest was open only to that ward's voters and the mayor's to every ward.",
+  "name": "Lewiston",
+  "note": "As listed on the City of Lewiston's own website, from the page it keeps for each official.",
+  "page": "https://www.lewistonmaine.gov/1346/Elected-Officials-and-City-Ward-Map",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "csheline@lewistonmaine.gov",
+    "name": "Carl L. Sheline",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lewistonmaine.gov/1182/Mayor-Carl-L-Sheline"
+   },
+   {
+    "byWard": true,
+    "email": "jnagine@lewistonmaine.gov",
+    "name": "Joshua Nagine",
+    "phone": "(207) 240-2779",
+    "role": "City Councilor",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.lewistonmaine.gov/1340/Ward-1-Councilor-Joshua-Nagine",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "slongchamps@lewistonmaine.gov",
+    "name": "Susan Longchamps",
+    "phone": "(207) 376-5300",
+    "role": "City Councilor",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.lewistonmaine.gov/1341/Ward-2-Councilor-Susan-Longchamps",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "sharriman@lewistonmaine.gov",
+    "name": "Scott A. Harriman",
+    "role": "City Councilor",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.lewistonmaine.gov/1184/Ward-3-Councilor-Scott-A-Harriman",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mroy@lewistonmaine.gov",
+    "name": "Michael Roy",
+    "phone": "(207) 713-8577",
+    "role": "City Councilor",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.lewistonmaine.gov/1342/Ward-4-Councilor-Michael-Roy",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "cnoble@lewistonmaine.gov",
+    "name": "Chrissy Noble",
+    "role": "City Councilor",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www.lewistonmaine.gov/1421/Ward-5-Councilor-Chrissy-Noble",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "dchittim@lewistonmaine.gov",
+    "name": "David Chittim",
+    "role": "City Councilor",
+    "seat": "Ward 6",
+    "sourceUrl": "https://www.lewistonmaine.gov/1344/Ward-6-Councilor-David-Chittim",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "bmartel@lewistonmaine.gov",
+    "name": "Bret Martel",
+    "role": "City Councilor",
+    "seat": "Ward 7",
+    "sourceUrl": "https://www.lewistonmaine.gov/1419/WARD-7-Councilor-Bret-Martel",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "2360545": {
+  "body": "City Council",
+  "how": "The voters of each of the city's five districts elect one councilor and the whole city elects three councilors at large, each for three years, and the mayor. In the city's results of the 3 November 2026 election, the District 4 and District 5 contests drew votes only in those districts' precincts and the at-large contest in every precinct.",
+  "name": "Portland",
+  "note": "As listed on the City of Portland's own website, from the councilors' records its Council Bios page shows.",
+  "page": "https://www.portlandmaine.gov/city-council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mdion@portlandmaine.gov",
+    "name": "Mark Dion",
+    "phone": "207-756-8241",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios"
+   },
+   {
+    "byWard": false,
+    "email": "pali@portlandmaine.gov",
+    "name": "Pious Ali",
+    "phone": "207-807-4283",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios"
+   },
+   {
+    "byWard": false,
+    "email": "afournier@portlandmaine.gov",
+    "name": "April Fournier",
+    "phone": "207-370-7448",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios"
+   },
+   {
+    "byWard": false,
+    "email": "bgrant@portlandmaine.gov",
+    "name": "Ben Grant",
+    "phone": "207-939-3344",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios"
+   },
+   {
+    "byWard": true,
+    "email": "smichniewicz@portlandmaine.gov",
+    "name": "Sarah Michniewicz",
+    "phone": "207-823-4822",
+    "role": "City Councilor",
+    "seat": "District 1",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "wpelletier@portlandmaine.gov",
+    "name": "Wesley Pelletier",
+    "phone": "207-310-8703",
+    "role": "City Councilor",
+    "seat": "District 2",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "rphillips@portlandmaine.gov",
+    "name": "Regina Phillips",
+    "phone": "207-874-8689",
+    "role": "City Councilor",
+    "seat": "District 3",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "abullett@portlandmaine.gov",
+    "name": "Anna Bullett",
+    "phone": "207-272-1044",
+    "role": "City Councilor",
+    "seat": "District 4",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "ksykes@portlandmaine.gov",
+    "name": "Kate Sykes",
+    "phone": "207-558-5764",
+    "role": "City Councilor",
+    "seat": "District 5",
+    "sourceUrl": "https://www.portlandmaine.gov/council-bios",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "2371990": {
+  "body": "City Council",
+  "how": "The city charter (sections 207 and 211): the whole city elects all seven councilors for three years, two at large and one living in each of the five voting districts, and right after each inauguration the council elects one of its members as its chairman for the year, who is designated mayor.",
+  "name": "South Portland",
+  "note": "As listed on the City of South Portland's own website, from its staff directory's list of the City Council.",
+  "page": "https://southportland.gov/411/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "etipton@southportland.gov",
+    "name": "Elyse Tipton",
+    "phone": "(207) 632-8983",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "email": "cscott@southportland.gov",
+    "name": "Carter Scott",
+    "role": "City Councilor",
+    "seat": "District 1",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "rcoleman@southportland.gov",
+    "name": "Rachael Coleman",
+    "phone": "(207) 272-0762",
+    "role": "City Councilor",
+    "seat": "District 2",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "mpride@southportland.gov",
+    "name": "Misha C. Pride",
+    "phone": "207-749-7817",
+    "role": "City Councilor",
+    "seat": "District 3",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "jwalker@southportland.gov",
+    "name": "Jessica L. Walker",
+    "phone": "(207) 807-2734",
+    "role": "City Councilor",
+    "seat": "District 4",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "email": "rmatthews@southportland.gov",
+    "name": "Richard T. Matthews",
+    "phone": "207-216-7543",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39"
+   },
+   {
+    "byWard": false,
+    "email": "nwest@southportland.gov",
+    "name": "Natalie West",
+    "role": "City Councilor",
+    "seat": "At large",
+    "sourceUrl": "https://southportland.gov/Directory.aspx?did=39"
+   }
+  ],
+  "wardWord": "District"
+ }
+}

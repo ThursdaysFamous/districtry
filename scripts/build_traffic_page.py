@@ -237,7 +237,10 @@ ACTION_GROUPS = [
                          "install-invite/test-join",
                          # the published Google Play app, from 2026-11-08
                          "install-invite/app-closed",
-                         "install-invite/app-open", "app-install"}),
+                         "install-invite/app-open", "app-install",
+                         # the review bar inside the Play app, from 2026-12-16
+                         "install-invite/rate-open",
+                         "install-invite/rate-closed"}),
     ("Sharing", {"share-open", "share-qr", "share-native", "share-permalink",
                  "copy-coordinates", "share-in"}),
     ("Data gaps", {"gaps-open", "gaps-why", "gaps-suggest"}),
@@ -252,6 +255,11 @@ ACTION_GROUPS = [
     # opened above a map's results (engine statewide-officials, 2026-11-10;
     # Adam: "count in traffic")
     ("State officials", {"statewide-officials"}),
+    # next-election/<link>/<tag>: a link followed in the "Next election
+    # here" block under a map's Elections heading (engine next-election,
+    # 2026-11-15; Adam: "I want visitors to know I'll have election results
+    # after"), first recorded 2026-11-16
+    ("Next election", {"next-election"}),
     ("Other", {"more-open", "more-item", "osm-note", "example-place",
                "app-shortcut", "address-map"}),
 ]
@@ -264,7 +272,8 @@ RESULT_FAMILIES = {"geolocate-success", "locate-fail", "metro-portal-go",
                    "map-link-read", "map-link"}
 AUTOMATIC_FAMILIES = {"visit/first", "visit/return", "app-launch",
                       "install-invite/shown", "install-invite/tip-shown",
-                      "install-invite/test-shown", "install-invite/app-shown"}
+                      "install-invite/test-shown", "install-invite/app-shown",
+                      "install-invite/app-shown-again", "install-invite/rate-shown"}
 # THE FIRST-VISIT HELP IS A FOURTH KIND, counted apart from all three (engine
 # first-use, 2026-10-28). Adam, that day: "I want to make sure that the
 # tutorial is properly tracked and excluded from the main traffic stats. i do
@@ -287,7 +296,11 @@ TUTORIAL_STEPS = [("got-it", "Got it"),
                   ("tour", "Took the tour"),
                   ("tour-done", "Finished it"),
                   ("tour-closed", "Left partway"),
-                  ("help", "Opened How to use")]
+                  ("help", "Opened How to use"),
+                  # The once-per-browser card naming a new feature (engine
+                  # first-use, 2026-12-03); Adam, 2026-12-04: "Column".
+                  ("news-got-it", "New feature: Got it"),
+                  ("news-tour", "New feature: Show me how")]
 TUTORIAL_FRONT_TAG = "front"
 # The front page counts visit/first/front and visit/return/front, "front"
 # where a map puts its tag (build_landing_page.py visit_count_script), since
@@ -528,12 +541,25 @@ def layer_scope(drawn):
 
 
 def newest_property(doc):
-    """The reporting property whose first day is latest, named and measured."""
+    """The reporting property whose first day is latest, named and measured.
+
+    None when that first day is the window's own first day, because then the
+    property was already reporting when the window began and the date is the
+    window's edge, not the day it first appeared. Both fetchers clip their
+    file to a rolling window, so once districtry.com's first day on Bing
+    (2026-09-13) left it, every property's first day read as the window's
+    start: note 7 said districtry.com first appeared on Bing on September 14,
+    15 and 16 on three successive days, and on 2026-11-17 the tie between two
+    properties starting on the same day named chidistricts.com as the newest.
+    """
     live = [(name, p) for name, p in doc["properties"].items()
             if p["impressions"] and p.get("first_date")]
     if len(live) < 2:
         return None
     name, p = max(live, key=lambda kv: kv[1]["first_date"])
+    start = (doc.get("window") or {}).get("start")
+    if start and p["first_date"] <= start:
+        return None
     host = name.split("//")[-1].strip("/").replace("sc-domain:", "")
     first = datetime.date.fromisoformat(p["first_date"])
     return {"host": host, "first": p["first_date"],
@@ -1991,7 +2017,7 @@ def play_note(ppl, wins, n, period):
         abroad7 = w7["barData"]["people"]["abroad"]
         now = jsround(abroad7 / 7)
         before = jsround((ppl["abroad"] - abroad7) / (n - 7))
-        if now > before:
+        if now > before and now >= 2 * before:
             return (line + " Before the last seven days the site barely "
                     "reached readers abroad: pages viewed from outside the "
                     "United States averaged %s a day, against %s a day in the "

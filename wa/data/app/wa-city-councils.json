@@ -1,0 +1,3100 @@
+{
+ "5303180": {
+  "body": "City Council",
+  "how": "The city's council page describes Auburn's seven at-large councilmembers, each in a numbered position.",
+  "name": "Auburn",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Nancy Backus",
+    "phone": "253-931-3041",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Cheryl Rakes",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Kate Baldwin",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Tracy Taylor-Turner",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Brian Lott",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Clinton Taylor",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Lisa Stirgus",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Hanan Amer",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.auburnwa.gov/city_hall/city_councilmembers"
+   }
+  ]
+ },
+ "5305210": {
+  "body": "City Council",
+  "how": "The council's page says its seven members are elected at-large to staggered four-year terms and select a mayor and deputy mayor from among themselves. The city's home page says the member in Position 1 resigned this week.",
+  "name": "Bellevue",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mo Malakoutian",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://bellevuewa.gov/",
+    "vacant": true
+   },
+   {
+    "byWard": false,
+    "name": "Naren Briar",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Jared Nieuwenhuis",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Claire Sumadiwirya",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Lynne Robinson",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   },
+   {
+    "byWard": false,
+    "name": "Dave Hamilton",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://bellevuewa.gov/city-government/city-council/councilmembers"
+   }
+  ]
+ },
+ "5305280": {
+  "body": "City Council",
+  "how": "The council's page lists one member for each of six wards and one at large. In the Secretary of State's precinct results of the 4 November 2025 general election, the Ward 2, 4 and 6 contests were each on the ballot in all 66 precincts that voted on the at-large seat, so the whole city elects each ward's member as well as the members at large.",
+  "name": "Bellingham",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kim Lund",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cob.org/gov/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Hannah Stone",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Hollie Huthman",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Dan Hammill",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Skip Williams",
+    "role": "Council member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Lisa Anderson",
+    "role": "Council member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Michael Lilliquist",
+    "role": "Council member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://cob.org/gov/council",
+    "ward": "6"
+   },
+   {
+    "byWard": false,
+    "name": "Jace Cotton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://cob.org/gov/council"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5307380": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The page lists the mayor and deputy mayor without position numbers.",
+  "name": "Bothell",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mason Thompson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jenne Alderks",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Prasad Anguluri",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Carston Curd",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Brittany Miles",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Amanda Dodd",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Rami Al-Kabra",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.bothellwa.gov/261/City-Council"
+   }
+  ]
+ },
+ "5307695": {
+  "body": "City Council",
+  "how": "Each council member's page says the member represents one of the city's seven council districts. In the Secretary of State's precinct results of the 4 November 2025 general election, the District 1, 3, 5 and 7 contests were each on the ballot in 4 to 11 of the 37 precincts that voted for mayor, so each district's voters elect its member.",
+  "name": "Bremerton",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "greg.wheeler@ci.bremerton.wa.us",
+    "name": "Greg Wheeler",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.bremertonwa.gov/194/Mayor"
+   },
+   {
+    "byWard": true,
+    "email": "jennifer.chamberlin@bremertonwa.gov",
+    "name": "Jennifer Chamberlin",
+    "phone": "360-839-9833",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.bremertonwa.gov/1435/District-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "denise.frey@bremertonwa.gov",
+    "name": "Denise Frey",
+    "phone": "360-839-9601",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.bremertonwa.gov/1437/District-2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "christy.cammarata@bremertonwa.gov",
+    "name": "Christy Cammarata",
+    "phone": "360-839-9911",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.bremertonwa.gov/1438/District-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jane.rebelowski@bremertonwa.gov",
+    "name": "Jane Rebelowski",
+    "phone": "360-839-6584",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.bremertonwa.gov/1439/District-4",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "michael.goodnow@bremertonwa.gov",
+    "name": "Michael Goodnow",
+    "phone": "360-839-9910",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.bremertonwa.gov/1440/District-5",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "anna.mockler@bremertonwa.gov",
+    "name": "Anna Mockler",
+    "phone": "360-839-3363",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.bremertonwa.gov/1415/District-6",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "rick.tift@bremertonwa.gov",
+    "name": "Rick Tift",
+    "phone": "564-546-1565",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.bremertonwa.gov/1441/District-7",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5308850": {
+  "body": "City Council",
+  "how": "The council's page says all seven councilmembers are at-large, serving the city as a whole rather than a district, and that the council chooses a mayor and deputy mayor from among its members.",
+  "name": "Burien",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Sarah Moore",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Hugo Garcia",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Patricia Hudson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Sam Méndez",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Schilling",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Alex Andrade",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Rocco DeVito",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.burienwa.gov/city_hall/city_council"
+   }
+  ]
+ },
+ "5309480": {
+  "body": "City Council",
+  "how": "The council's ward page says six of its seven members are elected within its three wards and one at large. In the Secretary of State's precinct results of the 7 November 2023 general election, the Ward 1, 2 and 3 contests were each on the ballot in all 20 precincts that voted for mayor and the at-large seat, so the whole city elects each ward's member as well as the members at large.",
+  "name": "Camas",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steve Hogan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofcamas.us/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Marilyn Boerke",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "John Nohr",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Martin Elzingre",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Tim Hein",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Jennifer Senescu",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Mahsa Eshghi",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "John Svilarich",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofcamas.us/citycouncil/page/ward-information"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5317635": {
+  "body": "City Council",
+  "how": "The council's page lists its members with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The page lists the mayor and deputy mayor among the seven councilmembers it introduces.",
+  "name": "Des Moines",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Yoshiko Grace Matsui",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "Gene Achziger",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "Pierre Blosse",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "Robyn Desimone",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "JC Harris",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "Jeremy Nutting",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   },
+   {
+    "byWard": false,
+    "name": "Harry Steinmetz",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.desmoineswa.gov/177"
+   }
+  ]
+ },
+ "5320750": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Edmonds",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mike Rosen",
+    "phone": "425-771-0246",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.edmondswa.gov/government/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Eck",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Will Chen",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Erika Barnett",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Michelle Dotsch",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Vivian Olson",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Susan Paine",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   },
+   {
+    "byWard": false,
+    "name": "Jenna Nand",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.edmondswa.gov/government/city_council"
+   }
+  ]
+ },
+ "5322640": {
+  "body": "City Council",
+  "how": "The council's page says it has five district representatives and two members at large, a plan Everett voters approved in November 2018. In the Secretary of State's precinct results of the 4 November 2025 general election, each district's contest was on the ballot in 13 to 23 precincts and the mayor's in all 98, so each district's voters elect its member.",
+  "name": "Everett",
+  "page": "https://www.everettwa.gov/citycouncil",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Cassie Franklin",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.everettwa.gov/1132/About-Mayor-Franklin"
+   },
+   {
+    "byWard": true,
+    "email": "edweir@everettwa.gov",
+    "name": "Erica Weir",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.everettwa.gov/3053/Erica-Weir---District-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "prhyne@everettwa.gov",
+    "name": "Paula Rhyne",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.everettwa.gov/2944/Paula-Rhyne---District-2",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "dschwab@everettwa.gov",
+    "name": "Don Schwab",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.everettwa.gov/3057/Don-Schwab---District-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "lburbano@everettwa.gov",
+    "name": "Luis Burbano",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.everettwa.gov/3058/Luis-Burbano---District-4",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "bzarlingo@everettwa.gov",
+    "name": "Ben Zarlingo",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.everettwa.gov/3059/Ben-Zarlingo---District-5",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "email": "sbader@everettwa.gov",
+    "name": "Scott Bader",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.everettwa.gov/3060/Scott-Bader---At-Large"
+   },
+   {
+    "byWard": false,
+    "email": "jtuohy@everettwa.gov",
+    "name": "Judy Tuohy",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.everettwa.gov/3020/Judy-Tuohy---At-Large"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5323515": {
+  "body": "City Council",
+  "how": "The council's page lists its members with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Federal Way",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jim.ferrell@federalwaywa.gov",
+    "name": "Jim Ferrell",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.federalwaywa.gov/mayors-office"
+   },
+   {
+    "byWard": false,
+    "name": "Susan Honda",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Lydia Assefa-Dawson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Martin Moore",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Melissa Hamilton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jack Walsh",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Les Sessoms",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Linda Kochmar",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.federalwaywa.gov/city-council"
+   }
+  ]
+ },
+ "5333805": {
+  "body": "City Council",
+  "how": "The council's page lists its members with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Issaquah",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mark Mullet",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Tola Marts",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Kelly Jiang",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Paul Adair",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Erika Boyd",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Russell Joe",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Nichols",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   },
+   {
+    "byWard": false,
+    "name": "Lindsey Walsh",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.issaquahwa.gov/527/Members"
+   }
+  ]
+ },
+ "5335275": {
+  "body": "City Council",
+  "how": "The council's page lists members for Wards 1 to 3 and four at large, and says the council appoints one of its members to serve as mayor. In the Secretary of State's precinct results of the 4 November 2025 general election, the contests for Wards 1, 2 and 3 were each on the ballot in all 78 precincts that voted on the at-large Position 4, so the whole city elects each ward's member as well as the members at large.",
+  "name": "Kennewick",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jason.mcshane@ci.kennewick.wa.us",
+    "name": "Jason McShane",
+    "phone": "509-873-1378",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "loren.anderson@ci.kennewick.wa.us",
+    "name": "Loren Anderson",
+    "phone": "509-873-1530",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "john.trumbo@ci.kennewick.wa.us",
+    "name": "John Trumbo",
+    "phone": "509-873-1536",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "email": "brad.klippert@ci.kennewick.wa.us",
+    "name": "Brad Klippert",
+    "phone": "509-873-1443",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "chuck.torelli@ci.kennewick.wa.us",
+    "name": "Chuck Torelli",
+    "phone": "509-873-1398",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "brad.beauchamp@ci.kennewick.wa.us",
+    "name": "Brad Beauchamp",
+    "phone": "509-308-6556",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jim.millbauer@ci.kennewick.wa.us",
+    "name": "Jim Millbauer",
+    "phone": "509-873-1415",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.go2kennewick.com/531/City-Council"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5335415": {
+  "body": "City Council",
+  "how": "The council's page says its seven members are elected at large and do not represent a specific area of the city; the mayor is elected by Kent voters.",
+  "name": "Kent",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dana Ralph",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Satwinder Kaur",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Bill Boyce",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "John Boyd",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Marli Larimer",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Zandria Michaud",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Sharn Shoker",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Toni Troutner",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kentwa.gov/government/kent-city-council"
+   }
+  ]
+ },
+ "5335940": {
+  "body": "City Council",
+  "how": "The council's page says its members are elected by the registered voters of Kirkland to serve at large, not representing a district or ward, and that the mayor and deputy mayor are elected among the members.",
+  "name": "Kirkland",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kcurtis@kirklandwa.gov",
+    "name": "Kelli Curtis",
+    "phone": "425-587-3532",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Neal Black",
+    "phone": "425-587-3544",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Jay Arnold",
+    "phone": "425-587-3535",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "afalcone@kirklandwa.gov",
+    "name": "Amy Falcone",
+    "phone": "425-587-3526",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jpascal@kirklandwa.gov",
+    "name": "Jon Pascal",
+    "phone": "425-587-3530",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "prems@kirklandwa.gov",
+    "name": "Shilpa Prem",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "johnt@kirklandwa.gov",
+    "name": "John Tymczyszyn",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.kirklandwa.gov/Government/City-Council"
+   }
+  ]
+ },
+ "5336745": {
+  "body": "City Council",
+  "how": "The council's page says Lacey voters elect seven councilmembers from the community and the council selects a mayor and deputy mayor; each member holds a numbered position, with no districts.",
+  "name": "Lacey",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "andy.ryder@cityoflacey.org",
+    "name": "Andy Ryder",
+    "phone": "(360) 522-5192",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "malcolm.miller@cityoflacey.org",
+    "name": "Malcolm Miller",
+    "phone": "(360) 522-5176",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "lenny.greenstein@cityoflacey.org",
+    "name": "Lenny Greenstein",
+    "phone": "(360) 481-2762",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "kim.sauer@cityoflacey.org",
+    "name": "Kim Sauer",
+    "phone": "360-865-6543",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "maren.turner@cityoflacey.org",
+    "name": "Maren Turner",
+    "phone": "(360) 884-6919",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ryan.siu@cityoflacey.org",
+    "name": "Ryan Siu",
+    "phone": "(360) 522-5194",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "carolyn.cox@cityoflacey.org",
+    "name": "Carolyn Cox",
+    "phone": "(360) 522-5196",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://cityoflacey.org/government/lacey-city-council/"
+   }
+  ]
+ },
+ "5337900": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Lake Stevens",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kurt Hilt",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lakestevenswa.gov/65/Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "saraya@lakestevenswa.gov",
+    "name": "Sabina Araya",
+    "phone": "(425) 530-4315",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "bmcmanus@lakestevenswa.gov",
+    "name": "Brian McManus",
+    "phone": "(425) 622-2940",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "rdonoghue@lakestevenswa.gov",
+    "name": "Ryan Donoghue",
+    "phone": "(425) 903-6771",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "kshipman@lakestevenswa.gov",
+    "name": "Kymm Shipman",
+    "phone": "(425) 870-1767",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "ajorstad@lakestevenswa.gov",
+    "name": "Anji Jorstad",
+    "phone": "(425) 407-3147",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "tedwards@lakestevenswa.gov",
+    "name": "Tosha Edwards",
+    "phone": "(425) 530-4637",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   },
+   {
+    "byWard": false,
+    "email": "npackard@lakestevenswa.gov",
+    "name": "Nathan Packard",
+    "phone": "(425)-879-4929",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.lakestevenswa.gov/Directory.aspx?DID=10"
+   }
+  ]
+ },
+ "5338038": {
+  "body": "City Council",
+  "how": "The council's page says Lakewood is a code city with a council-manager form of government, that its seven members each hold a numbered position, and that the council elects one of its members as mayor. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Lakewood",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Paul Bocchi",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Ellen Talbo",
+    "phone": "(253) 970-2296",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Brandstetter",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Philip Lindholm",
+    "phone": "(253) 401-6825",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan Pearson",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Patti Belle",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   },
+   {
+    "byWard": false,
+    "name": "J. Trestin Lauricella",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://cityoflakewood.us/city-council/"
+   }
+  ]
+ },
+ "5340245": {
+  "body": "City Council",
+  "how": "The council's page says Longview is a non-charter code city under the council-manager form of RCW chapter 35A.13 and lists its members with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities), and the council chooses one of its members as mayor (RCW 35A.13.030).",
+  "name": "Longview",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Erik Halvorson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Keith Young",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Bryant",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Claxton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ruth Kendall",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Kalei LaFave",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Wayne Nichols",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://mylongview.com/497/City-Council"
+   }
+  ]
+ },
+ "5340840": {
+  "body": "City Council",
+  "how": "The council's page says its seven members are elected at-large for four-year terms.",
+  "name": "Lynnwood",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "George Hurst",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/Mayor-George-Hurst"
+   },
+   {
+    "byWard": false,
+    "name": "Derica Escamilla",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Isabel Mata",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Bryce Owings",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Nick Coelho",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Leutwyler",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Chelsea Wright",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "David Parshall",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.lynnwoodwa.gov/Government/City-Council"
+   }
+  ]
+ },
+ "5343150": {
+  "body": "City Council",
+  "how": "The council's page says it consists of seven elected representatives from the City of Maple Valley, and each member's page gives a numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Maple Valley",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "sean.kelly@maplevalleywa.gov",
+    "name": "Sean P. Kelly",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/seank.php"
+   },
+   {
+    "byWard": false,
+    "email": "didem.pierson@maplevalleywa.gov",
+    "name": "Didem Pierson",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/didem_pierson.php"
+   },
+   {
+    "byWard": false,
+    "email": "leslie.burberry@maplevalleywa.gov",
+    "name": "Les Burberry",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/les_burberry.php"
+   },
+   {
+    "byWard": false,
+    "email": "victoria.schroff@maplevalleywa.gov",
+    "name": "Victoria Schroff",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/victoria_schroff.php"
+   },
+   {
+    "byWard": false,
+    "email": "syd.dawson@maplevalleywa.gov",
+    "name": "Syd Dawson",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/syd_dawson.php"
+   },
+   {
+    "byWard": false,
+    "email": "dana.parnello@maplevalleywa.gov",
+    "name": "Dana Parnello",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/danap.php"
+   },
+   {
+    "byWard": false,
+    "email": "john.herbert@maplevalleywa.gov",
+    "name": "John Herbert",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.maplevalleywa.gov/government/city_council/council_members/john_herbert.php"
+   }
+  ]
+ },
+ "5343955": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The mayor's page says the mayor was elected to the office.",
+  "name": "Marysville",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jnehring@marysvillewa.gov",
+    "name": "Jon Nehring",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.marysvillewa.gov/187/Office-of-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "mstevens@marysvillewa.gov",
+    "name": "Michael A. Stevens",
+    "phone": "360-618-1526",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "pcondyles@marysvillewa.gov",
+    "name": "Peter Condyles",
+    "phone": "425-501-6578",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mjames@marysvillewa.gov",
+    "name": "Mark A. James",
+    "phone": "425-971-0030",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dperkins@marysvillewa.gov",
+    "name": "Dan Perkins",
+    "phone": "425-238-8212",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "krichards@marysvillewa.gov",
+    "name": "Kelly Richards",
+    "phone": "360-363-8795",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "smuller@marysvillewa.gov",
+    "name": "Stephen C. Muller",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "knorton@marysvillewa.gov",
+    "name": "Kamille Norton",
+    "phone": "360-926-3399",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.marysvillewa.gov/264/City-Council"
+   }
+  ]
+ },
+ "5345005": {
+  "body": "City Council",
+  "how": "The council's page lists its members with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The council's page says the city operates under the council-manager form of government with a council of seven elected members.",
+  "name": "Mercer Island",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "david.rosenbaum@mercerisland.gov",
+    "name": "David Rosenbaum",
+    "phone": "(206) 275-7996",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "daniel.becker@mercerisland.gov",
+    "name": "Daniel Becker",
+    "phone": "(206) 275-7995",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "lisa.anderl@mercerisland.gov",
+    "name": "Lisa Anderl",
+    "phone": "(206) 275-7994",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "julie.hsieh@mercerisland.gov",
+    "name": "Julie Hsieh",
+    "phone": "(206) 275-7997",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "craig.reynolds@mercerisland.gov",
+    "name": "Craig Reynolds",
+    "phone": "(206) 275-7991",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "wendy.weiker@mercerisland.gov",
+    "name": "Wendy Weiker",
+    "phone": "(206) 275-7992",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   },
+   {
+    "byWard": false,
+    "email": "ted.weinberg@mercerisland.gov",
+    "name": "Ted Weinberg",
+    "phone": "(206) 275-7993",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mercerisland.gov/citycouncil"
+   }
+  ]
+ },
+ "5347245": {
+  "body": "City Council",
+  "how": "The council's page says council members are elected by the voters and represent the entire community, and the mayor is elected by the council members.",
+  "name": "Moses Lake",
+  "page": "https://www.cityofml.com/126/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dswartz@cityofml.com",
+    "name": "Dustin Swartz",
+    "phone": "509-764-3762",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "jdavis@cityofml.com",
+    "name": "Jeremy Davis",
+    "phone": "509-764-3767",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "dmyers@cityofml.com",
+    "name": "Don Myers",
+    "phone": "509-764-3766",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "mfancher@cityofml.com",
+    "name": "Mark Fancher",
+    "phone": "509-764-3765",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "jgraves@cityofml.com",
+    "name": "Joel Graves",
+    "phone": "509-764-3763",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "vlombardi@cityofml.com",
+    "name": "Victor Lombardi",
+    "phone": "509-764-3764",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   },
+   {
+    "byWard": false,
+    "email": "dskaug@cityofml.com",
+    "name": "David Skaug",
+    "phone": "509-764-3768",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.cityofml.com/Directory.aspx?DID=24"
+   }
+  ]
+ },
+ "5347560": {
+  "body": "City Council",
+  "how": "The council's page says it has two members from each of the city's three wards and one representing the city at large. In the Secretary of State's precinct results of the 4 November 2025 general election, the Ward 1, 2 and 3 contests were each on the ballot in all 23 precincts that voted on the at-large seat, so the whole city elects each ward's member as well as the members at large.",
+  "name": "Mount Vernon",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Peter Donovan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.mountvernonwa.gov/91/Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Navor Tercero",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Randy West",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Hannah Oliver",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Andrew Vander Stoep",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Melissa Beaton",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Mary Hudson",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Demi Daman",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.mountvernonwa.gov/98/City-Council"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5351300": {
+  "body": "City Council",
+  "how": "The council's page says Position 1 is the mayor's position and the mayor is elected by the citizens to it, and lists the other members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Olympia",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dpayne@ci.olympia.wa.us",
+    "name": "Dontae Payne",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "yhuynh@ci.olympia.wa.us",
+    "name": "Yến Huỳnh",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "dmadrone@ci.olympia.wa.us",
+    "name": "Dani Madrone",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "cgilman@ci.olympia.wa.us",
+    "name": "Clark Gilman",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "kgreen@ci.olympia.wa.us",
+    "name": "Kelly Green",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "rvanderp@ci.olympia.wa.us",
+    "name": "Robert Vanderpool",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "pberendt@ci.olympia.wa.us",
+    "name": "Paul Berendt",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.olympiawa.gov/government/city_council___mayor/index.php"
+   }
+  ]
+ },
+ "5353545": {
+  "body": "City Council",
+  "how": "The council's page lists six members for Districts 1 to 6 and one at large, with the mayor and mayor pro-tem among the district members. In the Secretary of State's precinct results of the 4 November 2025 general election, each district's contest was on the ballot in 10 to 20 precincts; in 2023 the at-large contest was on the ballot in all 80, so each district's voters elect its member.",
+  "name": "Pasco",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Charles Grimm",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Mark A. Figueroa",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Leo Perales",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Joe Cotta",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "David Milne",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Calixto Hernandez",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": false,
+    "name": "Abel Campos",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pasco-wa.gov/122/City-Council"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5356625": {
+  "body": "City Council",
+  "how": "The council's page lists one member at large and two for each of Wards 1 to 3, and the mayor is elected separately. The city code divides the city into three wards, each represented by two councilmembers, with one councilmember elected at large, and says each councilmember except the one at large is nominated and elected by the voters of the ward the member represents (Pullman City Code 1.76.010 and 1.76.020).",
+  "name": "Pullman",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Francis A. Benjamin",
+    "phone": "509-338-3316",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.pullman-wa.gov/government/mayor.php"
+   },
+   {
+    "byWard": false,
+    "name": "Eric Fejeran",
+    "phone": "(509) 338-3195",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php"
+   },
+   {
+    "byWard": true,
+    "name": "Bryan MacDonald",
+    "phone": "(509) 338-3192",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Ann Parks",
+    "phone": "(509) 338-3193",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Nathan Weller",
+    "phone": "(509) 338-3196",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Trevor Vance",
+    "phone": "(509) 338-3194",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Pat Wright",
+    "phone": "(509) 338-3197",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tawny Szumlas",
+    "phone": "(509) 338-3191",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.pullman-wa.gov/government/city_council/index.php",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5356695": {
+  "body": "City Council",
+  "how": "The council's page lists two members for each of Districts 1 to 3 and one at large; a member's page says the at-large member is the only one elected by voters citywide. In the Secretary of State's precinct results of the 4 November 2025 general election, each district's contest was on the ballot in 9 to 11 of the 30 precincts that voted for municipal court judge.",
+  "name": "Puyallup",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Ned Witting",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.puyallupwa.gov/669/Mayor---Ned-Witting",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Lauren Adler",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jim Kastama",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Dennis King",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Dean Johnson",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Lindsay Smolko",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Renne Gilliam",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.puyallupwa.gov/633/Meet-the-Council"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5357535": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The council's page says Positions 3 and 5 will be vacant from January 2027, when their members join the state House, and that the council will fill them.",
+  "name": "Redmond",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Angela Birney",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.redmond.gov/284/Office-of-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "sparsi@redmond.gov",
+    "name": "Sayna Parsi",
+    "phone": "425-556-5845",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "vprakriya@redmond.gov",
+    "name": "Vivek Prakriya",
+    "phone": "425-588-1619",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jforsythe@redmond.gov",
+    "name": "Jessica Forsythe",
+    "phone": "425-305-7206",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mstuart@redmond.gov",
+    "name": "Melissa Stuart",
+    "phone": "425-588-6550",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "vkritzer@redmond.gov",
+    "name": "Vanessa Kritzer",
+    "phone": "425-305-9892",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "msoni@redmond.gov",
+    "name": "Menka Soni",
+    "phone": "425-380-1324",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "anuevacamina@redmond.gov",
+    "name": "Angie Nuevacamina",
+    "phone": "425-556-5846",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.redmond.gov/189/City-Council"
+   }
+  ]
+ },
+ "5357745": {
+  "body": "City Council",
+  "how": "The council's page lists its members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities). The city has a mayor-council form of government.",
+  "name": "Renton",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Armondo Pavone",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.rentonwa.gov/Government/Mayor-Armondo-Pavone"
+   },
+   {
+    "byWard": false,
+    "name": "James Alberson, Jr.",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Carmen Rivera",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Valerie O’Halloran",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan McIrvin",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ed Prince",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Ruth Pérez",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Kim-Khánh Văn",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.rentonwa.gov/Government/City-Council"
+   }
+  ]
+ },
+ "5358235": {
+  "body": "City Council",
+  "how": "The council's page says voters elect seven council members at large, who represent the entire community, not individual districts, and that the council members elect a mayor from among themselves.",
+  "name": "Richland",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Theresa Richardson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jhoanna Jones",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Pat Holten",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Todd Samuel",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Shayne VanDyke",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Kurt Maier",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan Whitten",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.richlandwa.gov/government/city-leadership/city-council"
+   }
+  ]
+ },
+ "5361115": {
+  "body": "City Council",
+  "how": "The council's page says the council is elected at large by the community and selects one of its members to serve as mayor and another as deputy mayor.",
+  "name": "Sammamish",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jamato@sammamish.us",
+    "name": "Josh Amato",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "alam@sammamish.us",
+    "name": "Amy Lam",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ro'farrell@sammamish.us",
+    "name": "Roisin O'Farrell",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ktreen@sammamish.us",
+    "name": "Kent Treen",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "mboyer@sammamish.us",
+    "name": "Michael Boyer",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "pstuart@sammamish.us",
+    "name": "Pam Stuart",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "dtreen@sammamish.us",
+    "name": "Debbie Treen",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.sammamish.us/government/city-council/"
+   }
+  ]
+ },
+ "5362288": {
+  "body": "City Council",
+  "how": "The council's page says residents elect the councilmembers and lists each in a numbered position, with no districts, the mayor and deputy mayor among them. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "SeaTac",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "megal@seatacwa.gov",
+    "name": "Mohamed Egal",
+    "phone": "206-437-2973",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "snegusse@seatacwa.gov",
+    "name": "Senayet Negusse",
+    "phone": "206-586-1915",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "ckonya@seatacwa.gov",
+    "name": "Caitlin Konya",
+    "phone": "206-677-2858",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "pkwon@seatacwa.gov",
+    "name": "Peter Kwon",
+    "phone": "206-418-8033",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "jlovell@seatacwa.gov",
+    "name": "James W. Lovell",
+    "phone": "206-960-1466",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "babdullahi@seatacwa.gov",
+    "name": "Bedria Abdullahi",
+    "phone": "206-677-4239",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   },
+   {
+    "byWard": false,
+    "email": "jvinson@seatacwa.gov",
+    "name": "Joe Vinson",
+    "phone": "206-771-0414",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.seatacwa.gov/Council-and-departments/City-Council/Councilmembers"
+   }
+  ]
+ },
+ "5363000": {
+  "body": "City Council",
+  "how": "The council's page lists seven members for Districts 1 to 7 and two, in Positions 8 and 9, who are citywide, representing all of Seattle.",
+  "name": "Seattle",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Katie B. Wilson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.seattle.gov/mayor"
+   },
+   {
+    "byWard": true,
+    "email": "rob.saka@seattle.gov",
+    "name": "Rob Saka",
+    "phone": "(206) 684-8801",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "eddie.lin@seattle.gov",
+    "name": "Eddie Lin",
+    "phone": "(206) 684-8802",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "joy.hollingsworth@seattle.gov",
+    "name": "Joy Hollingsworth",
+    "phone": "(206) 684-8803",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "maritza.rivera@seattle.gov",
+    "name": "Maritza Rivera",
+    "phone": "(206) 684-8804",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "nilu.jenks@seattle.gov",
+    "name": "Nilu Jenks",
+    "phone": "(206) 684-8805",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "dan.strauss@seattle.gov",
+    "name": "Dan Strauss",
+    "phone": "(206) 684-8806",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "robert.kettle@seattle.gov",
+    "name": "Robert Kettle",
+    "phone": "(206) 684-8807",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.seattle.gov/council/members",
+    "ward": "7"
+   },
+   {
+    "byWard": false,
+    "email": "alexismercedes.rinck@seattle.gov",
+    "name": "Alexis Mercedes Rinck",
+    "phone": "(206) 684-8808",
+    "role": "Council member",
+    "seat": "Position 8",
+    "sourceUrl": "https://www.seattle.gov/council/members"
+   },
+   {
+    "byWard": false,
+    "email": "dionne.foster@seattle.gov",
+    "name": "Dionne Foster",
+    "phone": "(206) 684-8809",
+    "role": "Council member",
+    "seat": "Position 9",
+    "sourceUrl": "https://www.seattle.gov/council/members"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5363960": {
+  "body": "City Council",
+  "how": "The council's page says all seven members are elected at large and serve the city as a whole, and that the council chooses a mayor and deputy mayor from among its members at its first meeting of the year after an election.",
+  "name": "Shoreline",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Betsy Robertson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Eben Pobee",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Annette Ademasu",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Laura Mork",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Roberts",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Keith Scully",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Valerie Snider",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.shorelinewa.gov/government/elected-and-appointed-officials/shoreline-city-council"
+   }
+  ]
+ },
+ "5367000": {
+  "body": "City Council",
+  "how": "The council's members page lists a council president and two members for each of Districts 1 to 3; the mayor is elected separately. In the Secretary of State's precinct results of the 4 November 2025 general election, the contests for the three districts were on the ballot in 45, 59 and 62 of the 164 precincts that voted on the municipal court judges, and in those of 7 November 2023 the council president's and the mayor's were in all 164, so each district's voters elect its two members and the whole city elects the council president.",
+  "name": "Spokane",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Lisa Brown",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://my.spokanecity.org/mayor/"
+   },
+   {
+    "byWard": false,
+    "email": "bwilkerson@spokanecity.org",
+    "name": "Betsy Wilkerson",
+    "role": "Council member",
+    "seat": "Council President",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/"
+   },
+   {
+    "byWard": true,
+    "email": "mcathcart@spokanecity.org",
+    "name": "Michael Cathcart",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "sdixit@spokanecity.org",
+    "name": "Sarah Dixit",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "pdillon@spokanecity.org",
+    "name": "Paul Dillon",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "ktelis@spokanecity.org",
+    "name": "Kate Telis",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "kklitzke@spokanecity.org",
+    "name": "Kitty Klitzke",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "zzappone@spokanecity.org",
+    "name": "Zack Zappone",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://my.spokanecity.org/citycouncil/members/",
+    "ward": "3"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5367167": {
+  "body": "City Council",
+  "how": "The council's page says Spokane Valley is a non-charter code city under the council-manager plan and that the council chooses a chair from among its members who has the title of mayor; it lists the members by numbered position, with no districts. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Spokane Valley",
+  "page": "https://www.spokanevalleywa.gov/193/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lpadden@spokanevalleywa.gov",
+    "name": "Laura Padden",
+    "phone": "509-720-5061",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=23"
+   },
+   {
+    "byWard": false,
+    "email": "mkelly@spokanevalleywa.gov",
+    "name": "Mike Kelly",
+    "phone": "509-720-5066",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=17"
+   },
+   {
+    "byWard": false,
+    "email": "jyaeger@spokanevalleywa.gov",
+    "name": "Jessica Yaeger",
+    "phone": "509-720-5064",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=18"
+   },
+   {
+    "byWard": false,
+    "email": "amerkel@spokanevalleywa.gov",
+    "name": "Al Merkel",
+    "phone": "509-720-5062",
+    "phonesExtra": [
+     "cell 509-828-0097"
+    ],
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=19"
+   },
+   {
+    "byWard": false,
+    "email": "bwick@spokanevalleywa.gov",
+    "name": "Ben Wick",
+    "phone": "509-720-5065",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=20"
+   },
+   {
+    "byWard": false,
+    "email": "phaley@spokanevalleywa.gov",
+    "name": "Pam Haley",
+    "phone": "509-720-5060",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=21"
+   },
+   {
+    "byWard": false,
+    "email": "thattenburg@spokanevalleywa.gov",
+    "name": "Tim Hattenburg",
+    "phone": "509-720-5063",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.spokanevalleywa.gov/directory.aspx?EID=22"
+   }
+  ]
+ },
+ "5370000": {
+  "body": "City Council",
+  "how": "Each council member's page names the district or at-large position the member holds. In the Secretary of State's precinct results of the 4 November 2025 general election, the contests for Districts 2, 4 and 5 were each on the ballot in 28 to 33 precincts, and the mayor's and at-large Position 6's in all 151, so each district's voters elect its member.",
+  "name": "Tacoma",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anders Ibsen",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://tacoma.gov/government/departments/city-council/"
+   },
+   {
+    "byWard": true,
+    "name": "John Hines",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-john-hines/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Sarah Rumbaugh",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-sarah-rumbaugh/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Jamika Scott",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-jamika-scott/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Sandesh Sadalge",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-sandesh-sadalge/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Chanjolee \"Joe\" Bushnell",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://tacoma.gov/profile/deputy-mayor-chanjolee-joe-bushnell/",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Latasha Palmer",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-latasha-palmer/"
+   },
+   {
+    "byWard": false,
+    "name": "Olgy Diaz",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-olgy-diaz/"
+   },
+   {
+    "byWard": false,
+    "name": "Kristina Walker",
+    "role": "Council member",
+    "seat": "Position 8",
+    "sourceUrl": "https://tacoma.gov/profile/council-member-kristina-walker/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "5372905": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and seven council members by numbered position, with no districts; the mayor is elected separately. In the Secretary of State's precinct results of the 4 November 2025 general election, the contests for Positions 4, 5 and 6 and for mayor were each on the ballot in the same 23 precincts, so the whole city elects each position. In a Washington code city, council positions are elected by the whole city unless the city's charter or an ordinance provides for wards (RCW 35A.12.040, which RCW 35A.13.020 applies to council-manager cities).",
+  "name": "Tumwater",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "ldahlhoff@ci.tumwater.wa.us",
+    "name": "Leatta Dahlhoff",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "bweedon@ci.tumwater.wa.us",
+    "name": "Brandon Weedon",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "ajefferson@ci.tumwater.wa.us",
+    "name": "Angela Jefferson",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "jcathey@ci.tumwater.wa.us",
+    "name": "Joan Cathey",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "eswarthout@ci.tumwater.wa.us",
+    "name": "Eileen Swarthout",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "msullivan@ci.tumwater.wa.us",
+    "name": "Meghan Sullivan",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "pagabi@ci.tumwater.wa.us",
+    "name": "Peter Agabi",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "kvonholtz@ci.tumwater.wa.us",
+    "name": "Kelly Von Holtz",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.ci.tumwater.wa.us/government/mayor-city-council"
+   }
+  ]
+ },
+ "5373465": {
+  "body": "City Council",
+  "how": "The council's page says each council member is directly elected by the citizens of University Place and the council elects the mayor from among its members.",
+  "name": "University Place",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "stanflemming@cityofup.com",
+    "name": "Stan Flemming",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "jfigueroa@cityofup.com",
+    "name": "Javier Figueroa",
+    "phone": "253.682.7379",
+    "role": "Council member",
+    "seat": "Position 1",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "fboykin@cityofup.com",
+    "name": "Frank Boykin",
+    "role": "Council member",
+    "seat": "Position 2",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "acunningham@cityofup.com",
+    "name": "Alecia Cunningham",
+    "phone": "253.318.5843",
+    "role": "Council member",
+    "seat": "Position 3",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ewood@cityofup.com",
+    "name": "Edward Wood",
+    "phone": "253.677.5707",
+    "role": "Council member",
+    "seat": "Position 4",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dmccluskey@cityofup.com",
+    "name": "Denise McCluskey",
+    "role": "Council member",
+    "seat": "Position 5",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mgrassi@cityofup.com",
+    "name": "Melanie Grassi",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.cityofup.com/252/City-Council"
+   }
+  ]
+ },
+ "5374060": {
+  "body": "City Council",
+  "how": "The council's page says its seven members, including the mayor, are elected at large for four-year terms.",
+  "name": "Vancouver",
+  "page": "https://cityofvancouver.us/departments/mayor-city-council/",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Anne McEnerny-Ogle",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Sarah J. Fox",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Bart Hansen",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Kim D. Harless",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Diana H. Perez",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Ty Stober",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   },
+   {
+    "byWard": false,
+    "name": "Erik Paulsen",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofvancouver.us/government/mayor-and-city-council/mayor-and-council-bios/"
+   }
+  ]
+ },
+ "5375775": {
+  "body": "City Council",
+  "how": "The council's page says the city is divided into four wards, Central, South, East and West, with three members elected at large, that council members are elected by the city's voters, and that the council selects the mayor and mayor pro tem. In the Secretary of State's precinct results of the 4 November 2025 and 7 November 2023 general elections, every ward position's contest was on the ballot in all 30 of the city's precincts, as the at-large positions' were, so the whole city elects each ward's member as well as the members at large.",
+  "name": "Walla Walla",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "greyna@wallawallawa.gov",
+    "name": "Gustavo Reyna",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "ebrown@wallawallawa.gov",
+    "name": "Emily Brown",
+    "role": "Council member",
+    "seat": "Position 6",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "smoss@wallawallawa.gov",
+    "name": "Steve Moss",
+    "role": "Council member",
+    "seat": "Position 7",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "email": "reskil@wallawallawa.gov",
+    "name": "Rick Eskil",
+    "role": "Council member",
+    "seat": "South Ward",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council",
+    "ward": "South"
+   },
+   {
+    "byWard": false,
+    "email": "routlaw@wallawallawa.gov",
+    "name": "Rodney Outlaw",
+    "role": "Council member",
+    "seat": "Central Ward",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council",
+    "ward": "Central"
+   },
+   {
+    "byWard": false,
+    "email": "mwillis@wallawallawa.gov",
+    "name": "Monte A. Willis",
+    "role": "Council member",
+    "seat": "East Ward",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council",
+    "ward": "East"
+   },
+   {
+    "byWard": false,
+    "email": "jrobinson@wallawallawa.gov",
+    "name": "Jeffrey Robinson",
+    "role": "Council member",
+    "seat": "West Ward",
+    "sourceUrl": "https://www.wallawallawa.gov/government/city-council",
+    "ward": "West"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "5377105": {
+  "body": "City Council",
+  "how": "The council's page lists one member for each of Districts 1 to 5 and two at large, At-Large A and B; the mayor is elected separately. In the Secretary of State's precinct results of the 4 November 2025 general election, the contests for Districts 2 and 3 were on the ballot in 10 and 8 of the 37 precincts that voted on At-Large B, and in those of 7 November 2023 the contests for Districts 1, 4 and 5 were in 6, 8 and 9 of the 37 that voted for mayor, so each district's voters elect its member.",
+  "name": "Wenatchee",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mike Poirier",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/mayor-s-office/meet-the-mayor"
+   },
+   {
+    "byWard": true,
+    "name": "Jose Luis Cuevas",
+    "phone": "(509) 881-1256",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Doug Miller",
+    "phone": "(509) 679-4805",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Top Rojanasthien",
+    "phone": "(509) 670-6750",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Travis Hornby",
+    "phone": "(509) 429-5729",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Charlie Atkinson",
+    "phone": "(509) 888-6270",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Linda Herald",
+    "phone": "(509) 670-0309",
+    "role": "Council member",
+    "seat": "At large A",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members"
+   },
+   {
+    "byWard": false,
+    "name": "Mayra Navarro Gomez",
+    "phone": "(509) 423-3916",
+    "role": "Council member",
+    "seat": "At large B",
+    "sourceUrl": "https://www.wenatcheewa.gov/government/wenatchee-city-council/meet-the-council-members"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "5380010": {
+  "body": "City Council",
+  "how": "The council's page lists one member for each of seven districts, the mayor and assistant mayor among them, and its filing page says only registered voters of a district may vote for that district's council position, in both the primary and the general election.",
+  "name": "Yakima",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Matt Brown",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Leo Roy",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Felisa Gonzalez",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Patricia Byers",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Juliet Potrykus",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Glenn",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Reedy Berg",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.yakimawa.gov/council",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ }
+}

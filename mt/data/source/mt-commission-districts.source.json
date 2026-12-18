@@ -1,0 +1,21 @@
+{
+ "districts_per_county": {
+  "Big Horn County": 3,
+  "Blaine County": 3,
+  "Deer Lodge County": 5,
+  "Madison County": 3,
+  "Roosevelt County": 3,
+  "Rosebud County": 3
+ },
+ "fetched": "2026-12-03",
+ "fingerprint": {
+  "districts": 20,
+  "sha256": "46c6472b169e64bfd07f764999df06e4046a4d03818738141a6ddbfe5e25b0d4"
+ },
+ "item": null,
+ "layer": "https://ftpgeoinfo.msl.mt.gov/Data/Spatial/MSDI/AdministrativeBoundaries/MontanaCountyCommissionerDistricts_shp.zip",
+ "layer_edited": null,
+ "part_records_joined": 0,
+ "shipped_sha256": "92769e4307db5843b804499f1922051663a6e2d01db5e5a4cc91dfc2d780eb5c",
+ "skipped_records": 157
+}

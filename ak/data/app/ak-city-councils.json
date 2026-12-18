@@ -1,0 +1,297 @@
+{
+ "0203000": {
+  "body": "Assembly",
+  "how": "The voters of each of the municipality's six assembly districts elect two assembly members, and the whole municipality elects the mayor (the Municipal Charter, section 4.01; in the official results of the April 2026 election each district's contest drew only its own voters).",
+  "name": "Anchorage",
+  "note": "As listed on the Municipality of Anchorage's own website, from the list of members its assembly page shows.",
+  "page": "https://www.muni.org/departments/assembly/members_leadership/assembly_members.php",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Suzanne LaFrance",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.muni.org/departments/mayors_office/index.php"
+   },
+   {
+    "byWard": true,
+    "email": "sydney.scout@anchorageak.gov",
+    "name": "Sydney Scout",
+    "phone": "text 907-229-4908",
+    "role": "Assembly member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "daniel.volland@anchorageak.gov",
+    "name": "Daniel Volland",
+    "role": "Assembly member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "jared.d.goecker@anchorageak.gov",
+    "name": "Jared Goecker",
+    "phone": "907-343-4113",
+    "role": "Assembly member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "donald.handeland@anchorageak.gov",
+    "name": "Donald Handeland",
+    "phone": "907-268-1173",
+    "role": "Assembly member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Anna Brawley",
+    "phone": "907-343-4116",
+    "role": "Assembly member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "kameron.perez-verdia@anchorageak.gov",
+    "name": "Kameron Perez-Verdia",
+    "phone": "907-343-4115",
+    "role": "Assembly member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "erin.baldwin.day@anchorageak.gov",
+    "name": "Erin Baldwin Day",
+    "phone": "907-343-4117",
+    "role": "Assembly member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "janice.park@anchorageak.gov",
+    "name": "Janice Park",
+    "phone": "office 907-343-4118",
+    "phonesExtra": [
+     "cell 907-229-1504"
+    ],
+    "role": "Assembly member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "george.martinez2@anchorageak.gov",
+    "name": "George Martinez",
+    "phone": "907-343-4120",
+    "role": "Assembly member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "yarrow.silvers@anchorageak.gov",
+    "name": "Yarrow Silvers",
+    "phone": "907-343-4119",
+    "role": "Assembly member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "zac.johnson@anchorageak.gov",
+    "name": "Zac Johnson",
+    "phone": "907-206-0753",
+    "role": "Assembly member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "keith.mccormick@anchorageak.gov",
+    "name": "Keith McCormick",
+    "phone": "907-343-4121",
+    "role": "Assembly member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.muni.org/_includes_/published/catalogue.json",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "Assembly District"
+ },
+ "0224230": {
+  "body": "City Council",
+  "how": "The whole city elects the mayor and each of the six council members, who hold lettered seats (the city's council page; in the official results of the October 2026 election, Seats E and F were on the ballot in every city precinct).",
+  "name": "Fairbanks",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mindy O'Neall",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.fairbanks.gov/mayors-office"
+   },
+   {
+    "byWard": false,
+    "name": "Jerry Cleworth",
+    "phone": "907-452-6461",
+    "role": "Council member",
+    "seat": "Seat A",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Valerie Therrien",
+    "phone": "907-388-0272",
+    "role": "Council member",
+    "seat": "Seat B",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Sue Sprinkle",
+    "phone": "907-460-1916",
+    "role": "Council member",
+    "seat": "Seat C",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Crystal Tidwell",
+    "phone": "907-460-1376",
+    "role": "Council member",
+    "seat": "Seat D",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Aaron Lojewski",
+    "phone": "907-978-1766",
+    "role": "Council member",
+    "seat": "Seat E",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "John Ringstad",
+    "phone": "907-590-2026",
+    "role": "Council member",
+    "seat": "Seat F",
+    "sourceUrl": "https://www.fairbanks.gov/city-council"
+   }
+  ]
+ },
+ "0236400": {
+  "body": "Assembly",
+  "how": "Three assembly members must live in each of two assembly districts and two may live anywhere in the city and borough, and every voter in the city and borough votes for every seat and for the mayor (the City and Borough's 2026 guide for candidates).",
+  "name": "Juneau",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "beth.weldon@juneau.gov",
+    "name": "Beth Weldon",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members"
+   },
+   {
+    "byWard": false,
+    "email": "ella.adkison@juneau.gov",
+    "name": "Ella Adkison",
+    "phone": "cell (907) 328-9724",
+    "role": "Assembly member",
+    "seat": "Areawide",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members"
+   },
+   {
+    "byWard": false,
+    "email": "paul.kelly@juneau.gov",
+    "name": "Paul Roy Kelly",
+    "phone": "cell (907) 240-3447",
+    "role": "Assembly member",
+    "seat": "Areawide",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members"
+   },
+   {
+    "byWard": false,
+    "email": "mila.cosgrove@juneau.gov",
+    "name": "Mila Cosgrove",
+    "role": "Assembly member",
+    "seat": "District 1",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "gregory.smith@juneau.gov",
+    "name": "Greg Smith",
+    "phone": "cell (907) 500-8567",
+    "role": "Assembly member",
+    "seat": "District 1",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "neil.steininger@juneau.gov",
+    "name": "Neil Steininger",
+    "phone": "cell (312) 315-9291",
+    "role": "Assembly member",
+    "seat": "District 1",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "email": "nano.brooks@juneau.gov",
+    "name": "Nano Brooks",
+    "phone": "cell (907) 723-7515",
+    "role": "Assembly member",
+    "seat": "District 2",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "maureen.hall@juneau.gov",
+    "name": "Maureen Hall",
+    "phone": "cell (907) 209-0799",
+    "role": "Assembly member",
+    "seat": "District 2",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "email": "joyce.niven@juneau.gov",
+    "name": "Joyce Niven",
+    "role": "Assembly member",
+    "seat": "District 2",
+    "sourceUrl": "https://juneau.org/assembly/assembly-members",
+    "ward": "2"
+   }
+  ],
+  "wardWord": "Assembly District"
+ }
+}

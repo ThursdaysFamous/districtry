@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "30.27467,-97.74035"; // Texas State Capitol, 1100 Congress Avenue, Austin, Travis County
-const OFFLINE = ["county", "us-house", "tx-senate", "tx-house"];
-const EXPECT_DISTRICT = { "county": "Travis County", "us-house": "10", "tx-senate": "14", "tx-house": "49" };
+const OFFLINE = ["county", "us-house", "tx-senate", "tx-house", "tx-court-of-appeals"];
+const EXPECT_DISTRICT = { "county": "Travis County", "us-house": "37", "tx-senate": "14", "tx-house": "49", "tx-court-of-appeals": "3rd Court of Appeals District" };
 const NEGATIVE_POINT = "28.50000,-101.50000"; // The Coahuila desert in Mexico, about 60 km south of the Rio Grande opposite Del Rio — outside Texas and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (controls: the State Capitol returns Texas, and a point in Chihuahua returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS IN ANOTHER COUNTRY, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Texas";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 18;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "TexasExplorer";
@@ -524,6 +524,55 @@ try {
     await context.close();
   }
 
+  // 1c. A DISTRICT BY NAME, answered from this app's own index of its U.S.
+  //     House, Senate and House districts (scripts/build_district_search.py
+  //     --national), with the state named as a reader in another app would
+  //     name it, so the words every app hands over (#q=) resolve here alone.
+  //     The district is selected, its layer comes on and its card names it,
+  //     and the geocoder is never asked.
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    let geocoderCalls = 0;
+    const page = await booted(context, `${BASE}#q=${encodeURIComponent("Texas Senate District 14")}`, async (p) => {
+      await p.route("**/photon.komoot.io/**", (route) => {
+        geocoderCalls += 1;
+        route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
+      });
+    });
+    await page
+      .waitForFunction(() => [...document.querySelectorAll(".card-id-pill")].some((e) => /District 14\b/.test(e.textContent)),
+        null, { timeout: QUERY_TIMEOUT })
+      .catch(() => {});
+    const found = await page.evaluate(() => ({
+      status: (document.getElementById("geo-status").textContent || "").trim(),
+      on: !!(document.getElementById("toggle-tx-senate") || {}).checked,
+      pills: [...document.querySelectorAll(".card-id-pill")].map((e) => e.textContent).filter(Boolean),
+    }));
+    check("a Senate district named with its state is selected and its layer turned on",
+      /^Selected: State Senate District 14 \(/.test(found.status) && found.on, `status=${found.status.slice(0, 70)} on=${found.on}`);
+    check("the searched Senate district's card names that district", found.pills.some((t) => /District 14\b/.test(t)),
+      JSON.stringify(found.pills));
+    check("a district name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
+    await context.close();
+  }
+  // ...and a city council district by its city and its own label, from the
+  // ward file the City Council District layer draws (since 2026-12-03)
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#q=${encodeURIComponent("Austin District 2")}`);
+    await page
+      .waitForFunction(() => /^Selected: /.test(document.getElementById("geo-status").textContent || ""), null, { timeout: QUERY_TIMEOUT })
+      .catch(() => {});
+    const found = await page.evaluate(() => ({
+      status: (document.getElementById("geo-status").textContent || "").trim(),
+      on: !!(document.getElementById("toggle-city-ward") || {}).checked,
+    }));
+    check("a city council district named by its city is selected and its layer turned on",
+      /^Selected: Austin District 2 \(City Council District\)/.test(found.status) && found.on,
+      `status=${found.status.slice(0, 70)} on=${found.on}`);
+    await context.close();
+  }
+
   // 2. The four same-origin anchors classify a known point against known
   //    ground truth, fetched from data/app/*.json. Two expected-value shapes:
   //    a NUMERIC expectation asserts the card's own "District N" token exactly
@@ -667,7 +716,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -830,19 +883,22 @@ try {
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
     const LOCAL = /Not named here/;
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
-        props: { GEOID: "4805000", NAME: "Austin city", BASENAME: "Austin", STATE: "48", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Austin city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL],
+        // Lockhart and Woodloch are under 25,000, so the card names nobody
+        // (section 12 holds the 119 that it names)
+        props: { GEOID: "4843240", NAME: "Lockhart city", BASENAME: "Lockhart", STATE: "48", LSADC: "25", FUNCSTAT: "A" },
+        want: [/Lockhart city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL, /this city is not one of them/],
         reject: [/inactive government/]
       },
       {
         name: "a town names itself an incorporated town",
         layer: "municipality", service: PLACES,
         props: { GEOID: "4880144", NAME: "Woodloch town", BASENAME: "Woodloch", STATE: "48", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Woodloch town/, /Incorporated town — a general-purpose local government/, LOCAL],
+        want: [/Woodloch town/, /Incorporated town — a general-purpose local government/, LOCAL, /this town is not one of them/],
         reject: [/Incorporated city/]
       },
       {
@@ -865,6 +921,27 @@ try {
         props: { GEOID: "4808940", NAME: "Austin Independent School District", STATE: "48" },
         want: [/Austin Independent School District/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4845390165", NAME: "Austin CCD", BASENAME: "Austin", STATE: "48", COUNTY: "453", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Austin/, /Travis County/, /no one is elected from it/, /no township governments/, /outside a city, town or village the county governs/],
+        reject: [/Austin CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4845390165", NAME: "Austin CCD", BASENAME: "Austin", STATE: "48", COUNTY: "453", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Austin/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "4845390165", NAME: "Austin CCD", BASENAME: "Austin", STATE: "48", COUNTY: "453", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Austin/, /Travis County/],
+        reject: [/Government/]
       }
     ];
 
@@ -962,6 +1039,30 @@ try {
   }
 
 
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Austin CCD, Travis County
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Austin/, /Travis County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
+
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
   //    point query cannot be filtered server-side — and over a land border it
@@ -1034,25 +1135,263 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap tx-county-officials), so the card must name the
-  //    county, say how a Texas county is governed and say nobody is named
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY JUDGE AND, WHERE THE COUNTY'S OWN
+  //    WEBSITE IS READ, THE FOUR COMMISSIONERS, AND SAYS WHO IT DOES NOT NAME.
+  //    The judge comes from the state courts office's judicial directory
+  //    (tx-county-officials.json), the commissioners from the county's own
+  //    website (tx-county-commissioners.json); the county's other officers
+  //    are not named (gap tx-county-officials). Which county holds the
+  //    Capitol, who its judge and commissioners are and both dates are read
+  //    from the shipped files, so the fixture moves with a rebuild and a
+  //    weekly refresh.
+  //      - At the Capitol the card names the court, the judge as County
+  //        Judge and each commissioner under its seat, credits the
+  //        directory's dated file and the county's own website with the date
+  //        its names were first read, says the County Commissioner Precinct
+  //        layer draws the county's precincts (or, if the shipped precinct
+  //        file does not draw it, that it cannot say which commissioner
+  //        represents the point), and links the directory's file and the
+  //        county's page. The links sit outside the card body, so they are
+  //        read from the layer's block.
+  //      - In Montgomery County, which the precinct file does not draw, the
+  //        card names the four and says it cannot say which represents the
+  //        point.
+  //      - A seat the directory lists as vacant reads "Vacant" and names
+  //        nobody.
+  //      - A commissioner's seat the county's own page lists as vacant
+  //        (`vacant: true`, as Jeff Davis County's precinct 4 ships) reads
+  //        "Vacant", names the other three, and the credit says the page
+  //        lists one seat as vacant.
+  //      - A county whose entry lists no county court says the directory
+  //        lists no county judge, does not call the seat vacant, and still
+  //        names the commissioners.
+  //      - A county read once by hand (`readOnce`, as Bexar ships) says its
+  //        names were read once on that date and does not promise a weekly
+  //        look.
+  //      - The commissioners' file refused: the judge is named and the card
+  //        says the commissioners are not named here yet (and, in a county
+  //        the precinct file draws, that the precinct layer draws it).
+  //      - The judges' file refused: the commissioners are named and the card
+  //        says the list of county judges did not load.
+  //      - Both refused: the card still names the county and says the lists
+  //        did not load.
   {
     const counties = shipped("state-counties.json");
+    const roster = shipped("tx-county-officials.json");
+    const commissioners = shipped("tx-county-commissioners.json");
+    const precinctFile = shipped("tx-commissioner-precincts.json");
+    const drawnCounties = new Set(precinctFile.features.map((f) => String(f.properties.geoid)));
     const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /commissioners court/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const drawn = drawnCounties.has(String(at.GEOID));
+    const rec = roster[String(at.GEOID)] || {};
+    const seat = (rec.seats || [])[0] || {};
+    const court = commissioners[String(at.GEOID)] || {};
+    const names = (court.seats || []).map((s) => s.name);
+    const named = (text) => names.length === 4 && names.every((n) => text.includes(n));
+    const noneNamed = (text) => !names.some((n) => text.includes(n));
+    const refuse = (file) => (page) =>
+      page.route(`**/data/app/${file}`, (r) => r.fulfill({ status: 503, body: "" }));
+    const cardAndLink = async (...routeFns) => {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=county`, async (pg) => {
+        for (const fn of routeFns) if (fn) await fn(pg);
+      });
+      const info = await cardText(page, "county");
+      const links = await page.evaluate(() => {
+        const el = document.getElementById("card-county");
+        const block = el && el.closest(".layer-block");
+        return block ? Array.from(block.querySelectorAll("a[href]")).map((a) => a.href) : [];
+      });
+      await context.close();
+      return { info, text: info.text || "", links };
+    };
+    const withSeat = (change) => async (page) => {
+      const copy = JSON.parse(JSON.stringify(roster));
+      copy[String(at.GEOID)].seats = [Object.assign({ seat: "County Judge", countywide: true }, change)];
+      await page.route("**/data/app/tx-county-officials.json", (r) =>
+        r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(copy) }));
+    };
+
+    {
+      const { info, text, links } = await cardAndLink();
+      const dated = longDate(rec.fileDate);
+      const read = longDate(court.asOf);
+      const want = [
+        "County Judge", ...(court.seats || []).map((s) => s.seat),
+        drawn ? `The County Commissioner Precinct layer draws ${at.NAME}'s precincts and names the commissioner for this point's precinct`
+          : "cannot say which of the four represents this point",
+        "Where the county judge's name comes from", "judicial directory",
+        dated ? `in the file dated ${dated}` : "(no file date)",
+        "A county judge who took office after that date is not shown here",
+        "Where the commissioners' names come from",
+        `Read from ${court.source || "(no source)"}`,
+        read ? `first found these four names there on ${read}` : "(no read date)",
+      ];
+      const missing = want.filter((w) => !text.includes(w));
+      check("the County card at the Capitol names the county judge and the four commissioners, credits the directory's dated file and the county's own website, and links both",
+        !info.error && !!at.NAME && text.includes(at.NAME) && !!seat.name && text.includes(seat.name) &&
+          named(text) && !text.includes("The rest of the commissioners court") &&
+          text.toLowerCase().includes(String(rec.body || "(no body)").toLowerCase()) &&
+          missing.length === 0 && !!rec.sourceUrl && links.includes(rec.sourceUrl) &&
+          !!court.sourceUrl && links.includes(court.sourceUrl),
+        `county=${at.NAME} judge=${seat.name} commissioners=${names.length} missing=${missing} ` +
+          `links=${links.includes(rec.sourceUrl)}/${links.includes(court.sourceUrl)} text=${text.slice(0, 120)}`);
+    }
+
+    {
+      const MONTGOMERY = "30.32927,-95.51467"; // build_tx_commissioner_precincts.py's own outside point
+      const mc = propsAt(counties, MONTGOMERY)[0] || {};
+      const mcCourt = commissioners[String(mc.GEOID)] || { seats: [] };
+      const mcNames = mcCourt.seats.filter((s) => s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${MONTGOMERY}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      check("in Montgomery County, whose precincts are not drawn, the County card names the four and says it cannot say which represents the point",
+        !info.error && mc.NAME === "Montgomery County" && !drawnCounties.has(String(mc.GEOID)) &&
+          mcNames.length === 4 && mcNames.every((n) => text.includes(n)) &&
+          text.includes("This app does not draw Montgomery County's commissioner precincts yet") &&
+          !text.includes("The County Commissioner Precinct layer draws"),
+        `county=${mc.NAME} names=${mcNames.length} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    {
+      const { info, text } = await cardAndLink(withSeat({ vacant: true }));
+      check("a county judge's seat the directory lists as vacant reads Vacant and names nobody",
+        !info.error && text.includes("Vacant") && text.includes("County Judge") &&
+          !(seat.name && text.includes(seat.name)) && !text.includes("lists no county judge"),
+        `text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const vacated = (court.seats || [])[3] || {};
+      const others = names.slice(0, 3);
+      const { info, text } = await cardAndLink(async (page) => {
+        const copy = JSON.parse(JSON.stringify(commissioners));
+        copy[String(at.GEOID)].seats[3] = { seat: vacated.seat, number: 4, vacant: true };
+        await page.route("**/data/app/tx-county-commissioners.json", (r) =>
+          r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(copy) }));
+      });
+      check("a commissioner's seat the county's page lists as vacant reads Vacant, names the other three and says the page lists it vacant",
+        !info.error && others.length === 3 && others.every((n) => text.includes(n)) &&
+          !!vacated.name && !text.includes(vacated.name) && !!vacated.seat && text.includes(vacated.seat) &&
+          text.includes("Vacant") && text.includes("The page lists one seat as vacant") &&
+          text.includes("first found these names there") && !text.includes("these four names"),
+        `seat=${vacated.seat} text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const read = longDate(court.asOf);
+      const { info, text } = await cardAndLink(async (page) => {
+        const copy = JSON.parse(JSON.stringify(commissioners));
+        copy[String(at.GEOID)].readOnce = true;
+        await page.route("**/data/app/tx-county-commissioners.json", (r) =>
+          r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(copy) }));
+      });
+      check("a county whose commissioners were read once says so, with the date, and does not promise a weekly look",
+        !info.error && named(text) && !!read &&
+          text.includes(`these names were read there once, on ${read}`) &&
+          text.includes("are not checked again every week") && !text.includes("again every week, so a"),
+        `read=${read} text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const { info, text } = await cardAndLink(withSeat({ notListed: true }));
+      check("a county the directory lists no county court for says so, does not call the seat vacant, and still names the commissioners",
+        !info.error && text.includes("lists no county judge for this county") &&
+          !text.includes("Vacant") && !(seat.name && text.includes(seat.name)) && named(text),
+        `text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const { info, text } = await cardAndLink(refuse("tx-county-commissioners.json"));
+      check("the County card names the judge and says the commissioners are not named when their file is refused",
+        !info.error && !!seat.name && text.includes(seat.name) && noneNamed(text) &&
+          text.includes("four members are commissioners") && text.includes("They are not named here yet") &&
+          text.includes("Where this name comes from") &&
+          text.includes("The County Commissioner Precinct layer draws this county's precincts") === drawn &&
+          text.includes("this app does not draw this county's commissioner precincts") === !drawn,
+        `text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const { info, text } = await cardAndLink(refuse("tx-county-officials.json"));
+      check("the County card names the commissioners and says the list of county judges did not load when the judges' file is refused",
+        !info.error && named(text) && !(seat.name && text.includes(seat.name)) &&
+          text.includes("The list of county judges did not load"),
+        `text=${text.slice(0, 200)}`);
+    }
+
+    {
+      const { info, text } = await cardAndLink(refuse("tx-county-officials.json"), refuse("tx-county-commissioners.json"));
+      check("the County card names the county and says the lists did not load when both rosters are refused",
+        !info.error && !!at.NAME && text.includes(at.NAME) && noneNamed(text) &&
+          text.includes("did not load, so no one is named here") && !(seat.name && text.includes(seat.name)),
+        `text=${text.slice(0, 160)}`);
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER PRECINCT LAYER DRAWS THIRTY COUNTIES
+  //     (tx-commissioner-precincts.json, since 2026-12-06; eight more since
+  //     2026-12-07, thirteen more since 2026-12-08). The precinct at
+  //     each point, whose map it is and the commissioner's name are read from
+  //     the shipped files, so the fixture moves with a rebuild and a weekly
+  //     refresh of the names.
+  //       - At the Capitol (Travis), and at build_tx_commissioner_precincts.py's
+  //         own `inside` points for Harris, Dallas (which calls them
+  //         districts), Bexar, Cameron, Smith (whose line is the City of
+  //         Tyler's map) and Angelina (the Deep East Texas Council of
+  //         Governments'), the card names the precinct and its own commissioner
+  //         alone, and whose map the line is drawn from.
+  //       - In Montgomery, Collin and Galveston counties, whose precincts are
+  //         not drawn (the builder's `outside` points), and in Guadalupe County,
+  //         whose published map was read and refused on 2026-12-07 (its
+  //         representative point on the County layer's file), the layer hides
+  //         and stays on.
+  {
+    const precincts = shipped("tx-commissioner-precincts.json");
+    const commissioners = shipped("tx-county-commissioners.json");
+    for (const point of [POINT, "29.81030,-95.30485", "32.83234,-96.67439", "29.31857,-98.63599",
+                         "26.12387,-97.19331", "32.23899,-95.37794", "31.38526,-94.86574"]) {
+      const hits = propsAt(precincts, point);
+      const unit = hits[0] || {};
+      const court = commissioners[String(unit.geoid)] || { seats: [] };
+      const own = court.seats.filter((s) => String(s.number) === unit.ward && s.name).map((s) => s.name);
+      const others = court.seats.filter((s) => String(s.number) !== unit.ward && s.name).map((s) => s.name);
+      const word = unit.geoid === "48113" ? "District" : "Precinct";
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commissioner Precinct card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && / County$/.test(unit.city || "") && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          unit.label === `${word} ${unit.ward}` && text.includes(`Commissioner, ${unit.label}`) &&
+          !!unit.drawnFrom && text.includes(unit.drawnFrom) && /drawn here to within 4 metres/.test(text),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Montgomery County", "30.32927,-95.51467"],
+                                  ["in Collin County", "33.19294,-96.56758"],
+                                  ["in Galveston County", "29.33081,-94.88458"],
+                                  ["in Guadalupe County", "29.61172,-97.96477"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commissioner Precinct layer hides ${where}, whose precincts are not drawn`,
+        hidden && stillOn && propsAt(precincts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat, the land and the council
@@ -1155,6 +1494,187 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("6 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+
+  // 11. THE COURT OF APPEALS DISTRICT CARD names each court's chief justice,
+  //     read from the shipped roster, and the 15th's, whose district is the
+  //     whole state. The State Capitol is in the 3rd alone; downtown Houston is
+  //     in the 1st and 14th, which share their ten counties and draw each
+  //     appeal at random; Greenville is in Hunt County, in the 5th and 6th.
+  //     Each piece was measured in the drawn file.
+  {
+    const roster = shipped("tx-district-judges.json");
+    const chief = (c) => (((roster[c] || {}).judges || []).find((s) => s.role === "Chief Justice") || {}).name;
+    for (const [where, point, courts, want, refuse] of [
+      ["the State Capitol", POINT, ["3"], [/3rd Court of Appeals District/, /Travis/], [/Two courts/]],
+      ["downtown Houston", "29.76040,-95.36980", ["1", "14"],
+        [/1st and 14th Court of Appeals Districts/, /drawn at random/], []],
+      ["Greenville", "33.13840,-96.11080", ["5", "6"],
+        [/5th and 6th Court of Appeals Districts/, /Hunt County/, /elect the justices of both/], []]
+    ]) {
+      const names = courts.concat(["15"]).map(chief);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=tx-court-of-appeals`);
+      const card = await cardText(page, "tx-court-of-appeals");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      const leaked = refuse.filter((re) => re.test(text));
+      check(`the court of appeals card at ${where} names each court's chief justice and the 15th's`,
+        !card.error && names.every((n) => n && text.includes(n)) && missing.length === 0 &&
+          leaked.length === 0 && /Where the names come from/.test(text),
+        `missing=${missing} leaked=${leaked} ${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+  // 12. THE 119 CITIES AND TOWNS OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR
+  //     AND COUNCIL, AND 45 CITIES' DISTRICTS ARE DRAWN (tx-city-councils.json
+  //     and tx-city-wards.json, since 2026-11-29). The district at each point
+  //     and every name are read from the shipped files, so the fixture moves
+  //     with a rebuild. Each city point is the Census's internal point of the
+  //     place (TIGERweb, read 2026-11-29) or a point
+  //     tx/scripts/build_tx_city_wards.py holds inside a district.
+  //       - The City card at the State Capitol names Austin's mayor and ten
+  //         district members and says the City Council District layer draws
+  //         its districts; in Plano it names all 8, elected by the whole city;
+  //         in Wichita Falls it names all 7, says this app does not draw its
+  //         districts and that the page was read once by hand; in College
+  //         Station it names 6 and says one seat is not named.
+  //       - The district card names the district's own members alone and
+  //         says the City card names the mayor; in Victoria, where a district
+  //         and a super district hold the point, it names both members.
+  //       - In Plano, Richardson and Mesquite no district is drawn, and the
+  //         card says how many cities it draws.
+  {
+    const wards = shipped("tx-city-wards.json");
+    const councils = shipped("tx-city-councils.json");
+    const PLANO = "33.05077,-96.74794";
+    const WICHITA_FALLS = "33.90665,-98.52585";
+    const COLLEGE_STATION = "30.58516,-96.29636";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "4805000", word: "Austin", count: 11,
+        want: [/The City Council District layer draws Austin's districts/, /elected by District/],
+        reject: [/read once by hand/, /does not draw/, /Seats not named/, /Not named here/] },
+      { point: PLANO, geoid: "4858016", word: "Plano", count: 8,
+        want: [/elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: WICHITA_FALLS, geoid: "4879000", word: "Wichita Falls", count: 7,
+        want: [/This app does not draw Wichita Falls's districts/, /read once by hand in a web browser/],
+        reject: [/City Council District layer draws/, /Not named here/] },
+      { point: COLLEGE_STATION, geoid: "4815976", word: "College Station", count: 6,
+        want: [/Seats not named/, /That is 1 of the 7 seats/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const MAYOR = "The mayor. The City card names the mayor.";
+    const cases = [
+      { point: "29.63765,-95.45922", geoid: "4835000", labels: ["District K"], word: "Houston", members: 1,
+        whole: "The mayor and five council members" },
+      { point: "30.35630,-97.77793", geoid: "4805000", labels: ["District 10"], word: "Austin", members: 1 },
+      { point: "32.66792,-96.90849", geoid: "4821628", labels: ["District 5"], word: "Duncanville", members: 1,
+        whole: "The mayor and one councilmember" },
+      { point: "28.83885,-96.96975", geoid: "4875428", labels: ["District 4", "Super District 6"], word: "Victoria", members: 2 }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const units = hits.map((h) => String(h.ward));
+      const mine = rec.seats.filter((s) => s.byWard && units.includes(String(s.ward)));
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && units.includes(String(s.ward))) && s.name)
+        .map((s) => s.name).filter((n) => !String(rec.how || "").includes(n));
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      const unit = hits[0] || {};
+      check(`the City Council District card in ${c.word} names ${c.labels.join(" and ")} and their own members alone`,
+        !info.error && hits.length === c.labels.length &&
+          c.labels.every((l) => hits.some((h) => h.label === l) && text.includes(l)) &&
+          hits.every((h) => h.geoid === c.geoid) &&
+          mine.length === c.members && own.length === c.members &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(c.whole || MAYOR) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `units=${units} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [
+      ["Plano, which elects every place at large", PLANO],
+      ["Richardson, whose places the whole city elects", "32.97229,-96.70807"],
+      ["Mesquite, whose districts are not drawn", "32.75955,-96.58416"]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says how many cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /45 Texas cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+  // 13. EVERY VOTING PRECINCT IS DRAWN, FROM THE TEXAS LEGISLATIVE COUNCIL'S
+  //     STATEWIDE FILE (tx-precincts.json and its tile archive, since
+  //     2026-12-03). The precinct at each point is read from the shipped file,
+  //     so the fixture moves with a rebuild.
+  //       - At the State Capitol and in Houston the card names the precinct
+  //         and its county, says a precinct elects no one, names the Council's
+  //         file and how exact the line is, and links the Council's files.
+  //       - At the negative point, in Mexico, no precinct is drawn.
+  {
+    const precincts = shipped("tx-precincts.json");
+    for (const [where, point, county] of [
+      ["at the State Capitol", POINT, "Travis County"],
+      ["in Houston", "29.63765,-95.45922", "Harris County"]
+    ]) {
+      const hits = propsAt(precincts, point);
+      const unit = hits[0] || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=voting-precinct`);
+      const info = await cardText(page, "voting-precinct");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      // the footer link is a sibling of the card body, so cardText() never sees it
+      const link = await page.evaluate(() => {
+        const el = document.getElementById("card-voting-precinct");
+        const block = el && el.closest(".layer-block");
+        const a = block && block.querySelector(".card-footer-link");
+        return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+      });
+      check(`the Voting Precinct card ${where} names the precinct and county the shipped file puts there`,
+        !info.error && hits.length === 1 && unit.county === county &&
+          text.includes("Precinct " + unit.name) && text.includes(county) &&
+          /No one to public office/.test(text) &&
+          /its file for the 2026 primary election/.test(text) &&
+          /drawn here to within 16 metres/.test(text) &&
+          /The Council's precinct files/.test(link.text) && link.href.includes("data.capitol.texas.gov"),
+        `hits=${hits.length} unit=${unit.key} link=${link.text} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${NEGATIVE_POINT}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("at the negative point, in Mexico, no voting precinct is drawn",
+      propsAt(precincts, NEGATIVE_POINT).length === 0 && !none.error &&
+        /No voting precinct here/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

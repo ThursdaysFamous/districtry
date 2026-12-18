@@ -1,0 +1,23 @@
+Read once by hand in Adam's Chrome on 2026-12-01 (www.mc-ala.org and www.montgomerycountyal.gov answered the districtry reader with HTTP 403 the same day, on robots.txt and on the home page).
+https://www.montgomerycountyal.gov/government/county-commission
+County Commission
+The Montgomery County Commission serves as the governing body for Montgomery County, Alabama. The Commission consists of five district-elected members, each serving a four-year term and representing approximately 45,000 residents. The Chairperson and Vice Chair are chosen by majority vote of the Commission.
+Commission Members
+Daniel Harris, Jr.
+District 1
+danharris@montgomerycountyal.gov
+Carmen Moore-Zeigler
+District 2
+carmenmoore-zeigler@montgomerycountyal.gov
+Justin M. Castanza
+District 3
+justincastanza@montgomerycountyal.gov
+Isaiah Sankey
+District 4
+isaiahsankey@montgomerycountyal.gov
+Doug Singleton
+District 5
+dougsingleton@montgomerycountyal.gov
+County Commission Office
+334-832-1210
+(Each address above is printed as the text of a mailto: link that sends to that same address, checked in the page on 2026-12-01.)

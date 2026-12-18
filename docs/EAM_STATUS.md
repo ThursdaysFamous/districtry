@@ -43,56 +43,56 @@ different thing from one it failed.
 
 | state | E.A.M.C. | counties | examined | districts | named | answered | files | maintained | covered |
 |---|---|---|---|---|---|---|---|---|---|
-| ak | **EAM·** | 30 | 30/30 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| al | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| ar | **EAM·** | 75 | 75/75 | 775 | 737 | all | 22 | all | 13 of 14 levels |
-| az | **EAM·** | 15 | 15/15 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| ca | **--M·** | — | — | 0 | 0 | — | 23 | all | 8 of 14 levels |
-| co | **EAM·** | 64 | 64/64 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| ct | **--M·** | — | — | 0 | 0 | — | 13 | all | 8 of 14 levels |
-| de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 12 | all | 8 of 14 levels |
-| fl | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| ga | **EAM·** | 159 | 159/159 § | 754 | 436 | all | 19 | all | 10 of 14 levels |
-| hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 12 | all | 10 of 14 levels |
-| ia | **EAM·** | 99 | 99/99 | 154 | 154 | all | 58 | all | 13 of 14 levels |
-| id | **EAM·** | 44 | 44/44 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| il | **EAM·** | 102 | 102/102 | 660 | 1,158 | all | 432 | all | 12 of 14 levels |
-| in | **EAM·** | 92 | 92/92 | 298 | 298 | all | 25 | all | 11 of 14 levels |
-| ks | **EAM·** | 105 | 105/105 § | 0 | 0 | by record | 14 | all | 6 of 14 levels |
-| ky | **EAM·** | 120 | 120/120 | 0 | 0 | by record | 22 | all | 12 of 14 levels |
-| la | **EAM·** | 64 | 64/64 | 560 | 559 | all | 26 | all | 9 of 14 levels |
-| ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
-| md | **EAM·** | 23 | 23/23 § | 0 | 0 | by record | 12 | all | 7 of 14 levels |
-| me | **EAM·** | 16 | 16/16 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| mi | **EAM·** | 83 | 83/83 | 619 | 617 | all | 72 | all | 13 of 14 levels |
-| mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 28 | all | 13 of 14 levels |
-| mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 16 | all | 7 of 14 levels |
-| ms | **EAM·** | 82 | 82/82 | 410 | 409 | all | 26 | all | 8 of 14 levels |
-| mt | **EAM·** | 56 | 56/56 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| nc | **EAMC** | 100 | 100/100 | 373 | 584 | all | 23 | all | all 14 levels |
-| nd | **EAM·** | 53 | 53/53 § | 0 | 0 | by record | 13 | all | 6 of 14 levels |
-| ne | **EAM·** | 93 | 93/93 § | 0 | 0 | by record | 12 | all | 6 of 14 levels |
-| nh | **EAM·** | 10 | 10/10 § | 0 | 0 | by record | 12 | all | 8 of 14 levels |
-| nj | **EAM·** | 21 | 21/21 § | 0 | 0 | by record | 11 | all | 8 of 14 levels |
-| nm | **EAM·** | 33 | 33/33 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| nv | **EAM·** | 17 | 17/17 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 39 | all | 10 of 14 levels |
-| oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 12 | all | 6 of 14 levels |
-| ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 21 | all | 10 of 14 levels |
-| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 12 | all | 7 of 14 levels |
-| ri | **--M·** | — | — | 0 | 0 | — | 13 | all | 9 of 14 levels |
-| sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 22 | all | 13 of 14 levels |
-| sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 14 | all | 6 of 14 levels |
-| tn | **EAM·** | 95 | 95/95 § | 605 | 1,063 | all | 23 | all | 10 of 14 levels |
-| tx | **EAM·** | 254 | 254/254 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| ut | **EAM·** | 29 | 29/29 § | 0 | 0 | by record | 14 | all | 7 of 14 levels |
-| va | **EAM·** | 95 | 95/95 | 510 | 517 | all | 21 | all | 13 of 14 levels |
-| vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 12 | all | 7 of 14 levels |
-| wa | **EAM·** | 39 | 39/39 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
-| wi | **EAM·** | 72 | 72/72 | 1590 | 1,577 | all | 269 | all | 13 of 14 levels |
-| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 15 | all | 10 of 14 levels |
-| wy | **EAM·** | 23 | 23/23 § | 0 | 0 | by record | 13 | all | 7 of 14 levels |
+| ak | **EAM·** | 30 | 30/30 § | 0 | 0 | by record | 19 | all | 10 of 14 levels |
+| al | **EAM·** | 67 | 67/67 | 348 | 354 | all | 22 | all | 10 of 14 levels |
+| ar | **EAM·** | 75 | 75/75 | 775 | 737 | all | 23 | all | 13 of 14 levels |
+| az | **EAM·** | 15 | 15/15 § | 56 | 58 | all | 19 | all | 10 of 14 levels |
+| ca | **--M·** | — | — | 296 | 296 | — | 24 | all | 9 of 14 levels |
+| co | **EAM·** | 64 | 64/64 § | 181 | 196 | all | 21 | all | 10 of 14 levels |
+| ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
+| de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 13 | all | 9 of 14 levels |
+| fl | **EAM·** | 67 | 67/67 § | 335 | 338 | all | 22 | all | 10 of 14 levels |
+| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 20 | all | 10 of 14 levels |
+| hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
+| ia | **EAM·** | 99 | 99/99 | 160 | 160 | all | 57 | all | 13 of 14 levels |
+| id | **EAM·** | 44 | 44/44 | 132 | 132 | all | 20 | all | 12 of 14 levels |
+| il | **EAM·** | 102 | 102/102 | 660 | 1,174 | all | 433 | all | 12 of 14 levels |
+| in | **EAM·** | 92 | 92/92 | 298 | 298 | all | 26 | all | 11 of 14 levels |
+| ks | **EAM·** | 105 | 105/105 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
+| ky | **EAM·** | 120 | 120/120 | 0 | 0 | by record | 23 | all | 12 of 14 levels |
+| la | **EAM·** | 64 | 64/64 | 560 | 559 | all | 27 | all | 9 of 14 levels |
+| ma | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 14 | all | 8 of 14 levels |
+| md | **EAM·** | 23 | 23/23 | 113 | 133 | all | 20 | all | 11 of 14 levels |
+| me | **EAM·** | 16 | 16/16 | 60 | 60 | all | 19 | all | 9 of 14 levels |
+| mi | **EAM·** | 83 | 83/83 | 619 | 616 | all | 74 | all | 13 of 14 levels |
+| mn | **EAM·** | 87 | 87/87 | 447 | 445 | all | 30 | all | 13 of 14 levels |
+| mo | **EAM·** | 114 | 114/114 | 254 | 254 | all | 22 | all | 9 of 14 levels |
+| ms | **EAM·** | 82 | 82/82 | 410 | 409 | all | 27 | all | 8 of 14 levels |
+| mt | **EAM·** | 56 | 56/56 § | 161 | 167 | all | 23 | all | 11 of 14 levels |
+| nc | **EAMC** | 100 | 100/100 | 373 | 584 | all | 24 | all | all 14 levels |
+| nd | **EAM·** | 53 | 53/53 § | 0 | 0 | by record | 18 | all | 8 of 14 levels |
+| ne | **EAM·** | 93 | 93/93 § | 0 | 0 | by record | 17 | all | 9 of 14 levels |
+| nh | **EAM·** | 10 | 10/10 § | 0 | 0 | by record | 13 | all | 8 of 14 levels |
+| nj | **EAM·** | 21 | 21/21 § | 0 | 0 | by record | 12 | all | 8 of 14 levels |
+| nm | **EAM·** | 33 | 33/33 | 132 | 138 | all | 26 | all | 10 of 14 levels |
+| nv | **EAM·** | 17 | 17/17 § | 60 | 69 | all | 22 | all | 11 of 14 levels |
+| ny | **EAM·** | 62 | 62/62 § | 144 | 162 | all | 41 | all | 10 of 14 levels |
+| oh | **EAM·** | 88 | 88/88 § | 0 | 0 | by record | 17 | all | 8 of 14 levels |
+| ok | **EAM·** | 77 | 77/77 | 231 | 229 | all | 23 | all | 10 of 14 levels |
+| or | **EAM·** | 36 | 36/36 § | 0 | 0 | by record | 20 | all | 10 of 14 levels |
+| pa | **EAM·** | 67 | 67/67 § | 0 | 0 | by record | 19 | all | 11 of 14 levels |
+| ri | **--M·** | — | — | 0 | 0 | — | 14 | all | 9 of 14 levels |
+| sc | **EAM·** | 46 | 46/46 | 310 | 313 | all | 23 | all | 13 of 14 levels |
+| sd | **EAM·** | 66 | 66/66 § | 0 | 0 | by record | 19 | all | 8 of 14 levels |
+| tn | **EAM·** | 95 | 95/95 § | 605 | 1,065 | all | 25 | all | 10 of 14 levels |
+| tx | **EAM·** | 254 | 254/254 § | 984 | 983 | all | 23 | all | 9 of 14 levels |
+| ut | **EAM·** | 29 | 29/29 | 62 | 111 | all | 22 | all | 10 of 14 levels |
+| va | **EAM·** | 95 | 95/95 | 510 | 517 | all | 22 | all | 13 of 14 levels |
+| vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
+| wa | **EAM·** | 39 | 39/39 § | 0 | 0 | by record | 19 | all | 10 of 14 levels |
+| wi | **EAM·** | 72 | 72/72 | 1590 | 1,573 | all | 270 | all | 13 of 14 levels |
+| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 18 | all | 11 of 14 levels |
+| wy | **EAM·** | 23 | 23/23 | 27 | 93 | all | 20 | all | 11 of 14 levels |
 
 § Examined in part by a record covering the whole state rather
 than county by county. That is a weaker statement than a record
@@ -108,33 +108,27 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `ak-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 30 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `ak-house-districts.json`, `ak-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ak/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `ak/data/app/ak-borough-officials.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `ak/data/app/ak-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `ak-assembly-districts.json`, `ak-city-wards.json`, `ak-house-districts.json`, `ak-precincts.json`, `ak-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ak/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 30 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 3 units at 25,000+ name a governing body; unanswered: Anchorage municipality, Fairbanks city, Juneau city and borough
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Alaska has no government between the borough and the city. The 37 sub-county units the Census publishes for Alaska are census subareas: statistical areas, not governments (measured 2026-11-12).
 
 ### al — EAM·
 
-- **Examined by a statewide record:** `al-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `al-house-districts.json`, `al-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `al/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 67 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 24 units at 25,000+ name a governing body; unanswered: Alabaster city, Athens city, Auburn city, Bessemer city, Birmingham city, Daphne city, Decatur city, Dothan city and 16 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `al/data/app/al-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `al/data/app/al-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `al-city-wards.json`, `al-commission-districts.json`, `al-district-judges.json`, `al-house-districts.json`, `al-judicial-districts.json`, `al-precincts.json`, `al-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `al/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 17 of 67 counties name a governing body and draw it where it is elected by district; 50 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 17 of 24 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 7 more name a body elected by ward or district whose wards are not drawn; unanswered: Athens city, Decatur city, Enterprise city, Florence city, Gadsden city, Huntsville city, Phenix City city
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Alabama has no sub-county general-purpose government — outside a city or town the county governs. The 390 sub-county units the Census publishes for Alabama are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
@@ -142,7 +136,7 @@ per county, so each one is named under its state below.
 
 - **Watched, not rewritten:** `ar/data/app/ar-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `ar/data/app/ar-quorum-court-districts.json`, by `.github/workflows/update-ar-county-officials.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (14):** re-checked on a stated cadence rather than by a job — `ar-appeals-districts.json`, `ar-city-wards.json`, `ar-fire-districts.json`, `ar-house-districts.json`, `ar-judicial-circuits.json`, `ar-precincts.json`, `ar-school-board-zones.json`, `ar-senate-districts.json`, `ar-townships.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ar/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `ar-appeals-districts.json`, `ar-city-wards.json`, `ar-fire-districts.json`, `ar-house-districts.json`, `ar-judicial-circuits.json`, `ar-precincts.json`, `ar-school-board-zones.json`, `ar-senate-districts.json`, `ar-townships.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ar/data/app/population/`, `state-counties.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -151,52 +145,47 @@ per county, so each one is named under its state below.
 
 ### az — EAM·
 
-- **Examined by a statewide record:** `az-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 15 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (6):** re-checked on a stated cadence rather than by a job — `az-legislative-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `az/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 15 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 31 units at 25,000+ name a governing body; unanswered: Apache Junction city, Avondale city, Buckeye city, Bullhead City city, Casa Grande city, Chandler city, El Mirage city, Flagstaff city and 23 more
+- **Examined by a statewide record:** `az-county-officials` accounts for every county in the state, which is what Examined rests on here: 14 of 15 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `az/data/app/az-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `az/data/app/az-county-supervisors.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `az-city-wards.json`, `az-legislative-districts.json`, `az-precincts.json`, `az-supervisor-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `az/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 14 of 15 counties name a governing body
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Arizona has no sub-county general-purpose government — outside a city or town limit the county governs. The 80 sub-county units the Census publishes for Arizona are census county divisions: statistical areas, not governments (measured 2026-11-11).
 
 ### ca — --M·
 
 - **E and A do not apply.** California's app grew from San Francisco to the whole state on 2026-11-11 and its 58-county frontier is not scored here yet. The County card names the board of supervisors in the 57 counties outside San Francisco, and the Supervisor District card names San Francisco's.
+  The county roster it does ship is reported and not gated: 296 district(s), 296 people named.
   The mark therefore rests on Maintained alone.
-- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `bart-directors.json`, `ca-assembly-districts.json`, `ca-senate-districts.json`, `ca-state-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `early-voting-sites.json`, `police-districts.json`, `ca/data/app/population/`, `san-francisco-county-outline.json`, `sf-neighborhoods.json`, `state-counties.json`, `supervisor-districts.json`
-- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open
+- **Under a WATCH.md plan (14):** re-checked on a stated cadence rather than by a job — `bart-directors.json`, `ca-assembly-districts.json`, `ca-senate-districts.json`, `ca-state-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `early-voting-sites.json`, `police-districts.json`, `ca/data/app/population/`, `san-francisco-county-outline.json`, `sf-neighborhoods.json`, `state-counties.json`, `supervisor-districts.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open
   - **8. Courts whose judges are elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-- **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
+- **Does not apply here (3):** each one below is counted towards Covered by a stated fact rather than by work.
+  - **4. The county governing body, in every county of the state** — California's app grew from San Francisco to the whole state on 2026-11-11 and its 58-county frontier is not scored here yet. The County card names the board of supervisors in the 57 counties outside San Francisco, and the Supervisor District card names San Francisco's.
   - **9. Townships or other general-purpose sub-county governments** — California has no government between the county and the city: its county subdivisions are census county divisions drawn for statistics, and an unincorporated place is governed by its county.
   - **14. Township or county subdivision boundaries** — California has no government between the county and the city: its county subdivisions are census county divisions drawn for statistics, and an unincorporated place is governed by its county.
 
 ### co — EAM·
 
-- **Examined by a statewide record:** `co-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 64 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `co-house-districts.json`, `co-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `co/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 64 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 28 units at 25,000+ name a governing body; unanswered: Arvada city, Aurora city, Boulder city, Brighton city, Broomfield city, Castle Rock town, Centennial city, Colorado Springs city and 20 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Examined by a statewide record:** `co-commission-district-maps`, `co-county-officials` account for every county in the state, which is what Examined rests on here: 62 of 64 counties are covered one at a time — served by a roster or named individually — and the rest by the records. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `co/data/app/co-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `co/data/app/co-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `co-city-wards.json`, `co-commission-districts.json`, `co-district-judges.json`, `co-house-districts.json`, `co-judicial-districts.json`, `co-precincts.json`, `co-senate-districts.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `co/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 61 of 64 counties name a governing body and draw it where it is elected by district; 1 more names a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 24 of 28 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 4 more name a body elected by ward or district whose wards are not drawn; unanswered: Commerce City city, Englewood city, Northglenn city, Windsor town
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Colorado has no sub-county general-purpose government — outside a city or town the county governs. The 209 sub-county units the Census publishes for Colorado are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
@@ -204,7 +193,7 @@ per county, so each one is named under its state below.
 
 - **E and A do not apply.** Connecticut has had no county government since 1960. Its nine planning regions are councils of governments whose boards are made up of the chief elected officials of their towns, and nobody is elected to one, so there is no county governing body to name.
   The mark therefore rests on Maintained alone.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ct-house-districts.json`, `ct-senate-districts.json`, `metro-outline.json`, `ct/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ct-house-districts.json`, `ct-senate-districts.json`, `district-search.json`, `metro-outline.json`, `ct/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 45 units at 25,000+ name a governing body; unanswered: Branford town, Bridgeport city, Bristol city, Cheshire town, Danbury city, East Hartford town, East Haven town, Enfield town and 37 more
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
@@ -220,15 +209,14 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `de-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 3 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `de-house-districts.json`, `de-senate-districts.json`, `metro-outline.json`, `de/data/app/population/`, `state-counties.json`
-- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `de-house-districts.json`, `de-senate-districts.json`, `district-search.json`, `metro-outline.json`, `de/data/app/population/`, `state-counties.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 3 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 3 units at 25,000+ name a governing body; unanswered: Dover city, Newark city, Wilmington city
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (3):** each one below is counted towards Covered by a stated fact rather than by work.
   - **8. Courts whose judges are elected by district** — Delaware elects no judge. Its judges are nominated by the Governor and confirmed by the Senate (Del. Const. art. IV, sec. 3), so there is no district a voter elects a judge from.
   - **9. Townships or other general-purpose sub-county governments** — Delaware has no sub-county general-purpose government — outside a city or town the county governs. The 27 sub-county units the Census publishes for Delaware are census county divisions: statistical areas, not governments (measured 2026-11-12).
@@ -236,24 +224,22 @@ per county, so each one is named under its state below.
 
 ### fl — EAM·
 
-- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `fl-house-districts.json`, `fl-senate-districts.json`, `metro-outline.json`, `fl/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 67 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 103 units at 25,000+ name a governing body; unanswered: Altamonte Springs city, Apopka city, Aventura city, Boca Raton city, Bonita Springs city, Boynton Beach city, Bradenton city, Cape Coral city and 95 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+- **Examined by a statewide record:** `fl-county-officials` accounts for every county in the state, which is what Examined rests on here: 64 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `fl/data/app/fl-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `fl/data/app/fl-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `fl-city-wards.json`, `fl-commission-districts.json`, `fl-district-judges.json`, `fl-house-districts.json`, `fl-judicial-districts.json`, `fl-precincts.json`, `fl-senate-districts.json`, `metro-outline.json`, `fl/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 64 of 67 counties name a governing body
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 97 of 103 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 6 more name a body elected by ward or district whose wards are not drawn; unanswered: Bonita Springs city, North Lauderdale city, Pensacola city, Tamarac city, Tampa city, Winter Garden city
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Florida has no sub-county general-purpose government — outside a city, town or village the county governs. The 316 sub-county units the Census publishes for Florida are census county divisions: statistical areas, not governments (measured 2026-11-11).
 
 ### ga — EAM·
 
 - **Examined by a statewide record:** `ga-county-commission-members` accounts for every county in the state, which is what Examined rests on here: 152 of 159 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ga-board-district-counties.json`, `ga-commission-districts.json`, `ga-house-districts.json`, `ga-judicial-circuits.json`, `ga-precincts.json`, `ga-school-board-districts.json`, `ga-senate-districts.json`, `metro-outline.json`, `ga/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `ga-board-district-counties.json`, `ga-commission-districts.json`, `ga-house-districts.json`, `ga-judicial-circuits.json`, `ga-precincts.json`, `ga-school-board-districts.json`, `ga-senate-districts.json`, `metro-outline.json`, `ga/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 146 of 159 counties name a governing body and draw it where it is elected by district; 6 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open
@@ -266,12 +252,11 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `hi-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 5 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `hi-house-districts.json`, `hi-senate-districts.json`, `metro-outline.json`, `hi/data/app/population/`, `state-counties.json`
-- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `hi-house-districts.json`, `hi-senate-districts.json`, `metro-outline.json`, `hi/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 5 counties name a governing body
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (6):** each one below is counted towards Covered by a stated fact rather than by work.
   - **5. Municipal boundaries** — Hawaii has no incorporated city or town. Its four county governments, Honolulu's a consolidated city and county, are its local governments, and every place the Census names in the state is a census-designated place, measured 2026-11-12 on TIGERweb (no incorporated place, with Illinois as the control).
   - **6. The governing body of every general-purpose local government above 25,000 people** — Hawaii has no incorporated city or town. Its four county governments, Honolulu's a consolidated city and county, are its local governments, and every place the Census names in the state is a census-designated place, measured 2026-11-12 on TIGERweb (no incorporated place, with Illinois as the control).
@@ -282,24 +267,17 @@ per county, so each one is named under its state below.
 
 ### ia — EAM·
 
-- **Under a WATCH.md plan (37):** re-checked on a stated cadence rather than by a job — `ames-wards.json`, `bettendorf-wards.json`, `black-hawk-county-outline.json`, `bremer-county-outline.json`, `cedar-falls-wards.json`, `cedar-rapids-wards.json`, `congress-districts.json`, `coverage-gaps.json`, `davenport-wards.json`, `dickinson-county-outline.json`, `dsm-wards.json`, `dubuque-wards.json`, `franklin-county-outline.json`, `ia-aeas.json`, `ia-cc-director-districts.json`, `ia-community-colleges.json`, `ia-county-board-directory.json`, `ia-house-districts.json`, `ia-judicial-districts.json`, `ia-polling-places.json`, `ia-precincts.json`, `ia-school-director-districts.json`, `ia-school-districts.json`, `ia-school-sites.json`, `ia-senate-districts.json`, `ia-supervisor-districts.json`, `johnson-county-outline.json`, `linn-county-outline.json`, `marion-wards.json`, `marshalltown-wards.json`, `mason-city-wards.json`, `metro-outline.json`, `ia/data/app/population/`, `state-counties.json`, `tama-county-outline.json`, `waterloo-wards.json`, `west-des-moines-wards.json`
+- **Under a WATCH.md plan (36):** re-checked on a stated cadence rather than by a job — `ames-wards.json`, `bettendorf-wards.json`, `black-hawk-county-outline.json`, `bremer-county-outline.json`, `cedar-falls-wards.json`, `cedar-rapids-wards.json`, `congress-districts.json`, `coverage-gaps.json`, `davenport-wards.json`, `dickinson-county-outline.json`, `district-search.json`, `dsm-wards.json`, `dubuque-wards.json`, `ia-aeas.json`, `ia-cc-director-districts.json`, `ia-community-colleges.json`, `ia-county-board-directory.json`, `ia-house-districts.json`, `ia-judicial-districts.json`, `ia-polling-places.json`, `ia-precincts.json`, `ia-school-director-districts.json`, `ia-school-districts.json`, `ia-school-sites.json`, `ia-senate-districts.json`, `ia-supervisor-districts.json`, `johnson-county-outline.json`, `marion-wards.json`, `marshalltown-wards.json`, `mason-city-wards.json`, `metro-outline.json`, `ia/data/app/population/`, `state-counties.json`, `tama-county-outline.json`, `waterloo-wards.json`, `west-des-moines-wards.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 94 of 99 counties name a governing body and draw it where it is elected by district; 5 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **4. The county governing body, in every county of the state** — open. 96 of 99 counties name a governing body and draw it where it is elected by district; 3 more name a body elected by district whose districts are not drawn, or not matched to their members
 
 ### id — EAM·
 
-- **Examined by a statewide record:** `id-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 44 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (6):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `id-legislative-districts.json`, `metro-outline.json`, `id/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 44 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 13 units at 25,000+ name a governing body; unanswered: Boise City city, Caldwell city, Coeur d'Alene city, Eagle city, Idaho Falls city, Lewiston city, Meridian city, Moscow city and 5 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `id/data/app/id-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `id-city-wards.json`, `id-county-commissioners.json`, `id-district-judges.json`, `id-judicial-districts.json`, `id-legislative-districts.json`, `id-precincts.json`, `metro-outline.json`, `id/data/app/population/`, `state-counties.json`
+- **Covered: no.** 2 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Idaho has no sub-county general-purpose government — outside a city or town the county governs. The 170 sub-county units the Census publishes for Idaho are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
@@ -313,7 +291,7 @@ per county, so each one is named under its state below.
 
 ### in — EAM·
 
-- **Under a WATCH.md plan (14):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `in-appeals-districts.json`, `in-city-wards.json`, `in-conservancy-directors.json`, `in-conservancy-districts.json`, `in-council-districts.json`, `in-house-districts.json`, `in-precincts.json`, `in-school-board-districts.json`, `in-senate-districts.json`, `metro-outline.json`, `in/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `in-appeals-districts.json`, `in-city-wards.json`, `in-conservancy-directors.json`, `in-conservancy-districts.json`, `in-council-districts.json`, `in-house-districts.json`, `in-precincts.json`, `in-school-board-districts.json`, `in-senate-districts.json`, `metro-outline.json`, `in/data/app/population/`, `state-counties.json`
 - **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 60 of 92 counties name a governing body and draw it where it is elected by district; 32 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 17 of 39 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 22 more name a body elected by ward or district whose wards are not drawn; unanswered: Anderson city, Brownsburg town, Carmel city, Columbus city, Evansville city, Fishers city, Fort Wayne city, Franklin city and 14 more
@@ -323,22 +301,21 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `ks-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 105 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ks-house-districts.json`, `ks-senate-districts.json`, `metro-outline.json`, `ks/data/app/population/`, `state-counties.json`
-- **Covered: no.** 8 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `ks/data/app/ks-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `ks-city-wards.json`, `ks-district-judges.json`, `ks-house-districts.json`, `ks-judicial-districts.json`, `ks-senate-districts.json`, `metro-outline.json`, `ks/data/app/population/`, `state-counties.json`
+- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 105 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 16 units at 25,000+ name a governing body; unanswered: Derby city, Dodge City city, Garden City city, Hutchinson city, Kansas City city, Lawrence city, Leavenworth city, Leawood city and 8 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 13 of 16 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 3 more name a body elected by ward or district whose wards are not drawn; unanswered: Leawood city, Lenexa city, Shawnee city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 
 ### ky — EAM·
 
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (14):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ky-circuit-court-districts.json`, `ky-conservation-boards.json`, `ky-county-districts.json`, `ky-district-court-districts.json`, `ky-house-districts.json`, `ky-precincts.json`, `ky-school-board-divisions.json`, `ky-senate-districts.json`, `ky-supreme-court-districts.json`, `metro-outline.json`, `ky/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `ky-circuit-court-districts.json`, `ky-conservation-boards.json`, `ky-county-districts.json`, `ky-district-court-districts.json`, `ky-house-districts.json`, `ky-precincts.json`, `ky-school-board-divisions.json`, `ky-senate-districts.json`, `ky-supreme-court-districts.json`, `metro-outline.json`, `ky/data/app/population/`, `state-counties.json`
 - **Covered: no.** 2 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 72 of 120 counties name a governing body and draw it where it is elected by district; 48 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **10. School boards elected by district** — open (required only where the state has the level)
@@ -348,7 +325,7 @@ per county, so each one is named under its state below.
 
 ### la — EAM·
 
-- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `la-city-wards.json`, `la-conservation-districts.json`, `la-court-of-appeal-districts.json`, `la-district-court-districts.json`, `la-house-districts.json`, `la-parish-district-parishes.json`, `la-parish-districts.json`, `la-precincts.json`, `la-senate-districts.json`, `la-supreme-court-districts.json`, `metro-outline.json`, `la/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (16):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `la-city-wards.json`, `la-conservation-districts.json`, `la-court-of-appeal-districts.json`, `la-district-court-districts.json`, `la-house-districts.json`, `la-parish-district-parishes.json`, `la-parish-districts.json`, `la-precincts.json`, `la-senate-districts.json`, `la-supreme-court-districts.json`, `metro-outline.json`, `la/data/app/population/`, `state-counties.json`
 - **Covered: no.** 5 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **4. The county governing body, in every county of the state** — open. 8 of 64 counties name a governing body and draw it where it is elected by district; 56 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 7 of 13 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 6 more name a body elected by ward or district whose wards are not drawn; unanswered: Alexandria city, Kenner city, Lake Charles city, Monroe city, New Iberia city, Shreveport city
@@ -362,7 +339,7 @@ per county, so each one is named under its state below.
 
 - **Examined by a statewide record:** `ma-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 14 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `ma-house-districts.json`, `ma-senate-districts.json`, `metro-outline.json`, `ma/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `ma-house-districts.json`, `ma-senate-districts.json`, `metro-outline.json`, `ma/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 14 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 80 units at 25,000+ name a governing body; unanswered: Agawam Town city, Amherst Town city, Andover town, Arlington town, Attleboro city, Barnstable Town city, Belmont town, Beverly city and 72 more
@@ -376,40 +353,31 @@ per county, so each one is named under its state below.
 
 ### md — EAM·
 
-- **Examined by a statewide record:** `md-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 23 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `md-house-districts.json`, `md-senate-districts.json`, `metro-outline.json`, `md/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 23 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 10 units at 25,000+ name a governing body; unanswered: Annapolis city, Baltimore city, Bowie city, College Park city, Frederick city, Gaithersburg city, Hagerstown city, Laurel city and 2 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `md/data/app/md-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `md/data/app/md-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `md-city-wards.json`, `md-commission-districts.json`, `md-district-judges.json`, `md-house-districts.json`, `md-judicial-districts.json`, `md-precincts.json`, `md-senate-districts.json`, `metro-outline.json`, `md/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 9 of 10 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: Frederick city
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Maryland has no sub-county general-purpose government — outside a city or town the county governs. Its county subdivisions are its counties' election districts, which the Census marks non-functioning (measured 2026-11-12).
   - **13. Tribal governments** — Maryland has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-11-12 with scripts/tribal_areas.py --report, whose same-day runs kept land in the seven other states of its batch.
 
 ### me — EAM·
 
-- **Examined by a statewide record:** `me-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 16 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `me-house-districts.json`, `me-senate-districts.json`, `metro-outline.json`, `me/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 16 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 4 units at 25,000+ name a governing body; unanswered: Bangor city, Lewiston city, Portland city, South Portland city
+- **Watched, not rewritten:** `me/data/app/me-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `me-city-wards.json`, `me-commission-districts.json`, `me-county-commissioners.json`, `me-house-districts.json`, `me-senate-districts.json`, `me-voting-districts.json`, `metro-outline.json`, `me/data/app/population/`, `state-counties.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 
 ### mi — EAM·
 
-- **Under a WATCH.md plan (58):** re-checked on a stated cadence rather than by a job — `alger-county-outline.json`, `allegan-county-outline.json`, `antrim-county-outline.json`, `baraga-county-outline.json`, `bay-county-outline.json`, `benzie-county-outline.json`, `branch-county-outline.json`, `charlevoix-county-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `crawford-county-outline.json`, `genesee-county-outline.json`, `gladwin-county-outline.json`, `gogebic-county-outline.json`, `huron-county-outline.json`, `ingham-county-outline.json`, `iosco-county-outline.json`, `iron-county-outline.json`, `livingston-county-outline.json`, `manistee-county-outline.json`, `marquette-county-outline.json`, `mason-county-outline.json`, `mecosta-county-outline.json`, `metro-outline.json`, `mi-battle-creek-wards.json`, `mi-bay-city-wards.json`, `mi-circuit-courts.json`, `mi-commissioner-districts.json`, `mi-commissioner-returns.json`, `mi-court-of-appeals-districts.json`, `mi-detroit-council-districts.json`, `mi-flint-wards.json`, `mi-grand-rapids-wards.json`, `mi-holland-wards.json`, `mi-house-districts.json`, `mi-isd-districts.json`, `mi-jackson-wards.json`, `mi-lansing-wards.json`, `mi-midland-wards.json`, `mi-muskegon-wards.json`, `mi-pontiac-wards.json`, `mi-precincts.json`, `mi-rochester-hills-wards.json`, `mi-senate-districts.json`, `mi-walker-wards.json`, `mi-warren-wards.json`, `missaukee-county-outline.json`, `montmorency-county-outline.json`, `newaygo-county-outline.json`, `oakland-county-outline.json`, `ottawa-county-outline.json`, `mi/data/app/population/`, `st-joseph-county-outline.json`, `state-counties.json`, `tuscola-county-outline.json`, `van-buren-county-outline.json`, `washtenaw-county-outline.json`, `wexford-county-outline.json`
+- **Under a WATCH.md plan (60):** re-checked on a stated cadence rather than by a job — `alger-county-outline.json`, `allegan-county-outline.json`, `antrim-county-outline.json`, `baraga-county-outline.json`, `bay-county-outline.json`, `benzie-county-outline.json`, `branch-county-outline.json`, `charlevoix-county-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `crawford-county-outline.json`, `district-search.json`, `genesee-county-outline.json`, `gladwin-county-outline.json`, `gogebic-county-outline.json`, `huron-county-outline.json`, `ingham-county-outline.json`, `iosco-county-outline.json`, `iron-county-outline.json`, `livingston-county-outline.json`, `manistee-county-outline.json`, `marquette-county-outline.json`, `mason-county-outline.json`, `mecosta-county-outline.json`, `metro-outline.json`, `mi-battle-creek-wards.json`, `mi-bay-city-wards.json`, `mi-circuit-courts.json`, `mi-commissioner-districts.json`, `mi-commissioner-returns.json`, `mi-court-of-appeals-districts.json`, `mi-detroit-council-districts.json`, `mi-flint-wards.json`, `mi-grand-rapids-wards.json`, `mi-holland-wards.json`, `mi-house-districts.json`, `mi-isd-districts.json`, `mi-jackson-wards.json`, `mi-judges.json`, `mi-lansing-wards.json`, `mi-midland-wards.json`, `mi-muskegon-wards.json`, `mi-pontiac-wards.json`, `mi-precincts.json`, `mi-rochester-hills-wards.json`, `mi-senate-districts.json`, `mi-walker-wards.json`, `mi-warren-wards.json`, `missaukee-county-outline.json`, `montmorency-county-outline.json`, `newaygo-county-outline.json`, `oakland-county-outline.json`, `ottawa-county-outline.json`, `mi/data/app/population/`, `st-joseph-county-outline.json`, `state-counties.json`, `tuscola-county-outline.json`, `van-buren-county-outline.json`, `washtenaw-county-outline.json`, `wexford-county-outline.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 74 of 82 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Ann Arbor city, Bedford township, Burton city, Kentwood city, Norton Shores city, Rochester Hills city, West Bloomfield charter township, Wyoming city. A record declares this level and earns nothing: `norton-shores-council-roster` (2659140) — City Clerk Rachel Pavlich was asked on 2026-10-01 and has not answered; the record earns nothing until a thread writes the outcome; `burton-council-roster` (2612060) — City Clerk Racheal Boggs was asked on 2026-10-12 and has not answered; the record earns nothing until a thread writes the outcome; `wyoming-mi-council-roster` (2688940) — City Clerk Kelli VandenBerg was asked on 2026-10-01 and has not answered; the record earns nothing until a thread writes the outcome; `west-bloomfield-township-board` (2612585480) — Township Clerk Debbie Binder was asked on 2026-10-01 and has not answered; the record earns nothing until a thread writes the outcome; `bedford-township-board` (2611506740) — Township Clerk Trudy L. Hershberger was asked on 2026-10-01 and has not answered; the record earns nothing until a thread writes the outcome; `annarbor-ward-boundary` (2603000) — Scott Harrod, maintainer of the city's Wards and Precincts dataset (sjharrod@a2gov.org) was asked on 2026-10-21 and has not answered; the record earns nothing until a thread writes the outcome; `rochester-hills-council-roster` (2669035) — City Clerk Leanne Scott was asked on 2026-10-01 and has not answered; the record earns nothing until a thread writes the outcome; `kentwood-ward-boundary` (2642820) — City Clerk Dan Kasunic (elections@kentwood.us) was asked on 2026-10-21 and has not answered; the record earns nothing until a thread writes the outcome
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -417,27 +385,26 @@ per county, so each one is named under its state below.
 
 ### mn — EAM·
 
-- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `mn-city-wards.json`, `mn-commissioner-districts.json`, `mn-county-town-officers.json`, `mn-house-districts.json`, `mn-judicial-districts.json`, `mn-precincts.json`, `mn-school-board-districts.json`, `mn-senate-districts.json`, `mn-swcd-districts.json`, `mn-watershed-districts.json`, `mn/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (17):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `mn-city-wards.json`, `mn-commissioner-districts.json`, `mn-county-town-officers.json`, `mn-house-districts.json`, `mn-judicial-districts.json`, `mn-judicial-judges.json`, `mn-precincts.json`, `mn-school-board-districts.json`, `mn-senate-districts.json`, `mn-swcd-districts.json`, `mn-watershed-districts.json`, `mn/data/app/population/`, `state-counties.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
 
 ### mo — EAM·
 
-- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `mo-commission-counties.json`, `mo-commission-districts.json`, `mo-house-districts.json`, `mo-senate-districts.json`, `mo-state-outline.json`, `mo/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 38 of 114 counties name a governing body and draw it where it is elected by district; 76 more name a body elected by district whose districts are not drawn, or not matched to their members
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+- **Watched, not rewritten:** `mo/data/app/mo-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `mo-city-wards.json`, `mo-commission-counties.json`, `mo-commission-districts.json`, `mo-district-judges.json`, `mo-house-districts.json`, `mo-judicial-districts.json`, `mo-precincts.json`, `mo-senate-districts.json`, `mo-state-outline.json`, `mo/data/app/population/`, `state-counties.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 59 of 114 counties name a governing body and draw it where it is elected by district; 55 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 22 of 27 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 5 more name a body elected by ward or district whose wards are not drawn; unanswered: Blue Springs city, Grandview city, Jefferson City city, O'Fallon city, St. Peters city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **13. Tribal governments** — Missouri has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-10-21 with a control on the state's own code.
 
 ### ms — EAM·
 
-- **Under a WATCH.md plan (17):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ms-chancery-court-districts-2027.json`, `ms-chancery-court-districts.json`, `ms-circuit-court-districts-2027.json`, `ms-circuit-court-districts.json`, `ms-city-councils.json`, `ms-city-wards.json`, `ms-court-of-appeals-districts.json`, `ms-house-districts.json`, `ms-senate-districts.json`, `ms-supervisor-counties.json`, `ms-supervisor-districts.json`, `ms-supreme-court-districts.json`, `ms/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (18):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ms-chancery-court-districts-2027.json`, `ms-chancery-court-districts.json`, `ms-circuit-court-districts-2027.json`, `ms-circuit-court-districts.json`, `ms-city-councils.json`, `ms-city-wards.json`, `ms-court-of-appeals-districts.json`, `ms-house-districts.json`, `ms-senate-districts.json`, `ms-supervisor-counties.json`, `ms-supervisor-districts.json`, `ms-supreme-court-districts.json`, `ms/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 25 of 82 counties name a governing body and draw it where it is elected by district; 57 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 9 of 15 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 5 more name a body elected by ward or district whose wards are not drawn; unanswered: Biloxi city, Greenville city, Hattiesburg city, Horn Lake city, Madison city, Meridian city
@@ -450,18 +417,13 @@ per county, so each one is named under its state below.
 
 ### mt — EAM·
 
-- **Examined by a statewide record:** `mt-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 56 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `mt-house-districts.json`, `mt-senate-districts.json`, `mt/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 56 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 6 units at 25,000+ name a governing body; unanswered: Billings city, Bozeman city, Butte-Silver Bow (balance), Great Falls city, Helena city, Missoula city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Examined by a statewide record:** `mt-county-officials` accounts for every county in the state, which is what Examined rests on here: 55 of 56 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `mt/data/app/mt-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (16):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `mt-city-wards.json`, `mt-commission-districts.json`, `mt-conservation-boards.json`, `mt-conservation-districts.json`, `mt-county-commissioners.json`, `mt-district-judges.json`, `mt-house-districts.json`, `mt-judicial-districts.json`, `mt-precincts.json`, `mt-senate-districts.json`, `mt/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 54 of 56 counties name a governing body and draw it where it is elected by district; 1 more names a body elected by district whose districts are not drawn, or not matched to their members
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Montana has no sub-county general-purpose government — outside a city or town the county governs. The 194 sub-county units the Census publishes for Montana are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
@@ -481,39 +443,36 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `nd-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 53 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nd-house-districts.json`, `nd-senate-districts.json`, `nd/data/app/population/`, `state-counties.json`
-- **Covered: no.** 8 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `nd/data/app/nd-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nd-city-wards.json`, `nd-district-judges.json`, `nd-house-districts.json`, `nd-judicial-districts.json`, `nd-senate-districts.json`, `nd/data/app/population/`, `state-counties.json`
+- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 53 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 7 units at 25,000+ name a governing body; unanswered: Bismarck city, Dickinson city, Fargo city, Grand Forks city, Minot city, West Fargo city, Williston city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 6 of 7 units at 25,000+ name a governing body; unanswered: Williston city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 
 ### ne — EAM·
 
 - **Examined by a statewide record:** `ne-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 93 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (6):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ne-legislature-districts.json`, `ne/data/app/population/`, `state-counties.json`
-- **Covered: no.** 8 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `ne/data/app/ne-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ne-city-wards.json`, `ne-district-judges.json`, `ne-judicial-districts.json`, `ne-legislature-districts.json`, `ne/data/app/population/`, `state-counties.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 93 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 7 units at 25,000+ name a governing body; unanswered: Bellevue city, Fremont city, Grand Island city, Hastings city, Kearney city, Lincoln city, Omaha city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 
 ### nh — EAM·
 
 - **Examined by a statewide record:** `nh-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 10 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nh-house-districts.json`, `nh-senate-districts.json`, `nh/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nh-house-districts.json`, `nh-senate-districts.json`, `nh/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 10 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 10 units at 25,000+ name a governing body; unanswered: Concord city, Derry town, Dover city, Hudson town, Londonderry town, Manchester city, Merrimack town, Nashua city and 2 more
@@ -530,7 +489,7 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `nj-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 21 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (6):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nj-legislative-districts.json`, `nj/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nj-legislative-districts.json`, `nj/data/app/population/`, `state-counties.json`
 - **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 21 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 104 units at 25,000+ name a governing body; unanswered: Atlantic City city, Bayonne city, Belleville township, Bergenfield borough, Berkeley township, Bernards township, Bloomfield township, Brick township and 96 more
@@ -545,41 +504,33 @@ this instance is in maintenance.
 
 ### nm — EAM·
 
-- **Examined by a statewide record:** `nm-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 33 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nm-house-districts.json`, `nm-senate-districts.json`, `nm/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 33 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 10 units at 25,000+ name a governing body; unanswered: Alamogordo city, Albuquerque city, Carlsbad city, Clovis city, Farmington city, Hobbs city, Las Cruces city, Rio Rancho city and 2 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `nm/data/app/nm-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (18):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nm-city-wards.json`, `nm-commission-districts.json`, `nm-conservation-districts.json`, `nm-conservation-supervisors.json`, `nm-county-commissioners.json`, `nm-district-judges.json`, `nm-house-districts.json`, `nm-judicial-districts.json`, `nm-precincts.json`, `nm-senate-districts.json`, `nm-special-district-boards.json`, `nm-special-districts.json`, `nm/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 25 of 33 counties name a governing body and draw it where it is elected by district; 8 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 8 of 10 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Farmington city, Las Cruces city
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — New Mexico has no sub-county general-purpose government — outside a city or town the county governs. The 130 sub-county units the Census publishes for New Mexico are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
 ### nv — EAM·
 
-- **Examined by a statewide record:** `nv-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 17 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `nv-assembly-districts.json`, `nv-senate-districts.json`, `nv/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 17 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 6 units at 25,000+ name a governing body; unanswered: Carson City, Henderson city, Las Vegas city, North Las Vegas city, Reno city, Sparks city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+- **Examined by a statewide record:** `nv-county-officials` accounts for every county in the state, which is what Examined rests on here: 16 of 17 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `nv/data/app/nv-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `nv/data/app/nv-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `nv-assembly-districts.json`, `nv-city-wards.json`, `nv-commission-districts.json`, `nv-district-judges.json`, `nv-judicial-districts.json`, `nv-precincts.json`, `nv-senate-districts.json`, `nv/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 5 of 17 counties name a governing body and draw it where it is elected by district; 11 more name a body elected by district whose districts are not drawn, or not matched to their members
   - **10. School boards elected by district** — open (required only where the state has the level)
-  - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Nevada has no sub-county general-purpose government — outside a city or town limit the county governs. The 71 sub-county units the Census publishes for Nevada are census county divisions: statistical areas, not governments (measured 2026-11-11).
 
 ### ny — EAM·
 
 - **Examined by a statewide record:** `ny-county-governing-body` accounts for every county in the state, which is what Examined rests on here: 15 of 62 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Under a WATCH.md plan (25):** re-checked on a stated cadence rather than by a job — `borough-boundaries.json`, `bronx-county-outline.json`, `brooklyn-county-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `judicial-districts.json`, `manhattan-county-outline.json`, `metro-outline.json`, `municipal-court-districts.json`, `ny-central-hs-districts.json`, `ny-cities-towns.json`, `ny-counties.json`, `ny-school-districts.json`, `ny-state-outline.json`, `ny-villages.json`, `ny/data/app/population/`, `queens-county-outline.json`, `state-assembly-districts.json`, `state-senate-districts.json`, `staten-island-county-outline.json`, `sullivan-county-outline.json`, `sullivan-fire-districts.json`, `sullivan-library-districts.json`, `tompkins-county-outline.json`, `tompkins-legislature-districts.json`
+- **Under a WATCH.md plan (27):** re-checked on a stated cadence rather than by a job — `borough-boundaries.json`, `bronx-county-outline.json`, `brooklyn-county-outline.json`, `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `judicial-districts.json`, `manhattan-county-outline.json`, `metro-outline.json`, `municipal-court-districts.json`, `ny-central-hs-districts.json`, `ny-cities-towns.json`, `ny-counties.json`, `ny-library-trustees.json`, `ny-school-districts.json`, `ny-state-outline.json`, `ny-villages.json`, `ny/data/app/population/`, `queens-county-outline.json`, `state-assembly-districts.json`, `state-senate-districts.json`, `staten-island-county-outline.json`, `sullivan-county-outline.json`, `sullivan-fire-districts.json`, `sullivan-library-districts.json`, `tompkins-county-outline.json`, `tompkins-legislature-districts.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **4. The county governing body, in every county of the state** — open. 14 of 62 counties name a governing body. A record declares this level and earns nothing: `ny-county-governing-body` — Office of the State Comptroller, Division of Local Government and School Accountability (localgov@osc.ny.gov) was asked on 2026-10-07 and has not answered; the record earns nothing until a thread writes the outcome
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 1 of 104 units at 25,000+ name a governing body; unanswered: Albany city, Amherst town, Auburn city, Babylon town, Bethlehem town, Binghamton city, Brighton town, Brookhaven town and 95 more. A record declares this level and earns nothing: `ny-local-governing-body` — Office of the State Comptroller, Division of Local Government and School Accountability (localgov@osc.ny.gov) was asked on 2026-10-07 and has not answered; the record earns nothing until a thread writes the outcome
@@ -588,26 +539,24 @@ this instance is in maintenance.
 
 ### oh — EAM·
 
-- **Examined by a statewide record:** `oh-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 88 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `oh-county-officials` accounts for every county in the state, which is what Examined rests on here: 85 of 88 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `oh-house-districts.json`, `oh-senate-districts.json`, `oh/data/app/population/`, `state-counties.json`
-- **Covered: no.** 8 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 88 counties name a governing body
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `oh-council-districts.json`, `oh-county-commissioners.json`, `oh-district-judges.json`, `oh-house-districts.json`, `oh-judicial-districts.json`, `oh-senate-districts.json`, `oh/data/app/population/`, `state-counties.json`
+- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 85 of 88 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 103 units at 25,000+ name a governing body; unanswered: Akron city, Anderson township, Athens township, Austintown township, Avon Lake city, Barberton city, Batavia township, Bath township and 95 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **13. Tribal governments** — Ohio has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-11-11 with scripts/tribal_areas.py --report.
 
 ### ok — EAM·
 
 - **Watched, not rewritten:** `ok/data/app/ok-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ok-city-wards.json`, `ok-commissioner-districts.json`, `ok-conservation-directors.json`, `ok-conservation-districts.json`, `ok-conservation-offices.json`, `ok-house-districts.json`, `ok-judicial-districts.json`, `ok-senate-districts.json`, `ok/data/app/population/`, `state-counties.json`
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ok-city-wards.json`, `ok-commissioner-districts.json`, `ok-conservation-directors.json`, `ok-conservation-districts.json`, `ok-conservation-offices.json`, `ok-district-judges.json`, `ok-house-districts.json`, `ok-judicial-districts.json`, `ok-senate-districts.json`, `ok/data/app/population/`, `state-counties.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 15 of 16 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: Muskogee city
   - **10. School boards elected by district** — open (required only where the state has the level)
@@ -620,32 +569,24 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `or-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 36 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `or-house-districts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `or-conservation-directors.json`, `or-conservation-districts.json`, `or-district-judges.json`, `or-house-districts.json`, `or-judicial-districts.json`, `or-precincts.json`, `or-senate-districts.json`, `or/data/app/population/`, `state-counties.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 36 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 24 units at 25,000+ name a governing body; unanswered: Albany city, Beaverton city, Bend city, Corvallis city, Eugene city, Forest Grove city, Grants Pass city, Gresham city and 16 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Oregon has no sub-county general-purpose government — outside a city the county governs. The 212 sub-county units the Census publishes for Oregon are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
 ### pa — EAM·
 
-- **Examined by a statewide record:** `pa-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Examined by a statewide record:** `pa-county-officials` accounts for every county in the state, which is what Examined rests on here: 59 of 67 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `pa-house-districts.json`, `pa-senate-districts.json`, `pa/data/app/population/`, `state-counties.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 67 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 69 units at 25,000+ name a governing body; unanswered: Abington township, Allentown city, Altoona city, Bensalem township, Bethel Park municipality, Bethlehem city, Bethlehem township, Bristol township and 61 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `pa/data/app/pa-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `pa-council-districts.json`, `pa-district-judges.json`, `pa-house-districts.json`, `pa-judicial-districts.json`, `pa-precincts.json`, `pa-senate-districts.json`, `pa/data/app/population/`, `state-counties.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 59 of 67 counties name a governing body
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **13. Tribal governments** — Pennsylvania has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-11-11 with scripts/tribal_areas.py --report, whose same-day runs kept 28 pieces in Arizona and 35 in Nevada.
@@ -654,7 +595,7 @@ this instance is in maintenance.
 
 - **E and A do not apply.** Rhode Island has had no county government since 1842. Its five counties survive as geography and as court districts, and nobody is elected to govern one, so there is no county governing body to name.
   The mark therefore rests on Maintained alone.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ri/data/app/population/`, `ri-house-districts.json`, `ri-senate-districts.json`, `state-counties.json`
+- **Under a WATCH.md plan (8):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ri/data/app/population/`, `ri-house-districts.json`, `ri-senate-districts.json`, `state-counties.json`
 - **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 14 units at 25,000+ name a governing body; unanswered: Coventry town, Cranston city, Cumberland town, East Providence city, Johnston town, Newport city, North Kingstown town, North Providence town and 6 more
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
@@ -670,7 +611,7 @@ this instance is in maintenance.
 
 - **Watched, not rewritten:** `sc/data/app/sc-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `sc/data/app/sc-county-council-districts.json`, by `.github/workflows/update-sc-county-council-roster.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `sc/data/app/population/`, `sc-city-wards.json`, `sc-conservation-boards.json`, `sc-house-districts.json`, `sc-judicial-circuits.json`, `sc-precincts.json`, `sc-school-board-districts.json`, `sc-senate-districts.json`, `state-counties.json`
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `sc/data/app/population/`, `sc-city-wards.json`, `sc-conservation-boards.json`, `sc-house-districts.json`, `sc-judicial-circuits.json`, `sc-precincts.json`, `sc-school-board-districts.json`, `sc-senate-districts.json`, `state-counties.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 16 of 17 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: Anderson city. A record declares this level and earns nothing: `sc-municipal-officeholders` (4501360) — Mayor Terence Roberts, City of Anderson (troberts@cityofandersonsc.com) was asked on 2026-10-21 and has not answered; the record earns nothing until a thread writes the outcome
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -680,24 +621,23 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `sd-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 66 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `sd/data/app/population/`, `sd-house-districts.json`, `sd-senate-districts.json`, `state-counties.json`
-- **Covered: no.** 8 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `sd/data/app/sd-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `sd/data/app/population/`, `sd-city-wards.json`, `sd-district-judges.json`, `sd-house-districts.json`, `sd-judicial-districts.json`, `sd-senate-districts.json`, `state-counties.json`
+- **Covered: no.** 6 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 66 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 3 units at 25,000+ name a governing body; unanswered: Aberdeen city, Rapid City city, Sioux Falls city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 2 of 3 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: Rapid City city
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
   - **10. School boards elected by district** — unsettled (required only where the state has the level)
     The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 
 ### tn — EAM·
 
 - **Examined by a statewide record:** `tn-conservation-boards`, `tn-county-commissioners` account for every county in the state, which is what Examined rests on here: 61 of 95 counties are covered one at a time — served by a roster or named individually — and the rest by the records. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Watched, not rewritten:** `tn/data/app/tn-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
 - **Watched, not rewritten:** `tn/data/app/tn-special-school-boards.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
-- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `tn/data/app/population/`, `state-counties.json`, `tn-city-wards.json`, `tn-commission-districts.json`, `tn-house-districts.json`, `tn-judicial-districts.json`, `tn-precincts.json`, `tn-school-board-districts.json`, `tn-school-board-from-commission.json`, `tn-senate-districts.json`
+- **Under a WATCH.md plan (15):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `tn/data/app/population/`, `state-counties.json`, `tn-city-wards.json`, `tn-commission-districts.json`, `tn-house-districts.json`, `tn-judicial-districts.json`, `tn-precincts.json`, `tn-school-board-districts.json`, `tn-school-board-from-commission.json`, `tn-senate-districts.json`, `tn-trial-judges.json`
 - **Covered: no.** 4 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **4. The county governing body, in every county of the state** — open. 61 of 95 counties name a governing body
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 26 of 28 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Knoxville city, Lebanon city. A record declares this level and earns nothing: `tn-municipal-officeholders` (4740000) — KGIS, the mapping agency of the City of Knoxville, Knox County and the Knoxville Utilities Board (kgis@kgis.org) was asked on 2026-10-17 and has not answered; the record earns nothing until a thread writes the outcome
@@ -708,40 +648,34 @@ this instance is in maintenance.
 
 ### tx — EAM·
 
-- **Examined by a statewide record:** `tx-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 254 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `tx/data/app/population/`, `state-counties.json`, `tx-house-districts.json`, `tx-senate-districts.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 254 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 119 units at 25,000+ name a governing body; unanswered: Abilene city, Allen city, Alvin city, Amarillo city, Arlington city, Austin city, Balch Springs city, Baytown city and 111 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
+- **Examined by a statewide record:** `tx-county-officials` accounts for every county in the state, which is what Examined rests on here: 246 of 254 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
+- **Watched, not rewritten:** `tx/data/app/tx-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `tx/data/app/population/`, `state-counties.json`, `tx-city-wards.json`, `tx-commissioner-precincts.json`, `tx-district-judges.json`, `tx-house-districts.json`, `tx-judicial-districts.json`, `tx-precincts.json`, `tx-senate-districts.json`
+- **Covered: no.** 5 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 246 of 254 counties name a governing body
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 101 of 119 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 18 more name a body elected by ward or district whose wards are not drawn; unanswered: Alvin city, Big Spring city, Brownsville city, Cleburne city, Corsicana city, Del Rio city, Denton city, Huntsville city and 10 more
   - **10. School boards elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Texas has no sub-county general-purpose government — outside a city, town or village the county governs. The 862 sub-county units the Census publishes for Texas are census county divisions: statistical areas, not governments (measured 2026-11-11).
 
 ### ut — EAM·
 
-- **Examined by a statewide record:** `ut-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 29 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `ut/data/app/population/`, `state-counties.json`, `ut-house-districts.json`, `ut-senate-districts.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 29 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 38 units at 25,000+ name a governing body; unanswered: American Fork city, Bountiful city, Cedar City city, Clearfield city, Cottonwood Heights city, Draper city, Eagle Mountain city, Herriman city and 30 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `ut/data/app/ut-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `ut/data/app/ut-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (13):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `ut/data/app/population/`, `state-counties.json`, `ut-city-wards.json`, `ut-commission-districts.json`, `ut-district-judges.json`, `ut-house-districts.json`, `ut-judicial-districts.json`, `ut-precincts.json`, `ut-senate-districts.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 6 of 29 counties name a governing body and draw it where it is elected by district; 23 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 37 of 38 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 1 more names a body elected by ward or district whose wards are not drawn; unanswered: West Valley City city
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Utah has no sub-county general-purpose government — outside a city or town the county governs. The 93 sub-county units the Census publishes for Utah are census county divisions: statistical areas, not governments (measured 2026-11-12).
 
 ### va — EAM·
 
-- **Under a WATCH.md plan (10):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `va/data/app/population/`, `state-counties.json`, `va-house-districts.json`, `va-local-districts.json`, `va-magisterial-districts.json`, `va-precincts.json`, `va-senate-districts.json`
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `va/data/app/population/`, `state-counties.json`, `va-house-districts.json`, `va-local-districts.json`, `va-magisterial-districts.json`, `va-precincts.json`, `va-senate-districts.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 18 of 22 units at 25,000+ name a governing body; unanswered: Hampton city, Leesburg town, Roanoke city, Staunton city
 - **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -752,15 +686,12 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `vt-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 14 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `vt/data/app/population/`, `state-counties.json`, `vt-house-districts.json`, `vt-senate-districts.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `vt/data/app/vt-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `vt/data/app/population/`, `state-counties.json`, `vt-city-wards.json`, `vt-county-judges.json`, `vt-house-districts.json`, `vt-senate-districts.json`, `vt-voting-districts.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 14 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 1 units at 25,000+ name a governing body; unanswered: Burlington city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **9. Townships or other general-purpose sub-county governments** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **13. Tribal governments** — Vermont has no tribal land. The Census publishes no federal or state reservation and no off-reservation trust land in the state, measured 2026-11-12 with scripts/tribal_areas.py --report, with Vermont resolving to its own state code (50) as the control.
@@ -769,31 +700,27 @@ this instance is in maintenance.
 
 - **Examined by a statewide record:** `wa-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 39 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
 - **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (6):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `wa/data/app/population/`, `state-counties.json`, `wa-legislative-districts.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Watched, not rewritten:** `wa/data/app/wa-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (11):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `wa/data/app/population/`, `state-counties.json`, `wa-city-wards.json`, `wa-district-judges.json`, `wa-judicial-districts.json`, `wa-legislative-districts.json`, `wa-precincts.json`
+- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **4. The county governing body, in every county of the state** — open. 0 of 39 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 45 units at 25,000+ name a governing body; unanswered: Auburn city, Bellevue city, Bellingham city, Bothell city, Bremerton city, Burien city, Camas city, Des Moines city and 37 more
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 43 of 45 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Wenatchee city, Yakima city
+  - **10. School boards elected by district** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
 - **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Washington has no sub-county general-purpose government — outside a city or town limit the county governs. The 242 sub-county units the Census publishes for Washington are census county divisions: statistical areas, not governments (measured 2026-11-11).
 
 ### wi — EAM·
 
-- **Under a WATCH.md plan (250):** re-checked on a stated cadence rather than by a job — `adams-county-outline.json`, `adams-polling-places.json`, `aldermanic-districts.json`, `ashland-county-outline.json`, `ashland-polling-places.json`, `barron-county-outline.json`, `barron-polling-places.json`, `bayfield-county-outline.json`, `bayfield-polling-places.json`, `brown-county-outline.json`, `brown-polling-places.json`, `buffalo-county-outline.json`, `buffalo-polling-places.json`, `burnett-county-outline.json`, `burnett-polling-places.json`, `calumet-county-outline.json`, `calumet-polling-places.json`, `chippewa-county-outline.json`, `chippewa-polling-places.json`, `clark-county-outline.json`, `clark-polling-places.json`, `columbia-county-outline.json`, `columbia-polling-places.json`, `congress-districts.json`, `county-board-directory.json`, `county-supervisory-districts.json`, `coverage-gaps.json`, `crawford-county-outline.json`, `crawford-polling-places.json`, `dane-county-outline.json`, `dane-polling-places.json`, `dodge-county-outline.json`, `dodge-polling-places.json`, `door-county-outline.json`, `door-polling-places.json`, `douglas-county-outline.json`, `douglas-polling-places.json`, `dunn-county-outline.json`, `dunn-polling-places.json`, `eau-claire-county-outline.json`, `eau-claire-polling-places.json`, `ems-service-areas.json`, `fire-service-areas.json`, `florence-county-outline.json`, `florence-polling-places.json`, `fond-du-lac-county-outline.json`, `fond-du-lac-polling-places.json`, `forest-county-outline.json`, `forest-polling-places.json`, `grant-county-outline.json`, `grant-polling-places.json`, `green-county-outline.json`, `green-lake-county-outline.json`, `green-lake-polling-places.json`, `green-polling-places.json`, `iowa-county-outline.json`, `iowa-polling-places.json`, `iron-county-outline.json`, `iron-polling-places.json`, `jackson-county-outline.json`, `jackson-polling-places.json`, `jefferson-county-outline.json`, `jefferson-polling-places.json`, `juneau-county-outline.json`, `juneau-polling-places.json`, `kenosha-county-outline.json`, `kenosha-polling-places.json`, `kewaunee-county-outline.json`, `kewaunee-polling-places.json`, `la-crosse-county-outline.json`, `la-crosse-polling-places.json`, `lafayette-county-outline.json`, `lafayette-polling-places.json`, `langlade-county-outline.json`, `langlade-polling-places.json`, `law-service-areas.json`, `library-sites.json`, `lincoln-county-outline.json`, `lincoln-polling-places.json`, `madison-neighborhood-assocs.json`, `madison-outline.json`, `madison-polling-places.json`, `madison-tid-districts.json`, `manitowoc-county-outline.json`, `manitowoc-polling-places.json`, `marathon-county-outline.json`, `marathon-polling-places.json`, `marinette-county-outline.json`, `marinette-polling-places.json`, `marquette-county-outline.json`, `marquette-polling-places.json`, `menominee-county-outline.json`, `menominee-polling-places.json`, `metro-outline.json`, `milwaukee-county-outline.json`, `milwaukee-neighborhoods.json`, `milwaukee-polling-places.json`, `mke-polling-places.json`, `monroe-county-outline.json`, `monroe-polling-places.json`, `mpd-districts.json`, `mpd-squad-areas.json`, `mps-school-board-districts.json`, `oconto-county-outline.json`, `oconto-polling-places.json`, `oneida-county-outline.json`, `oneida-polling-places.json`, `outagamie-county-outline.json`, `outagamie-polling-places.json`, `ozaukee-county-outline.json`, `ozaukee-polling-places.json`, `pepin-county-outline.json`, `pepin-polling-places.json`, `pierce-county-outline.json`, `pierce-polling-places.json`, `polk-county-outline.json`, `polk-polling-places.json`, `wi/data/app/population/`, `portage-county-outline.json`, `portage-polling-places.json`, `price-county-outline.json`, `price-polling-places.json`, `psap-areas.json`, `racine-county-outline.json`, `racine-polling-places.json`, `richland-county-outline.json`, `richland-polling-places.json`, `rock-county-outline.json`, `rock-polling-places.json`, `rusd-school-board-districts.json`, `rusk-county-outline.json`, `rusk-polling-places.json`, `sauk-county-outline.json`, `sauk-polling-places.json`, `sawyer-county-outline.json`, `sawyer-polling-places.json`, `school-districts-unified.json`, `school-sites.json`, `shawano-county-outline.json`, `shawano-polling-places.json`, `sheboygan-county-outline.json`, `sheboygan-polling-places.json`, `st-croix-county-outline.json`, `st-croix-polling-places.json`, `state-counties.json`, `taylor-county-outline.json`, `taylor-polling-places.json`, `tid-districts.json`, `town-clerks-001.json`, `town-clerks-003.json`, `town-clerks-005.json`, `town-clerks-007.json`, `town-clerks-009.json`, `town-clerks-011.json`, `town-clerks-013.json`, `town-clerks-015.json`, `town-clerks-017.json`, `town-clerks-019.json`, `town-clerks-021.json`, `town-clerks-023.json`, `town-clerks-025.json`, `town-clerks-027.json`, `town-clerks-029.json`, `town-clerks-031.json`, `town-clerks-033.json`, `town-clerks-035.json`, `town-clerks-037.json`, `town-clerks-039.json`, `town-clerks-041.json`, `town-clerks-043.json`, `town-clerks-045.json`, `town-clerks-047.json`, `town-clerks-049.json`, `town-clerks-051.json`, `town-clerks-053.json`, `town-clerks-055.json`, `town-clerks-057.json`, `town-clerks-059.json`, `town-clerks-061.json`, `town-clerks-063.json`, `town-clerks-065.json`, `town-clerks-067.json`, `town-clerks-069.json`, `town-clerks-071.json`, `town-clerks-073.json`, `town-clerks-075.json`, `town-clerks-077.json`, `town-clerks-078.json`, `town-clerks-081.json`, `town-clerks-083.json`, `town-clerks-085.json`, `town-clerks-087.json`, `town-clerks-089.json`, `town-clerks-091.json`, `town-clerks-093.json`, `town-clerks-095.json`, `town-clerks-097.json`, `town-clerks-099.json`, `town-clerks-101.json`, `town-clerks-103.json`, `town-clerks-105.json`, `town-clerks-107.json`, `town-clerks-109.json`, `town-clerks-111.json`, `town-clerks-113.json`, `town-clerks-115.json`, `town-clerks-117.json`, `town-clerks-119.json`, `town-clerks-121.json`, `town-clerks-123.json`, `town-clerks-125.json`, `town-clerks-127.json`, `town-clerks-129.json`, `town-clerks-131.json`, `town-clerks-133.json`, `town-clerks-135.json`, `town-clerks-137.json`, `town-clerks-139.json`, `town-clerks-141.json`, `trempealeau-county-outline.json`, `trempealeau-polling-places.json`, `vernon-county-outline.json`, `vernon-polling-places.json`, `vilas-county-outline.json`, `vilas-polling-places.json`, `walworth-county-outline.json`, `walworth-polling-places.json`, `washburn-county-outline.json`, `washburn-polling-places.json`, `washington-county-outline.json`, `washington-polling-places.json`, `waukesha-county-outline.json`, `waukesha-polling-places.json`, `waupaca-county-outline.json`, `waupaca-polling-places.json`, `waushara-county-outline.json`, `waushara-polling-places.json`, `wi-assembly-districts.json`, `wi-circuit-courts.json`, `wi-county-facts.json`, `wi-court-of-appeals-districts.json`, `wi-municipal-clerks.json`, `wi-municipal-facts.json`, `wi-senate-districts.json`, `wi-state-outline.json`, `winnebago-county-outline.json`, `winnebago-polling-places.json`, `wood-county-outline.json`, `wood-polling-places.json`, `wtcs-districts.json`
+- **Under a WATCH.md plan (251):** re-checked on a stated cadence rather than by a job — `adams-county-outline.json`, `adams-polling-places.json`, `aldermanic-districts.json`, `ashland-county-outline.json`, `ashland-polling-places.json`, `barron-county-outline.json`, `barron-polling-places.json`, `bayfield-county-outline.json`, `bayfield-polling-places.json`, `brown-county-outline.json`, `brown-polling-places.json`, `buffalo-county-outline.json`, `buffalo-polling-places.json`, `burnett-county-outline.json`, `burnett-polling-places.json`, `calumet-county-outline.json`, `calumet-polling-places.json`, `chippewa-county-outline.json`, `chippewa-polling-places.json`, `clark-county-outline.json`, `clark-polling-places.json`, `columbia-county-outline.json`, `columbia-polling-places.json`, `congress-districts.json`, `county-board-directory.json`, `county-supervisory-districts.json`, `coverage-gaps.json`, `crawford-county-outline.json`, `crawford-polling-places.json`, `dane-county-outline.json`, `dane-polling-places.json`, `district-search.json`, `dodge-county-outline.json`, `dodge-polling-places.json`, `door-county-outline.json`, `door-polling-places.json`, `douglas-county-outline.json`, `douglas-polling-places.json`, `dunn-county-outline.json`, `dunn-polling-places.json`, `eau-claire-county-outline.json`, `eau-claire-polling-places.json`, `ems-service-areas.json`, `fire-service-areas.json`, `florence-county-outline.json`, `florence-polling-places.json`, `fond-du-lac-county-outline.json`, `fond-du-lac-polling-places.json`, `forest-county-outline.json`, `forest-polling-places.json`, `grant-county-outline.json`, `grant-polling-places.json`, `green-county-outline.json`, `green-lake-county-outline.json`, `green-lake-polling-places.json`, `green-polling-places.json`, `iowa-county-outline.json`, `iowa-polling-places.json`, `iron-county-outline.json`, `iron-polling-places.json`, `jackson-county-outline.json`, `jackson-polling-places.json`, `jefferson-county-outline.json`, `jefferson-polling-places.json`, `juneau-county-outline.json`, `juneau-polling-places.json`, `kenosha-county-outline.json`, `kenosha-polling-places.json`, `kewaunee-county-outline.json`, `kewaunee-polling-places.json`, `la-crosse-county-outline.json`, `la-crosse-polling-places.json`, `lafayette-county-outline.json`, `lafayette-polling-places.json`, `langlade-county-outline.json`, `langlade-polling-places.json`, `law-service-areas.json`, `library-sites.json`, `lincoln-county-outline.json`, `lincoln-polling-places.json`, `madison-neighborhood-assocs.json`, `madison-outline.json`, `madison-polling-places.json`, `madison-tid-districts.json`, `manitowoc-county-outline.json`, `manitowoc-polling-places.json`, `marathon-county-outline.json`, `marathon-polling-places.json`, `marinette-county-outline.json`, `marinette-polling-places.json`, `marquette-county-outline.json`, `marquette-polling-places.json`, `menominee-county-outline.json`, `menominee-polling-places.json`, `metro-outline.json`, `milwaukee-county-outline.json`, `milwaukee-neighborhoods.json`, `milwaukee-polling-places.json`, `mke-polling-places.json`, `monroe-county-outline.json`, `monroe-polling-places.json`, `mpd-districts.json`, `mpd-squad-areas.json`, `mps-school-board-districts.json`, `oconto-county-outline.json`, `oconto-polling-places.json`, `oneida-county-outline.json`, `oneida-polling-places.json`, `outagamie-county-outline.json`, `outagamie-polling-places.json`, `ozaukee-county-outline.json`, `ozaukee-polling-places.json`, `pepin-county-outline.json`, `pepin-polling-places.json`, `pierce-county-outline.json`, `pierce-polling-places.json`, `polk-county-outline.json`, `polk-polling-places.json`, `wi/data/app/population/`, `portage-county-outline.json`, `portage-polling-places.json`, `price-county-outline.json`, `price-polling-places.json`, `psap-areas.json`, `racine-county-outline.json`, `racine-polling-places.json`, `richland-county-outline.json`, `richland-polling-places.json`, `rock-county-outline.json`, `rock-polling-places.json`, `rusd-school-board-districts.json`, `rusk-county-outline.json`, `rusk-polling-places.json`, `sauk-county-outline.json`, `sauk-polling-places.json`, `sawyer-county-outline.json`, `sawyer-polling-places.json`, `school-districts-unified.json`, `school-sites.json`, `shawano-county-outline.json`, `shawano-polling-places.json`, `sheboygan-county-outline.json`, `sheboygan-polling-places.json`, `st-croix-county-outline.json`, `st-croix-polling-places.json`, `state-counties.json`, `taylor-county-outline.json`, `taylor-polling-places.json`, `tid-districts.json`, `town-clerks-001.json`, `town-clerks-003.json`, `town-clerks-005.json`, `town-clerks-007.json`, `town-clerks-009.json`, `town-clerks-011.json`, `town-clerks-013.json`, `town-clerks-015.json`, `town-clerks-017.json`, `town-clerks-019.json`, `town-clerks-021.json`, `town-clerks-023.json`, `town-clerks-025.json`, `town-clerks-027.json`, `town-clerks-029.json`, `town-clerks-031.json`, `town-clerks-033.json`, `town-clerks-035.json`, `town-clerks-037.json`, `town-clerks-039.json`, `town-clerks-041.json`, `town-clerks-043.json`, `town-clerks-045.json`, `town-clerks-047.json`, `town-clerks-049.json`, `town-clerks-051.json`, `town-clerks-053.json`, `town-clerks-055.json`, `town-clerks-057.json`, `town-clerks-059.json`, `town-clerks-061.json`, `town-clerks-063.json`, `town-clerks-065.json`, `town-clerks-067.json`, `town-clerks-069.json`, `town-clerks-071.json`, `town-clerks-073.json`, `town-clerks-075.json`, `town-clerks-077.json`, `town-clerks-078.json`, `town-clerks-081.json`, `town-clerks-083.json`, `town-clerks-085.json`, `town-clerks-087.json`, `town-clerks-089.json`, `town-clerks-091.json`, `town-clerks-093.json`, `town-clerks-095.json`, `town-clerks-097.json`, `town-clerks-099.json`, `town-clerks-101.json`, `town-clerks-103.json`, `town-clerks-105.json`, `town-clerks-107.json`, `town-clerks-109.json`, `town-clerks-111.json`, `town-clerks-113.json`, `town-clerks-115.json`, `town-clerks-117.json`, `town-clerks-119.json`, `town-clerks-121.json`, `town-clerks-123.json`, `town-clerks-125.json`, `town-clerks-127.json`, `town-clerks-129.json`, `town-clerks-131.json`, `town-clerks-133.json`, `town-clerks-135.json`, `town-clerks-137.json`, `town-clerks-139.json`, `town-clerks-141.json`, `trempealeau-county-outline.json`, `trempealeau-polling-places.json`, `vernon-county-outline.json`, `vernon-polling-places.json`, `vilas-county-outline.json`, `vilas-polling-places.json`, `walworth-county-outline.json`, `walworth-polling-places.json`, `washburn-county-outline.json`, `washburn-polling-places.json`, `washington-county-outline.json`, `washington-polling-places.json`, `waukesha-county-outline.json`, `waukesha-polling-places.json`, `waupaca-county-outline.json`, `waupaca-polling-places.json`, `waushara-county-outline.json`, `waushara-polling-places.json`, `wi-assembly-districts.json`, `wi-circuit-courts.json`, `wi-county-facts.json`, `wi-court-of-appeals-districts.json`, `wi-municipal-clerks.json`, `wi-municipal-facts.json`, `wi-senate-districts.json`, `wi-state-outline.json`, `winnebago-county-outline.json`, `winnebago-polling-places.json`, `wood-county-outline.json`, `wood-polling-places.json`, `wtcs-districts.json`
 - **Covered: no.** 1 of the 14 expected levels of government are not answered. A level whose record earns nothing says so underneath it.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 34 of 35 units at 25,000+ name a governing body; unanswered: Beloit city. A record declares this level and earns nothing: `wi-beloit-council` (5506500) — Beloit City Clerk was asked on 2026-10-23 and has not answered; the record earns nothing until a thread writes the outcome
 
 ### wv — EAM·
 
-- **Under a WATCH.md plan (9):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `wv/data/app/population/`, `state-counties.json`, `wv-city-wards.json`, `wv-house-districts.json`, `wv-magisterial-districts.json`, `wv-senate-districts.json`
-- **Covered: no.** 4 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `wv/data/app/population/`, `state-counties.json`, `wv-city-wards.json`, `wv-district-judges.json`, `wv-house-districts.json`, `wv-judicial-districts.json`, `wv-magisterial-districts.json`, `wv-senate-districts.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
   - **6. The governing body of every general-purpose local government above 25,000 people** — open. 1 of 5 units at 25,000+ name a governing body; unanswered: Huntington city, Morgantown city, Parkersburg city, Wheeling city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
   - **11. Election precincts** — open (required only where the state has the level)
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
 - **Does not apply here (3):** each one below is counted towards Covered by a stated fact rather than by work.
@@ -803,17 +730,13 @@ this instance is in maintenance.
 
 ### wy — EAM·
 
-- **Examined by a statewide record:** `wy-county-officials` accounts for every county in the state, which is what Examined rests on here: 0 of 23 counties are covered one at a time — served by a roster or named individually — and the rest by the record. That is a weaker statement, and it is the honest one while the answer is the same in every county.
-- **Answered by record, not by name.** No county district is drawn yet, so nothing is left silent — the absence is written down. That is the standard's third branch and it is a weaker guarantee than a named seat: the mark will move to names the day the districts ship.
-- **Under a WATCH.md plan (7):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `metro-outline.json`, `wy/data/app/population/`, `state-counties.json`, `wy-house-districts.json`, `wy-senate-districts.json`
-- **Covered: no.** 7 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
-  - **4. The county governing body, in every county of the state** — open. 0 of 23 counties name a governing body
-  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 0 of 4 units at 25,000+ name a governing body; unanswered: Casper city, Cheyenne city, Gillette city, Laramie city
-  - **8. Courts whose judges are elected by district** — open (required only where the state has the level)
-  - **10. School boards elected by district** — unsettled (required only where the state has the level)
-    The standard leaves this one to this app's own thread: whether the level exists here at all has not been measured, so it is neither passed nor failed quietly.
-  - **11. Election precincts** — open (required only where the state has the level)
+- **Watched, not rewritten:** `wy/data/app/wy-city-councils.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Watched, not rewritten:** `wy/data/app/wy-county-commissioners.json`, by `.github/workflows/watch-city-council-pages.yml` — counts for Maintained, and is a weaker guarantee than a rewrite.
+- **Under a WATCH.md plan (12):** re-checked on a stated cadence rather than by a job — `congress-districts.json`, `coverage-gaps.json`, `district-search.json`, `metro-outline.json`, `wy/data/app/population/`, `state-counties.json`, `wy-city-wards.json`, `wy-district-judges.json`, `wy-house-districts.json`, `wy-judicial-districts.json`, `wy-precincts.json`, `wy-senate-districts.json`
+- **Covered: no.** 3 of the 14 expected levels of government are not answered. Each is a floor: a level listed here may already have a record behind it that does not yet say which level it covers.
+  - **4. The county governing body, in every county of the state** — open. 20 of 23 counties name a governing body and draw it where it is elected by district; 3 more name a body elected by district whose districts are not drawn, or not matched to their members
+  - **6. The governing body of every general-purpose local government above 25,000 people** — open. 2 of 4 units at 25,000+ name a governing body and draw it where it is elected by ward or district; 2 more name a body elected by ward or district whose wards are not drawn; unanswered: Gillette city, Laramie city
   - **12. Special districts the state's own law creates** — open (required only where the state has the level)
-  - **14. Township or county subdivision boundaries** — open
-- **Does not apply here (1):** each one below is counted towards Covered by a stated fact rather than by work.
+- **Does not apply here (2):** each one below is counted towards Covered by a stated fact rather than by work.
   - **9. Townships or other general-purpose sub-county governments** — Wyoming has no sub-county general-purpose government — outside a city or town the county governs. The 71 sub-county units the Census publishes for Wyoming are census county divisions: statistical areas, not governments (measured 2026-11-12).
+  - **10. School boards elected by district** — Wyoming's school trustees are elected by the voters of the whole school district (W.S. 21-6-215(b)); a trustee residence area only says where a trustee must live, so there is no district a voter elects a member from.

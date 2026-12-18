@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-02T20:51:49Z",
+  "generated": "2026-12-15T08:35:59Z",
   "libraries": {
     "A. Herr Smith & E.E. Smith Loda Township Library": {
       "address": "105 East Adams Street",
@@ -146,10 +146,6 @@
     },
     "Auburn Public Library District": {
       "address": "338 West Jefferson Street",
-      "admin": {
-        "name": "Amanda Kendall",
-        "role": "Library Director"
-      },
       "city": "Auburn",
       "phone": "(217) 438-6211",
       "url": "https://auburnpubliclibraryil.org/"
@@ -346,7 +342,7 @@
       "url": "http://cahokialibrary.org"
     },
     "Cairo Public Library": {
-      "address": "1609 Washington Avenue",
+      "address": "1609 Washington Avenue Post Office Box 151",
       "admin": {
         "name": "Toya Wilson",
         "role": "Library Director"
@@ -490,6 +486,10 @@
     },
     "Catlin Public Library District": {
       "address": "101 Mapleleaf Drive",
+      "admin": {
+        "name": "Kathleen Bennett",
+        "role": "Library Director"
+      },
       "city": "Catlin",
       "phone": "(217) 427-2550",
       "url": "https://catlinlibrary03.wixsite.com"
@@ -532,7 +532,7 @@
       "url": "http://chadwicklibrary.org"
     },
     "Charles B. Phillips Public Library District": {
-      "address": "6 North Jackson Street",
+      "address": "6 North Jackson Street Post Office Box 156",
       "admin": {
         "name": "Lynette Heiden",
         "role": "Library Director"
@@ -558,7 +558,7 @@
       "url": "http://www.chathamlib.org"
     },
     "Cheney's Grove Township Library": {
-      "address": "204 South State Street",
+      "address": "204 South State Street Post Office Box 58",
       "admin": {
         "name": "Barb Nunamaker",
         "role": "Librarian"
@@ -683,7 +683,7 @@
       "url": "http://www.cordovalibrary.com"
     },
     "Coulterville Public Library": {
-      "address": "103 South Fourth Street",
+      "address": "103 South Fourth Street Post Office Box 373",
       "admin": {
         "name": "Ashley Mueth",
         "role": "Director"
@@ -779,10 +779,6 @@
     },
     "Dodge Memorial Public Library District": {
       "address": "22440 Railroad Street",
-      "admin": {
-        "name": "Karen Schultz",
-        "role": "librarian"
-      },
       "city": "Olive Branch",
       "phone": "(618) 776-9200"
     },
@@ -1373,7 +1369,7 @@
       "url": "http://herrincitylibrary.org"
     },
     "Heyworth Public Library District": {
-      "address": "119 East Main Street",
+      "address": "119 East Main Street Post Office Box 469",
       "admin": {
         "name": "Lori Urban",
         "role": "Director"
@@ -1474,7 +1470,7 @@
       "address": "412 South Main Street",
       "admin": {
         "name": "Jasper Rohlfing",
-        "role": "Librarian"
+        "role": "Library Director"
       },
       "city": "Jonesboro",
       "phone": "(618) 833-8121"
@@ -1490,7 +1486,7 @@
       "url": "http://www.juliahull.org"
     },
     "Kansas Community Memorial Library": {
-      "address": "107 North Front Street",
+      "address": "107 North Front Street Post Office Box 365",
       "admin": {
         "name": "Cheyanne Furuset",
         "role": "Director"
@@ -1609,8 +1605,8 @@
     "Lewistown Carnegie Public Library District": {
       "address": "1126 North Main Street",
       "admin": {
-        "name": "Kathy Hedrick",
-        "role": "Co-Director"
+        "name": "Jaime Grove",
+        "role": "Library Director"
       },
       "city": "Lewistown",
       "phone": "(309) 547-2860",
@@ -1928,10 +1924,6 @@
     },
     "Mineral-Gold Public Library District": {
       "address": "120 East Main Street Post Office Box 87",
-      "admin": {
-        "name": "Cheri Long",
-        "role": "Director"
-      },
       "city": "Mineral",
       "phone": "(309) 288-3971",
       "url": "https://www.facebook.com/minerallibrary"
@@ -1943,7 +1935,7 @@
       "url": "https://mvld.org/"
     },
     "Moore Memorial Library District": {
-      "address": "509 Main Street",
+      "address": "509 Main Street Post Office Box 325",
       "admin": {
         "name": "Theresa Brooks",
         "role": "Library Coordinator"
@@ -1991,8 +1983,8 @@
     "Mounds Public Library": {
       "address": "418 First Street",
       "admin": {
-        "name": "Florence Heady",
-        "role": "Director"
+        "name": "Carol Stout",
+        "role": "Board President"
       },
       "city": "Mounds",
       "phone": "(618) 745-6610"
@@ -2355,10 +2347,6 @@
     },
     "Pembroke Public Library District": {
       "address": "13130 East Central Road Post Office Box 574",
-      "admin": {
-        "name": "Toni Jordan",
-        "role": "Director"
-      },
       "city": "Hopkins Park",
       "phone": "(815) 944-8609"
     },
@@ -2439,12 +2427,13 @@
       "url": "https://www.pontiac.org/505/Public-Library"
     },
     "Potomac Public Library": {
-      "address": "110 East State Street",
+      "address": "110 East State Street Post Office Box 171",
       "admin": {
         "name": "Elizabeth Osborn",
         "role": "Director"
       },
-      "city": "Potomac"
+      "city": "Potomac",
+      "phone": "(217) 286-4047"
     },
     "Prairie Creek Public Library District": {
       "address": "501 Carriage House Lane",
@@ -2557,10 +2546,6 @@
     },
     "Rochester Public Library District": {
       "address": "1 Community Drive",
-      "admin": {
-        "name": "Janet McAllister",
-        "role": "Director"
-      },
       "city": "Rochester",
       "phone": "(217) 498-8454",
       "url": "http://www.rochesterlibrary.org"
@@ -2659,7 +2644,7 @@
       "url": "https://savannalibrary.com"
     },
     "Schmaling Memorial Public Library District": {
-      "address": "501 Tenth Avenue",
+      "address": "501 Tenth Avenue Post Office Box 125",
       "admin": {
         "name": "Britni Hartman",
         "role": "Library Director"
@@ -2725,7 +2710,7 @@
     "Sherrard Public Library District": {
       "address": "501 3rd Street",
       "admin": {
-        "name": "Tori Drews",
+        "name": "Tori Dunn",
         "role": "Director"
       },
       "city": "Sherrard",
@@ -3074,6 +3059,10 @@
     },
     "Warren County Public Library District": {
       "address": "62 Public Square",
+      "admin": {
+        "name": "Larisa Good",
+        "role": "Library Staff"
+      },
       "city": "Monmouth",
       "phone": "(309) 734-3166",
       "url": "http://www.wcplibrary.org"
@@ -3260,7 +3249,7 @@
       "url": "http://www.winnebagopubliclibrary.org"
     },
     "Witt Township Memorial Library": {
-      "address": "18 North Second Street",
+      "address": "18 North Second Street Post Office Box 442",
       "admin": {
         "name": "Sue Van Ostran",
         "role": "Head Librarian"

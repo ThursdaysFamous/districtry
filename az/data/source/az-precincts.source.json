@@ -1,0 +1,87 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 1508,
+  "sha256": "768d34666546e8896fdf8952640cf5554c8446ee5a99b7854cfd7cd72498bb16"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "04003": {
+   "item": "8744f9f4249b479fbad9231da94b2cdc",
+   "layer": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer/0",
+   "layer_edited": "2024-09-13T18:59:41Z",
+   "records": 55
+  },
+  "04005": {
+   "item": "44b8c7656f5840e8a025762f3dbf1b8f",
+   "layer": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2025-12-23T22:53:07Z",
+   "records": 56
+  },
+  "04007": {
+   "item": "a3d9514985c04b34bd765278a463f301",
+   "layer": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer/0",
+   "layer_edited": "2025-06-19T20:44:56Z",
+   "records": 39
+  },
+  "04009": {
+   "item": "f48a0362cbbe4e2f9620d25600f4d7e1",
+   "layer": "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer/3",
+   "layer_edited": "2026-06-17T23:07:43Z",
+   "records": 23
+  },
+  "04011": {
+   "item": "5ccf070a2e5e4ff0b7ccd0178caee7d0",
+   "layer": "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer/0",
+   "layer_edited": "2024-02-28T16:31:52Z",
+   "records": 14
+  },
+  "04013": {
+   "item": "d54dad69d3954287849087b949fb561f",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer/0",
+   "layer_edited": "2026-01-05T21:45:34Z",
+   "records": 956
+  },
+  "04015": {
+   "item": "f73a26394a234ab29f749ecb73f75c46",
+   "layer": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer/0",
+   "layer_edited": "2026-06-17T16:41:09Z",
+   "records": 24
+  },
+  "04017": {
+   "item": "79a0c772a028486f8a0834790f960733",
+   "layer": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10",
+   "layer_edited": "2026-07-15T14:51:18Z",
+   "records": 19
+  },
+  "04019": {
+   "item": null,
+   "layer": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/8",
+   "layer_edited": null,
+   "records": 265
+  },
+  "04025": {
+   "item": "f3fb81d034e14344b1f3228ce2a8ce53",
+   "layer": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0",
+   "layer_edited": "2025-01-06T21:48:13Z",
+   "records": 57
+  }
+ },
+ "part_records_joined": 0,
+ "precincts_per_county": {
+  "04003": 55,
+  "04005": 56,
+  "04007": 39,
+  "04009": 23,
+  "04011": 14,
+  "04013": 956,
+  "04015": 24,
+  "04017": 19,
+  "04019": 265,
+  "04025": 57
+ },
+ "shipped_sha256": "e099fddaf16c0b87279a3fc3c0965fa8132babc8f6967b0496c3ffd863494931"
+}

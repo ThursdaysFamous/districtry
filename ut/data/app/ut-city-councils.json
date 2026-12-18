@@ -1,0 +1,2287 @@
+{
+ "4901310": {
+  "body": "City Council",
+  "how": "The city's page says it has a mayor and five council members; Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "American Fork",
+  "note": "As listed on American Fork City's own website; the city's page gives the terms of the mayor and two members as ending in 2025, so their seats are read from the minutes of the council's meeting of 27 October 2026.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Brad Frost",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.americanfork.gov/AgendaCenter/ViewFile/Minutes/_10272026-2307"
+   },
+   {
+    "byWard": false,
+    "name": "Staci Carroll",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.americanfork.gov/AgendaCenter/ViewFile/Minutes/_10272026-2307"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan Hunter",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.americanfork.gov/AgendaCenter/ViewFile/Minutes/_10272026-2307"
+   },
+   {
+    "byWard": false,
+    "email": "tholley@americanfork.gov",
+    "name": "Tim Holley",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.americanfork.gov/678/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ejohn@americanfork.gov",
+    "name": "Ernie John",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.americanfork.gov/678/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ctaylor@americanfork.gov",
+    "name": "Clark Taylor",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.americanfork.gov/678/Mayor-City-Council"
+   }
+  ]
+ },
+ "4907690": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Bountiful",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kate Bradshaw",
+    "phone": "801-599-9017",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Dan Bell",
+    "phone": "801-896-7388",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Millie Segura Bahr",
+    "phone": "801-935-1409",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Beth Child",
+    "phone": "801-712-1638",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Matt Murri",
+    "phone": "801-510-8210",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Richard Higginson",
+    "phone": "801-554-5173",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bountiful.gov/172/Mayor-City-Council"
+   }
+  ]
+ },
+ "4911320": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Cedar City",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Steve Nelson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cedarcityut.gov/141/Meet-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Cox",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cedarcityut.gov/149/Meet-the-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Phil Schmidt",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cedarcityut.gov/149/Meet-the-Council"
+   },
+   {
+    "byWard": false,
+    "name": "R. Scott Phillips",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cedarcityut.gov/149/Meet-the-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Waldo Galan",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cedarcityut.gov/149/Meet-the-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Carter Wilkey",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cedarcityut.gov/149/Meet-the-Council"
+   }
+  ]
+ },
+ "4913850": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Clearfield",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mark.shepherd@clearfieldcityut.gov",
+    "name": "Mark Shepherd",
+    "phone": "801-540-0348",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "danielle.king@clearfieldcityut.gov",
+    "name": "Danielle King",
+    "phone": "(407) 590-7505",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "karece.thompson@clearfieldcityut.gov",
+    "name": "Karece Thompson",
+    "phone": "385-383-5600",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "dakota.wurth@clearfieldcityut.gov",
+    "name": "Dakota Wurth",
+    "phone": "801-721-8498",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "megan.ratchford@clearfieldcityut.gov",
+    "name": "Megan Ratchford",
+    "phone": "717-676-5212",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "nike.peterson@clearfieldcityut.gov",
+    "name": "Nike Peterson",
+    "phone": "801-332-0323",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://clearfield.city/government/city-council/"
+   }
+  ]
+ },
+ "4916270": {
+  "body": "City Council",
+  "how": "The city's page says it has four council members and a mayor who chairs the council; its elections page says only residents of a council district up for election vote for that district's member, and every resident votes for the mayor.",
+  "name": "Cottonwood Heights",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Gay Lynn Bennion",
+    "phone": "801-944-7087",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials"
+   },
+   {
+    "byWard": true,
+    "name": "Matt Holton",
+    "phone": "801-944-7089",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Suzanne Hyland",
+    "phone": "801-944-7086",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Shawn Newell",
+    "phone": "801-300-3068",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Ellen Birrell",
+    "phone": "385-910-5942",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cottonwoodheights.utah.gov/your-government/elected-officials",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4920120": {
+  "body": "City Council",
+  "how": "The city's elections page says council positions are elected at large. Utah law has the mayor elected at large.",
+  "name": "Draper",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Troy Walker",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Kathryn Dahlin",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Green",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Bryn Heather Johnson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Tasha Lowery",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Fred Lowry",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.draperutah.gov/city-government/mayor-and-council/"
+   }
+  ]
+ },
+ "4920810": {
+  "body": "City Council",
+  "how": "The city's page says the council has five members besides the mayor, elected at large, and that the mayor is elected to a four-year term.",
+  "name": "Eagle Mountain",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jared Gray",
+    "phone": "(801) 789-6603",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "mclark@eaglemountain.gov",
+    "name": "Melissa Clark",
+    "phone": "(801) 357-9156",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "zhuish@eaglemountain.gov",
+    "name": "Zachory Huish",
+    "phone": "(801) 643-9728",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "cwhiting@eaglemountain.gov",
+    "name": "Craig Whiting",
+    "phone": "(801) 879-4642",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "rwood@eaglemountain.gov",
+    "name": "Rich Wood",
+    "phone": "801-634-8855",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "bwright@eaglemountain.gov",
+    "name": "Brett Wright",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://eaglemountain.gov/government/mayor-city-council/"
+   }
+  ]
+ },
+ "4934970": {
+  "body": "City Council",
+  "how": "The council's page says council members representing four districts are elected, as well as an at-large mayor.",
+  "name": "Herriman",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayorpalmer@herriman.gov",
+    "name": "Lorin Palmer",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.herriman.gov/city-council"
+   },
+   {
+    "byWard": true,
+    "email": "jhenderson@herriman.gov",
+    "name": "Jared Henderson",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.herriman.gov/city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "thodges@herriman.gov",
+    "name": "Teddy Hodges",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.herriman.gov/city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "mbasham@herriman.gov",
+    "name": "Matt Basham",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.herriman.gov/city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "tanderson@herriman.gov",
+    "name": "Terrah Anderson",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.herriman.gov/city-council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4936070": {
+  "body": "City Council",
+  "how": "The council's page says its five members are elected by districts and the mayor at large.",
+  "name": "Holladay",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "pfotheringham@holladayut.gov",
+    "name": "Paul Fotheringham",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/mayor.php"
+   },
+   {
+    "byWard": true,
+    "email": "dsundwall@holladayut.gov",
+    "name": "David Sundwall",
+    "phone": "801-633-5753",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mdurham@holladayut.gov",
+    "name": "Matt Durham",
+    "phone": "801-999-0781",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Natalie Bradley",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "dquinn@holladayut.gov",
+    "name": "Drew Quinn",
+    "phone": "801-860-6130",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "egray@holladayut.gov",
+    "name": "Emily Gray",
+    "phone": "801-755-3477",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.holladayut.gov/government/mayor_and_council/new_page.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4940360": {
+  "body": "City Council",
+  "how": "The city's election page says candidates run at large and are elected by all voters citywide.",
+  "name": "Kaysville",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Tamara Tran",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "John Swan Adams",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Blackham",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Abbigayle Hunt",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Nate Jackson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Joshua McBride",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.kaysville.gov/337/Mayor-City-Council"
+   }
+  ]
+ },
+ "4940470": {
+  "body": "City Council",
+  "how": "The council's page names the mayor and one council member for each of the city's four districts; Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Kearns",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jesse Valdez",
+    "phone": "385-855-8375",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.kearns.utah.gov/168/City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick Schaeffer",
+    "phone": "385-463-4568",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.kearns.utah.gov/168/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Lyndsay Longtin",
+    "phone": "385-887-3682",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.kearns.utah.gov/168/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Chrystal Butterfield",
+    "phone": "385-463-5465",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.kearns.utah.gov/168/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Lorrin P. Colby Jr.",
+    "phone": "385-463-4471",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.kearns.utah.gov/168/City-Council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4943660": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Layton",
+  "note": "As listed on Layton City's own website, from the data its council page and mayor's page fill themselves in from.",
+  "page": "https://www.laytoncityutah.gov/LC/Government/CouncilMembers",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jpetro@laytoncityutah.gov",
+    "name": "Joy Petro",
+    "phone": "(801) 544-9612",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/Mayor.json"
+   },
+   {
+    "byWard": false,
+    "email": "zbloxham@laytoncityutah.gov",
+    "name": "Zach Bloxham",
+    "phone": "(801) 814-4280",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json"
+   },
+   {
+    "byWard": false,
+    "email": "bedmondson@laytoncityutah.gov",
+    "name": "Bettina Smith Edmondson",
+    "phone": "(385) 895-2248",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json"
+   },
+   {
+    "byWard": false,
+    "email": "mkolendrianos@laytoncityutah.gov",
+    "name": "Mike Kolendrianos",
+    "phone": "(801) 725-1928",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json"
+   },
+   {
+    "byWard": false,
+    "email": "cmorris@laytoncityutah.gov",
+    "name": "Clint Morris",
+    "phone": "(801) 721-4420",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json"
+   },
+   {
+    "byWard": false,
+    "email": "dthomas@laytoncityutah.gov",
+    "name": "Dave Thomas",
+    "phone": "(801) 499-1860",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.laytoncityutah.gov/LC/Content/JSON/CouncilMembers.json"
+   }
+  ]
+ },
+ "4944320": {
+  "body": "City Council",
+  "how": "The city's page says the mayor and council members are elected at large.",
+  "name": "Lehi",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Paul Binns",
+    "phone": "385.201.2274",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Rachel Freeman",
+    "phone": "801.341.9133",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "James Harrison",
+    "phone": "385.549.6567",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Emily Lockhart",
+    "phone": "801.310.0803",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Heather Newall",
+    "phone": "801.901.3710",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Michelle Stallings",
+    "phone": "801.636.4846",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lehi-ut.gov/government/mayor-and-council/"
+   }
+  ]
+ },
+ "4945860": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Logan",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mark.anderson@loganutah.gov",
+    "name": "Mark A. Anderson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.loganutah.gov/government/mayor_s_office/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "ernesto.lopez@loganutah.gov",
+    "name": "Ernesto Lopez",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.loganutah.gov/government/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "katie.lee.koven@loganutah.gov",
+    "name": "Katie Lee-Koven",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.loganutah.gov/government/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "mike.johnson@loganutah.gov",
+    "name": "Mike Johnson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.loganutah.gov/government/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "jfsimmonds@comcast.net",
+    "name": "Jeannie F. Simmonds",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.loganutah.gov/government/city_council/index.php"
+   },
+   {
+    "byWard": false,
+    "email": "melissa.dahle@loganutah.gov",
+    "name": "Melissa Dahle",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.loganutah.gov/government/city_council/index.php"
+   }
+  ]
+ },
+ "4947290": {
+  "body": "City Council",
+  "how": "The council's page names one council member for each of the city's five districts and names no mayor; Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Magna",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": true,
+    "name": "Steve Prokopis",
+    "phone": "801-550-4338",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.magna.utah.gov/171/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Megan Olsen",
+    "phone": "385-910-6792",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.magna.utah.gov/171/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Michael H. Jensen",
+    "phone": "385-910-1811",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.magna.utah.gov/171/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Terry George",
+    "phone": "385-910-7990",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.magna.utah.gov/171/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Larson",
+    "phone": "(385) 499-2345",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.magna.utah.gov/171/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4949710": {
+  "body": "City Council",
+  "how": "The council's page says it has five council members representing distinct districts. Utah law has the mayor elected at large.",
+  "name": "Midvale",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "dgettel@midvaleut.gov",
+    "name": "Dustin Gettel",
+    "phone": "385-246-3574",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.midvale.utah.gov/government/mayor.php"
+   },
+   {
+    "byWard": true,
+    "email": "bbillings@midvaleut.gov",
+    "name": "Bonnie Billings",
+    "phone": "385-246-2867",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.midvale.utah.gov/government/city_council.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "pglover@midvaleut.gov",
+    "name": "Paul Glover",
+    "phone": "801-561-5773",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.midvale.utah.gov/government/city_council.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "hrobinson@midvaleut.gov",
+    "name": "Heidi Robinson",
+    "phone": "801-560-6234",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.midvale.utah.gov/government/city_council.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "bbrown@midvaleut.gov",
+    "name": "Bryant Brown",
+    "phone": "801-347-1804",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.midvale.utah.gov/government/city_council.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "dmikolash@midvaleut.gov",
+    "name": "Denece Mikolash",
+    "phone": "801-573-3638",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.midvale.utah.gov/government/city_council.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4950150": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's four districts; Utah law has a city's officers elected at large unless an ordinance elects council members by district, and the mayor at large.",
+  "name": "Millcreek",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "cjackson@millcreekut.gov",
+    "name": "Cheri Jackson",
+    "phone": "801-214-2705",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.millcreekut.gov/180/City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "scatten@millcreekut.gov",
+    "name": "Silvia Catten",
+    "phone": "801-214-2701",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.millcreekut.gov/180/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "tdesirant@millcreekut.gov",
+    "name": "Thom DeSirant",
+    "phone": "801-214-2702",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.millcreekut.gov/180/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "nhandy@millcreekut.gov",
+    "name": "Nicole Handy",
+    "phone": "801-214-2703",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.millcreekut.gov/180/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "buipi@millcreekut.gov",
+    "name": "Bev Uipi",
+    "phone": "801-214-2704",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.millcreekut.gov/180/City-Council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4953230": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five districts; Utah law has a city's officers elected at large unless an ordinance elects council members by district, and the mayor at large.",
+  "name": "Murray",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Brett A. Hales",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.murray.utah.gov/113/Mayors-Biography"
+   },
+   {
+    "byWard": true,
+    "name": "Paul Pickett Acevedo",
+    "phone": "801-743-0911",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.murray.utah.gov/683/Council-Members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Pam Cotter",
+    "phone": "801-541-8364",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.murray.utah.gov/683/Council-Members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Clark Bullen",
+    "phone": "801-718-2017",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.murray.utah.gov/683/Council-Members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Diane Turner",
+    "phone": "801-635-6382",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.murray.utah.gov/683/Council-Members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Adam Hock",
+    "phone": "801-557-1346",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.murray.utah.gov/683/Council-Members",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4955980": {
+  "body": "City Council",
+  "how": "The council's page says four members represent districts and three are elected at large by all Ogden voters. Utah law has the mayor elected at large.",
+  "name": "Ogden",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ben Nadolski",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.ogdencity.gov/169/Mayor"
+   },
+   {
+    "byWard": true,
+    "name": "Flor Lopez",
+    "phone": "801-458-2685",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Richard Hyer",
+    "phone": "801-589-8626",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Ken Richey",
+    "phone": "385-244-2305",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Dave Graf",
+    "phone": "970-690-6050",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Alicia Washington",
+    "phone": "385-280-5786",
+    "role": "Council member",
+    "seat": "At large Seat A",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Lundell",
+    "phone": "801-686-7600",
+    "role": "Council member",
+    "seat": "At large Seat B",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members"
+   },
+   {
+    "byWard": false,
+    "name": "Jeremy Peterson",
+    "phone": "801-390-1480",
+    "role": "Council member",
+    "seat": "At large Seat C",
+    "sourceUrl": "https://www.ogdencity.gov/157/City-Council-Members"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4957300": {
+  "body": "City Council",
+  "how": "The council's page says the council is the mayor and six council members, all elected at large.",
+  "name": "Orem",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kamccandless@orem.gov",
+    "name": "Karen McCandless",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "jlambson@orem.gov",
+    "name": "Jeff Lambson",
+    "phone": "(801) 787-4306",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "jgale@orem.gov",
+    "name": "Jenn Gale",
+    "phone": "801-368-3852",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "ckillpack@orem.gov",
+    "name": "Chris Killpack",
+    "phone": "(801) 420-1505",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "qmecham@orem.gov",
+    "name": "Quinn Mecham",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "lmillett@orem.gov",
+    "name": "LaNae Millett",
+    "phone": "(801) 836-8733",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   },
+   {
+    "byWard": false,
+    "email": "cmuhlestein@orem.gov",
+    "name": "Crystal Muhlestein",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://orem.gov/citycouncil/"
+   }
+  ]
+ },
+ "4960930": {
+  "body": "City Council",
+  "how": "The city's page names the mayor and five council members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Pleasant Grove",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eric Jensen",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   },
+   {
+    "byWard": false,
+    "email": "dandersen@pgcityutah.gov",
+    "name": "Dianna Andersen",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   },
+   {
+    "byWard": false,
+    "email": "clemone@pgcityutah.gov",
+    "name": "Cyd LeMone",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   },
+   {
+    "byWard": false,
+    "email": "srogers@pgcityutah.gov",
+    "name": "Steve Rogers",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   },
+   {
+    "byWard": false,
+    "email": "twilliams@pgcityutah.gov",
+    "name": "Todd Williams",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   },
+   {
+    "byWard": false,
+    "email": "dphillips@pgcityutah.gov",
+    "name": "Dustin Phillips",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.pgcityutah.gov/government/mayor_council.php"
+   }
+  ]
+ },
+ "4962470": {
+  "body": "City Council",
+  "how": "The council's page says it has seven members: two represent the entire city, and five represent specific districts. Utah law has the mayor elected at large.",
+  "name": "Provo",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "marsha@provo.gov",
+    "name": "Marsha Judkins",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.provo.gov/1292/About-Mayor-Judkins"
+   },
+   {
+    "byWard": false,
+    "name": "Katrice MacKay",
+    "role": "Council member",
+    "seat": "Citywide I",
+    "sourceUrl": "https://www.provo.gov/434/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Gary Garrett",
+    "role": "Council member",
+    "seat": "Citywide II",
+    "sourceUrl": "https://www.provo.gov/434/City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Craig Christensen",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.provo.gov/434/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jeff Whitlock",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.provo.gov/434/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Becky Bogdin",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.provo.gov/434/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Travis Hoban",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.provo.gov/434/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Rachel Whipple",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.provo.gov/434/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4964340": {
+  "body": "City Council",
+  "how": "The council's page says it has five members elected from distinct districts, and the city's elections page says only residents of a council district up for election vote for its member. Utah law has the mayor elected at large.",
+  "name": "Riverton",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tburoker@rivertonutah.gov",
+    "name": "Tish Buroker",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.rivertonutah.gov/government/mayor/index.php"
+   },
+   {
+    "byWard": true,
+    "email": "apierucci@rivertonutah.gov",
+    "name": "Andy Pierucci",
+    "phone": "801-999-0195",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.rivertonutah.gov/government/city-council/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "tmcdougal@rivertonutah.gov",
+    "name": "Troy McDougal",
+    "phone": "801-931-9933",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.rivertonutah.gov/government/city-council/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "ajohnson@rivertonutah.gov",
+    "name": "Alexander Johnson",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.rivertonutah.gov/government/city-council/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "ssmith@rivertonutah.gov",
+    "name": "Shannon Smith",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.rivertonutah.gov/government/city-council/index.php",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "shaymond@rivertonutah.gov",
+    "name": "Spencer Haymond",
+    "phone": "801-381-5757",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.rivertonutah.gov/government/city-council/index.php",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4965110": {
+  "body": "City Council",
+  "how": "The council's page says all its members are elected by the residents of the city. Utah law has the mayor elected at large.",
+  "name": "Roy",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ann Jackson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   },
+   {
+    "byWard": false,
+    "name": "Diane Wilson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   },
+   {
+    "byWard": false,
+    "name": "Janel Hulbert",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   },
+   {
+    "byWard": false,
+    "name": "Bryon Saxton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   },
+   {
+    "byWard": false,
+    "name": "Alexis Jackson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   },
+   {
+    "byWard": false,
+    "name": "Jason Sphar",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.royutah.gov/government/city_council.php"
+   }
+  ]
+ },
+ "4965330": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "St. George",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jimmie Hughes",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/mayor_jimmie_hughes.php"
+   },
+   {
+    "byWard": false,
+    "email": "dannielle.larkin@sgcityutah.gov",
+    "name": "Dannielle Larkin",
+    "phone": "(435) 619-9971",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php"
+   },
+   {
+    "byWard": false,
+    "email": "natalie.larsen@sgcityutah.gov",
+    "name": "Natalie Larsen",
+    "phone": "(435) 619-9411",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php"
+   },
+   {
+    "byWard": false,
+    "email": "michelle.tanner@sgcityutah.gov",
+    "name": "Michelle Tanner",
+    "phone": "(435) 256-5177",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php"
+   },
+   {
+    "byWard": false,
+    "email": "steve.kemp@sgcityutah.gov",
+    "name": "Steve Kemp",
+    "phone": "(435) 313-7007",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php"
+   },
+   {
+    "byWard": false,
+    "email": "austin.anderson@sgcityutah.gov",
+    "name": "Austin Anderson",
+    "phone": "(435) 229-1743",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sgcityutah.gov/government/mayor_and_council/city_council_member_directory.php"
+   }
+  ]
+ },
+ "4967000": {
+  "body": "City Council",
+  "how": "The council's page says each of its seven members represents one of the city's seven districts. Utah law has the mayor elected at large.",
+  "name": "Salt Lake City",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Erin Mendenhall",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.slc.gov/mayor/"
+   },
+   {
+    "byWard": true,
+    "email": "victoria.petro@slc.gov",
+    "name": "Victoria Petro",
+    "phone": "801-535-7723",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "alejandro.puy@slc.gov",
+    "name": "Alejandro Puy",
+    "phone": "801-535-7781",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "chris.wharton@slc.gov",
+    "name": "Chris Wharton",
+    "phone": "801-535-7726",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jnp@slc.gov",
+    "name": "Jennifer Napier-Pearce",
+    "phone": "801-535-7782",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "erika.carlsen@slc.gov",
+    "name": "Erika Carlsen",
+    "phone": "801-535-7786",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "dan.dugan@slc.gov",
+    "name": "Dan Dugan",
+    "phone": "801-535-7784",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "sarah.young@slc.gov",
+    "name": "Sarah Young",
+    "phone": "801-535-7715",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.slc.gov/council/contact-us/",
+    "ward": "7"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4967440": {
+  "body": "City Council",
+  "how": "The council's page says its seven members are four district representatives and three at-large representatives, each member's own page saying which. Utah law has the mayor elected at large.",
+  "name": "Sandy",
+  "note": "As listed on Sandy City's own website, from the council page's member cards and the mayor's page, which the pages fill in from the city's content service.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Monica Zoltanski",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://sandy.utah.gov/about-mayor-zoltanski"
+   },
+   {
+    "byWard": false,
+    "email": "adekeyzer@sandy.utah.gov",
+    "name": "Aaron Dekeyzer",
+    "phone": "(801) 300-3059",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "bdsousa@sandy.utah.gov",
+    "name": "Brooke D'Sousa",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "csharkey@sandy.utah.gov",
+    "name": "Cyndi Sharkey",
+    "phone": "(801) 943-6002",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council"
+   },
+   {
+    "byWard": true,
+    "email": "bchristensen@sandy.utah.gov",
+    "name": "Brooke Christensen",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "astroud@sandy.utah.gov",
+    "name": "Alison Stroud",
+    "phone": "(801) 556-0616",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "knicholl@sandy.utah.gov",
+    "name": "Kris Nicholl",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mhouseman@sandy.utah.gov",
+    "name": "Marci Houseman",
+    "phone": "(801) 449-0246",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://sandy.utah.gov/sandy-city-council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4967825": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Saratoga Springs",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Chris Carn",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Audrey Barton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Edon Davenport",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Robert Taylor",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Emma Wilson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Lance Wadman",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.saratogasprings-ut.gov/437/Mayor-City-Council"
+   }
+  ]
+ },
+ "4970850": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five districts; Utah law has a city's officers elected at large unless an ordinance elects council members by district, and the mayor at large.",
+  "name": "South Jordan",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dawn R. Ramsey",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick Harris",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Kathie L. Johnson",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Donald J. Shelton",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Tamara Zander",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jason T. McGuire",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.sjc.utah.gov/241/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4971070": {
+  "body": "City Council",
+  "how": "The council's page says it has members from five geographic districts and two who represent the entire city at large. Utah law has the mayor elected at large.",
+  "name": "South Salt Lake",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Cherie Wood",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://sslc.gov/292/Mayors-Office"
+   },
+   {
+    "byWard": true,
+    "name": "Joy Glad",
+    "phone": "385-666-1315",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://sslc.gov/160/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Corey Thomas",
+    "phone": "801-755-8015",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://sslc.gov/160/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Sharla Bynum",
+    "phone": "801-803-4127",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://sslc.gov/160/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Nick Mitchell",
+    "phone": "801-995-1487",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://sslc.gov/160/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Irvin Jones",
+    "phone": "801-835-7694",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://sslc.gov/160/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Ray deWolfe",
+    "phone": "801-347-6939",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sslc.gov/160/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Clarissa Williams",
+    "phone": "505-879-2457",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sslc.gov/160/City-Council"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4971290": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Spanish Fork",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mikem@spanishfork.gov",
+    "name": "Mike Mendenhall",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "email": "sbeck@spanishfork.gov",
+    "name": "Stacy Beck",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "email": "jcardon@spanishfork.gov",
+    "name": "Jesse Cardon",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "email": "smarshall@spanishfork.gov",
+    "name": "Shane Marshall",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "email": "koyler@spanishfork.gov",
+    "name": "Kevin Oyler",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ltooke@spanishfork.gov",
+    "name": "Landon Tooke",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.spanishfork.gov/council-and-administration/mayor-and-council/"
+   }
+  ]
+ },
+ "4972280": {
+  "body": "City Council",
+  "how": "The city's government page says the council is elected at large. Utah law has the mayor elected at large.",
+  "name": "Springville",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Matt Packard",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   },
+   {
+    "byWard": false,
+    "name": "Logan Millsap",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   },
+   {
+    "byWard": false,
+    "name": "Mike Snelson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   },
+   {
+    "byWard": false,
+    "name": "Karen Ellingson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   },
+   {
+    "byWard": false,
+    "name": "Jake Smith",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   },
+   {
+    "byWard": false,
+    "name": "Mindi Wright",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.springvilleutah.gov/government/"
+   }
+  ]
+ },
+ "4974810": {
+  "body": "City Council",
+  "how": "The council's page says the mayor and the five council members are elected at large.",
+  "name": "Syracuse",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dave Maughan",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Julie Robertson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Paul Watson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Brett Cragun",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Abraham Pollard",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Andrea Brown",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.syracuseut.gov/258/City-Council"
+   }
+  ]
+ },
+ "4975360": {
+  "body": "City Council",
+  "how": "The council's page names one member for each of the city's five council districts, which its elections page says the council redrew after the 2020 Census. Utah law has the mayor elected at large.",
+  "name": "Taylorsville",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kristie S. Overson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/mayor"
+   },
+   {
+    "byWard": true,
+    "email": "eburgess@taylorsvilleut.gov",
+    "name": "Ernest Burgess",
+    "phone": "801-654-4482",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "ccochran@taylorsvilleut.gov",
+    "name": "Curt Cochran",
+    "phone": "801-815-4130",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "abarbieri@taylorsvilleut.gov",
+    "name": "Anna Barbieri",
+    "phone": "801-599-8923",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mharker@taylorsvilleut.gov",
+    "name": "Meredith Harker",
+    "phone": "801-573-6502",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "rknudsen@taylorsvilleut.gov",
+    "name": "Bob Knudsen",
+    "phone": "801-505-8471",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.taylorsvilleut.gov/government/elected-officials/council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4976680": {
+  "body": "City Council",
+  "how": "The city's page says the council has five nonpartisan members, elected at large. Utah law has the mayor elected at large.",
+  "name": "Tooele",
+  "note": "As listed on Tooele City's own website; the city's page gives Dave McCall's term as ending in 2025, so his seat is read from the minutes of the council's meeting of 4 November 2026.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mmanzione@tooelecity.gov",
+    "name": "Maresa Manzione",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tooelecity.gov/government/elected_officials.php"
+   },
+   {
+    "byWard": false,
+    "email": "jbrady@tooelecity.gov",
+    "name": "Justin Brady",
+    "phone": "435.841.7836",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tooelecity.gov/government/elected_officials.php"
+   },
+   {
+    "byWard": false,
+    "email": "mgochis@tooelecity.gov",
+    "name": "Melodi Gochis",
+    "phone": "435.830.9611",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tooelecity.gov/government/elected_officials.php"
+   },
+   {
+    "byWard": false,
+    "email": "jgossett@tooelecity.gov",
+    "name": "Jon Gossett",
+    "phone": "801.856.7548",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tooelecity.gov/government/elected_officials.php"
+   },
+   {
+    "byWard": false,
+    "email": "ehansen@tooelecity.gov",
+    "name": "Ed Hansen",
+    "phone": "801.635.6871",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tooelecity.gov/government/elected_officials.php"
+   },
+   {
+    "byWard": false,
+    "name": "Dave McCall",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tooelecity.gov/Documents/Agendas&Minutes/CityCouncil/2026/Minutes/11.04.2026_CCMinutes.pdf"
+   }
+  ]
+ },
+ "4981960": {
+  "body": "City Council",
+  "how": "The council's page names its members without districts, and Utah law has a city's officers elected at large unless an ordinance elects council members by district.",
+  "name": "Washington",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayorstaheli@washingtonutah.gov",
+    "name": "Kress Staheli",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil/Mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Kimberly Casperson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil"
+   },
+   {
+    "byWard": false,
+    "name": "Kurt Ivie",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil"
+   },
+   {
+    "byWard": false,
+    "name": "Craig Coats",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil"
+   },
+   {
+    "byWard": false,
+    "name": "Brett Henderson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil"
+   },
+   {
+    "byWard": false,
+    "name": "Troy Belliston",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://washingtonutah.gov/government/mayorcouncil"
+   }
+  ]
+ },
+ "4982950": {
+  "body": "City Council",
+  "how": "The council's page says it is made up of four district members and three at-large members. Utah law has the mayor elected at large.",
+  "name": "West Jordan",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Dirk Burton",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.westjordan.utah.gov/mayor/"
+   },
+   {
+    "byWard": true,
+    "name": "Chad Lamb",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Bob Bedore",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Zach Jacob",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Kent Shelton",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Annette Harris",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/"
+   },
+   {
+    "byWard": false,
+    "name": "Kayleen Whitelock",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/"
+   },
+   {
+    "byWard": false,
+    "name": "Jessica Wignall",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.westjordan.utah.gov/citycouncil/councilmembers/"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "4983470": {
+  "body": "City Council",
+  "how": "The council's page says every resident is represented by four elected officials: the mayor, two council members at large and a district council member.",
+  "name": "West Valley City",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Karen Lang",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Don Christensen",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php"
+   },
+   {
+    "byWard": false,
+    "name": "Lars Nordfelt",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php"
+   },
+   {
+    "byWard": true,
+    "name": "Tom Huynh",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Scott Harmon",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "William Whetstone",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Cindy Wood",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.wvc-ut.gov/government/city_council/city_council_members/index.php",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ }
+}

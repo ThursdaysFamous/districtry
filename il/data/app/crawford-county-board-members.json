@@ -2,14 +2,14 @@
   "1": {
     "members": [
       {
-        "email": "charlescampbellccb@gmail.com",
-        "name": "Charles Campbell",
-        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/charles-campbell/"
-      },
-      {
         "email": "michaeldelaneyccb@gmail.com",
         "name": "Michael Delaney",
         "profileUrl": "https://crawfordcounty.illinois.gov/personnel/michael-delaney/"
+      },
+      {
+        "email": "tamibranhamccb@gmail.com",
+        "name": "Tami Branham",
+        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/charles-campbell/"
       }
     ],
     "sourceUrl": "https://crawfordcounty.illinois.gov/department/county-board/"
@@ -22,8 +22,8 @@
         "profileUrl": "https://crawfordcounty.illinois.gov/personnel/joe-campanella/"
       },
       {
-        "email": "timbennettccb@gmail.com",
-        "name": "Tim Bennett",
+        "email": "kathrynmillerccb@gmail.com",
+        "name": "Kathryn Miller",
         "profileUrl": "https://crawfordcounty.illinois.gov/personnel/tim-bennett/"
       }
     ],
@@ -48,14 +48,14 @@
   "4": {
     "members": [
       {
-        "email": "cyndiboyceccb@gmail.com",
-        "name": "Cyndi Richards",
-        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/cyndi-boyce/"
-      },
-      {
         "email": "davidrainsccb@gmail.com",
         "name": "David Rains",
         "profileUrl": "https://crawfordcounty.illinois.gov/personnel/david-rains/"
+      },
+      {
+        "email": "billshickccb@gmail.com",
+        "name": "William “Bill” Shick",
+        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/cyndi-boyce/"
       }
     ],
     "sourceUrl": "https://crawfordcounty.illinois.gov/department/county-board/"
@@ -63,14 +63,14 @@
   "5": {
     "members": [
       {
-        "email": "kimwadedeckerccb@gmail.com",
-        "name": "Kim Wade-Decker",
-        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/kim-wade-decker/"
-      },
-      {
         "email": "scottsparksccb@gmail.com",
         "name": "Scott Sparks",
         "profileUrl": "https://crawfordcounty.illinois.gov/personnel/scott-sparks/"
+      },
+      {
+        "email": "trentroutienccb@gmail.com",
+        "name": "Trent Routien",
+        "profileUrl": "https://crawfordcounty.illinois.gov/personnel/kim-wade-decker/"
       }
     ],
     "sourceUrl": "https://crawfordcounty.illinois.gov/department/county-board/"

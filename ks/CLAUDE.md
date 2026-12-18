@@ -51,16 +51,57 @@ there. **WYANDOTTE COUNTY AND KANSAS CITY ARE ONE GOVERNMENT**, the Unified Gove
 County and Kansas City, and **GREELEY COUNTY AND TRIBUNE ARE ONE TOO**; their County and City cards
 say so.
 
+**THE 16 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL OR COMMISSION SINCE
+2026-11-27** (Wichita, Overland Park, Kansas City, Olathe, Topeka, Lawrence, Shawnee, Lenexa, Manhattan,
+Salina, Hutchinson, Leavenworth, Leawood, Garden City, Dodge City and Derby). No state office's list of city officials has been read, so
+`data/source/ks-city-council-seats.json` writes each city's mayor and members down by hand from the
+city's own pages, and `ks/scripts/build_ks_city_councils.py`, through the fleet module
+`scripts/city_councils.py`, re-reads every page it cites on each build and refuses to write unless
+every name is on its page; the builder's docstring says how each city elects and what says so (the
+city's page, its charter, state law, or election results). The card ships network-first as
+`ks-city-councils.json`, and every seat says whether its ward's own voters or the whole city elect
+it. **WICHITA'S, OLATHE'S, LAWRENCE'S, SHAWNEE'S AND LEAWOOD'S PAGES WERE READ ONCE BY HAND** in
+Adam's Chrome, because their sites answer this project's reader with HTTP 403 or their robots.txt
+disallows it, and **OVERLAND PARK'S AND HUTCHINSON'S WERE RENDERED ONCE**, because their member lists
+are filled in by a script; each is kept as a dated excerpt in `data/source/councils/` that the build
+proves names against, and the card says a hand-read page was read by hand. Kansas City's card names
+the Unified Government's Board of Commissioners, whose two at-large seats are labelled "At large". Seven of the ten cities that elect by ward or district have their wards drawn on the City
+Council District layer (below); for Lenexa, Shawnee and Leawood the card says why not. A member's own e-mail address or number ships where the city's page prints it
+beside that member alone. The weekly re-read is `.github/workflows/watch-city-council-pages.yml`,
+and the pages it cannot read are a monthly row in `WATCH.md`. Every smaller place names nobody (gap
+`ks-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS 41 WARDS AND DISTRICTS IN 7 CITIES** (`city-ward`, since
+2026-11-28): Wichita, Derby, Overland Park, Kansas City, Olathe, Topeka and Hutchinson, each from the
+map the city or its county publishes, built by `ks/scripts/build_ks_city_wards.py` through the fleet
+module `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as `ks-city-wards.json`. Which
+cities are drawn is read from the seats file, less the three in `NOT_DRAWN` in the council builder:
+Lenexa (its wards can be read only from Johnson County's map server, whose robots.txt disallows this
+project's reader), Shawnee and Leawood (their wards are 18.8% and 18.7% apart on the 2020 census, so
+which map is in force is a question for each city). Overland Park publishes only precincts, merged
+here into wards; Kansas City's map is the Unified Government's commission districts, which cover all of
+Wyandotte County, and the card says the district reaches past the city. Every map was measured against
+the 2020 census before it was drawn; the builder's docstring has the figures. The card names the
+member or members for the ward from the council file. The quarterly re-read is a row in `WATCH.md`.
+
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 285 unified districts for Kansas and nothing on its
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school
 board member is named yet (gap `ks-school-board-members`).
 
-**NO COUNTY, CITY OR TOWNSHIP OFFICIAL IS NAMED YET**, and the cards say so rather than leave a
+**THE TOWNSHIP OR CITY LAYER DRAWS ALL 1,521 OF KANSAS'S COUNTY SUBDIVISIONS**
+(`county-subdivision`, since 2026-11-27, under the County layer), from a tile archive mirrored from
+TIGERweb's layer 1: 1,258 townships the Census records as active governments, 134 it records as
+inactive, and 129 cities it counts as areas of their own, apart from every township. The card names
+the subdivision and its county and states its functional status in the Census's own terms; a status
+it does not know prints no row. No township officer is named (gap `ks-township-officers`).
+
+**NO COUNTY OR TOWNSHIP OFFICIAL IS NAMED YET**, and the cards say so rather than leave a
 reader to assume the office is empty. Each county is governed by an elected board of county
 commissioners, and most elect officers such as a clerk, a treasurer, a register of deeds and a
-sheriff. Recorded as gaps `ks-county-officials` and `ks-municipal-officeholders`. **KANSAS ALSO HAS
-1,258 ACTIVE TOWNSHIPS** (TIGER's county subdivisions), each with elected officers; they are not
-drawn yet, and the done-standard scorer marks that level open.
+sheriff. Recorded as gap `ks-county-officials`. **KANSAS ALSO HAS
+1,258 ACTIVE TOWNSHIPS** (TIGER's county subdivisions), each with elected officers;
+the Township or City layer draws them (below) and names no officer, so the done-standard scorer
+marks that level open (gap `ks-township-officers`).
 
 **TRIBAL GOVERNMENT DRAWS THE LAND OF FOUR NATIONS AND NAMES ONE COUNCIL** (`tribal-areas.json` and
 `tribal-councils.json`, since 2026-11-13). The Census keeps four reservations in Kansas (Kickapoo,
@@ -76,6 +117,15 @@ app's own network-first `tribal-councils.json`, so a new council reaches a retur
 if that file fails to load, the card still names the nation and names nobody. The other three
 nations' councils are not carried yet (`ROSTER_NOT_SOUGHT` in `scripts/build_tribal_areas.py`),
 recorded in gap `ks-tribal-government`.
+
+**THE COURT LAYER DRAWS KANSAS'S 31 JUDICIAL DISTRICTS AND NAMES THEIR JUDGES**
+(`ks-judicial-district`, since 2026-11-27). Each district is whole counties, dissolved from
+`state-counties.json` by `scripts/build_state_courts.py` from the county list on each district's
+page at kscourts.gov; the same pages name the judges (267 named and 3 seats listed vacant, read
+2026-11-27), kept as a dated excerpt in `data/source/courts/ks-courts.txt` and shipped network-first
+as `ks-district-judges.json`. The card says the district's voters elect its judges for four-year
+terms unless they chose nonpartisan selection (Kansas Constitution, Article 3, section 6). No job
+refreshes the names; the monthly re-read is a row in `WATCH.md`.
 
 **THE ZIP LAYER HIDES OUTSIDE KANSAS.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
@@ -108,8 +158,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: Kansas (`kansas`) — https://districtry.com/ks/
 - Geocoders: address Photon (Kansas-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, Kansas-bounded, serial >=1s queue)
-- Ground truth: 39.04807,-95.67803 (Kansas State Capitol, 300 SW 10th Avenue, Topeka, Shawnee County) → county Shawnee County; us-house 2; ks-senate 19; ks-house 57. Negative point 40.20000,-98.50000 (Webster County, Nebraska, about 22 km north of the Kansas line — outside Kansas and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Nebraska here (control: the State Capitol returns Kansas), and none of the state's shipped boundary files contains it. NEBRASKA'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4 of the state-level launch, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Kansas and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
-- Layers: 11 registered (political 4, safety 2, schools 1, geography 4); `registerLayer(` floor 8. Debug namespace `window.KansasExplorer`.
+- Ground truth: 39.04807,-95.67803 (Kansas State Capitol, 300 SW 10th Avenue, Topeka, Shawnee County) → county Shawnee County; us-house 2; ks-senate 19; ks-house 57; ks-judicial-district 3rd Judicial District. Negative point 40.20000,-98.50000 (Webster County, Nebraska, about 22 km north of the Kansas line — outside Kansas and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names Nebraska here (control: the State Capitol returns Kansas), and none of the state's shipped boundary files contains it. NEBRASKA'S OUTLINE HAS COVERED THIS POINT SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4 of the state-level launch, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Kansas and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.).
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.KansasExplorer`.
 - Scheduled workflows: `update-ks-congress-roster.yml` (Mon 23:31 UTC); `update-ks-legislature-roster.yml` (Tue 23:31 UTC); `ks-validate-sources.yml` (1st of month 23:55 UTC).
 - Source registry: `ks/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -171,8 +221,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City card names the mayor and council or commission of
+the cities of 25,000 people or more and says so on the card for every other city. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

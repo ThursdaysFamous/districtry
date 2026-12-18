@@ -62,8 +62,9 @@ draws its own side of the line, and the two drawings disagree: measured
 metre or more, 13.68 km2 in all (the largest, between Spotsylvania's
 Massaponax High and Caroline's Port Royal, about 1 km2), and 102 pairs within
 one county overlap by 62,081 m2 in all (the largest 10,171 m2, in Orange
-County). resolve() gives every overlap to one precinct before the file is
-drawn, so a click is answered by one precinct and the precinct, the county
+County). The shared resolve step (statewide_precincts.resolve_overlaps, written
+here and shared since Utah used it on 2026-11-29) gives every overlap to one
+precinct before the file is drawn, so a click is answered by one precinct and the precinct, the county
 and the local district cards cannot disagree about which county a point is
 in: across a county line, each part of the overlap goes to the precinct whose
 county the Census Bureau's county file (the one the County card draws) puts
@@ -230,103 +231,6 @@ def join_pieces(records, geometry=True):
     return out
 
 
-def _m2(g):
-    if g.is_empty:
-        return 0.0
-    return g.area * 111320.0 ** 2 * math.cos(math.radians(g.representative_point().y))
-
-
-def _polygonal(g):
-    """The polygons in a shapely result, however deeply a collection holds
-    them; the lines and points an overlay leaves along shared edges are
-    dropped."""
-    from shapely.geometry import MultiPolygon, Polygon  # noqa: PLC0415
-    polys, stack = [], [g]
-    while stack:
-        x = stack.pop()
-        if x.is_empty:
-            continue
-        if x.geom_type == "Polygon":
-            polys.append(x)
-        elif hasattr(x, "geoms"):
-            stack.extend(x.geoms)
-    if not polys:
-        return Polygon()
-    if len(polys) == 1:
-        return polys[0]
-    # an overlay's parts can share an edge, which a MultiPolygon may not, so
-    # they are unioned rather than collected
-    from shapely.ops import unary_union  # noqa: PLC0415
-    return _polygonal(unary_union(polys)) if not MultiPolygon(polys).is_valid else MultiPolygon(polys)
-
-
-def resolve(feats, counties):
-    """Give every overlap between two precincts to one of them: across a
-    county line to the precinct whose county the Census draws there, within
-    a county to the precinct whose key comes first."""
-    from shapely.geometry import mapping, shape  # noqa: PLC0415
-    from shapely.strtree import STRtree  # noqa: PLC0415
-
-    feats = sorted(feats, key=lambda f: f["properties"]["key"])
-    county = {g: shape(c["geometry"]) for g, c in counties.items()}
-    original = [shape(f["geometry"]) for f in feats]
-    geoms = list(original)
-    tree = STRtree(original)
-    cross = same = 0
-    cross_m2 = same_m2 = 0.0
-    for i, g in enumerate(original):
-        for j in sorted(int(x) for x in tree.query(g)):
-            if j <= i or not g.intersects(original[j]):
-                continue
-            first = _m2(_polygonal(g.intersection(original[j])))
-            ca = feats[i]["properties"]["countyFips"]
-            cb = feats[j]["properties"]["countyFips"]
-            if first >= 1.0:
-                if ca == cb:
-                    same, same_m2 = same + 1, same_m2 + first
-                else:
-                    cross, cross_m2 = cross + 1, cross_m2 + first
-            inter = _polygonal(geoms[i].intersection(geoms[j]))
-            if inter.is_empty or inter.area == 0:
-                continue
-            if ca == cb:
-                geoms[j] = _polygonal(geoms[j].difference(inter))
-                continue
-            # each half is cut from the overlap by the county polygon itself:
-            # cut by the other half, GEOS loses slivers along the county line
-            geoms[i] = _polygonal(geoms[i].difference(_polygonal(inter.intersection(county[cb]))))
-            geoms[j] = _polygonal(geoms[j].difference(_polygonal(inter.difference(county[cb]))))
-    found = {"overlaps across a county line": (cross, CROSS_OVERLAPS),
-             "overlaps within a county": (same, SAME_OVERLAPS)}
-    for what, (n, expected) in found.items():
-        if n != expected:
-            sp.fail(SPEC, "%d %s of 1 m2 or more, expected %d. Read the layer before "
-                    "changing the number" % (n, what, expected))
-    out, left = [], 0.0
-    for f, g in zip(feats, geoms):
-        if not g.is_valid:
-            g = _polygonal(g.buffer(0))
-        if g.is_empty:
-            sp.fail(SPEC, "precinct %s lost all its ground to its neighbours" % f["properties"]["key"])
-        out.append({"properties": f["properties"], "geometry": mapping(g)})
-    # what is left is the overlay's rounding along edges: never as much as
-    # 1 m2 between two precincts (2026-10-30: at most 0.13 m2, 1.1 m2 in all)
-    after, worst = STRtree(geoms), 0.0
-    for i, g in enumerate(geoms):
-        for j in after.query(g):
-            j = int(j)
-            if j > i:
-                m2 = _m2(_polygonal(g.intersection(geoms[j])))
-                left, worst = left + m2, max(worst, m2)
-    if worst >= 1.0:
-        sp.fail(SPEC, "two precincts still overlap by %.2f m2 after resolving it" % worst)
-    print("resolved %d overlaps across a county line (%.2f km2) and %d within a county "
-          "(%.0f m2); %.2f m2 of overlap left, at most %.3f m2 between two precincts"
-          % (cross, cross_m2 / 1e6, same, same_m2, left, worst),
-          file=sys.stderr)
-    return out
-
-
 def fetcher(spec, geometry=True):
     records, meta = sp.fetch_layer(spec, geometry)
     return join_pieces(records, geometry), meta
@@ -351,7 +255,8 @@ SPEC = sp.Spec(
     interval="12",
     required=("key", "name", "num", "countyFips"),
     fetcher=fetcher,
-    resolve=resolve,
+    resolve=lambda feats, counties: sp.resolve_overlaps(
+        SPEC, feats, counties, CROSS_OVERLAPS, SAME_OVERLAPS),
     # The county file carries each county's water, which the precincts mostly
     # leave undrawn. Each floor is five points below the share of that
     # county's sample the build measured on 2026-10-30 (in brackets), beside

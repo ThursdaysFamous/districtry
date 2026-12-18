@@ -87,7 +87,7 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 8
+MIN_REGISTER_LAYER = 9
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
@@ -95,12 +95,13 @@ MIN_REGISTER_LAYER = 8
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "us-house", "county", "school-district-unified", "de-senate", "de-house",
-    "zip-code", "municipality", "police-station", "fire-station",
-    "post-office",
+    "zip-code", "county-subdivision", "municipality", "police-station",
+    "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (63, 63),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Delaware Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Delaware outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (3 counties).
     "state-counties.json": (3, 3),  # Delaware's 3 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (1, 1),  # The one U.S. House district, the whole state ("Congressional District (at Large)"), TIGERweb layer 0 (CD120), the same as layer 4 (CD119).

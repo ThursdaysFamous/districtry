@@ -388,6 +388,23 @@
     cursor: pointer;
   }
   .stats-print-btn:disabled { opacity: 0.7; cursor: progress; }
+  /* ---- "Your districts": the districts a reader put on the map by name
+     (chosen districts, compare-stats block) ---- */
+  .group-chosen .dot { background: var(--accent, #6d3fd1); }
+  .group-chosen .chosen-intro { margin: -4px 0 10px; }
+  .chosen-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 10px 12px 6px 14px; }
+  .chosen-name { display: block; font-size: 15px; font-weight: 700; color: var(--card-ink); }
+  .chosen-layer { display: block; font-size: 12px; color: var(--card-muted); }
+  .chosen-remove {
+    flex: none; margin: 0; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--card-link); background: none; border: 1px solid var(--card-btn-border);
+    border-radius: 8px; padding: 4px 10px; min-height: 30px; cursor: pointer;
+  }
+  .chosen-card { padding-right: 12px; }
+  .chosen-overlaps .stats-group-title { margin-top: 6px; }
+  .chosen-pair { padding: 6px 0; border-bottom: 1px solid var(--card-border); }
+  .chosen-pair-name { display: block; }
+  .chosen-pair-name::before { content: none; }
   .stats-print-source { display: none; }
   /* PRINTING THE REPORT: only the stats dialog prints, at full length, with
      every row open (the button opens them before printing) and nothing a

@@ -1,0 +1,523 @@
+{
+ "districts_per_geoid": {
+  "48005": 4,
+  "48021": 4,
+  "48029": 4,
+  "48031": 4,
+  "48061": 4,
+  "48091": 4,
+  "48113": 4,
+  "48135": 4,
+  "48157": 4,
+  "48183": 4,
+  "48201": 4,
+  "48209": 4,
+  "48221": 4,
+  "48251": 4,
+  "48259": 4,
+  "48265": 4,
+  "48347": 4,
+  "48351": 4,
+  "48387": 4,
+  "48397": 4,
+  "48399": 4,
+  "48403": 4,
+  "48407": 4,
+  "48419": 4,
+  "48423": 4,
+  "48439": 4,
+  "48441": 4,
+  "48453": 4,
+  "48473": 4,
+  "48491": 4
+ },
+ "fetched": "2026-12-08",
+ "fingerprint": {
+  "districts": 120,
+  "sha256": "ea7ad4233321ea7ee99c9da65eb0e1711cb72e8e07c4be74665f1ac49742d189"
+ },
+ "places_layer": "tx/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "d4a32730f834e37cd88cca9a1af38373d6d7aa54dfa7e943e7bedee567320829",
+ "sources": {
+  "48005": {
+   "city": "Angelina County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "706da532d23d3914983fe5438ea26683229b1059d48ad2826ae316bbaedc2ee4"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='Angelina County'"
+  },
+  "48021": {
+   "city": "Bastrop County",
+   "covers_place_pct": 100.0,
+   "field": "precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e841f35d2a4efee338b0c9329159155cb207cfb2a4780c69ff2607d33f3eaaa3"
+   },
+   "item": "59c72269444b4495a62ccb14559afae6",
+   "layer": "https://services3.arcgis.com/wdTkTU0MdZbNBEZy/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": "2023-01-03T15:45:51Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48029": {
+   "city": "Bexar County",
+   "covers_place_pct": 100.0,
+   "field": "Comm",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "00251c3deb8e450434fbe686af8be0aac50246ae824777a9e47db3236a1c6964"
+   },
+   "item": null,
+   "layer": "https://maps.bexar.org/arcgis/rest/services/CommissionerPrecincts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48031": {
+   "city": "Blanco County",
+   "covers_place_pct": 100.0,
+   "field": "PREC",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "9b494359fa69e81ec9b262749f177bedfdc07b2ee4efac3a594bdf89c8ba1c1e"
+   },
+   "item": "17ec9c9df46446f2ac4b448fae1af01b",
+   "layer": "https://services5.arcgis.com/8DjE4f6iFLArDhsU/arcgis/rest/services/Blanco_County_Roads_and_Precincts_WFL1/FeatureServer/2",
+   "layer_edited": "2024-06-13T18:33:44Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48061": {
+   "city": "Cameron County",
+   "covers_place_pct": 91.1,
+   "field": "COMM_PCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "d86b4d3a8599b20640828ab1c8bcc8dd6c3d1f8242a777fa9f59b3a57263bfd2"
+   },
+   "item": "cba9d768c2d646d3acd4d9eb414e3c24",
+   "layer": "https://services5.arcgis.com/p65BQlkv8na0Y5l9/arcgis/rest/services/CC_CommPcts_2022_/FeatureServer/0",
+   "layer_edited": "2024-10-30T15:31:13Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48091": {
+   "city": "Comal County",
+   "covers_place_pct": 100.0,
+   "field": "Precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "dd886cf5d5c4a6ea98871e4058be8de7cb91e80a665835b7bb46896d176b4ac8"
+   },
+   "item": null,
+   "layer": "https://cceo.co.comal.tx.us/arcgissrv/rest/services/DataPortal/CommissionerPrecinctsOpenData/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48113": {
+   "city": "Dallas County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "49f3694322fe10083f77bed8df7a9326c10e058548e3cb24e47c3e0caef802ad"
+   },
+   "item": "5dc2b5d5d0d447ef8e859e60346b5a71",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/DC_CCs_Adopted_2021_Rev1/FeatureServer/0",
+   "layer_edited": "2023-01-24T03:11:20Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48135": {
+   "city": "Ector County",
+   "covers_place_pct": 99.9,
+   "field": "Pct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "664fb3461593007dcee852f4586f00e91e54bb7c281d2468789ade1146b5d8b1"
+   },
+   "item": "7157c30e5c6f45438f5d97ccbbdc28c1",
+   "layer": "https://services2.arcgis.com/8kTyJ7vw4XFlquQK/arcgis/rest/services/CountyPrecincts/FeatureServer/25",
+   "layer_edited": "2025-01-07T14:10:40Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48157": {
+   "city": "Fort Bend County",
+   "covers_place_pct": 99.9,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3f2b975da524061de958e7a73cf71cba49cf7db0cf5f6a22b3cacca3e5b9c996"
+   },
+   "item": "ed0d298918cc470dba518957949f08c3",
+   "layer": "https://gisportal.fortbendcountytx.gov/arcgis/rest/services/InteractiveMap/Boundaries_Public/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48183": {
+   "city": "Gregg County",
+   "covers_place_pct": 99.6,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "d9a4b844f19dc0e69e0591edc6d0a56ed23c3573142060f6dd3ad4567d7710c2"
+   },
+   "item": "ed13c028f6f145c1a751acaed5c1d2d6",
+   "layer": "https://cloud.longviewtexas.gov/arcgis/rest/services/WebMaps/OpenData/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "COUNTY='GREGG'"
+  },
+  "48201": {
+   "city": "Harris County",
+   "covers_place_pct": 100.0,
+   "field": "PCT_NO",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "56f6f353e6bc96dd57e042fff027d31b84398fc74d1994390c0cc720c087a8df"
+   },
+   "item": "a51b563da9ad479786a05f5c9f946e4c",
+   "layer": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": "2026-10-27T17:14:17Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48209": {
+   "city": "Hays County",
+   "covers_place_pct": 99.9,
+   "field": "CommPrcnt",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "873ab272661f12e6cbbfdcbc6a7dd8ac72ce74d71c9386600fd4ffbfac42fffd"
+   },
+   "item": "1ceb340a376f42d49e1352112843f9db",
+   "layer": "https://services5.arcgis.com/bVphnK8rPe5MHUSr/arcgis/rest/services/HaysCountyCommissionerPrecincts/FeatureServer/0",
+   "layer_edited": "2026-02-06T00:36:24Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48221": {
+   "city": "Hood County",
+   "covers_place_pct": 99.9,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e77126656ad560af9dc9fde650f63f702666aed8822591a68e527e2de64fa0be"
+   },
+   "item": "0573b84a09af4002a6cf4002f0175df9",
+   "layer": "https://services5.arcgis.com/ufxkOGGtW27pGICf/arcgis/rest/services/Precincts/FeatureServer/0",
+   "layer_edited": "2021-12-28T15:53:16Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48251": {
+   "city": "Johnson County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "fcc71e101d7e70ed31d153da792988c49387bde94aabb18715afc507d459c2da"
+   },
+   "item": "4f0fc974c864412995463a458058facf",
+   "layer": "https://services7.arcgis.com/gVohhGAlfFScDJGs/arcgis/rest/services/County_Precincts_2021/FeatureServer/0",
+   "layer_edited": "2026-10-27T16:54:45Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48259": {
+   "city": "Kendall County",
+   "covers_place_pct": 99.9,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "9fa2856c8c10c74c02eca07cc5f24c05d83c231c5f3ec47c9fd8b162d597fe20"
+   },
+   "item": "07cb12b10c244a419c4a5d17d83f6282",
+   "layer": "https://services2.arcgis.com/KenzhPpScXZWWBrv/arcgis/rest/services/Kendall_Adopted_Districts_2021copy/FeatureServer/0",
+   "layer_edited": "2026-01-28T13:01:37Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48265": {
+   "city": "Kerr County",
+   "covers_place_pct": 100.0,
+   "field": "precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "96e5618920bf268e3d52c1125d5bdac97281ed628f61e2eb92e100b97c9ce898"
+   },
+   "item": "de7c8e02045a4981a752998bb6406538",
+   "layer": "https://services1.arcgis.com/Ijqs2ihddUy84otW/arcgis/rest/services/Kerr_County_Commissioner_Precincts_2022/FeatureServer/0",
+   "layer_edited": "2022-10-21T21:37:49Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48347": {
+   "city": "Nacogdoches County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "eb5326cf853cf7495c9c2d8393bea53fbcb3f7620f68909c3756487483407cbc"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='Nacogdoches County'"
+  },
+  "48351": {
+   "city": "Newton County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "cc338178534c2a45d6f22a9aff66de03504ea89d80f6cdc94a9a527b63912bbb"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='Newton County'"
+  },
+  "48387": {
+   "city": "Red River County",
+   "covers_place_pct": 100.0,
+   "field": "Precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "b66905fdb658ac865c8f8865ff944febaf0550b94737ccc3a16867b883b429fa"
+   },
+   "item": "e216b97891a948aeb5a8278b77296d3a",
+   "layer": "https://services3.arcgis.com/lrBbpth805k9reJi/arcgis/rest/services/Commissioner_Precincts/FeatureServer/10",
+   "layer_edited": "2022-01-07T19:19:25Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County_Nam='Red River County'"
+  },
+  "48397": {
+   "city": "Rockwall County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "191321cd0652537125d0ea31a0115074d6567b4d5ee77533d0a36987c7c16e12"
+   },
+   "item": "68ec5a5323094b05a0e0832224aa4f60",
+   "layer": "https://services9.arcgis.com/9RjmpzvuPPeYSNdf/arcgis/rest/services/Precincts_2022/FeatureServer/0",
+   "layer_edited": "2025-03-10T18:38:43Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48399": {
+   "city": "Runnels County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "534afa9ff9503e7b4578e989be9cf20243c99d67cf4d7b8f601ab7de682e5dfe"
+   },
+   "item": "c22961470dc5497dbae923344283a1c8",
+   "layer": "https://services1.arcgis.com/4erAfAUSIlxQbRmh/arcgis/rest/services/CommissionersPrecincts/FeatureServer/0",
+   "layer_edited": "2022-05-13T21:41:16Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48403": {
+   "city": "Sabine County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "c16a54c755c2dcec10603fe51453bb52c34af17f6eb1302226ca5a7cdf1bda83"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='Sabine County'"
+  },
+  "48407": {
+   "city": "San Jacinto County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3cca0f46e3a1061c4e6eefc0d84652d4b4bdd08af4b095895b2894afc9e2b8f6"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='San Jacinto County'"
+  },
+  "48419": {
+   "city": "Shelby County",
+   "covers_place_pct": 100.0,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e427315412207053a56abb1c4dad1a0ef0d0284772264849fc1a56184c99b0b2"
+   },
+   "item": "5ea5e35bca994e49a03687c0a6f1b189",
+   "layer": "https://services1.arcgis.com/z3DZ2dwxv2tyH8pc/arcgis/rest/services/DETCOG_Regional_Commissioner_Precincts/FeatureServer/50",
+   "layer_edited": "2026-12-06T11:29:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "County='Shelby County'"
+  },
+  "48423": {
+   "city": "Smith County",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "807e3929f67d39a0f3d6780b7100a3a75703b0e6232e4ad4fdd2494d7964561a"
+   },
+   "item": "6e90dbb4c7d643e5bb2ac87e0248292b",
+   "layer": "https://gis.cityoftyler.net/arcgis/rest/services/Commissioner_Precincts/FeatureServer/3",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "Expire IS NULL"
+  },
+  "48439": {
+   "city": "Tarrant County",
+   "covers_place_pct": 99.9,
+   "field": "District_N",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f4a25f884f54ba0b54acd2cf6ae8bd2e9d26f181fa4dd07727c93482d68ca290"
+   },
+   "item": null,
+   "layer": "https://mapit.tarrantcounty.com/arcgis/rest/services/Dynamic/CommissionerPrecinct/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48441": {
+   "city": "Taylor County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f898f8e0dbb94eaae728134d6e15a9d23e8fdf086d8f57364fec774a81c50379"
+   },
+   "item": "9ea8a044086f45eaa1c794afeba4dd02",
+   "layer": "https://services6.arcgis.com/iBFmWI3dYPQqS1KF/arcgis/rest/services/Boundaries_and_Precincts/FeatureServer/1",
+   "layer_edited": "2022-01-27T19:22:46Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48453": {
+   "city": "Travis County",
+   "covers_place_pct": 99.8,
+   "field": "PRECINCT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "31f2a4328cc98ef60b11b8075ba25f7e8e79098cae8a326c1af4f7437f478bac"
+   },
+   "item": "8fef8a0a70a04b1aa04308e593df6671",
+   "layer": "https://gis.traviscountytx.gov/server1/rest/services/Boundaries_and_Jurisdictions/Travis_County_Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48473": {
+   "city": "Waller County",
+   "covers_place_pct": 100.0,
+   "field": "Precinct",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "69314dd60156aa7bbb696a9b2301d1261f2a25dbf3b52e1c0f1fc038add3900b"
+   },
+   "item": "98cb02dfd99f47fb99f95afe984abd3f",
+   "layer": "https://services1.arcgis.com/BqVKz0o32DERqyE4/arcgis/rest/services/Waller_Commissioner_Precincts/FeatureServer/0",
+   "layer_edited": "2026-08-18T14:47:38Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "48491": {
+   "city": "Williamson County",
+   "covers_place_pct": 99.9,
+   "field": "PCT_NUMBER",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f6f5f72937fff50310e8174b499298175ee14569424ef4daaaa7f2f98847e59c"
+   },
+   "item": "f6d981e2ff7b4e3f99c3b3b3cbfd5934",
+   "layer": "https://services.arcgis.com/5ZjkDcAQQjFnTEkh/arcgis/rest/services/county_administrative_boundaries_view/FeatureServer/0",
+   "layer_edited": "2026-08-03T18:36:49Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}

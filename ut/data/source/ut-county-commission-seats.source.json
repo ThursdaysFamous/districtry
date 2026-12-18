@@ -1,0 +1,564 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://duchesne.utah.gov/departments/commissioners/": {
+   "bytes": 99343,
+   "client": "token",
+   "final": "https://duchesne.utah.gov/departments/commissioners/",
+   "names": [
+    "Greg Miles",
+    "Jeff Chugg",
+    "Tracy Killian"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7c97a57fdbb69a6b951abf6128398608f54f53bb9b8cf650d62d31b0863b91ed"
+  },
+  "https://emery.utah.gov/home/offices/commission/": {
+   "bytes": 108173,
+   "client": "token",
+   "emails": [
+    "dennisw@emery.utah.gov",
+    "jordanl@emery.utah.gov",
+    "kevenj@emery.utah.gov"
+   ],
+   "final": "https://emery.utah.gov/home/offices/commission/",
+   "names": [
+    "Dennis Worwood",
+    "Jordan Leonard",
+    "Keven Jensen"
+   ],
+   "phones": [
+    "4353813571",
+    "4353813572",
+    "4353813573"
+   ],
+   "read": "2026-12-01",
+   "sha256": "303b743e1c0f6dfca048e3cf57ecee1ca3b05f8790e60cae46638df8ab52cef2"
+  },
+  "https://juabcounty.gov/government/commission/": {
+   "bytes": 258587,
+   "client": "token",
+   "final": "https://juabcounty.gov/government/commission/",
+   "names": [
+    "Clinton Painter",
+    "Marty Palmer",
+    "Marvin Kenison"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2058fa758346023db1f7c94ba199486b5f889a1fee73df63a838fab1d4c24b62"
+  },
+  "https://kane.utah.gov/217/County-Commission": {
+   "bytes": 110446,
+   "client": "token",
+   "emails": [
+    "cmeyeres@kane.utah.gov",
+    "gbrown@kane.utah.gov",
+    "pkubeja@kane.utah.gov"
+   ],
+   "final": "https://kane.utah.gov/217/County-Commission",
+   "names": [
+    "Celeste Meyeres",
+    "Gwen Brown",
+    "Patty Kubeja"
+   ],
+   "phones": [
+    "2533151518",
+    "4356890907",
+    "4358991424"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f76a3dde564c7c2a5001e1adc572ab6481b8919f3afcd7daaa728e5b2cbd2b16"
+  },
+  "https://millardcounty.gov/your-government/elected-officials/commission/": {
+   "bytes": 100421,
+   "client": "token",
+   "emails": [
+    "bwright@millardcounty.gov",
+    "tjohnson@millardcounty.gov",
+    "vlyman@millardcounty.gov"
+   ],
+   "final": "https://millardcounty.gov/your-government/elected-officials/commission/",
+   "names": [
+    "Bill Wright",
+    "Trevor Johnson",
+    "Vicki Lyman"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1ad5faf7d606682d7497a0854888825c769bcc31c5327b8bdf21dcc00c0878ee"
+  },
+  "https://piute.gov/your-government/elected-officials/commissioners/": {
+   "bytes": 88584,
+   "client": "token",
+   "emails": [
+    "sam.steed@piute.utah.gov",
+    "sdalton@piute.utah.gov",
+    "williet@piute.utah.gov"
+   ],
+   "final": "https://piute.gov/your-government/elected-officials/commissioners/",
+   "names": [
+    "Sam Steed",
+    "Scott Dalton",
+    "Will Talbot"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2b93274e5fb7f07da9ee4894af76611eefd1214ec64db1a2161d6171ffe41908"
+  },
+  "https://sanjuancountyut.gov/203/Commission": {
+   "bytes": 100835,
+   "client": "token",
+   "final": "https://sanjuancountyut.gov/203/Commission",
+   "names": [
+    "Jamie Harvey",
+    "Lori Maughan",
+    "Silvia Stubbs"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2a5325bcfca65b2c6f1ca87ba2b8108a734e183ad80dcb22fc82b835dd7f4d6c"
+  },
+  "https://tooeleco.gov/council/council_members.php": {
+   "bytes": 52391,
+   "client": "token",
+   "final": "https://tooeleco.gov/council/council_members.php",
+   "names": [
+    "Erik Stromberg",
+    "Jared Hamner",
+    "Kendal Thomas",
+    "Scott Wardle",
+    "Tye Hoffmann"
+   ],
+   "read": "2026-12-01",
+   "sha256": "6bfac4dcc692529888d1874030df2511bd0f5242566f6b75124751f79c137a49"
+  },
+  "https://waynecountyutah.gov/pages/wayne-county-commission": {
+   "bytes": 15858,
+   "client": "token",
+   "emails": [
+    "dennis@wayne.utah.gov",
+    "kerry@wayne.utah.gov",
+    "roger@wayne.utah.gov"
+   ],
+   "final": "https://waynecountyutah.gov/pages/wayne-county-commission",
+   "names": [
+    "Dennis Blackburn",
+    "Kerry Cook",
+    "Roger Brian"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8cf06fc38bf5854d0622fa8dd495ea0446a9a0fae794b3dfad048a457dc8dc1e"
+  },
+  "https://www.beaver.utah.gov/108/Meet-Your-Commissioners": {
+   "bytes": 95789,
+   "client": "token",
+   "final": "https://www.beaver.utah.gov/108/Meet-Your-Commissioners",
+   "names": [
+    "Brandon Yardley",
+    "Tammy Pearson",
+    "Wade Hollingshead"
+   ],
+   "phones": [
+    "4354211949",
+    "4356912409",
+    "4356914438"
+   ],
+   "read": "2026-12-01",
+   "sha256": "c5d2374e1607ad632c384e853f84c985f08e72fc5f92a8f58c608018ed46c467"
+  },
+  "https://www.boxeldercountyut.gov/334/County-Commission": {
+   "bytes": 127511,
+   "client": "token",
+   "emails": [
+    "bbingham@boxeldercountyut.gov",
+    "lbperry@boxeldercountyut.gov",
+    "tvincent@boxeldercountyut.gov"
+   ],
+   "final": "https://www.boxeldercountyut.gov/334/County-Commission",
+   "names": [
+    "Boyd Bingham",
+    "Lee Perry",
+    "Tyler Vincent"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8d67aba929be55b08c9cd7e6aba3ab67bc378e3d3444db9b88aa7ee7dcb74bf7"
+  },
+  "https://www.cachecounty.gov/countycouncil/": {
+   "bytes": 30773,
+   "client": "token",
+   "final": "https://www.cachecounty.gov/countycouncil/",
+   "names": [
+    "David Erickson",
+    "JoAnn Bennett",
+    "Kathryn Beus",
+    "Keegan Garrity",
+    "Mark Hurd",
+    "Nolan P. Gunnell",
+    "Sandi Goodlander"
+   ],
+   "phones": [
+    "4355125680",
+    "4355127905",
+    "4357602902",
+    "4357700283",
+    "4358909956",
+    "4359942305",
+    "8018259866"
+   ],
+   "read": "2026-12-01",
+   "sha256": "72c374ad758dbf8a447067217156f7f86bfa70a63d873cfe225372cfa9747050"
+  },
+  "https://www.carbon.utah.gov/department/commission/": {
+   "bytes": 143461,
+   "client": "token",
+   "emails": [
+    "jared.haddock@carbon.utah.gov",
+    "larry.jensen@carbon.utah.gov",
+    "tony.martines@carbon.utah.gov"
+   ],
+   "final": "https://www.carbon.utah.gov/department/commission/",
+   "names": [
+    "Jared Haddock",
+    "Larry Jensen",
+    "Tony Martines"
+   ],
+   "phones": [
+    "4356363271",
+    "4356363272",
+    "4356363273"
+   ],
+   "read": "2026-12-01",
+   "sha256": "657c95dc6ce31eb19a2f5fd94d14592015b8be041ed80d932de5fc0378d0d7d5"
+  },
+  "https://www.daggettcounty.gov/26/Commission": {
+   "bytes": 111220,
+   "client": "token",
+   "emails": [
+    "jlytle@daggettcounty.gov",
+    "mtippets@daggettcounty.gov",
+    "rasay@daggettcounty.gov"
+   ],
+   "final": "https://www.daggettcounty.gov/26/Commission",
+   "names": [
+    "Jack Lytle",
+    "Matt Tippets",
+    "Randy Asay"
+   ],
+   "read": "2026-12-01",
+   "sha256": "6801db1cb4d6e89f2838d36efd4ccaf776c433e38754881ce7ad10526d905e69"
+  },
+  "https://www.daviscountyutah.gov/commission": {
+   "bytes": 147555,
+   "client": "token",
+   "final": "https://www.daviscountyutah.gov/commission",
+   "names": [
+    "Bob J Stevenson",
+    "John Crofts",
+    "Lorene Kamalu"
+   ],
+   "read": "2026-12-01",
+   "sha256": "fdd1c356c113b8406b87e32add57cad9a4e9bd4888db0d57c4f565b274454df2"
+  },
+  "https://www.garfield.utah.gov/Departments/Commission": {
+   "bytes": 51639,
+   "client": "token",
+   "emails": [
+    "david.tebbs@garfield.utah.gov",
+    "jerry.taylor@garfield.utah.gov",
+    "leland.pollock@garfield.utah.gov"
+   ],
+   "final": "https://www.garfield.utah.gov/Departments/Commission",
+   "names": [
+    "David B. Tebbs",
+    "Jerry A. Taylor",
+    "Leland F. Pollock"
+   ],
+   "phones": [
+    "4352311272",
+    "4356162718",
+    "8018565566"
+   ],
+   "read": "2026-12-01",
+   "sha256": "6cd9611d7c1dd15240b292a4850eceed4918ba5a42ba44644d971b144f3b4aa5"
+  },
+  "https://www.grandcountyutah.net/134/County-Commission": {
+   "bytes": 133977,
+   "client": "token",
+   "emails": [
+    "bmartinez@grandcountyutah.gov",
+    "bwinfield@grandcountyutah.gov",
+    "jhadler@grandcountyutah.gov",
+    "mmccandless@grandcountyutah.gov",
+    "mmccurdy@grandcountyutah.gov",
+    "mmcgann@grandcountyutah.gov",
+    "thedin@grandcountyutah.gov"
+   ],
+   "final": "https://www.grandcountyutah.net/134/County-Commission",
+   "names": [
+    "Bill Winfield",
+    "Brian Martinez",
+    "Jacques Hadler",
+    "Mary McGann",
+    "Melodie McCandless",
+    "Mike McCurdy",
+    "Trisha Hedin"
+   ],
+   "read": "2026-12-01",
+   "sha256": "a9541b0b150bc0be5574190d39f3d886ce604adbfae5222f0418d0a05ff5d2f6"
+  },
+  "https://www.ironcountyut.gov/commission": {
+   "bytes": 117091,
+   "client": "token",
+   "final": "https://www.ironcountyut.gov/commission",
+   "names": [
+    "Ken Robinson",
+    "Mike Bleak",
+    "Paul Cozzens"
+   ],
+   "phones": [
+    "4355907618",
+    "4355909666",
+    "4356915014"
+   ],
+   "read": "2026-12-01",
+   "sha256": "113146939da6db7992a522f4c0f94235954c7fac246ab7c2cb4c03d0864c890a"
+  },
+  "https://www.morgancountyutah.gov/county-council94ad6c50": {
+   "bytes": 225388,
+   "client": "token",
+   "emails": [
+    "bfackrell@morgancountyutah.gov",
+    "mnewton@morgancountyutah.gov",
+    "mwilson@morgancountyutah.gov",
+    "rblocker@morgancountyutah.gov",
+    "vnickerson@morgancountyutah.gov"
+   ],
+   "final": "https://www.morgancountyutah.gov/county-council94ad6c50",
+   "names": [
+    "Blaine Fackrell",
+    "Matt Wilson",
+    "Mike Newton",
+    "Raelene Blocker",
+    "Vaughn Nickerson"
+   ],
+   "phones": [
+    "3853501718",
+    "8013176275",
+    "8016680101",
+    "8017254457",
+    "8018656062"
+   ],
+   "read": "2026-12-01",
+   "sha256": "1e83456f9459749aee84b8ca5f2f57c4e982f66817ece2f502aa9b53de9022e3"
+  },
+  "https://www.richcounty.gov/commissioners/": {
+   "bytes": 72619,
+   "client": "token",
+   "emails": [
+    "bcox@richcounty.gov",
+    "jlee@richcounty.gov",
+    "sweston@richcounty.gov"
+   ],
+   "final": "https://www.richcounty.gov/commissioners/",
+   "names": [
+    "Bill Cox",
+    "Jonathan B. Lee",
+    "Sim Weston"
+   ],
+   "phones": [
+    "3853555555",
+    "4357570921",
+    "4357578248"
+   ],
+   "read": "2026-12-01",
+   "sha256": "8db2f53d415f1ce3df9c8bcf657f8e176f23996df884974607eafed78b69b7b5"
+  },
+  "https://www.saltlakecounty.gov/council/": {
+   "bytes": 70221,
+   "client": "token",
+   "emails": [
+    "anewton@saltlakecounty.gov",
+    "carlosmoreno@saltlakecounty.gov",
+    "dhtheodore@saltlakecounty.gov",
+    "jijohnson@saltlakecounty.gov",
+    "llstringham@saltlakecounty.gov",
+    "npinkney@saltlakecounty.gov",
+    "rromero@saltlakecounty.gov",
+    "sstewart@saltlakecounty.gov",
+    "suharrison@saltlakecounty.gov"
+   ],
+   "final": "https://www.saltlakecounty.gov/council/",
+   "names": [
+    "Aimee Winder Newton",
+    "Carlos A. Moreno",
+    "Dea Theodore",
+    "Jiro Johnson",
+    "Laurie Stringham",
+    "Natalie Pinkney",
+    "Ross Romero",
+    "Sheldon Stewart",
+    "Suzanne Harrison"
+   ],
+   "read": "2026-12-01",
+   "sha256": "81302186c90748099c9f1c31c69754d28dde97c372b8a49a67c9e1b07fb24add"
+  },
+  "https://www.sanpetecountyutah.gov/170/Commissioners": {
+   "bytes": 123838,
+   "client": "token",
+   "final": "https://www.sanpetecountyutah.gov/170/Commissioners",
+   "names": [
+    "Jim Cheney",
+    "Mike Bennett",
+    "Scott Bartholomew"
+   ],
+   "phones": [
+    "4354690342",
+    "4358132729",
+    "4358517107"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2670b458aae49089424908a8b4daf5016a3fb24c8e71054134faab4526b9251f"
+  },
+  "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/greg_jensen.php": {
+   "bytes": 56310,
+   "client": "token",
+   "final": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/greg_jensen.php",
+   "names": [
+    "Greg Jensen"
+   ],
+   "read": "2026-12-01",
+   "sha256": "387c8380e1dc1ad3717c8a7955506ba2dec4a0e7ac4e5b393c8ec3c73442b4e4"
+  },
+  "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/ralph_brown.php": {
+   "bytes": 56498,
+   "client": "token",
+   "final": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/ralph_brown.php",
+   "names": [
+    "Ralph Brown"
+   ],
+   "read": "2026-12-01",
+   "sha256": "9bdead0447f8d3b264eabdf2e916976742ba94a8b6996d3a385f2d1853ce1e11"
+  },
+  "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/scott_johnson.php": {
+   "bytes": 56597,
+   "client": "token",
+   "final": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/scott_johnson.php",
+   "names": [
+    "Scott Johnson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "74b220ec99487122bd4953385d4a644de688752d339847d58802745c50afcdcf"
+  },
+  "https://www.summitcountyutah.gov/314/Meet-the-Council": {
+   "bytes": 139562,
+   "client": "token",
+   "final": "https://www.summitcountyutah.gov/314/County-Council",
+   "names": [
+    "Canice Harte",
+    "Chris Robinson",
+    "Megan McKenna",
+    "Roger Armstrong",
+    "Tonja Hanson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "f787cd2c8de859ee5ba131147737ccb1d10f6751f9d2ca5062e7a8d2c4629b63"
+  },
+  "https://www.uintah.gov/180/Commissioners": {
+   "bytes": 99724,
+   "client": "token",
+   "final": "https://www.uintah.gov/180/Commissioners",
+   "names": [
+    "John Laursen",
+    "Sonja Norton",
+    "Willis LeFevre"
+   ],
+   "read": "2026-12-01",
+   "sha256": "09587fe5b3dad9473aba9986b3fe07b88c5dd9649ccc431cbbc59eaf76557a3a"
+  },
+  "https://www.utahcounty.gov/portfolio/amelia-powers-gardner": {
+   "bytes": 71316,
+   "client": "token",
+   "emails": [
+    "ameliap@utahcounty.gov"
+   ],
+   "final": "https://www.utahcounty.gov/portfolio/amelia-powers-gardner",
+   "names": [
+    "Amelia Powers Gardner"
+   ],
+   "phones": [
+    "8018518136"
+   ],
+   "read": "2026-12-01",
+   "sha256": "0a30c52b4e19a8e443ba8099f69848f177189d6100158b954086086143804bfe"
+  },
+  "https://www.utahcounty.gov/portfolio/brandon-gordon": {
+   "bytes": 68879,
+   "client": "token",
+   "emails": [
+    "brandong@utahcounty.gov"
+   ],
+   "final": "https://www.utahcounty.gov/portfolio/brandon-gordon",
+   "names": [
+    "Brandon Gordon"
+   ],
+   "phones": [
+    "8018518135"
+   ],
+   "read": "2026-12-01",
+   "sha256": "7baafab7965510df476ecc3375d4574b37b7f15eb21f2dc0b2dea92399fe7cea"
+  },
+  "https://www.utahcounty.gov/portfolio/skyler-beltran": {
+   "bytes": 69996,
+   "client": "token",
+   "emails": [
+    "skylerb@utahcounty.gov"
+   ],
+   "final": "https://www.utahcounty.gov/portfolio/skyler-beltran",
+   "names": [
+    "Skyler Beltran"
+   ],
+   "phones": [
+    "8018518133"
+   ],
+   "read": "2026-12-01",
+   "sha256": "2dbeedeca3d455d752bdc9e45eb2752e9f6853f21007d92d6fd134714f2c5b34"
+  },
+  "https://www.wasatchcounty.gov/189/County-Council-Office": {
+   "bytes": 94666,
+   "client": "token",
+   "final": "https://www.wasatchcounty.gov/189/County-Council-Office",
+   "names": [
+    "Colleen Bonner",
+    "Erik Rowland",
+    "Kendall Crittenden",
+    "Luke Searle",
+    "Mark Nelson",
+    "Michael Murphy",
+    "Spencer Park"
+   ],
+   "read": "2026-12-01",
+   "sha256": "4e0d00b6fceb6d0edcfc95f9fdba94bfb079a98e06ad6fb3964c38fcb4830237"
+  },
+  "https://www.washco.utah.gov/departments/commission/": {
+   "bytes": 110429,
+   "client": "token",
+   "final": "https://www.washco.utah.gov/departments/commission/",
+   "names": [
+    "Adam Snow",
+    "Gil Almquist",
+    "Victor Iverson"
+   ],
+   "read": "2026-12-01",
+   "sha256": "d5a5ec0d22a89c9541c986c218fb41f293ea140bf724811c8dd8f62e853fb988"
+  },
+  "https://www.webercountyutah.gov/County_Commission/": {
+   "bytes": 18579,
+   "client": "token",
+   "final": "https://www.webercountyutah.gov/County_Commission/",
+   "names": [
+    "Gage Froerer",
+    "James H. \"Jim\" Harvey",
+    "Sharon Bolos"
+   ],
+   "read": "2026-12-01",
+   "sha256": "e25841b99cc9c0310ffee3a01d35cc8f777ba25447fc78301f36e684391ace33"
+  }
+ }
+}

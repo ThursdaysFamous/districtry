@@ -1,0 +1,28 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.richlandwa.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.richlandwa.gov/government/city-leadership/city-council
+
+Overview
+Richland has a council-manager form of government. Voters elect seven at-large city council members who represent the entire community, not individual districts. From among themselves, council members elect a mayor. The council sets policies, adopts ordinances and the annual budget, approves contracts, appoints individuals to boards and commissions, and hires the city manager.
+
+Contact
+Richland City Council [mail link: citycouncil@ci.richland.wa.us]
+
+Members
+Mayor Position No. 2
+Theresa Richardson
+Mayor Pro Tem Position No. 5
+Shayne VanDyke
+Councilmember
+Position No. 1
+Jhoanna Jones
+Councilmember Position No. 3
+Pat Holten
+Councilmember Position No. 4
+Todd Samuel
+Councilmember
+Position No. 6
+Kurt Maier
+Councilmember
+Position No. 7
+Ryan Whitten

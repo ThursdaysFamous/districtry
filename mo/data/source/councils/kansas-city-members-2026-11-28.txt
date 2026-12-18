@@ -1,0 +1,32 @@
+Read once by hand in Adam's Chrome on 2026-11-28 (the city's site answers this project's reader with HTTP 403, Server AkamaiGHost, robots.txt included, with its own token and with a browser's client):
+https://www.kcmo.gov/city-hall/city-officials/city-council-members
+
+City Council Members
+
+The following is information about the Mayor and City Council representatives and links to their web pages.
+
+Mayor Quinton Lucas
+Kevin O'Neill, Councilmember
+1st District at Large
+Nathan Willett, Councilmember
+1st District
+Lindsay French, Councilmember
+2nd District at Large
+Wes Rogers, Councilmember
+2nd District
+Melissa Patterson Hazley, Councilmember
+3rd District at Large
+Melissa Robinson, Councilmember
+3rd District
+Crispin Rea, Councilmember
+4th District at Large
+Eric Bunch, Councilmember
+4th District
+Darrell Curls, Councilmember
+5th District at Large
+Ryana Parks-Shaw, Mayor Pro Tem
+5th District
+Kevin McManus, Councilmember
+6th District at Large
+Johnathan Duncan, Councilmember
+6th District

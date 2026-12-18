@@ -1,0 +1,64 @@
+{
+ "districts_per_geoid": {
+  "1608830": 6,
+  "1652120": 6,
+  "1656260": 6
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 18,
+  "sha256": "910e3dc22fdbc5575c48875bfdd805f2cbc59fc18da281e18af7c25922b329bf"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "0574b422901a8a1b3607aa7ebab63401a0b217546f097ba9908d5e1500d0484c",
+ "sources": {
+  "1608830": {
+   "city": "Boise",
+   "covers_place_pct": 99.7,
+   "field": "DistrictID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "c39eef9bf3dacecf26f76aa8319dadeba202733f2bf390f16e069171e065d0df"
+   },
+   "item": "21bf96ccf09a4b08b8ac645ccb2239a7",
+   "layer": "https://services1.arcgis.com/WHM6qC35aMtyAAlN/arcgis/rest/services/BoiseCityCouncilDistricts/FeatureServer/0",
+   "layer_edited": "2026-11-07T09:01:09Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1652120": {
+   "city": "Meridian",
+   "covers_place_pct": 99.4,
+   "field": "District_no",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "e58c9113cb562141dc34bf14f67cd84445ba79092522cb015934549c6e241d07"
+   },
+   "item": "ff693ba5f5a545b9bfbc2a3b3f27bd5b",
+   "layer": "https://gis.meridiancity.org/server/rest/services/Council_Districts/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 2.8,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "1656260": {
+   "city": "Nampa",
+   "covers_place_pct": 99.6,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "3234666ebc67ab3e3674e38c79fd78f9c2ec79b726cc8c800b2742547ed9407f"
+   },
+   "item": null,
+   "layer": "https://utility.arcgis.com/usrsvcs/servers/7e9c2a6445204830b20688576be88344/rest/services/Public/NampaOpenData/MapServer/37",
+   "layer_edited": null,
+   "outside_place_pct": 5.5,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  }
+ }
+}

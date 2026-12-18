@@ -14,9 +14,9 @@
 // Configure the URL with BASE_URL (default http://localhost:8000/).
 
 import { chromium } from "playwright";
-import { readFileSync, existsSync } from "fs";
+import { readFileSync, existsSync, statSync } from "fs";
 import { fileURLToPath } from "url";
-import { dirname, join } from "path";
+import { dirname, extname, join } from "path";
 import { stubBasemap, realBasemapContext } from "./basemap_stub.mjs";
 
 // Vendored Leaflet fallback for sandboxed environments (e.g. Claude Code web),
@@ -139,15 +139,24 @@ function check(name, ok, detail) {
 // first holds results, which is an election night, when a red check stops
 // the results going out. Check 1y6 gives its pages a city file of its own,
 // and reads the SHIPPED one on a page that takes this answer away again.
+// The city election's runoff is the THIRD election (2026-11-17) and is
+// answered empty everywhere for the same reason; check 1y7 gives its pages a
+// runoff of their own.
 const CITY_RESULTS_INDEX = /\/data\/app\/chicago-election-results\.json(\?|$)/;
 const CITY_RESULTS_PART = /\/data\/app\/chicago-election-results\/([^/?]+)\.json(\?|$)/;
-const CITY_RESULTS_EMPTY = JSON.stringify({
-  election: "Municipal General Election", electionDate: "2027-02-23",
-  source: "https://chicagoelections.gov/elections/results", read: null,
-  certified: false, certifiedDate: null, sources: [], note: "No results yet (a stand-in for the browser test).",
-  groups: [], turnout: { columns: ["registered", "ballots"], total: [null, null] },
-  precincts: [], parts: [], contests: []
-});
+const RUNOFF_RESULTS_INDEX = /\/data\/app\/chicago-runoff-results\.json(\?|$)/;
+const RUNOFF_RESULTS_PART = /\/data\/app\/chicago-runoff-results\/([^/?]+)\.json(\?|$)/;
+function emptyResults(election, electionDate) {
+  return JSON.stringify({
+    election, electionDate,
+    source: "https://chicagoelections.gov/elections/results", read: null,
+    certified: false, certifiedDate: null, sources: [], note: "No results yet (a stand-in for the browser test).",
+    groups: [], turnout: { columns: ["registered", "ballots"], total: [null, null] },
+    precincts: [], parts: [], contests: []
+  });
+}
+const CITY_RESULTS_EMPTY = emptyResults("Municipal General Election", "2027-02-23");
+const RUNOFF_RESULTS_EMPTY = emptyResults("Municipal Runoff Election", "2027-04-06");
 
 // Each check runs in its own context with service workers BLOCKED. The app's
 // SW serves data/app/* cache-first and — critically — its requests are not
@@ -169,6 +178,8 @@ async function booted(context, url, routeFn, leaves) {
   }
   await page.route(CITY_RESULTS_INDEX, (r) =>
     r.fulfill({ status: 200, contentType: "application/json", body: CITY_RESULTS_EMPTY }));
+  await page.route(RUNOFF_RESULTS_INDEX, (r) =>
+    r.fulfill({ status: 200, contentType: "application/json", body: RUNOFF_RESULTS_EMPTY }));
   if (routeFn) await routeFn(page);
   if (leaves) {
     // A page that may hand itself to a sibling app while it boots (a link in
@@ -725,6 +736,13 @@ try {
     check("picking a district by name is counted in GoatCounter by layer, once",
       found.events.filter((e) => /^district-search\//.test(e)).join() === "district-search/il-senate",
       JSON.stringify(found.events));
+    // The pick says the cards are for a spot inside the district, not an
+    // address, and PINS the district for comparison (the c= of the address),
+    // so another layer turned on outlines the districts that overlap it.
+    const pinned = await page.evaluate(() => ({ status: document.getElementById("geo-status").textContent || "", hash: location.hash }));
+    check("a district picked by name says the cards are for a spot inside it, and is pinned for comparison",
+      /a spot inside it, not an address/.test(pinned.status) && /[#&]c=/.test(pinned.hash),
+      JSON.stringify(pinned));
     // A COUNTY-dispatched layer needs the county in the query: every county
     // has a District 3. De Witt's lettered districts ship in data/app, so this
     // needs no county server; the bare phrase must match NO district row.
@@ -797,7 +815,202 @@ try {
     check("typing the school board's district before its number shows the range to type",
       subHint.length === 1 && /School Board District/.test(subHint[0]) && /1a\u201310b/.test(subHint[0]),
       JSON.stringify(subHint));
+    // ANOTHER STATE'S district, named with its state ("Texas Senate District
+    // 5"), is read from THAT app's own index on this site and listed as one
+    // row that opens that app; it never goes to this app's geocoder. "IL-3",
+    // the way a congressional district is written, names this state's.
+    const before = geocoderCalls;
+    await page.fill("#geocode-input", "Texas Senate District 5");
+    await page.waitForFunction(() => document.querySelector("#geocode-results li.district-away"), null, { timeout: 8000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    const away = await page.evaluate(() => [...document.querySelectorAll("#geocode-results li")]
+      .map((li) => ({ away: /\bdistrict-away\b/.test(li.className), text: li.textContent.replace(/\s+/g, " ").trim() })));
+    check("another state's district named with its state is one row that opens that state's app",
+      away.length === 1 && away[0].away && /^TX ?State Senate District 5\b/.test(away[0].text) && /districtry Texas/.test(away[0].text),
+      JSON.stringify(away));
+    check("another state's district name is never sent to this app's geocoder", geocoderCalls === before,
+      `${geocoderCalls - before} Photon request(s)`);
+    const il3 = await byCounty("IL-3");
+    check("IL-3 is Illinois's Congressional District 3", il3.join() === "Congressional District 3", JSON.stringify(il3));
+    // MAP THESE DISTRICTS (engine compare-stats, chosen districts): "Add to
+    // map" on a district row draws that district without selecting a spot,
+    // lists it with its card under "Your districts", and the link names the
+    // districts (d=), never a point. Two layers whose boundaries ship in
+    // data/app, so no live service: a congressional district and the Board of
+    // Review district holding the anchor point. A link carrying the same d=
+    // opens the same districts.
+    const addDistrict = async (q) => {
+      await page.fill("#geocode-input", q);
+      await page.waitForSelector("#geocode-results li.district-result .district-add", { timeout: 5000 }).catch(() => {});
+      await page.click("#geocode-results li.district-result .district-add").catch(() => {});
+      await page.waitForTimeout(400);
+    };
+    const pointBefore = await page.evaluate((ns) => window[ns].state.selectedPoint, EXPORTS_NAME);
+    await addDistrict("Congressional District 7");
+    await addDistrict("Board of Review District 3");
+    await page.waitForFunction(() => document.querySelectorAll("path.chosen-outline").length === 2 &&
+      /How they overlap/.test((document.querySelector(".chosen-overlaps") || {}).textContent || ""), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+    const chosen = await page.evaluate((ns) => ({
+      hash: location.hash,
+      names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+      outlines: document.querySelectorAll("path.chosen-outline").length,
+      overlaps: ((document.querySelector(".chosen-overlaps") || {}).textContent || "").replace(/\s+/g, " ").slice(0, 160),
+      point: window[ns].state.selectedPoint,
+    }), EXPORTS_NAME);
+    check("districts added to the map by name are drawn and listed, with how they overlap",
+      chosen.names.join() === "Congressional District 7,Board of Review District 3" && chosen.outlines === 2 &&
+      /Congressional District 7 and Board of Review District 3/.test(chosen.overlaps), JSON.stringify(chosen));
+    check("adding a district to the map selects no new point, and its link names the districts",
+      JSON.stringify(chosen.point) === JSON.stringify(pointBefore) && /[#&]d=cg\.7,br\.3(&|$)/.test(chosen.hash),
+      JSON.stringify({ hash: chosen.hash, before: pointBefore, after: chosen.point }));
     await context.close();
+    {
+      const ctx2 = await browser.newContext({ serviceWorkers: "block" });
+      const d = (chosen.hash.match(/[#&]d=([^&]+)/) || [])[1] || "";
+      const reopened = await booted(ctx2, `${BASE}#d=${d}`);
+      await reopened.waitForFunction(() => document.querySelectorAll("path.chosen-outline").length === 2, null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+      const back = await reopened.evaluate((ns) => ({
+        names: [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent),
+        outlines: document.querySelectorAll("path.chosen-outline").length,
+        point: window[ns].state.selectedPoint,
+      }), EXPORTS_NAME);
+      check("a link naming districts (d=) opens with those districts drawn and no point selected",
+        back.names.join() === "Congressional District 7,Board of Review District 3" && back.outlines === 2 && !back.point,
+        JSON.stringify({ d, back }));
+      await ctx2.close();
+    }
+  }
+
+  // 1d1. AN OFFICEHOLDER BY NAME (ENGINE geocoder-search findPeople; Adam,
+  //      2026-12-03: "First and last name", and across apps). The names are
+  //      read from the list the app reads, ../fleet-officeholders.json, which
+  //      the deploy builds from the rosters (scripts/build_officeholder_search.py
+  //      --tree; CI builds it into the served tree first), so the check follows
+  //      the weekly roster changes instead of naming anyone. Senate District 7
+  //      ships its boundary in data/app, so no live service is needed. Claims:
+  //      a full name in #q= selects the person's district, turns its layer on
+  //      and is never sent to the geocoder, and is counted once by layer; a
+  //      last name alone lists them; a first name alone lists them too, this
+  //      state's people above other states' (Adam, 2026-12-03); a
+  //      statewide official frames the state and opens the statewide list
+  //      with no point selected; and a person in another state is a row that
+  //      opens that state's app.
+  {
+    const listFile = join(dirname(INSTANCE_DIR), "fleet-officeholders.json");
+    check("the officeholder name list is built (python3 scripts/build_officeholder_search.py --tree .)",
+      existsSync(listFile), listFile);
+    if (existsSync(listFile)) {
+      const list = JSON.parse(readFileSync(listFile, "utf8"));
+      const holder = (pred) => list.people.find((r) => pred(list.offices[r[1]], r));
+      const senator = holder((o, r) => o.app === "il" && o.layer === "il-senate" && r[2] === "7");
+      const governor = holder((o) => o.app === "il" && !o.layer && o.office === "Governor");
+      const away = holder((o) => o.app === "tx" && !o.layer);
+      check("the list holds Illinois Senate District 7's member, Illinois's governor and a Texas statewide official",
+        !!senator && !!governor && !!away, JSON.stringify({ senator, governor, away }));
+      if (senator && governor && away) {
+        const words = (n) => n.replace(/[.,]/g, " ").split(/\s+/).filter((w) => w && !/^(jr|sr|ii|iii|iv)$/i.test(w));
+        const sw = words(senator[0]);
+        const context = await browser.newContext({ serviceWorkers: "block" });
+        let geocoderCalls = 0;
+        const page = await booted(context, `${BASE}#q=${encodeURIComponent(sw[0] + " " + sw[sw.length - 1])}`, async (p) => {
+          await p.route("**/photon.komoot.io/**", (route) => {
+            geocoderCalls += 1;
+            route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
+          });
+          await p.route("**/gc.zgo.at/**", (route) => route.fulfill({ status: 200, contentType: "application/javascript", body: "" }));
+          await p.addInitScript(() => {
+            window.__gcEvents = [];
+            window.goatcounter = { count: (vars) => window.__gcEvents.push(vars) };
+          });
+        });
+        await page
+          .waitForFunction(() => [...document.querySelectorAll(".card-id-pill")].some((e) => /District 7\b/.test(e.textContent)),
+            null, { timeout: QUERY_TIMEOUT })
+          .catch(() => {});
+        const picked = await page.evaluate((ns) => ({
+          status: (document.getElementById("geo-status").textContent || "").trim(),
+          on: !!(document.getElementById("toggle-il-senate") || {}).checked,
+          pills: [...document.querySelectorAll(".card-id-pill")].map((e) => e.textContent).filter(Boolean),
+          point: window[ns].state.selectedPoint,
+          events: (window.__gcEvents || []).filter((v) => v && v.event).map((v) => v.path),
+        }), EXPORTS_NAME);
+        check("a state senator's first and last name selects their district and turns its layer on",
+          picked.status.indexOf("Selected: " + senator[0]) === 0 && picked.on && !!picked.point &&
+            picked.pills.some((t) => /District 7\b/.test(t)),
+          `status=${picked.status.slice(0, 80)} on=${picked.on} pills=${JSON.stringify(picked.pills)}`);
+        check("a full name is never sent to the search geocoder", geocoderCalls === 0, `${geocoderCalls} Photon request(s)`);
+        check("picking an officeholder by name is counted in GoatCounter by layer, once",
+          picked.events.filter((e) => /^officeholder-search\//.test(e)).join() === "officeholder-search/il-senate",
+          JSON.stringify(picked.events));
+        const rowsFor = async (q) => {
+          await page.fill("#geocode-input", q);
+          await page.waitForTimeout(700);
+          return page.evaluate(() => [...document.querySelectorAll("#geocode-results li.person-result, #geocode-results li.person-away")]
+            .map((li) => ({ cls: li.className, text: li.textContent.replace(/\s+/g, " ").trim() })));
+        };
+        const byLast = await rowsFor(sw[sw.length - 1]);
+        check("a last name alone lists the officeholder",
+          byLast.some((r) => /person-result/.test(r.cls) && r.text.indexOf(senator[0]) === 0), JSON.stringify(byLast.slice(0, 4)));
+        // a first name no other Illinois officeholder's name shares, nor its
+        // first three letters (so no "Brad" for "Bradley"), so the eight rows
+        // this state gets are sure to hold the person
+        const ilWords = list.people.filter((r) => list.offices[r[1]].app === "il")
+          .map((r) => words(r[0]).map((w) => w.toLowerCase()));
+        const firstOf = list.people.find((r) => {
+          const o = list.offices[r[1]], f = words(r[0])[0].toLowerCase();
+          return o.app === "il" && o.layer && f.length >= 4 && /^[a-z]+$/.test(f) &&
+            ilWords.filter((ws) => ws.some((w) => w.slice(0, 3) === f.slice(0, 3))).length === 1;
+        });
+        const byFirst = firstOf ? await rowsFor(words(firstOf[0])[0]) : [];
+        const lastHere = byFirst.map((r) => /person-result/.test(r.cls)).lastIndexOf(true);
+        const firstAway = byFirst.findIndex((r) => /person-away/.test(r.cls));
+        check("a first name alone lists the officeholder, this state's people above other states'",
+          !!firstOf && byFirst.some((r) => /person-result/.test(r.cls) && r.text.indexOf(firstOf[0]) === 0) &&
+            (firstAway < 0 || lastHere < firstAway),
+          JSON.stringify({ name: firstOf && firstOf[0], rows: byFirst.slice(0, 6) }));
+        const aw = words(away[0]);
+        const byAway = await rowsFor(aw[0] + " " + aw[aw.length - 1]);
+        check("a person in another state is a row that opens that state's app",
+          byAway.some((r) => /person-away/.test(r.cls) && /^TX/.test(r.text) && r.text.indexOf(away[0]) >= 0 && /Texas/.test(r.text)),
+          JSON.stringify(byAway.slice(0, 4)));
+        // "Add to map" beside a person adds the district they were elected
+        // from, named as a district (chosen districts, engine compare-stats)
+        await rowsFor(sw.join(" "));
+        const personAdd = page.locator("#geocode-results li.person-result .district-add").first();
+        const addLabel = await personAdd.getAttribute("aria-label", { timeout: 5000 }).catch(() => null);
+        await personAdd.click({ timeout: 5000 }).catch(() => {});
+        await page.waitForFunction(() => document.querySelector(".chosen-block .chosen-name"), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+        const added = await page.evaluate(() => [...document.querySelectorAll(".chosen-block .chosen-name")].map((e) => e.textContent));
+        check("Add to map beside a state senator's name adds their district to the map",
+          addLabel === "Add State Senate District 7 to the map" && added.join() === "State Senate District 7",
+          JSON.stringify({ addLabel, added }));
+        await context.close();
+        // the governor, in a fresh page so no point is selected
+        const ctx2 = await browser.newContext({ serviceWorkers: "block" });
+        const gw = words(governor[0]);
+        const page2 = await booted(ctx2, `${BASE}#q=${encodeURIComponent(gw.join(" "))}`, async (p) => {
+          await p.route("**/photon.komoot.io/**", (route) => route.fulfill({ status: 200, contentType: "application/json",
+            body: JSON.stringify({ type: "FeatureCollection", features: [] }) }));
+        });
+        await page2.waitForFunction(() => { const s = document.getElementById("statewide-strip"); return s && !s.hidden; },
+          null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+        const gov = await page2.evaluate((ns) => {
+          const strip = document.getElementById("statewide-strip");
+          const toggle = strip && strip.querySelector(".statewide-strip-toggle");
+          return {
+            status: (document.getElementById("geo-status").textContent || "").trim(),
+            shown: !!strip && !strip.hidden,
+            open: !!toggle && toggle.getAttribute("aria-expanded") === "true",
+            point: window[ns].state.selectedPoint,
+            emptyHidden: document.getElementById("empty-state").hidden,
+          };
+        }, EXPORTS_NAME);
+        check("a statewide official's name opens the statewide list with no point selected",
+          gov.status.indexOf("Selected: " + governor[0]) === 0 && gov.shown && gov.open && !gov.point && gov.emptyHidden,
+          JSON.stringify(gov));
+        await ctx2.close();
+      }
+    }
   }
 
   // 1d2. A PASTED GOOGLE MAPS LINK is read in the browser by the shared
@@ -858,7 +1071,7 @@ try {
         geocoderCalls += 1;
         route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ type: "FeatureCollection", features: [] }) });
       });
-      await p.route("**/link-lookup.districtry.deno.net/**", (route) => {
+      await p.route("**/lookup.districtry.com/**", (route) => {
         lookupAsked.push(new URL(route.request().url()).searchParams.get("u"));
         route.fulfill({ status: 200, contentType: "application/json",
           body: JSON.stringify({ url: "https://www.google.com/maps/place/Daley+Plaza/@41.8836,-87.6314,17z/data=!3m1!4b1!8m2!3d41.88395!4d-87.63022" }) });
@@ -890,7 +1103,7 @@ try {
     const page = await booted(context, `${BASE}#q=${encodeURIComponent(shortLink)}`, async (p) => {
       await p.route("**/photon.komoot.io/**", (route) => route.fulfill({ status: 200, contentType: "application/json",
         body: JSON.stringify({ type: "FeatureCollection", features: [] }) }));
-      await p.route("**/link-lookup.districtry.deno.net/**", (route) => {
+      await p.route("**/lookup.districtry.com/**", (route) => {
         const u = new URL(route.request().url()).searchParams.get("u");
         const n = tries[u] = (tries[u] || 0) + 1;
         if (u === deadLink || n === 1) return route.abort("failed");
@@ -989,7 +1202,7 @@ try {
           route.fulfill({ status: 200, contentType: "application/json",
             body: JSON.stringify({ type: "FeatureCollection", features: answer(q, bounded) }) });
         });
-        await p.route("**/link-lookup.districtry.deno.net/**", (route) => {
+        await p.route("**/lookup.districtry.com/**", (route) => {
           const u = new URL(route.request().url());
           if (u.searchParams.has("a")) {
             lookedUp.push(u.searchParams.get("a"));
@@ -1524,7 +1737,7 @@ try {
           route.fulfill({ status: 200, contentType: "application/json",
             body: JSON.stringify({ type: "FeatureCollection", features: answer ? answer(q) : [] }) });
         });
-        await p.route("**/link-lookup.districtry.deno.net/**", (route) => {
+        await p.route("**/lookup.districtry.com/**", (route) => {
           looked.push(new URL(route.request().url()).searchParams.get("u"));
           route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ url: WI_FULL }) });
         });
@@ -2561,12 +2774,64 @@ try {
     // The short form, held literally: `cg` is congress's permanent code, so a
     // code that moved would fail here as well as in generate_metro_files.
     check("the QR payload carries ref=qr and the same point and layers, in the short form",
-      /\?ref=qr#p=41\.8825,-87\.6285&l=cg(&z=[\d.]+)?$/.test(urls.qr) && /\?ref=share#p=41\.8825,-87\.6285&l=cg(&z=[\d.]+)?$/.test(urls.link),
+      /\/il\/\?ref=qr#p=41\.8825,-87\.6285&l=cg(&z=[\d.]+)?$/.test(urls.qr) && /\/il\/s\/cg\/\?ref=share#p=41\.8825,-87\.6285&l=cg(&z=[\d.]+)?$/.test(urls.link),
       `${urls.qr} / ${urls.link}`);
     check("the QR keeps a white ground in the dark theme, so it still scans",
       !!drawn && drawn.ground === "#ffffff", drawn && drawn.ground);
     const events = await page.evaluate(() => (window.__gcEvents || []).filter((v) => v && v.event && /^share-qr$/.test(v.path)).map((v) => v.path));
     check("drawing the QR is counted once", events.length === 1, JSON.stringify(events));
+    await context.close();
+  }
+
+  // 1i-ter. A SHARED LINK GOES THROUGH ITS LAYER'S LINK-PREVIEW PAGE (Adam,
+  //     2026-11-17, "Layer words"). A preview bot never sees the hash, so the
+  //     copied link names one layer in its path, s/<code>/, where
+  //     scripts/build_share_pages.py writes a page whose title names that layer
+  //     and which replaces itself with the app, query and hash intact. Held
+  //     here: the link names the most local layer on, or the pinned one; the
+  //     page it names exists, previews that layer, points og:url at itself and
+  //     carries no counter; and following it lands on the app with the same
+  //     point and layers, or with that layer on when it carries no hash.
+  {
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=41.88250,-87.62850&layers=congress,school-board`);
+    const local = await page.evaluate(() => window.ChiExplorer.shareUrls().link);
+    await page.close();
+    page = await booted(context, `${BASE}#point=41.88250,-87.62850&layers=congress,school-board&pin=congress`);
+    await page.waitForFunction(() => /[#&]c=cg(&|$)/.test(location.hash), null, { timeout: QUERY_TIMEOUT }).catch(() => {});
+    const pinned = await page.evaluate(() => window.ChiExplorer.shareUrls().link);
+    check("a shared link goes through the most local layer's preview page, or the pinned layer's",
+      /\/s\/sb\/\?ref=share#p=41\.8825,-87\.6285&l=/.test(local) && /\/s\/cg\/\?ref=share#p=41\.8825,-87\.6285&l=/.test(pinned),
+      `${local} / ${pinned}`);
+    const preview = await page.evaluate(async () => {
+      const r = await fetch("s/sb/");
+      const t = r.ok ? await r.text() : "";
+      const d = new DOMParser().parseFromString(t, "text/html");
+      const meta = (sel) => { const m = d.querySelector(sel); return m ? m.getAttribute("content") : null; };
+      return { status: r.status, title: meta('meta[property="og:title"]'), url: meta('meta[property="og:url"]'),
+        noindex: meta('meta[name="robots"]'), counter: /data-goatcounter=/.test(t) };
+    });
+    check("the preview page names its layer and state, points og:url at itself and carries no counter",
+      preview.status === 200 && preview.title === "Elected School Board District map of Illinois · districtry" &&
+        preview.url === "https://districtry.com/il/s/sb/" && preview.noindex === "noindex" && !preview.counter,
+      JSON.stringify(preview));
+    await page.close();
+    page = await booted(context, `${BASE}s/cg/?ref=share#p=41.8825,-87.6285&l=cg,sb`);
+    await page.waitForURL((u) => u.pathname === new URL(BASE).pathname, { timeout: BOOT_TIMEOUT });
+    const landed = await page.evaluate(() => ({
+      search: location.search,
+      on: Object.keys(window.ChiExplorer.state.layersOn).filter((k) => window.ChiExplorer.state.layersOn[k]).sort(),
+      point: window.ChiExplorer.state.selectedPoint,
+    }));
+    check("following the preview page lands on the app with the same point, layers and share tag",
+      landed.search === "?ref=share" && landed.on.join(",") === "congress,school-board" &&
+        !!landed.point && Math.abs(landed.point.lat - 41.8825) < 1e-6,
+      JSON.stringify(landed));
+    await page.close();
+    page = await booted(context, `${BASE}s/sb/`);
+    await page.waitForURL((u) => u.pathname === new URL(BASE).pathname, { timeout: BOOT_TIMEOUT });
+    const bare = await page.evaluate(() => Object.keys(window.ChiExplorer.state.layersOn).filter((k) => window.ChiExplorer.state.layersOn[k]));
+    check("a preview page opened with no hash turns its layer on", bare.join(",") === "school-board", JSON.stringify(bare));
     await context.close();
   }
 
@@ -2596,7 +2861,7 @@ try {
         // The first-visit tip (engine first-use) holds the invitation back
         // while it is open; 1n tests that. These checks are about the
         // invitation, so the tip has already been seen.
-        try { localStorage.setItem("districtry-first-use", "1"); } catch (e) { /* reported below */ }
+        try { localStorage.setItem("districtry-first-use", "2"); } catch (e) { /* reported below */ }
       });
     };
     const fireInstallEvent = (p) => p.evaluate(() => {
@@ -3003,6 +3268,66 @@ try {
         inApp.marked && !inApp.bar, JSON.stringify(inApp));
       await context.close();
     }
+    // A reader who was shown the bar and neither closed nor followed it is
+    // shown it once more on a later visit (Adam, 2026-12-16, "2 both"): a
+    // window that counts as a return visit. A reload of that window does not
+    // ask a third time.
+    {
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: PHONE, userAgent: ANDROID_UA });
+      await context.addInitScript(() => {
+        try {
+          if (!sessionStorage.getItem("__inviteSeeded")) {
+            sessionStorage.setItem("__inviteSeeded", "1");
+            localStorage.setItem("districtry-install-invite", "app-shown");
+            localStorage.setItem("districtry-seen", "1");
+          }
+        } catch (e) { /* reported below */ }
+      });
+      const page = await booted(context, VIEW, stubCounter);
+      const shown = await page.waitForSelector(".install-invite a.install-invite-go", { timeout: 10000 }).then(() => true, () => false);
+      const seen = await page.evaluate(() => localStorage.getItem("districtry-install-invite"));
+      const events = await installEvents(page);
+      check("an ignored app invitation is shown once more on a later visit, and recorded as the second time",
+        shown && seen === "app-shown-again" && events.join() === "install-invite/app-shown-again",
+        JSON.stringify({ shown, seen, events }));
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction((n) => !!window[n], EXPORTS_NAME, { timeout: BOOT_TIMEOUT });
+      await page.waitForTimeout(4500);
+      const third = await page.evaluate(() => !!document.querySelector(".install-invite"));
+      check("the app invitation is never shown a third time", !third, `shown=${third}`);
+      await context.close();
+    }
+    // INSIDE THE PLAY APP, A REVIEW IS ASKED FOR ONCE (Adam, 2026-12-16, "1
+    // bar and link"): each launch adds one to districtry-rate-ask, and the
+    // third launch shows a bar linking the Play listing. Seeded at 2, this
+    // launch is the third.
+    {
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: PHONE, userAgent: ANDROID_UA });
+      await context.addInitScript(() => {
+        try {
+          if (!sessionStorage.getItem("__rateSeeded")) {
+            sessionStorage.setItem("__rateSeeded", "1");
+            localStorage.setItem("districtry-rate-ask", "2");
+          }
+        } catch (e) { /* reported below */ }
+      });
+      const page = await booted(context, `${BASE}?ref=play#p=41.8825,-87.6285&l=cg`, stubCounter);
+      const shown = await page.waitForSelector(".install-invite a.install-invite-go", { timeout: 10000 }).then(() => true, () => false);
+      const bar = await page.evaluate(() => {
+        const el = document.querySelector(".install-invite");
+        const a = el && el.querySelector("a.install-invite-go");
+        return el ? { text: el.textContent, href: a && a.getAttribute("href") } : null;
+      });
+      const kept = await page.evaluate(() => localStorage.getItem("districtry-rate-ask"));
+      if (shown) await page.click(".install-invite-close");
+      const events = await installEvents(page);
+      check("the Play app's third launch asks once for a rating on Google Play, with no question first",
+        shown && !!bar && /Google Play/.test(bar.text) && !/\?/.test(bar.text) &&
+        bar.href === "https://play.google.com/store/apps/details?id=com.districtry.app" &&
+        kept === "asked" && events.join() === "install-invite/rate-shown,install-invite/rate-closed",
+        JSON.stringify({ shown, bar, kept, events }));
+      await context.close();
+    }
   }
 
   // 1m. INSIDE THE GOOGLE PLAY APP THE SUPPORT LINKS (AND, SINCE 2026-11-01,
@@ -3069,7 +3394,7 @@ try {
   // 1n. THE FIRST VISIT (engine first-use, 2026-10-28, after two closed-test
   //     reviews asked for a tutorial). A first visit shows a short tip once,
   //     recorded under districtry-first-use, so a reload shows nothing; "Got
-  //     it" closes it and is counted; "Show me around" runs a four-step tour
+  //     it" closes it and is counted; "Show me around" runs a five-step tour
   //     whose steps ring something on screen, Back and Done work, and both are
   //     counted. While the tip is open the install invitation waits. A point
   //     selected with no layer on shows a "check a box" hint, which goes once a
@@ -3101,7 +3426,7 @@ try {
         layersOn: (function (st) { return Object.keys(st.layersOn).filter((k) => st.layersOn[k]).length; })(window[n].state),
       }), EXPORTS_NAME);
       check("a first visit shows the tip once, with three steps and the How to use link, and switches no layer on",
-        shown && state.stored === "1" && state.steps === 3 && state.help === "/help.html" && state.layersOn === 0,
+        shown && state.stored === "2" && state.steps === 3 && state.help === "/help.html" && state.layersOn === 0,
         JSON.stringify(state));
       await page.click(".first-use-ok");
       const gone = await page.evaluate(() => !document.querySelector(".first-use"));
@@ -3124,7 +3449,7 @@ try {
       await page.waitForSelector(".first-use .first-use-tour", { timeout: 10000 });
       await page.click(".first-use-tour");
       const seen = [];
-      for (let i = 0; i < 4; i++) {
+      for (let i = 0; i < 5; i++) {
         seen.push(await page.evaluate(() => ({
           title: (document.querySelector(".tour-title") || {}).textContent,
           ring: (function () { const r = document.querySelector(".tour-ring"); return !!r && !r.hidden && r.getBoundingClientRect().width > 0; })(),
@@ -3139,12 +3464,37 @@ try {
       }
       const left = await page.evaluate(() => !document.querySelector(".tour-card") && !document.querySelector(".tour-ring"));
       const titles = seen.filter((s) => s.title).map((s) => s.title);
-      check("the tour runs four steps, each ringing something on screen, and Back goes back",
-        titles.length === 4 && new Set(titles).size === 4 && seen.filter((s) => s.title).every((s) => s.ring) &&
+      check("the tour runs five steps, each ringing something on screen, and Back goes back",
+        titles.length === 5 && new Set(titles).size === 5 && titles.indexOf("Map the districts you name") === 1 && seen.filter((s) => s.title).every((s) => s.ring) &&
           seen.some((s) => s.back === titles[0]) && left,
         JSON.stringify(seen));
       check("the tour is counted when started and when finished, naming the map it was on",
         JSON.stringify(await firstUse(page)) === '["first-use/tour/il","first-use/tour-done/il"]', JSON.stringify(await firstUse(page)));
+      await context.close();
+    }
+    {
+      // A browser that saw the tip before "Map these districts" (the key's
+      // old "1") is shown the new-feature card once; "Show me how" starts
+      // the tour, and the card is counted apart from the tip.
+      const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 800 } });
+      await context.addInitScript(() => { try { if (!sessionStorage.getItem("seeded")) { localStorage.setItem("districtry-first-use", "1"); sessionStorage.setItem("seeded", "1"); } } catch (e) { /* reported below */ } });
+      const page = await booted(context, BASE, stub);
+      const shown = await page.waitForSelector(".first-use-news .first-use-tour", { timeout: 10000 }).then(() => true, () => false);
+      const news = await page.evaluate(() => ({
+        title: (document.querySelector(".first-use-news .first-use-title") || {}).textContent,
+        stored: localStorage.getItem("districtry-first-use"),
+      }));
+      if (shown) await page.click(".first-use-news .first-use-tour");
+      const tour = await page.evaluate(() => (document.querySelector(".tour-count") || {}).textContent);
+      check("a browser that saw the old tip is shown the new-feature card once, and Show me how starts the tour",
+        shown && /^New: /.test(news.title || "") && news.stored === "2" && tour === "Step 1 of 5" &&
+          JSON.stringify(await firstUse(page)) === '["first-use/news-tour/il"]',
+        JSON.stringify({ shown, news, tour, counts: await firstUse(page) }));
+      await page.keyboard.press("Escape");
+      await page.reload({ waitUntil: "domcontentloaded" });
+      await page.waitForFunction((n) => !!window[n], EXPORTS_NAME, { timeout: BOOT_TIMEOUT });
+      await page.waitForTimeout(1500);
+      check("the new-feature card is not shown again", !(await page.$(".first-use")));
       await context.close();
     }
     {
@@ -3208,7 +3558,7 @@ try {
     }
     {
       const context = await browser.newContext({ serviceWorkers: "block", viewport: { width: 1280, height: 800 } });
-      await context.addInitScript(() => { try { localStorage.setItem("districtry-first-use", "1"); } catch (e) { /* reported below */ } });
+      await context.addInitScript(() => { try { localStorage.setItem("districtry-first-use", "2"); } catch (e) { /* reported below */ } });
       const page = await booted(context, `${BASE}#p=41.8825,-87.6285`, stub);
       const hinted = await page.waitForSelector("#no-layer-hint:not([hidden])", { timeout: 15000 }).then(() => true, () => false);
       await page.evaluate(() => {
@@ -3748,7 +4098,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -4202,6 +4556,209 @@ try {
       JSON.stringify({ controlled, cachedOk, repeatOk, refetched })
     );
     await context.close();
+  }
+
+  // 2m. ON THE LIVE SITE A BOUNDARY FILE IS READ FROM THE FILES HOST, AND THE
+  //     SITE'S OWN COPY IS NEVER ASKED FOR (2026-11-16). The page asks for
+  //     each file in GEOMETRY_URLS at files.districtry.com, where the publish
+  //     copies it, and the worker keeps one copy under the site's address
+  //     whichever address was asked. That only happens on the live hostname,
+  //     so every other check here, which runs on localhost, cannot see it.
+  //     This one serves the checkout AS https://districtry.com/ with a
+  //     stand-in for the files host, and the stand-in site REFUSES every
+  //     boundary file, which is the site once those files stop being
+  //     published there. It holds five things: a first visit reads its
+  //     boundary files from the files host; the visit after it is the worker
+  //     reading them there; the visit after that reads none from anywhere;
+  //     a page still asking the site's address, which is a tab opened before
+  //     the switch, is answered by the worker from the files host; and a copy
+  //     the worker kept before the switch answers a request for the files
+  //     host's address, which is a returning visitor's first load after it.
+  //
+  //     THE BROWSER IS A SECOND ONE WITH A PROXY NOTHING LISTENS ON. A
+  //     request Playwright routes never reaches the proxy, so the two
+  //     stand-ins answer; anything else fails at once. Without it this check
+  //     would count a visit on the real site's analytics (the hostname is
+  //     the real one), and a service worker's update check, which no route
+  //     sees, fetched the REAL site's sw.js and replaced the worker under
+  //     test with production's, measured that day. cdnjs is let past the
+  //     proxy because a runner loads Leaflet from it; where the libraries
+  //     are vendored they are routed and it is not reached either.
+  {
+    const SITE = "https://districtry.com", FILES = "https://files.districtry.com";
+    const ROOT = dirname(INSTANCE_DIR), TAG = APP_DIR.replace(/\/$/, "");
+    const listed = readFileSync(join(INSTANCE_DIR, "sw.js"), "utf8").match(/const GEOMETRY_URLS = \[\n([\s\S]*?)^\];/m);
+    const boundary = new Set(Array.from((listed ? listed[1] : "").matchAll(/"\.\/data\/app\/([^"]+)"/g), (m) => `/${TAG}/data/app/${m[1]}`));
+    const TYPES = {
+      ".html": "text/html; charset=utf-8", ".js": "application/javascript", ".json": "application/json",
+      ".css": "text/css", ".png": "image/png", ".svg": "image/svg+xml", ".woff2": "font/woff2",
+      ".webmanifest": "application/manifest+json", ".txt": "text/plain", ".ico": "image/x-icon",
+    };
+    const fromDisk = (pathname) => {
+      let file = join(ROOT, decodeURIComponent(pathname));
+      if (!file.startsWith(ROOT)) return null;
+      if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
+      if (!existsSync(file)) return null;
+      return { body: readFileSync(file), contentType: TYPES[extname(file)] || "application/octet-stream" };
+    };
+    const live = stubBasemap(await chromium.launch({ proxy: { server: "http://127.0.0.1:9", bypass: "cdnjs.cloudflare.com" } }));
+    try {
+      const context = await live.newContext();
+      if (VENDORED_LEAFLET) {
+        await context.route("**/cdnjs.cloudflare.com/**/leaflet.js", (r) =>
+          r.fulfill({ status: 200, contentType: "application/javascript", body: VENDORED_LEAFLET.js }));
+        await context.route("**/cdnjs.cloudflare.com/**/leaflet.css", (r) =>
+          r.fulfill({ status: 200, contentType: "text/css", body: VENDORED_LEAFLET.css }));
+      }
+      if (VENDORED_MAPLIBRE) {
+        await context.route("**/cdnjs.cloudflare.com/**/maplibre-gl.min.js", (r) =>
+          r.fulfill({ status: 200, contentType: "application/javascript", body: VENDORED_MAPLIBRE.js }));
+      }
+      // every boundary file that reaches the network, by who asked and where
+      let asked = [], last = Date.now();
+      const note = (route, host) => {
+        const path = new URL(route.request().url()).pathname;
+        if (!boundary.has(path)) return false;
+        asked.push({ who: route.request().serviceWorker() ? "worker" : "page", host, path });
+        last = Date.now();
+        return true;
+      };
+      await context.route(SITE + "/**", (route) => {
+        if (note(route, "site")) return route.fulfill({ status: 404, contentType: "text/plain", body: "not published here" });
+        const file = fromDisk(new URL(route.request().url()).pathname);
+        return file ? route.fulfill({ status: 200, ...file }) : route.fulfill({ status: 404, contentType: "text/plain", body: "no such file" });
+      });
+      await context.route(FILES + "/**", (route) => {
+        note(route, "files");
+        const file = fromDisk(new URL(route.request().url()).pathname);
+        const headers = { "access-control-allow-origin": SITE, vary: "Origin", "access-control-expose-headers": "Content-Range, ETag" };
+        return file
+          ? route.fulfill({ status: 200, headers, ...file })
+          : route.fulfill({ status: 404, headers, contentType: "text/plain", body: "no such file" });
+      });
+      const count = (who, host) => asked.filter((r) => r.who === who && r.host === host).length;
+      // a load has settled once no boundary file has been asked for in 1.5 s
+      const settle = async () => {
+        const until = Date.now() + QUERY_TIMEOUT;
+        last = Date.now();
+        while (Date.now() - last < 1500 && Date.now() < until) await new Promise((done) => setTimeout(done, 250));
+      };
+      const up = () => page.waitForFunction((n) => !!window[n], EXPORTS_NAME, { timeout: BOOT_TIMEOUT }).then(() => true, () => false);
+
+      // a selected point, so the page reads the outlines its layers' coverage
+      // tests need: with none it reads two boundary files, with one about 160
+      const page = await booted(context, `${SITE}/${TAG}/#point=${POINT}`);
+      const controlled = await page
+        .waitForFunction(() => !!(navigator.serviceWorker && navigator.serviceWorker.controller), null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      await settle();
+      // Who asks on a first visit is a race the worker is free to win: it
+      // takes control of the page while the page is still loading, so these
+      // are counted together, and the worker's own are counted over both loads.
+      const first = { files: count("page", "files") + count("worker", "files"), site: count("page", "site") + count("worker", "site") };
+      const read = new Set(asked.map((r) => r.path));
+      let byWorker = count("worker", "files");
+
+      asked = [];
+      await page.reload({ waitUntil: "domcontentloaded" });
+      const secondUp = await up();
+      await settle();
+      byWorker += count("worker", "files");
+      const second = { worker_files: byWorker, page_files: count("page", "files"), site: count("page", "site") + count("worker", "site") };
+      asked.forEach((r) => read.add(r.path));
+
+      asked = [];
+      await page.reload({ waitUntil: "domcontentloaded" });
+      const thirdUp = await up();
+      await settle();
+      const third = asked.length;
+      // what the worker kept: every boundary file read so far, each under
+      // the SITE's address and readable there, and none under the files host's
+      const kept = await page.evaluate(async (a) => {
+        const out = { missing: 0, unreadable: 0, filesKeys: 0, siteKeys: 0 };
+        for (const path of a.paths) {
+          const hit = await caches.match(a.site + path);
+          if (!hit) out.missing++;
+          else if (!hit.ok || !(await hit.json())) out.unreadable++;
+        }
+        for (const name of await caches.keys()) {
+          for (const req of await (await caches.open(name)).keys()) {
+            if (a.paths.indexOf(new URL(req.url).pathname) === -1) continue;
+            if (req.url.indexOf(a.files) === 0) out.filesKeys++; else if (req.url.indexOf(a.site) === 0) out.siteKeys++;
+          }
+        }
+        return out;
+      }, { site: SITE, files: FILES, paths: Array.from(read) });
+
+      check(
+        "on the live site a first visit reads its boundary files from the files host and none from the site",
+        first.files > 0 && first.site === 0,
+        JSON.stringify(first)
+      );
+      check(
+        "on the live site the worker reads boundary files from the files host and keeps them under the site's address",
+        controlled && secondUp && second.worker_files > 0 && second.page_files === 0 && second.site === 0 &&
+          read.size > 0 && kept.missing === 0 && kept.unreadable === 0 && kept.siteKeys === read.size && kept.filesKeys === 0,
+        JSON.stringify({ controlled, secondUp, ...second, files_read: read.size, kept })
+      );
+      check(
+        "on the live site a repeat visit reads no boundary file it already holds, from either host",
+        thirdUp && third === 0,
+        JSON.stringify({ thirdUp, refetched: third, first: asked.slice(0, 3) })
+      );
+
+      // A tab opened before the switch asks the SITE's address. The worker
+      // answers it from the files host on a miss and from its copy after.
+      const fresh = Array.from(boundary).find((p) => !read.has(p));
+      asked = [];
+      const old = fresh ? await page.evaluate(async (path) => {
+        const once = async () => { const r = await fetch(path); return { status: r.status, ok: r.ok && !!(await r.json()) }; };
+        try {
+          const a = await once();
+          // the worker stores its copy after it answers, so wait for the copy
+          for (let i = 0; i < 40 && !(await caches.match(path)); i++) await new Promise((done) => setTimeout(done, 100));
+          return { a, b: await once() };
+        } catch (e) { return { error: String(e) }; }
+      }, fresh) : { error: "every boundary file was read at boot" };
+      check(
+        "a page still asking the site for a boundary file is answered by the worker from the files host, once",
+        !!old.a && old.a.ok && old.b.ok && asked.length === 1 && asked[0].who === "worker" && asked[0].host === "files" && asked[0].path === fresh,
+        JSON.stringify({ file: fresh, old, asked })
+      );
+
+      // A copy kept BEFORE the switch was fetched from the site, so it is a
+      // same-origin response under the site's address. The page now asks the
+      // files host for that file, across origins, and the worker must answer
+      // with the copy it holds and fetch nothing: this is every returning
+      // visitor's first load after the switch, and their offline copy. The
+      // stand-in site refuses boundary files, so the old copy is made from a
+      // same-origin read of another file and filed under a boundary file's
+      // address in the cache the worker's own copies are in.
+      const held = Array.from(boundary).find((p) => !read.has(p) && p !== fresh);
+      asked = [];
+      const before = held ? await page.evaluate(async (a) => {
+        try {
+          let cacheName = null;
+          for (const name of await caches.keys()) {
+            if (await (await caches.open(name)).match(a.site + a.known)) { cacheName = name; break; }
+          }
+          if (!cacheName) return { error: "no cache holds a boundary file the worker read" };
+          const own = await fetch(a.site + a.other, { cache: "no-store" });
+          const text = await own.clone().text();
+          await (await caches.open(cacheName)).put(a.site + a.held, own);
+          const got = await fetch(a.files + a.held);
+          return { stored: own.type, status: got.status, same: (await got.text()) === text && text.length > 0 };
+        } catch (e) { return { error: String(e) }; }
+      }, { site: SITE, files: FILES, held, known: Array.from(read)[0], other: `/${TAG}/data/app/coverage-gaps.json` }) : { error: "no boundary file left to stand in" };
+      check(
+        "a copy kept before the switch answers the page's request for the files host's address, with nothing fetched",
+        before.stored === "basic" && before.status === 200 && before.same === true && asked.length === 0,
+        JSON.stringify({ file: held, before, asked })
+      );
+      await context.close();
+    } finally {
+      await live.close();
+    }
   }
 
   // ==== TEMPLATE:BEGIN smoke-failure-isolation ====
@@ -5205,7 +5762,10 @@ try {
       const m = /\n  var ELECTION_CALENDAR = (\[[\s\S]*?\n  \]);\n  \/\* ==== GENERATED:END election-calendar/.exec(src);
       return m ? JSON.parse(m[1]) : null;
     })();
-    const own = (shipped || []).filter((e) => e.area === "chicago").sort((a, b) => (a.date < b.date ? -1 : 1))[0];
+    const chicagoElections = (shipped || []).filter((e) => e.area === "chicago").sort((a, b) => (a.date < b.date ? -1 : 1));
+    const own = chicagoElections[0];
+    // the election after it (the runoff, 2026-11-17) and the calendar's last
+    const nextOne = chicagoElections[1] || null, lastOne = chicagoElections[chicagoElections.length - 1];
     if (!own) {
       check("the app's own calendar holds no Chicago election, so its own block is not checked (the fixture checks above still ran)",
         shipped !== null, shipped === null ? "no ELECTION_CALENDAR region in index.html" : "");
@@ -5229,18 +5789,25 @@ try {
         await context.close();
         return out;
       };
-      const dayAfter = new Date(Date.parse(own.date + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
+      const dayAfter = (d) => new Date(Date.parse(d + "T12:00:00Z") + 86400000).toISOString().slice(0, 10);
       const onTheDay = await on(own.date, POINT);
-      const after = await on(dayAfter, POINT);
+      const after = await on(dayAfter(own.date), POINT);
+      const afterLast = lastOne === own ? after : await on(dayAfter(lastOne.date), POINT);
       const downstate = await on(own.date, "39.80140,-89.64360"); // Springfield
       check("on election day a Chicago point is told about the calendar's own election, in the calendar's words",
         onTheDay.shown && onTheDay.inElections &&
         onTheDay.text.indexOf(own.title + ", " + own.when) !== -1 && onTheDay.text.indexOf(own.text) !== -1 &&
         (onTheDay.links || []).map((l) => l[1]).join("|") === own.links.map((l) => l.label).join("|"),
         JSON.stringify(onTheDay));
-      check("the day after it, and at a point outside Chicago, no election is named",
-        after.shown === false && after.selected && downstate.shown === false && downstate.selected,
-        JSON.stringify({ after, downstate }));
+      if (nextOne) {
+        check("the day after it a Chicago point is told about the calendar's next election instead, in its words",
+          after.shown && after.selected && after.text.indexOf(nextOne.title + ", " + nextOne.when) !== -1 &&
+          after.text.indexOf(own.title + ", " + own.when) === -1 && after.text.indexOf(nextOne.text) !== -1,
+          JSON.stringify(after));
+      }
+      check("the day after the calendar's last election, and at a point outside Chicago, no election is named",
+        afterLast.shown === false && afterLast.selected && downstate.shown === false && downstate.selected,
+        JSON.stringify({ afterLast, downstate }));
     }
   }
 
@@ -5667,7 +6234,8 @@ try {
   // its date, a bare race id still meaning November's, a county precinct
   // (which no city file lists) showing November with no menu, a precinct the
   // count has not reached saying so with no table of zeros, and the SHIPPED
-  // city file, on a page that reads it rather than the empty stand-in.
+  // city and runoff files, on a page that reads them rather than the empty
+  // stand-ins. Check 1y7, inside this block, adds the runoff as a third election.
   {
     const idx = JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/election-results.json"), "utf8"));
     const key = "47010";
@@ -5910,9 +6478,108 @@ try {
           uncounted.notes.includes(mayorNote),
           `none=${JSON.stringify(uncounted.none)} table=${uncounted.table} notes=${JSON.stringify(uncounted.notes)}`);
 
-    // the SHIPPED city file, on a page that reads it: empty before a count,
-    // so the card is November's alone; once it holds results for this
-    // precinct the card must offer both elections and show the later.
+    // ---- 1y7. The city election's RUNOFF as a third election (2026-11-17,
+    // Adam: "Build runoff"). A runoff file lists only the precincts whose
+    // ballot had a runoff race, so a precinct it lists offers three elections
+    // with the runoff shown, and a precinct it does not list still shows the
+    // city election. Its one race takes the id of the city election's Mayor
+    // (and so of November's first race here), because the Board numbers each
+    // election's races from the same small numbers: a dated link must find
+    // the runoff's race, the city election's or November's by its date alone.
+    {
+      const runoffDate = "2099-04-06", runoffTitle = "2099 Municipal Runoff Election";
+      const runoffNote = "The two candidates with the most votes in February meet in this runoff (a sentence from the test's own file).";
+      const runoffMail = "Runoff mail ballots are still being counted (a sentence from the test's own file).";
+      const runoffFile = (keys) => {
+        const read = "2099-04-07T03:00:00Z";
+        const head = {
+          election: "Municipal Runoff Election", electionDate: runoffDate,
+          source: "https://chicagoelections.gov/elections/results", read, certified: false, certifiedDate: null
+        };
+        const precincts = {};
+        keys.forEach((k) => { precincts[k] = { turnout: [1000, 400], contests: [[mayorId, 400, 210, 190]] }; });
+        return {
+          index: Object.assign({}, head, {
+            sources: [{ id: "chicago", publisher: "Chicago Board of Election Commissioners", areaName: "Chicago",
+              source: head.source, read, certified: false, certifiedDate: null, uncountedNote: runoffMail }],
+            note: "A browser-test file in scripts/election_results_common.py's layout.",
+            groups: [{ id: "city-council", label: "City Council", layer: "ward", note: runoffNote }],
+            turnout: { columns: ["registered", "ballots"], total: [1000 * keys.length, 400 * keys.length] },
+            precincts: keys, parts: keys.map(() => "ward-47"),
+            contests: [
+              { id: mayorId, name: "Alderperson 47th Ward", group: "city-council", beyond: false, multiple: false,
+                choices: ["Cy Specimen", "Di Placeholder"],
+                total: [400 * keys.length, 210 * keys.length, 190 * keys.length],
+                leaders: keys.map(() => "0").join(""), margins: keys.map(() => "1").join("") }
+            ]
+          }),
+          part: Object.assign({}, head, { part: "ward-47", note: "", precincts })
+        };
+      };
+      const withBoth = (keys) => async (pg) => {
+        await withCity("111")(pg);
+        const file = runoffFile(keys);
+        await pg.route(RUNOFF_RESULTS_INDEX, (r) =>
+          r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(file.index) }));
+        await pg.route(RUNOFF_RESULTS_PART, (r) =>
+          r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(file.part) }));
+      };
+      const openWith = async (hash, keys, election, race) => {
+        const pg = await booted(context, `${BASE}${hash}`, withBoth(keys));
+        await shows(pg, election, race);
+        const got = await read(pg);
+        return { pg, got };
+      };
+      const r1 = await openWith("#point=41.96660,-87.67850&layers=election-results", ["47010"], runoffTitle, mayorId);
+      const three = r1.got;
+      check("a precinct the runoff lists offers three elections, newest first, with the runoff shown",
+            three.title === "" && JSON.stringify(three.elections) === JSON.stringify([runoffTitle, cityTitle, novTitle]) &&
+            three.election === runoffTitle && three.legendTitle === runoffTitle && three.pill === "Ward 47, Precinct 10",
+            brief(three));
+      check("the runoff's card lists only its own race, with its own sentence, mail-ballot note and dated link",
+            JSON.stringify(three.races) === JSON.stringify([mayorId]) && three.race === mayorId &&
+            three.legendRace === "Alderperson 47th Ward" && three.notes.includes(runoffNote) &&
+            !three.notes.includes(mayorNote) && !three.notes.includes(wardNote) &&
+            three.notice.indexOf(runoffMail) !== -1 && three.notice.indexOf(mailNote) === -1 && three.table &&
+            three.hash.indexOf("r=" + mayorId + "~" + runoffDate) !== -1,
+            `${brief(three)} notes=${JSON.stringify(three.notes)}`);
+      const febValue = await r1.pg.$$eval("#card-election-results select.election-which option",
+        (os, want) => (os.find((o) => o.textContent === want) || {}).value, cityTitle);
+      await r1.pg.selectOption("#card-election-results select.election-which", String(febValue));
+      await shows(r1.pg, cityTitle, mayorId);
+      const feb = await read(r1.pg);
+      await r1.pg.close();
+      check("picking February in the Election menu shows February's own races, its Mayor under the same id, dated February",
+            feb.election === cityTitle && JSON.stringify(feb.races) === JSON.stringify([mayorId, wardId]) &&
+            feb.legendRace === "Mayor" && feb.notes.includes(mayorNote) && !feb.notes.includes(runoffNote) &&
+            feb.hash.indexOf("r=" + mayorId + "~" + cityDate) !== -1 && feb.focus === "election-which",
+            brief(feb));
+      const byDate = async (date, election) => {
+        const o = await openWith(`#p=41.9666,-87.6785&l=er&r=${mayorId}~${date}`, ["47010"], election, mayorId);
+        await o.pg.close();
+        return o.got;
+      };
+      const linkRunoff = await byDate(runoffDate, runoffTitle);
+      const linkFeb = await byDate(cityDate, cityTitle);
+      const linkBare = await openWith(`#p=41.9666,-87.6785&l=er&r=${mayorId}`, ["47010"], novTitle, mayorId);
+      await linkBare.pg.close();
+      check("one race id opens the runoff's race, February's Mayor or November's race according to the date the link carries",
+            linkRunoff.election === runoffTitle && linkRunoff.legendRace === "Alderperson 47th Ward" &&
+            linkFeb.election === cityTitle && linkFeb.legendRace === "Mayor" &&
+            linkBare.got.election === novTitle && linkBare.got.legendRace === novFirst.name,
+            `runoff=${brief(linkRunoff)} february=${brief(linkFeb)} bare=${brief(linkBare.got)}`);
+      const r2 = await openWith("#point=41.96660,-87.67850&layers=election-results", ["47009", "47011"], cityTitle, mayorId);
+      await r2.pg.close();
+      check("a precinct the runoff does not list (no runoff race on its ballot) shows the city election, with no runoff in the menu",
+            JSON.stringify(r2.got.elections) === JSON.stringify([cityTitle, novTitle]) && r2.got.election === cityTitle &&
+            r2.got.legendTitle === cityTitle && r2.got.table,
+            brief(r2.got));
+    }
+
+    // the SHIPPED city and runoff files, on a page that reads them: empty
+    // before a count, so the card is November's alone; once one holds results
+    // for this precinct the card must offer it beside November's and show the
+    // latest election that lists the precinct.
     // ON AN ELECTION NIGHT THIS PRECINCT MAY HOLD NO VOTE YET, and the card
     // then prints its one sentence and no table. The first draft wanted a
     // table whenever the file held races, so it failed on a rehearsed night
@@ -5920,23 +6587,29 @@ try {
     // the first update of the night off the site. The file's own `reported`
     // says which precincts hold a vote ("1"); with no `reported`, all do.
     {
-      const shipped = JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/chicago-election-results.json"), "utf8"));
-      const lists = (shipped.contests || []).length > 0 && (shipped.precincts || []).includes(key);
-      const later = lists && String(shipped.electionDate) > String(idx.electionDate) ? titleOf(shipped) : novTitle;
-      const counted = !shipped.reported || shipped.reported.charAt((shipped.precincts || []).indexOf(key)) === "1";
+      const shippedOf = (name) => JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app", name), "utf8"));
+      const listing = [shippedOf("chicago-election-results.json"), shippedOf("chicago-runoff-results.json")]
+        .filter((f) => (f.contests || []).length > 0 && (f.precincts || []).includes(key) &&
+                       String(f.electionDate) > String(idx.electionDate))
+        .sort((a, b) => (String(a.electionDate) < String(b.electionDate) ? 1 : -1));
+      const latest = listing[0] || null;
+      const later = latest ? titleOf(latest) : novTitle;
+      const counted = !latest || !latest.reported || latest.reported.charAt(latest.precincts.indexOf(key)) === "1";
       const sentence = "No votes from this precinct have been counted. The numbers below are the rest of Chicago's.";
       const pg = await booted(context, `${BASE}#point=41.96660,-87.67850&layers=election-results`, async (p) => {
         await p.route(CITY_RESULTS_INDEX, (r) => r.continue());
+        await p.route(RUNOFF_RESULTS_INDEX, (r) => r.continue());
       });
       await shows(pg, later, null);
       const got = await read(pg);
       await pg.close();
-      check(lists ? "the shipped city election file's results are offered beside November's, the later election shown" +
-                      (counted ? "" : ", this precinct not counted yet")
-                  : "the shipped city election file holds no results yet, and the card is November's alone",
-            lists ? got.elections.length === 2 && got.elections.includes(titleOf(shipped)) && got.elections.includes(novTitle) &&
-                      got.election === later && (counted ? got.table && !got.none : !got.table && got.none === sentence)
-                  : got.elections.length === 0 && got.title === novTitle && got.table,
+      check(latest ? "the shipped city election and runoff files' results are offered beside November's, the latest election shown" +
+                       (counted ? "" : ", this precinct not counted yet")
+                   : "the shipped city election and runoff files hold no results for this precinct yet, and the card is November's alone",
+            latest ? got.elections.length === listing.length + 1 && listing.every((f) => got.elections.includes(titleOf(f))) &&
+                       got.elections.includes(novTitle) && got.election === later &&
+                       (counted ? got.table && !got.none : !got.table && got.none === sentence)
+                   : got.elections.length === 0 && got.title === novTitle && got.table,
             brief(got));
     }
     await context.close();

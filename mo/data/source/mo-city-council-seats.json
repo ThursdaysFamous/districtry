@@ -1,0 +1,2254 @@
+{
+ "_about": "The mayor and council of each of Missouri's twenty-seven cities of 25,000 people or more (Census 2020), written down by hand from each city's own pages and proved against them on every build by mo/scripts/build_mo_city_councils.py. Each seat names the page it was read from; by is 'ward' where a ward's or district's own voters elect the seat and 'city' where the whole city does. A member's own e-mail address and number ship where the city's page prints them beside that member alone.",
+ "cities": {
+  "2938000": {
+   "name": "Kansas City",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The city's page says the mayor and six council members are elected at large, and the other six are elected from within the districts they serve; each of the six districts has one member of each kind.",
+   "note": "As listed on the City of Kansas City's own website, read once by hand because the site refuses this app's automated reader.",
+   "sources": {
+    "members": "https://www.kcmo.gov/city-hall/city-officials/city-council-members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Quinton Lucas",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 1",
+     "by": "city",
+     "ward": "1",
+     "name": "Kevin O'Neill",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 2",
+     "by": "city",
+     "ward": "2",
+     "name": "Lindsay French",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 3",
+     "by": "city",
+     "ward": "3",
+     "name": "Melissa Patterson Hazley",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 4",
+     "by": "city",
+     "ward": "4",
+     "name": "Crispin Rea",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 5",
+     "by": "city",
+     "ward": "5",
+     "name": "Darrell Curls",
+     "from": "members"
+    },
+    {
+     "seat": "At large, District 6",
+     "by": "city",
+     "ward": "6",
+     "name": "Kevin McManus",
+     "from": "members"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Nathan Willett",
+     "from": "members"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Wes Rogers",
+     "from": "members"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Melissa Robinson",
+     "from": "members"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Eric Bunch",
+     "from": "members"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Ryana Parks-Shaw",
+     "from": "members"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Johnathan Duncan",
+     "from": "members"
+    }
+   ]
+  },
+  "2965000": {
+   "name": "St. Louis",
+   "body": "Board of Aldermen",
+   "member": "Alderperson",
+   "how": "The board's page says city residents elect one alderperson from each of the city's fourteen wards, and a President of the Board, who is elected citywide. The mayor is elected separately.",
+   "note": "As listed on the City of St. Louis's own website, from the Board of Aldermen's representation and president pages.",
+   "sources": {
+    "wards": "https://www.stlouis-mo.gov/government/departments/aldermen/representation/index.cfm",
+    "president": "https://www.stlouis-mo.gov/government/departments/aldermen/president/president.cfm"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Cara Spencer",
+     "from": "wards"
+    },
+    {
+     "seat": "President of the Board",
+     "by": "city",
+     "name": "Megan E Green",
+     "phone": "(314) 622-4114",
+     "from": "president"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Anne Schweitzer",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Thomas Oldenburg",
+     "phone": "(314) 896-0204",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Shane Cohn",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Bret Narayan",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Matt Devoti",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Daniela Velazquez",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Alisha Sonnier",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Jami Cox Antwi",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Michael Browning",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 10",
+     "by": "ward",
+     "ward": "10",
+     "name": "Shameem Clark Hubbard",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 11",
+     "by": "ward",
+     "ward": "11",
+     "name": "Laura Keys",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 12",
+     "by": "ward",
+     "ward": "12",
+     "name": "Sharon Tyus",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 13",
+     "by": "ward",
+     "ward": "13",
+     "name": "Pamela Boyd",
+     "from": "wards"
+    },
+    {
+     "seat": "Ward 14",
+     "by": "ward",
+     "ward": "14",
+     "name": "Rasheen Aldridge",
+     "from": "wards"
+    }
+   ],
+   "officeLines": [
+    "(314) 622-3287"
+   ]
+  },
+  "2970000": {
+   "name": "Springfield",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "Zone",
+   "how": "The city's 2027 candidate packet says the mayor and the four general seats are elected citywide, and each zone's candidates are put forward by that zone's own voters; one member is elected from each of four zones.",
+   "sources": {
+    "council": "https://www.springfieldmo.gov/145/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jeff Schrag",
+     "from": "council"
+    },
+    {
+     "seat": "General Seat A",
+     "by": "city",
+     "name": "Heather Hardinger",
+     "from": "council"
+    },
+    {
+     "seat": "General Seat B",
+     "by": "city",
+     "name": "Craig Hosmer",
+     "from": "council"
+    },
+    {
+     "seat": "General Seat C",
+     "by": "city",
+     "name": "Callie Carroll",
+     "from": "council"
+    },
+    {
+     "seat": "General Seat D",
+     "by": "city",
+     "name": "Derek Lee",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Monica Horton",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Abe McGull",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Brandon Jenson",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Bruce Adib-Yazdi",
+     "from": "council"
+    }
+   ]
+  },
+  "2915670": {
+   "name": "Columbia",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's page says one member, elected citywide, serves as mayor, and each of the other six represents one of the city's six wards.",
+   "sources": {
+    "council": "https://www.como.gov/city-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Barbara Buffaloe",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Valerie Carroll",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Vera Elwood",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jacque Sample",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Sharon Geuea Jones",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Christina Hartman",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Betsy Peters",
+     "from": "council"
+    }
+   ]
+  },
+  "2935000": {
+   "name": "Independence",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The council's page says it is made up of a mayor, two at-large councilmembers and four district councilmembers. It names no member for District 1, and the city's own map of its council districts gives District 1's member as vacant.",
+   "note": "As listed on the City of Independence's own website, from the council's page and each member's page; District 1 from the city's own map of its council districts.",
+   "page": "https://www.independencemo.gov/government/city-departments/city-councilcity-clerk/about-city-council",
+   "sources": {
+    "mayor": "https://www.independencemo.gov/government/mayor-kevin-king",
+    "atkinson": "https://www.independencemo.gov/government/councilmember-cody-atkinson",
+    "dorman": "https://www.independencemo.gov/government/councilmember-jackie-dorman",
+    "stewart": "https://www.independencemo.gov/government/councilmember-brice-stewart",
+    "wiley": "https://www.independencemo.gov/government/councilmember-heather-wiley",
+    "vaught": "https://www.independencemo.gov/government/councilmember-jennie-vaught",
+    "map": "https://gisportal.indepmo.org/giscoi/rest/services/Cadastral/City_Council_Districts/FeatureServer/0/query?where=1%3D1&outFields=DISTRICTID%2CNAME%2CREPNAME&returnGeometry=false&f=json"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Kevin King",
+     "email": "kking@indepmo.org",
+     "phone": "(816) 325-7027",
+     "from": "mayor"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Cody Atkinson",
+     "email": "catkinson@indepmo.org",
+     "from": "atkinson"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Jackie Dorman",
+     "email": "jdorman@indepmo.org",
+     "from": "dorman"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "vacant": true,
+     "as": "Vacant",
+     "from": "map"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Brice Stewart",
+     "email": "bstewart@indepmo.org",
+     "phone": "(816) 325-7220",
+     "from": "stewart"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Heather Wiley",
+     "email": "hwiley@indepmo.org",
+     "phone": "816-325-2163",
+     "from": "wiley"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Jennie Vaught",
+     "email": "jvaught@indepmo.org",
+     "phone": "816-325-2165",
+     "from": "vaught"
+    }
+   ]
+  },
+  "2941348": {
+   "name": "Lee's Summit",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The council's page says each of the city's four districts is represented by two councilmembers.",
+   "sources": {
+    "council": "https://cityofls.net/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "J. Beto Lopez",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Mia Prier",
+     "email": "mia.prier@cityofls.net",
+     "phone": "816.914.3392",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Hillary Shields",
+     "email": "hillary.shields@cityofls.net",
+     "phone": "816.875.0142",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Shari Frazier",
+     "email": "shari.frazier@cityofls.net",
+     "phone": "816.516.5661",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Trish Carlyle",
+     "email": "trish.carlyle@cityofls.net",
+     "phone": "816.969.7372",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Melanie Adkins",
+     "email": "melanie.adkins@cityofls.net",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Dana Arth",
+     "email": "dana.arth@cityofls.net",
+     "phone": "816.520.6726",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Nyauna Cravens",
+     "email": "nyauna.cravens@cityofls.net",
+     "phone": "816.308.2061",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Donnie Funk",
+     "email": "donnie.funk@cityofls.net",
+     "phone": "816.935.0977",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "816.969.1010"
+   ]
+  },
+  "2954074": {
+   "name": "O'Fallon",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's elected officials pages name two councilmembers for each of the city's five wards.",
+   "note": "As listed on the City of O'Fallon's own website, from the mayor's page and each ward's page.",
+   "page": "https://www.ofallonmo.gov/government/elected_officials/index.php",
+   "sources": {
+    "mayor": "https://www.ofallonmo.gov/government/elected_officials/mayor_bill_hennessy.php",
+    "w1": "https://www.ofallonmo.gov/government/elected_officials/ward_1_councilmembers.php",
+    "w2": "https://www.ofallonmo.gov/government/elected_officials/ward_2_councilmembers.php",
+    "w3": "https://www.ofallonmo.gov/government/elected_officials/ward_3_councilmembers.php",
+    "w4": "https://www.ofallonmo.gov/government/elected_officials/ward_4_councilmembers.php",
+    "w5": "https://www.ofallonmo.gov/government/elected_officials/ward_5_councilmembers.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bill Hennessy",
+     "email": "bhennessy@ofallonmo.gov",
+     "phone": "office 636-379-5500",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Oliver Wexler",
+     "email": "owexler@ofallonmo.gov",
+     "phone": "office 636-379-5582",
+     "from": "w1"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Scott Wilcox",
+     "email": "swilcox@ofallonmo.gov",
+     "phone": "office 636-379-5581",
+     "from": "w1"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Brian Boyer",
+     "email": "bboyer@ofallonmo.gov",
+     "phone": "office 636-379-5583",
+     "from": "w2"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Scott Yates",
+     "email": "syates@ofallonmo.gov",
+     "phone": "office 636-379-5591",
+     "from": "w2"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Steve Koskela",
+     "email": "skoskela@ofallonmo.gov",
+     "phone": "office 636-379-5586",
+     "from": "w3"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Doug Link",
+     "email": "dlink@ofallonmo.gov",
+     "phone": "office 636-379-5585",
+     "from": "w3"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Amanda Taylor",
+     "email": "ataylor@ofallonmo.gov",
+     "phone": "office 636-379-5580",
+     "phonesExtra": [
+      "cell 636-233-4031"
+     ],
+     "from": "w4"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Cori Spencer",
+     "email": "cspencer@ofallonmo.gov",
+     "phone": "office 636-379-5587",
+     "from": "w4"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Debbie Cook",
+     "email": "dcook@ofallonmo.gov",
+     "phone": "office 636-379-5588",
+     "from": "w5"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "John Palmer",
+     "email": "jpalmer@ofallonmo.gov",
+     "phone": "office 636-379-5584",
+     "from": "w5"
+    }
+   ]
+  },
+  "2964550": {
+   "name": "St. Joseph",
+   "body": "City Council",
+   "member": "Council member",
+   "wardWord": "District",
+   "how": "The council's page names one member for each of the city's four districts and four members at large, with the mayor.",
+   "sources": {
+    "council": "https://www.stjosephmo.gov/171/City-Council-Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Larry Miller",
+     "phone": "(816) 341-4504",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Madison Davis",
+     "phone": "(816) 244-9250",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Jason Eslinger",
+     "phone": "(816) 390-2860",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Andrew Trout",
+     "phone": "(816) 261-2934",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Russell Moore",
+     "phone": "(816) 341-4506",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Collin Clibon",
+     "phone": "(816) 341-4502",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Marty Novak",
+     "phone": "(816) 244-3906",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Randy Schultz",
+     "phone": "(816) 244-3913",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Gary Wilkinson",
+     "phone": "(816) 244-4628",
+     "from": "council"
+    }
+   ]
+  },
+  "2964082": {
+   "name": "St. Charles",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's page names one member for each of the city's ten wards.",
+   "note": "As listed on the City of St. Charles's own website, from its City Council page and the mayor's page.",
+   "sources": {
+    "council": "https://www.stcharlescitymo.gov/256/City-Council",
+    "mayor": "https://www.stcharlescitymo.gov/255/Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dan Borgmeyer",
+     "phone": "(636) 949-3269",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Chris Kyle",
+     "phone": "636-250-1705",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Mark A. Hollander",
+     "phone": "314-792-0887",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Vince Ratchford",
+     "phone": "636-284-0641",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Tom Bruening",
+     "phone": "636-250-1706",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Denise Mitchell",
+     "phone": "636-634-1643",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Justin Foust",
+     "phone": "636-354-8528",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Brian Gould",
+     "phone": "636-829-5527",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Michael Galba",
+     "phone": "636-206-6294",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Bart Haberstroh",
+     "phone": "636-288-0121",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 10",
+     "by": "ward",
+     "ward": "10",
+     "name": "Steve Hollander",
+     "phone": "636-367-0702",
+     "from": "council"
+    }
+   ]
+  },
+  "2906652": {
+   "name": "Blue Springs",
+   "body": "City Council",
+   "member": "Councilmember",
+   "wardWord": "District",
+   "how": "The city's page says the council has six members, two from each of the city's three districts, and the mayor is elected at large.",
+   "sources": {
+    "council": "https://www.bluespringsmo.gov/government/mayor_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Chris Lievsay",
+     "email": "clievsay@bluespringsmo.gov",
+     "phone": "816-295-7751",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Jerry Kaylor",
+     "email": "jkaylor@bluespringsmo.gov",
+     "phone": "816-560-5557",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Galen Ericson",
+     "email": "gericson@bluespringsmo.gov",
+     "phone": "816-210-8293",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Brian Markworth",
+     "email": "bmarkworth@bluespringsmo.gov",
+     "phone": "816-764-2997",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Katie Tholen",
+     "email": "ktholen@bluespringsmo.gov",
+     "phone": "816-442-9898",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Nick Brummel",
+     "email": "nbrummel@bluespringsmo.gov",
+     "phone": "816-260-1357",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jeremy Rowan",
+     "email": "jrowan@bluespringsmo.gov",
+     "phone": "816-878-5150",
+     "from": "council"
+    }
+   ]
+  },
+  "2965126": {
+   "name": "St. Peters",
+   "body": "Board of Aldermen",
+   "member": "Alderman",
+   "how": "The city's page says the board is made up of two aldermen from each of the city's four wards.",
+   "sources": {
+    "board": "https://www.stpetersmo.net/290/Mayor-Board-of-Aldermen"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Len Pagano",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "John 'Rocky' Reitmeyer",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Joyce Townsend",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Judy Bateman",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Randy Green",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Melissa Reimer",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Dave Kuppler",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Patrick Barclay",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Nick Trupiano",
+     "from": "board"
+    }
+   ]
+  },
+  "2924778": {
+   "name": "Florissant",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's page says the city has nine wards, each represented by an elected council member.",
+   "note": "As listed on the City of Florissant's own website, from its City Council page and the mayor's page.",
+   "sources": {
+    "council": "https://www.florissantmo.com/166/City-Council",
+    "mayor": "https://www.florissantmo.com/167/Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Timothy Lowery",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Andrew Harris",
+     "phone": "314-246-9150",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Paul Manganelli",
+     "phone": "314-606-6578",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Joseph Eagan",
+     "phone": "314-393-0458",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Jeff Caputa",
+     "phone": "314-239-1568",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Keith Schildroth",
+     "phone": "314-839-2927",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Tom O'Donnell",
+     "phone": "314-691-7856",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Jackie Pagano",
+     "phone": "314-837-1315",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Tanya Parson",
+     "phone": "314-643-8879",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Tommy Siam",
+     "phone": "314-757-2594",
+     "from": "council"
+    }
+   ]
+  },
+  "2937592": {
+   "name": "Joplin",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (section 2.01) says all nine council members are elected by the voters of the whole city; four must live in Zones 1 to 4 and are called zone councilmembers, and the other five are general councilmembers. The council's page says every two years the council chooses one member as mayor; the mayor holds the Zone 1 seat.",
+   "sources": {
+    "council": "https://www.joplinmo.gov/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rob O'Brian",
+     "email": "rob.obrian@joplinmo.org",
+     "phone": "(417) 706-9220",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 2",
+     "by": "city",
+     "name": "Charles Copple",
+     "email": "charles.copple@joplinmo.org",
+     "phone": "(417) 540-5644",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 3",
+     "by": "city",
+     "name": "Ryan Jackson",
+     "email": "ryan.jackson@joplinmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "Zone 4",
+     "by": "city",
+     "name": "Eli Moran",
+     "email": "eli.moran@joplinmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "General",
+     "by": "city",
+     "name": "Keenan T. Cortez, Sr.",
+     "email": "keenan.cortez@joplinmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "General",
+     "by": "city",
+     "name": "Joshua Bard",
+     "email": "josh.bard@joplinmo.org",
+     "phone": "(417) 483-0033",
+     "from": "council"
+    },
+    {
+     "seat": "General",
+     "by": "city",
+     "name": "Josh DeTar",
+     "email": "josh.detar@joplinmo.org",
+     "phone": "(417) 825-8119",
+     "from": "council"
+    },
+    {
+     "seat": "General",
+     "by": "city",
+     "name": "Mary Price",
+     "email": "mary.price@joplinmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "General",
+     "by": "city",
+     "vacant": true,
+     "as": "Vacant Council Seat",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "417-624-0820"
+   ],
+   "officeMailboxes": [
+    "contact@joplinmo.org"
+   ]
+  },
+  "2913600": {
+   "name": "Chesterfield",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The council's page says each of the city's four wards is represented by two councilmembers.",
+   "sources": {
+    "council": "https://www.chesterfield.mo.us/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dan Hurt",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Barbara McGuinness",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "A.J. Moll",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Mary Ann Mastorakos",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Patricia Tocco",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Lane Koch",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Michael Moore",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Merrell Hansen",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Gary Budoor",
+     "from": "council"
+    }
+   ]
+  },
+  "2978442": {
+   "name": "Wentzville",
+   "body": "Board of Aldermen",
+   "member": "Alderman",
+   "how": "The city's page says the board has six members, two from each of the city's three wards.",
+   "sources": {
+    "board": "https://www.wentzvillemo.gov/government/mayor-aldermen/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Nick Guccione",
+     "email": "nick.guccione@wentzvillemo.gov",
+     "phone": "(636) 639-0354",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Chantel Summers",
+     "email": "chantel.summers@wentzvillemo.gov",
+     "phone": "(636) 242-5665",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Linda Roth",
+     "email": "linda.roth@wentzvillemo.gov",
+     "phone": "(636) 497-0524",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Robert Hussey",
+     "email": "robert.hussey@wentzvillemo.gov",
+     "phone": "(636) 655-0931",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Frank Martell",
+     "email": "frank.martell@wentzvillemo.gov",
+     "phone": "(636) 497-2852",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Michael Hays",
+     "email": "michael.hays@wentzvillemo.gov",
+     "phone": "(636) 639-0039",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Michael Lovell",
+     "email": "michael.lovell@wentzvillemo.gov",
+     "phone": "(636) 856-6948",
+     "from": "board"
+    }
+   ]
+  },
+  "2937000": {
+   "name": "Jefferson City",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's elections page says one councilmember is elected from each of the city's five wards at each election, to a two-year term, so each ward has two.",
+   "note": "As listed on the City of Jefferson City's own website, from its council members page and the mayor's page.",
+   "sources": {
+    "members": "https://www.jeffersoncitymo.gov/government/council_members.php",
+    "mayor": "https://www.jeffersoncitymo.gov/meetings_and_agendas/mayor.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Ron Fitzwater",
+     "email": "rfitzwater@jeffersoncitymo.gov",
+     "phone": "office (573) 634-6303",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Randy Hoselton",
+     "email": "rhoselton@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Jeff Ahlers",
+     "email": "jahlers@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Mike Lester",
+     "email": "mikelester@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Cody Holt",
+     "email": "cholt@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Treaka Young",
+     "email": "tyoung@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Hal Dulle",
+     "email": "hdulle@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Chris Leuckel",
+     "email": "cleuckel@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Julie Allen",
+     "email": "jallen@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Mackenzie Job",
+     "email": "mjob@jeffersoncitymo.gov",
+     "from": "members"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Shane Kampeter",
+     "email": "skampeter@jeffersoncitymo.gov",
+     "from": "members"
+    }
+   ]
+  },
+  "2911242": {
+   "name": "Cape Girardeau",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The city's page says the mayor and six council members are elected, the members from the city's six wards.",
+   "note": "As listed on the City of Cape Girardeau's own website, from the mayor's page and each ward's page.",
+   "page": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/",
+   "sources": {
+    "mayor": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/mayor/",
+    "w1": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-1/",
+    "w2": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-2/",
+    "w3": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-3/",
+    "w4": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-4/",
+    "w5": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-5/",
+    "w6": "https://www.cityofcapegirardeau.org/departments/government/mayor-council/ward-6/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Robbie Guard",
+     "email": "rguard@cityofcape.org",
+     "phone": "573-450-3396",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "DeWayne Schaaf",
+     "email": "dschaaf@cityofcape.org",
+     "phone": "573-382-1623",
+     "from": "w1"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Tameka Randle",
+     "email": "trandle@cityofcape.org",
+     "phone": "573-275-4442",
+     "from": "w2"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Nate Thomas",
+     "email": "nthomas@cityofcape.org",
+     "phone": "573-450-2631",
+     "from": "w3"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "David J. Cantrell",
+     "email": "dcantrell@cityofcape.org",
+     "phone": "573-270-5525",
+     "from": "w4"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Bryan Johnson",
+     "email": "bjohnson@cityofcape.org",
+     "phone": "314-221-4457",
+     "from": "w5"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Mark Bliss",
+     "email": "mbliss@cityofcape.org",
+     "phone": "573-579-4961",
+     "from": "w6"
+    }
+   ]
+  },
+  "2979820": {
+   "name": "Wildwood",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's page says the city has eight wards with two council members each, elected by majority vote in their own ward; the mayor's page says the whole city elects the mayor.",
+   "note": "As listed on the City of Wildwood's own website, from its City Council page and the Mayor's Office page.",
+   "sources": {
+    "council": "https://www.cityofwildwood.com/150/City-Council",
+    "mayor": "https://www.cityofwildwood.com/210/Mayors-Office"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Joe Garritano",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Vicki Wroblewski",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Phil Owen",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Bob Mabry",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Matt Trottier",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Tracey Nyhan",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Scott Ottenberg",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Katie Dodwell",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Joe Farmer",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Ed Marshall",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Chris Means",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Rob Rambaud",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Jason Bachert",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Jim Kranz",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "John Snyder",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Cliff Albers",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Tim Kummer",
+     "from": "council"
+    }
+   ]
+  },
+  "2975220": {
+   "name": "University City",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page says the council has seven members, one of whom serves as mayor, and each of the city's three wards has two representatives.",
+   "sources": {
+    "contact": "https://ucitymo.org/452/City-Council-Contact-Info"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Terry Crow",
+     "phone": "314-505-8606",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Lisa Brenner",
+     "email": "lisabrennerucity@gmail.com",
+     "phone": "314-863-3249",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Steve McMahon",
+     "email": "steve_mcmahon@att.net",
+     "phone": "314-422-6576",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "John Tieman",
+     "email": "tiemanucity@gmail.com",
+     "phone": "314-307-7270",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Dennis Fuller",
+     "email": "fullerucity@gmail.com",
+     "phone": "314-707-6167",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Bwayne Smotherson",
+     "email": "bsmotherson@gmail.com",
+     "phone": "314-726-9572",
+     "from": "contact"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Christina Dancy",
+     "email": "dancy4ucity@gmail.com",
+     "phone": "314-439-1080",
+     "from": "contact"
+    }
+   ],
+   "officeMailboxes": [
+    "mayor@ucitymo.org"
+   ]
+  },
+  "2903160": {
+   "name": "Ballwin",
+   "body": "Board of Aldermen",
+   "member": "Alderman",
+   "how": "The city's page names two aldermen for each of the city's four wards, with the mayor.",
+   "sources": {
+    "board": "https://www.ballwin.mo.us/Mayor-and-Board-of-Aldermen/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mark R. Stallmann",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Michael Finley",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Janet Rodriguez Judd",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Tequila Gray",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Lori A. Kelling",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Frank Fleming",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Mark Weaver",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "David Siegel",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Jim Lehmkuhl",
+     "from": "board"
+    }
+   ]
+  },
+  "2942032": {
+   "name": "Liberty",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The city's page says the mayor is elected at large for a two-year term, and council members are elected to four-year terms from each of the city's four wards, two for each ward.",
+   "sources": {
+    "council": "https://libertymissouri.gov/6/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Greg Canuteson",
+     "phone": "816.309.9242",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Shelton Ponder",
+     "phone": "816.804.9288",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Harold A. Phillips",
+     "phone": "816.309.8483",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Adam Travis",
+     "phone": "816.699.2813",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Kelley Wrenn Pozel",
+     "phone": "816.507.2195",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Jeff Watt",
+     "phone": "816.678.9583",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Kevin Graham",
+     "phone": "816.213.0298",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Michael Hagan",
+     "phone": "816.348.3654",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Gene Gentrup",
+     "phone": "816.679.7249",
+     "from": "council"
+    }
+   ]
+  },
+  "2960788": {
+   "name": "Raytown",
+   "body": "Board of Aldermen",
+   "member": "Alderman",
+   "how": "The city's elected officials page names two aldermen for each of the city's five wards, with the mayor.",
+   "note": "As listed on the City of Raytown's own website, from its elected officials page and the mayor's page.",
+   "sources": {
+    "officials": "https://www.raytown.mo.us/government/elected_officials/index.php",
+    "mayor": "https://www.raytown.mo.us/government/elected_officials/mayor.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike McDonough",
+     "email": "mayor_mike_mcdonough@raytown.mo.us",
+     "phone": "(816) 737-6005",
+     "from": "mayor"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Greg Walters",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Theresa Tush",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Jim Aziere",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Loretha Hayden",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Janet Emerson",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Latrice Thomas",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Josh Morales",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Theresa Garza",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Bonnaye Mims",
+     "from": "officials"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Diane Krizek",
+     "from": "officials"
+    }
+   ]
+  },
+  "2939044": {
+   "name": "Kirkwood",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The city's page says the mayor and six council members are elected at large, representing all of the city's residents rather than wards or districts.",
+   "note": "As listed on the City of Kirkwood's own website, read once by hand because the site refuses this app's automated reader.",
+   "sources": {
+    "council": "https://www.kirkwoodmo.org/government/mayor-city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Liz Gibbons",
+     "email": "gibbonew@kirkwoodmo.org",
+     "phone": "314-822-5804",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Justin Arnold",
+     "email": "arnoldjl@kirkwoodmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Sheila Burkett",
+     "email": "burketsa@kirkwoodmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Gina Jaksetic",
+     "email": "jaksetgm@kirkwoodmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Deb Lavender",
+     "email": "lavenddj@kirkwoodmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Mark McLean",
+     "email": "mcleanmg@kirkwoodmo.org",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Paul Schaefer",
+     "email": "schaefpw@kirkwoodmo.org",
+     "from": "council"
+    }
+   ]
+  },
+  "2946586": {
+   "name": "Maryland Heights",
+   "body": "City Council",
+   "member": "Councilperson",
+   "how": "The city's page says two councilpersons are elected from each of the city's four wards.",
+   "sources": {
+    "council": "https://www.marylandheights.com/about_us/mayor_and_city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Moeller",
+     "phone": "314-878-6730",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Abbie Dannegger",
+     "phone": "314-619-2450",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Susan Taylor",
+     "phone": "314-484-7627",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Howard Abrams",
+     "phone": "314-392-8334",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Kim Baker",
+     "phone": "314-952-1702",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Chuck Caverly",
+     "phone": "314-566-0424",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Nancy Medvick",
+     "phone": "314-703-8987",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Steve Borgmann",
+     "phone": "314-393-9448",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Norm Rhea",
+     "phone": "314-739-0096",
+     "from": "council"
+    }
+   ]
+  },
+  "2927190": {
+   "name": "Gladstone",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "Clay County's official results of the 7 April 2026 election list Gladstone's councilmember contests citywide, with no ward. The mayor's page says Jean Moore has served on the council since 2011 and as mayor in 2013, 2016, 2020 and 2023, so the mayor is one of the five council members.",
+   "note": "As listed on the City of Gladstone's own website, from its City Government page.",
+   "sources": {
+    "council": "https://www.gladstone.mo.us/CityGovernment/",
+    "mayor": "https://www.gladstone.mo.us/CityGovernment/moore.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jean Moore",
+     "from": "mayor"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Spencer Davis",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Tina Spallo",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Les Smith",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Cameron Nave",
+     "from": "council"
+    }
+   ]
+  },
+  "2928324": {
+   "name": "Grandview",
+   "body": "Board of Aldermen",
+   "member": "Alderman",
+   "how": "The city's page says its government is made up of the mayor and six aldermen, two from each of its three wards.",
+   "note": "As listed on the City of Grandview's own website, read once by hand because the site refuses this app's automated reader.",
+   "sources": {
+    "board": "https://www.grandview.org/government/city-government/mayor-and-aldermen"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Leonard Jones",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Damon Randolph",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Sandra Champion Jones",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Annette Turnbaugh",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Irene Kendrick",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "John Maloney",
+     "from": "board"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Rodney Mcduffie II",
+     "from": "board"
+    }
+   ]
+  },
+  "2931276": {
+   "name": "Hazelwood",
+   "body": "City Council",
+   "member": "Council member",
+   "how": "The council's page names one member for each of the city's eight wards, with the mayor.",
+   "sources": {
+    "council": "https://www.hazelwoodmo.org/242/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Matthew G. Robinson",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "William C. Hoops",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Charles McGhee",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Lesli Henderson",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Kevin Foley",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Lisa M. Matlock",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Lisa Simpson",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Robert C. Smith",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Jen M. Hatton",
+     "from": "council"
+    }
+   ]
+  }
+ }
+}

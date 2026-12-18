@@ -1,0 +1,14 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.yumaaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation, footer and quick links left out; notes in square brackets are this project's, not the page's.
+
+https://www.yumaaz.gov/government/mayor-and-council
+
+Contact the Mayor and Council
+STAFF TITLE DEPARTMENTS PHONE EMAIL
+Nicholls, Douglas J. Mayor Mayor & Council (928) 373-5002 Email
+McClendon, Leslie Deputy Mayor Mayor & Council (928) 373-5002 Email
+Martinez, Mark Councilmember Mayor & Council (928) 373-5002 Email
+Morales, Arturo Councilmember Mayor & Council (928) 373-5002 Email
+Morris, Chris Councilmember Mayor & Council (928) 373-5002 Email
+Smith, Carol Councilmember Mayor & Council (928) 373-5002 Email
+Watts, Karen Councilmember Mayor & Council (928) 373-5002 Email
+[The page prints no e-mail address in its text; each row shows only the word "Email".]

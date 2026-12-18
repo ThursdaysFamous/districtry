@@ -1,0 +1,13 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.leandertx.gov/527/City-Council
+(www.leandertx.gov answers this project's reader with HTTP 403, robots.txt included.)
+
+The City Council is made up of a mayor and six council members, and each are elected at-large (by all voters) for three-year staggered terms as unpaid elected officials.
+Mayor Na'Cole Thompson Mayor Email Na'Cole Thompson Term expires May 2027
+Council Members
+Stephen Chang Council Member, Place 1
+Michael Herrera Council Member, Place 2
+Natomi Blair Council Member, Place 3
+Annette Sponseller Council Member, Place 4
+Andrew Naudin Council Member, Place 5
+Becki Ross Mayor Pro Tem/Council Member, Place 6

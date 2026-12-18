@@ -1,0 +1,1981 @@
+{
+ "0402830": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Apache Junction",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "walterchip@aol.com",
+    "name": "Chip Wilson",
+    "phone": "602.361.6135",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "rschroeder@apachejunctionaz.gov",
+    "name": "Robert Schroeder",
+    "phone": "480.253.7297",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bsoller@apachejunctionaz.gov",
+    "name": "Bryan Soller",
+    "phone": "602.531.9710",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "tnesser@apachejunctionaz.gov",
+    "name": "Tess Nesser",
+    "phone": "480.540.9680",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bjohnson@apachejunctionaz.gov",
+    "name": "Bambi Johnson",
+    "phone": "480.318.2131",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "pheck@apachejunctionaz.gov",
+    "name": "Peter Heck",
+    "phone": "480.254.8883",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dcross@apachejunctionaz.gov",
+    "name": "Darryl Cross",
+    "phone": "602.820.9583",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.apachejunctionaz.gov/282/Our-City-Council"
+   }
+  ]
+ },
+ "0404720": {
+  "body": "City Council",
+  "how": "The council's page says the mayor and six members are elected at large for four-year terms.",
+  "name": "Avondale",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mike Pineda",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Curtis Nielson",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Tina Conde",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jeannette Garcia",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Gloria Solorio",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Shari Weise",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Max White",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://avondaleaz.gov/government/mayor-council/"
+   }
+  ]
+ },
+ "0407940": {
+  "body": "City Council",
+  "how": "The council's page says the mayor is elected at large and the council by district, and names the member for each of Districts 1 to 6.",
+  "name": "Buckeye",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Eric Orsborn",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council"
+   },
+   {
+    "byWard": true,
+    "name": "Tony Youngker",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jamaine Berry",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Curtis Beard",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick HagEstad",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Craig Heustis",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Clay Goodman",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.buckeyeaz.gov/government/city-clerk/mayor-and-council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0408220": {
+  "body": "City Council",
+  "how": "The council's page says the mayor and six members are elected to four-year terms and names no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Bullhead City",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Rodney Head",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Karen Dallman",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jason Newlin",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Gene O'Neill",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Britnee Kidwell",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Pamela Smith",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jackie Miller",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.bullheadcityaz.gov/leadership-government/mayor-and-council/"
+   }
+  ]
+ },
+ "0410530": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Casa Grande",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lfitzgibbons@casagrandeaz.gov",
+    "name": "Lisa Navarro Fitzgibbons",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "brent_bedillon@casagrandeaz.gov",
+    "name": "Brent BeDillon",
+    "role": "Council member",
+    "seat": "Mayor Pro Tem",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "mherman@casagrandeaz.gov",
+    "name": "Matt Herman",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bob_huddleston@casagrandeaz.gov",
+    "name": "Robert Huddleston",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "sean_dugan@casagrandeaz.gov",
+    "name": "Sean Dugan",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "rebecca_romo@casagrandeaz.gov",
+    "name": "Rebecca Romo",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "anthony_edwards@casagrandeaz.gov",
+    "name": "Anthony Edwards",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.casagrandeaz.gov/353/City-Council"
+   }
+  ]
+ },
+ "0412000": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Chandler",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kevin.hartke@chandleraz.gov",
+    "name": "Kevin Hartke",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "angel.encinas@chandleraz.gov",
+    "name": "Angel Encinas",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "christine.ellis@chandleraz.gov",
+    "name": "Christine Ellis",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "od.harris@chandleraz.gov",
+    "name": "OD Harris",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "jennifer.hawkins@chandleraz.gov",
+    "name": "Jennifer Hawkins",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "matt.orlando@chandleraz.gov",
+    "name": "Matt Orlando",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "email": "jane.poston@chandleraz.gov",
+    "name": "Jane Poston",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.chandleraz.gov/government/mayor-and-council"
+   }
+  ]
+ },
+ "0422220": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "El Mirage",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Alexis Hermosillo",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jacquelyn Parsons",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Monica Dorcey",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Ryan Eldridge",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Scottie Gentry",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Anita Norton-McDaniel",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   },
+   {
+    "byWard": false,
+    "name": "Donna Winston",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.elmirageaz.gov/mayor-council"
+   }
+  ]
+ },
+ "0423620": {
+  "body": "City Council",
+  "how": "The council's page lists the vice mayor and five members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Flagstaff",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Becky Daggett",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.flagstaff.az.gov/979/Government"
+   },
+   {
+    "byWard": false,
+    "name": "Miranda Sweet",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Austin Aslan",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Khara House",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Lori Matthews",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "David Spence",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Moses Milazzo",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.flagstaff.az.gov/4573/Meet-Your-City-Council"
+   }
+  ]
+ },
+ "0423760": {
+  "body": "Town Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the town's pages name none.",
+  "name": "Florence",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Keith Eaton",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Nicole Buccellato",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Jose Maldonado",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Tony Bencina",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Sherrie Bedford",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Greg Curl",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   },
+   {
+    "byWard": false,
+    "name": "Les Buchner",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.florenceaz.gov/town-council/"
+   }
+  ]
+ },
+ "0427400": {
+  "body": "Town Council",
+  "how": "The council's page says the mayor and council serve at large, representing all citizens.",
+  "name": "Gilbert",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "scott.anderson@gilbertaz.gov",
+    "name": "Scott Anderson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "chuck.bongiovanni@gilbertaz.gov",
+    "name": "Chuck Bongiovanni",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "bobbi.buchli@gilbertaz.gov",
+    "name": "Bobbi Buchli",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "kenny.buckland@gilbertaz.gov",
+    "name": "Kenny Buckland",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "yung.koprowski@gilbertaz.gov",
+    "name": "Yung Koprowski",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "monte.lyons@gilbertaz.gov",
+    "name": "Monte Lyons",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   },
+   {
+    "byWard": false,
+    "email": "jim.torgeson@gilbertaz.gov",
+    "name": "Jim Torgeson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gilbertaz.gov/departments/town-hall/mayor-town-council"
+   }
+  ]
+ },
+ "0427820": {
+  "body": "City Council",
+  "how": "The council's page says its six members are elected from separate districts and the mayor from the city at large.",
+  "name": "Glendale",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jerry P. Weiers",
+    "phone": "623-930-2260",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "rmalnar@glendaleaz.com",
+    "name": "Ray Malnar",
+    "role": "Council member",
+    "seat": "Sahuaro District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Sahuaro"
+   },
+   {
+    "byWard": true,
+    "email": "lbaldenegro@glendaleaz.com",
+    "name": "Leandro Baldenegro",
+    "phone": "623-930-2244",
+    "role": "Council member",
+    "seat": "Ocotillo District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Ocotillo"
+   },
+   {
+    "byWard": true,
+    "email": "lconchas@glendaleaz.com",
+    "name": "Lupe Conchas",
+    "phone": "623-930-2878",
+    "role": "Council member",
+    "seat": "Cactus District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Cactus"
+   },
+   {
+    "byWard": true,
+    "email": "dtguzman@glendaleaz.com",
+    "name": "Dianna T. Guzman",
+    "phone": "623-930-2250",
+    "role": "Council member",
+    "seat": "Yucca District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Yucca"
+   },
+   {
+    "byWard": true,
+    "email": "ltolmachoff@glendaleaz.com",
+    "name": "Lauren Tolmachoff",
+    "phone": "623-930-2247",
+    "role": "Council member",
+    "seat": "Cholla District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Cholla"
+   },
+   {
+    "byWard": true,
+    "email": "bturner@glendaleaz.com",
+    "name": "Bart Turner",
+    "role": "Council member",
+    "seat": "Barrel District",
+    "sourceUrl": "https://www.glendaleaz.gov/Government/City-Council",
+    "ward": "Barrel"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0428380": {
+  "body": "City Council",
+  "how": "The council's page says the charter provides for six council members and a mayor, all elected at large on a non-partisan ballot.",
+  "name": "Goodyear",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Joe Pizzillo",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Brannon Hampton",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Wally Campbell",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Laura Kaino",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Vicki Gillis",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Benita Beckles",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Trey Terry",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.goodyearaz.gov/government/mayor-and-council"
+   }
+  ]
+ },
+ "0437620": {
+  "body": "City Council",
+  "how": "The city's pages for the mayor, the vice mayor and the council name seven people with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Kingman",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Ken Watkins",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Cherish Sammeli",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/vice-mayor"
+   },
+   {
+    "byWard": false,
+    "name": "Jim Dykens",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Shawn Savage",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jamie Scott Stehly",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Keith Walker",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Smiley Ward",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofkingman.gov/government/city-administration/city-council"
+   }
+  ]
+ },
+ "0439370": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Lake Havasu City",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Cal Sheehy",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "David Diaz",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Michele Lin",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Nancy Campbell",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Sam Scarmardo",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Neil Tinsley",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   },
+   {
+    "byWard": false,
+    "name": "Cameron Moses",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.lhcaz.gov/312/City-Council"
+   }
+  ]
+ },
+ "0444270": {
+  "body": "Town Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the town's pages name none.",
+  "name": "Marana",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "jpost@maranaaz.gov",
+    "name": "Jon Post",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "rziegler@maranaaz.gov",
+    "name": "Roxanne Ziegler",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "hkai@maranaaz.gov",
+    "name": "Herb Kai",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "jmcguire@maranaaz.gov",
+    "name": "Jackie McGuire",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "jofficer@maranaaz.gov",
+    "name": "John Officer",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "pcavanaugh@maranaaz.gov",
+    "name": "Patrick Cavanaugh",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   },
+   {
+    "byWard": false,
+    "email": "tmurphy@maranaaz.gov",
+    "name": "Teri Murphy",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maranaaz.gov/Council/Council-Bios"
+   }
+  ]
+ },
+ "0444410": {
+  "body": "City Council",
+  "how": "The council's page says the mayor and six members are elected at large on a nonpartisan ballot.",
+  "name": "Maricopa",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nancy.smith@maricopa-az.gov",
+    "name": "Nancy Smith",
+    "phone": "office (520) 316-6822",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "vincent.manfredi@maricopa-az.gov",
+    "name": "Vincent Manfredi",
+    "phone": "(520) 316-6823",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "eric.goettl@maricopa-az.gov",
+    "name": "Eric Goettl",
+    "phone": "(520) 840-0953",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "annamarie.knorr@maricopa-az.gov",
+    "name": "AnnaMarie Knorr",
+    "phone": "(520) 316-6826",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "amber.liermann@maricopa-az.gov",
+    "name": "Amber Liermann",
+    "phone": "(520) 316-6824",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "bob.marsh@maricopa-az.gov",
+    "name": "Bob Marsh",
+    "phone": "(520) 316-6837",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   },
+   {
+    "byWard": false,
+    "email": "henry.wade@maricopa-az.gov",
+    "name": "Henry Wade",
+    "phone": "(520) 316-6825",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.maricopa-az.gov/Departments/Mayor-Council"
+   }
+  ]
+ },
+ "0446000": {
+  "body": "City Council",
+  "how": "The city clerk's elections page says the mayor is elected at large and the council members from six geographic districts; the council's page lists the member for each of Districts 1 to 6.",
+  "name": "Mesa",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Mark Freeman",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council"
+   },
+   {
+    "byWard": true,
+    "name": "Rich Adams",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Dorean Taylor",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Francisco Heredia",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jenn Duff",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Alicia Goforth",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Scott Somers",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.mesaaz.gov/Government/Mayor-City-Council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0451600": {
+  "body": "Town Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the town's pages name none.",
+  "name": "Oro Valley",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mbarrett@orovalleyaz.gov",
+    "name": "Melanie Barrett",
+    "phone": "520-367-7124",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "erobb@orovalleyaz.gov",
+    "name": "Elizabeth Robb",
+    "phone": "520-965-3695",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "rpina@orovalleyaz.gov",
+    "name": "Rhonda Piña",
+    "phone": "520-308-9541",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "rdailey@orovalleyaz.gov",
+    "name": "Rosa Dailey",
+    "phone": "520-308-7780",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "hgreene@orovalleyaz.gov",
+    "name": "Harry \"Mo\" Greene II",
+    "phone": "(520) 229-4994",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "mmurphy@orovalleyaz.gov",
+    "name": "Mary Murphy",
+    "phone": "520-229-4966",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   },
+   {
+    "byWard": false,
+    "email": "mwood@orovalleyaz.gov",
+    "name": "Matt Wood",
+    "phone": "520-308-9077",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.orovalleyaz.gov/Government/Departments/Mayor-and-Council/Elected-Officials"
+   }
+  ]
+ },
+ "0454050": {
+  "body": "City Council",
+  "how": "The council's page says the city charter was amended in 1989 to elect the council members by district rather than at large, and that the mayor is elected at large. The page names each district (Acacia, Ironwood, Mesquite, Palo Verde, Pine and Willow); the numbers are Maricopa County Elections', whose map labels each district with both.",
+  "name": "Peoria",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jason Beck",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": true,
+    "name": "Matt Bullock",
+    "role": "Council member",
+    "seat": "Mesquite District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Rick Stokes",
+    "role": "Council member",
+    "seat": "Ironwood District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Michael Finn",
+    "role": "Council member",
+    "seat": "Palo Verde District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Jon Edwards",
+    "role": "Council member",
+    "seat": "Willow District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jennifer Crawford",
+    "role": "Council member",
+    "seat": "Acacia District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Denette Dunn",
+    "role": "Council member",
+    "seat": "Pine District",
+    "sourceUrl": "https://www.peoriaaz.gov/government/mayor-and-city-council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0455000": {
+  "body": "City Council",
+  "how": "The city clerk's elections page says the mayor is elected at large and each council member by the voters residing in that member's district; the council's page lists the member for each of Districts 1 to 8.",
+  "name": "Phoenix",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kate Gallego",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html"
+   },
+   {
+    "byWard": true,
+    "name": "Ann O'Brien",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Jim Waring",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Debra Stark",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Laura Pastor",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Betty Guardado",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Kevin Robinson",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "name": "Anna Hernandez",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "name": "Kesha Hodge Washington",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.phoenix.gov/administration/mayorcouncil.html",
+    "ward": "8"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0457380": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members, the seven people of the council, with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Prescott",
+  "note": "Further down the same page a block of biographies still carries Connie Cantelme as Mayor Pro Tem; the page's list of the council's seven members does not name her.",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayorcatheyrusing@prescott-az.gov",
+    "name": "Cathey Rusing",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "lois.fruhwirth@prescott-az.gov",
+    "name": "Lois Fruhwirth",
+    "role": "Council member",
+    "seat": "Mayor Pro Tem",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "mary.frederickson@prescott-az.gov",
+    "name": "Mary Frederickson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "jim.garing@prescott-az.gov",
+    "name": "Jim Garing",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "patrick.grady@prescott-az.gov",
+    "name": "Patrick Grady",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "jay.ruby@prescott-az.gov",
+    "name": "Jay Ruby",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   },
+   {
+    "byWard": false,
+    "email": "ted.gambogi@prescott-az.gov",
+    "name": "Ted Gambogi",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://prescott-az.gov/prescott-city-clerk/city-council/"
+   }
+  ]
+ },
+ "0457450": {
+  "body": "Town Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the town's pages name none.",
+  "name": "Prescott Valley",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "kpalguta@prescottvalley-az.gov",
+    "name": "Kell Palguta",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "mzurcher@prescottvalley-az.gov",
+    "name": "Matt Zurcher",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "jkiehl@prescottvalley-az.gov",
+    "name": "Janell Kiehl",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "jthornton@prescottvalley-az.gov",
+    "name": "Jason Thornton",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "kfreund@prescottvalley-az.gov",
+    "name": "Ken Freund",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "kschumacher@prescottvalley-az.gov",
+    "name": "Kendall Schumacher",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   },
+   {
+    "byWard": false,
+    "email": "mgreer@prescottvalley-az.gov",
+    "name": "Michael Greer",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.prescottvalley-az.gov/government/town_council/councilmembers.php"
+   }
+  ]
+ },
+ "0458150": {
+  "body": "Town Council",
+  "how": "The council's page says the mayor and six members are elected at large on a nonpartisan ballot.",
+  "name": "Queen Creek",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Julia Wheatley",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Bryan McClure",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Robin Benning",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Jeff Brown",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Leah Martineau",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Dawn Oliphant",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   },
+   {
+    "byWard": false,
+    "name": "Travis Padilla",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.queencreekaz.gov/government/town-council"
+   }
+  ]
+ },
+ "0462140": {
+  "body": "Town Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the town's pages name none.",
+  "name": "Sahuarita",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "tmurphy@sahuaritaaz.gov",
+    "name": "Tom Murphy",
+    "phone": "520-344-7144",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dmorales@sahuaritaaz.gov",
+    "name": "Deborah Morales",
+    "phone": "520-344-7140",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "email": "sgillespie@sahuaritaaz.gov",
+    "name": "Steven Gillespie",
+    "phone": "520-344-7143",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "email": "dpriolo@sahuaritaaz.gov",
+    "name": "Diana Priolo",
+    "phone": "520-344-7142",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "email": "klisk@sahuaritaaz.gov",
+    "name": "Kim Lisk",
+    "phone": "520-344-7141",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "email": "elytle@sahuaritaaz.gov",
+    "name": "Edgar Lytle",
+    "phone": "520-344-7146",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council"
+   },
+   {
+    "byWard": false,
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://sahuaritaaz.gov/274/Town-Council",
+    "unnamed": "The town's page gives this member's first name, Chelsea, and no surname in its text; the name is printed only in a photograph."
+   }
+  ]
+ },
+ "0463470": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "San Luis",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "nriedel@sanluisaz.gov",
+    "name": "Nieves Riedel",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "jvargas@sanluisaz.gov",
+    "name": "Javier Vargas",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "lcabrera@sanluisaz.gov",
+    "name": "Luis E. Cabrera",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "mcruz@sanluisaz.gov",
+    "name": "Maria Cecilia Cruz",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "tdelahoya@sanluisaz.gov",
+    "name": "Tadeo Azael De La Hoya",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "erosales@sanluisaz.gov",
+    "name": "Esteban C. Rosales",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   },
+   {
+    "byWard": false,
+    "email": "lservin@sanluisaz.gov",
+    "name": "Lizeth Servin",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sanluisaz.gov/government/mayor_council/"
+   }
+  ]
+ },
+ "0465000": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Scottsdale",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lborowsky@scottsdaleaz.gov",
+    "name": "Lisa Borowsky",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Maryann McAllen",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Jan Dubauskas",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Adam Kwasman",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Kathy Littlefield",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Barry Graham",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   },
+   {
+    "byWard": false,
+    "name": "Solange Whitehead",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.scottsdaleaz.gov/council"
+   }
+  ]
+ },
+ "0466820": {
+  "body": "City Council",
+  "how": "The council's page says the mayor and six members are elected at large to staggered four-year terms.",
+  "name": "Sierra Vista",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Clea McCaa",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Carolyn Flowers",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Faye Jackson",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Ken Kilmurray",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Brian Miers",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Angelica Landry",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   },
+   {
+    "byWard": false,
+    "name": "Mark Rodriguez",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.sierravistaaz.gov/government/city-council"
+   }
+  ]
+ },
+ "0471510": {
+  "body": "City Council",
+  "how": "The city's redistricting page says the district map adopted in 2023 is the one for the 2024 elections, which included the positions of Mayor and Council in Districts 2, 3 and 4, and Maricopa County Elections, which runs the city's elections, draws the six districts on its map of city council districts.",
+  "name": "Surprise",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Kevin Sartor",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://surpriseaz.gov/city-council"
+   },
+   {
+    "byWard": true,
+    "name": "Nick Haney",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Earle Greenberg",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "name": "Patrick Duffy",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Johnny Melton",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "name": "Jack Hastings",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "name": "Chris Judd",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://surpriseaz.gov/city-council",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "0473000": {
+  "body": "City Council",
+  "how": "The council's page says its members are elected at large by the voters of Tempe.",
+  "name": "Tempe",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "corey_woods@tempe.gov",
+    "name": "Corey D. Woods",
+    "phone": "480-350-8793",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "arlene_chin@tempe.gov",
+    "name": "Arlene Chin",
+    "phone": "480-350-8797",
+    "role": "Vice Mayor",
+    "seat": "Vice Mayor",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "nikki_amberg@tempe.gov",
+    "name": "Nikki Amberg",
+    "phone": "480-350-8209",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "doreen_garlid@tempe.gov",
+    "name": "Doreen Garlid",
+    "phone": "480-350-8796",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "randy_keating@tempe.gov",
+    "name": "Randy Keating",
+    "phone": "480-350-8798",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "bobby_nichols@tempe.gov",
+    "name": "Bobby Nichols",
+    "phone": "480-350-8926",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   },
+   {
+    "byWard": false,
+    "email": "brooke_st.george@tempe.gov",
+    "name": "Brooke St. George",
+    "phone": "480-350-8253",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.tempe.gov/government/mayor-and-city-council"
+   }
+  ]
+ },
+ "0477000": {
+  "body": "City Council",
+  "how": "The city clerk's elections page says council members are nominated by the ward they wish to represent in the primary election and elected at large in the general election, and that the mayor is elected at large. So the whole city elects each ward's member, and the wards are not drawn.",
+  "name": "Tucson",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mayor.romero@tucsonaz.gov",
+    "name": "Regina Romero",
+    "phone": "520-791-4201",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager"
+   },
+   {
+    "byWard": false,
+    "name": "Lane Santa Cruz",
+    "phone": "(520) 791-4040",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "1"
+   },
+   {
+    "byWard": false,
+    "name": "Paul Cunningham",
+    "phone": "(520) 791-4687",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "2"
+   },
+   {
+    "byWard": false,
+    "name": "Kevin Dahl",
+    "phone": "(520) 791-4711",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "3"
+   },
+   {
+    "byWard": false,
+    "name": "Nikki Lee",
+    "phone": "(520) 791-3199",
+    "role": "Council member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "4"
+   },
+   {
+    "byWard": false,
+    "name": "Selina Barajas",
+    "phone": "(520) 791-4231",
+    "role": "Council member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "5"
+   },
+   {
+    "byWard": false,
+    "name": "Miranda Schubert",
+    "phone": "(520) 791-4601",
+    "role": "Council member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://www.tucsonaz.gov/Government/Mayor-Council-and-City-Manager",
+    "ward": "6"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "0485540": {
+  "body": "City Council",
+  "how": "The council's page lists the mayor and six members with no district. Arizona law elects a council at large unless the voters choose districts (A.R.S. 9-232.04 for towns, 9-273 for cities), and the city's pages name none.",
+  "name": "Yuma",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Douglas J. Nicholls",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Leslie McClendon",
+    "role": "Council member",
+    "seat": "Deputy Mayor",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Mark Martinez",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Arturo Morales",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Chris Morris",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Carol Smith",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   },
+   {
+    "byWard": false,
+    "name": "Karen Watts",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.yumaaz.gov/government/mayor-and-council"
+   }
+  ]
+ }
+}

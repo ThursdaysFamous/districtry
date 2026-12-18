@@ -1,0 +1,10 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.cottonwoodheights.utah.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client (user-agent-measurements.json). The lines of the page that say how the city elects its council, as the page showed them.
+
+https://www.cottonwoodheights.utah.gov/your-government/elections
+
+2025 Election Information
+The 2025 non-partisan municipal general election for Cottonwood Heights will be held on Tuesday, November 4, 2025. Ballots will be mailed to every active registered voter approximately 21 days prior to Election Day.
+Mayor - four-year term
+Council District 3 - four-year term
+Council District 4 - four-year term
+Only residents within the two council districts up for election will be eligible to vote for City Council candidates running in their respective districts.  Every resident will be eligible to vote for the mayor.

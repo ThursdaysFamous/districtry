@@ -1634,14 +1634,15 @@ table.matrix code {
               </tr>
               <tr id="layer-library-district">
                 <th scope="row"><span class="layer-name">Library District</span><code>library-district</code></th>
-                <td data-label="What it answers">Which library district contains the point, where one does. Only two are published in Sullivan County, covering about a fifth of it, so a point in the county is more often outside a library district than inside one.</td>
+                <td data-label="What it answers">Which library whose trustees the voters elect serves the point, and who those trustees are. Statewide, a school district public library serves its school district, so those 161 libraries are drawn as their districts; in Sullivan County the county's 2 published library districts are drawn too. The 77 other voter-elected boards (49 special legislative district libraries and 28 others) have no published area yet, so they appear only on the Library card.</td>
                 <td data-label="Boundary source">
                   <ul class="src-list">
                     <li><a href="https://gis.sullivanny.us/arcgis/rest/services/Special_Districts/MapServer/11" target="_blank" rel="noopener">Sullivan County's own Special Districts map service, layer 11, credited by the county to its Real Property Services office and its ITS GIS Program — the register's per-municipality pieces unioned by district name and shipped with the app.</a></li>
+                    <li><a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/18" target="_blank" rel="noopener">School-district libraries: the same NYS Schools school-district layer the School District card answers from (NYS Information Technology Services, from State Education Department input), one district per library. Which district is the one containing the library's own point in NYSED's library layer, kept only where NYSED's code or its School District Location names the same district.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">No roster is joined. A New York library district's trustees are elected by the voters of the district, and nothing Sullivan County or the state publishes names them.</td>
-                <td data-label="Where it applies">Sullivan County. The other 61 counties are not in this layer yet.</td>
+                <td data-label="Who it names">Each board of trustees as the library reported it to the New York State Library for 2025 (Section 10 of the Annual Report), sent by the State Education Department on 2026-12-16 in answer to records request FL-CE-26/2223: names, offices and term dates, with vacant seats counted. The card says which year's report it is, because terms that ended since may have been renewed or filled.</td>
+                <td data-label="Where it applies">Every school district in New York State whose public library's trustees the voters elect (161), and Sullivan County's 2 library districts.</td>
               </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City or Town</span><code>municipality</code></th>
@@ -1729,7 +1730,7 @@ table.matrix code {
                     <li><a href="https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/15" target="_blank" rel="noopener">Public library locations for the rest of the state from NYSED, via the NYS Information Technology Services map server; its three New York City rows are private special collections and are deliberately dropped so the city dataset answers alone there</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">No roster is joined. A library has no elected officeholder, and neither publisher carries a telephone number, which is a gap at the source rather than something the card withholds.</td>
+                <td data-label="Who it names">Each listed library's board of trustees, as the library reported it to the New York State Library for 2025, sent by the State Education Department in answer to records request FL-CE-26/2223 — every kind of board, each labelled by how it is chosen: elected by the voters, elected by the library association's members, appointed by a local government, or chosen another way. A city branch shows its system's board. Neither location publisher carries a telephone number.</td>
                 <td data-label="Where it applies">All of New York State.</td>
               </tr>
             </tbody>
@@ -1844,7 +1845,7 @@ table.matrix code {
       "@id": "https://districtry.com/ny/sources.html#dataset-library-district",
       "identifier": "library-district",
       "name": "Library District",
-      "description": "Which library district contains the point, where one does. Only two are published in Sullivan County, covering about a fifth of it, so a point in the county is more often outside a library district than inside one. No roster is joined. A New York library district's trustees are elected by the voters of the district, and nothing Sullivan County or the state publishes names them.",
+      "description": "Which library whose trustees the voters elect serves the point, and who those trustees are. Statewide, a school district public library serves its school district, so those 161 libraries are drawn as their districts; in Sullivan County the county's 2 published library districts are drawn too. The 77 other voter-elected boards (49 special legislative district libraries and 28 others) have no published area yet, so they appear only on the Library card. Each board of trustees as the library reported it to the New York State Library for 2025 (Section 10 of the Annual Report), sent by the State Education Department on 2026-12-16 in answer to records request FL-CE-26/2223: names, offices and term dates, with vacant seats counted. The card says which year's report it is, because terms that ended since may have been renewed or filled.",
       "url": "https://districtry.com/ny/sources.html#layer-library-district",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ny/sources.html#catalog"
@@ -1854,11 +1855,16 @@ table.matrix code {
           "@type": "CreativeWork",
           "name": "Sullivan County's own Special Districts map service, layer 11, credited by the county to its Real Property Services office and its ITS GIS Program — the register's per-municipality pieces unioned by district name and shipped with the app.",
           "url": "https://gis.sullivanny.us/arcgis/rest/services/Special_Districts/MapServer/11"
+        },
+        {
+          "@type": "CreativeWork",
+          "name": "School-district libraries: the same NYS Schools school-district layer the School District card answers from (NYS Information Technology Services, from State Education Department input), one district per library. Which district is the one containing the library's own point in NYSED's library layer, kept only where NYSED's code or its School District Location names the same district.",
+          "url": "https://gisservices.its.ny.gov/arcgis/rest/services/NYS_Schools/FeatureServer/18"
         }
       ],
       "spatialCoverage": {
         "@type": "Place",
-        "name": "Sullivan County. The other 61 counties are not in this layer yet"
+        "name": "Every school district in New York State whose public library's trustees the voters elect (161), and Sullivan County's 2 library districts"
       }
     },
     {
@@ -2575,7 +2581,7 @@ table.matrix code {
       "@id": "https://districtry.com/ny/sources.html#dataset-library",
       "identifier": "library",
       "name": "Library",
-      "description": "The nearest public libraries to this point, by straight-line distance. No roster is joined. A library has no elected officeholder, and neither publisher carries a telephone number, which is a gap at the source rather than something the card withholds.",
+      "description": "The nearest public libraries to this point, by straight-line distance. Each listed library's board of trustees, as the library reported it to the New York State Library for 2025, sent by the State Education Department in answer to records request FL-CE-26/2223 — every kind of board, each labelled by how it is chosen: elected by the voters, elected by the library association's members, appointed by a local government, or chosen another way. A city branch shows its system's board. Neither location publisher carries a telephone number.",
       "url": "https://districtry.com/ny/sources.html#layer-library",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ny/sources.html#catalog"
@@ -2665,7 +2671,7 @@ table.matrix code {
       <a href="https://github.com/sponsors/ThursdaysFamous" target="_blank" rel="noopener">💛 Support this project</a>
       <a href="faq.html">Common questions</a>
       <a href="../privacy.html">Privacy</a>
-      <a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+      <a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
       <a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">View source on GitHub</a>
       <!-- ==== ENGINE:BEGIN footer-byline ==== -->
       <!-- ONE copy of the author byline, for every page that is not the app.

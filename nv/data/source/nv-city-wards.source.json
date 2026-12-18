@@ -1,0 +1,98 @@
+{
+ "districts_per_geoid": {
+  "3231900": 4,
+  "3240000": 6,
+  "3251800": 4,
+  "3260600": 6,
+  "3268400": 5
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 25,
+  "sha256": "284bf9399f0892192229b4fd47a08984152c5566070ecae4c16f1df4c4d4a6f1"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "100642e926c27a457c434be4380a87d0bd21b3fd209864bce76a9275038f639a",
+ "sources": {
+  "3231900": {
+   "city": "Henderson",
+   "covers_place_pct": 99.9,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "342bbd8e6b8215749933671ea3476dcbac6a78072ad0ceca5c56a967e565156a"
+   },
+   "item": null,
+   "layer": "https://maps.cityofhenderson.com/arcgis/rest/services/public/OpenDataAdministrativeBoundaries/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "3240000": {
+   "city": "Las Vegas",
+   "covers_place_pct": 99.9,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "b332da0c6a884c8c76f51724419c3aa1d6da112a6a084763f71bb2fddc854a79"
+   },
+   "item": "885c58b8435d4877854bff3de3db70cf",
+   "layer": "https://services1.arcgis.com/F1v0ufATbBQScMtY/ArcGIS/rest/services/Council_Wards/FeatureServer/337",
+   "layer_edited": "2026-09-24T01:06:13Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "WARD<>'0'"
+  },
+  "3251800": {
+   "city": "North Las Vegas",
+   "covers_place_pct": 99.9,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "7e733907d52f2b1bd5afaacb4fc6b6867833279cb9fd5c5c1f51ab88163dbae6"
+   },
+   "item": "f10a634f6e0f4819aa08eeb2a59c3b64",
+   "layer": "https://maps.clarkcountynv.gov/arcgis/rest/services/OpenData/PoliticalBoundaries/MapServer/5",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "PLACE=80 AND WARD>0"
+  },
+  "3260600": {
+   "city": "Reno",
+   "covers_place_pct": 99.9,
+   "field": "WARD_NUM",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "41d855924bbdd84882f2a8f608ebb3b1ad64968b2b497e8c0c6a54c8ca385607"
+   },
+   "item": "0490f8cf709a46f7abf90ba58d0d12ec",
+   "layer": "https://pwmaps.reno.gov/server/rest/services/PublicWorks/City_Wards/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "3268400": {
+   "city": "Sparks",
+   "covers_place_pct": 99.9,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "6c13e0636645d5f2cc0bc6515efc6df55624a0b4c4622fa62f4f14b04f859026"
+   },
+   "item": "7674e8f29b184f2faba0597441008d7f",
+   "layer": "https://gis.sparksnv.gov/server/rest/services/Accela/AccelaSparks/MapServer/4",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

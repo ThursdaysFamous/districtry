@@ -1604,7 +1604,7 @@
         "file": "macoupin-county-board-districts.json",
         "min_features": 9,
         "max_features": 9,
-        "note": "Macoupin County's 9 County Board districts, taken exactly as the county publishes them in its own ArcGIS Online service (GIS_Layers layer 3, owned by the county's account behind its property map), unsimplified. Every channel the gap record had checked — the Socrata portal and the Clerk's Map Room PDFs — truly carried no district data; this service is a third channel it had not looked in. THREE WITNESSES, none of them the layer: all 61 Census 2020 voting districts (the 2005-2021 precinct fabric Ordinance O-2021.06 writes the plan in) nest in it, the worst at 98.8% of its area, pinned and re-measured on every build; the county's own Citizen's Guide precinct list agrees on 41 of 45 current precincts and on the Shipman and Girard splits, and its one difference, Cahokia, is the ordinance's old-precinct line; and the county's 44,967 people are placed exactly once, matching each district's voting-district sum to the person (scripts/build_macoupin_board_districts.py)."
+        "note": "Macoupin County's 9 County Board districts, taken exactly as the county publishes them in its own ArcGIS Online service (Macoupin_Reference_Boundaries layer 2, owned by the county's account behind its property map), unsimplified. Every channel the gap record had checked \u2014 the Socrata portal and the Clerk's Map Room PDFs \u2014 truly carried no district data; the county's ArcGIS Online account is a third channel it had not looked in. REBUILT 2026-11-25: the county deleted the GIS_Layers service this was first read from (2026-11-16) and republished the districts; the deleted layer still drew the 2012-2021 lines between Districts 3 and 6 and between 4 and 5 (1,337 people, Census 2020), and the new one is the adopted plan, matching the Clerk's Map Room PDFs, the Clerk's statement of what O-2021.06 changed, and the 3 November 2026 results. THREE WITNESSES, none of them the layer: all 61 Census 2020 voting districts (the 2005-2021 precinct fabric Ordinance O-2021.06 writes the plan in) nest in it, the worst at 99.6% of its area, pinned and re-measured on every build; the county's own Citizen's Guide precinct list agrees, Cahokia and the Shipman and Girard splits included; and the county's 44,967 people are placed exactly once, matching each district's voting-district sum to the person (scripts/build_macoupin_board_districts.py)."
       },
       {
         "file": "knox-county-board-districts.json",
@@ -3223,6 +3223,11 @@
         "note": "Chicago's city elections (mayor, clerk, treasurer, alderpersons and police district councils), precinct by precinct, as a second results file on the Election Results layer (moreElections), in the layout election-results.json uses; each precinct's own counts sit in chicago-election-results/ward-NN.json, fetched on a click and never cached by the worker. Holds no contests until the Chicago Board of Election Commissioners publishes a count (build_chicago_election_results.py --placeholder), and the layer does not offer it until then. Network-first: the count changes through election night and daily until certified"
       },
       {
+        "file": "chicago-runoff-results.json",
+        "min_keys": 11,
+        "note": "The runoff of Chicago's city election (mayor, clerk and treasurer where nobody won more than half in February, and the wards where no alderperson did), precinct by precinct, as a third results file on the Election Results layer (moreElections), in the layout election-results.json uses, listing only the precincts whose ballot had a runoff race so the rest still show February's; each precinct's own counts sit in chicago-runoff-results/ward-NN.json, fetched on a click and never cached by the worker. Holds no contests until the Chicago Board of Election Commissioners publishes a count (build_chicago_election_results.py --placeholder), and the layer does not offer it until then. Network-first: the count changes through election night and daily until certified"
+      },
+      {
         "file": "ccbr-roster.json",
         "min_keys": 3
       },
@@ -3627,7 +3632,7 @@
     ]
   },
   "sw": {
-    "cache_name": "districtry-il-shell-v50",
+    "cache_name": "districtry-il-shell-v54",
     "shell_urls": [
       "./",
       "./sources.html",
@@ -3934,7 +3939,7 @@
     },
     {
       "file": "update-adams-county-board-roster.yml",
-      "purpose": "Adams County Board roster (certified canvasses on platinumelectionresults.com; also the backfill tripwire for the unread November 2022 canvass)",
+      "purpose": "Adams County Board roster (2024 certified canvass on platinumelectionresults.com, plus the county's November 2026 canvass carried in the builder from 7 Dec 2026)",
       "schedule": "Sat 20:00 UTC"
     },
     {
@@ -4089,7 +4094,7 @@
     },
     {
       "file": "update-chicago-city-election-results.yml",
-      "purpose": "Read every race's precinct results for Chicago's city election from the Chicago Board of Elections, finding the Board's results page by the election's date, and rebuild il/data/app/chicago-election-results.json and its ward files; reads nothing before the polls close and stops once the results are certified; on election night and the morning after it merges its own pull request once the checks pass, unless a vote count went down or a race, candidate or precinct is gone, in which case the update is held for a look; at any other time it opens a PR that waits for review",
+      "purpose": "Read every race's precinct results for Chicago's city election and for its runoff from the Chicago Board of Elections, finding each election's results page by its date, and rebuild il/data/app/chicago-election-results.json or il/data/app/chicago-runoff-results.json and its ward files; reads nothing before an election's polls close and stops once its results are certified, and holds the runoff's first count unless its races are the ones February's certified count sent to a runoff; on election night and the morning after it merges its own pull request once the checks pass, unless a vote count went down or a race, candidate or precinct is gone, in which case the update is held for a look; at any other time it opens a PR that waits for review",
       "schedule": "daily 12:50 UTC"
     },
     {
@@ -4103,7 +4108,7 @@
     "address": "Photon (Chicago-bounded type-ahead)",
     "unbounded": "Photon (whole-coverage, sibling-metro lookup)",
     "poi": "Nominatim (office-address pin lookup, Illinois-bounded, serial >=1s queue)",
-    "search_placeholder": "Search an Illinois address"
+    "search_placeholder": "Address or district name"
   },
   "palette": {
     "accent": "#6d3fd1",
@@ -4138,11 +4143,11 @@
     "head": {
       "title": "What district am I in? Chicago — districtry Illinois",
       "description": "Search any Chicago or Illinois address or ZIP — your ward, police district, school board, county board, state and U.S. House seats, and who holds each one.",
-      "og_title": "What district am I in? Chicago — districtry Illinois",
-      "og_description": "Click the map or search any Chicago address to see every civic district that covers it — ward, police district, community area, congressional and state districts, school zones — and who represents you.",
-      "og_image_alt": "districtry Illinois — a map of Chicago with the question: which districts cover this point, and who represents you?",
-      "twitter_title": "What district am I in? Chicago — districtry Illinois",
-      "twitter_description": "See every civic district that covers a Chicago address — ward, police district, community area, congressional and state districts, school zones — and who represents you."
+      "og_title": "Illinois district lookup — districtry Illinois",
+      "og_description": "Click the map or search any Illinois address to see every civic district that covers it — ward, county board, school district, state and U.S. House seats — and who represents you.",
+      "og_image_alt": "districtry Illinois — every district that covers a point, and who represents it.",
+      "twitter_title": "Illinois district lookup — districtry Illinois",
+      "twitter_description": "See every civic district that covers an Illinois address, and who represents you."
     },
     "analytics": {
       "goatcounter_url": "https://districtry.goatcounter.com/count"

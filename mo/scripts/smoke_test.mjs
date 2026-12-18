@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "38.57910,-92.17290"; // Missouri State Capitol, 201 W. Capitol Avenue, Jefferson City, Cole County
-const OFFLINE = ["county", "us-house", "mo-senate", "mo-house"];
-const EXPECT_DISTRICT = { "county": "Cole County", "us-house": "3", "mo-senate": "6", "mo-house": "60" };
+const OFFLINE = ["county", "us-house", "mo-senate", "mo-house", "mo-judicial-circuit"];
+const EXPECT_DISTRICT = { "county": "Cole County", "us-house": "3", "mo-senate": "6", "mo-house": "60", "mo-judicial-circuit": "19th Judicial Circuit" };
 const NEGATIVE_POINT = "40.30000,-95.95000"; // Nemaha County, NEBRASKA, about 25 km from Missouri's outline and west of the Missouri River — outside Missouri and inside permalink_gate (maxLat 40.80, minLng -96.00), so the app answers a selection there and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state and county layers name Nebraska and Nemaha County (STATE 31) here (control: the State Capitol returns Missouri and Cole County). THIS POINT WAS IN FRANKLIN COUNTY, KANSAS (38.6156, -95.2678) UNTIL KANSAS'S GO-LIVE (batch 3 of the state-level launch), which made the old point a routing case. NEBRASKA'S OUTLINE HAS COVERED THIS ONE SINCE THE CHANGE THAT PUBLISHED NEBRASKA (batch 4, written 2026-11-12), which found it inside Nebraska's outline in fleet-outlines.json and no other, AND THE POINT STAYS: measured that day on a 0.05-degree grid, no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so there is nowhere left to move it to. It is still outside Missouri and outside every shipped boundary file, which is all the checks that boot on it or select it ask, and a selection the app makes itself never leaves; the click that had to stay here became a Nebraska routing case in the same change, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Missouri";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MissouriExplorer";
@@ -87,9 +87,9 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inMissouri, so it hides in Nebraska; the
+// anchors take the honest "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 // Check 10's points: Christian's from its larger district's pole of
 // inaccessibility, Henry's the one check 9 uses.
 const CHRISTIAN_POINT = "36.95028,-93.04376";
@@ -128,6 +128,112 @@ const LINN_POINT = "39.93356,-93.25998";
 // shipped file draws it (shapely polylabel, 2026-10-27), traced from the
 // scan its clerk's office sent.
 const STE_GENEVIEVE_POINT = "37.81431,-90.14644";
+// The poles of inaccessibility of Bollinger's First District, traced in
+// Lorance township from the plat-book page its clerk's office sent, and of
+// Lewis's Northern and Livingston's Western Districts, whole townships from
+// the maps their clerks' offices sent, as the shipped file draws them
+// (shapely polylabel, 2026-11-18).
+const BOLLINGER_POINT = "37.20400,-90.09584";
+const LEWIS_POINT = "40.15735,-91.68940";
+const LIVINGSTON_POINT = "39.69838,-93.67201";
+// The pole of inaccessibility of Cedar's Northern District, Box, Cedar and
+// Washington townships from the map the county sent, as the shipped file draws
+// it (shapely polylabel, 2026-11-24); TIGERweb names Box township, Cedar
+// County there (control: the State Capitol answers Jefferson township, Cole).
+const CEDAR_POINT = "37.82582,-93.99197";
+// The pole of inaccessibility of Grundy's First District inside Trenton
+// township, the part its clerk lists as Trenton Wards 1 and 4, as the shipped
+// file draws it (shapely polylabel, 2026-11-25); TIGERweb names Trenton
+// township and the 2020 Trenton Ward 4 precinct there (control: the State
+// Capitol answers Jefferson township, Cole).
+const GRUNDY_POINT = "40.06156,-93.52863";
+// The pole of inaccessibility of Pettis's Eastern District inside Sedalia
+// township, the part the clerk's posted map colours East, as the shipped file
+// draws it (shapely polylabel, 2026-12-01); TIGERweb names Sedalia township and
+// the 2020 3rd Ward 3rd Precinct there (control: the State Capitol answers
+// Jefferson township, Cole).
+const PETTIS_POINT = "38.69634,-93.20143";
+// The pole of inaccessibility of Johnson's Western District inside Warrensburg
+// township, as the shipped file draws it (shapely polylabel, 2026-12-01), west
+// of the city limits where the Elections Office's map shades it Western;
+// TIGERweb names Warrensburg township and the 2020 Warrensburg Southwest
+// precinct there (control: the State Capitol answers Jefferson township, Cole).
+const JOHNSON_POINT = "38.72367,-93.76878";
+// The pole of inaccessibility of Stoddard's Second District (Liberty and Elk
+// townships), as the shipped file draws it (shapely polylabel, 2026-12-01);
+// TIGERweb names Liberty township, county 207, there (control: the State
+// Capitol answers Jefferson township, Cole).
+const STODDARD_POINT = "36.71514,-89.99059";
+// The pole of inaccessibility of Newton's Second District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names the 2020 West
+// Neosho voting district, county 145, there, which the clerk's list puts in
+// District #2 (control: the State Capitol answers JC-Ward 2 Precinct 1, Cole).
+const NEWTON_POINT = "36.85547,-94.41457";
+// The pole of inaccessibility of Dallas's Northern District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names the 2020 Grant
+// voting district, county 059, there, which the county lists in the North
+// (control: the State Capitol answers JC-Ward 2 Precinct 1, Cole).
+const DALLAS_POINT = "37.77692,-93.05747";
+// The pole of inaccessibility of Caldwell's Western District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names Mirabile
+// township, county 025, there (control: the State Capitol answers Jefferson
+// township, Cole).
+const CALDWELL_POINT = "39.69817,-94.11754";
+// The pole of inaccessibility of Lafayette's Southern District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names Washington
+// township, county 107, there (same control).
+const LAFAYETTE_POINT = "39.00798,-93.86542";
+// The pole of inaccessibility of Pemiscot's First District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names the 2020
+// Pascola voting district and Pascola township, county 155, there, which the
+// clerk's list puts in District 1 (control: the State Capitol answers JC-Ward 2
+// Precinct 1 and Jefferson township, Cole).
+const PEMISCOT_POINT = "36.28215,-89.85711";
+// The pole of inaccessibility of Callaway's Western District, as the shipped
+// file draws it (shapely polylabel, 2026-12-01); TIGERweb names Summit
+// township, county 027, there (control: the State Capitol answers Jefferson
+// township, Cole).
+const CALLAWAY_POINT = "38.66955,-92.13157";
+// The pole of inaccessibility of Pike's Eastern District, as the shipped file
+// draws it (shapely polylabel, 2026-12-02); TIGERweb names Prairieville
+// township, county 163, there (control: the State Capitol answers Jefferson
+// township, Cole).
+const PIKE_POINT = "39.31273,-90.97509";
+// The pole of inaccessibility of Washington's First District, as the shipped
+// file draws it (shapely polylabel, 2026-12-02); TIGERweb names Richwoods
+// township, county 221, there (same control).
+const WASHINGTON_POINT = "38.08357,-90.83157";
+// The pole of inaccessibility of Morgan's Western District inside Osage
+// township, as the shipped file draws it (shapely polylabel, 2026-12-02), west
+// of the red line on the scan; TIGERweb names Osage township, county 141, and
+// the 2020 Laurie precinct there (control: the State Capitol answers Jefferson
+// township and JC-Ward 2 Precinct 1, Cole).
+const MORGAN_POINT = "38.22706,-92.7895";
+// The pole of inaccessibility of Greene's First District, as the shipped file
+// draws it (shapely polylabel, 2026-12-03); TIGERweb names Center No. 3
+// township, county 077, there, and the county's own precinct layer answers
+// 3rd Center, commission 1 (control: the State Capitol answers Jefferson
+// township, Cole, and no record of the county's layer).
+const GREENE_POINT = "37.2723,-93.45356";
+// The pole of inaccessibility of the part of Osage's Washington township east
+// of the straight line on its clerk's page, as the shipped file draws it
+// (shapely polylabel, 2026-12-03), 66 pixels east of that line on the scan:
+// the Eastern District. TIGERweb names Washington township, county 151, and
+// the 2020 Freeburg precinct there (control: the State Capitol answers
+// Jefferson township and JC-Ward 2 Precinct 1, Cole).
+const OSAGE_POINT = "38.34328,-91.8481";
+// The pole of inaccessibility of Moniteau's First District, as the shipped
+// file draws it (shapely polylabel, 2026-12-04), green on its clerk's map;
+// TIGERweb names Walker township, county 135, and the 2020 Walker West
+// precinct there (control: the State Capitol answers Jefferson township and
+// JC-Ward 2 Precinct 1, Cole).
+const MONITEAU_POINT = "38.67847,-92.51717";
+// The pole of inaccessibility of Adair's First District, as the shipped file
+// draws it (shapely polylabel, 2026-12-07), in the part of precinct KV2 east
+// of the map's line on its clerk's map; TIGERweb names Benton township,
+// county 001, Kirksville city and the 2020 Southeast 2 precinct there
+// (control: the State Capitol answers Jefferson township, Cole).
+const ADAIR_POINT = "40.1816,-92.5678";
 // Inside the Census's 2020 Marshall 4 precinct, the half of Marshall township
 // Saline's clerk lists in the Northern District, 4.1 km from any edge.
 const SALINE_POINT = "39.1534,-93.246";
@@ -379,12 +485,15 @@ try {
         return wantGlow ? !!pane.querySelector("path.dst-glow") : true;
       }, needRegion, { timeout: QUERY_TIMEOUT }).then(() => true, () => false);
     }
-    // Springfield, Greene County: inside Missouri, and Greene's commission
-    // lines are not drawn (it is not in mo-commission-counties.json, which
-    // validate_index.py holds the coverage ring to).
-    const BAND_PROBE = { region: "Missouri", label: "Springfield, Greene County",
+    // Columbia, Boone County: inside Missouri, and Boone's commission lines
+    // are not drawn (it is not in mo-commission-counties.json, which
+    // validate_index.py holds the coverage ring to). TIGERweb names Boone
+    // County and Columbia township here (control: the State Capitol answers
+    // Cole County), measured 2026-12-03. It was Springfield, Greene County,
+    // until Greene's districts were drawn that day.
+    const BAND_PROBE = { region: "Missouri", label: "Columbia, Boone County",
                          label_says: "County commission districts not drawn yet",
-                         lat: 37.2090, lng: -93.2923 };
+                         lat: 38.9517, lng: -92.3341 };
     const ready = await washPainted(true);
     check(`the wash painted its region band, so the band wording can be read (${BAND_PROBE.region})`,
       ready, ready ? "scope-mask pane carries dst-glow" :
@@ -730,7 +839,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -908,17 +1021,19 @@ try {
     const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
-        name: "a city names itself a city, alongside the county",
+        name: "a city names itself a city, alongside the county, and names its mayor and council",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2937000", NAME: "Jefferson City city", BASENAME: "Jefferson City", STATE: "29", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Jefferson City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/Status/, /Incorporated town/, /Incorporated village/, /County card names/]
+        want: [/Jefferson City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Councilmember, Ward 1/, /elected by Ward 1/, /How the seats are elected/],
+        reject: [/Status/, /Incorporated town/, /Incorporated village/, /County card names/, /Not named here/]
       },
       {
         name: "a town names itself a town, not a city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2902044", NAME: "Arrow Rock town", BASENAME: "Arrow Rock", STATE: "29", LSADC: "43", FUNCSTAT: "A" },
-        want: [/Arrow Rock town/, /Incorporated town/],
+        want: [/Arrow Rock town/, /Incorporated town/, /Not named here/,
+          /Missouri's 27\s+cities of 25,000 people or more/],
         reject: [/Incorporated city/, /Incorporated village/]
       },
       {
@@ -946,7 +1061,9 @@ try {
         name: "the City of St. Louis says it belongs to no county, never alongside one, and that the County card names its officials",
         layer: "municipality", service: PLACES,
         props: { GEOID: "2965000", NAME: "St. Louis city", BASENAME: "St. Louis", STATE: "29", LSADC: "25", FUNCSTAT: "A" },
-        want: [/St\. Louis city/, /Independent city — the City of St\. Louis belongs to no county/, /The County card names them/],
+        want: [/St\. Louis city/, /Independent city — the City of St\. Louis belongs to no county/,
+          /The city's other elected officials/, /The County card names them/, /Alderperson, Ward 1/,
+          /President of the Board/],
         reject: [/alongside the county/, /Not named here/, /Status/]
       },
       {
@@ -1138,8 +1255,9 @@ try {
   //        executive's office named with the reason no one is named for it
   //        (the recall the roster's edition predates);
   //      - the City of St. Louis: the mayor, the president of the Board of
-  //        Aldermen, and the sentence saying the roster names no ward
-  //        alderman;
+  //        Aldermen, the sentence saying the roster names no ward alderman,
+  //        and the one sending the reader to the City card and the City
+  //        Council District layer, which name them;
   //      - Clay County: a seven-member commission;
   //      - St. Charles County: the council's own e-mail address, on the
   //        office block and on no member's row;
@@ -1207,7 +1325,7 @@ try {
             ? text.includes("This app does not have a map of the line between them yet")
             : text.includes("This app does not have a map of those districts yet, so it cannot say which of them represents this point."))
         : o.kind === "city"
-          ? text.includes("This app does not draw the city's wards yet") && (!o.bodyNote || text.includes(o.bodyNote))
+          ? text.includes("the City Council District layer draws the wards") && (!o.bodyNote || text.includes(o.bodyNote))
           : text.includes("The county executive is elected by the whole county.") &&
               text.includes(`Each of the ${seats.length} members of the ${o.kind}`);
       const creditOk = /Where these names come from/i.test(text) &&
@@ -1271,7 +1389,7 @@ try {
     const drawn = shipped("mo-commission-counties.json");
     const seatOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.seat === p.seat) || {};
     const presidingOf = (p) => ((roster[p.countyfips] || {}).seats || []).find((s) => s.countywide) || {};
-    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
+    for (const pt of [POINT, CHRISTIAN_POINT, LAWRENCE_POINT, CASS_POINT, HOWARD_POINT, DENT_POINT, ST_CLAIR_POINT, AUDRAIN_POINT, NEW_MADRID_POINT, CAPE_GIRARDEAU_POINT, DOUGLAS_POINT, LINN_POINT, STE_GENEVIEVE_POINT, BOLLINGER_POINT, LEWIS_POINT, LIVINGSTON_POINT, CEDAR_POINT, GRUNDY_POINT, PETTIS_POINT, JOHNSON_POINT, STODDARD_POINT, NEWTON_POINT, DALLAS_POINT, CALDWELL_POINT, LAFAYETTE_POINT, PEMISCOT_POINT, CALLAWAY_POINT, PIKE_POINT, WASHINGTON_POINT, MORGAN_POINT, GREENE_POINT, OSAGE_POINT, MONITEAU_POINT, ADAIR_POINT, SALINE_POINT, PERRY_POINT, IRON_POINT, SCOTT_POINT]) {
       const at = propsAt(fc, pt);
       const p = at[0] || {};
       const mine = seatOf(p), pres = presidingOf(p);
@@ -1280,6 +1398,12 @@ try {
       const info = await cardText(page, "county-commissioner");
       const text = info.text || "";
       const whereOk = p.source === "cole" ? text.includes("MidMO GIS")
+        : p.source === "townships" && (p.byPrecinct || p.byLine)
+          ? (p.sentOn ? text.includes(`a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`)
+            : text.includes(`clerk's own posted township map draws them, read on ${longDate(p.read)}`)) &&
+            text.includes(p.byLine ? "inside the township the map's line cuts through, along a straight line carried on from the township line the map's line follows"
+              : "inside a township the map splits, its 2020 voting precinct lines") &&
+            !text.includes("made of whole townships") && !text.includes("clerk pointed this app")
         : p.source === "townships" && p.sentOn
           ? text.includes("made of whole townships") &&
             text.includes(`map the county clerk's office sent to this app draws them, each made of whole townships, drawn here from the Census Bureau's township lines on ${longDate(p.sentOn)}`)
@@ -1288,6 +1412,10 @@ try {
             text.includes(`clerk pointed this app to that map on ${longDate(p.pointedOn)}`)
           : p.source === "sent"
             ? text.includes(`own office sent them to this app on ${longDate(p.sentOn)}`)
+          : p.source === "traced" && p.fromFile
+            ? text.includes(`commission districts as a map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`) &&
+              text.includes("draws the line as a path, not a picture") && text.includes("a block can be on the wrong side") &&
+              !text.includes("scanned") && !text.includes("by hand")
           : p.source === "traced"
             ? text.includes(`scanned map the county clerk's office sent to this app draws them on ${longDate(p.sentOn)}`) &&
               text.includes("traced the line by hand") && text.includes("a block can be on the wrong side")
@@ -1299,10 +1427,23 @@ try {
             ? text.includes(`county clerk described them to this app on ${longDate(p.describedOn)}: the ${p.cityDistrict} is the City of ${p.city} and the other district is the rest of the county`) &&
               text.includes("city limits are drawn here from the county's own map at SEMO GIS") &&
               text.includes("annexes land") && !text.includes("clerk pointed this app")
+          : p.source === "ballot"
+            ? text.includes("own precinct layer records them, precinct by precinct") &&
+              text.includes(`GIS office sent this app a map of the two districts on ${longDate(p.sentOn)}`) &&
+              !text.includes("SEMO GIS") && !text.includes("clerk pointed this app")
           : p.source === "arcgis"
             ? text.includes(`${p.county}'s own map at SEMO GIS`) &&
               (p.pointedOn ? text.includes(`clerk pointed this app to that map on ${longDate(p.pointedOn)}`)
                 : !text.includes("clerk pointed this app"))
+          : p.source === "listed" && p.approximate
+            ? text.includes(`commission districts as the county listed them, precinct by precinct on ${longDate(p.listedOn)}`) &&
+              text.includes("2020 lines of the precincts the list puts in it") &&
+              text.includes("This line is approximate: the county wrote that its own line is slightly different") &&
+              !text.includes("may be older than the county's own")
+          : p.source === "listed" && p.precinctsOnly
+            ? text.includes(`county clerk listed them, precinct by precinct on ${longDate(p.listedOn)}`) &&
+              text.includes("2020 lines of the precincts the list puts in it") &&
+              text.includes("2020 and may be older than the county's own") && !text.includes("township")
           : p.source === "listed" && p.byStreet
             ? text.includes(`county clerk listed them, precinct by precinct on ${longDate(p.listedOn)}`) &&
               text.includes("on each side of the streets the clerk named") &&
@@ -1318,7 +1459,7 @@ try {
         at.length === 1 && !!drawn[p.countyfips] && !info.error && !!mine.name && !!pres.name &&
           text.includes(p.seat) && text.includes(mine.name) && text.includes(pres.name) &&
           whereOk && (p.source === "sent" || p.source === "traced" || p.source === "listed" || (p.source === "townships" && p.sentOn) || text.includes(`read on ${longDate(p.read)}`)) &&
-          (p.byStreet ? !/has not checked this line/.test(text)
+          (p.byStreet || p.precinctsOnly || p.approximate || p.source === "ballot" ? !/has not checked this line/.test(text)
             : /has not checked this line against the precinct records/.test(text)) &&
           /Where these names come from/.test(text),
         `districts here=${at.length} ${text.slice(0, 140)}`);
@@ -1357,6 +1498,188 @@ try {
         `named=${named.length} ${text.slice(0, 100)}`);
       await context.close();
     }
+  }
+
+  // 11. THE JUDICIAL CIRCUIT CARD names the circuit, its counties and its
+  //     presiding judge, read from the shipped roster. The State Capitol is in
+  //     the 19th (Cole County); a point at the Gateway Arch, measured inside
+  //     the city of St. Louis in state-counties.json, is in the 22nd, which is
+  //     the city alone and must not be called a county.
+  {
+    const judges = shipped("mo-district-judges.json");
+    for (const [where, point, unit, want, refuse] of [
+      ["the State Capitol", POINT, "19", [/19th Judicial Circuit/, /Cole County/], []],
+      ["the Gateway Arch", "38.62470,-90.18480", "22", [/22nd Judicial Circuit/, /The city of St\. Louis/],
+        [/city County/]]
+    ]) {
+      const presiding = ((judges[unit] || {}).judges || []).find((s) => s.role === "Presiding Judge") || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=mo-judicial-circuit`);
+      const card = await cardText(page, "mo-judicial-circuit");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      const leaked = refuse.filter((re) => re.test(text));
+      check(`the judicial circuit card at ${where} names its circuit, its ground and its presiding judge`,
+        !card.error && !!presiding.name && text.includes(presiding.name) && missing.length === 0 &&
+          leaked.length === 0 && /Where the names come from/.test(text),
+        `missing=${missing} leaked=${leaked} ${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+  // 12. THE 27 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND NINETEEN CITIES' WARDS ARE DRAWN (mo-city-councils.json and
+  //     mo-city-wards.json, since 2026-11-28). The ward at each point and
+  //     every name are read from the shipped files, so the fixture moves with
+  //     a rebuild. Each ward point is more than 400 m inside its ward on the
+  //     map it is drawn from (city_ward_maps --check holds it there).
+  //       - The City card at the Capitol, in Jefferson City, names the mayor
+  //         and all 10 members and says the city's wards are not drawn; in
+  //         St. Louis it names the mayor, the Board's president and all 14
+  //         ward aldermen and says the City Council District layer draws the
+  //         wards; in Kirkwood, whose whole city elects every seat, it names
+  //         all 7, says the page was read once by hand and says nothing about
+  //         wards; in Independence it prints District 1 as vacant; in Kansas
+  //         City it names all 13 and says the page was read once by hand.
+  //       - The ward card in St. Louis, Kansas City, Springfield, Liberty and
+  //         Florissant names the ward's own members alone and says what the
+  //         whole city elects.
+  //       - In Kirkwood and in Mehlville no ward is drawn, and the card says
+  //         which cities it draws.
+  {
+    const wards = shipped("mo-city-wards.json");
+    const councils = shipped("mo-city-councils.json");
+    const STL = "38.65679,-90.19764";
+    const KC = "38.94034,-94.57703";
+    const INDEPENDENCE = "39.05389,-94.42651";
+    const KIRKWOOD = "38.57936,-90.42088";
+    const MEHLVILLE = "38.50231,-90.31445";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "2937000", word: "Jefferson City city", count: 11,
+        want: [/This app does not draw Jefferson City's wards yet/, /Councilmember, Ward 5/, /elected by Ward 5/],
+        reject: [/read once by hand/, /City Council District layer draws/, /Not named here/] },
+      { point: STL, geoid: "2965000", word: "St. Louis city", count: 16,
+        want: [/City Council District layer draws St\. Louis's wards/, /President of the Board/,
+          /Alderperson, Ward 14/, /elected by Ward 14/, /The County card names them/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: KIRKWOOD, geoid: "2939044", word: "Kirkwood city", count: 7,
+        want: [/read once by hand in a web browser/, /Council, At large/],
+        reject: [/City Council District layer draws/, /does not draw/, /Not named here/] },
+      { point: INDEPENDENCE, geoid: "2935000", word: "Independence city", count: 6,
+        want: [/Vacant/, /Independence's own page shows this seat as vacant/, /Councilmember, District 1/,
+          /City Council District layer draws Independence's districts/],
+        reject: [/read once by hand/, /does not draw/, /Not named here/] },
+      { point: KC, geoid: "2938000", word: "Kansas City city", count: 13,
+        want: [/read once by hand in a web browser/, /Councilmember, At large, District 1/,
+          /Councilmember, District 6/, /elected by District 6/],
+        reject: [/does not draw/, /Not named here/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: STL, geoid: "2965000", label: "Ward 14", word: "St. Louis", whole: "The mayor and one alderperson. The City card names them." },
+      { point: KC, geoid: "2938000", label: "District 6", word: "Kansas City", whole: "The mayor and five councilmembers. The City card names them." },
+      { point: "37.14321,-93.25893", geoid: "2970000", label: "Zone 4", word: "Springfield", whole: "The mayor and four council members. The City card names them." },
+      { point: "39.21906,-94.40313", geoid: "2942032", label: "Ward 4", word: "Liberty", whole: "The mayor. The City card names the mayor." },
+      { point: "38.80475,-90.29141", geoid: "2924778", label: "Ward 9", word: "Florissant", whole: "The mayor. The City card names the mayor." }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      // a seat tied to the ward is named on its card, whoever elects it
+      // (Kansas City's at-large member for each district)
+      const mine = rec.seats.filter((s) => s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = (info.text || "").replace(/\s+/g, " ");
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own members alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length >= 1 && own.length === mine.length &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(c.whole) && !!unit.drawnFrom && unit.drawnFrom.includes(c.word) &&
+          text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Kirkwood", KIRKWOOD], ["Mehlville", MEHLVILLE]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn ward, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district or ward this map draws/.test(none.text || "") &&
+          /those of 19 Missouri cities/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+  // 13. VOTING PRECINCT, DRAWN COUNTY BY COUNTY (mo-precincts.json, since
+  //     2026-11-29):
+  //       - At a point in Greene County the card names the precinct the
+  //         shipped file puts there, by number, whose map it is (the sample
+  //         ballot map on the county's election website), the layer's date in
+  //         the engine's "layer" wording, and links the Secretary of State's
+  //         voter page.
+  //       - At a point in Cole County no precinct is drawn (no precinct map
+  //         was found), and the card says which counties the map draws.
+  {
+    const precincts = shipped("mo-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Greene's outline
+    // 12.8 km from its edge (211 m inside voting district 9B, where the
+    // sample ballot map's own layer also answers 9B), and inside Cole's 10.3 km
+    const GREENE = "37.20900,-93.29230";
+    const COLE = "38.50000,-92.28000";
+    const hits = propsAt(precincts, GREENE);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${GREENE}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Greene County names the precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "29077" && !!unit.number &&
+        text.includes("Precinct " + unit.number) &&
+        /sample ballot map on Greene County's election website/.test(text) &&
+        /This layer was last edited on/.test(text) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Secretary of State/.test(link.text) &&
+        link.href.includes("sos.mo.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${COLE}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in Cole County is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, COLE).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /10 of Missouri's 114 counties and the City of St. Louis/.test(none.text || "") &&
+        /board of election commissioners/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
   }
 } finally {
   await browser.close();

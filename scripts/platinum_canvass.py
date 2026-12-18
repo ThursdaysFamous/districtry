@@ -41,6 +41,9 @@ import requests
 if os.path.dirname(os.path.abspath(__file__)) not in sys.path:
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from scraper_common import UA_HEADERS_ROSTER_BOT  # noqa: E402  (shared machinery)
+# name_case moved to scraper_common so builders outside this tree can use it
+# without pymupdf; kept importable here for the Illinois callers
+from scraper_common import name_case  # noqa: E402,F401
 
 REPORT_URL = "https://platinumelectionresults.com/history/reports/summary/{slug}/{cid}"
 RESULTS_HOME = "https://platinumelectionresults.com/history"
@@ -156,58 +159,4 @@ def contests(text):
                     "candidates": candidates})
     return out
 
-
-def name_case(raw):
-    """Title-case a canvass name without inventing punctuation.
-
-    The canvasses print names in capitals ("DAVID DL MCCLEARY"). Casing them is
-    unavoidable; adding periods, expanding initials or guessing an internal
-    capital is not, so none of that happens here. "Mc" is the one exception and
-    it is a rule rather than a guess: McCleary, never Mccleary. Prefixes this
-    file cannot decide (De-, Van-, O') are left alone deliberately — Adams's own
-    2018 canvass carries a DEMOSS whom local reporting spells DeMoss, and
-    guessing which is right is exactly the error the honesty rules forbid.
-    """
-    out = []
-    for word in str(raw).split():
-        parts = []
-        for piece in word.split("-"):
-            if not piece:
-                parts.append(piece)
-                continue
-            # QUOTED NICKNAMES keep their quotes and still get cased on the
-            # LETTERS: Williamson's canvass prints JAMES "JIM" MARLO, and
-            # capitalize() on a token whose first character is a quote lowercases
-            # the whole thing — "jim". The quotes are peeled off, the inside is
-            # cased by the rules below, and they are put back exactly as printed.
-            lead = ""
-            trail = ""
-            while piece and not piece[0].isalnum():
-                lead += piece[0]
-                piece = piece[1:]
-            while piece and not piece[-1].isalnum():
-                trail = piece[-1] + trail
-                piece = piece[:-1]
-            if not piece:
-                parts.append(lead + trail)
-                continue
-            up = piece.upper()
-            if len(up) > 3 and up.startswith("MC"):
-                parts.append(lead + "Mc" + up[2:].capitalize() + trail)
-            elif len(piece) == 1:
-                parts.append(lead + up + trail)
-            elif len(up) == 2 and not set(up) & set("AEIOUY"):
-                # RUN-TOGETHER INITIALS, which this county actually publishes:
-                # District 6 is "DAVID DL MCCLEARY" in the general canvass and
-                # "DAVID D.L. MCCLEARY" in the primary. Capitalising it as a
-                # word gives "Dl", which reads as a name and is not one. A
-                # two-letter token with no vowel is initials; one with a vowel
-                # (Jo, Al, Ed) is a name and is left alone. The periods the
-                # primary prints are NOT added back — the seating canvass is
-                # what this row cites, and punctuation is not ours to invent.
-                parts.append(lead + up + trail)
-            else:
-                parts.append(lead + piece.capitalize() + trail)
-        out.append("-".join(parts))
-    return " ".join(out)
 

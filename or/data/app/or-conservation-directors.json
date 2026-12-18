@@ -1,0 +1,1849 @@
+{
+ "baker-valley": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Myron Miles",
+    "role": "Chair",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Deryl Leggett",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Mike T. Williams",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Joel Rohner",
+    "role": "Vice Chair",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Dean Defrees",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jaclynn R. Gambill (West)",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Tim A. Kerns",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Baker Valley Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "benton": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "David Keith Barron",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Marcella Hinkels",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Nate Johnson",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Greg Jones",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Kerry Hastings",
+    "role": "Secretary",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Aubrey Cloud",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 2",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   }
+  ],
+  "name": "Benton Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "burnt-river": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "David Nygard",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Diana Fillmore",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Joseph Bryan Hardy",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Mark Allen Fillmore",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Edward Sullivan",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Burnt River Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "clackamas": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Jesse Nelson",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "James (Jim) Johnson",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Joseph Matteo",
+    "role": "Secretary",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Joan Zuber",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Donald Guttridge",
+    "role": "Chair",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Jan Lee",
+    "role": "Vice Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Roger Fantz",
+    "role": "Treasurer",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Clackamas Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "clatsop": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "appointed": true,
+    "name": "Keri Anne Rengo Domer",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Robin Golubickas",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ted Warila",
+    "role": "Vice Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Cary Johnson",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Timothy Meier",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Mike Seppa",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Clara Sroufe",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Clatsop Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "columbia": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Paul Gibbons",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Jason Busch",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Alfred Alex Devin",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Dave Freytag",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Debra Brimacombe",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "William (Bill) Eagle",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Michael Calhoun",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Columbia Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "coos": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Adela Villers",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Cindy Gant",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Jonathan Morse",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "Zone 4",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "seat": "Zone 5",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Ernie Newton",
+    "role": "Treasurer",
+    "seat": "At Large 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Mark Villers",
+    "role": "Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Coos Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "crook-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Jason Dennis",
+    "role": "Chair",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Marcus Rossi",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Gary Bedortha",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "John William Dehler III",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Zach Flegel",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Crook County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "curry-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Nick Puhl",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Michael Roberts",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "K. Lynne Johnson Dewald",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jeremy Ray Knapp",
+    "role": "Secretary/Treasurer",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Steve Kalina",
+    "role": "Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Curry County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "deschutes": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "appointed": true,
+    "name": "Adam Huemoller",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Martha Ann Meeker",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "Zone 3",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "James Warren",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Andrew Aasen",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Robin Vora",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Brian Lepore",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Deschutes Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "douglas": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "John Estill",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Scott Hendy",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "David Briggs",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 1",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "appointed": true,
+    "name": "Diana Woodward",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Douglas Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "eagle-valley": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Tom Smit",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Kyle Ransom",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Rick Jackson",
+    "role": "Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Ron Still",
+    "role": "Vice Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Deven Thompson",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Eagle Valley Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "east-multnomah": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Mary Colombo",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Laura Masterson",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Brad Hunter",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ramona DeNies",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jasmine Zimmer-Stucky",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "East Multnomah Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "fort-rock-silver-lake": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Conley Kittredge",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Jeremiah Thorstead",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Chaylon Shuffield",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Shane Forman",
+    "role": "Vice Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Scott Duffner",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Fort Rock/Silver Lake Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "gilliam-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Chet Wilkins",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Richard Harper",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "John Anderson",
+    "role": "Vice Chair",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Jordan B. Maley",
+    "role": "Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Doug Potter",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Gilliam County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "grant": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Joanne Keerins",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Rick Henslee",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Pat Voigt",
+    "role": "Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Phil St. Clair",
+    "role": "Vice Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Roger Ediger",
+    "role": "Secretary",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Grant Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "harney": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Susan Kay Doverspike",
+    "role": "Vice Chair",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Scott Franklin",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Carol Dunten",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Stacy Davies",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ken Bentz",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Sue Ramsay",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jeff Hussey",
+    "role": "Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Harney Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "hood-river": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Pete Siragusa",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Brian Nakamura",
+    "role": "Chair",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Ben Saur",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Andrew Halliday",
+    "role": "Secretary/Treasurer",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Annie Robinson",
+    "role": "Vice Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Hood River Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "illinois-valley": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Katherine Mechling",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Rhett Nelsen",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Robert Webb II",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Katrina Poydack",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Zachary Robinson",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Matthew Robinson",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Janice Denney",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Illinois Valley Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "jackson": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Frank Baratta",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Brian “Blake” Elliott",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Maxine Cass",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Don Hamann",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Ron Hillers",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Katelyn Detweiler",
+    "seat": "At Large 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Stan Dean",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Jackson Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "jefferson-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "seat": "Zone 1",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Brad Klann",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Craig Weigand Jr.",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Lloyd Forman",
+    "role": "Chair",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Curt Locke",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Gary Richards",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Robert Galyen",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Jefferson County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "keating": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "John Wirth",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Eric Porter",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Curt Nelson",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Scott Wilde",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Skyler Martin",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Keating Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "klamath": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Lyndon Kerns",
+    "role": "Treasurer",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Kenneth Masten",
+    "role": "Chair",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Earl Miller",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Robert Douglas",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jolene Moxon",
+    "role": "Vice Chair",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "David Cone",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Charles Dehlinger",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Klamath Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "lakeview": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Mary Woodworth",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Thomas Flynn",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Phil Shullanberger",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Clark Maxwell",
+    "role": "Vice Chair",
+    "seat": "At Large 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Scott Warner",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Lakeview Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "lincoln": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "appointed": true,
+    "name": "Joe Steere",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Alan Fujishin",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "seat": "Zone 3",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "seat": "At Large 1",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "appointed": true,
+    "name": "Carolyn Wyler",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Lincoln Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "linn": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Hubert Christensen",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Hans Coon",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "Zone 3",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Delani Herb",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Kreston J. Koziuk",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Steve Kendall",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "David Neal",
+    "role": "Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Linn Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "malheur-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Buck Allaire",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Steve Schaffeld",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "John Blake",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Randall Young",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Fred Eiguren",
+    "role": "Secretary",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Tim Newton",
+    "role": "Chair",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Heather Dearing",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Malheur County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "marion": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "appointed": true,
+    "name": "Noah Justice",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "Zone 2",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Darin Olson",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Angela Plowhead",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Rochelle Koch",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Peggy Hart",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 2",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   }
+  ],
+  "name": "Marion Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "monument": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "John Volle",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "seat": "Zone 2",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Brian Campbell",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Andy Watkins",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 2",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   }
+  ],
+  "name": "Monument Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "morrow": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Miff Devin",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Colin McElligott",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Brian Doherty",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Duane Neiffer",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 2",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   }
+  ],
+  "name": "Morrow Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "polk": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Pryor Garnett",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Lindsay McClary",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Eden Olsen",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Tommy Duane Finegan",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Michael Wilson",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Erubiel Valladares",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Donna Champeau",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Polk Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "sherman-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Jesse Stutzman",
+    "role": "Chair",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ryan Thompson",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Nick von Borstel",
+    "role": "Secretary",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Zach Blaylock",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Josh Hilderbrand",
+    "role": "Vice Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Sherman County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "siuslaw": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Noland Huntington",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ray Kinney",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Kevin Carroll",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 1",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "appointed": true,
+    "name": "Eric Johnson",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Siuslaw Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "tillamook-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Walter Porter",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Daren E. Filosi",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Dave Seals",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Greg Woods",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Bill Hagerty",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Larry Zweifel",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "At Large 2",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   }
+  ],
+  "name": "Tillamook County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "tualatin": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Elaine Stewart",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Eldon Jossi",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Thomas Dierickx",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Olivia Duren",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Luke VanderZanden",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Steven VanGrunsven",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Dean P. Moberg",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Tualatin Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "two-rivers": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "appointed": true,
+    "name": "Bill Reid",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Shannon Clark",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Christi Reilly",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Curtis Fifield",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Austin Roseberry",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Two Rivers Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "umatilla-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "seat": "Zone 1",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Tim Spratling",
+    "role": "Vice Chair",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Berk Davis",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Colin Hemphill",
+    "role": "Chair",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Tom Straughan",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Andrea Mann",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "James R. Baker",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Umatilla County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "umpqua": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Thomas Black",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "seat": "Zone 2",
+    "termEnds": "2028",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "seat": "Zone 3",
+    "termEnds": "2026",
+    "toBeAppointed": true,
+    "vacant": true
+   },
+   {
+    "name": "Nathan Baumgartner",
+    "seat": "At Large 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Kathryn Baumgartner",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Umpqua Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "union": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Jarod Teeter",
+    "role": "Chair",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Fred Wallender",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Travis Hampton",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Curtis Ricker",
+    "role": "Treasurer",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Paul Boehne",
+    "role": "Vice Chair",
+    "seat": "At Large 2",
+    "termEnds": "2028"
+   }
+  ],
+  "name": "Union Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "upper-willamette": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Alec Hrynyshyn",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Genevieve Schaack",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Jennifer Clemo",
+    "seat": "Zone 3",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Craig Marcus",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Kathryn (Kate) Michele McMichael",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Ben Larson",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Karl Morgenstern",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Upper Willamette Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "wallowa": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Melvin Stonebrink",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Dan Warnock",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Alan Klages",
+    "role": "Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Rawley Bigsby",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Leonard Post",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Kevin Melville",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Thomas Smith",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Wallowa Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "wasco-county": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Larry Powell",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Shawn Sorensen",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 2",
+    "termEnds": "2026"
+   },
+   {
+    "name": "William Hammel",
+    "role": "Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Stan Shephard",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Robert (Bob) Krein",
+    "role": "Vice Chair",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jeff Crump",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Phil Kaser",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Wasco County Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "west-multnomah": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Jan Robert Hamer",
+    "seat": "Zone 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Kat Topaz",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "George Sowder",
+    "role": "Vice Chair",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "James Patrick DeFuria",
+    "seat": "Zone 4",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Terri Preeg Riggsby",
+    "role": "Chair",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Michael Oliver",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Shawn Looney",
+    "role": "Secretary",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "West Multnomah Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "wheeler": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "David Hunt",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Anna Thomas",
+    "role": "Vice Chair",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Jason Davis",
+    "role": "Secretary/Treasurer",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Zachery Bruce",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Brent Johnson",
+    "seat": "Zone 5",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Ross Ryno",
+    "seat": "At Large 1",
+    "termEnds": "2028"
+   },
+   {
+    "name": "James (Jim Bob) Collins",
+    "role": "Chair",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Wheeler Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ },
+ "yamhill": {
+  "dated": "2026-11-30",
+  "members": [
+   {
+    "name": "Nicholas Chasuk",
+    "seat": "Zone 1",
+    "termEnds": "2026"
+   },
+   {
+    "name": "Barbara Boyer",
+    "role": "Chair",
+    "seat": "Zone 2",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Kimberly Hamblin",
+    "seat": "Zone 3",
+    "termEnds": "2028"
+   },
+   {
+    "name": "Michal Wert",
+    "seat": "Zone 4",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Ken Nygren",
+    "seat": "Zone 5",
+    "termEnds": "2028"
+   },
+   {
+    "appointed": true,
+    "name": "Shauna Sherick",
+    "seat": "At Large 1",
+    "termEnds": "2026"
+   },
+   {
+    "appointed": true,
+    "name": "Joshua Simonson",
+    "seat": "At Large 2",
+    "termEnds": "2026"
+   }
+  ],
+  "name": "Yamhill Soil and Water Conservation District",
+  "read": "2026-12-06",
+  "sourceUrl": "https://www.oregon.gov/oda/Documents/Publications/NaturalResources/SWCDDirectory.pdf"
+ }
+}

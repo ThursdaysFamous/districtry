@@ -1,0 +1,1083 @@
+{
+ "cities": {
+  "02013": {
+   "name": "Aleutians East Borough",
+   "census": "Aleutians East Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The borough's own page lists the mayor and seven assembly members, and does not say whether a member is elected by the whole borough or by one district.",
+   "sources": {
+    "assembly": "https://www.aleutianseast.org/borough-mayor-and-assembly-members/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "unnamed": "The borough's page still shows the mayor elected in October 2023 to a term ending in 2026, and does not show who was elected in October 2026."
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Paul Gronholdt",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Glen Gardner Jr",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Jim R Smith Sr",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Josephine Shangin",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Harlen Newman",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Chris Babcock",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Brenda Wilson",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02060": {
+   "name": "Bristol Bay Borough",
+   "census": "Bristol Bay Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The borough's own page says it governs through an elected mayor and a five-member assembly, and does not say whether a member is elected by the whole borough or by a district.",
+   "note": "As listed on the Bristol Bay Borough's own assembly page, and for the mayor and one member, who were elected in October 2026 after that page was last brought up to date, from the borough's official results of that election.",
+   "sources": {
+    "assembly": "https://www.bristolbayboroughak.us/government/borough_assembly.php",
+    "results": "https://www.bristolbayboroughak.us/OFFICIAL%20ELECTION%20RESULTS%20NOTICE%202026.pdf?t=202610131857410"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "results",
+     "name": "Russell Phelps"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Mason King",
+     "from": "results"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Jenny Shryock",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Lisa Anderson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Michael Peters",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Robert Babiak Jr.",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02068": {
+   "name": "Denali Borough",
+   "census": "Denali Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "wardWord": "District",
+   "how": "Each of the seven seats belongs to one of five districts, and every voter in the borough votes for every seat (the borough's charter, section 2.02: representation by district and at-large voting).",
+   "sources": {
+    "assembly": "https://www.denaliborough.org/assembly_officials",
+    "mayor": "https://www.denaliborough.org/mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "mayor",
+     "name": "Chris Noel"
+    },
+    {
+     "seat": "Seat A",
+     "by": "city",
+     "ward": "1",
+     "unnamed": "The borough's page still shows two members whose terms ended in November 2026, when those seats were on the ballot.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat B",
+     "by": "city",
+     "ward": "2",
+     "name": "David Alexander",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat C",
+     "by": "city",
+     "ward": "3",
+     "name": "Jeremy Stanfield",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat D",
+     "by": "city",
+     "ward": "3",
+     "name": "Walter Warner",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat E",
+     "by": "city",
+     "ward": "3",
+     "unnamed": "The borough's page still shows two members whose terms ended in November 2026, when those seats were on the ballot.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat F",
+     "by": "city",
+     "ward": "4",
+     "name": "Jared Zimmerman",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat G",
+     "by": "city",
+     "ward": "5",
+     "name": "Mark Johnson",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02090": {
+   "name": "Fairbanks North Star Borough",
+   "census": "Fairbanks North Star Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The whole borough elects each of the nine assembly members, who hold lettered seats (the borough's assembly page: each member is elected at-large).",
+   "sources": {
+    "assembly": "https://www.fnsb.gov/171/Borough-Assembly",
+    "mayor": "https://www.fnsb.gov/740/Meet-Our-Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "mayor",
+     "name": "Grier Hopkins"
+    },
+    {
+     "seat": "Seat A",
+     "by": "city",
+     "name": "David Guttenberg",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat B",
+     "by": "city",
+     "name": "Brett Rotermund",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat C",
+     "by": "city",
+     "name": "Garrett Armstrong",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat D",
+     "by": "city",
+     "name": "Alexis Howell",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat E",
+     "by": "city",
+     "name": "Nick LaJiness",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat F",
+     "by": "city",
+     "name": "Tammie Wilson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat G",
+     "by": "city",
+     "name": "Kristan Kelly",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat H",
+     "by": "city",
+     "name": "Scott Crass",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat I",
+     "by": "city",
+     "name": "Patrick Roach",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02100": {
+   "name": "Haines Borough",
+   "census": "Haines Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The borough's own pages say the six assembly members are elected to three-year staggered terms and the mayor to a three-year term, and do not say whether a member is elected by the whole borough or by a district.",
+   "sources": {
+    "assembly": "https://www.hainesalaska.gov/boroughassembly/page/borough-assembly-contact-info",
+    "mayor": "https://www.hainesalaska.gov/boroughassembly/page/mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "mayor",
+     "name": "Douglas Olerud"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Anne Marie Palmieri",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Gabe Thomas",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Beau Bradley",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Cheryl Stickler",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Eben Sargent",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Mark Smith",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02122": {
+   "name": "Kenai Peninsula Borough",
+   "census": "Kenai Peninsula Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "wardWord": "District",
+   "how": "The voters of each of the borough's nine assembly districts elect one assembly member (the borough's 2025 voter pamphlet: a voter must live in the assembly district they vote in).",
+   "sources": {
+    "assembly": "https://www.kpb.us/local-governance-and-permitting/leadership-governance/assembly/assembly-overview"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "unnamed": "The borough's mayor page still describes the mayor whose term ended at the October 2026 election, and the borough's results are in a part of its site that asks automated readers to stay out."
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Lisa McDonald",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Ryan Tunseth",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Lenora (Len) Niesen",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Sargeant (Sarge) Truesdell",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Dale Eicher",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Cindy Ecklund",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Nate Berga",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "ward": "8",
+     "name": "Theo Noomah",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "ward": "9",
+     "name": "Willy Dunne",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02130": {
+   "name": "Ketchikan Gateway Borough",
+   "census": "Ketchikan Gateway Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The mayor and the seven assembly members are elected at large by the voters (the borough's own page).",
+   "sources": {
+    "assembly": "https://www.kgbak.us/173/Mayor-and-Assembly"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "from": "assembly",
+     "name": "Austin Otos"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Dan Ortiz",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Bridget Mattson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Rodney Dial",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Sharli Arntzen",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Jaimie Palmer",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Kathy Bolling",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Glen Thompson",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02150": {
+   "name": "Kodiak Island Borough",
+   "census": "Kodiak Island Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The seven assembly members are elected at large (the borough's own page).",
+   "sources": {
+    "assembly": "https://www.kodiakak.us/92/Borough-Assembly"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "name": "Jared Griffin"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Jeremiah Gardner",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Mark Anthony G. Vizcocho",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Scott Arndt",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Alexander Sweeney",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Jeffery Woods",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Scott Smiley",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "vacant": true,
+     "as": "Assembly Vacancy",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02164": {
+   "name": "Lake and Peninsula Borough",
+   "census": "Lake and Peninsula Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "wardWord": "District",
+   "how": "Each of the six seats belongs to one of two districts, and the borough's own page does not say whether a district's voters or the whole borough's elect it.",
+   "sources": {
+    "assembly": "https://lakeandpen.com/assembly"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "name": "Glen Alsworth Sr."
+    },
+    {
+     "seat": "Seat A",
+     "by": "unknown",
+     "ward": "1",
+     "unnamed": "The borough's page still shows two members whose terms end on 30 November 2026, and the results for those seats are in a part of its site that asks automated readers to stay out.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat B",
+     "by": "unknown",
+     "ward": "1",
+     "name": "Christina Salmon",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat C",
+     "by": "unknown",
+     "ward": "1",
+     "name": "Michelle Ravenmoon",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat D",
+     "by": "unknown",
+     "ward": "2",
+     "unnamed": "The borough's page still shows two members whose terms end on 30 November 2026, and the results for those seats are in a part of its site that asks automated readers to stay out.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat E",
+     "by": "unknown",
+     "ward": "2",
+     "name": "Dannica Anderson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat F",
+     "by": "unknown",
+     "ward": "2",
+     "name": "Scott Anderson",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02170": {
+   "name": "Matanuska-Susitna Borough",
+   "census": "Matanuska-Susitna Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "wardWord": "District",
+   "how": "The voters of each of the borough's seven assembly districts elect one assembly member (the borough's own page: seven members elected from districts).",
+   "sources": {
+    "assembly": "https://matsu.gov/assembly",
+    "mayor": "https://matsu.gov/mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "mayor",
+     "name": "Edna DeVries"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "name": "Tom Bergey",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "ward": "2",
+     "name": "Philip Licht",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "ward": "3",
+     "name": "Dee McKee",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "ward": "4",
+     "name": "Maxwell Sumner",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "ward": "5",
+     "name": "Bill Gamble",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "ward": "6",
+     "name": "Dmitri Fonov",
+     "from": "assembly"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "ward": "7",
+     "name": "Ron Bernier",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02185": {
+   "name": "North Slope Borough",
+   "census": "North Slope Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "Each seat belongs to one of the borough's assembly districts, and the borough's own page does not say whether a district's voters or the whole borough's elect it.",
+   "sources": {
+    "assembly": "https://www.north-slope.org/departments/assembly-clerk/assembly-members/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then."
+    },
+    {
+     "seat": "District A-1, Point Hope",
+     "by": "unknown",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-2, Wainwright",
+     "by": "unknown",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3A, Barrow",
+     "by": "unknown",
+     "name": "Avaiyak Burnell",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3B, Barrow",
+     "by": "unknown",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3C, Barrow",
+     "by": "unknown",
+     "name": "Crawford A. Patkotak",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3D, Barrow",
+     "by": "unknown",
+     "name": "Trina Paul",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3E, Barrow",
+     "by": "unknown",
+     "name": "Frederick F. Brower",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-3F, Barrow",
+     "by": "unknown",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-4, Nuiqsut",
+     "by": "unknown",
+     "name": "Thomas Napageak, Jr.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-5, Atqasuk & Point Lay",
+     "by": "unknown",
+     "unnamed": "The borough's page still shows the mayor's 2023 to 2026 term and five members whose terms ended at the October 2026 election, and does not show who was elected then.",
+     "from": "assembly"
+    },
+    {
+     "seat": "District A-6, Kaktovik & Anaktuvuk Pass",
+     "by": "unknown",
+     "name": "Robin J. Kaleak",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02188": {
+   "name": "Northwest Arctic Borough",
+   "census": "Northwest Arctic Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "Each of the eleven seats is tied to a group of the borough's communities, and the borough's own page does not say whether those communities' voters or the whole borough's elect it.",
+   "sources": {
+    "assembly": "https://www.nwabor.org/government/members/",
+    "mayor": "https://www.nwabor.org/departments/mayor/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "mayor",
+     "name": "Dickie Moto"
+    },
+    {
+     "seat": "Seat A, Kivalina, Noatak, Baird Mountains, Kiana, Noorvik",
+     "by": "unknown",
+     "name": "Elmer Armstrong Jr.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat B, Kivalina, Noatak, Baird Mountains, Kiana, Noorvik",
+     "by": "unknown",
+     "name": "Austin Swan, Sr.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat C, Kivalina, Noatak, Baird Mountains, Kiana, Noorvik",
+     "by": "unknown",
+     "name": "Teressa Cyrus",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat D, Ambler, Kobuk, Shungnak",
+     "by": "unknown",
+     "name": "Billy Lee",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat E, Selawik, Buckland, Deering",
+     "by": "unknown",
+     "name": "Raven Sheldon",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat F, Buckland, Deering",
+     "by": "unknown",
+     "name": "Nathan Hadley, Jr.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat G, Kotzebue",
+     "by": "unknown",
+     "name": "Cyrus Harris",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat H, Kotzebue",
+     "by": "unknown",
+     "name": "Craig McConnell",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat I, Kotzebue",
+     "by": "unknown",
+     "name": "Carl Weisner",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat J, Kotzebue",
+     "by": "unknown",
+     "name": "Reid Magdanz",
+     "from": "assembly"
+    },
+    {
+     "seat": "Seat K, Kotzebue",
+     "by": "unknown",
+     "name": "Walter Sampson",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02195": {
+   "name": "Petersburg Borough",
+   "census": "Petersburg Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The borough's own page lists the mayor and six assembly members and does not say whether a member is elected by the whole borough or by a district.",
+   "sources": {
+    "assembly": "https://www.petersburgak.gov/bc-borough"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "name": "Bob Lynn"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Bob Martin",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Donna Marsh",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "James Valentine",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Jeff Meucci",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Jeigh Stanton Gregor",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Scott Newman",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02220": {
+   "name": "Sitka City and Borough",
+   "census": "Sitka City and Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The City and Borough's own page lists six elected assembly members on three-year terms and an elected mayor on a two-year term, and does not say whether a member is elected by the whole city and borough or by a district.",
+   "sources": {
+    "assembly": "https://www.cityofsitka.com/Government/Assembly/Assembly-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "name": "Kevin Mosher"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "JJ Carlson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Katie Riley",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Thor Christianson",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Sherri Blankenship",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Scott Saline",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Darrell Windsor",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02230": {
+   "name": "Skagway Municipality",
+   "census": "Skagway Municipality",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The mayor and the assembly members are elected at large by the voters of the municipality (the municipality's own page).",
+   "sources": {
+    "assembly": "https://www.skagway.org/bc-ba"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "from": "assembly",
+     "name": "Orion Hanson"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Deb Potter",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Dan Henry",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "KayLynn Howard",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Jonathon Hillis",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Jay Burnham",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "city",
+     "name": "Charity Pomeroy",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02275": {
+   "name": "Wrangell City and Borough",
+   "census": "Wrangell City and Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The City and Borough's own page says its assembly is seven elected officers, the mayor among them, and does not say whether a member is elected by the whole city and borough or by a district.",
+   "sources": {
+    "assembly": "https://www.wrangell.com/assembly"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "unknown",
+     "from": "assembly",
+     "name": "Patricia Gilbert"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "David Powell",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Bob Dalrymple",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Jim DeBord",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "John Yeager",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "S. R. Privett III",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Daniel Powers",
+     "from": "assembly"
+    }
+   ]
+  },
+  "02282": {
+   "name": "Yakutat City and Borough",
+   "census": "Yakutat City and Borough",
+   "body": "Assembly",
+   "member": "Assembly member",
+   "how": "The mayor is elected at large every two years (the City and Borough's own page), which does not say how the assembly members are elected.",
+   "sources": {
+    "assembly": "https://www.yakutatak.us/borough-assembly"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "from": "assembly",
+     "unnamed": "The City and Borough's website has not posted the results of the October 2026 election, when the mayor's two-year term and three assembly seats were on the ballot, so only the three members it shows elected in October 2025 to two-year terms are named."
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Brittany King",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Steven Kaufman",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "name": "Stephen Burris",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "unnamed": "The City and Borough's website has not posted the results of the October 2026 election, when the mayor's two-year term and three assembly seats were on the ballot, so only the three members it shows elected in October 2025 to two-year terms are named.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "unnamed": "The City and Borough's website has not posted the results of the October 2026 election, when the mayor's two-year term and three assembly seats were on the ballot, so only the three members it shows elected in October 2025 to two-year terms are named.",
+     "from": "assembly"
+    },
+    {
+     "seat": "Assembly member",
+     "by": "unknown",
+     "unnamed": "The City and Borough's website has not posted the results of the October 2026 election, when the mayor's two-year term and three assembly seats were on the ballot, so only the three members it shows elected in October 2025 to two-year terms are named.",
+     "from": "assembly"
+    }
+   ]
+  }
+ }
+}

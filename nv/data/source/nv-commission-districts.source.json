@@ -1,0 +1,30 @@
+{
+ "districts_per_geoid": {
+  "32003": 7
+ },
+ "fetched": "2026-12-03",
+ "fingerprint": {
+  "districts": 7,
+  "sha256": "148111678d9089b140a769017c227084e810578369140f4ead6c71490d830956"
+ },
+ "places_layer": "nv/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "8c7d4819c544aaaa9c1ec67e55688fa6f2d44ff19c0f336f5f3f15d834f244af",
+ "sources": {
+  "32003": {
+   "city": "Clark County",
+   "covers_place_pct": 99.9,
+   "field": "COMMISSION",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "148111678d9089b140a769017c227084e810578369140f4ead6c71490d830956"
+   },
+   "item": "06c4eacbe4c24259a4848083b885c809",
+   "layer": "https://maps.clarkcountynv.gov/arcgis/rest/services/AdminServ/CommissionerDistrict_p/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  }
+ }
+}

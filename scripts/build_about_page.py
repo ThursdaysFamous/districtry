@@ -302,7 +302,9 @@ def body(fleet, pages, seats, tabled, tables, gaps, jobs, signal):
       is built and maintained by one person working with AI coding agents;
       <a href="/ai.html">how districtry uses AI</a> says what they do and what no AI does.
       <span class="dst-play-hide">It works in any web browser, and on Android it is also
-      <a href="%(play)s">an app on Google Play</a>.</span></p>
+      <a href="%(play)s">an app on Google Play</a>.</span>
+      <span class="dst-play-only"><a href="%(rate)s">Rating districtry on Google Play</a>
+      helps other people find it.</span></p>
     <p>It began as a Chicago-only explorer and now answers in %(n)d places. Every boundary comes
       from the government that draws it. Every name comes from a published roster: usually the
       body the person sits on, and for Congress and several state legislatures a public dataset
@@ -389,6 +391,8 @@ def body(fleet, pages, seats, tabled, tables, gaps, jobs, signal):
         "repo": REPO_URL,
         "signal": esc(signal_text),
         "play": esc(play_link("about")),
+        # shown only inside the Play app (Adam, 2026-12-16, "1 bar and link")
+        "rate": esc(play_link("about-rate")),
     }
 
 
@@ -396,6 +400,8 @@ EXTRA_CSS = """
 <style>
 .facts { margin: 0; padding-left: 1.15rem; display: grid; gap: 0.5rem; }
 .facts li { max-width: 68ch; }
+.dst-play-only { display: none; }
+.dst-play-app .dst-play-only { display: inline; }
 </style>
 """
 

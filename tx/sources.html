@@ -1182,7 +1182,7 @@ table.matrix code {
   <section class="matrix-section">
     <h2>The layer matrix</h2>
     <!-- ==== GENERATED:BEGIN layer-matrix ==== -->
-      <p class="matrix-lede">13 layers — 4 political and legislative, 2 public safety, 3 schools, 4 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
+      <p class="matrix-lede">18 layers — 7 political and legislative, 2 public safety, 3 schools, 6 geography and amenities. Each row names the publisher the boundary comes from, where the names on the card come from, and the ground the layer actually answers on — outside that ground the layer hides itself rather than guessing.</p>
       <nav class="matrix-nav" aria-label="Jump to a layer group">
         <a href="#political">Political &amp; legislative</a>
         <a href="#safety">Public safety</a>
@@ -1191,7 +1191,7 @@ table.matrix code {
       </nav>
 
       <section class="matrix-group" id="political">
-        <h2>Political &amp; legislative <span class="matrix-count">4 layers</span></h2>
+        <h2>Political &amp; legislative <span class="matrix-count">7 layers</span></h2>
         <p class="matrix-blurb">Districts that elect somebody — from your ward to your seat in Congress.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1199,6 +1199,17 @@ table.matrix code {
               <tr><th scope="col">Layer</th><th scope="col">What it answers</th><th scope="col">Boundary source</th><th scope="col">Who it names</th><th scope="col">Where it applies</th></tr>
             </thead>
             <tbody>
+              <tr id="layer-tx-court-of-appeals">
+                <th scope="row"><span class="layer-name">Court of Appeals District</span><code>tx-court-of-appeals</code></th>
+                <td data-label="What it answers">The court of appeals district (or the two districts) covering the point, its counties, and the justices each court's own page names, with the justices of the 15th Court of Appeals, whose district is the whole state.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://tcss.legis.texas.gov/resources/GV/htm/GV.22.htm" target="_blank" rel="noopener">Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following Texas Government Code section 22.201, which names each district's counties, read 2026-11-28 from the Legislature's statutes site. Counties two districts share are their own pieces.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">Each court's chief justice and justices are named from the court's own justices page on txcourts.gov, read 2026-11-28 with this project's own client and kept as text in tx/data/source/courts/tx-courts.txt; the fetch stops if a court's page names more justices than Texas Government Code 22.216 sets, or fewer than 85% of them, or not exactly one chief justice. No weekly job re-reads the pages, so the card gives the date. How justices are chosen is from the Texas Constitution, Article 5, sections 6 and 28.</td>
+                <td data-label="Where it applies">Texas — statewide, all 254 counties.</td>
+              </tr>
               <tr id="layer-tx-senate">
                 <th scope="row"><span class="layer-name">Texas Senate District</span><code>tx-senate</code></th>
                 <td data-label="What it answers">The Texas Senate district covering the point, and the senator holding it.</td>
@@ -1231,6 +1242,28 @@ table.matrix code {
                 </td>
                 <td data-label="Who it names">tx-house-members.json, rebuilt weekly by CI from the House's own site (house.texas.gov): the member's name from the House's member list and the member's own page, and the Capitol office, mailing address and telephone as printed there. Neither the House's site nor Texas Legislature Online prints a member's party or e-mail address, so neither is shown. A seat the House lists as inactive is shown as vacant.</td>
                 <td data-label="Where it applies">Texas — statewide, all 150 districts.</td>
+              </tr>
+              <tr id="layer-county-commissioner">
+                <th scope="row"><span class="layer-name">County Commissioner Precinct</span><code>county-commissioner</code></th>
+                <td data-label="What it answers">The commissioner precinct covering the point in the 30 Texas counties whose precinct maps are drawn, and the commissioner its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0" target="_blank" rel="noopener">Each county's own map of its commissioner precincts, or a city's or council of governments' map of its county's, read 2026-12-06 to 2026-12-08, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend (the lines it adopted in October 2025), Williamson, Cameron, Hays, Smith (the City of Tyler's map), Johnson, Ector, Comal, Rockwall, Bastrop, Taylor (the City of Abilene's), Gregg (the City of Longview's), Angelina, Nacogdoches, Newton, Sabine, San Jacinto and Shelby (the Deep East Texas Council of Governments'), Waller, Kerr (the City of Kerrville's), Kendall, Hood, Runnels (the West Central Texas Council of Governments'), Blanco (the Capital Area Council of Governments') and Red River (the Ark-Tex Council of Governments'); tx/scripts/build_tx_commissioner_precincts.py names each layer. None forbids copying; Abilene's says the city made it for its own use and disclaims its accuracy, and the rest carry no more than a disclaimer. The link is Harris County's.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for twenty-nine of the thirty and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-08: from Tarrant 0.03% to Nacogdoches 9.53%; 472 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend, Williamson, Smith and Gregg counties fall just outside the maps' lines).</td>
+                <td data-label="Where it applies">Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron, Hays, Smith, Johnson, Ector, Comal, Rockwall, Bastrop, Taylor, Gregg, Angelina, Nacogdoches, Hood, Waller, Kerr, Kendall, San Jacinto, Shelby, Newton, Red River, Blanco, Runnels and Sabine counties. Every other county the County card names is not drawn: Galveston's 2026 map was not used for the 2026 election; Hidalgo's, Bell's, Brazos's, Collin's, Randall's and Orange's published maps predate the 2021 redistricting or do not show they follow it, and Guadalupe's is described as its 2012 map; the maps found for Bowie, Liberty, Austin, Chambers, Matagorda, Walker, Houston, Polk, San Augustine, Trinity, Tyler, Harrison, Rusk, Upshur, Brown, Callahan and Washington differ by more than 10% on the 2020 census, Colorado's puts people in two precincts, and Wharton's carries no date; Montgomery's may be subject to restrictions on redistribution and Tom Green's (the City of San Angelo's) may not be reproduced without the city's permission; Denton's gives the precinct only beside its commissioners' details; Grayson's map server reset the connection; Parker and Hunt publish theirs only as a PDF; the only maps found for Aransas, Atascosa, Frio, Llano, Navarro, Wilson, Wood and Hardin come from accounts that name no organisation or from a contractor; and for every other county a search found no map published by the county or a council of governments.</td>
+              </tr>
+              <tr id="layer-city-ward">
+                <th scope="row"><span class="layer-name">City Council District</span><code>city-ward</code></th>
+                <td data-label="What it answers">The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0" target="_blank" rel="noopener">Each city's own map of its council districts, from its ArcGIS Online organisation or its own map server (Dallas County's for Duncanville, Farmers Branch, Irving and Lancaster, Bell County's for Temple), read 2026-11-29: 267 districts in Arlington, Austin, Balch Springs, Baytown, Beaumont, Bryan, Cibolo, Corpus Christi, Dallas, Duncanville, El Paso, Farmers Branch, Fort Worth, Galveston, Garland, Georgetown, Grand Prairie, Greenville, Harlingen, Houston, Irving, Kyle, La Porte, Lancaster, Laredo, Lubbock, McKinney, Midland, Nacogdoches, New Braunfels, Odessa, Port Arthur, Rosenberg, San Angelo, San Antonio, Seguin, Socorro, Sugar Land, Temple, Texarkana, Texas City, The Colony, Tyler, Victoria and Weslaco; tx/scripts/build_tx_city_wards.py names each layer. The link is Houston's.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">The member each district elects, from the same roster the City card reads (tx/data/app/tx-city-councils.json), written down from each city's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check holds every drawn district to a seat its voters elect.</td>
+                <td data-label="Where it applies">The 45 cities above. Alvin, Big Spring, Brownsville, Cleburne, Corsicana, Del Rio, Denton, Huntsville, Killeen, Little Elm, Longview, Lufkin, McAllen, Mesquite, Missouri City, Pasadena, Waco and Wichita Falls elect by district and publish no map this app can read; cities that tie a seat to a place or district and elect it citywide are not drawn, and the rest elect every member at large.</td>
               </tr>
               <tr id="layer-tribal-government">
                 <th scope="row"><span class="layer-name">Tribal Government</span><code>tribal-government</code></th>
@@ -1332,7 +1365,7 @@ table.matrix code {
       </section>
 
       <section class="matrix-group" id="geography">
-        <h2>Geography &amp; amenities <span class="matrix-count">4 layers</span></h2>
+        <h2>Geography &amp; amenities <span class="matrix-count">6 layers</span></h2>
         <p class="matrix-blurb">The boundaries that place an address without electing anyone, plus the nearest public services.</p>
         <div class="matrix-wrap">
           <table class="matrix">
@@ -1342,13 +1375,13 @@ table.matrix code {
             <tbody>
               <tr id="layer-county">
                 <th scope="row"><span class="layer-name">County</span><code>county</code></th>
-                <td data-label="What it answers">Which county contains the point.</td>
+                <td data-label="What it answers">Which county contains the point, who its county judge is and, in the largest counties, who its four commissioners are.</td>
                 <td data-label="Boundary source">
                   <ul class="src-list">
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/State_County/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — State_County, layer 1, pre-built for the state and shipped with the app; 254 features, measured 2026-11-11, more counties than any other state has. Simplified by Douglas-Peucker at a 5 m interval and refused over an 8 m fidelity ceiling.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. Each Texas county is governed by a commissioners court — a county judge elected countywide and four commissioners, each elected from a commissioner precinct — and elects officers such as a sheriff and a county clerk; no list of them was read in this pass, so the card names the county only. Recorded as gap tx-county-officials.</td>
+                <td data-label="Who it names">tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. In the nine counties the County Commissioner Precinct layer draws, that layer names the commissioner for the point's precinct; elsewhere the card lists all four and does not say which one represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.</td>
                 <td data-label="Where it applies">Texas — statewide, all 254 counties.</td>
               </tr>
               <tr id="layer-zip-code">
@@ -1362,6 +1395,28 @@ table.matrix code {
                 <td data-label="Who it names">NO OFFICEHOLDER, AND NONE IS MISSING: a ZIP code is a mail-routing convenience, not a unit of government, so nobody is elected from one. The card says what the boundary actually is rather than leaving a reader to assume it means more.</td>
                 <td data-label="Where it applies">Texas. The layer is hidden outside the state outline, because outside it the Census's point query answers with a neighbouring state's real ZIP code.</td>
               </tr>
+              <tr id="layer-county-subdivision">
+                <th scope="row"><span class="layer-name">Census County Division</span><code>county-subdivision</code></th>
+                <td data-label="What it answers">The census county division containing the point, and its county.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 862 features for Texas, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Texas has no township governments, so outside a city, town or village the county governs. The card names the division and its county and says it governs nobody.</td>
+                <td data-label="Where it applies">Texas — statewide.</td>
+              </tr>
+              <tr id="layer-voting-precinct">
+                <th scope="row"><span class="layer-name">Voting Precinct</span><code>voting-precinct</code></th>
+                <td data-label="What it answers">The voting precinct containing the point, numbered as the Texas Legislative Council's file writes it, and its county: where a reader votes and how their ballots are reported.</td>
+                <td data-label="Boundary source">
+                  <ul class="src-list">
+                    <li><a href="https://data.capitol.texas.gov/dataset/precincts" target="_blank" rel="noopener">Texas Legislative Council, Capitol Data Portal: Precincts26P.zip, the 2026 primary election voting precincts shapefile, licence Creative Commons Attribution (the card names the Council); 9,614 precincts in all 254 counties, read 2026-12-03 (45,497,861 bytes, the files inside dated 15 July 2026), pre-built by tx/scripts/build_tx_precincts.py (Douglas-Peucker at 16 m) and drawn from a vector-tile archive built from that file.</a></li>
+                  </ul>
+                </td>
+                <td data-label="Who it names">NO OFFICEHOLDER, and none is missing. A precinct elects nobody: it is an election-administration unit, not a district with a representative, so the card says that rather than leaving a reader to wonder which name is absent.</td>
+                <td data-label="Where it applies">Texas: statewide, all 254 counties.</td>
+              </tr>
               <tr id="layer-municipality">
                 <th scope="row"><span class="layer-name">City, Town or Village</span><code>municipality</code></th>
                 <td data-label="What it answers">The incorporated city, town or village containing the point, or that the point is outside every one.</td>
@@ -1370,7 +1425,7 @@ table.matrix code {
                     <li><a href="https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4" target="_blank" rel="noopener">U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 4 (incorporated places), mirrored into a vector-tile archive this site serves (scripts/mirror_tiger_tiles.py); 1,230 features for Texas, measured 2026-11-11: 978 cities, 230 towns and 22 villages, of which the Census records 3 towns as inactive governments. MOST OF TEXAS IS IN NO CITY, TOWN OR VILLAGE (4.5% of its land, 30,285.5 of 676,659.0 km2, is inside one), and there the county is the general-purpose local government, so an empty card says the point is outside every one rather than naming a place. The Census's census-designated places and county subdivisions are statistical areas with no government and are not drawn.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">NO OFFICEHOLDER YET. No statewide roster of Texas's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap tx-municipal-officeholders.</td>
+                <td data-label="Who it names">In Texas's 119 cities and towns of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by tx/scripts/build_tx_city_councils.py, which fails when a name is no longer on the page it cites (tx/data/app/tx-city-councils.json, 864 seats read 2026-11-29; the pages of 24 cities refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 45 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap tx-municipal-officeholders.</td>
                 <td data-label="Where it applies">Texas — statewide.</td>
               </tr>
               <tr id="layer-post-office">
@@ -1403,6 +1458,28 @@ table.matrix code {
     "url": "https://overberg.co"
   },
   "dataset": [
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-tx-court-of-appeals",
+      "identifier": "tx-court-of-appeals",
+      "name": "Court of Appeals District",
+      "description": "The court of appeals district (or the two districts) covering the point, its counties, and the justices each court's own page names, with the justices of the 15th Court of Appeals, whose district is the whole state. Each court's chief justice and justices are named from the court's own justices page on txcourts.gov, read 2026-11-28 with this project's own client and kept as text in tx/data/source/courts/tx-courts.txt; the fetch stops if a court's page names more justices than Texas Government Code 22.216 sets, or fewer than 85% of them, or not exactly one chief justice. No weekly job re-reads the pages, so the card gives the date. How justices are chosen is from the Texas Constitution, Article 5, sections 6 and 28.",
+      "url": "https://districtry.com/tx/sources.html#layer-tx-court-of-appeals",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Dissolved from the shipped county fabric (TIGERweb State_County layer 1) by scripts/build_state_courts.py, following Texas Government Code section 22.201, which names each district's counties, read 2026-11-28 from the Legislature's statutes site. Counties two districts share are their own pieces.",
+          "url": "https://tcss.legis.texas.gov/resources/GV/htm/GV.22.htm"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas — statewide, all 254 counties"
+      }
+    },
     {
       "@type": "Dataset",
       "@id": "https://districtry.com/tx/sources.html#dataset-tx-senate",
@@ -1474,7 +1551,7 @@ table.matrix code {
       "@id": "https://districtry.com/tx/sources.html#dataset-county",
       "identifier": "county",
       "name": "County",
-      "description": "Which county contains the point. NO OFFICEHOLDER YET. Each Texas county is governed by a commissioners court — a county judge elected countywide and four commissioners, each elected from a commissioner precinct — and elects officers such as a sheriff and a county clerk; no list of them was read in this pass, so the card names the county only. Recorded as gap tx-county-officials.",
+      "description": "Which county contains the point, who its county judge is and, in the largest counties, who its four commissioners are. tx-county-officials.json, checked weekly against the by-county listing in the Texas Office of Court Administration's judicial directory (its report dated 20 May 2026 when this was written): the county judge of each county, who is elected by the whole county and presides over its commissioners court. The directory names the judge of each county's constitutional county court, who is that county judge. A county judge who took office after the file's date is not shown, and the card gives that date. One county's entry, Uvalde's, lists no county court, and its card says the directory names no county judge there rather than calling the office vacant. The four commissioners of each county, each elected from a commissioner precinct, are not in the directory. They come from tx-county-commissioners.json, read weekly from each county's own website, largest county first: 230 counties when this was written, with the date each county's names were read printed on the card. No state office lists them. In the nine counties the County Commissioner Precinct layer draws, that layer names the commissioner for the point's precinct; elsewhere the card lists all four and does not say which one represents the point. The commissioners of the other counties, and every county's other elected officers, such as the sheriff and the county clerk, are not named. Both are recorded in gap tx-county-officials.",
       "url": "https://districtry.com/tx/sources.html#layer-county",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/tx/sources.html#catalog"
@@ -1489,6 +1566,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Texas — statewide, all 254 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-county-commissioner",
+      "identifier": "county-commissioner",
+      "name": "County Commissioner Precinct",
+      "description": "The commissioner precinct covering the point in the 30 Texas counties whose precinct maps are drawn, and the commissioner its voters elect. The commissioner for each precinct, from the roster the County card reads (tx/data/app/tx-county-commissioners.json, read from each county's own website, every week for twenty-nine of the thirty and once by hand for Bexar, whose site turns this project's reader away), with the date that county's names were read and, for Bexar, that they are not re-read every week. Every build of the map places each populated 2020 census block in its precinct and stops if the largest and smallest precincts differ by more than 10% (measured 2026-12-08: from Tarrant 0.03% to Nacogdoches 9.53%; 472 people in blocks within 100 metres of the edges of Tarrant, Travis, Fort Bend, Williamson, Smith and Gregg counties fall just outside the maps' lines).",
+      "url": "https://districtry.com/tx/sources.html#layer-county-commissioner",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Each county's own map of its commissioner precincts, or a city's or council of governments' map of its county's, read 2026-12-06 to 2026-12-08, the precinct field alone requested: Harris, Dallas (its commissioner districts), Tarrant, Bexar, Travis, Fort Bend (the lines it adopted in October 2025), Williamson, Cameron, Hays, Smith (the City of Tyler's map), Johnson, Ector, Comal, Rockwall, Bastrop, Taylor (the City of Abilene's), Gregg (the City of Longview's), Angelina, Nacogdoches, Newton, Sabine, San Jacinto and Shelby (the Deep East Texas Council of Governments'), Waller, Kerr (the City of Kerrville's), Kendall, Hood, Runnels (the West Central Texas Council of Governments'), Blanco (the Capital Area Council of Governments') and Red River (the Ark-Tex Council of Governments'); tx/scripts/build_tx_commissioner_precincts.py names each layer. None forbids copying; Abilene's says the city made it for its own use and disclaims its accuracy, and the rest carry no more than a disclaimer. The link is Harris County's.",
+          "url": "https://services.arcgis.com/su8ic9KbA7PYVxPS/arcgis/rest/services/Commissioner_Precincts/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas: Harris, Dallas, Tarrant, Bexar, Travis, Fort Bend, Williamson, Cameron, Hays, Smith, Johnson, Ector, Comal, Rockwall, Bastrop, Taylor, Gregg, Angelina, Nacogdoches, Hood, Waller, Kerr, Kendall, San Jacinto, Shelby, Newton, Red River, Blanco, Runnels and Sabine counties. Every other county the County card names is not drawn: Galveston's 2026 map was not used for the 2026 election; Hidalgo's, Bell's, Brazos's, Collin's, Randall's and Orange's published maps predate the 2021 redistricting or do not show they follow it, and Guadalupe's is described as its 2012 map; the maps found for Bowie, Liberty, Austin, Chambers, Matagorda, Walker, Houston, Polk, San Augustine, Trinity, Tyler, Harrison, Rusk, Upshur, Brown, Callahan and Washington differ by more than 10% on the 2020 census, Colorado's puts people in two precincts, and Wharton's carries no date; Montgomery's may be subject to restrictions on redistribution and Tom Green's (the City of San Angelo's) may not be reproduced without the city's permission; Denton's gives the precinct only beside its commissioners' details; Grayson's map server reset the connection; Parker and Hunt publish theirs only as a PDF; the only maps found for Aransas, Atascosa, Frio, Llano, Navarro, Wilson, Wood and Hardin come from accounts that name no organisation or from a contractor; and for every other county a search found no map published by the county or a council of governments"
       }
     },
     {
@@ -1581,10 +1680,54 @@ table.matrix code {
     },
     {
       "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-county-subdivision",
+      "identifier": "county-subdivision",
+      "name": "Census County Division",
+      "description": "The census county division containing the point, and its county. NO OFFICEHOLDER. A census county division is an area the Census Bureau draws to report its counts: no one is elected from it. Texas has no township governments, so outside a city, town or village the county governs. The card names the division and its county and says it governs nobody.",
+      "url": "https://districtry.com/tx/sources.html#layer-county-subdivision",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "U.S. Census TIGERweb — Places_CouSub_ConCity_SubMCD, layer 1 (county subdivisions), copied into a tile archive served from this site, re-fetched from the Census weekly; 862 features for Texas, every one a census county division (LSADC 22, FUNCSTAT S), measured 2026-11-27.",
+          "url": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/1"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-voting-precinct",
+      "identifier": "voting-precinct",
+      "name": "Voting Precinct",
+      "description": "The voting precinct containing the point, numbered as the Texas Legislative Council's file writes it, and its county: where a reader votes and how their ballots are reported. NO OFFICEHOLDER, and none is missing. A precinct elects nobody: it is an election-administration unit, not a district with a representative, so the card says that rather than leaving a reader to wonder which name is absent.",
+      "url": "https://districtry.com/tx/sources.html#layer-voting-precinct",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Texas Legislative Council, Capitol Data Portal: Precincts26P.zip, the 2026 primary election voting precincts shapefile, licence Creative Commons Attribution (the card names the Council); 9,614 precincts in all 254 counties, read 2026-12-03 (45,497,861 bytes, the files inside dated 15 July 2026), pre-built by tx/scripts/build_tx_precincts.py (Douglas-Peucker at 16 m) and drawn from a vector-tile archive built from that file.",
+          "url": "https://data.capitol.texas.gov/dataset/precincts"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "Texas: statewide, all 254 counties"
+      }
+    },
+    {
+      "@type": "Dataset",
       "@id": "https://districtry.com/tx/sources.html#dataset-municipality",
       "identifier": "municipality",
       "name": "City, Town or Village",
-      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. NO OFFICEHOLDER YET. No statewide roster of Texas's mayors and council members was read in this pass; the card names the place and links nothing it has not verified. Recorded as gap tx-municipal-officeholders.",
+      "description": "The incorporated city, town or village containing the point, or that the point is outside every one. In Texas's 119 cities and towns of 25,000 people or more, the mayor and every member of the council or commission, written down from each one's own pages and proved against those pages by tx/scripts/build_tx_city_councils.py, which fails when a name is no longer on the page it cites (tx/data/app/tx-city-councils.json, 864 seats read 2026-11-29; the pages of 24 cities refuse automated readers and were read once by hand, and the card says so). Where the page a seat cites prints an e-mail address or a telephone number beside that member alone, the card shows it, and the build proves it on that page in the same way; a line or mailbox the page gives the office is not shown. Each seat says whether its district's own voters or the whole city elect it, and the districts of 45 of them are drawn on the City Council District layer. Every other city, town and village names no one yet, recorded as gap tx-municipal-officeholders.",
       "url": "https://districtry.com/tx/sources.html#layer-municipality",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/tx/sources.html#catalog"
@@ -1599,6 +1742,28 @@ table.matrix code {
       "spatialCoverage": {
         "@type": "Place",
         "name": "Texas — statewide"
+      }
+    },
+    {
+      "@type": "Dataset",
+      "@id": "https://districtry.com/tx/sources.html#dataset-city-ward",
+      "identifier": "city-ward",
+      "name": "City Council District",
+      "description": "The council district containing the point in 45 of Texas's cities of 25,000 or more whose districts elect their own members, and the member its voters elect. The member each district elects, from the same roster the City card reads (tx/data/app/tx-city-councils.json), written down from each city's own pages and proved against them by tx/scripts/build_tx_city_councils.py, whose --check holds every drawn district to a seat its voters elect.",
+      "url": "https://districtry.com/tx/sources.html#layer-city-ward",
+      "includedInDataCatalog": {
+        "@id": "https://districtry.com/tx/sources.html#catalog"
+      },
+      "isBasedOn": [
+        {
+          "@type": "CreativeWork",
+          "name": "Each city's own map of its council districts, from its ArcGIS Online organisation or its own map server (Dallas County's for Duncanville, Farmers Branch, Irving and Lancaster, Bell County's for Temple), read 2026-11-29: 267 districts in Arlington, Austin, Balch Springs, Baytown, Beaumont, Bryan, Cibolo, Corpus Christi, Dallas, Duncanville, El Paso, Farmers Branch, Fort Worth, Galveston, Garland, Georgetown, Grand Prairie, Greenville, Harlingen, Houston, Irving, Kyle, La Porte, Lancaster, Laredo, Lubbock, McKinney, Midland, Nacogdoches, New Braunfels, Odessa, Port Arthur, Rosenberg, San Angelo, San Antonio, Seguin, Socorro, Sugar Land, Temple, Texarkana, Texas City, The Colony, Tyler, Victoria and Weslaco; tx/scripts/build_tx_city_wards.py names each layer. The link is Houston's.",
+          "url": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0"
+        }
+      ],
+      "spatialCoverage": {
+        "@type": "Place",
+        "name": "The 45 cities above. Alvin, Big Spring, Brownsville, Cleburne, Corsicana, Del Rio, Denton, Huntsville, Killeen, Little Elm, Longview, Lufkin, McAllen, Mesquite, Missouri City, Pasadena, Waco and Wichita Falls elect by district and publish no map this app can read; cities that tie a seat to a place or district and elect it citywide are not drawn, and the rest elect every member at large"
       }
     },
     {
@@ -1713,7 +1878,7 @@ table.matrix code {
       <a href="https://github.com/sponsors/ThursdaysFamous" target="_blank" rel="noopener">💛 Support this project</a>
       <a href="faq.html">Common questions</a>
       <a href="../privacy.html">Privacy</a>
-      <a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+      <a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
       <a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">View source on GitHub</a>
       <!-- ==== ENGINE:BEGIN footer-byline ==== -->
       <!-- ONE copy of the author byline, for every page that is not the app.

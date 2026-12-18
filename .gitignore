@@ -69,3 +69,12 @@ dist/
 # scrape is not. UNANCHORED for the reason the Leaflet pattern above is: each
 # instance has its own scripts/ directory.
 **/scripts/.cache/
+
+# wrangler dev cache for services/link-lookup
+.wrangler/
+/downloads/
+
+# Built at deploy time by scripts/build_officeholder_search.py --tree _site
+# from the rosters being published (the build_downloads.py pattern); a local
+# server or the smoke test builds it with --tree . and it is never committed.
+/fleet-officeholders.json

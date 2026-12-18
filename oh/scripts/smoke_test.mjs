@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "39.96133,-82.99895"; // Ohio Statehouse, 1 Capitol Square, Columbus, Franklin County. Measured 2026-11-11 against the shipped files: 363 m inside its congressional district, 442 m inside its Senate and House districts.
-const OFFLINE = ["county", "us-house", "oh-senate", "oh-house"];
-const EXPECT_DISTRICT = { "county": "Franklin County", "us-house": "15", "oh-senate": "15", "oh-house": "1" };
+const OFFLINE = ["county", "us-house", "oh-senate", "oh-house", "oh-court-of-appeals"];
+const EXPECT_DISTRICT = { "county": "Franklin County", "us-house": "15", "oh-senate": "15", "oh-house": "1", "oh-court-of-appeals": "Tenth District Court of Appeals" };
 const NEGATIVE_POINT = "42.05310,-82.59980"; // Leamington, Ontario, on the Canadian shore of Lake Erie — outside Ohio and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-11: TIGERweb's state layer places it in no state (control: the Ohio Statehouse returns Ohio), none of the state's shipped boundary files contains it, and none of the 25 outlines in fleet-outlines.json does. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Ohio";
-const EXPECT_LAYERS = 10;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "OhioExplorer";
@@ -668,7 +668,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -833,6 +837,7 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const LOCAL = /Not named here/;
     const cases = [
       {
@@ -869,12 +874,69 @@ try {
         props: { GEOID: "3904380", NAME: "Columbus City School District", STATE: "39" },
         want: [/Columbus City School District/],
         reject: []
+      },
+      {
+        name: "the Starr township card names it, its county and what the Census records about its government",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907374405", "NAME": "Starr township", "BASENAME": "Starr", "STATE": "39", "COUNTY": "073", "LSADC": "44", "FUNCSTAT": "A" },
+        want: [/Starr township/, /Hocking County/, /An active government of its own/, /does not name its officers yet/],
+        reject: [/None operating/]
+      },
+      {
+        name: "an inactive township says no government is operating",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399992", "NAME": "Example township", "BASENAME": "Example", "STATE": "39", "COUNTY": "073", "LSADC": "44", "FUNCSTAT": "I" },
+        want: [/Example township/, /None operating/, /records this township's\s+government as inactive/],
+        reject: [/An active government of its own/]
+      },
+      {
+        name: "a city the Census counts as its own subdivision says the city governs and the City or Village card names it",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399994", "NAME": "Columbus city", "BASENAME": "Columbus", "STATE": "39", "COUNTY": "073", "LSADC": "25", "FUNCSTAT": "F" },
+        want: [/Columbus city/, /apart from every township/, /City or Village card names it/],
+        reject: [/An active government of its own/, /no government of its own/]
+      },
+      {
+        name: "a village the Census counts as its own subdivision says the village governs and the City or Village card names it",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399993", "NAME": "Example village", "BASENAME": "Example", "STATE": "39", "COUNTY": "073", "LSADC": "47", "FUNCSTAT": "F" },
+        want: [/Example village/, /apart from every township/, /City or Village card names it/],
+        reject: [/An active government of its own/, /no government of its own/]
+      },
+      {
+        name: "a legal area with no government says a place's government or the county governs there",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399995", "NAME": "Example township", "BASENAME": "Example", "STATE": "39", "COUNTY": "073", "LSADC": "44", "FUNCSTAT": "N" },
+        want: [/Example township/, /a legal area with no\s+government of its own/, /outside one, the county is/],
+        reject: [/An active government of its own/]
+      },
+      {
+        name: "a consolidated township says it shares one set of officials with another government",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399997", "NAME": "Example township", "BASENAME": "Example", "STATE": "39", "COUNTY": "073", "LSADC": "44", "FUNCSTAT": "C" },
+        want: [/Example township/, /consolidated with another government/, /one set\s+of officials/],
+        reject: [/An active government of its own/]
+      },
+      {
+        name: "the Lake Erie water records say there is no township and no land",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3903500000", "NAME": "County subdivisions not defined", "BASENAME": "County subdivisions not defined", "STATE": "39", "COUNTY": "035", "LSADC": "00", "FUNCSTAT": "F" },
+        want: [/County subdivisions not defined/, /Cuyahoga County/, /Lake Erie water with no land/],
+        reject: [/apart from every township/]
+      },
+      {
+        name: "a status the card does not carry prints NO Government row",
+        layer: "county-subdivision", also: "county", service: COUSUB,
+        props: { "GEOID": "3907399998", "NAME": "Example township", "BASENAME": "Example", "STATE": "39", "COUNTY": "073", "LSADC": "44", "FUNCSTAT": "Z" },
+        want: [/Example township/, /Hocking County/],
+        reject: [/Government/]
       }
     ];
 
     for (const c of cases) {
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${POINT}&layers=${c.layer}`, async (p) => {
+      const layers = c.also ? `${c.also},${c.layer}` : c.layer;
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=${layers}`, async (p) => {
         await p.route(`**/data/app/tiles/${c.layer}.pmtiles`, (r) => r.abort());
         await p.route(`**/${c.service}/query**`, (r) =>
           r.fulfill({ status: 200, contentType: "application/json", body: esriBody(c.props) }));
@@ -943,6 +1005,32 @@ try {
     await context.close();
   }
 
+
+  // 7d. THE TOWNSHIP ARCHIVE ANSWERS, WITH THE CENSUS UNREACHABLE. The
+  //     Capitol is in Columbus city, which the Census counts as a county
+  //     subdivision of its own (FUNCSTAT F), and the rural point in Hocking
+  //     County (39.45000,-82.35000) is in Starr township, an active
+  //     government (TIGERweb's layer 1, read 2026-11-27). The card turns on
+  //     with the County layer, whose child it is.
+  {
+    for (const [where, point, want] of [
+      ["the Capitol", POINT, [/Columbus city/, /Franklin County/, /apart from every township/]],
+      ["the rural point in Hocking County", "39.45000,-82.35000", [/Starr township/, /Hocking County/, /An active government of its own/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county,county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the township archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -1016,25 +1104,83 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap oh-county-officials), so the card must name the
-  //    county, say how an Ohio county is governed and say nobody is named
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Statehouse is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S COMMISSIONERS. Which county holds
+  //    the Statehouse, and who its commissioners are, are read from the
+  //    shipped files, so the fixture moves with a rebuild; the card must name
+  //    all three, the law that says how they are chosen and the date one seat
+  //    changes hands.
   {
     const counties = shipped("state-counties.json");
     const at = propsAt(counties, POINT)[0] || {};
+    const board = (shipped("oh-county-commissioners.json") || {})[at.GEOID] || {};
+    const members = board.members || [];
     const context = await browser.newContext({ serviceWorkers: "block" });
     const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /board of three county commissioners/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Statehouse names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    const want = [/Board of County Commissioners/i, /Ohio Revised Code 305\.01/, /1 January 2027/];
+    const missing = want.filter((re) => !re.test(text)).concat(members.filter((n) => !text.includes(n)));
+    check("the County card at the Statehouse names the county and its three commissioners from the shipped file",
+      !info.error && !!at.NAME && text.includes(at.NAME) && members.length === 3 && missing.length === 0,
+      `file=${at.NAME} members=${members.length} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 10. THE COUNTY COUNCIL DISTRICT LAYER DRAWS CUYAHOGA'S 11 DISTRICTS
+  //     (oh-council-districts.json, since 2026-12-14). The district at the
+  //     point, whose map it is and the member's name are read from the shipped
+  //     files, so the fixture moves with a rebuild. The point is
+  //     build_oh_council_districts.py's own `inside` point. In Summit County,
+  //     whose map is not drawn (two districts over the same ground), and in
+  //     Franklin County, whose commissioners the whole county elects, the
+  //     layer hides and stays on, and Summit's County card says why no
+  //     district member is shown.
+  {
+    const districts = shipped("oh-council-districts.json");
+    const roster = shipped("oh-county-commissioners.json");
+    const point = "41.44173,-81.90711";
+    const unit = propsAt(districts, point)[0] || {};
+    const board = roster[String(unit.geoid)] || {};
+    const own = (board.districtMembers || []).filter((m) => m.seat === unit.label).map((m) => m.name);
+    const others = (board.districtMembers || []).filter((m) => m.seat !== unit.label).map((m) => m.name);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+    const info = await cardText(page, "county-commissioner");
+    const text = info.text || "";
+    check(`the County Council District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+      !info.error && unit.city === "Cuyahoga County" && own.length === 1 &&
+        own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+        text.includes(unit.label) && !!unit.drawnFrom && text.includes(unit.drawnFrom) &&
+        /drawn here to within 4 metres/.test(text),
+      `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+    const county = await cardText(page, "county");
+    check("the County card in Cuyahoga says the County Council District layer names the point's member",
+      !county.error && /County Council District layer draws the council's districts/.test(county.text || ""),
+      `text=${(county.text || "").slice(0, 200)}`);
+    await context.close();
+    for (const [where, point2] of [["in Summit County, whose map is not drawn", "41.12494,-81.53978"],
+                                   ["in Franklin County, whose commissioners the whole county elects", "39.96938,-83.01299"]]) {
+      context = await browser.newContext({ serviceWorkers: "block" });
+      page = await booted(context, `${BASE}#point=${point2}&layers=county-commissioner,county`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      let said = true;
+      if (/Summit/.test(where)) {
+        const c = await cardText(page, "county");
+        said = !c.error && /Not shown: this map does not draw the council's districts/.test(c.text || "");
+      }
+      check(`the County Council District layer hides ${where}`,
+        hidden && stillOn && said && propsAt(districts, point2).length === 0,
+        `hidden=${hidden} layersOn=${stillOn} said=${said}`);
+      await context.close();
+    }
   }
 } finally {
   await browser.close();

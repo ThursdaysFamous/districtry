@@ -87,7 +87,7 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 7
+MIN_REGISTER_LAYER = 8
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
@@ -95,11 +95,13 @@ MIN_REGISTER_LAYER = 7
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
     "school-district-unified", "us-house", "county", "hi-senate", "hi-house",
-    "zip-code", "police-station", "fire-station", "post-office",
+    "zip-code", "county-subdivision", "police-station", "fire-station",
+    "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (78, 78),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Hawaii Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Hawaii outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (5 counties).
     "state-counties.json": (5, 5),  # Hawaii's 5 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (2, 2),  # The 2 U.S. House districts, TIGERweb layer 0 (CD120), the same map as layer 4 (CD119).

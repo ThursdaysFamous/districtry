@@ -1,0 +1,32 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 1855,
+  "sha256": "231037fe2e0f16a946052a8477ecedf405ac68eb9c41ba89328d568174cee842"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": "4ae09260cd574a428468047e86576b49",
+ "layer": "https://services3.arcgis.com/iA234nnoeyVpVK86/arcgis/rest/services/NVSOS/FeatureServer/0",
+ "layer_edited": "2026-04-24T21:47:37Z",
+ "part_records_joined": 178,
+ "precincts_per_county": {
+  "32001": 21,
+  "32003": 1015,
+  "32005": 88,
+  "32007": 42,
+  "32009": 5,
+  "32011": 5,
+  "32013": 18,
+  "32015": 9,
+  "32017": 11,
+  "32019": 56,
+  "32021": 12,
+  "32023": 42,
+  "32027": 7,
+  "32029": 17,
+  "32031": 472,
+  "32033": 11,
+  "32510": 24
+ },
+ "shipped_sha256": "5fecb508a9c097b939853abf006129ca7813b3f120ea17a0ef6a380e653c2ee9"
+}

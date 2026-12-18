@@ -1,0 +1,18 @@
+Read once by hand in Adam's Chrome on 2026-11-28, because www.peoriaaz.gov answers this project's reader with HTTP 403 to its own token and to the pinned Chrome client, robots.txt included (user-agent-measurements.json). One page, text as the page showed it, the site's navigation and footer left out; notes in square brackets are this project's, not the page's.
+
+https://www.peoriaaz.gov/government/mayor-and-city-council
+
+About the Mayor
+Mayor of Peoria - Jason Beck
+About Peoria City Council
+
+Legislative authority is vested in a six-member council and the mayor. In 1989, the City Charter was amended to change the method of electing the councilmembers from an at-large system to a district system. Peoria's six council districts and council members are:
+
+Acacia District - Jennifer Crawford
+Ironwood District - Rick Stokes
+Mesquite District - Matt Bullock
+Palo Verde District - Michael Finn
+Pine District - Denette Dunn
+Willow District - Jon Edwards
+
+The council members are elected for four-year terms on a staggered basis. The mayor is elected at-large for a four-year term, which was an amendment to the City Charter approved by voters on March 11, 1997.

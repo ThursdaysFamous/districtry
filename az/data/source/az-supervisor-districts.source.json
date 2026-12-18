@@ -1,0 +1,166 @@
+{
+ "districts_per_geoid": {
+  "04003": 3,
+  "04005": 5,
+  "04013": 5,
+  "04015": 5,
+  "04017": 5,
+  "04019": 5,
+  "04021": 5,
+  "04025": 5,
+  "04027": 5
+ },
+ "fetched": "2026-12-06",
+ "fingerprint": {
+  "districts": 43,
+  "sha256": "21761a816c589b8c38b3d11af1852c07060da217f4f535e83bee2c950f64f24b"
+ },
+ "places_layer": "az/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "2b254bb75305f9bdf2efe8a6af4ce37a725a88a29e8e4be0396864a2ddad6629",
+ "sources": {
+  "04003": {
+   "city": "Cochise County",
+   "covers_place_pct": 100.0,
+   "field": "bos",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "45786a99bc3ea714fc9f1a9a819dd6b83350130b1b9fd8d08081d543fd7a3ee8"
+   },
+   "item": "832a156a167d4e73b57cc3b3c0c8eb63",
+   "layer": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/BOS_CochiseCo_2022/FeatureServer/0",
+   "layer_edited": "2023-07-20T21:46:04Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "04005": {
+   "city": "Coconino County",
+   "covers_place_pct": 100.0,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "c5c3374a3ade2bb1c22f72f4437d824a126452211c7a60e06c1a584fae79539f"
+   },
+   "item": "7429703efb5346e6aa304c3b1de6b29a",
+   "layer": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Adopted_Districts/FeatureServer/0",
+   "layer_edited": "2025-07-22T14:53:03Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04013": {
+   "city": "Maricopa County",
+   "covers_place_pct": 100.0,
+   "field": "bos",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "8ea126a906a5d245fe6710daaec6b959565018f45f25b214aba7d19a8473bc00"
+   },
+   "item": "26c87496a12548c89129afe25e32b3bd",
+   "layer": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer/0",
+   "layer_edited": "2024-11-26T21:50:58Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04015": {
+   "city": "Mohave County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "89817f30247c17e41142ef28a17d08445345f9ad7e6f299ea0a77a8d17da9dbf"
+   },
+   "item": "41a3fb9b7df54e9f92a6ce7245230761",
+   "layer": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_Districts_Outline/FeatureServer/0",
+   "layer_edited": "2021-12-17T14:55:35Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04017": {
+   "city": "Navajo County",
+   "covers_place_pct": 100.0,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "0dc7159be2b324786bf03b8b04cc98f605c07a3ccc688ccb407044f55444f317"
+   },
+   "item": "1ee4a3378c6e4f9c8967f9e2964f70f7",
+   "layer": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/SupervisorDistricts/FeatureServer/9",
+   "layer_edited": "2026-01-02T14:38:14Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04019": {
+   "city": "Pima County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "fae85443a9b584a8871b2c2a72ae71893b75d96e15adbef6fc1df39588dee7b1"
+   },
+   "item": null,
+   "layer": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/5",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04021": {
+   "city": "Pinal County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "d347e687e9ba41a9e32fd956ec90864a27080808b8675182150b0e85be9860ec"
+   },
+   "item": "fa9907c627294149815ff04b9427ea68",
+   "layer": "https://gis.pinal.gov/mapping/rest/services/Supervisor_Dist/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04025": {
+   "city": "Yavapai County",
+   "covers_place_pct": 100.0,
+   "field": "SUPER_DIST",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "1b9d04652d698d32273d17527535f67a36bd847b8d2898ceee81b4d754894730"
+   },
+   "item": "302187a1630648be823d3c34b9431ee4",
+   "layer": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Supervisor_Districts_for_Yavapai_County/FeatureServer/8",
+   "layer_edited": "2026-11-30T22:46:56Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "04027": {
+   "city": "Yuma County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "9d97e4721830bf9af9afa315d6431028e0a3b4753c0352e09fd0a6570ec4a858"
+   },
+   "item": null,
+   "layer": "https://arcgis.yumacountyaz.gov/webgis/rest/services/Elections/MapServer/10",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

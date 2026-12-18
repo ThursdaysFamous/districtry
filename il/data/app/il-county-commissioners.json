@@ -210,23 +210,23 @@
   "county": "Hamilton County",
   "members": [
    {
-    "name": "Kelly Woodrow",
-    "role": "Chairman"
+    "name": "John Carrell",
+    "role": "Board Member"
    },
    {
     "name": "John Mead",
     "role": "Board Member"
    },
    {
-    "name": "Adam Little",
-    "role": "Board Member"
-   },
-   {
-    "name": "John Carrell",
-    "role": "Board Member"
-   },
-   {
     "name": "Landon Vaughan",
+    "role": "Board Member"
+   },
+   {
+    "name": "James \"Jimmy\" Johnson",
+    "role": "Board Member"
+   },
+   {
+    "name": "Rick Rubenacker",
     "role": "Board Member"
    }
   ],

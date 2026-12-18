@@ -1,0 +1,15 @@
+Read once by hand in Adam's Chrome on 2026-12-01 (conejoscounty.colorado.gov answered the districtry reader with HTTP 403 the same day; co.conejos.co.us did not load in the reader or in Chrome). The county's commissioners page names nobody; its contacts page does.
+https://conejoscounty.colorado.gov/contacts
+Contact
+Mitchell Jarvies
+COMMISSIONER
+(719) 376-5772
+mitchell@co.conejos.co.us
+Delfino Garcia
+COMMISSIONER
+(719) 376-5772
+dgarcia@co.conejos.co.us
+Joseph Baroz
+COMMISSIONER
+(719) 376-5772
+jbaroz@co.conejos.co.us

@@ -86,6 +86,7 @@
   "8": {
     "name": "Jake Johansson",
     "party": "Republican",
+    "email": "johansson.jake.web@flsenate.gov",
     "capitolOffice": [
       "315 Senate Building",
       "404 South Monroe Street",
@@ -109,6 +110,7 @@
   "10": {
     "name": "John Lowndes",
     "party": "Democratic",
+    "email": "lowndes.john.web@flsenate.gov",
     "url": "https://www.flsenate.gov/Senators/S10"
   },
   "11": {
@@ -174,6 +176,7 @@
   "16": {
     "name": "Fentrice Driskell",
     "party": "Democratic",
+    "email": "driskell.fentrice.web@flsenate.gov",
     "capitolOffice": [
       "226 Senate Building",
       "404 South Monroe Street",
@@ -233,6 +236,7 @@
   "21": {
     "name": "Chris Nocco",
     "party": "Republican",
+    "email": "nocco.chris.web@flsenate.gov",
     "capitolOffice": [
       "312 Senate Building",
       "404 South Monroe Street",
@@ -244,6 +248,7 @@
   "22": {
     "name": "James Buchanan",
     "party": "Republican",
+    "email": "buchanan.james.web@flsenate.gov",
     "capitolOffice": [
       "313 Senate Building",
       "404 South Monroe Street",
@@ -257,7 +262,7 @@
     "party": "Republican",
     "email": "burgess.danny.web@flsenate.gov",
     "capitolOffice": [
-      "400 The Capitol",
+      "400 Senate Building",
       "404 South Monroe Street",
       "Tallahassee, FL 32399-1100",
       "(850) 487-5023"
@@ -291,6 +296,7 @@
   "26": {
     "name": "David Silvers",
     "party": "Democratic",
+    "email": "silvers.david.web@flsenate.gov",
     "capitolOffice": [
       "216 Senate Building",
       "404 South Monroe Street",
@@ -314,6 +320,7 @@
   "28": {
     "name": "Lauren Uhlich Melo",
     "party": "Republican",
+    "email": "melo.lauren.web@flsenate.gov",
     "capitolOffice": [
       "306 Senate Building",
       "404 South Monroe Street",
@@ -385,6 +392,7 @@
   "34": {
     "name": "Ashley Viola Gantt",
     "party": "Democratic",
+    "email": "gantt.ashley.web@flsenate.gov",
     "capitolOffice": [
       "220 Senate Building",
       "404 South Monroe Street",

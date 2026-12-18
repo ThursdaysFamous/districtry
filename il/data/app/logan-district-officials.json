@@ -55,7 +55,7 @@
         }
       ],
       "comptrollerCode": "054/015/12",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "park",
       "office": {
         "address": "2216 1275th St.",
@@ -68,18 +68,20 @@
         {
           "email": "clessen@mchsi.com",
           "name": "Craig Lessen",
-          "phone": "(217) 871-3763",
+          "phone": "(217) 871-7074",
           "role": "President"
-        },
+        }
+      ],
+      "comptrollerCode": "054/017/12",
+      "filedFor": "2026",
+      "heads": [
         {
           "email": "elias.klokkenga@gmail.com",
           "name": "Elias Klokkenga",
           "phone": "(217) 671-7074",
-          "role": "Trustee"
+          "role": "C.F.O."
         }
       ],
-      "comptrollerCode": "054/017/12",
-      "filedFor": "2025",
       "kind": "park",
       "office": {}
     },
@@ -125,32 +127,33 @@
       "board": [
         {
           "email": "phildelgadillo59@gmail.com",
-          "name": "Philip Delgadillo",
+          "name": "Phillip Delgadillo",
           "phone": "(309) 253-5340",
           "role": "Acting President"
         },
         {
-          "email": "leahbwilliams92@gmail.com",
-          "name": "Leah Williams",
-          "phone": "(309) 241-4687",
-          "role": "Treasurer"
-        },
-        {
           "email": "alex.iamwater@gmail.com",
           "name": "Alex Hamilton",
+          "phone": "(309) 297-0615",
           "role": "Trustee"
         }
       ],
       "comptrollerCode": "060/020/12",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Mason",
+      "heads": [
+        {
+          "email": "leahbwilliams92@gmail.com",
+          "name": "Leah Williams",
+          "phone": "(309) 241-4687",
+          "role": "Fin. Officer"
+        }
+      ],
       "kind": "park",
-      "office": {
-        "email": "sanjoseilparkdistrict@gmail.com"
-      }
+      "office": {}
     }
   },
-  "generated": "2026-11-16T01:47:35Z",
+  "generated": "2026-12-14T09:57:17Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"

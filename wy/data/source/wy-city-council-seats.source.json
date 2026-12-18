@@ -1,0 +1,305 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://www.casperwy.gov/government/city_council/index.php": {
+   "bytes": 158875,
+   "client": "token",
+   "emails": [
+    "apollock@casperwy.gov",
+    "bhaskins@casperwy.gov",
+    "gjensen@casperwy.gov",
+    "kgamroth@casperwy.gov",
+    "mbond@casperwy.gov",
+    "mlarson@casperwy.gov",
+    "mmcintosh@casperwy.gov",
+    "psweeney@casperwy.gov",
+    "rpacheco@casperwy.gov"
+   ],
+   "final": "https://www.casperwy.gov/government/city_council/index.php",
+   "names": [
+    "Amber Pollock",
+    "Brandy Haskins",
+    "Gena Jensen",
+    "Kyle Gamroth",
+    "Matt Larson",
+    "Michael Bond",
+    "Michael McIntosh",
+    "Pat Sweeney",
+    "Ray Pacheco"
+   ],
+   "phones": [
+    "3072151912",
+    "3072176957",
+    "3072515830",
+    "3072580523",
+    "3072581226",
+    "3072592145",
+    "3072599521",
+    "3074394069",
+    "3074621583"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5d4438df4bc3f1c6728a4c0293434c7332da95e77574bccaf2ab7ffc73fddc32"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Kathy-Emmons-Ward-II": {
+   "bytes": 72469,
+   "client": "token",
+   "emails": [
+    "kemmons@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Kathy-Emmons-Ward-II",
+   "names": [
+    "Kathy Emmons"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bbfcdfdb82222eb74a67eaeff6f2d6c7760370040fd733cb9f45344be100b5c1"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Mark-Rinne-Ward-II": {
+   "bytes": 72247,
+   "client": "token",
+   "emails": [
+    "mrinne@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Mark-Rinne-Ward-II",
+   "names": [
+    "Mark Rinne"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6ecd2cd4cac330a1f12f9df94c9b0f7ea1b48e78b38dc95eba59ef85af101e6d"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Michelle-Aldrich-Ward-III": {
+   "bytes": 71934,
+   "client": "token",
+   "emails": [
+    "maldrich@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Dr.-Michelle-Aldrich-Ward-III",
+   "names": [
+    "Michelle Aldrich"
+   ],
+   "read": "2026-11-28",
+   "sha256": "930cdfced4969a74d7008e5ad6925703e565698d1285a7266fb45f7be9a894ca"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Jeff-White-Ward-I": {
+   "bytes": 72336,
+   "client": "token",
+   "emails": [
+    "jwhite@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Jeff-White-Ward-I",
+   "names": [
+    "Jeff White"
+   ],
+   "read": "2026-11-28",
+   "sha256": "45513ee0d5a2d00c3c2e50c09f0bcbd2cc14be2e43d5473e75a8ad0008f6f989"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Ken-Esquibel-Ward-III": {
+   "bytes": 71510,
+   "client": "token",
+   "emails": [
+    "kesquibel@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Ken-Esquibel-Ward-III",
+   "names": [
+    "Ken Esquibel"
+   ],
+   "phones": [
+    "3076376360"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a08e49ebbef5c31a0b153d1cdeb4fec4b4f9cc5044b1380e240156b0e7ec7846"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Larry-Wolfe-Ward-I": {
+   "bytes": 71208,
+   "client": "token",
+   "emails": [
+    "lwolfe@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Larry-Wolfe-Ward-I",
+   "names": [
+    "Lawrence Wolfe"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1b6875a57d4bd088c0b71612d50780eb1113bbc1c10550c00aa4e54238212c60"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Mark-Moody-Ward-III": {
+   "bytes": 71490,
+   "client": "token",
+   "emails": [
+    "mmoody@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Mark-Moody-Ward-III",
+   "names": [
+    "Mark Moody"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3ec5225a24223624d931382890192cf6dd7c53314c8844d8973b46425c904133"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Pete-Laybourn-Ward-I": {
+   "bytes": 71463,
+   "client": "token",
+   "emails": [
+    "playbourn@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Pete-Laybourn-Ward-I",
+   "names": [
+    "Pete Laybourn"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7350b2b32fc82cd6c3d103a4c71a097f49a4ac6ac251e8d383acb65425524bbc"
+  },
+  "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Tom-Segrave-Ward-II": {
+   "bytes": 71739,
+   "client": "token",
+   "emails": [
+    "tsegrave@cheyennecity.org"
+   ],
+   "final": "https://www.cheyennecity.org/Your-Government/City-Council/City-Council-Members/Tom-Segrave-Ward-II",
+   "names": [
+    "Tom Segrave"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9fda7c50f013d5ab67bf3dd9dce55c74cc492d11a6a0ac2645a3d9b2839ce17c"
+  },
+  "https://www.cheyennecity.org/Your-Government/Mayor": {
+   "bytes": 71314,
+   "client": "token",
+   "final": "https://www.cheyennecity.org/Your-Government/Mayor",
+   "names": [
+    "Patrick Collins"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0c54b5468dc712b4caec76aa98201ec61d8408d1576ce2a3a885d82b0a6d80bd"
+  },
+  "https://www.cityoflaramie.org/208/Members": {
+   "bytes": 106254,
+   "client": "token",
+   "emails": [
+    "bnewman@cityoflaramie.org",
+    "eodoherty@cityoflaramie.org",
+    "jfried@cityoflaramie.org",
+    "jshumway@cityoflaramie.org",
+    "mlockhart@cityoflaramie.org",
+    "mrichardson@cityoflaramie.org",
+    "mvigil@cityoflaramie.org",
+    "sacumbie@cityoflaramie.org",
+    "wbowling@cityoflaramie.org"
+   ],
+   "final": "https://www.cityoflaramie.org/208/Members",
+   "names": [
+    "Brandon Newman",
+    "Erin O'Doherty",
+    "Jim Fried",
+    "Joe Shumway",
+    "Matt Lockhart",
+    "Melanie Vigil",
+    "Micah Richardson",
+    "Sharon Cumbie",
+    "William Bowling"
+   ],
+   "phones": [
+    "3072235710",
+    "3073991309",
+    "3074601412",
+    "3074601450",
+    "3074601533",
+    "3077606191",
+    "3077612254",
+    "7855920681"
+   ],
+   "read": "2026-11-28",
+   "sha256": "561123462a8d9659d7fe72bd6725640a4bfa61ddbc5a81a44df763ef4d22edb4"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-One-Chris-Smith": {
+   "bytes": 69011,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-One-Chris-Smith",
+   "names": [
+    "Chris Smith"
+   ],
+   "phones": [
+    "3076897777"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3fe4e8479f03ab06ba41b162c5789c2857f1a55860b78ff2f472dfacc4ab3af0"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-One-Jim-West": {
+   "bytes": 68907,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-One-Jim-West",
+   "names": [
+    "Jim West"
+   ],
+   "phones": [
+    "3072575090"
+   ],
+   "read": "2026-11-28",
+   "sha256": "974fd72eb293609ad7db9eae8b6636dd00f8d4eb70901e901b39f61de3313b8f"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Heidi-Gross": {
+   "bytes": 70323,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Heidi-Gross",
+   "names": [
+    "Heidi Gross"
+   ],
+   "phones": [
+    "3073630097"
+   ],
+   "read": "2026-11-28",
+   "sha256": "253f24ad647c340e69979d33056147bb18f82f8a2a880e8380f91d09114271cb"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Nathan-McLeland": {
+   "bytes": 70081,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-Three-Nathan-McLeland",
+   "names": [
+    "Nathan McLeland"
+   ],
+   "phones": [
+    "3072284784"
+   ],
+   "read": "2026-11-28",
+   "sha256": "12c35b2f1de16041c6e940927e9423017c2266c06bedaa7f04051c39de642e3c"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Jack-Clary": {
+   "bytes": 68967,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Jack-Clary",
+   "names": [
+    "Jack Clary"
+   ],
+   "phones": [
+    "3072284917"
+   ],
+   "read": "2026-11-28",
+   "sha256": "04d44ddf187169cf1191321250f8bbb577fd527b1e325227f0b9953ceb437e5a"
+  },
+  "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Tim-Carsrud": {
+   "bytes": 69345,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/City-Council/Ward-Two-Tim-Carsrud",
+   "names": [
+    "Tim Carsrud"
+   ],
+   "phones": [
+    "3072574648"
+   ],
+   "read": "2026-11-28",
+   "sha256": "8a4ebedafccb96511cf1721d4af3d36cf39a49baa5e938f18c111b36cbfe06ca"
+  },
+  "https://www.gillettewy.gov/Government/Mayor-Shay-Lundvall": {
+   "bytes": 69478,
+   "client": "token",
+   "final": "https://www.gillettewy.gov/Government/Mayor-Shay-Lundvall",
+   "names": [
+    "Shay Lundvall"
+   ],
+   "phones": [
+    "3072280164"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7b3f350457036f2817b6fb003f6246085717aae2ba4adcdbbb5dc3640ad15ce1"
+  }
+ }
+}

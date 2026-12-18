@@ -1,4 +1,4 @@
-// districtry's short-link lookup, run on Deno Deploy.
+// districtry's short-link lookup, run as a Cloudflare Worker (see WHERE IT RUNS).
 //
 // WHAT IT IS FOR. A short Google Maps or Apple Maps link (maps.app.goo.gl/…,
 // goo.gl/maps/…, maps.apple/p/…) holds no position: only Google or Apple knows
@@ -41,35 +41,34 @@
 // Census host publishes no robots.txt in any case (HTTP 404, read
 // 2026-10-17).
 //
-// PRIVACY. Deno, which runs this, and Google or Apple, which answer it,
-// receive the short link. Deno and the Census Bureau receive the address on
-// the address route. Google, Apple and the Census Bureau see Deno's address,
-// not the reader's. privacy.html must name each recipient on the day an
-// app's MAP_LINK_LOOKUP points at a route that reaches it.
+// PRIVACY. Cloudflare, which runs this, and Google or Apple, which answer it, receive the short link.
+// Cloudflare and the Census Bureau receive the address on the address route.
+// Google, Apple and the Census Bureau see Cloudflare's address, not the
+// reader's. privacy.html must name each recipient on the day an app's
+// MAP_LINK_LOOKUP points at a route that reaches it. wrangler.toml turns
+// Cloudflare's request logs off for this Worker.
 //
-// DEPLOY: the Deno Deploy app `link-lookup` in the `districtry` organization,
-// with this file as its entry point. It needs no environment variables and no
-// secrets.
-// The app is NOT linked to this repository, and must not be linked again.
-// A linked app rebuilds on every push to every branch, and each build takes
-// a full copy of the repository: 200 MiB compressed, measured with
-// `git archive` on 2026-10-14. The app was linked on 2026-10-13, and in
-// about 21 hours there were 79 builds (26 from main, 53 from work branches),
-// about 15.5 GiB. The Free plan allows 20 GiB of egress a month, and Deno
-// sent a 75% usage alert the next morning. Adam unlinked the repository on
-// 2026-10-14. The version deployed then keeps serving.
+// WHERE IT RUNS (2026-11-20). Deno Deploy shuts down in April 2027, so this
+// moves to a Cloudflare Worker, `link-lookup`, answering at
+// https://lookup.districtry.com/ (wrangler.toml). The address is on
+// districtry's own domain so that a later move changes a DNS record and not
+// every app. The apps switched to it on the merge of this change. The Deno
+// Deploy app `link-lookup` in the `districtry` organization keeps answering
+// pages loaded before the switch until Deno shuts down; it was unlinked from this repository on 2026-10-14 because a linked
+// app copied the whole repository on every push (79 builds, about 15.5 GiB,
+// in 21 hours), and must not be linked again.
 //
-// To change this file, deploy it by hand from this folder, so that the folder
-// is all that is uploaded:
-//   cd services/link-lookup && deno deploy --org districtry --app link-lookup --prod
-// Since only this folder is uploaded, the app's settings in Deno's console
-// must read an empty App directory and the Entrypoint main.ts. The app was
-// set up while it read the whole repository, so check both before the first
-// hand deploy. Deno puts a revision live only once its build succeeds
-// (docs.deno.com/deploy/reference/builds, read 2026-10-17), so a wrong
-// setting leaves the current version answering.
-// Then check it answers: ?u=https://example.com/ must return a 400 that names
-// short links, a real maps.app.goo.gl link must return {"url": ...}, and
+// DEPLOY: .github/workflows/deploy-link-lookup.yml deploys this folder to
+// Cloudflare on every push to main that changes it, after running the test,
+// and then checks the live address answers. It needs the repository secret
+// CLOUDFLARE_API_TOKEN (a token made from Cloudflare's "Edit Cloudflare
+// Workers" template, limited to the districtry account and zone). wrangler
+// uploads one bundled file of about 5 KiB, not the repository.
+// To deploy by hand instead: cd services/link-lookup && npx wrangler deploy.
+// Run the test first (node --experimental-strip-types --test main_test.ts);
+// CI runs it on every pull request. Then check it answers:
+// ?u=https://example.com/ must return a 400 that names short links, a real
+// maps.app.goo.gl link must return {"url": ...}, and
 // ?a=1600 Pennsylvania Ave NW, Washington, DC 20500 must return a match.
 
 const ALLOWED_ORIGINS = new Set([
@@ -81,6 +80,7 @@ const SHORT_HOSTS = new Set(["maps.app.goo.gl", "goo.gl", "maps.apple"]);
 // Every host a short link may pass through on its way to a full link.
 const HOP_HOSTS = /^(maps\.app\.goo\.gl|goo\.gl|maps\.apple|maps\.apple\.com|consent\.google\.[a-z.]+|(www\.|maps\.)?google\.[a-z]{2,3}(\.[a-z]{2})?)$/;
 const MAX_HOPS = 6;
+const HOP_TIMEOUT_MS = 7000; // the page gives up at 8 s and asks again, so a stuck hop must not outlive it
 const UA = "districtry-link-lookup/1.0 (+https://districtry.com/privacy.html)";
 
 const CENSUS_GEOCODER = "https://geocoding.geo.census.gov/geocoder/locations/onelineaddress";
@@ -136,6 +136,7 @@ export async function resolve(start: URL, fetchFn: typeof fetch = fetch): Promis
       method: "GET",
       redirect: "manual",
       headers: { "User-Agent": UA, "Accept": "text/html" },
+      signal: AbortSignal.timeout(HOP_TIMEOUT_MS),
     });
     await res.body?.cancel();
     const loc = res.headers.get("location");
@@ -216,4 +217,5 @@ export async function handler(req: Request): Promise<Response> {
   }
 }
 
-if (import.meta.main) Deno.serve(handler);
+// Cloudflare Workers call this.
+export default { fetch: handler };

@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/victoria/codes/code_of_ordinances?nodeId=CH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+ARTICLE II. - THE CITY COUNCIL Section 1. - City Council, composition, quorum, general powers. There shall be a City Council of the City of Victoria, which shall be composed of a Mayor and six (6) Councilmembers ...
+Section 2. - Qualifications of City Council members. ... and if elected from a district shall have resided in the district from which elected for six months immediately preceding the date of the regular filing deadline for a candidate's application for a place on the ballot. If any member of the City Council shall cease to reside in the city during their term of office, or in their respective District, their term of office as a member of the City Council shall terminate immediately.
+Section 3. - Mayor elected at large, Councilmembers elected from districts, terms of members.

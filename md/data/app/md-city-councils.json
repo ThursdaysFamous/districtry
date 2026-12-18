@@ -1,0 +1,826 @@
+{
+ "2401600": {
+  "body": "City Council",
+  "how": "The qualified voters of each of the city's eight wards elect one alderman, and the city's voters elect the mayor (the city's charter, article II, sections 1 and 2).",
+  "name": "Annapolis",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Jared Littmann",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "aldhuntley@annapolis.gov",
+    "name": "Harry Huntley",
+    "phone": "410-528-3109",
+    "role": "Council member",
+    "seat": "Ward 1",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "aldoneill@annapolis.gov",
+    "name": "Karma O'Neill",
+    "phone": "410-919-8393",
+    "role": "Council member",
+    "seat": "Ward 2",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "aldsmith-brown@annapolis.gov",
+    "name": "Keanuú Smith-Brown",
+    "phone": "443-333-9577",
+    "role": "Council member",
+    "seat": "Ward 3",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "aldallsup-johnson@annapolis.gov",
+    "name": "Janice Elaine Allsup-Johnson",
+    "phone": "443-254-0726",
+    "role": "Council member",
+    "seat": "Ward 4",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "aldschandelmeier@annapolis.gov",
+    "name": "Brooks Schandelmeier",
+    "phone": "410-996-4983",
+    "role": "Council member",
+    "seat": "Ward 5",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "aldcontee@annapolis.gov",
+    "name": "Diesha Contee",
+    "phone": "443-694-2723",
+    "role": "Council member",
+    "seat": "Ward 6",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "aldsavidge@annapolis.gov",
+    "name": "Robert Savidge",
+    "phone": "443-906-1361",
+    "role": "Council member",
+    "seat": "Ward 7",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "aldthorp@annapolis.gov",
+    "name": "Frank Thorp",
+    "phone": "410-279-8807",
+    "role": "Council member",
+    "seat": "Ward 8",
+    "sourceUrl": "https://www.annapolis.gov/483/City-Council",
+    "ward": "8"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "2404000": {
+  "body": "City Council",
+  "how": "Fourteen council members are chosen by the voters of their own districts and the Council President by the whole city (the council's How the Council Works page); the city's voters elect the mayor (the Maryland Manual). The council chooses its Vice-President.",
+  "name": "Baltimore",
+  "note": "As listed on the City of Baltimore's own website, from its City Council Members page, each member's page and the mayor's page.",
+  "page": "https://www.baltimorecity.gov/city-council/members-and-committees/city-council-members",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Brandon M. Scott",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.baltimorecity.gov/mayor"
+   },
+   {
+    "byWard": false,
+    "email": "zeke.cohen@baltimorecity.gov",
+    "name": "Zeke Cohen",
+    "phone": "410-396-4804",
+    "role": "Council member",
+    "seat": "Council President",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/zeke-cohen-council-president"
+   },
+   {
+    "byWard": true,
+    "email": "mark.parker@baltimorecity.gov",
+    "name": "Mark Parker",
+    "phone": "410-396-4821",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/mark-parker-district-1",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "name": "Danielle McCray",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/members-and-committees/city-council-members",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "ryan.dorsey@baltimorecity.gov",
+    "name": "Ryan Dorsey",
+    "phone": "410-396-4812",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/ryan-dorsey-district-3",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "name": "Mark Conway",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/members-and-committees/city-council-members",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "isaac.schleifer@baltimorecity.gov",
+    "name": "Isaac \"Yitzy\" Schleifer",
+    "phone": "410-396-4819",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/staff/isaac-yitzy-schleifer-district-5",
+    "ward": "5"
+   },
+   {
+    "byWard": true,
+    "email": "sharon.middleton@baltimorecity.gov",
+    "name": "Sharon Green Middleton",
+    "phone": "410-396-4832",
+    "role": "Council member",
+    "seat": "District 6",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/sharon-green-middleton-district-6",
+    "ward": "6"
+   },
+   {
+    "byWard": true,
+    "email": "james.torrence@baltimorecity.gov",
+    "name": "James Torrence",
+    "phone": "410-396-4810",
+    "role": "Council member",
+    "seat": "District 7",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/staff/james-torrence-district-7",
+    "ward": "7"
+   },
+   {
+    "byWard": true,
+    "email": "paris.gray@baltimorecity.gov",
+    "name": "Paris Gray",
+    "phone": "410-396-4818",
+    "role": "Council member",
+    "seat": "District 8",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/paris-gray-district-8",
+    "ward": "8"
+   },
+   {
+    "byWard": true,
+    "email": "john.bullock@baltimorecity.gov",
+    "name": "John T. Bullock",
+    "phone": "410-396-4815",
+    "role": "Council member",
+    "seat": "District 9",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/john-t-bullock-district-9",
+    "ward": "9"
+   },
+   {
+    "byWard": true,
+    "email": "phylicia.porter@baltimorecity.gov",
+    "name": "Phylicia Porter",
+    "phone": "410-396-4822",
+    "role": "Council member",
+    "seat": "District 10",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/phylicia-porter-district-10",
+    "ward": "10"
+   },
+   {
+    "byWard": true,
+    "email": "zachary.blanchard@baltimorecity.gov",
+    "name": "Zac Blanchard",
+    "phone": "410-396-4816",
+    "role": "Council member",
+    "seat": "District 11",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/zac-blanchard-district-11",
+    "ward": "11"
+   },
+   {
+    "byWard": true,
+    "email": "jermaine.jones@baltimorecity.gov",
+    "name": "Jermaine Jones",
+    "phone": "410-396-4811",
+    "role": "Council member",
+    "seat": "District 12",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/jermaine-jones-district-12",
+    "ward": "12"
+   },
+   {
+    "byWard": true,
+    "email": "antonio.glover@baltimorecity.gov",
+    "name": "Antonio Glover",
+    "phone": "410-396-4829",
+    "role": "Council member",
+    "seat": "District 13",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/antonio-glover-district-13",
+    "ward": "13"
+   },
+   {
+    "byWard": true,
+    "email": "odette.ramos@baltimorecity.gov",
+    "name": "Odette Ramos",
+    "phone": "410-396-4814",
+    "role": "Council member",
+    "seat": "District 14",
+    "sourceUrl": "https://www.baltimorecity.gov/city-council/odette-ramos-district-14",
+    "ward": "14"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "2408775": {
+  "body": "City Council",
+  "how": "The registered voters of each of the city's four council districts elect one councilmember, and the whole city elects the mayor and two councilmembers at large (the city's charter, sections 29 and 30). The council chooses a Mayor Pro Tem.",
+  "name": "Bowie",
+  "note": "As listed on the City of Bowie's own website, on each member's page.",
+  "page": "https://www.cityofbowie.org/137/City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mesteve@cityofbowie.org",
+    "name": "Michael Estève",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityofbowie.org/2524/Michael-Estve-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "dbrady@cityofbowie.org",
+    "name": "Dennis Brady",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofbowie.org/2926/Dennis-Brady-At-Large-Councilmember"
+   },
+   {
+    "byWard": false,
+    "email": "wrogers@cityofbowie.org",
+    "name": "Wanda Rogers",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityofbowie.org/2881/Wanda-Rogers-At-Large-Councilmember"
+   },
+   {
+    "byWard": true,
+    "email": "zmiller@cityofbowie.org",
+    "name": "Zipporah Miller",
+    "role": "Councilmember",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityofbowie.org/2520/Zipporah-Miller-District-1-Councilmember",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "dwoolfley@cityofbowie.org",
+    "name": "Dufour Woolfley",
+    "role": "Councilmember",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityofbowie.org/2525/Dufour-WoolfleyMayor-Pro-Tem-District-2-",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "ctruesdale@cityofbowie.org",
+    "name": "Clinton Truesdale, Sr.",
+    "role": "Councilmember",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityofbowie.org/2762/Clinton-Truesdale-Sr-District-3-Councilm",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "rndebumadu@cityofbowie.org",
+    "name": "Roxy Ndebumadu",
+    "role": "Councilmember",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityofbowie.org/2526/Roxy-Ndebumadu-District-4-Councilmember",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "2418750": {
+  "body": "City Council",
+  "how": "The voters within each of the city's four districts elect two councilmembers, and the qualified voters of the whole city elect the mayor, all for two-year terms (the city's charter, sections C2-2 and C3-5).",
+  "name": "College Park",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "fkabir@collegeparkmd.gov",
+    "name": "S.M. Fazlul Kabir",
+    "phone": "202-961-9599",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council"
+   },
+   {
+    "byWard": true,
+    "email": "jhernandez@collegeparkmd.gov",
+    "name": "Jacob T. Hernandez",
+    "phone": "202-868-1687",
+    "role": "Councilmember",
+    "seat": "District 1",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "ahew@collegeparkmd.gov",
+    "name": "Alan Y. Hew",
+    "phone": "240-478-9752",
+    "role": "Councilmember",
+    "seat": "District 1",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "hsimmons@collegeparkmd.gov",
+    "name": "Holly Simmons",
+    "phone": "240-636-3584",
+    "role": "Councilmember",
+    "seat": "District 2",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "kjordan@collegeparkmd.gov",
+    "name": "Kelly Jordan",
+    "phone": "202-603-3634",
+    "role": "Councilmember",
+    "seat": "District 2",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "doates@collegeparkmd.gov",
+    "name": "Daniel Oates",
+    "phone": "240-972-4236",
+    "role": "Councilmember",
+    "seat": "District 3",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "rranker@collegeparkmd.gov",
+    "name": "Ray Ranker",
+    "phone": "202-815-8277",
+    "role": "Councilmember",
+    "seat": "District 3",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mmackie@collegeparkmd.gov",
+    "name": "Maria E. Mackie",
+    "phone": "202-993-0395",
+    "role": "Councilmember",
+    "seat": "District 4",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "dmitchell@collegeparkmd.gov",
+    "name": "Denise Mitchell",
+    "phone": "301-233-6857",
+    "role": "Councilmember",
+    "seat": "District 4",
+    "sourceUrl": "https://www.collegeparkmd.gov/27/Mayor-Council",
+    "ward": "4"
+   }
+  ],
+  "wardWord": "District"
+ },
+ "2430325": {
+  "body": "City Council",
+  "how": "The city's council page says its two at-large members represent the whole city and one member represents each of its five districts, and the city's registered voters elect the mayor (the city's charter, section 9). The council chooses its President and Vice President.",
+  "name": "Frederick",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Michael O'Connor",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/520/Office-of-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "dshackelford@cityoffrederickmd.gov",
+    "name": "Derek Shackelford",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ltaylor@cityoffrederickmd.gov",
+    "name": "Libby Taylor",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "knash@cityoffrederickmd.gov",
+    "name": "Katie Nash",
+    "role": "Council member",
+    "seat": "District 1",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "cdiaz@cityoffrederickmd.gov",
+    "name": "César Díaz",
+    "role": "Council member",
+    "seat": "District 2",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "pbrehm@cityoffrederickmd.gov",
+    "name": "Peter Brehm",
+    "role": "Council member",
+    "seat": "District 3",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "jadkins@cityoffrederickmd.gov",
+    "name": "Joe Adkins",
+    "role": "Council member",
+    "seat": "District 4",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "shempelirani@cityoffrederickmd.gov",
+    "name": "Sarah Hempel Irani",
+    "role": "Council member",
+    "seat": "District 5",
+    "sourceUrl": "https://www.cityoffrederickmd.gov/122/City-Council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District",
+  "wardsDrawn": false
+ },
+ "2431175": {
+  "body": "City Council",
+  "how": "The qualified voters of the whole city elect the mayor and every council member, the mayor and two members in one election and three members two years later (the city's charter, section 31). The council chooses its Vice President.",
+  "name": "Gaithersburg",
+  "read": "2026-11-28",
+  "readByHand": true,
+  "seats": [
+   {
+    "byWard": false,
+    "email": "lisa.henderson@gaithersburgmd.gov",
+    "name": "Lisa Henderson",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "email": "neil.harris@gaithersburgmd.gov",
+    "name": "Neil Harris",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "email": "yamil.hernandez@gaithersburgmd.gov",
+    "name": "Yamil Hernández",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "name": "Alyssa Krumlauf",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "email": "jim.mcnulty@gaithersburgmd.gov",
+    "name": "Jim McNulty",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   },
+   {
+    "byWard": false,
+    "email": "robert.wu@gaithersburgmd.gov",
+    "name": "Robert T. Wu",
+    "role": "Council member",
+    "seat": "At large",
+    "sourceUrl": "https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies"
+   }
+  ]
+ },
+ "2436075": {
+  "body": "Mayor and City Council",
+  "how": "The qualified voters of the whole city elect the mayor and all five councilmembers every four years (the city's charter, section 504).",
+  "name": "Hagerstown",
+  "note": "As listed on the City of Hagerstown's own website, from its Meet the Mayor and Meet the City Council pages.",
+  "page": "https://hagerstownmd.org/134/Meet-the-City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "bmcintire@hagerstownmd.org",
+    "name": "William B. McIntire",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://hagerstownmd.org/133/Meet-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "kaleshire@hagerstownmd.org",
+    "name": "Kristin B. Aleshire",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://hagerstownmd.org/134/Meet-the-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "canderson@hagerstownmd.org",
+    "name": "Caroline Anderson",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://hagerstownmd.org/134/Meet-the-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "ebell@hagerstownmd.org",
+    "name": "Erika Bell",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://hagerstownmd.org/134/Meet-the-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "tburnett@hagerstownmd.org",
+    "name": "Tiara Burnett",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://hagerstownmd.org/134/Meet-the-City-Council"
+   },
+   {
+    "byWard": false,
+    "email": "sflaherty@hagerstownmd.org",
+    "name": "Sean Flaherty",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://hagerstownmd.org/134/Meet-the-City-Council"
+   }
+  ]
+ },
+ "2445900": {
+  "body": "City Council",
+  "how": "The voters of each of the city's two wards elect two councilmembers and the whole city elects one councilmember at large, for two-year terms, and the whole city elects the mayor for four years (the city's charter, section 605). The council chooses its President each November.",
+  "name": "Laurel",
+  "note": "As listed on the City of Laurel's own website, from its Office of the City Council and Office of the Mayor pages.",
+  "page": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "name": "Keith R. Sydnor",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://laurelmd.gov/295/Office-of-the-Mayor"
+   },
+   {
+    "byWard": false,
+    "email": "bsmith@laurel.md.us",
+    "name": "Brencis D. Smith",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://laurelmd.gov/1493/Office-of-the-City-Council"
+   },
+   {
+    "byWard": true,
+    "email": "jkole@laurel.md.us",
+    "name": "James Kole",
+    "role": "Councilmember",
+    "seat": "Ward 1",
+    "sourceUrl": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "asimmons@laurel.md.us",
+    "name": "Adrian G. Simmons",
+    "role": "Councilmember",
+    "seat": "Ward 1",
+    "sourceUrl": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "kclark@laurel.md.us",
+    "name": "Kyla Clark",
+    "role": "Councilmember",
+    "seat": "Ward 2",
+    "sourceUrl": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "jmills@laurel.md.us",
+    "name": "Jeffrey Mills",
+    "role": "Councilmember",
+    "seat": "Ward 2",
+    "sourceUrl": "https://laurelmd.gov/1493/Office-of-the-City-Council",
+    "ward": "2"
+   }
+  ],
+  "wardWord": "Ward"
+ },
+ "2467675": {
+  "body": "Mayor and Council",
+  "how": "The qualified voters of the whole city elect the mayor and all six councilmembers every four years (the city's charter, article III, section 4).",
+  "name": "Rockville",
+  "note": "As listed on the City of Rockville's own website, on each member's page.",
+  "page": "https://www.rockvillemd.gov/government/mayor-and-council/",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "mashton@rockvillemd.gov",
+    "name": "Monique Ashton",
+    "phone": "240-314-8291",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/monique-ashton/"
+   },
+   {
+    "byWard": false,
+    "email": "kfulton@rockvillemd.gov",
+    "name": "Kate Fulton",
+    "phone": "240-314-8293",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/kate-fulton/"
+   },
+   {
+    "byWard": false,
+    "email": "bjackson@rockvillemd.gov",
+    "name": "Barry Jackson",
+    "phone": "240-314-8295",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/barry-jackson/"
+   },
+   {
+    "byWard": false,
+    "email": "dmyles@rockvillemd.gov",
+    "name": "David Myles",
+    "phone": "240-314-8294",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/david-myles/"
+   },
+   {
+    "byWard": false,
+    "email": "ishaw@rockvillemd.gov",
+    "name": "Izola (Zola) Shaw",
+    "phone": "240-314-8297",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/izola-shaw/"
+   },
+   {
+    "byWard": false,
+    "email": "mvaleri@rockvillemd.gov",
+    "name": "Marissa Valeri",
+    "phone": "240-314-8296",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/marissa-valeri/"
+   },
+   {
+    "byWard": false,
+    "email": "avangrack@rockvillemd.gov",
+    "name": "Adam Van Grack",
+    "phone": "240-314-8292",
+    "role": "Councilmember",
+    "seat": "At large",
+    "sourceUrl": "https://www.rockvillemd.gov/government/mayor-and-council/adam-van-grack/"
+   }
+  ]
+ },
+ "2469925": {
+  "body": "City Council",
+  "how": "The voters in each of the city's five districts elect one councilmember (the city's charter, section SC1-20), and the voters of the whole city elect the mayor (section SC6-9). The council chooses its President and Vice President each November.",
+  "name": "Salisbury",
+  "note": "As listed on the City of Salisbury's own website, from its City Council page and the Mayor's Office page.",
+  "page": "https://salisbury.md/citizen-services/city-council",
+  "read": "2026-11-28",
+  "seats": [
+   {
+    "byWard": false,
+    "email": "rtaylor@salisbury.md",
+    "name": "Randolph J. Taylor",
+    "role": "Mayor",
+    "seat": "Mayor",
+    "sourceUrl": "https://salisbury.md/mayors-office"
+   },
+   {
+    "byWard": true,
+    "email": "ajackson@salisbury.md",
+    "name": "April R. Jackson",
+    "phone": "443-667-4666",
+    "role": "Councilmember",
+    "seat": "District 1",
+    "sourceUrl": "https://salisbury.md/citizen-services/city-council",
+    "ward": "1"
+   },
+   {
+    "byWard": true,
+    "email": "mholland@salisbury.md",
+    "name": "Melissa D. Holland",
+    "phone": "443-880-4356",
+    "role": "Councilmember",
+    "seat": "District 2",
+    "sourceUrl": "https://salisbury.md/citizen-services/city-council",
+    "ward": "2"
+   },
+   {
+    "byWard": true,
+    "email": "sdashiell@salisbury.md",
+    "name": "Sharon C. Dashiell",
+    "phone": "410-726-7638",
+    "role": "Councilmember",
+    "seat": "District 3",
+    "sourceUrl": "https://salisbury.md/citizen-services/city-council",
+    "ward": "3"
+   },
+   {
+    "byWard": true,
+    "email": "mgregory@salisbury.md",
+    "name": "Michele R. Gregory",
+    "phone": "443-667-4581",
+    "role": "Councilmember",
+    "seat": "District 4",
+    "sourceUrl": "https://salisbury.md/citizen-services/city-council",
+    "ward": "4"
+   },
+   {
+    "byWard": true,
+    "email": "amblake@salisbury.md",
+    "name": "Angela M. Blake",
+    "phone": "443-944-1479",
+    "role": "Councilmember",
+    "seat": "District 5",
+    "sourceUrl": "https://salisbury.md/citizen-services/city-council",
+    "ward": "5"
+   }
+  ],
+  "wardWord": "District"
+ }
+}

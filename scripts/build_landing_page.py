@@ -410,6 +410,12 @@ CHIP_TOPIC_BY_INSTANCE = {
     # an elected council or legislature in the four charter counties, so
     # the page names both rather than Kentucky's fiscal court.
     ("mo", "county-government.html"): "county commission",
+    # Utah's county is governed by a commission in 23 of its 29 and by a
+    # council in six.
+    ("ut", "county-government.html"): "commission or council",
+    # Maryland's county is governed by a council in 11 of its 23 and by a
+    # board of commissioners in 12.
+    ("md", "county-government.html"): "council or commissioners",
 }
 
 # Where the page answers for a CITY inside the instance rather than the whole
@@ -3124,8 +3130,9 @@ footer .support b { color: var(--ink); }
           <li><a href="privacy.html">Privacy</a></li>
           <li><a href="sponsorship.html">Sponsorship</a></li>
           <li><a href="traffic.html">Traffic</a></li>
+          <li><a href="data.html">Data and embeds</a></li>
           <li class="dst-play-hide"><a href="%(play_footer)s" target="_blank" rel="noopener">Android app</a></li>
-          <li><a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a></li>
+          <li><a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a></li>
           <li><a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">Source on GitHub</a></li>
         </ul>
       </div>

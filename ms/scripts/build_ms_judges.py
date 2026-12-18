@@ -56,16 +56,22 @@ administrator share one, and it is carried on no judge, the rule this project
 keeps for a number shared by officials; a number a judge shares only with the
 judge's own staff is that judge's chambers line and is carried. Measured on
 2026-10-17: 35 of the 52 chancellors and 55 of the 59 circuit judges the lists
-print have a number of their own, and once CHANGES is applied 32 of 50 and 54
-of 59 carry one (each court's phone_floor holds about two thirds of that). A
+print have a number of their own, and once CHANGES was applied 32 of 52 and 54
+of 59 carried one (each court's phone_floor holds about two thirds of that). On
+the lists of 24 November 2026, which print the five judges CHANGES used to add,
+35 of 52 and 55 of 59 carry one. A
 number ships exactly as printed, "(601)359-0000" with no space.
 
-THE LISTS ARE OLDER THAN THE BENCH, SO FIVE CHANGES ARE APPLIED ON TOP, each from
-the court's own news or the Governor's own announcement, in CHANGES below. The
-chancery list was last updated fourteen months before this was written, and in
-that time one chancellor retired and was replaced (3rd), another retired and was
-replaced (10th), two died (5th and 9th), and a circuit judge (21st) joined the
-Supreme Court and was replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
+THE LISTS FALL BEHIND THE BENCH, SO CHANGES SINCE A LIST WAS PRINTED ARE APPLIED
+ON TOP, each from the court's own news or the Governor's own announcement, in
+CHANGES below. IT IS EMPTY SINCE 2026-12-15: both lists were reprinted on 24
+November 2026 and print all five changes it carried. Until then the chancery
+list was dated 1 August 2025, and in that time one chancellor retired and was
+replaced (3rd), another retired and was replaced (10th), two died and were
+replaced (5th and 9th: until 2026-12-14 this file carried the two deaths and no
+successor, because the Governor's announcements of 13 and 16 November 2026 had
+not been read), and a circuit judge (21st) joined the Supreme Court and was
+replaced. EVERY ENTRY IS RE-TESTED AGAINST THE LIST ON
 EVERY RUN, and FAILS once the list has caught up: when the list's own date
 reaches the change, when the list no longer prints the person who left, or when
 it already prints the person who arrived. A failing entry is a list that has
@@ -84,6 +90,18 @@ and circuit judges on a 2027 district only from a `from-2027` list, because a
 judge elected from today's 3rd Chancery District is not thereby the judge of the
 2027 one.
 
+THE JUDGES ELECTED TO THE 2027 DISTRICTS RIDE BESIDE THE LIST UNTIL IT CATCHES UP.
+The terms that begin on 1 January 2027 were filled at the election of 3 November
+2026, in the districts as drawn from that day, and the Secretary of State
+certified the results on 30 November 2026 in two scanned documents, one per court
+(ELECTED_2027 below, read by eye on 2026-12-04; neither has a text layer). While a
+court's list is still `until-2027` the roster carries those results as
+`elected2027`, seat by seat with the certification as each name's source (one seat
+names the Governor's appointee, from the Governor's announcement), and the
+app reads that block from 1 January 2027 instead of naming nobody. It carries no
+telephone: the certification prints none. Once the list is `from-2027` the block
+is no longer written and --check says the table can be deleted.
+
 THE APPELLATE COUNTS ARE EXACT AND THE TRIAL COUNTS ARE FLOORS. The constitution
 fixes nine justices and the Court of Appeals statute ten judges, each seat
 printed once; how many chancellors and circuit judges a district elects is set
@@ -98,8 +116,40 @@ host dropped connections now and then on 2026-10-15, so requests are spaced thre
 seconds apart and retried. Its certificate chain is complete (no pin needed,
 scripts/probe_incomplete_tls_chains.py, 2026-10-15). Four requests a run.
 
-The file carries no date of reading, so an unchanged source rebuilds byte for
-byte and the weekly job opens no pull request.
+THE HOST HAS REFUSED THIS CLIENT SINCE LATE NOVEMBER 2026, AND THE FILE IS THEN
+READ ONCE IN A BROWSER. courts.ms.gov answers HTTP 403 to this client on
+robots.txt and on every page, from GitHub's runners (the weekly runs of 27
+November, 4 December and 11 December 2026 stopped at the first fetch; the run of
+20 November succeeded) and from a cloud session (4 and 14 December). A refusal
+stops the fetch and is not worked around with another client. Adam chose on
+2026-12-14 to have the court's public pages read once in his own Chrome when a
+change is suspected, stopping at any challenge. The first such read was on
+2026-12-15 (02:15 UTC): the two appellate pages, both lists and the news page
+loaded with no challenge. Both lists read "Updated November 24, 2026" and still
+describe the districts before 1 January 2027; every name on all four pages was
+the name this file already carried, and the lists print a telephone of their own
+for four of the five judges CHANGES used to add (the fifth shares the 10th
+Chancery District's office line). Each list was read in the page with pdf.js by
+this file's rules (a "Judge" row, the name left of the Address column, the Phone
+column), which reproduced every telephone the file already carried; only the
+judges' names and Phone cells and the district headings left the browser. The
+shipped file was then edited to match by hand, so it is not this builder's
+output byte for byte until a run reaches the host again.
+
+WHILE THE HOST REFUSES, THE FILE SAYS SO AND THE WEEKLY RUN ENDS QUIETLY (Adam,
+2026-12-15, "reword"). The shipped file carries a top-level `refused` stamp,
+{"since": the first refused weekly run, "lastRead": the day of the last read in
+a browser}, kept by hand, and the four court cards print both dates instead of
+saying the list is checked every week. A run that meets HTTP 403 with that stamp
+in the file prints a NOTE and leaves the file as it is (on_refusal), so the
+weekly job goes on trying and is green; a 403 with no stamp in the file stops
+the build, because the cards would then be claiming a weekly check that is not
+happening. A run that reaches the host writes the file without the stamp, so
+the pull request it opens is how anyone learns the court serves this client
+again, and the cards go back to "checks it every week".
+
+Apart from that stamp the file carries no date of reading, so an unchanged
+source rebuilds byte for byte and the weekly job opens no pull request.
 
 Usage:
     python3 ms/scripts/build_ms_judges.py                 # fetch and build
@@ -151,7 +201,7 @@ COURTS = {
                  "file": "chanjud.pdf", "word": "Chancery",
                  "maps": {"until-2027": "ms-chancery-court-districts.json",
                           "from-2027": "ms-chancery-court-districts-2027.json"},
-                 # 52 on the list of 1 August 2025, 50 once two deaths are applied.
+                 # 52 on the list of 24 November 2026.
                  "floor": 46,
                  # Judges carrying a number of their own: 32 on 2026-10-17
                  # (see the module docstring), floored at about two thirds.
@@ -169,49 +219,147 @@ APPELLATE_MAPS = {"supreme": "ms-supreme-court-districts.json",
                   "appeals": "ms-court-of-appeals-districts.json"}
 
 # The changes since the lists were printed, each from the court's own news or the
-# Governor's own announcement, read 2026-10-15. `out` and `in` are names exactly
-# as the list prints them (after tidy_name) and as the announcement names the new
-# judge; `effective` is the day the change took effect. The Governor's newsroom
-# had announced no appointment to either chancellor's seat left by a death when
-# these were written, and ms/scripts/validate_sources.py reads both newsrooms
-# monthly for headlines after that day.
-CHANGES = (
-    {"court": "chancery", "district": 3, "out": "Percy L. Lynchard Jr.",
-     "in": "Sabrina D. Howell", "effective": "2026-07-01",
-     "note": "Appointed by the Governor from 1 July 2026, after Chancellor Percy "
-             "L. Lynchard Jr. retired.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3145"}},
-    {"court": "chancery", "district": 10, "out": "Chase Ford Morgan",
-     "in": "Renee McBride Porter", "effective": "2026-08-17",
-     "note": "Appointed by the Governor from 17 August 2026, after Chancellor "
-             "Chase Ford Morgan retired.",
-     "source": {"label": "Governor's announcement",
-                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-renee-"
-                       "mcbride-porter-chancellor-for-the-10th-chancery-court-district/"}},
-    {"court": "chancery", "district": 5, "out": "Dewayne Thomas", "in": None,
-     "effective": "2026-09-16",
-     "note": "Chancellor Dewayne Thomas died on 16 September 2026. The court "
-             "expects the Governor to fill the seat by appointment until a special "
-             "election, expected on 2 November 2027; the Governor's office had "
-             "announced no appointment by 15 October 2026.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3162"}},
-    {"court": "chancery", "district": 9, "out": "Vicki R. Barnes", "in": None,
-     "effective": "2026-09-27",
-     "note": "Chancellor Vicki R. Barnes died on 27 September 2026. The Governor's "
-             "office had announced no appointment to the seat by 15 October 2026.",
-     "source": {"label": "Mississippi Judiciary news",
-                "url": "https://courts.ms.gov/news/view_news_page.php?article=3166"}},
-    {"court": "circuit", "district": 21, "out": "Celeste Embrey Wilson",
-     "in": "Craig Treadway", "effective": "2026-09-01",
-     "note": "Appointed by the Governor from 1 September 2026, after Judge "
-             "Celeste Embrey Wilson joined the Mississippi Supreme Court.",
-     "source": {"label": "Governor's announcement",
-                "url": "https://governorreeves.ms.gov/governor-reeves-appoints-craig-"
-                       "treadway-circuit-judge-for-the-21st-circuit-court-district-"
-                       "and-reopens-qualifying/"}},
-)
+# Governor's own announcement. An entry is {"court", "district", "out", "in" (or
+# None for a seat left empty), "effective", "note", "source": {"label", "url"}}:
+# `out` and `in` are names exactly as the list prints them (after tidy_name) and
+# as the announcement names the new judge; `effective` is the day the change took
+# effect. Empty since 2026-12-15: the lists of 24 November 2026 print the five
+# changes it carried (git history has them). ms/scripts/validate_sources.py reads
+# both newsrooms monthly for headlines after the last one reviewed.
+GOV_CLIFFORD = ("https://governorreeves.ms.gov/governor-reeves-appoints-c-louis-"
+                "clifford-iv-chancellor-for-the-5th-chancery-court-district/")
+CHANGES = ()
+
+# The chancellors and circuit judges elected on 3 November 2026 to the districts
+# as drawn from 1 January 2027, from the Secretary of State's certifications of
+# 30 November 2026: two scans with no text layer (11 and 12 pages), read by eye on
+# 2026-12-04 and each name then found, with its vote total, in the text of the
+# Secretary's Statewide Recapitulation Report. `seats` rows are (district, seat
+# as the certification names it, who). `who` is the person the certification
+# gives a majority; or the two candidates with the most votes where nobody had
+# one, which the runoff of 1 December 2026 decides (the Secretary had published
+# no runoff result by 2026-12-04; on 2026-12-14 the Secretary's runoff page
+# linked county reports for 25 counties, not yet Forrest, Perry or Tippah, and
+# no statewide or certified result); or a note where the certified name cannot
+# be printed as a judge; or, with a "name", the person another government
+# source names to the seat, with that source and a note saying how. Names are
+# as the certification prints them.
+SOS_CERTIFIED = "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/"
+ELECTED_2027 = {
+    "chancery": {
+        "url": SOS_CERTIFIED + "Chancery%20Court%20Judges.pdf",
+        "sha256": "58a68e7e0343fd67bd1a37968a17529ab591e48c5720b2155cc16ae82d8c4329",
+        "certified": "2026-11-30",
+        "seats": (
+            (1, "Place 1", "Brad Tennison"), (1, "Place 2", "Michael Malski"),
+            (1, "Place 3", "Jacqueline Mask"), (1, "Place 4", "Stephen T. Bailey"),
+            (2, "Place 1", "Roy Noble Lee Jr."), (2, "Place 2", "Gerald M. Martin"),
+            (2, "Place 3", "David Shoemake"),
+            (3, "Place 1", "Ginger M. Miller"), (3, "Place 2", "Sabrina D. Howell"),
+            (3, "Place 3", "Mitchell M. Lundy Jr."),
+            (4, "Place 1", "E. Vincent Davis"), (4, "Place 2", "Wayne Smith"),
+            (4, "Place 3", "Debbra K. Halford"),
+            # The certification gives District 5-1 to its only candidate, J.
+            # Dewayne Thomas, who died seven weeks before the election. The
+            # Governor's announcement of 16 November 2026 appoints C. Louis
+            # Clifford IV to "a vacancy created on September 16, 2026, due to
+            # the death of the Honorable J. Dewayne Thomas", to 3 January 2028.
+            # It does not print "5-1": the seat is the certification's.
+            (5, "District 5-1", {
+                "name": "C. Louis Clifford IV",
+                "note": "Appointed by the Governor from 18 November 2026 to the "
+                        "seat left by the death of Chancellor J. Dewayne Thomas, "
+                        "whom the certified result of 3 November 2026 names as the "
+                        "only candidate for District 5-1. The appointment runs to 3 "
+                        "January 2028, when the person elected at a special election "
+                        "on 2 November 2027 takes office.",
+                "label": "Governor's announcement", "url": GOV_CLIFFORD}),
+            (5, "District 5-2", "Crystal Wise Martin"),
+            (5, "District 5-3", "Tametrice E. Hodges"),
+            (5, "District 5-4", "Tiffany Grove"),
+            (6, "Place 1", "Doug S. Crosby"), (6, "Place 2", "Kiley Catledge Kirk"),
+            (7, "District 7-1", "Catherine Farris-Carter"),
+            (7, "District 7-2", "Willie J. Perkins Sr."),
+            (8, "Place 1", "Jim Persons"), (8, "Place 2", "Jennifer T. Schloegel"),
+            (8, "Place 3", "Margaret Alfonso"), (8, "Place 4", "Haley Necaise Broom"),
+            (9, "District 9-1", "Bennie L. Richard"),
+            (9, "District 9-2", "Penny B. Lawson"),
+            (10, "Place 1", "Renee McBride Porter"), (10, "Place 2", "Rhea Hudson Sheldon"),
+            (10, "Place 3", "Tara Kellar"), (10, "Place 4", "Chad Smith"),
+            (11, "District 11-1", "Robert G. Clark III"),
+            (11, "District 11-2", "Cynthia Lee Brewer"),
+            (11, "Place 3", ("Gene D. Berry", "David Bridges")),
+            (12, "Place 1", "Austin C. Terry"), (12, "Place 2", "Amanda Trawick Rainey"),
+            (13, "Place 1", "Sheila Havard Smallwood"),
+            (13, "Place 2", ("George Schmidt", "John D. Smallwood")),
+            (14, "District 14-1", "Rodney P. Faver"),
+            (14, "District 14-2", "Joseph N. 'Joe' Studdard"),
+            (14, "District 14-3", "Paula Drungole-Ellis"),
+            (15, "Place 1", "Joseph Durr"), (15, "Place 2", "Price Henley"),
+            (16, "Place 1", ("D. Neil Harris Sr.", "Jennifer Sekul Harris")),
+            (16, "Place 2", "Ashlee Cole"), (16, "Place 3", "Mark Maples"),
+            (16, "Place 4", "Kaleigh Nelson"),
+            (17, "Place 1", "Vicki Daniels"), (17, "Place 2", "William 'Ty' Scott"),
+            (17, "District 17-1, Place 3", "Gwen Baptist"),
+            (18, "Place 1", ("Michael Watts", "Jenessa Carter Hicks")),
+            (18, "Place 2", "Bob Whitwell"),
+            (19, "Place 1", "Jerry D. Sharp"), (19, "Place 2", "Kathryn Dickerson Clay"),
+            (20, "Place 1", ("Bo Agnew", "Keri H. Carroll")),
+            (20, "Place 2", "Troy Farrell Odom"), (20, "Place 3", "Haydn J. Roberts"),
+        ),
+    },
+    "circuit": {
+        "url": SOS_CERTIFIED + "Circuit%20Court%20Judges.pdf",
+        "sha256": "9cacf6c82e315231428c1b769d1efbc3607b40323fa0e15bec32ea2aeb09c02b",
+        "certified": "2026-11-30",
+        "seats": (
+            (1, "Place 1", "John R. White"), (1, "Place 2", "Josh Wise"),
+            (1, "Place 3", "Kelly L. Mims"), (1, "Place 4", "Michael P. 'Chip' Mills Jr."),
+            (2, "Place 1", "Lisa P. Dodson"), (2, "Place 2", "Chris Schmidt"),
+            (2, "Place 3", "Larry Bourgeois"), (2, "Place 4", "Randi Peresich Mueller"),
+            (3, "Place 1", "Gray Tollison"),
+            (3, "Place 2", ("Bart M. Adams", "Shirley C. Byers")),
+            (3, "Place 3", "Kent E. Smith"),
+            (4, "District 4-1", "Richard A. Smith"),
+            (4, "District 4-2", "Margaret Carey-McCray"),
+            (4, "District 4-3", "Carol White Richard"),
+            (4, "District 4-4", "Ashley Hines"),
+            (5, "Place 1", "Joseph H. 'Joey' Loper Jr."),
+            (5, "Place 2", "Alan D. 'Devo' Lancaster"),
+            (6, "District 6-1", "Carmen Brooks Drake"),
+            (6, "District 6-2", "Debra W. Blackwell"),
+            (6, "District 6-3", "David H. Strong Jr."),
+            (7, "District 7-1", "Adrienne Wooten"), (7, "District 7-2", "Debra Gibbs"),
+            (7, "District 7-3", "Winston Lee Kidd"), (7, "District 7-4", "Faye Peterson"),
+            (7, "District 7-5", "Tomika T. Harris-Irving"),
+            (7, "District 7-6", "Damon R. Stevenson"),
+            (8, "Place 1", "Caleb E. May"), (8, "Place 2", "Christopher Morgan Posey"),
+            (9, "District 9-1", "Toni Walker Terrett"),
+            (9, "District 9-2", "M. James 'Jim' Chaney Jr."),
+            (10, "Place 1", "Charles W. Wright Jr."), (10, "Place 2", "Robert T. 'Bo' Bailey"),
+            (11, "District 11-1", "W. Hunter Nowell"),
+            (11, "District 11-2", "Stephanie 'Nikki' Morris-Harris"),
+            (11, "District 11-3", "Charles E. Webster"),
+            (12, "Place 1", "T. Michael Reed"), (12, "Place 2", "Wes Curry"),
+            (13, "Place 1", "Matthew G. Sullivan"), (13, "Place 2", "Stanley Sorey"),
+            (14, "Place 1", "Mike Taylor"), (14, "Place 2", "Matt Kitchens"),
+            (15, "Place 1", "Brad A. Touchstone"), (15, "Place 2", "Ryan Bruhl"),
+            (15, "Place 3", "Richelle Lumpkin"),
+            (16, "Place 1", "James 'Jim' Thomas Kitchens Jr."),
+            (16, "Place 2", "Lee J. 'Jay' Howard"), (16, "Place 3", "Michelle Easterling"),
+            (17, "Place 1", "Smith Murphey V"), (17, "Place 2", "James 'Jimmy' McClure"),
+            (18, "Place 1", "Brad R. Thompson"), (18, "Place 2", "Darryl A. Hurt Jr."),
+            (19, "Place 1", "Matthew Lachaussee"), (19, "Place 2", "Kathy King Jackson"),
+            (19, "Place 3", "Calvin Taylor"), (19, "Place 4", "George Huffman"),
+            (20, "Place 1", ("Sarah Butler", "Scott Gilbert")),
+            (20, "Place 2", "Steve S. Ratcliff"), (20, "Place 3", "Dewey Arthur"),
+            (21, "Place 1", "Joseph 'Jody' Neyman"), (21, "Place 2", "Craig Treadway"),
+            (21, "Place 3", "W. Douglas Hollowell III"),
+            (21, "District 21-1, Place 4", "John Hughes"),
+            (22, "District 22", "Tim Howard"),
+        ),
+    },
+}
 
 MONTHS = {m: i for i, m in enumerate(
     ("January February March April May June July August September October "
@@ -227,6 +375,35 @@ PHONE_CELL_RE = re.compile(r"^\(\d{3}\) ?\d{3}-\d{4}$")
 def fail(msg):
     print("%s: FAIL — %s" % (LABEL, msg), file=sys.stderr)
     raise SystemExit(1)
+
+
+class Refused(Exception):
+    """The host answered HTTP 403: an access decision, not an outage."""
+
+
+def stamp_problems(stamp):
+    """Problems with a roster's `refused` stamp; empty when it is sound."""
+    if (not isinstance(stamp, dict) or set(stamp) != {"since", "lastRead"}
+            or not all(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(v)) for v in stamp.values())):
+        return ["refused is not {since, lastRead} as two ISO dates"]
+    return []
+
+
+def on_refusal(url, shipped):
+    """The host refused the fetch. A refusal never unpublishes what is shipped
+    (root CLAUDE.md), so where the shipped roster already says so on its cards
+    (its `refused` stamp) the run ends there, the file untouched. A refusal the
+    cards do not yet tell readers about stops the build, so a person adds the
+    stamp. Returns the NOTE line."""
+    stamp = (shipped or {}).get("refused")
+    if stamp is None or stamp_problems(stamp):
+        fail("%s answered HTTP 403 and the shipped roster carries no sound "
+             "`refused` stamp, so its cards still say the lists are checked every "
+             "week. Add \"refused\": {\"since\": <today>, \"lastRead\": <the last "
+             "day a read succeeded>} to the roster; do not retry with another "
+             "client" % url)
+    return ("NOTE — %s answered HTTP 403, as it has since %s; the shipped roster "
+            "(last read %s) is left as it is" % (url, stamp["since"], stamp["lastRead"]))
 
 
 def clean(s):
@@ -282,6 +459,8 @@ def fetch_all(save_dir=None):
                                     timeout=FETCH_TIMEOUT)
                 if resp.status_code >= 500:
                     last = "HTTP %d" % resp.status_code
+                elif resp.status_code == 403:
+                    raise Refused(url)
                 else:
                     resp.raise_for_status()
                     out[court] = resp.content
@@ -561,7 +740,53 @@ def apply_changes(court, updated, districts, changes=CHANGES):
     return notes
 
 
-def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES):
+def elected_block(court, units, elected=None):
+    """What the roster carries for `court` on the districts drawn from 1 January
+    2027 (`units`) while its list still describes the earlier ones: ELECTED_2027
+    as the app reads it. A table that does not fit the map stops the build."""
+    spec = (ELECTED_2027 if elected is None else elected)[court]
+    source = {"label": "Certified result", "url": spec["url"]}
+    districts = {d: {"members": [], "notes": []} for d in sorted(units)}
+    seats, people = set(), {}
+    for d, seat, who in spec["seats"]:
+        if d not in districts or (d, seat) in seats:
+            fail("ELECTED_2027 %s: district %d %s is not on the 2027 map, or is "
+                 "listed twice" % (court, d, seat))
+        seats.add((d, seat))
+        if isinstance(who, dict) and "name" not in who:
+            districts[d]["notes"].append(dict(who))
+            continue
+        named = who["name"] if isinstance(who, dict) else who
+        for n in [named] if isinstance(named, str) else named:
+            if not NAME_RE.match(n) or NOT_A_NAME.search(n) or people.get(n, d) != d:
+                fail("ELECTED_2027 %s district %d %s: %r is not a name, or is in "
+                     "another district too" % (court, d, seat, n))
+            people[n] = d
+        if isinstance(who, dict):
+            districts[d]["members"].append({
+                "name": named, "seat": seat, "note": who["note"],
+                "source": {"label": who["label"], "url": who["url"]}})
+        elif isinstance(who, str):
+            districts[d]["members"].append({"name": who, "seat": seat, "source": source})
+        else:
+            districts[d]["notes"].append({
+                "title": "Runoff",
+                "text": "%s was not decided on 3 November 2026: no candidate had a "
+                        "majority. The runoff of 1 December 2026 between %s and %s, "
+                        "the two with the most votes, decides it. The Secretary of "
+                        "State had published no result of that runoff by 4 December "
+                        "2026." % (seat, who[0], who[1]),
+                "label": source["label"], "url": source["url"]})
+    empty = [d for d, v in districts.items() if not v["members"] and not v["notes"]]
+    if empty:
+        fail("ELECTED_2027 %s names nobody for district(s) %s of the 2027 map"
+             % (court, empty))
+    return {"readFrom": spec["url"], "certified": spec["certified"],
+            "districts": {str(d): {k: v for k, v in rec.items() if v}
+                          for d, rec in districts.items()}}
+
+
+def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES, elected=None):
     """The roster. `appellate` is {court: rows}, `trial` is {court: (updated,
     districts)}, `maps` is {court: {structure: {unit: counties}}}, and
     `appellate_maps` is {court: set of units}."""
@@ -635,6 +860,9 @@ def assemble(appellate, trial, maps, appellate_maps, changes=CHANGES):
                              for j in v["judges"]]},
                 **({"notes": notes[d]} if d in notes else {}))
                 for d, v in sorted(districts.items())}}
+        if structure == "until-2027":
+            courts[court]["elected2027"] = elected_block(
+                court, set(maps[court]["from-2027"]), elected)
     return {"courts": courts}
 
 
@@ -667,12 +895,16 @@ def summary(payload):
 
 # ---------------------------------------------------------------- check
 
-def check(payload, maps, appellate_maps, changes=CHANGES):
+def check(payload, maps, appellate_maps, changes=CHANGES, elected=None):
     """Problems with a shipped roster, offline. Empty when it is sound."""
     problems = []
     courts = payload.get("courts") or {}
     if set(courts) != set(COURTS):
         return ["courts are %s, not %s" % (sorted(courts), sorted(COURTS))]
+    if set(payload) - {"courts", "refused"}:
+        problems.append("top-level keys are %s" % sorted(payload))
+    if "refused" in payload:
+        problems += stamp_problems(payload["refused"])
     names = {}
     for court in ("supreme", "appeals"):
         spec, v = COURTS[court], courts[court]
@@ -705,6 +937,13 @@ def check(payload, maps, appellate_maps, changes=CHANGES):
         if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", v.get("listUpdated") or ""):
             problems.append("%s listUpdated is %r" % (court, v.get("listUpdated")))
             continue
+        # Exactly what the table says while the list is of the earlier districts,
+        # and nothing once the list describes the 2027 ones.
+        want = (elected_block(court, set(maps[court]["from-2027"]), elected)
+                if structure == "until-2027" else None)
+        if v.get("elected2027") != want:
+            problems.append("%s elected2027 is not what ELECTED_2027 builds for a "
+                            "list that is %s" % (court, structure))
         units = set(maps[court][structure])
         if {int(d) for d in v["districts"]} != units:
             problems.append("%s districts do not match the %s map" % (court, structure))
@@ -882,15 +1121,54 @@ def selftest():
     expect_fail("a table naming a judge the lines do not", attach_phones, "circuit",
                 benchful("Circuit", {}), {"Somebody Else": "(555)000-0000"})
     all_maps = {"chancery": maps, "circuit": maps}
-    payload = assemble(appellate, trial, all_maps, appellate_maps, [swap, died])
+    # The judges elected to the 2027 districts: one elected, one seat for the
+    # runoff, one note. Invented names.
+    cert = {"url": "https://example.test/cert.pdf", "certified": "2026-11-30", "seats": (
+        (1, "Place 1", "Elected Person"), (1, "Place 2", ("First Runner", "Second Runner")),
+        (2, "Place 1", {"title": "t", "text": "x", "label": "l", "url": "https://example.test/n"}),
+        (2, "Place 2", {"name": "Appointed Person", "note": "how", "label": "l",
+                        "url": "https://example.test/a"}))}
+    elect = {"chancery": cert, "circuit": cert}
+    block = elected_block("chancery", {1, 2}, elect)
+    assert block["districts"]["1"]["members"] == [
+        {"name": "Elected Person", "seat": "Place 1",
+         "source": {"label": "Certified result", "url": cert["url"]}}], block
+    note = block["districts"]["1"]["notes"][0]
+    assert note["title"] == "Runoff" and "Place 2 was not decided" in note["text"] \
+        and "between First Runner and Second Runner" in note["text"], note
+    assert block["districts"]["2"] == {"members": [
+        {"name": "Appointed Person", "seat": "Place 2", "note": "how",
+         "source": {"label": "l", "url": "https://example.test/a"}}],
+        "notes": [cert["seats"][2][2]]}, block
+    for label, seats in (
+            ("a district the 2027 map does not carry", cert["seats"] + ((3, "Place 1", "A B"),)),
+            ("a seat listed twice", cert["seats"] + ((1, "Place 1", "A B"),)),
+            ("an address where a name belongs", cert["seats"] + ((2, "Place 3", "P.O. Box 1"),)),
+            ("one person in two districts", cert["seats"] + ((2, "Place 3", "Elected Person"),)),
+            ("an appointee in two districts", cert["seats"] + (
+                (1, "Place 3", dict(cert["seats"][3][2])),)),
+            ("a 2027 district naming nobody", cert["seats"][:2])):
+        expect_fail("ELECTED_2027 with %s" % label, elected_block, "chancery", {1, 2},
+                    {"chancery": dict(cert, seats=seats)})
+    payload = assemble(appellate, trial, all_maps, appellate_maps, [swap, died], elect)
     assert payload["courts"]["chancery"]["structure"] == "until-2027"
+    assert payload["courts"]["chancery"]["elected2027"] == block
     assert payload["courts"]["chancery"]["districts"]["1"]["notes"][0]["text"] == "died"
-    assert not check(payload, all_maps, appellate_maps, changes=[swap, died]), \
-        check(payload, all_maps, appellate_maps, changes=[swap, died])
+    assert not check(payload, all_maps, appellate_maps, changes=[swap, died], elected=elect), \
+        check(payload, all_maps, appellate_maps, changes=[swap, died], elected=elect)
     # check() notices a hand edit that undoes a change.
     edited = json.loads(json.dumps(payload))
     edited["courts"]["chancery"]["districts"]["1"]["members"][0] = {"name": "Jacqueline Mask"}
-    assert check(edited, all_maps, appellate_maps, changes=[swap, died])
+    assert check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
+    # ...a hand edit to an elected name, and a list of the 2027 districts that
+    # still carries the block.
+    edited = json.loads(json.dumps(payload))
+    edited["courts"]["chancery"]["elected2027"]["districts"]["1"]["members"][0]["name"] = "X Y"
+    assert check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
+    edited = json.loads(json.dumps(payload))
+    edited["courts"]["chancery"]["structure"] = "from-2027"
+    assert any("elected2027" in f for f in
+               check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect))
     # ...one number on two judges, and a telephone that is an address, whose
     # value the message never prints.
     for bad in ("shared", "street"):
@@ -898,19 +1176,28 @@ def selftest():
         members = [m for m in edited["courts"]["circuit"]["districts"]["2"]["members"]
                    if m.get("phone")]
         members[0]["phone"] = members[1]["phone"] if bad == "shared" else "100 Example Street"
-        found = check(edited, all_maps, appellate_maps, changes=[swap, died])
+        found = check(edited, all_maps, appellate_maps, changes=[swap, died], elected=elect)
         assert found and not any("Example" in f for f in found), (bad, found)
     # A trial judge who also sits on an appellate court stops the build.
     moved = benchful("Circuit", {1: [appellate["supreme"][0]["name"]]})
     expect_fail("a trial judge who sits on an appellate court", assemble, appellate,
                 dict(trial, circuit=("2026-02-04", moved)), all_maps, appellate_maps,
-                [swap, died])
+                [swap, died], elect)
     short = dict(appellate, supreme=appellate["supreme"][:-1])
     expect_fail("an appellate page one seat short", assemble, short, trial, all_maps,
-                appellate_maps, [swap, died])
+                appellate_maps, [swap, died], elect)
+    # A refusal ends the run quietly only where the shipped cards already say so.
+    stamp = {"since": "2026-11-27", "lastRead": "2026-12-15"}
+    assert "2026-12-15" in on_refusal("u", {"refused": stamp})
+    for shipped in (None, {}, {"refused": {"since": "November"}}):
+        expect_fail("a refusal the cards do not tell readers about", on_refusal, "u", shipped)
+    stamped = dict(payload, refused=stamp)
+    assert check(stamped, all_maps, appellate_maps, changes=[swap, died], elected=elect) == [], "stamp"
+    for bad in (dict(stamped, refused={"since": "x", "lastRead": "y"}), dict(payload, read="z")):
+        assert check(bad, all_maps, appellate_maps, changes=[swap, died], elected=elect), bad.keys()
     print("%s: selftest OK — appellate cells, the list's two lines per judge, an "
           "address refused as a name, map detection, every way a change goes stale, "
-          "the overlap and seat gates, a judge's own telephone and the shared one "
+          "the overlap and seat gates, a refusal with and without the roster's stamp, the judges elected to the 2027 districts and every way that table goes wrong, a judge's own telephone and the shared one "
           "carried on nobody, and check() catching a hand edit" % LABEL)
 
 
@@ -941,14 +1228,27 @@ def main():
         for court in ("chancery", "circuit"):
             if payload["courts"][court]["structure"] == "until-2027" and today >= "2027-01-01":
                 print("%s --check: NOTE — the %s list still describes the districts "
-                      "before 1 January 2027, so the app names no %s judge on the new "
-                      "map; ms/WATCH.md says what to do" % (LABEL, court, court))
+                      "before 1 January 2027, so the app names the %s judges elected "
+                      "on 3 November 2026 from ELECTED_2027, without telephones"
+                      % (LABEL, court, court))
+            elif payload["courts"][court]["structure"] == "from-2027" and court in ELECTED_2027:
+                print("%s --check: NOTE — the %s list describes the 2027 districts, "
+                      "so ELECTED_2027's %s table is no longer read; delete it"
+                      % (LABEL, court, court))
         print("%s --check: OK — %s" % (LABEL, summary(payload)))
         return
     if args.offline:
         raw = read_saved(args.offline)
     else:
-        raw = fetch_all(outside_repo(args.save) if args.save else None)
+        try:
+            raw = fetch_all(outside_repo(args.save) if args.save else None)
+        except Refused as exc:
+            shipped = None
+            if os.path.exists(OUT):
+                with open(OUT, encoding="utf-8") as fh:
+                    shipped = json.load(fh)
+            print("%s: %s" % (LABEL, on_refusal(str(exc), shipped)))
+            return
     appellate = {c: parse_appellate(raw[c], c) for c in ("supreme", "appeals")}
     trial = {}
     for c in ("chancery", "circuit"):

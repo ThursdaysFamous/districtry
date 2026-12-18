@@ -1,0 +1,111 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://www.carsoncity.gov/government/departments-a-f/clerk-recorder/elections-department/carson-city-elected-officials": {
+   "bytes": 954,
+   "client": "hand",
+   "excerpt": "nv/data/source/councils/carson-city-2026-11-28.txt",
+   "final": "https://www.carsoncity.gov/government/departments-a-f/clerk-recorder/elections-department/carson-city-elected-officials",
+   "names": [
+    "Curtis Horton",
+    "Lisa Schuette",
+    "Lori Bagwell",
+    "Maurice \"Mo\" White",
+    "Stacey Giomi"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ce1b651d5302b10439282718298dea146e339d736664f4be4fb95bcfa96ae310"
+  },
+  "https://www.cityofhenderson.com/government/departments/mayor-and-council": {
+   "bytes": 552,
+   "client": "hand",
+   "excerpt": "nv/data/source/councils/henderson-2026-11-28.txt",
+   "final": "https://www.cityofhenderson.com/government/departments/mayor-and-council",
+   "names": [
+    "Carrie Cox",
+    "Dan H. Stewart",
+    "Jim Seebock",
+    "Michelle Romero",
+    "Monica Larson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9df6c520c420a9fb80bff75f4eacb04f7b956f6bb17f4d4345a1bcd628c488d4"
+  },
+  "https://www.cityofnorthlasvegas.com/our-city/city-council": {
+   "bytes": 751,
+   "client": "hand",
+   "excerpt": "nv/data/source/councils/north-las-vegas-2026-11-28.txt",
+   "final": "https://www.cityofnorthlasvegas.com/our-city/city-council",
+   "names": [
+    "Isaac Barron",
+    "Pamela Goynes-Brown",
+    "Richard Cherchio",
+    "Ruth Garcia-Anderson",
+    "Scott Black"
+   ],
+   "read": "2026-11-28",
+   "sha256": "10a7d8fbadc6905d814c1714030fe2d0249e73facface2461ac801f3e04f236b"
+  },
+  "https://www.lasvegasnevada.gov/Government/Mayor-City-Council": {
+   "bytes": 51024,
+   "client": "token",
+   "final": "https://www.lasvegasnevada.gov/Government/Mayor-City-Council",
+   "names": [
+    "Brian Knudsen",
+    "Francis Allen-Palenske",
+    "Kara Kelley",
+    "Nancy E. Brune",
+    "Olivia Diaz",
+    "Shelley Berkley",
+    "Shondra Summers-Armstrong"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b407271b3a2810c2a0403b15e1ac06e9ab7642eaaa03d0dda32a9ba0b3e19cd7"
+  },
+  "https://www.reno.gov/_includes_/published/catalogue.json": {
+   "bytes": 129532,
+   "client": "token",
+   "final": "https://www.reno.gov/_includes_/published/catalogue.json",
+   "names": [
+    "Brandi Anderson",
+    "Devon Reese",
+    "Eddie Gomez",
+    "Kate Marshall",
+    "Kathleen Taylor",
+    "Matt Johnson",
+    "Miguel Martinez"
+   ],
+   "phones": [
+    "7753342001",
+    "7753342011",
+    "7753342012",
+    "7753342014"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cfb71c0f3c472dd3b3de715a32689a8dc24934ae7ea37c077f07736621a57b28"
+  },
+  "https://www.sparksnv.gov/government/city_council_mayor/index.php": {
+   "bytes": 179097,
+   "client": "token",
+   "emails": [
+    "amayberry@sparksnv.gov",
+    "dabbott@sparksnv.gov",
+    "joconnell@sparksnv.gov",
+    "jrodriguez@sparksnv.gov",
+    "panderson@sparksnv.gov",
+    "wrawson@sparksnv.gov"
+   ],
+   "final": "https://www.sparksnv.gov/government/city_council_mayor/index.php",
+   "names": [
+    "Adam Mayberry",
+    "Donald Abbott",
+    "Jamie O'Connell",
+    "Joe Rodriguez",
+    "Paul Anderson",
+    "Wendi Rawson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3aa46cea628c86d62a9d9f350f432d916cfd25020133a684bc3f9da49cbffa6d"
+  }
+ }
+}

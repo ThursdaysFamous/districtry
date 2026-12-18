@@ -1,0 +1,2385 @@
+{
+ "record": {
+  "elections": [
+   {
+    "year": "2023",
+    "eid": 2858,
+    "recountEid": 2860,
+    "name": "2023 Regular Local Election",
+    "date": "2023-11-07",
+    "rows": 165,
+    "recountRows": 19,
+    "sha256": "c4fe9070a0aa4e1ceac8277593d8aaf45dd29fb15d57d2733a0ed3e3b1e65d82"
+   },
+   {
+    "year": "2025",
+    "eid": 2897,
+    "recountEid": 2899,
+    "name": "2025 Regular Local Election",
+    "date": "2025-11-04",
+    "rows": 107,
+    "recountRows": 0,
+    "sha256": "1c940eb24ce2bc967063a5b038f78b85c9d81af78c67da5e0feac6d2b33c3249"
+   }
+  ],
+  "read": "2026-11-30",
+  "districts": 47,
+  "named": 46,
+  "complete": 26,
+  "supervisors": 185,
+  "shipped_sha256": "5d0cb9166aaea893aa343f3c8f12aee0fdb48976c0257d4dea056390e47c6a0c"
+ },
+ "elections": [
+  {
+   "year": "2023",
+   "eid": 2858,
+   "recountEid": 2860,
+   "name": "2023 Regular Local Election",
+   "date": "2023-11-07",
+   "sha256": "c4fe9070a0aa4e1ceac8277593d8aaf45dd29fb15d57d2733a0ed3e3b1e65d82",
+   "rows": [
+    {
+     "race": "9197",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "RICHARD QUIRINO MONTOYA",
+     "votes": 889
+    },
+    {
+     "race": "9141",
+     "title": "Soil & Water Supervisor",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "SEFIE MICHAEL ANAYA",
+     "votes": 2080
+    },
+    {
+     "race": "9157",
+     "title": "Soil & Water Supervisor",
+     "area": "EDGEWOOD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "DAVID W KING",
+     "votes": 1172
+    },
+    {
+     "race": "9202",
+     "title": "Soil & Water Supervisor",
+     "area": "CARRIZOZO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "KENDAL D WILSON",
+     "votes": 99
+    },
+    {
+     "race": "9244",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "GAIL D GOODMAN",
+     "votes": 3349
+    },
+    {
+     "race": "9244",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "PAMELA M CORDOVA",
+     "votes": 4475
+    },
+    {
+     "race": "9076",
+     "title": "Soil & Water Supervisor",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "INDIANA JAYD MADRID",
+     "votes": 831
+    },
+    {
+     "race": "9076",
+     "title": "Soil & Water Supervisor",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "SUSAN L HARRELSON",
+     "votes": 1539
+    },
+    {
+     "race": "9086",
+     "title": "Soil & Water Supervisor",
+     "area": "SANTA FE POJOAQUE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "MARK NELSON",
+     "votes": 7584
+    },
+    {
+     "race": "9059",
+     "title": "Soil & Water Supervisor",
+     "area": "GRANT SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "DUSTON L HUNT JR",
+     "votes": 2571
+    },
+    {
+     "race": "8989",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "STEVEN BLAINE HAINES",
+     "votes": 1041
+    },
+    {
+     "race": "8991",
+     "title": "Soil & Water Supervisor",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "RANDY ELKINS",
+     "votes": 84
+    },
+    {
+     "race": "8908",
+     "title": "Soil & Water Supervisor",
+     "area": "CABALLO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "WILLIAM D WEAR",
+     "votes": 484
+    },
+    {
+     "race": "8892",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "DANIEL A CONKLIN",
+     "votes": 50787
+    },
+    {
+     "race": "8892",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "KAELAN ASHBY DREYER",
+     "votes": 26595
+    },
+    {
+     "race": "8906",
+     "title": "Soil & Water Supervisor",
+     "area": "SIERRA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "RUSSELL WOOLF",
+     "votes": 1515
+    },
+    {
+     "race": "8954",
+     "title": "Soil & Water Supervisor",
+     "area": "NORTHEASTERN SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "HENRY A BROWN",
+     "votes": 711
+    },
+    {
+     "race": "8925",
+     "title": "Soil & Water Supervisor",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "SETH R HYATT",
+     "votes": 1333
+    },
+    {
+     "race": "8925",
+     "title": "Soil & Water Supervisor",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "DANNY RAY MARTIN",
+     "votes": 1087
+    },
+    {
+     "race": "8861",
+     "title": "Soil & Water Supervisor",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "JERRY E VAZ",
+     "votes": 4247
+    },
+    {
+     "race": "8862",
+     "title": "Soil & Water Supervisor",
+     "area": "HAGERMAN-DEXTER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "ROBERT EDWIN JOLLEY",
+     "votes": 306
+    },
+    {
+     "race": "8803",
+     "title": "Soil & Water Supervisor",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "TRENTON P BILBERRY",
+     "votes": 44
+    },
+    {
+     "race": "8804",
+     "title": "Soil & Water Supervisor",
+     "area": "ROOSEVELT SOIL & WATER  CONSERVATION DISTRICT",
+     "votefor": 1,
+     "candidate": "MITZI V MILLER",
+     "votes": 1303
+    },
+    {
+     "race": "8805",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL CURRY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "ERIK R NELSON",
+     "votes": 1899
+    },
+    {
+     "race": "8774",
+     "title": "Soil & Water Supervisor Position 5",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 1,
+     "candidate": "CATHERINE THOMAS-KEMP",
+     "votes": 3236
+    },
+    {
+     "race": "8774",
+     "title": "Soil & Water Supervisor Position 5",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 1,
+     "candidate": "PAUL C BANDY",
+     "votes": 5492
+    },
+    {
+     "race": "9388",
+     "title": "Soil & Water Supervisor",
+     "area": "MESA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "COURTNEY L MITCHELL",
+     "votes": 120
+    },
+    {
+     "race": "9376",
+     "title": "Soil & Water Supervisor",
+     "area": "HIDALGO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "JOHN WESLEY SAMUEL",
+     "votes": 361
+    },
+    {
+     "race": "9385",
+     "title": "Soil & Water Supervisor",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 1,
+     "candidate": "ELMER D MORALES",
+     "votes": 916
+    },
+    {
+     "race": "9385",
+     "title": "Soil & Water Supervisor",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 1,
+     "candidate": "JASON C OHLER",
+     "votes": 380
+    },
+    {
+     "race": "9363",
+     "title": "Soil & Water Supervisor At-Large",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "VINCENT R CORDOVA",
+     "votes": 165
+    },
+    {
+     "race": "9363",
+     "title": "Soil & Water Supervisor At-Large",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "MARCUS W JOHNSON",
+     "votes": 111
+    },
+    {
+     "race": "9284",
+     "title": "Soil & Water Supervisor",
+     "area": "DONA ANA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "DANIEL ARTHUR NELSON",
+     "votes": 16901
+    },
+    {
+     "race": "9132",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JENNIFER LEIGH LOGAN",
+     "votes": 297
+    },
+    {
+     "race": "9132",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CHRISTINA L ESTRADA",
+     "votes": 279
+    },
+    {
+     "race": "9189",
+     "title": "Soil & Water Supervisor",
+     "area": "QUEMADO SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "RYLAN DENNIS CARVER",
+     "votes": 117
+    },
+    {
+     "race": "9189",
+     "title": "Soil & Water Supervisor",
+     "area": "QUEMADO SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "BUSTER FLOYD GREEN",
+     "votes": 92
+    },
+    {
+     "race": "9187",
+     "title": "Soil & Water Supervisor",
+     "area": "SAN FRANCISCO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "JAN PORTER-CARREJO",
+     "votes": 186
+    },
+    {
+     "race": "9187",
+     "title": "Soil & Water Supervisor",
+     "area": "SAN FRANCISCO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "FRANK J CHRISTENSEN",
+     "votes": 151
+    },
+    {
+     "race": "9188",
+     "title": "Soil & Water Supervisor",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "JOHN T HAND (write in)",
+     "votes": 5
+    },
+    {
+     "race": "9188",
+     "title": "Soil & Water Supervisor",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "RONALD BURNETT",
+     "votes": 295
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARIA RITA GALLEGOS",
+     "votes": 1968
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARTIN B HONEGGER",
+     "votes": 728
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RICHARD H VALENCIA",
+     "votes": 1746
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DREW LINDEN HAGER",
+     "votes": 780
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARTIN B HONEGGER",
+     "votes": 727
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DREW LINDEN HAGER",
+     "votes": 780
+    },
+    {
+     "race": "8963",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "NORMAN D VIGIL",
+     "votes": 232
+    },
+    {
+     "race": "8963",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TIRZIO 'TJ' LOPEZ",
+     "votes": 188
+    },
+    {
+     "race": "8963",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "PAUL M CORDOVA",
+     "votes": 209
+    },
+    {
+     "race": "8963",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ELOY S OLIVAS",
+     "votes": 176
+    },
+    {
+     "race": "8986",
+     "title": "Soil & Water Supervisor",
+     "area": "CARLSBAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES A CARR",
+     "votes": 1988
+    },
+    {
+     "race": "8986",
+     "title": "Soil & Water Supervisor",
+     "area": "CARLSBAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "GUADALUPE L CARRASCO",
+     "votes": 2110
+    },
+    {
+     "race": "8986",
+     "title": "Soil & Water Supervisor",
+     "area": "CARLSBAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "NATHAN H JURVA",
+     "votes": 1858
+    },
+    {
+     "race": "8944",
+     "title": "Soil & Water Supervisor",
+     "area": "CANADIAN RIVER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "HEIDI K HUMPHRIES",
+     "votes": 645
+    },
+    {
+     "race": "8944",
+     "title": "Soil & Water Supervisor",
+     "area": "CANADIAN RIVER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "LARRY FINIS PERKINS",
+     "votes": 583
+    },
+    {
+     "race": "8944",
+     "title": "Soil & Water Supervisor",
+     "area": "CANADIAN RIVER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TOMMY WALLACE",
+     "votes": 796
+    },
+    {
+     "race": "8945",
+     "title": "Soil & Water Supervisor",
+     "area": "SOUTHWEST QUAY SOIL & WATER CONSERVATION",
+     "votefor": 3,
+     "candidate": "JOVANI ARMENDARIZ",
+     "votes": 56
+    },
+    {
+     "race": "8945",
+     "title": "Soil & Water Supervisor",
+     "area": "SOUTHWEST QUAY SOIL & WATER CONSERVATION",
+     "votefor": 3,
+     "candidate": "CLYDE MOON",
+     "votes": 55
+    },
+    {
+     "race": "8945",
+     "title": "Soil & Water Supervisor",
+     "area": "SOUTHWEST QUAY SOIL & WATER CONSERVATION",
+     "votefor": 3,
+     "candidate": "GUY KOLE TATUM",
+     "votes": 73
+    },
+    {
+     "race": "9267",
+     "title": "Soil & Water Supervisor",
+     "area": "TAOS SOIL & WATER CONSERVATION BOARD POSITION 1",
+     "votefor": 1,
+     "candidate": "GEORGE A LONG",
+     "votes": 2628
+    },
+    {
+     "race": "9268",
+     "title": "Soil & Water Supervisor",
+     "area": "TAOS SOIL & WATER CONSERVATION BOARD POSITION 2",
+     "votefor": 1,
+     "candidate": "MAUREEN E JOHNSON",
+     "votes": 556
+    },
+    {
+     "race": "9255",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 1,
+     "candidate": "CALEB KERR",
+     "votes": 182
+    },
+    {
+     "race": "9255",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 1,
+     "candidate": "RUSSELL J WALRAVEN",
+     "votes": 175
+    },
+    {
+     "race": "9256",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "QUEMADO SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 1,
+     "candidate": "JOHN D PIERSON",
+     "votes": 151
+    },
+    {
+     "race": "9201",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CARRIZOZO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "BARBARA A ROPER",
+     "votes": 109
+    },
+    {
+     "race": "9021",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MCKINLEY SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 1,
+     "candidate": "DUDLEY D BYERLEY",
+     "votes": 1881
+    },
+    {
+     "race": "9021",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MCKINLEY SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 1,
+     "candidate": "HERBERT B MOSHER",
+     "votes": 2454
+    },
+    {
+     "race": "9058",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "GRANT SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "TYSON R BAYS",
+     "votes": 1532
+    },
+    {
+     "race": "9058",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "GRANT SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOHN LLOYD MERINO",
+     "votes": 1875
+    },
+    {
+     "race": "9087",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SANTA FE POJOAQUE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CHAMPE B GREEN",
+     "votes": 4420
+    },
+    {
+     "race": "9087",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SANTA FE POJOAQUE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ALFREDO J ROYBAL",
+     "votes": 5631
+    },
+    {
+     "race": "9196",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JASON D PRICE",
+     "votes": 639
+    },
+    {
+     "race": "9196",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "STACEY C MILLS",
+     "votes": 645
+    },
+    {
+     "race": "9156",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EDGEWOOD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MARK B ANAYA",
+     "votes": 392
+    },
+    {
+     "race": "9156",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EDGEWOOD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "WENDY ANN LOSSING",
+     "votes": 532
+    },
+    {
+     "race": "9156",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EDGEWOOD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ROBERT ALLEN COBURN",
+     "votes": 455
+    },
+    {
+     "race": "9156",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EDGEWOOD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LEWIS J FISHER",
+     "votes": 397
+    },
+    {
+     "race": "9142",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CLAYTON B GARDNER",
+     "votes": 513
+    },
+    {
+     "race": "9139",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "EDWARD L HARRIS",
+     "votes": 886
+    },
+    {
+     "race": "9139",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "VERNON G LESEBERG SR",
+     "votes": 1579
+    },
+    {
+     "race": "9139",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JAMES L SANCHEZ",
+     "votes": 700
+    },
+    {
+     "race": "8907",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CABALLO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "FRANK J GARAY",
+     "votes": 387
+    },
+    {
+     "race": "8907",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CABALLO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "SAMANTHA MARIE GILLIS",
+     "votes": 328
+    },
+    {
+     "race": "8905",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SIERRA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "RANDALL Q LACK",
+     "votes": 889
+    },
+    {
+     "race": "8905",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "SIERRA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "BEAU TREVOR MARSHALL",
+     "votes": 1032
+    },
+    {
+     "race": "8924",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "RICHARD DEAN HOLDRIDGE",
+     "votes": 1521
+    },
+    {
+     "race": "8924",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DIANNA G PETERSON",
+     "votes": 1635
+    },
+    {
+     "race": "8893",
+     "title": "SUPERVISOR (LANDOWNER)",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MARIA CHRISTINA YOUNG",
+     "votes": 37817
+    },
+    {
+     "race": "8893",
+     "title": "SUPERVISOR (LANDOWNER)",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "RICHARD J TORRES",
+     "votes": 21073
+    },
+    {
+     "race": "8893",
+     "title": "SUPERVISOR (LANDOWNER)",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "THOMAS IVEY ALLEN",
+     "votes": 27728
+    },
+    {
+     "race": "8893",
+     "title": "SUPERVISOR (LANDOWNER)",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LEONARD SEVERIN PEDERSON II",
+     "votes": 13315
+    },
+    {
+     "race": "8955",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "NORTHEASTERN SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "BRETT D BANNON",
+     "votes": 446
+    },
+    {
+     "race": "8955",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "NORTHEASTERN SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JUSTIN K BENNETT",
+     "votes": 646
+    },
+    {
+     "race": "8806",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL CURRY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CORY LYNN ALLEN",
+     "votes": 968
+    },
+    {
+     "race": "8806",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL CURRY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "SPENCER D PIPKIN",
+     "votes": 1344
+    },
+    {
+     "race": "8802",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "ROOSEVELT SOIL & WATER  CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "KENDELL R BUZARD",
+     "votes": 728
+    },
+    {
+     "race": "8802",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "ROOSEVELT SOIL & WATER  CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "RICKY G LEDBETTER",
+     "votes": 1025
+    },
+    {
+     "race": "8863",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "HAGERMAN-DEXTER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "AARON HAL BOGLE",
+     "votes": 242
+    },
+    {
+     "race": "8863",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "HAGERMAN-DEXTER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "TREVOR E GRAY",
+     "votes": 199
+    },
+    {
+     "race": "8864",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "TRAVIS W WAGNER",
+     "votes": 2689
+    },
+    {
+     "race": "8864",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DOUG M WHITNEY",
+     "votes": 2302
+    },
+    {
+     "race": "8864",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOE D BARRAZA",
+     "votes": 2105
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "KANDY LYNN LEMOINE",
+     "votes": 1733
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "LEO PACHECO",
+     "votes": 3016
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "CASH A CARRUTH",
+     "votes": 1891
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "DEANNE L MCKEE",
+     "votes": 2340
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "GENTRY M STERLING",
+     "votes": 1642
+    },
+    {
+     "race": "8775",
+     "title": "Soil & Water Supervisor Position 1 and Position 2 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "CHRISTOPHER L CULPEPPER",
+     "votes": 3036
+    },
+    {
+     "race": "9375",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "HIDALGO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "HOLLIS L VAUGHN",
+     "votes": 202
+    },
+    {
+     "race": "9375",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "HIDALGO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "BRANDON L JONES",
+     "votes": 245
+    },
+    {
+     "race": "9387",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MESA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LAWRENCE A HERRON JR",
+     "votes": 69
+    },
+    {
+     "race": "9387",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MESA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "PHILLIP J TRUJILLO",
+     "votes": 95
+    },
+    {
+     "race": "9391",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "LEA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "AVA BENGE",
+     "votes": 1906
+    },
+    {
+     "race": "9391",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "LEA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TRAVIS LYNN HOWE",
+     "votes": 1954
+    },
+    {
+     "race": "9391",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "LEA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "SHARLA KENNEDY",
+     "votes": 2140
+    },
+    {
+     "race": "9379",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "DE BACA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ETHAN MICHAEL BUTLER",
+     "votes": 170
+    },
+    {
+     "race": "9379",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "DE BACA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOE STEELE",
+     "votes": 199
+    },
+    {
+     "race": "9379",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "DE BACA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MICHAEL B WEST",
+     "votes": 295
+    },
+    {
+     "race": "9327",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "LAVA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "GILBERT M LOUIS JR",
+     "votes": 486
+    },
+    {
+     "race": "9327",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "LAVA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ROMAN DENNIS SANDOVAL",
+     "votes": 710
+    },
+    {
+     "race": "9308",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MORA WAGON MOUND SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "VANGIE A RIVERA",
+     "votes": 76
+    },
+    {
+     "race": "9308",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "MORA WAGON MOUND SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DANNY G CHAVEZ",
+     "votes": 83
+    },
+    {
+     "race": "9309",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "REY L VILLA",
+     "votes": 183
+    },
+    {
+     "race": "9309",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RICHARD F FRESQUEZ",
+     "votes": 157
+    },
+    {
+     "race": "9309",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ARTHUR S ROMERO",
+     "votes": 355
+    },
+    {
+     "race": "9309",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOSEPH P GRIEGO",
+     "votes": 243
+    },
+    {
+     "race": "8801",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "PAYTON COLE TERRY",
+     "votes": 29
+    },
+    {
+     "race": "8801",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DANIEL JAMES CURTIN",
+     "votes": 21
+    },
+    {
+     "race": "8801",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID W CRAIG",
+     "votes": 28
+    },
+    {
+     "race": "9143",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CLAUNCH PINTO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "FELIPE LOVATO",
+     "votes": 106
+    },
+    {
+     "race": "9143",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CLAUNCH PINTO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "AUBREY DUNN",
+     "votes": 110
+    },
+    {
+     "race": "9143",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CLAUNCH PINTO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "GERALD L CHAVEZ",
+     "votes": 93
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID L NEFF",
+     "votes": 1981
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DUANA M DRASZKIEWICZ",
+     "votes": 1614
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ABEL M CAMARENA",
+     "votes": 2031
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES ROBERT FISCHER",
+     "votes": 2016
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "NICHOLAS T BACA",
+     "votes": 3635
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID L NEFF",
+     "votes": 1981
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES ROBERT FISCHER",
+     "votes": 2016
+    },
+    {
+     "race": "9077",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARY CATHERINE LOUISE BACA",
+     "votes": 950
+    },
+    {
+     "race": "9077",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "KATHLEEN GROODY",
+     "votes": 1214
+    },
+    {
+     "race": "9077",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ALFRED L BACA",
+     "votes": 901
+    },
+    {
+     "race": "9036",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "OTERO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ROBERT STANLEY NICHOLS",
+     "votes": 1043
+    },
+    {
+     "race": "9036",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "OTERO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JEFFREY G RABON",
+     "votes": 840
+    },
+    {
+     "race": "9036",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "OTERO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "CLIFTON D VARBEL",
+     "votes": 788
+    },
+    {
+     "race": "8988",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MILLARD LEWIS DERRICK JR",
+     "votes": 527
+    },
+    {
+     "race": "8988",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "KERN RANDALL HORNER",
+     "votes": 687
+    },
+    {
+     "race": "8988",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "STEVE D SPENCE",
+     "votes": 676
+    },
+    {
+     "race": "8990",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "STEVEN W BARLEY",
+     "votes": 41
+    },
+    {
+     "race": "8990",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TOM W RUNYAN",
+     "votes": 60
+    },
+    {
+     "race": "8990",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "HEATH A METCALF",
+     "votes": 44
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "EDWARD F MARTINEZ",
+     "votes": 641
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TEDDY SALAZAR",
+     "votes": 918
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RONALD K MARTINEZ",
+     "votes": 653
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOSEPH M SALAZAR",
+     "votes": 1360
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "EDWARD F MARTINEZ",
+     "votes": 641
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RONALD K MARTINEZ",
+     "votes": 653
+    },
+    {
+     "race": "9110",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 4,
+     "candidate": "CHRIS J LUCERO",
+     "votes": 625
+    },
+    {
+     "race": "9110",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 4,
+     "candidate": "MARGARET L OHLER",
+     "votes": 364
+    },
+    {
+     "race": "9110",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 4,
+     "candidate": "JULIAN R SANCHEZ",
+     "votes": 387
+    },
+    {
+     "race": "9395",
+     "title": "Soil & Water Supervisor 1",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "CATHERINE J MUNIZ",
+     "votes": 159
+    },
+    {
+     "race": "9395",
+     "title": "Soil & Water Supervisor 1",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "EDMOND LOUIS ROBICHAUD",
+     "votes": 96
+    },
+    {
+     "race": "9396",
+     "title": "Soil & Water Supervisor 2",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "ANDREW LAWRENCE FLORES",
+     "votes": 211
+    },
+    {
+     "race": "9269",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "TAOS SOIL & WATER CONSERVATION BOARD POSITION 5",
+     "votefor": 1,
+     "candidate": "STEPHEN C TRUJILLO",
+     "votes": 4012
+    }
+   ],
+   "recount": [
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARIA RITA GALLEGOS",
+     "votes": 1968
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARTIN B HONEGGER",
+     "votes": 728
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RICHARD H VALENCIA",
+     "votes": 1746
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DREW LINDEN HAGER",
+     "votes": 780
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MARTIN B HONEGGER",
+     "votes": 727
+    },
+    {
+     "race": "9173",
+     "title": "Soil & Water Supervisor",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DREW LINDEN HAGER",
+     "votes": 780
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID L NEFF",
+     "votes": 1981
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DUANA M DRASZKIEWICZ",
+     "votes": 1614
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ABEL M CAMARENA",
+     "votes": 2031
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES ROBERT FISCHER",
+     "votes": 2016
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "NICHOLAS T BACA",
+     "votes": 3635
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "DAVID L NEFF",
+     "votes": 1981
+    },
+    {
+     "race": "9243",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES ROBERT FISCHER",
+     "votes": 2016
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "EDWARD F MARTINEZ",
+     "votes": 641
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TEDDY SALAZAR",
+     "votes": 918
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RONALD K MARTINEZ",
+     "votes": 653
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOSEPH M SALAZAR",
+     "votes": 1360
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "EDWARD F MARTINEZ",
+     "votes": 641
+    },
+    {
+     "race": "8994",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "RONALD K MARTINEZ",
+     "votes": 653
+    }
+   ]
+  },
+  {
+   "year": "2025",
+   "eid": 2897,
+   "recountEid": 2899,
+   "name": "2025 Regular Local Election",
+   "date": "2025-11-04",
+   "sha256": "1c940eb24ce2bc967063a5b038f78b85c9d81af78c67da5e0feac6d2b33c3249",
+   "rows": [
+    {
+     "race": "10711",
+     "title": "Soil & Water Supervisor",
+     "area": "MORA WAGON MOUND SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "ELDIE R CRUZ",
+     "votes": 74
+    },
+    {
+     "race": "10711",
+     "title": "Soil & Water Supervisor",
+     "area": "MORA WAGON MOUND SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "MONICA R ASHE",
+     "votes": 122
+    },
+    {
+     "race": "10603",
+     "title": "Soil & Water Supervisor",
+     "area": "LEA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "CODY CARL HUDSON",
+     "votes": 5910
+    },
+    {
+     "race": "10487",
+     "title": "Soil & Water Supervisor",
+     "area": "CUBA SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 1,
+     "candidate": "TIMOTHY L JOHNSON",
+     "votes": 1428
+    },
+    {
+     "race": "10390",
+     "title": "Soil & Water Supervisor",
+     "area": "MESA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "JERRY E HICKS",
+     "votes": 212
+    },
+    {
+     "race": "10289",
+     "title": "Soil & Water Supervisor",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DAVID W CRAIG",
+     "votes": 28
+    },
+    {
+     "race": "10289",
+     "title": "Soil & Water Supervisor",
+     "area": "BORDER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ROSEMARY E THOMAS",
+     "votes": 23
+    },
+    {
+     "race": "10539",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOE R EVERETT",
+     "votes": 286
+    },
+    {
+     "race": "10539",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JIM M BERLIER",
+     "votes": 429
+    },
+    {
+     "race": "10539",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST TORRANCE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOHN WESLEY HUMPHRIES",
+     "votes": 187
+    },
+    {
+     "race": "10501",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JAMES STEVEN GLASS",
+     "votes": 65172
+    },
+    {
+     "race": "10501",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "RAMONA LYNN GOOLSBY",
+     "votes": 35289
+    },
+    {
+     "race": "10501",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KAELAN ASHBY DREYER",
+     "votes": 23037
+    },
+    {
+     "race": "10501",
+     "title": "SUPERVISOR",
+     "area": "CIUDAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CHARLENE E PYSKOTY",
+     "votes": 27701
+    },
+    {
+     "race": "10169",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MARTIN A GALLEGOS",
+     "votes": 2613
+    },
+    {
+     "race": "10169",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "TIERRA Y MONTES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "NAPOLEON 'NAPPY' F QUINTANA",
+     "votes": 2408
+    },
+    {
+     "race": "10139",
+     "title": "Soil & Water Supervisor",
+     "area": "CARLSBAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CHARLES F GOODWIN",
+     "votes": 1885
+    },
+    {
+     "race": "10139",
+     "title": "Soil & Water Supervisor",
+     "area": "CARLSBAD SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KRISTIN M POPE",
+     "votes": 1804
+    },
+    {
+     "race": "10223",
+     "title": "Soil & Water Supervisor",
+     "area": "CANADIAN RIVER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "TONYA R HODGES",
+     "votes": 781
+    },
+    {
+     "race": "10223",
+     "title": "Soil & Water Supervisor",
+     "area": "CANADIAN RIVER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JIMMY W NEECE",
+     "votes": 572
+    },
+    {
+     "race": "10224",
+     "title": "Soil & Water Supervisor",
+     "area": "SOUTHWEST QUAY SOIL & WATER CONSERVATION",
+     "votefor": 2,
+     "candidate": "ROBERT RAZ LEE",
+     "votes": 37
+    },
+    {
+     "race": "10224",
+     "title": "Soil & Water Supervisor",
+     "area": "SOUTHWEST QUAY SOIL & WATER CONSERVATION",
+     "votefor": 2,
+     "candidate": "LISA LYNN RUNYAN",
+     "votes": 62
+    },
+    {
+     "race": "10233",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MAX D MARTINEZ",
+     "votes": 391
+    },
+    {
+     "race": "10233",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER CHAMA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSE A CANDELARIA",
+     "votes": 266
+    },
+    {
+     "race": "10212",
+     "title": "Soil & Water Supervisor",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "HEATH A METCALF",
+     "votes": 66
+    },
+    {
+     "race": "10212",
+     "title": "Soil & Water Supervisor",
+     "area": "PENASCO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CATARINO VARELAS",
+     "votes": 54
+    },
+    {
+     "race": "10241",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ROSS GARCIA JR",
+     "votes": 1048
+    },
+    {
+     "race": "10241",
+     "title": "Soil & Water Supervisor",
+     "area": "EAST RIO ARRIBA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSE LUCAS CORDOVA",
+     "votes": 955
+    },
+    {
+     "race": "10092",
+     "title": "Soil & Water Supervisor",
+     "area": "LAVA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSEPH C DESOTO",
+     "votes": 900
+    },
+    {
+     "race": "10092",
+     "title": "Soil & Water Supervisor",
+     "area": "LAVA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "BERNADETTE L HILES",
+     "votes": 1017
+    },
+    {
+     "race": "10608",
+     "title": "Soil & Water Supervisor",
+     "area": "DE BACA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MARTHA JOAN KEY",
+     "votes": 106
+    },
+    {
+     "race": "10608",
+     "title": "Soil & Water Supervisor",
+     "area": "DE BACA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ASPEN ACHEN",
+     "votes": 147
+    },
+    {
+     "race": "10622",
+     "title": "Soil & Water Supervisor",
+     "area": "SANTA FE POJOAQUE SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "JOHN C KADLECEK",
+     "votes": 7435
+    },
+    {
+     "race": "10622",
+     "title": "Soil & Water Supervisor",
+     "area": "SANTA FE POJOAQUE SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "WILLIAM J ADAMS (write in)",
+     "votes": 50
+    },
+    {
+     "race": "10584",
+     "title": "Soil & Water Supervisor",
+     "area": "OTERO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "COLT WALKER HOWLAND",
+     "votes": 1203
+    },
+    {
+     "race": "10584",
+     "title": "Soil & Water Supervisor",
+     "area": "OTERO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "EDWARD G VIGIL",
+     "votes": 1090
+    },
+    {
+     "race": "10563",
+     "title": "Soil & Water Supervisor",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOHNNY R ESPINOZA",
+     "votes": 456
+    },
+    {
+     "race": "10563",
+     "title": "Soil & Water Supervisor",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSEPH JD WEATHERS",
+     "votes": 219
+    },
+    {
+     "race": "10563",
+     "title": "Soil & Water Supervisor",
+     "area": "WESTERN MORA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "GENE LOUIS MAES",
+     "votes": 386
+    },
+    {
+     "race": "10553",
+     "title": "Sierra Soil & Water Supervisor",
+     "area": "SIERRA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LANE C FORRISTER",
+     "votes": 1111
+    },
+    {
+     "race": "10553",
+     "title": "Sierra Soil & Water Supervisor",
+     "area": "SIERRA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "SHARON R LUNA",
+     "votes": 1287
+    },
+    {
+     "race": "10714",
+     "title": "Soil & Water Supervisor",
+     "area": "QUEMADO SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "NANCY LEE STIEG",
+     "votes": 135
+    },
+    {
+     "race": "10714",
+     "title": "Soil & Water Supervisor",
+     "area": "QUEMADO SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "DUSTIN PATRICK ARMSTRONG",
+     "votes": 140
+    },
+    {
+     "race": "10715",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DEAN LEE",
+     "votes": 587
+    },
+    {
+     "race": "10715",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL VALLEY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KERN RANDALL HORNER",
+     "votes": 1732
+    },
+    {
+     "race": "10701",
+     "title": "Soil & Water Supervisor",
+     "area": "HIDALGO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KANZAS KELLY MASSEY",
+     "votes": 575
+    },
+    {
+     "race": "10701",
+     "title": "Soil & Water Supervisor",
+     "area": "HIDALGO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSE RETANA",
+     "votes": 474
+    },
+    {
+     "race": "10638",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL TRI-COUNTY SOIL AND WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "DANIELLE PRESSLY JOHNSTON",
+     "votes": 1366
+    },
+    {
+     "race": "10638",
+     "title": "Soil & Water Supervisor",
+     "area": "CENTRAL TRI-COUNTY SOIL AND WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "BILL BRUCE KING",
+     "votes": 889
+    },
+    {
+     "race": "10664",
+     "title": "Soil & Water Supervisor",
+     "area": "SAN FRANCISCO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 2,
+     "candidate": "HOWARD M HUTCHINSON",
+     "votes": 239
+    },
+    {
+     "race": "10664",
+     "title": "Soil & Water Supervisor",
+     "area": "SAN FRANCISCO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 2,
+     "candidate": "WILLIAM DEAN POWELL",
+     "votes": 187
+    },
+    {
+     "race": "10665",
+     "title": "Soil & Water Supervisor",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LYNN DANIEL MONTGOMERY",
+     "votes": 1421
+    },
+    {
+     "race": "10665",
+     "title": "Soil & Water Supervisor",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KATHERINE MARIE AEBY",
+     "votes": 1213
+    },
+    {
+     "race": "10665",
+     "title": "Soil & Water Supervisor",
+     "area": "CORONADO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "EDWARD MAXIMILIAN VASHER",
+     "votes": 784
+    },
+    {
+     "race": "10652",
+     "title": "Soil & Water Supervisor",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOSE R LUCERO",
+     "votes": 110
+    },
+    {
+     "race": "10652",
+     "title": "Soil & Water Supervisor",
+     "area": "GUADALUPE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "MARCUS W JOHNSON",
+     "votes": 79
+    },
+    {
+     "race": "10670",
+     "title": "Soil & Water Supervisor",
+     "area": "COLFAX SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "RITA MARIE BEARD",
+     "votes": 1447
+    },
+    {
+     "race": "10670",
+     "title": "Soil & Water Supervisor",
+     "area": "COLFAX SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "GERALD KEITH SEWARD",
+     "votes": 1302
+    },
+    {
+     "race": "10673",
+     "title": "Soil & Water Supervisor",
+     "area": "HAGERMAN-DEXTER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DUSTIN DEVENPORT",
+     "votes": 295
+    },
+    {
+     "race": "10673",
+     "title": "Soil & Water Supervisor",
+     "area": "HAGERMAN-DEXTER SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DAVID C STERRETT",
+     "votes": 264
+    },
+    {
+     "race": "10647",
+     "title": "Soil & Water Supervisor",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOE D BARRAZA",
+     "votes": 3046
+    },
+    {
+     "race": "10647",
+     "title": "Soil & Water Supervisor",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MICHAEL C LACKEY",
+     "votes": 3545
+    },
+    {
+     "race": "10647",
+     "title": "Soil & Water Supervisor",
+     "area": "CHAVES SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "CAROLYN HOLLIFIELD",
+     "votes": 2707
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "GAIL D GOODMAN",
+     "votes": 3106
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "SHARON KATHLEEN HAGAMAN",
+     "votes": 2483
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "ANDREW B HAUTZINGER",
+     "votes": 1742
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "EUGENE S PICKETT JR",
+     "votes": 2126
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES ROBERT FISCHER",
+     "votes": 2079
+    },
+    {
+     "race": "10696",
+     "title": "Soil & Water Supervisor",
+     "area": "VALENCIA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "TERESA K E SMITH DE CHERIF",
+     "votes": 3272
+    },
+    {
+     "race": "10723",
+     "title": "Soil & Water Supervisor",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "LEBURT SAULSBERRY (write in) JR",
+     "votes": 25
+    },
+    {
+     "race": "10723",
+     "title": "Soil & Water Supervisor",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "CHRISTOPHER DAVID LILLY (write in)",
+     "votes": 20
+    },
+    {
+     "race": "10723",
+     "title": "Soil & Water Supervisor",
+     "area": "SALADO SOIL & WATER CONSERVATION DISTRICTS",
+     "votefor": 3,
+     "candidate": "ANITA A HAND (write in)",
+     "votes": 40
+    },
+    {
+     "race": "10393",
+     "title": "Soil & Water Supervisor",
+     "area": "UTE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "NATHAN LEE EGGART",
+     "votes": 13
+    },
+    {
+     "race": "10393",
+     "title": "Soil & Water Supervisor",
+     "area": "UTE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "WILLIAM B WYATT",
+     "votes": 17
+    },
+    {
+     "race": "10393",
+     "title": "Soil & Water Supervisor",
+     "area": "UTE SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JILL H CHATFIELD",
+     "votes": 25
+    },
+    {
+     "race": "10706",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "NORTHEASTERN SOIL & WATER CONSERVATION BOARD",
+     "votefor": 1,
+     "candidate": "KENNETH J TAYLOR",
+     "votes": 775
+    },
+    {
+     "race": "10595",
+     "title": "Soil & Water Supervisor",
+     "area": "MCKINLEY SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "RICHARD SCOTT LOPEZ",
+     "votes": 4879
+    },
+    {
+     "race": "10595",
+     "title": "Soil & Water Supervisor",
+     "area": "MCKINLEY SOIL & WATER CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "LARRY WINN",
+     "votes": 3368
+    },
+    {
+     "race": "10362",
+     "title": "Soil & Water Supervisor Position 3 and Position 4 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "CASH A CARRUTH",
+     "votes": 3848
+    },
+    {
+     "race": "10362",
+     "title": "Soil & Water Supervisor Position 3 and Position 4 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "RALPH JOSEPH FENTON",
+     "votes": 3092
+    },
+    {
+     "race": "10362",
+     "title": "Soil & Water Supervisor Position 3 and Position 4 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "JOHN BERVIL ARRINGTON",
+     "votes": 3651
+    },
+    {
+     "race": "10362",
+     "title": "Soil & Water Supervisor Position 3 and Position 4 (Landowner)",
+     "area": "SAN JUAN SOIL & WATER CONSERVATION BOARD MEMBER",
+     "votefor": 2,
+     "candidate": "STEVEN P NEVILLE",
+     "votes": 5606
+    },
+    {
+     "race": "10399",
+     "title": "Soil & Water Supervisor",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOE CHRIS LOPEZ",
+     "votes": 1602
+    },
+    {
+     "race": "10399",
+     "title": "Soil & Water Supervisor",
+     "area": "SOCORRO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CHANDA A VIGIL",
+     "votes": 860
+    },
+    {
+     "race": "10279",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL CURRY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JASON T MOBERLY",
+     "votes": 2708
+    },
+    {
+     "race": "10279",
+     "title": "Soil & Water Supervisor (Landowner)",
+     "area": "CENTRAL CURRY SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ZACHARY S CORDEL",
+     "votes": 1339
+    },
+    {
+     "race": "10308",
+     "title": "Soil & Water Supervisor",
+     "area": "GRANT SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "THOMAS L SHELLEY",
+     "votes": 2893
+    },
+    {
+     "race": "10308",
+     "title": "Soil & Water Supervisor",
+     "area": "GRANT SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ARMANDO D AGUILERA",
+     "votes": 2336
+    },
+    {
+     "race": "10538",
+     "title": "Soil & Water Supervisor",
+     "area": "CLAUNCH PINTO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "DAVID V CAIN",
+     "votes": 156
+    },
+    {
+     "race": "10538",
+     "title": "Soil & Water Supervisor",
+     "area": "CLAUNCH PINTO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "THOMAS F CARROLL",
+     "votes": 112
+    },
+    {
+     "race": "10549",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "TIMEA MARIE ECKERDT",
+     "votes": 200
+    },
+    {
+     "race": "10549",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "ROBERT L BARBER",
+     "votes": 479
+    },
+    {
+     "race": "10549",
+     "title": "Soil & Water Supervisor",
+     "area": "UPPER HONDO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JACKIE M POWELL",
+     "votes": 583
+    },
+    {
+     "race": "10104",
+     "title": "Soil & Water Supervisor",
+     "area": "ROOSEVELT SOIL & WATER  CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "QUENTIN G CARNES",
+     "votes": 1118
+    },
+    {
+     "race": "10104",
+     "title": "Soil & Water Supervisor",
+     "area": "ROOSEVELT SOIL & WATER  CONSERVATION DISTRICT",
+     "votefor": 2,
+     "candidate": "MICHAEL L CONE",
+     "votes": 1211
+    },
+    {
+     "race": "10208",
+     "title": "Soil & Water Supervisor",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "LEEDRUE V HYATT",
+     "votes": 1893
+    },
+    {
+     "race": "10208",
+     "title": "Soil & Water Supervisor",
+     "area": "DEMING SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "JOEL M NANEZ",
+     "votes": 2041
+    },
+    {
+     "race": "10550",
+     "title": "Soil & Water Supervisor",
+     "area": "CARRIZOZO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "MELVIN WAYNE JOHNSON",
+     "votes": 58
+    },
+    {
+     "race": "10550",
+     "title": "Soil & Water Supervisor",
+     "area": "CARRIZOZO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JAMES L GRIDER",
+     "votes": 53
+    },
+    {
+     "race": "10550",
+     "title": "Soil & Water Supervisor",
+     "area": "CARRIZOZO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "WILLIAM G GALLACHER",
+     "votes": 74
+    },
+    {
+     "race": "10666",
+     "title": "Soil & Water Supervisor 1",
+     "area": "TAOS SOIL & WATER CONSERVATION BOARD POSITION 4",
+     "votefor": 1,
+     "candidate": "ANDY C MARTINEZ",
+     "votes": 1406
+    },
+    {
+     "race": "10709",
+     "title": "Soil & Water Supervisor 2",
+     "area": "TAOS SOIL & WATER CONSERVATION BOARD POSITION 3",
+     "votefor": 1,
+     "candidate": "GEORGE A LONG",
+     "votes": 1054
+    },
+    {
+     "race": "10449",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "CABALLO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "CASEY E MCGUIRE",
+     "votes": 299
+    },
+    {
+     "race": "10449",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "CABALLO SOIL & WATER CONSERVATION BOARD",
+     "votefor": 2,
+     "candidate": "KEITH S FRANZOY",
+     "votes": 310
+    },
+    {
+     "race": "10450",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "DOÑA ANA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JEREMY THOMAS GRIEGO",
+     "votes": 10965
+    },
+    {
+     "race": "10450",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "DOÑA ANA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "JOHN W PEARSON",
+     "votes": 9580
+    },
+    {
+     "race": "10450",
+     "title": "Soil & Water Supervisor At Large",
+     "area": "DOÑA ANA SOIL & WATER CONSERVATION BOARD",
+     "votefor": 3,
+     "candidate": "GILL M SORG",
+     "votes": 7529
+    }
+   ],
+   "recount": []
+  }
+ ]
+}

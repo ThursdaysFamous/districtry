@@ -1,0 +1,262 @@
+Extracted once by this project's own reader on 2026-12-01 from the Alabama Secretary of State's precinct results for the general election of 5 November 2024, the zip on this line:
+https://www.sos.alabama.gov/sites/default/files/election-data/2024-12/2024-General%20Precinct%20Level%20Results.zip
+Every county commission and probate judge contest in its 67 county files, each candidate with the votes the file gives (over and under votes left out), the votes cast in the county's President race, and how many of the county's precincts that race and the contest carried votes on.
+
+Autauga County | AUTAUGA COUNTY JUDGE OF PROBATE | Kim Kervin (REP) 21591; Write-In (NON) 379 | 21970 votes; President 28281; on 21 of 21 precincts
+Autauga County | MEMBER, AUTAUGA COUNTY COMMISSION, DISTRICT NO. 1 | Rusty Jacksland (REP) 3982; Write-In (NON) 75 | 4057 votes; President 28281; on 5 of 21 precincts
+Autauga County | MEMBER, AUTAUGA COUNTY COMMISSION, DISTRICT NO. 2 | John L. Thrailkill (REP) 4670; Write-In (NON) 104 | 4774 votes; President 28281; on 11 of 21 precincts
+Autauga County | MEMBER, AUTAUGA COUNTY COMMISSION, DISTRICT NO. 3 | Bill Tatum (REP) 5002; Write-In (NON) 81 | 5083 votes; President 28281; on 11 of 21 precincts
+Autauga County | MEMBER, AUTAUGA COUNTY COMMISSION, DISTRICT NO. 4 | Jay Thompson (REP) 5029; Write-In (NON) 86 | 5115 votes; President 28281; on 7 of 21 precincts
+Autauga County | MEMBER, AUTAUGA COUNTY COMMISSION, DISTRICT NO. 5 | Terry Tanner (REP) 2268; Larry Stoudemire (DEM) 2016; Henry Lanier (IND) 391; Write-In (NON) 11 | 4686 votes; President 28281; on 12 of 21 precincts
+Baldwin County | BALDWIN COUNTY JUDGE OF PROBATE | Harry D'Olive, Jr. (REP) 100809; Write-In (NON) 1026 | 101835 votes; President 122249; on 61 of 61 precincts
+Barbour County | BARBOUR COUNTY JUDGE OF PROBATE | Susan Hatfield Shorter (DEM) 6996; Ivy P. Mayo (REP) 2747; Write-In (NON) 6 | 9749 votes; President 9855; on 18 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 1 | Rachel T. Smith (DEM) 1111; David Arnold (REP) 649; Write-In (NON) 3 | 1763 votes; President 9855; on 7 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 2 | Jason Bennett (REP) 965; Steven W. Bryan (DEM) 552; Write-In (NON) 3 | 1520 votes; President 9855; on 6 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 3 | Frances Crews Shipman (DEM) 853; Tony L. Robertson (REP) 365; Write-In (NON) 0 | 1218 votes; President 9855; on 4 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 4 | Eric Pomeroy (REP) 970; Christopher Jackson (DEM) 619; Write-In (NON) 6 | 1595 votes; President 9855; on 5 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 5 | Jerry A. McGilvray (REP) 1237; Lyndon Baines Peterson (DEM) 535; Write-In (NON) 4 | 1776 votes; President 9855; on 6 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 6 | Karen Y. Collins (DEM) 443; Jamie Dykes (REP) 371; Write-In (NON) 0 | 814 votes; President 9855; on 6 of 18 precincts
+Barbour County | MEMBER, BARBOUR COUNTY COMMISSION, DISTRICT NO. 7 | Stan Adams (DEM) 576; Write-In (NON) 33 | 609 votes; President 9855; on 8 of 18 precincts
+Bibb County | BIBB COUNTY JUDGE OF PROBATE | Stephanie W. Kemmer (REP) 7746; Write-In (NON) 66 | 7812 votes; President 9257; on 10 of 10 precincts
+Bibb County | MEMBER, BIBB COUNTY COMMISSION, DISTRICT NO. 1 | Jeremy Glenn Lightsey (IND) 1054; Write-In (NON) 31 | 1085 votes; President 9257; on 4 of 10 precincts
+Bibb County | MEMBER, BIBB COUNTY COMMISSION, DISTRICT NO. 3 | Matt Downs (REP) 1829; Write-In (NON) 39 | 1868 votes; President 9257; on 5 of 10 precincts
+Bibb County | MEMBER, BIBB COUNTY COMMISSION, DISTRICT NO. 5 | Rodney Stabler (DEM) 686; Write-In (NON) 21 | 707 votes; President 9257; on 4 of 10 precincts
+Blount County | BLOUNT COUNTY JUDGE OF PROBATE | Tamra Doty Alldredge (REP) 25381; Write-In (NON) 130 | 25511 votes; President 28163; on 26 of 26 precincts
+Blount County | CHAIRMAN, BLOUNT COUNTY COMMISSION | Bradley Harvey (REP) 25240; Write-In (NON) 163 | 25403 votes; President 28163; on 26 of 26 precincts
+Blount County | MEMBER, BLOUNT COUNTY COMMISSION, DISTRICT NO. 2 | Chad Trammell (REP) 5412; Write-In (NON) 46 | 5458 votes; President 28163; on 9 of 26 precincts
+Blount County | MEMBER, BLOUNT COUNTY COMMISSION, DISTRICT NO. 4 | Nick Washburn (REP) 6349; Write-In (NON) 145 | 6494 votes; President 28163; on 8 of 26 precincts
+Bullock County | BULLOCK COUNTY JUDGE OF PROBATE | James E. Tatum (DEM) 3227; Write-In (NON) 37 | 3264 votes; President 4111; on 10 of 10 precincts
+Bullock County | CHAIRMAN, BULLOCK COUNTY COMMISSION | Alonza B. Ellis, Jr. (DEM) 3224; Write-In (NON) 34 | 3258 votes; President 4111; on 10 of 10 precincts
+Butler County | BUTLER COUNTY JUDGE OF PROBATE | Ann Stiner Gregory (REP) 5562; Write-In (NON) 71 | 5633 votes; President 8480; on 23 of 23 precincts
+Butler County | MEMBER, BUTLER COUNTY COMMISSION, DISTRICT NO. 1 | Joey Peavy (REP) 1476; Write-In (NON) 36 | 1512 votes; President 8480; on 9 of 23 precincts
+Butler County | MEMBER, BUTLER COUNTY COMMISSION, DISTRICT NO. 4 | Allin Whittle (DEM) 1002; David Norell (REP) 589; Write-In (NON) 1 | 1592 votes; President 8480; on 5 of 23 precincts
+Butler County | MEMBER, BUTLER COUNTY COMMISSION, DISTRICT NO. 5 | Darrell Sanders (REP) 973; Bernard Rudolph (DEM) 614; Johnny Stapleton (IND) 100; Write-In (NON) 34 | 1721 votes; President 8480; on 7 of 23 precincts
+Calhoun County | CALHOUN COUNTY JUDGE OF PROBATE | Shirley Millwood (REP) 36416; Write-In (NON) 741 | 37157 votes; President 48653; on 44 of 44 precincts
+Chambers County | CHAMBERS COUNTY JUDGE OF PROBATE | Paul Story (REP) 9908; Write-In (NON) 178 | 10086 votes; President 14245; on 18 of 18 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 1 | Charlie Lee Williams (DEM) 1386; Write-In (NON) 28 | 1414 votes; President 14245; on 5 of 18 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 2 | Douglas E. Jones (DEM) 1485; Write-In (NON) 164 | 1649 votes; President 14245; on 9 of 18 precincts
+Chambers County | MEMBER, CHAMBERS COUNTY COMMISSION, DISTRICT NO. 4 | Sam Bradford (REP) 1650; Write-In (NON) 32 | 1682 votes; President 14245; on 5 of 18 precincts
+Cherokee County | CHEROKEE COUNTY JUDGE OF PROBATE | Tim Burgess (REP) 11451; Write-In (NON) 47 | 11498 votes; President 13006; on 25 of 25 precincts
+Cherokee County | MEMBER, CHEROKEE COUNTY COMMISSION, DISTRICT NO. 1 | Randy Jones (REP) 11273; Write-In (NON) 106 | 11379 votes; President 13006; on 25 of 25 precincts
+Cherokee County | MEMBER, CHEROKEE COUNTY COMMISSION, DISTRICT NO. 3 | Ronnie Shaw (REP) 11358; Write-In (NON) 46 | 11404 votes; President 13006; on 25 of 25 precincts
+Chilton County | CHILTON COUNTY JUDGE OF PROBATE | Jason L. Calhoun (REP) 16670; Write-In (NON) 117 | 16787 votes; President 19763; on 20 of 20 precincts
+Chilton County | CHILTON COUNTY COMMISSION | Alan Childress (REP) 18603; Darrell "D" Bone (REP) 17982; Allen Williams (REP) 16718; Roger Perkins (REP) 15794; Butch Billingsley (REP) 11849; Sheila Hall (DEM) 11403; Joseph J. "Joe" Headley (REP) 11134; Jimmie Hardee (REP) 10896; Randell Kelley (IND) 7850; Glenda Strength (IND) 3619; Kenneth Allison (DEM) 3167; Write-In (NON) 98 | 129113 votes; President 19763; on 20 of 20 precincts
+Choctaw County | CHOCTAW COUNTY JUDGE OF PROBATE | Jason B. Sturdivant (REP) 4217; Write-In (NON) 56 | 4273 votes; President 6656; on 34 of 34 precincts
+Choctaw County | MEMBER, CHOCTAW COUNTY COMMISSION, DISTRICT NO. 1 | Tony L. Cherry (DEM) 1037; Write-In (NON) 43 | 1080 votes; President 6656; on 11 of 34 precincts
+Choctaw County | MEMBER, CHOCTAW COUNTY COMMISSION, DISTRICT NO. 3 | Gary Doggett (REP) 944; Randall Jackson (IND) 640; Write-In (NON) 4 | 1588 votes; President 6656; on 16 of 34 precincts
+Clarke County | CLARKE COUNTY JUDGE OF PROBATE | Valerie Bradford Davis (REP) 7352; Write-In (NON) 96 | 7448 votes; President 11958; on 31 of 31 precincts
+Clarke County | MEMBER, CLARKE COUNTY COMMISSION, DISTRICT NO. 2 | Jackie Ray Rush (REP) 1723; Write-In (NON) 29 | 1752 votes; President 11958; on 10 of 31 precincts
+Clarke County | MEMBER, CLARKE COUNTY COMMISSION, DISTRICT NO. 4 | Tyrone Moye (IND) 1025; Write-In (NON) 31 | 1056 votes; President 11958; on 7 of 31 precincts
+Clarke County | MEMBER, CLARKE COUNTY COMMISSION, DISTRICT NO. 5 | Rhondel B. Rhone (IND) 868; Write-In (NON) 45 | 913 votes; President 11958; on 9 of 31 precincts
+Clay County | CLAY COUNTY JUDGE OF PROBATE | Tammy Sprayberry (REP) 5835; Write-In (NON) 28 | 5863 votes; President 6767; on 17 of 17 precincts
+Clay County | MEMBER, CLAY COUNTY COMMISSION, DISTRICT NO. 1 | Billy Robertson (REP) 1310; Write-In (NON) 24 | 1334 votes; President 6767; on 7 of 17 precincts
+Clay County | MEMBER, CLAY COUNTY COMMISSION, DISTRICT NO. 2 | Roy Johnson (REP) 1418; Write-In (NON) 20 | 1438 votes; President 6767; on 12 of 17 precincts
+Clay County | MEMBER, CLAY COUNTY COMMISSION, DISTRICT NO. 3 | Shane Davidson (REP) 1239; Write-In (NON) 8 | 1247 votes; President 6767; on 6 of 17 precincts
+Clay County | MEMBER, CLAY COUNTY COMMISSION, DISTRICT NO. 4 | Jamey Crawford (REP) 1195; Write-In (NON) 16 | 1211 votes; President 6767; on 5 of 17 precincts
+Clay County | MEMBER, CLAY COUNTY COMMISSION, DISTRICT NO. 5 | Robert (Dank) Person (DEM) 490; Robert Schoggins (REP) 477; Write-In (NON) 13 | 980 votes; President 6767; on 6 of 17 precincts
+Cleburne County | CLEBURNE COUNTY JUDGE OF PROBATE | Lane Kilgore (REP) 6971; Write-In (NON) 28 | 6999 votes; President 7651; on 16 of 16 precincts
+Cleburne County | MEMBER, CLEBURNE COUNTY COMMISSION, DISTRICT NO. 1 | Laura Morrow Cobb (REP) 1644; Write-In (NON) 28 | 1672 votes; President 7651; on 7 of 16 precincts
+Cleburne County | MEMBER, CLEBURNE COUNTY COMMISSION, DISTRICT NO. 4 | Mark Truett (REP) 1830; Write-In (NON) 15 | 1845 votes; President 7651; on 6 of 16 precincts
+Coffee County | COFFEE COUNTY JUDGE OF PROBATE | Jodee Rowe Thompson (REP) 18222; Write-In (NON) 158 | 18380 votes; President 22319; on 29 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 1 | Clint Grantham (REP) 2960; Write-In (NON) 22 | 2982 votes; President 22319; on 10 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 2 | Kim Ellis (REP) 2221; Write-In (NON) 29 | 2250 votes; President 22319; on 5 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 3 | Sonny Moore (REP) 3208; Write-In (NON) 20 | 3228 votes; President 22319; on 10 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 4 | Joey Powell (REP) 2974; Write-In (NON) 45 | 3019 votes; President 22319; on 5 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 5 | Jimmy E. Jones (DEM) 1252; Write-In (NON) 51 | 1303 votes; President 22319; on 5 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 6 | Jim Thompson (REP) 2896; Write-In (NON) 22 | 2918 votes; President 22319; on 3 of 29 precincts
+Coffee County | MEMBER, COFFEE COUNTY COMMISSION, DISTRICT NO. 7 | Jones Wallace (Al) Miller, Jr. (REP) 2740; Write-In (NON) 32 | 2772 votes; President 22319; on 3 of 29 precincts
+Colbert County | COLBERT COUNTY JUDGE OF PROBATE | Daniel Rosser (REP) 20641; Write-In (NON) 282 | 20923 votes; President 27160; on 36 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 1 | Tommy Barnes (REP) 2953; Write-In (NON) 68 | 3021 votes; President 27160; on 9 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 2 | Tyrus Mansell (REP) 4179; Write-In (NON) 58 | 4237 votes; President 27160; on 9 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 3 | Jimmy Gardiner (REP) 3756; Write-In (NON) 49 | 3805 votes; President 27160; on 11 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 4 | Tori Bailey (DEM) 2632; Write-In (NON) 88 | 2720 votes; President 27160; on 16 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 5 | Darol Bendall (REP) 4131; Write-In (NON) 27 | 4158 votes; President 27160; on 12 of 36 precincts
+Colbert County | MEMBER, COLBERT COUNTY COMMISSION, DISTRICT NO. 6 | David C Isom (REP) 3547; Write-In (NON) 24 | 3571 votes; President 27160; on 12 of 36 precincts
+Conecuh County | CONECUH COUNTY JUDGE OF PROBATE | Steve Flemming (DEM) 3593; Winston Foshee (REP) 2411; Write-In (NON) 8 | 6012 votes; President 6051; on 28 of 28 precincts
+Conecuh County | MEMBER, CONECUH COUNTY COMMISSION, DISTRICT NO. 1 | Lee Talbot (REP) 776; Write-In (NON) 212 | 988 votes; President 6051; on 9 of 28 precincts
+Conecuh County | MEMBER, CONECUH COUNTY COMMISSION, DISTRICT NO. 2 | Michael Riley (REP) 675; Donald L Lee (DEM) 552; Write-In (NON) 1 | 1228 votes; President 6051; on 9 of 28 precincts
+Conecuh County | MEMBER, CONECUH COUNTY COMMISSION, DISTRICT NO. 3 | Ray Dewberry (REP) 1085; Write-In (NON) 7 | 1092 votes; President 6051; on 6 of 28 precincts
+Conecuh County | MEMBER, CONECUH COUNTY COMMISSION, DISTRICT NO. 4 | Johnny Dees (DEM) 822; Write-In (NON) 11 | 833 votes; President 6051; on 7 of 28 precincts
+Conecuh County | MEMBER, CONECUH COUNTY COMMISSION, DISTRICT NO. 5 | Leonard "Punch" Millender (DEM) 820; Jonathan Lee Smith (REP) 339; Write-In (NON) 5 | 1164 votes; President 6051; on 6 of 28 precincts
+Coosa County | COOSA COUNTY JUDGE OF PROBATE | Richard M. Dean (REP) 3852; Write-In (NON) 30 | 3882 votes; President 5268; on 14 of 14 precincts
+Covington County | COVINGTON COUNTY JUDGE OF PROBATE | Stacy B. Brooks (REP) 14545; Write-In (NON) 75 | 14620 votes; President 17095; on 27 of 27 precincts
+Covington County | CHAIRMAN, COVINGTON COUNTY COMMISSION | Michael Smith (REP) 14359; Write-In (NON) 85 | 14444 votes; President 17095; on 27 of 27 precincts
+Covington County | MEMBER, COVINGTON COUNTY COMMISSION, DISTRICT NO. 1 | Ben Courson (REP) 14346; Write-In (NON) 75 | 14421 votes; President 17095; on 27 of 27 precincts
+Covington County | MEMBER, COVINGTON COUNTY COMMISSION, DISTRICT NO. 2 | Robbie Weaver (REP) 12802; Shane Gay (IND) 2600; Write-In (NON) 23 | 15425 votes; President 17095; on 27 of 27 precincts
+Covington County | MEMBER, COVINGTON COUNTY COMMISSION, DISTRICT NO. 3 | Lynne W. Holmes (REP) 14249; Write-In (NON) 106 | 14355 votes; President 17095; on 27 of 27 precincts
+Covington County | MEMBER, COVINGTON COUNTY COMMISSION, DISTRICT NO. 4 | Tommy McGaha (REP) 14327; Write-In (NON) 90 | 14417 votes; President 17095; on 27 of 27 precincts
+Crenshaw County | CRENSHAW COUNTY JUDGE OF PROBATE | William Ashley Tate (REP) 5072; Write-In (NON) 35 | 5107 votes; President 6486; on 17 of 17 precincts
+Cullman County | CULLMAN COUNTY JUDGE OF PROBATE | Tammy Brown (REP) 38738; Write-In (NON) 210 | 38948 votes; President 43146; on 51 of 51 precincts
+Cullman County | CHAIR, CULLMAN COUNTY COMMISSION | Jeff "Clem" Clemons (REP) 38696; Write-In (NON) 202 | 38898 votes; President 43146; on 51 of 51 precincts
+Cullman County | MEMBER, CULLMAN CO COMMISSION, ASSOC COMMISSIONER DIST 3 | Kelly Duke (REP) 38731; Write-In (NON) 143 | 38874 votes; President 43146; on 51 of 51 precincts
+Cullman County | MEMBER, CULLMAN CO COMMISSION, ASSOC COMMISSIONER DIST 4 | Corey Freeman (REP) 38593; Write-In (NON) 198 | 38791 votes; President 43146; on 51 of 51 precincts
+Dale County | DALE COUNTY JUDGE OF PROBATE | Sharon Ard Michalic (REP) 15281; Write-In (NON) 235 | 15516 votes; President 19139; on 20 of 20 precincts
+Dale County | CHAIRMAN, DALE COUNTY COMMISSION | Steve McKinnon (REP) 15255; Write-In (NON) 264 | 15519 votes; President 19139; on 20 of 20 precincts
+Dale County | MEMBER, DALE COUNTY COMMISSION, DISTRICT NO. 2 | Donald O. Grantham (REP) 3036; Write-In (NON) 65 | 3101 votes; President 19139; on 5 of 20 precincts
+Dale County | MEMBER, DALE COUNTY COMMISSION, DISTRICT NO. 4 | Frankie Wilson (REP) 4570; Write-In (NON) 72 | 4642 votes; President 19139; on 8 of 20 precincts
+Dallas County | DALLAS COUNTY JUDGE OF PROBATE | Jimmy Nunn (DEM) 11886; Write-In (NON) 138 | 12024 votes; President 15547; on 31 of 31 precincts
+Dallas County | MEMBER, DALLAS COUNTY COMMISSION, DISTRICT NO. 1 | Connel "Big Dadd" Towns, Sr. (DEM) 3089; Write-In (NON) 34 | 3123 votes; President 15547; on 11 of 31 precincts
+Dallas County | MEMBER, DALLAS COUNTY COMMISSION, DISTRICT NO. 2 | Vivian Rogers (DEM) 2001; Ronald Kenan Sawyer (REP) 1924; Write-In (NON) 6 | 3931 votes; President 15547; on 10 of 31 precincts
+Dallas County | MEMBER, DALLAS COUNTY COMMISSION, DISTRICT NO. 3 | Curtis Williams (DEM) 3157; Write-In (NON) 47 | 3204 votes; President 15547; on 11 of 31 precincts
+Dallas County | MEMBER, DALLAS COUNTY COMMISSION, DISTRICT NO. 4 | William Lumpkin (DEM) 2311; Barry Lorenzo Allen (IND) 1192; Write-In (NON) 19 | 3522 votes; President 15547; on 13 of 31 precincts
+DeKalb County | DEKALB COUNTY JUDGE OF PROBATE | Ronnie Osborn (REP) 26048; Write-In (NON) 125 | 26173 votes; President 29660; on 46 of 46 precincts
+DeKalb County | MEMBER, DEKALB COUNTY COMMISSION, DISTRICT NO. 1 | Shane Wootten (REP) 6720; Write-In (NON) 55 | 6775 votes; President 29660; on 13 of 46 precincts
+DeKalb County | MEMBER, DEKALB COUNTY COMMISSION, DISTRICT NO. 2 | Brent Rhodes (REP) 5652; Write-In (NON) 55 | 5707 votes; President 29660; on 14 of 46 precincts
+Elmore County | ELMORE COUNTY JUDGE OF PROBATE | Jason Britt (REP) 32795; Write-In (NON) 414 | 33209 votes; President 41624; on 31 of 31 precincts
+Elmore County | MEMBER, ELMORE COUNTY COMMISSION, DISTRICT NO. 1 | Henry R. Hines (REP) 7843; Write-In (NON) 74 | 7917 votes; President 41624; on 14 of 31 precincts
+Elmore County | MEMBER, ELMORE COUNTY COMMISSION, DISTRICT NO. 2 | Brad Davis (REP) 7993; Write-In (NON) 73 | 8066 votes; President 41624; on 14 of 31 precincts
+Elmore County | MEMBER, ELMORE COUNTY COMMISSION, DISTRICT NO. 3 | Dennis Hill (REP) 7747; Write-In (NON) 98 | 7845 votes; President 41624; on 8 of 31 precincts
+Elmore County | MEMBER, ELMORE COUNTY COMMISSION, DISTRICT NO. 4 | Bart Mercer (REP) 6223; Write-In (NON) 152 | 6375 votes; President 41624; on 10 of 31 precincts
+Elmore County | MEMBER, ELMORE COUNTY COMMISSION, DISTRICT NO. 5 | Desirae Lewis Jackson (REP) 3025; Jacqueline Long Thomas (DEM) 1997; Write-In (NON) 9 | 5031 votes; President 41624; on 12 of 31 precincts
+Escambia County | ESCAMBIA COUNTY JUDGE OF PROBATE | Doug Agerton (REP) 11422; Write-In (NON) 128 | 11550 votes; President 14957; on 31 of 31 precincts
+Escambia County | MEMBER, ESCAMBIA COUNTY COMMISSION, DISTRICT NO. 2 | Raymond Wiggins (REP) 2475; Write-In (NON) 25 | 2500 votes; President 14957; on 11 of 31 precincts
+Escambia County | MEMBER, ESCAMBIA COUNTY COMMISSION, DISTRICT NO. 4 | Brandon Smith (REP) 2568; Write-In (NON) 39 | 2607 votes; President 14957; on 10 of 31 precincts
+Etowah County | ETOWAH COUNTY JUDGE OF PROBATE | Scott W. Hassell (REP) 36658; Write-In (NON) 447 | 37105 votes; President 46137; on 33 of 33 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 2 | Johnny M. Grant (REP) 7368; Write-In (NON) 93 | 7461 votes; President 46137; on 9 of 33 precincts
+Etowah County | MEMBER, ETOWAH COUNTY COMMISSION, DISTRICT NO. 3 | Jamie W. Grant (REP) 6578; Write-In (NON) 55 | 6633 votes; President 46137; on 12 of 33 precincts
+Fayette County | FAYETTE COUNTY JUDGE OF PROBATE | Mike Freeman (REP) 7243; Write-In (NON) 74 | 7317 votes; President 8369; on 26 of 26 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 2 | Shane Hughes (REP) 1400; Write-In (NON) 15 | 1415 votes; President 8369; on 6 of 26 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 4 | Wesley Jacobs (REP) 1294; Write-In (NON) 3 | 1297 votes; President 8369; on 6 of 26 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 5 | Billy "Jo Jo" Rodgers (REP) 1312; Write-In (NON) 40 | 1352 votes; President 8369; on 7 of 26 precincts
+Fayette County | MEMBER, FAYETTE COUNTY COMMISSION, DISTRICT NO. 6 | Valerie Branyon (REP) 593; Big John Underwood (DEM) 473; Write-In (NON) 2 | 1068 votes; President 8369; on 9 of 26 precincts
+Franklin County | FRANKLIN COUNTY JUDGE OF PROBATE | Barry Moore (REP) 10408; Write-In (NON) 49 | 10457 votes; President 12097; on 26 of 26 precincts
+Franklin County | MEMBER, FRANKLIN COUNTY COMMISSION, DISTRICT NO. 1 | Micheal Murray (REP) 9820; Charles Mitchell (DEM) 1793; Write-In (NON) 18 | 11631 votes; President 12097; on 26 of 26 precincts
+Franklin County | MEMBER, FRANKLIN COUNTY COMMISSION, DISTRICT NO. 2 | Greg Hovater (REP) 10266; Write-In (NON) 63 | 10329 votes; President 12097; on 26 of 26 precincts
+Franklin County | MEMBER, FRANKLIN COUNTY COMMISSION, DISTRICT NO. 3 | Joseph Baldwin (REP) 10251; Write-In (NON) 47 | 10298 votes; President 12097; on 26 of 26 precincts
+Franklin County | MEMBER, FRANKLIN COUNTY COMMISSION, DISTRICT NO. 4 | Tracie Clark (REP) 10166; Write-In (NON) 62 | 10228 votes; President 12097; on 26 of 26 precincts
+Geneva County | GENEVA COUNTY JUDGE OF PROBATE | Toby Seay (REP) 11079; Write-In (NON) 57 | 11136 votes; President 12401; on 23 of 23 precincts
+Geneva County | MEMBER, GENEVA COUNTY COMMISSION, DISTRICT NO. 2 | Todd Brannon (REP) 2837; Write-In (NON) 26 | 2863 votes; President 12401; on 9 of 23 precincts
+Geneva County | MEMBER, GENEVA COUNTY COMMISSION, DISTRICT NO. 4 | Jeffery D. Hatcher (REP) 2641; Write-In (NON) 25 | 2666 votes; President 12401; on 11 of 23 precincts
+Greene County | GREENE COUNTY JUDGE OF PROBATE | Rolonda M. Wedgeworth (DEM) 3358; Write-In (NON) 25 | 3383 votes; President 4039; on 16 of 16 precincts
+Hale County | HALE COUNTY JUDGE OF PROBATE | David Parker (REP) 3440; Arthur L. Crawford Sr. (DEM) 2816; Austin Long, III (IND) 998; Write-In (NON) 8 | 7262 votes; President 7305; on 16 of 16 precincts
+Hale County | MEMBER, HALE COUNTY COMMISSION, DISTRICT NO. 2 | Earlean Dussett (DEM) 1042; Donald "D'Ray" Anderson, Jr. (IND) 537; Write-In (NON) 10 | 1589 votes; President 7305; on 10 of 16 precincts
+Hale County | MEMBER, HALE COUNTY COMMISSION, DISTRICT NO. 3 | Joe Lee Hamilton Jr (DEM) 1242; Write-In (NON) 25 | 1267 votes; President 7305; on 7 of 16 precincts
+Henry County | HENRY COUNTY JUDGE OF PROBATE | Ray Marler (REP) 5893; Claudette Knight Hawthorne (DEM) 3320; Write-In (NON) 10 | 9223 votes; President 9320; on 16 of 16 precincts
+Henry County | MEMBER, HENRY COUNTY COMMISSION, DISTRICT NO. 1 | Joe Falkner (REP) 1965; Write-In (NON) 16 | 1981 votes; President 9320; on 3 of 16 precincts
+Henry County | MEMBER, HENRY COUNTY COMMISSION, DISTRICT NO. 5 | Jay Jones (REP) 876; Kendrick Spurling (DEM) 759; Write-In (NON) 1 | 1636 votes; President 9320; on 5 of 16 precincts
+Houston County | HOUSTON COUNTY JUDGE OF PROBATE | Patrick H. Davenport (REP) 35009; Write-In (NON) 595 | 35604 votes; President 44349; on 30 of 30 precincts
+Jackson County | JACKSON COUNTY JUDGE OF PROBATE | Victor Manning (REP) 20222; Write-In (NON) 93 | 20315 votes; President 23556; on 32 of 32 precincts
+Jackson County | MEMBER, JACKSON COUNTY COMMISSION, DISTRICT NO. 3 | A.J. Buckner (REP) 19734; Write-In (NON) 139 | 19873 votes; President 23556; on 32 of 32 precincts
+Jackson County | MEMBER, JACKSON COUNTY COMMISSION, DISTRICT NO. 4 | Kevin McBride (REP) 17147; Mike Sisk (IND) 3977; Write-In (NON) 45 | 21169 votes; President 23556; on 32 of 32 precincts
+Jefferson County | JUDGE OF PROBATE, JEFFERSON COUNTY, PLACE NO. 1 | Yashiba (Red) Blanchard (DEM) 154868; John Amari (REP) 137782; Write-In (NON) 247 | 292897 votes; President 298704; on 179 of 179 precincts
+Jefferson County | JUDGE OF PROBATE, JEFFERSON COUNTY, PLACE NO. 2 | Jameria Johnson Moore (DEM) 156089; Joel R. Blankenship (REP) 136017; Write-In (NON) 190 | 292296 votes; President 298704; on 179 of 179 precincts
+Lamar County | LAMAR COUNTY JUDGE OF PROBATE | David Boyett (REP) 6079; Write-In (NON) 39 | 6118 votes; President 6890; on 27 of 27 precincts
+Lamar County | MEMBER, LAMAR COUNTY COMMISSION, DISTRICT NO. 2 | Mitchell Puckett (REP) 1467; Write-In (NON) 5 | 1472 votes; President 6890; on 7 of 27 precincts
+Lamar County | MEMBER, LAMAR COUNTY COMMISSION, DISTRICT NO. 4 | Jeff Long (REP) 1626; Write-In (NON) 10 | 1636 votes; President 6890; on 9 of 27 precincts
+Lauderdale County | LAUDERDALE COUNTY JUDGE OF PROBATE | Will Motlow (REP) 33943; Write-In (NON) 436 | 34379 votes; President 43637; on 33 of 33 precincts
+Lauderdale County | CHAIRMAN, LAUDERDALE COUNTY COMMISSION | Danny Pettus (REP) 33952; Write-In (NON) 475 | 34427 votes; President 43637; on 33 of 33 precincts
+Lauderdale County | MEMBER, LAUDERDALE COUNTY COMMISSION, DISTRICT NO. 1 | William "Roger" Garner (REP) 18296; Write-In (NON) 207 | 18503 votes; President 43637; on 18 of 33 precincts
+Lauderdale County | MEMBER, LAUDERDALE COUNTY COMMISSION, DISTRICT NO. 2 | Todd Nix (REP) 15371; Write-In (NON) 263 | 15634 votes; President 43637; on 22 of 33 precincts
+Lawrence County | LAWRENCE COUNTY JUDGE OF PROBATE | Greg Dutton (REP) 13226; Write-In (NON) 80 | 13306 votes; President 16122; on 31 of 31 precincts
+Lee County | LEE COUNTY JUDGE OF PROBATE | Jere Colley, Jr. (REP) 51616; Write-In (NON) 1165 | 52781 votes; President 73127; on 27 of 27 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 1 | Doug Cannon (REP) 9575; Write-In (NON) 290 | 9865 votes; President 73127; on 9 of 27 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 3 | Jeff Drury (REP) 11276; Write-In (NON) 231 | 11507 votes; President 73127; on 5 of 27 precincts
+Lee County | MEMBER, LEE COUNTY COMMISSION, DISTRICT NO. 5 | Richard Lagrand Sr. (DEM) 7904; Write-In (NON) 408 | 8312 votes; President 73127; on 15 of 27 precincts
+Limestone County | LIMESTONE COUNTY JUDGE OF PROBATE | Charles C. Woodroof (REP) 40791; Write-In (NON) 1044 | 41835 votes; President 53332; on 27 of 27 precincts
+Limestone County | MEMBER, LIMESTONE COUNTY COMMISSION, DISTRICT NO. 2 | Johnny Turner (REP) 9987; Roger G. Williams (DEM) 4882; Write-In (NON) 23 | 14892 votes; President 53332; on 10 of 27 precincts
+Limestone County | MEMBER, LIMESTONE COUNTY COMMISSION, DISTRICT NO. 4 | Ladon Townsend (IND) 5594; Dawn Craig (REP) 4456; Write-In (NON) 35 | 10085 votes; President 53332; on 17 of 27 precincts
+Lowndes County | LOWNDES COUNTY JUDGE OF PROBATE | Lashandra Myrick (DEM) 4236; Write-In (NON) 41 | 4277 votes; President 5655; on 14 of 14 precincts
+Lowndes County | MEMBER, LOWNDES COUNTY COMMISSION, DISTRICT NO. 2 | Charlie King, Jr. (DEM) 695; Write-In (NON) 440 | 1135 votes; President 5655; on 6 of 14 precincts
+Lowndes County | MEMBER, LOWNDES COUNTY COMMISSION, DISTRICT NO. 3 | Fletcher Hayes (DEM) 892; Write-In (NON) 9 | 901 votes; President 5655; on 5 of 14 precincts
+Lowndes County | MEMBER, LOWNDES COUNTY COMMISSION, DISTRICT NO. 5 | Dickson Farrior (DEM) 958; Write-In (NON) 6 | 964 votes; President 5655; on 4 of 14 precincts
+Macon County | MACON COUNTY JUDGE OF PROBATE | James Cooper (DEM) 6471; Write-In (NON) 76 | 6547 votes; President 7834; on 16 of 16 precincts
+Macon County | CHAIRMAN, MACON COUNTY COMMISSION | Louis Maxwell (DEM) 6339; Write-In (NON) 107 | 6446 votes; President 7834; on 16 of 16 precincts
+Macon County | MEMBER, MACON COUNTY COMMISSION, DISTRICT NO. 1 | Miles Robinson (DEM) 1224; Write-In (NON) 8 | 1232 votes; President 7834; on 5 of 16 precincts
+Macon County | MEMBER, MACON COUNTY COMMISSION, DISTRICT NO. 3 | Elise Tolbert (DEM) 1853; Write-In (NON) 11 | 1864 votes; President 7834; on 5 of 16 precincts
+Madison County | MADISON COUNTY JUDGE OF PROBATE | Frank Barger (REP) 108971; Jeffrey A Johnson (LIB) 36250; Write-In (NON) 1938 | 147159 votes; President 197617; on 81 of 81 precincts
+Madison County | CHAIRMAN, MADISON COUNTY COMMISSION | Mac McCutcheon (REP) 102909; Guy G. Sotomayor, III (DEM) 77304; Alan F Barksdale (LIB) 11616; Write-In (NON) 292 | 192121 votes; President 197617; on 81 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 1 | Tom Brandon (REP) 21578; Mark W Jean (LIB) 5735; Write-In (NON) 315 | 27628 votes; President 197617; on 15 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 2 | Steve Haraway (REP) 18577; Isaac Crow (LIB) 7714; Write-In (NON) 405 | 26696 votes; President 197617; on 15 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 3 | Craig W. Hill (REP) 26249; Write-In (NON) 666 | 26915 votes; President 197617; on 17 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 4 | Phil Vandiver (REP) 22387; Frank Hark (LIB) 7122; Write-In (NON) 487 | 29996 votes; President 197617; on 16 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 5 | Phil Riddick (REP) 18895; Noah Oliver "Ollie" Rhys II (LIB) 5637; Write-In (NON) 277 | 24809 votes; President 197617; on 13 of 81 precincts
+Madison County | MEMBER, MADISON COUNTY COMMISSION, DISTRICT NO. 6 | Violet Edwards (DEM) 16284; Ralphael Law (LIB) 1883; Write-In (NON) 121 | 18288 votes; President 197617; on 17 of 81 precincts
+Marengo County | MARENGO COUNTY JUDGE OF PROBATE | Laurie Hall (DEM) 6668; Write-In (NON) 73 | 6741 votes; President 9682; on 20 of 20 precincts
+Marengo County | MEMBER, MARENGO COUNTY COMMISSION, DISTRICT NO. 2 | Jason Windham (DEM) 1366; Write-In (NON) 21 | 1387 votes; President 9682; on 3 of 20 precincts
+Marengo County | MEMBER, MARENGO COUNTY COMMISSION, DISTRICT NO. 4 | Calvin Martin (DEM) 1449; Write-In (NON) 23 | 1472 votes; President 9682; on 7 of 20 precincts
+Marion County | MARION COUNTY JUDGE OF PROBATE | Paige Nichols Vick (REP) 12263; Write-In (NON) 48 | 12311 votes; President 13543; on 17 of 17 precincts
+Marshall County | MARSHALL COUNTY JUDGE OF PROBATE | Andrea Lecroy (REP) 35243; Write-In (NON) 250 | 35493 votes; President 40388; on 31 of 31 precincts
+Marshall County | MEMBER, MARSHALL COUNTY COMMISSION, DISTRICT NO. 2 | Rickey Watson (REP) 8566; Sue Vanderberg (DEM) 2134; Write-In (NON) 22 | 10722 votes; President 40388; on 14 of 31 precincts
+Marshall County | MEMBER, MARSHALL COUNTY COMMISSION, DISTRICT NO. 3 | Lee Sims (REP) 7969; Write-In (NON) 107 | 8076 votes; President 40388; on 11 of 31 precincts
+Mobile County | MOBILE COUNTY JUDGE OF PROBATE | Mark Erwin (REP) 109385; Write-In (NON) 3277 | 112662 votes; President 175164; on 82 of 82 precincts
+Mobile County | MEMBER, MOBILE COUNTY COMMISSION, DISTRICT NO. 1 | Merceria Ludgood (DEM) 38091; Write-In (NON) 1376 | 39467 votes; President 175164; on 42 of 82 precincts
+Mobile County | MEMBER, MOBILE COUNTY COMMISSION, DISTRICT NO. 2 | Connie Hudson (REP) 40861; Write-In (NON) 1016 | 41877 votes; President 175164; on 32 of 82 precincts
+Mobile County | MEMBER, MOBILE COUNTY COMMISSION, DISTRICT NO. 3 | Randall Dueitt (REP) 45485; Write-In (NON) 861 | 46346 votes; President 175164; on 31 of 82 precincts
+Monroe County | MONROE COUNTY JUDGE OF PROBATE | Sonya Stinson (DEM) 6296; Write-In (NON) 133 | 6429 votes; President 9815; on 29 of 29 precincts
+Monroe County | MEMBER, MONROE COUNTY COMMISSION, DISTRICT NO. 1 | Larry Wesley Weaver (REP) 2294; Write-In (NON) 11 | 2305 votes; President 9815; on 10 of 29 precincts
+Monroe County | MEMBER, MONROE COUNTY COMMISSION, DISTRICT NO. 4 | Corey Morrow (DEM) 1643; Write-In (NON) 37 | 1680 votes; President 9815; on 13 of 29 precincts
+Montgomery County | MEMBER, MONTGOMERY COUNTY COMMISSION, DISTRICT NO. 1 | Dan Harris (DEM) 13886; Write-In (NON) 157 | 14043 votes; President 89798; on 9 of 53 precincts
+Montgomery County | MEMBER, MONTGOMERY COUNTY COMMISSION, DISTRICT NO. 2 | Carmen Moore-Zeigler (DEM) 14009; Write-In (NON) 143 | 14152 votes; President 89798; on 14 of 53 precincts
+Montgomery County | MEMBER, MONTGOMERY COUNTY COMMISSION, DISTRICT NO. 3 | Justin Castanza (REP) 9115; Write-In (NON) 465 | 9580 votes; President 89798; on 8 of 53 precincts
+Montgomery County | MEMBER, MONTGOMERY COUNTY COMMISSION, DISTRICT NO. 4 | Isaiah Sankey (DEM) 10439; Irva Reed (IND) 1658; Write-In (NON) 49 | 12146 votes; President 89798; on 16 of 53 precincts
+Montgomery County | MEMBER, MONTGOMERY COUNTY COMMISSION, DISTRICT NO. 5 | Doug Singleton (REP) 14912; Write-In (NON) 426 | 15338 votes; President 89798; on 14 of 53 precincts
+Montgomery County | MONTGOMERY COUNTY JUDGE OF PROBATE | J C Love, III (DEM) 65542; Write-In (NON) 963 | 66505 votes; President 89798; on 53 of 53 precincts
+Morgan County | MORGAN COUNTY JUDGE OF PROBATE | Greg Cain (REP) 42038; Write-In (NON) 474 | 42512 votes; President 53543; on 41 of 41 precincts
+Morgan County | MEMBER, MORGAN COUNTY COMMISSION, DISTRICT NO. 3 | Matthew K Frost (REP) 41684; Write-In (NON) 501 | 42185 votes; President 53543; on 41 of 41 precincts
+Morgan County | MEMBER, MORGAN COUNTY COMMISSION, DISTRICT NO. 4 | Greg Abercrombie (REP) 41711; Write-In (NON) 582 | 42293 votes; President 53543; on 41 of 41 precincts
+Perry County | PERRY COUNTY JUDGE OF PROBATE | Carlton L Hogue (DEM) 2827; Write-In (NON) 756 | 3583 votes; President 4465; on 14 of 14 precincts
+Perry County | MEMBER, PERRY COUNTY COMMISSION, DISTRICT NO. 4 | Barbara Howze (DEM) 715; Write-In (NON) 31 | 746 votes; President 4465; on 6 of 14 precincts
+Perry County | MEMBER, PERRY COUNTY COMMISSION, DISTRICT NO. 5 | Carlton "Carl" Lewis (DEM) 731; Fernando Raby (IND) 101; Ben Eaton (IND) 57; Write-In (NON) 3 | 892 votes; President 4465; on 2 of 14 precincts
+Pickens County | PICKENS COUNTY JUDGE OF PROBATE | David H. Pate (REP) 5868; Write-In (NON) 41 | 5909 votes; President 8912; on 21 of 21 precincts
+Pike County | PIKE COUNTY JUDGE OF PROBATE | Michael Bunn (REP) 9006; Write-In (NON) 177 | 9183 votes; President 13234; on 36 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 1 | Write-In (NON) 652 | 652 votes; President 13234; on 7 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 2 | Robin Sullivan (REP) 701; Write-In (NON) 23 | 724 votes; President 13234; on 3 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 3 | Jimmy Barron (REP) 1232; Write-In (NON) 41 | 1273 votes; President 13234; on 6 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 4 | Chad Copeland (REP) 1113; Write-In (NON) 22 | 1135 votes; President 13234; on 14 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 5 | Cynthia S. Pearson (DEM) 965; Write-In (NON) 32 | 997 votes; President 13234; on 6 of 36 precincts
+Pike County | MEMBER, PIKE COUNTY COMMISSION, DISTRICT NO. 6 | Russell David Johnson (REP) 1194; Write-In (NON) 29 | 1223 votes; President 13234; on 9 of 36 precincts
+Randolph County | RANDOLPH COUNTY JUDGE OF PROBATE | George Diamond (REP) 9248; Write-In (NON) 60 | 9308 votes; President 11091; on 22 of 22 precincts
+Randolph County | MEMBER, RANDOLPH COUNTY COMMISSION, DISTRICT NO. 1 | C.E. "Chris" Lunsford (REP) 2048; Write-In (NON) 22 | 2070 votes; President 11091; on 7 of 22 precincts
+Randolph County | MEMBER, RANDOLPH COUNTY COMMISSION, DISTRICT NO. 2 | Larry Roberts (REP) 2082; Write-In (NON) 28 | 2110 votes; President 11091; on 7 of 22 precincts
+Randolph County | MEMBER, RANDOLPH COUNTY COMMISSION, DISTRICT NO. 3 | Pam Johnson (REP) 2192; Write-In (NON) 17 | 2209 votes; President 11091; on 12 of 22 precincts
+Randolph County | MEMBER, RANDOLPH COUNTY COMMISSION, DISTRICT NO. 4 | Derek Farr (REP) 1605; Kerry M Drake (DEM) 457; Write-In (NON) 3 | 2065 votes; President 11091; on 8 of 22 precincts
+Randolph County | MEMBER, RANDOLPH COUNTY COMMISSION, DISTRICT NO. 5 | Lorenzo Dale Foster (DEM) 1073; Write-In (NON) 51 | 1124 votes; President 11091; on 4 of 22 precincts
+Russell County | RUSSELL COUNTY JUDGE OF PROBATE | Belinda Strickland (DEM) 10940; Kristi Mott (REP) 9510; Write-In (NON) 28 | 20478 votes; President 20718; on 20 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 1 | Gentry Lee (REP) 2074; Write-In (NON) 67 | 2141 votes; President 20718; on 3 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 2 | Scott Chambers (REP) 1889; Write-In (NON) 65 | 1954 votes; President 20718; on 3 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 3 | Rod Costello (REP) 1627; Write-In (NON) 70 | 1697 votes; President 20718; on 3 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 4 | Ronnie Reed (DEM) 1840; Write-In (NON) 36 | 1876 votes; President 20718; on 5 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 5 | Cedric Darrell Darty (DEM) 2228; Bob Franklin (REP) 1033; Write-In (NON) 8 | 3269 votes; President 20718; on 4 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 6 | Chance Corbett (REP) 2417; Write-In (NON) 59 | 2476 votes; President 20718; on 5 of 20 precincts
+Russell County | MEMBER, RUSSELL COUNTY COMMISSION, DISTRICT NO. 7 | Larry D. Screws (DEM) 1993; Brent Comer (REP) 1664; Write-In (NON) 8 | 3665 votes; President 20718; on 8 of 20 precincts
+Shelby County | SHELBY COUNTY JUDGE OF PROBATE | Allison Boyd (REP) 86625; Write-In (NON) 1798 | 88423 votes; President 114698; on 40 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 1 | Kevin William Morris (REP) 10423; Write-In (NON) 112 | 10535 votes; President 114698; on 15 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 2 | Tommy Edwards (REP) 7108; Write-In (NON) 312 | 7420 votes; President 114698; on 6 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 3 | Jon Parker (REP) 6370; Bobby "Cp" Pierson (DEM) 3650; Write-In (NON) 19 | 10039 votes; President 114698; on 8 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 4 | Ward Williams (REP) 6593; Phil Kirk (DEM) 3539; Write-In (NON) 13 | 10145 votes; President 114698; on 6 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 5 | David Elwyn Bearden (REP) 9687; Leslie Tyus (DEM) 4198; Write-In (NON) 9 | 13894 votes; President 114698; on 7 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 6 | Josh Sisk (REP) 9354; Anondo Banerjee (DEM) 4162; Write-In (NON) 16 | 13532 votes; President 114698; on 9 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 7 | Lindsey Allison (REP) 10134; Marsha S. Sturdevant (DEM) 3265; Write-In (NON) 16 | 13415 votes; President 114698; on 10 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 8 | Rick Shepherd (REP) 10817; Jenice Prather - Kinsey (DEM) 3076; Write-In (NON) 15 | 13908 votes; President 114698; on 11 of 40 precincts
+Shelby County | MEMBER, SHELBY COUNTY COMMISSION, DISTRICT NO. 9 | Robert C. (Robbie) Hayes (REP) 11631; Write-In (NON) 251 | 11882 votes; President 114698; on 10 of 40 precincts
+St. Clair County | ST. CLAIR COUNTY JUDGE OF PROBATE | Andrew Weathington (REP) 36395; Write-In (NON) 407 | 36802 votes; President 43526; on 32 of 32 precincts
+St. Clair County | MEMBER, ST. CLAIR COUNTY COMMISSION, DISTRICT NO. 2 | Ricky Parker (REP) 36234; Write-In (NON) 372 | 36606 votes; President 43526; on 32 of 32 precincts
+St. Clair County | MEMBER, ST. CLAIR COUNTY COMMISSION, DISTRICT NO. 3 | Joey Stevens (REP) 36313; Write-In (NON) 366 | 36679 votes; President 43526; on 32 of 32 precincts
+St. Clair County | MEMBER, ST. CLAIR COUNTY COMMISSION, DISTRICT NO. 4 | Bob Mize (REP) 36208; Write-In (NON) 377 | 36585 votes; President 43526; on 32 of 32 precincts
+Sumter County | SUMTER COUNTY JUDGE OF PROBATE | Willie Pearl Watkins Rice (DEM) 4363; Write-In (NON) 39 | 4402 votes; President 5307; on 15 of 15 precincts
+Talladega County | TALLADEGA COUNTY JUDGE OF PROBATE | Chad Joiner (REP) 23415; Write-In (NON) 385 | 23800 votes; President 33250; on 28 of 28 precincts
+Talladega County | MEMBER, TALLADEGA COUNTY COMMISSION, DISTRICT NO. 1 | Darrell V. Ingram (REP) 5990; Write-In (NON) 110 | 6100 votes; President 33250; on 7 of 28 precincts
+Talladega County | MEMBER, TALLADEGA COUNTY COMMISSION, DISTRICT NO. 3 | Kelvin R. Cunningham (DEM) 3546; Write-In (NON) 99 | 3645 votes; President 33250; on 12 of 28 precincts
+Talladega County | MEMBER, TALLADEGA COUNTY COMMISSION, DISTRICT NO. 5 | Phillip Morris (REP) 4455; Write-In (NON) 108 | 4563 votes; President 33250; on 6 of 28 precincts
+Tallapoosa County | TALLAPOOSA COUNTY JUDGE OF PROBATE | Talmadge "Tal" East (REP) 15349; Write-In (NON) 172 | 15521 votes; President 20023; on 28 of 28 precincts
+Tuscaloosa County | TUSCALOOSA COUNTY JUDGE OF PROBATE | Ward D. "Rob" Robertson, III (REP) 55789; Write-In (NON) 1452 | 57241 votes; President 85256; on 56 of 56 precincts
+Tuscaloosa County | MEMBER, TUSCALOOSA COUNTY COMMISSION, DISTRICT NO. 1 | Stanley Joseph Acker (REP) 23436; Write-In (NON) 298 | 23734 votes; President 85256; on 20 of 56 precincts
+Tuscaloosa County | MEMBER, TUSCALOOSA COUNTY COMMISSION, DISTRICT NO. 2 | Jerry Michael Tingle (REP) 13315; Write-In (NON) 300 | 13615 votes; President 85256; on 18 of 56 precincts
+Tuscaloosa County | MEMBER, TUSCALOOSA COUNTY COMMISSION, DISTRICT NO. 3 | Mark C. Nelson (REP) 12158; Write-In (NON) 536 | 12694 votes; President 85256; on 14 of 56 precincts
+Tuscaloosa County | MEMBER, TUSCALOOSA COUNTY COMMISSION, DISTRICT NO. 4 | Reginald Murray (DEM) 11686; Write-In (NON) 409 | 12095 votes; President 85256; on 19 of 56 precincts
+Walker County | CHAIRMAN, WALKER COUNTY COMMISSION | Steve Miller (REP) 25558; Write-In (NON) 294 | 25852 votes; President 29786; on 47 of 47 precincts
+Walker County | MEMBER, WALKER COUNTY COMMISSION, DISTRICT NO. 1 | John Dunagan (REP) 7882; Write-In (NON) 48 | 7930 votes; President 29786; on 11 of 47 precincts
+Walker County | MEMBER, WALKER COUNTY COMMISSION, DISTRICT NO. 2 | Jeff Burrough (REP) 5483; Write-In (NON) 96 | 5579 votes; President 29786; on 17 of 47 precincts
+Walker County | MEMBER, WALKER COUNTY COMMISSION, DISTRICT NO. 3 | James "Jim" Borden (REP) 5639; Write-In (NON) 141 | 5780 votes; President 29786; on 12 of 47 precincts
+Walker County | MEMBER, WALKER COUNTY COMMISSION, DISTRICT NO. 4 | Steven Aderholt (REP) 6464; Write-In (NON) 106 | 6570 votes; President 29786; on 13 of 47 precincts
+Walker County | WALKER COUNTY JUDGE OF PROBATE | A. Lee Tucker (REP) 25886; Write-In (NON) 203 | 26089 votes; President 29786; on 47 of 47 precincts
+Washington County | WASHINGTON COUNTY JUDGE OF PROBATE | Nick Williams (REP) 6765; Write-In (NON) 28 | 6793 votes; President 8441; on 21 of 21 precincts
+Washington County | MEMBER, WASHINGTON COUNTY COMMISSION DISTRICT NO. 1 | Tony "Rocky" Odom (REP) 881; Brad Johnston (DEM) 668; Write-In (NON) 2 | 1551 votes; President 8441; on 8 of 21 precincts
+Washington County | MEMBER, WASHINGTON COUNTY COMMISSION DISTRICT NO. 3 | Daniel (Danny) Smith (REP) 1533; Write-In (NON) 7 | 1540 votes; President 8441; on 7 of 21 precincts
+Washington County | MEMBER, WASHINGTON COUNTY COMMISSION DISTRICT NO. 5 | Joseph Abston (DEM) 958; Charles Yelder (IND) 375; Write-In (NON) 8 | 1341 votes; President 8441; on 8 of 21 precincts
+Wilcox County | WILCOX COUNTY JUDGE OF PROBATE | Britney Jones-Alexander (DEM) 3654; Write-In (NON) 76 | 3730 votes; President 5263; on 22 of 22 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 1 | William Wood (Bill) Albritton (DEM) 530; Write-In (NON) 16 | 546 votes; President 5263; on 6 of 22 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 2 | Robert L. (Chub) Stallworth, Jr. (DEM) 678; Write-In (NON) 10 | 688 votes; President 5263; on 7 of 22 precincts
+Wilcox County | MEMBER, WILCOX COUNTY COMMISSION, DISTRICT NO. 5 | Quarre Calhoun (DEM) 530; Authur J. Broadnax (IND) 378; Write-In (NON) 4 | 912 votes; President 5263; on 7 of 22 precincts
+Winston County | WINSTON COUNTY JUDGE OF PROBATE | Sheila G. Moore (REP) 10236; Write-In (NON) 34 | 10270 votes; President 11149; on 20 of 20 precincts
+Winston County | CHAIRMAN, WINSTON COUNTY COMMISSION | David Cummings (REP) 10068; Write-In (NON) 88 | 10156 votes; President 11149; on 20 of 20 precincts

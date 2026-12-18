@@ -1,0 +1,111 @@
+{
+ "_about": "The mayor and city council of each of Nevada's six cities of 25,000 people or more (Census 2020), Carson City's mayor and Board of Supervisors among them, written down by hand from each city's own pages and proved against them on every build by nv/scripts/build_nv_city_councils.py. Each seat names the page it was read from; by is 'ward' where a ward's own voters elect the seat and 'city' where the whole city does. A member's own e-mail address and number ship where the city's page prints them beside that member alone.",
+ "cities": {
+  "3240000": {
+   "name": "Las Vegas",
+   "body": "City Council",
+   "how": "Each of the city's six wards votes separately for its own council member, and the whole city elects the mayor (the city's charter, sections 5.010 and 5.020).",
+   "note": "As listed on the City of Las Vegas' own website, from its Mayor & City Council page.",
+   "sources": {
+    "council": "https://www.lasvegasnevada.gov/Government/Mayor-City-Council"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Shelley Berkley", "from": "council"},
+    {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Brian Knudsen", "from": "council"},
+    {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Kara Kelley", "from": "council"},
+    {"seat": "Ward 3", "by": "ward", "ward": "3", "name": "Olivia Diaz", "from": "council"},
+    {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Francis Allen-Palenske", "from": "council"},
+    {"seat": "Ward 5", "by": "ward", "ward": "5", "name": "Shondra Summers-Armstrong", "from": "council"},
+    {"seat": "Ward 6", "by": "ward", "ward": "6", "name": "Nancy E. Brune", "from": "council"}
+   ]
+  },
+  "3231900": {
+   "name": "Henderson",
+   "body": "City Council",
+   "how": "The voters of each of the city's four wards elect one council member, and the whole city elects the mayor (the city's charter, sections 5.010 and 5.020, and its Mayor and Council page).",
+   "page": "https://www.cityofhenderson.com/government/departments/mayor-and-council",
+   "sources": {
+    "council": "https://www.cityofhenderson.com/government/departments/mayor-and-council"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Michelle Romero", "from": "council"},
+    {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Jim Seebock", "from": "council"},
+    {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Monica Larson", "from": "council"},
+    {"seat": "Ward 3", "by": "ward", "ward": "3", "name": "Carrie Cox", "from": "council"},
+    {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Dan H. Stewart", "from": "council"}
+   ]
+  },
+  "3260600": {
+   "name": "Reno",
+   "body": "City Council",
+   "how": "The voters of each of the city's six wards elect one council member, and the whole city elects the mayor (the city's charter, section 5.010). Each November the council chooses one of its members as vice mayor (section 3.010).",
+   "note": "As listed on the City of Reno's own website, from the directory its City Council page fills itself in from.",
+   "page": "https://www.reno.gov/government/city-council/index.php",
+   "sources": {
+    "council": "https://www.reno.gov/_includes_/published/catalogue.json"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Kate Marshall", "phone": "775-334-2001", "from": "council"},
+    {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Kathleen Taylor", "from": "council"},
+    {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Matt Johnson", "from": "council"},
+    {"seat": "Vice Mayor", "by": "ward", "ward": "3", "name": "Miguel Martinez", "phone": "775-334-2012", "from": "council"},
+    {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Eddie Gomez", "from": "council"},
+    {"seat": "Ward 5", "by": "ward", "ward": "5", "name": "Devon Reese", "phone": "775-334-2014", "from": "council"},
+    {"seat": "Ward 6", "by": "ward", "ward": "6", "name": "Brandi Anderson", "phone": "775-334-2011", "from": "council"}
+   ]
+  },
+  "3251800": {
+   "name": "North Las Vegas",
+   "body": "City Council",
+   "how": "The voters of each of the city's four wards elect one council member, and the whole city elects the mayor (the city's charter, section 5.010, and its City Council page).",
+   "page": "https://www.cityofnorthlasvegas.com/our-city/city-council",
+   "sources": {
+    "council": "https://www.cityofnorthlasvegas.com/our-city/city-council"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Pamela Goynes-Brown", "from": "council"},
+    {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Isaac Barron", "from": "council"},
+    {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Ruth Garcia-Anderson", "from": "council"},
+    {"seat": "Ward 3", "by": "ward", "ward": "3", "name": "Scott Black", "from": "council"},
+    {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Richard Cherchio", "from": "council"}
+   ]
+  },
+  "3268400": {
+   "name": "Sparks",
+   "body": "City Council",
+   "how": "The voters of each of the city's five wards elect one council member, and the whole city elects the mayor (the city's charter, section 5.010).",
+   "note": "As listed on the City of Sparks' own website, from its City Council and Mayor page.",
+   "officeLines": ["775-353-2311"],
+   "sources": {
+    "council": "https://www.sparksnv.gov/government/city_council_mayor/index.php"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Wendi Rawson", "email": "wrawson@sparksnv.gov", "from": "council"},
+    {"seat": "Ward 1", "by": "ward", "ward": "1", "name": "Donald Abbott", "email": "dabbott@sparksnv.gov", "from": "council"},
+    {"seat": "Ward 2", "by": "ward", "ward": "2", "name": "Jamie O'Connell", "email": "joconnell@sparksnv.gov", "from": "council"},
+    {"seat": "Ward 3", "by": "ward", "ward": "3", "name": "Paul Anderson", "email": "panderson@sparksnv.gov", "from": "council"},
+    {"seat": "Ward 4", "by": "ward", "ward": "4", "name": "Adam Mayberry", "email": "amayberry@sparksnv.gov", "from": "council"},
+    {"seat": "Ward 5", "by": "ward", "ward": "5", "name": "Joe Rodriguez", "email": "jrodriguez@sparksnv.gov", "from": "council"}
+   ]
+  },
+  "3209700": {
+   "name": "Carson City",
+   "census": "Carson City",
+   "body": "Board of Supervisors",
+   "member": "Supervisor",
+   "how": "The mayor and the four supervisors are all elected by the whole of Carson City, and each supervisor must live in the ward the seat is for (the city's charter, section 2.010).",
+   "note": "As listed on Carson City's own website, from the Clerk-Recorder's table of the city's elected officials.",
+   "page": "https://www.carsoncity.gov/government/board-of-supervisors",
+   "sources": {
+    "officials": "https://www.carsoncity.gov/government/departments-a-f/clerk-recorder/elections-department/carson-city-elected-officials"
+   },
+   "seats": [
+    {"seat": "Mayor", "by": "city", "name": "Lori Bagwell", "from": "officials"},
+    {"seat": "Ward 1", "by": "city", "ward": "1", "name": "Stacey Giomi", "from": "officials"},
+    {"seat": "Ward 2", "by": "city", "ward": "2", "name": "Maurice \"Mo\" White", "from": "officials"},
+    {"seat": "Ward 3", "by": "city", "ward": "3", "name": "Curtis Horton", "from": "officials"},
+    {"seat": "Ward 4", "by": "city", "ward": "4", "name": "Lisa Schuette", "from": "officials"}
+   ]
+  }
+ }
+}

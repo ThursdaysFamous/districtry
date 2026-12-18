@@ -17,6 +17,10 @@
       "date": "2026-11-02",
       "exact": false
     },
+    "map-pages-30/ga/100": {
+      "date": "2026-12-04",
+      "exact": false
+    },
     "map-pages-30/ia/100": {
       "date": "2026-10-26",
       "exact": false
@@ -49,6 +53,10 @@
       "date": "2026-10-29",
       "exact": false
     },
+    "map-pages-30/ma/100": {
+      "date": "2026-12-08",
+      "exact": false
+    },
     "map-pages-30/mi/100": {
       "date": "2026-10-26",
       "exact": false
@@ -67,6 +75,14 @@
     },
     "map-pages-30/ms/100": {
       "date": "2026-11-02",
+      "exact": false
+    },
+    "map-pages-30/ms/1000": {
+      "date": "2026-12-15",
+      "exact": false
+    },
+    "map-pages-30/ms/500": {
+      "date": "2026-11-18",
       "exact": false
     },
     "map-pages-30/nc/100": {
@@ -111,6 +127,10 @@
     },
     "map-pages-30/tn/100": {
       "date": "2026-10-26",
+      "exact": false
+    },
+    "map-pages-30/tx/100": {
+      "date": "2026-12-03",
       "exact": false
     },
     "map-pages-30/va/100": {

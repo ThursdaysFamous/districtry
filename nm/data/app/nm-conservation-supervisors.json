@@ -1,0 +1,1129 @@
+{
+ "districts": {
+  "border": {
+   "complete": false,
+   "name": "Border Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "David W Craig"
+    },
+    {
+     "elected": "2025",
+     "name": "Rosemary E Thomas"
+    }
+   ]
+  },
+  "caballo": {
+   "complete": true,
+   "name": "Caballo Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Keith S Franzoy"
+    },
+    {
+     "elected": "2025",
+     "name": "Casey E McGuire"
+    },
+    {
+     "elected": "2023",
+     "name": "William D Wear"
+    },
+    {
+     "elected": "2023",
+     "name": "Frank J Garay"
+    },
+    {
+     "elected": "2023",
+     "name": "Samantha Marie Gillis"
+    }
+   ]
+  },
+  "canadian-river": {
+   "complete": true,
+   "name": "Canadian River Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Tonya R Hodges"
+    },
+    {
+     "elected": "2025",
+     "name": "Jimmy W Neece"
+    },
+    {
+     "elected": "2023",
+     "name": "Tommy Wallace"
+    },
+    {
+     "elected": "2023",
+     "name": "Heidi K Humphries"
+    },
+    {
+     "elected": "2023",
+     "name": "Larry Finis Perkins"
+    }
+   ]
+  },
+  "carlsbad": {
+   "complete": true,
+   "name": "Carlsbad Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Charles F Goodwin"
+    },
+    {
+     "elected": "2025",
+     "name": "Kristin M Pope"
+    },
+    {
+     "elected": "2023",
+     "name": "Guadalupe L Carrasco"
+    },
+    {
+     "elected": "2023",
+     "name": "James A Carr"
+    },
+    {
+     "elected": "2023",
+     "name": "Nathan H Jurva"
+    }
+   ]
+  },
+  "carrizozo": {
+   "complete": false,
+   "name": "Carrizozo Soil and Water Conservation District",
+   "seats2023": 2,
+   "seats2025": 3,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "William G Gallacher"
+    },
+    {
+     "elected": "2025",
+     "name": "Melvin Wayne Johnson"
+    },
+    {
+     "elected": "2025",
+     "name": "James L Grider"
+    }
+   ]
+  },
+  "central-curry": {
+   "complete": true,
+   "name": "Central Curry Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jason T Moberly"
+    },
+    {
+     "elected": "2025",
+     "name": "Zachary S Cordel"
+    },
+    {
+     "elected": "2023",
+     "name": "Erik R Nelson"
+    },
+    {
+     "elected": "2023",
+     "name": "Spencer D Pipkin"
+    },
+    {
+     "elected": "2023",
+     "name": "Cory Lynn Allen"
+    }
+   ]
+  },
+  "central-tri-county": {
+   "complete": true,
+   "name": "Central Tri-County Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Danielle Pressly Johnston"
+    },
+    {
+     "elected": "2025",
+     "name": "Bill Bruce King"
+    },
+    {
+     "elected": "2023",
+     "name": "David W King"
+    },
+    {
+     "elected": "2023",
+     "name": "Wendy Ann Lossing"
+    },
+    {
+     "elected": "2023",
+     "name": "Robert Allen Coburn"
+    }
+   ]
+  },
+  "central-valley": {
+   "complete": false,
+   "name": "Central Valley Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Kern Randall Horner"
+    },
+    {
+     "elected": "2025",
+     "name": "Dean Lee"
+    }
+   ]
+  },
+  "chaves": {
+   "complete": false,
+   "name": "Chaves Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 3,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Michael C Lackey"
+    },
+    {
+     "elected": "2025",
+     "name": "Joe D Barraza"
+    },
+    {
+     "elected": "2025",
+     "name": "Carolyn Hollifield"
+    }
+   ]
+  },
+  "ciudad": {
+   "complete": true,
+   "name": "Ciudad Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "James Steven Glass"
+    },
+    {
+     "elected": "2025",
+     "name": "Ramona Lynn Goolsby"
+    },
+    {
+     "elected": "2023",
+     "name": "Daniel A Conklin"
+    },
+    {
+     "elected": "2023",
+     "name": "Maria Christina Young"
+    },
+    {
+     "elected": "2023",
+     "name": "Thomas Ivey Allen"
+    }
+   ]
+  },
+  "claunch-pinto": {
+   "complete": true,
+   "name": "Claunch-Pinto Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "David V Cain"
+    },
+    {
+     "elected": "2025",
+     "name": "Thomas F Carroll"
+    },
+    {
+     "elected": "2023",
+     "name": "Aubrey Dunn"
+    },
+    {
+     "elected": "2023",
+     "name": "Felipe Lovato"
+    },
+    {
+     "elected": "2023",
+     "name": "Gerald L Chavez"
+    }
+   ]
+  },
+  "colfax": {
+   "complete": false,
+   "name": "Colfax Soil and Water Conservation District",
+   "seats2023": 0,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Rita Marie Beard"
+    },
+    {
+     "elected": "2025",
+     "name": "Gerald Keith Seward"
+    }
+   ]
+  },
+  "coronado": {
+   "complete": false,
+   "name": "Coronado Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Lynn Daniel Montgomery"
+    },
+    {
+     "elected": "2025",
+     "name": "Katherine Marie Aeby"
+    }
+   ]
+  },
+  "cuba": {
+   "complete": false,
+   "name": "Cuba Soil and Water Conservation District",
+   "seats2023": 5,
+   "seats2025": 1,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Timothy L Johnson"
+    }
+   ]
+  },
+  "de-baca": {
+   "complete": true,
+   "name": "De Baca Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Aspen Achen"
+    },
+    {
+     "elected": "2025",
+     "name": "Martha Joan Key"
+    },
+    {
+     "elected": "2023",
+     "name": "Michael B West"
+    },
+    {
+     "elected": "2023",
+     "name": "Joe Steele"
+    },
+    {
+     "elected": "2023",
+     "name": "Ethan Michael Butler"
+    }
+   ]
+  },
+  "deming": {
+   "complete": true,
+   "name": "Deming Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Joel M Nanez"
+    },
+    {
+     "elected": "2025",
+     "name": "Leedrue V Hyatt"
+    },
+    {
+     "elected": "2023",
+     "name": "Seth R Hyatt"
+    },
+    {
+     "elected": "2023",
+     "name": "Dianna G Peterson"
+    },
+    {
+     "elected": "2023",
+     "name": "Richard Dean Holdridge"
+    }
+   ]
+  },
+  "dona-ana": {
+   "complete": false,
+   "name": "Dona Ana Soil and Water Conservation District",
+   "seats2023": 1,
+   "seats2025": 3,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jeremy Thomas Griego"
+    },
+    {
+     "elected": "2025",
+     "name": "John W Pearson"
+    },
+    {
+     "elected": "2025",
+     "name": "Gill M Sorg"
+    }
+   ]
+  },
+  "east-rio-arriba": {
+   "complete": true,
+   "name": "East Rio Arriba Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Ross Garcia Jr"
+    },
+    {
+     "elected": "2025",
+     "name": "Jose Lucas Cordova"
+    },
+    {
+     "elected": "2023",
+     "name": "Joseph M Salazar"
+    },
+    {
+     "elected": "2023",
+     "name": "Teddy Salazar"
+    },
+    {
+     "elected": "2023",
+     "name": "Ronald K Martinez"
+    }
+   ]
+  },
+  "east-torrance": {
+   "complete": false,
+   "name": "East Torrance Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jim M Berlier"
+    },
+    {
+     "elected": "2025",
+     "name": "Joe R Everett"
+    }
+   ]
+  },
+  "grant": {
+   "complete": true,
+   "name": "Grant Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Thomas L Shelley"
+    },
+    {
+     "elected": "2025",
+     "name": "Armando D Aguilera"
+    },
+    {
+     "elected": "2023",
+     "name": "Duston L Hunt Jr"
+    },
+    {
+     "elected": "2023",
+     "name": "John Lloyd Merino"
+    },
+    {
+     "elected": "2023",
+     "name": "Tyson R Bays"
+    }
+   ]
+  },
+  "guadalupe": {
+   "complete": true,
+   "name": "Guadalupe Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jose R Lucero"
+    },
+    {
+     "elected": "2025",
+     "name": "Marcus W Johnson"
+    },
+    {
+     "elected": "2023",
+     "name": "Vincent R Cordova"
+    },
+    {
+     "elected": "2023",
+     "name": "Catherine J Muniz"
+    },
+    {
+     "elected": "2023",
+     "name": "Andrew Lawrence Flores"
+    }
+   ]
+  },
+  "hagerman-dexter": {
+   "complete": true,
+   "name": "Hagerman-Dexter Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Dustin Devenport"
+    },
+    {
+     "elected": "2025",
+     "name": "David C Sterrett"
+    },
+    {
+     "elected": "2023",
+     "name": "Robert Edwin Jolley"
+    },
+    {
+     "elected": "2023",
+     "name": "Aaron Hal Bogle"
+    },
+    {
+     "elected": "2023",
+     "name": "Trevor E Gray"
+    }
+   ]
+  },
+  "hidalgo": {
+   "complete": true,
+   "name": "Hidalgo Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Kanzas Kelly Massey"
+    },
+    {
+     "elected": "2025",
+     "name": "Jose Retana"
+    },
+    {
+     "elected": "2023",
+     "name": "John Wesley Samuel"
+    },
+    {
+     "elected": "2023",
+     "name": "Brandon L Jones"
+    },
+    {
+     "elected": "2023",
+     "name": "Hollis L Vaughn"
+    }
+   ]
+  },
+  "lava": {
+   "complete": false,
+   "name": "Lava Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Bernadette L Hiles"
+    },
+    {
+     "elected": "2025",
+     "name": "Joseph C Desoto"
+    },
+    {
+     "elected": "2023",
+     "name": "Roman Dennis Sandoval"
+    },
+    {
+     "elected": "2023",
+     "name": "Gilbert M Louis Jr"
+    }
+   ]
+  },
+  "lea": {
+   "complete": false,
+   "name": "Lea Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 1,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Cody Carl Hudson"
+    },
+    {
+     "elected": "2023",
+     "name": "Sharla Kennedy"
+    },
+    {
+     "elected": "2023",
+     "name": "Travis Lynn Howe"
+    },
+    {
+     "elected": "2023",
+     "name": "Ava Benge"
+    }
+   ]
+  },
+  "mckinley": {
+   "complete": false,
+   "name": "McKinley Soil and Water Conservation District",
+   "seats2023": 1,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Richard Scott Lopez"
+    },
+    {
+     "elected": "2025",
+     "name": "Larry Winn"
+    }
+   ]
+  },
+  "mesa": {
+   "complete": false,
+   "name": "Mesa Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 1,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jerry E Hicks"
+    },
+    {
+     "elected": "2023",
+     "name": "Courtney L Mitchell"
+    },
+    {
+     "elected": "2023",
+     "name": "Phillip J Trujillo"
+    },
+    {
+     "elected": "2023",
+     "name": "Lawrence A Herron Jr"
+    }
+   ]
+  },
+  "mora-wagon-mound": {
+   "complete": false,
+   "name": "Mora-Wagon Mound Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 1,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Monica R Ashe"
+    },
+    {
+     "elected": "2023",
+     "name": "Danny G Chavez"
+    },
+    {
+     "elected": "2023",
+     "name": "Vangie A Rivera"
+    }
+   ]
+  },
+  "northeastern": {
+   "complete": false,
+   "name": "Northeastern Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 1,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Kenneth J Taylor"
+    },
+    {
+     "elected": "2023",
+     "name": "Henry A Brown"
+    },
+    {
+     "elected": "2023",
+     "name": "Justin K Bennett"
+    },
+    {
+     "elected": "2023",
+     "name": "Brett D Bannon"
+    }
+   ]
+  },
+  "otero": {
+   "complete": true,
+   "name": "Otero Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Colt Walker Howland"
+    },
+    {
+     "elected": "2025",
+     "name": "Edward G Vigil"
+    },
+    {
+     "elected": "2023",
+     "name": "Robert Stanley Nichols"
+    },
+    {
+     "elected": "2023",
+     "name": "Jeffrey G Rabon"
+    },
+    {
+     "elected": "2023",
+     "name": "Clifton D Varbel"
+    }
+   ]
+  },
+  "penasco": {
+   "complete": false,
+   "name": "Penasco Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Heath A Metcalf"
+    },
+    {
+     "elected": "2025",
+     "name": "Catarino Varelas"
+    }
+   ]
+  },
+  "quemado": {
+   "complete": true,
+   "name": "Quemado Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Dustin Patrick Armstrong"
+    },
+    {
+     "elected": "2025",
+     "name": "Nancy Lee Stieg"
+    },
+    {
+     "elected": "2023",
+     "name": "Rylan Dennis Carver"
+    },
+    {
+     "elected": "2023",
+     "name": "Buster Floyd Green"
+    },
+    {
+     "elected": "2023",
+     "name": "John D Pierson"
+    }
+   ]
+  },
+  "roosevelt": {
+   "complete": true,
+   "name": "Roosevelt Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Michael L Cone"
+    },
+    {
+     "elected": "2025",
+     "name": "Quentin G Carnes"
+    },
+    {
+     "elected": "2023",
+     "name": "Mitzi V Miller"
+    },
+    {
+     "elected": "2023",
+     "name": "Ricky G Ledbetter"
+    },
+    {
+     "elected": "2023",
+     "name": "Kendell R Buzard"
+    }
+   ]
+  },
+  "salado": {
+   "complete": false,
+   "name": "Salado Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 3,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Anita A Hand",
+     "writeIn": true
+    },
+    {
+     "elected": "2025",
+     "name": "Leburt Saulsberry Jr",
+     "writeIn": true
+    },
+    {
+     "elected": "2025",
+     "name": "Christopher David Lilly",
+     "writeIn": true
+    }
+   ]
+  },
+  "san-francisco": {
+   "complete": false,
+   "name": "San Francisco Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Howard M Hutchinson"
+    },
+    {
+     "elected": "2025",
+     "name": "William Dean Powell"
+    },
+    {
+     "elected": "2023",
+     "name": "Jan Porter-Carrejo"
+    },
+    {
+     "elected": "2023",
+     "name": "Frank J Christensen"
+    }
+   ]
+  },
+  "san-juan": {
+   "complete": true,
+   "name": "San Juan Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Steven P Neville"
+    },
+    {
+     "elected": "2025",
+     "name": "Cash A Carruth"
+    },
+    {
+     "elected": "2023",
+     "name": "Paul C Bandy"
+    },
+    {
+     "elected": "2023",
+     "name": "Christopher L Culpepper"
+    },
+    {
+     "elected": "2023",
+     "name": "Leo Pacheco"
+    }
+   ]
+  },
+  "santa-fe-pojoaque": {
+   "complete": true,
+   "name": "Santa Fe-Pojoaque Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "John C Kadlecek"
+    },
+    {
+     "elected": "2025",
+     "name": "William J Adams",
+     "writeIn": true
+    },
+    {
+     "elected": "2023",
+     "name": "Mark Nelson"
+    },
+    {
+     "elected": "2023",
+     "name": "Alfredo J Roybal"
+    },
+    {
+     "elected": "2023",
+     "name": "Champe B Green"
+    }
+   ]
+  },
+  "sierra": {
+   "complete": true,
+   "name": "Sierra Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Sharon R Luna"
+    },
+    {
+     "elected": "2025",
+     "name": "Lane C Forrister"
+    },
+    {
+     "elected": "2023",
+     "name": "Russell Woolf"
+    },
+    {
+     "elected": "2023",
+     "name": "Beau Trevor Marshall"
+    },
+    {
+     "elected": "2023",
+     "name": "Randall Q Lack"
+    }
+   ]
+  },
+  "socorro": {
+   "complete": true,
+   "name": "Socorro Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Joe Chris Lopez"
+    },
+    {
+     "elected": "2025",
+     "name": "Chanda A Vigil"
+    },
+    {
+     "elected": "2023",
+     "name": "Sefie Michael Anaya"
+    },
+    {
+     "elected": "2023",
+     "name": "Vernon G Leseberg Sr"
+    },
+    {
+     "elected": "2023",
+     "name": "Edward L Harris"
+    }
+   ]
+  },
+  "southwest-quay": {
+   "complete": true,
+   "name": "Southwest Quay Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Lisa Lynn Runyan"
+    },
+    {
+     "elected": "2025",
+     "name": "Robert Raz Lee"
+    },
+    {
+     "elected": "2023",
+     "name": "Guy Kole Tatum"
+    },
+    {
+     "elected": "2023",
+     "name": "Jovani Armendariz"
+    },
+    {
+     "elected": "2023",
+     "name": "Clyde Moon"
+    }
+   ]
+  },
+  "taos": {
+   "complete": false,
+   "name": "Taos Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Andy C Martinez"
+    },
+    {
+     "elected": "2025",
+     "name": "George A Long"
+    }
+   ]
+  },
+  "tierra-y-montes": {
+   "complete": true,
+   "name": "Tierra y Montes Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Martin A Gallegos"
+    },
+    {
+     "elected": "2025",
+     "name": "Napoleon 'Nappy' F Quintana"
+    },
+    {
+     "elected": "2023",
+     "name": "Maria Rita Gallegos"
+    },
+    {
+     "elected": "2023",
+     "name": "Richard H Valencia"
+    },
+    {
+     "elected": "2023",
+     "name": "Drew Linden Hager"
+    }
+   ]
+  },
+  "upper-chama": {
+   "complete": true,
+   "name": "Upper Chama Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Max D Martinez"
+    },
+    {
+     "elected": "2025",
+     "name": "Jose A Candelaria"
+    },
+    {
+     "elected": "2023",
+     "name": "Norman D Vigil"
+    },
+    {
+     "elected": "2023",
+     "name": "Paul M Cordova"
+    },
+    {
+     "elected": "2023",
+     "name": "Tirzio 'TJ' Lopez"
+    }
+   ]
+  },
+  "upper-hondo": {
+   "complete": true,
+   "name": "Upper Hondo Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Jackie M Powell"
+    },
+    {
+     "elected": "2025",
+     "name": "Robert L Barber"
+    },
+    {
+     "elected": "2023",
+     "name": "Richard Quirino Montoya"
+    },
+    {
+     "elected": "2023",
+     "name": "Stacey C Mills"
+    },
+    {
+     "elected": "2023",
+     "name": "Jason D Price"
+    }
+   ]
+  },
+  "ute-creek": {
+   "complete": false,
+   "name": "Ute Creek Soil and Water Conservation District",
+   "seats2023": 0,
+   "seats2025": 0,
+   "supervisors": []
+  },
+  "valencia": {
+   "complete": false,
+   "name": "Valencia Soil and Water Conservation District",
+   "seats2023": 4,
+   "seats2025": 3,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Teresa K E Smith De Cherif"
+    },
+    {
+     "elected": "2025",
+     "name": "Gail D Goodman"
+    },
+    {
+     "elected": "2025",
+     "name": "Sharon Kathleen Hagaman"
+    }
+   ]
+  },
+  "western-mora": {
+   "complete": true,
+   "name": "Western Mora Soil and Water Conservation District",
+   "seats2023": 3,
+   "seats2025": 2,
+   "supervisors": [
+    {
+     "elected": "2025",
+     "name": "Johnny R Espinoza"
+    },
+    {
+     "elected": "2025",
+     "name": "Gene Louis Maes"
+    },
+    {
+     "elected": "2023",
+     "name": "Arthur S Romero"
+    },
+    {
+     "elected": "2023",
+     "name": "Joseph P Griego"
+    },
+    {
+     "elected": "2023",
+     "name": "Rey L Villa"
+    }
+   ]
+  }
+ },
+ "read": "2026-11-30",
+ "resultsUrl": {
+  "2023": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2858",
+  "2025": "https://electionresults.sos.nm.gov/resultsSW.aspx?type=SWC&map=CTY&eid=2897"
+ },
+ "source": "New Mexico Secretary of State, official results of the 2023 and 2025 regular local elections"
+}

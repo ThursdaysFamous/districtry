@@ -1,0 +1,13 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+URL: https://www.venicegov.com/government/mayor-city-council
+(This app's reader: robots.txt and the home page both answer HTTP 403, measured 2026-11-28. Home page https://www.venicegov.com/ opened once to find the link.)
+"The seven-member City Council hires and supervises the charter officers, which include City Manager, City Clerk and City Attorney."
+"UPDATE 11/17: The Venice City Council directed a process to fill the vacancy in Seat 4 by soliciting interested persons to submit their resume along with a cover letter to the Venice City Clerk by no later than noon on Monday, Nov. 30, 2026. The Council intends to select a Council Member from the submittals to fill the remainder of the term in Seat 4 at their Dec. 8, 2026, Council meeting."
+"The group Council email address citycouncil@venicefl.gov is best suited for sharing input, a position, or information with the entire City Council, ..."
+Jim Boldt, Mayor, Seat 7 / jboldt@venicefl.gov / 941-303-3485 / "Mayor Jim Boldt was elected to Seat 4 in 2021 and re-elected in 2024. He ran unopposed for the mayoral Seat 7 in 2026."
+Rachel Frank, Vice Mayor, Seat 6 / rfrank@venicefl.gov / 941-468-3191
+Rick Howard, Council Member, Seat 5 / rhoward@venicefl.gov / 941-724-7829
+Kevin Engelke, Council Member, Seat 3 / kengelke@venicefl.gov / 941-800-8889
+Lloyd Weed, Council Member, Seat 1 / lweed@venicefl.gov / 941-468-4188
+Chris Derbak, Council Member, Seat 2 / christopher.derbak@venicefl.gov / 941-724-7453 / "Council Member Chris Derbak was elected in November 2026."
+(The mayor's meeting requests go to the City Clerk's line, 941-882-7396, which is the office's.)

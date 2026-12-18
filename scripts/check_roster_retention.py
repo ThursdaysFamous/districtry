@@ -164,14 +164,16 @@ ACCEPTED_DROPS = {
         "Bremer withheld 2026-10-01 -- its own district numbering has not been "
         "measured against this layer's (3 district(s) at the base); its "
         "supervisors still appear on the County card",
-    "ia/data/app/ia-supervisor-members.json:069":
-        "Franklin withheld 2026-10-01 -- its own district numbering has not been "
-        "measured against this layer's (3 district(s) at the base); its "
-        "supervisors still appear on the County card",
-    "ia/data/app/ia-supervisor-members.json:113":
-        "Linn withheld 2026-10-01 -- its own district numbering has not been "
-        "measured against this layer's (3 district(s) at the base); its "
-        "supervisors still appear on the County card",
+    # Roscommon's board page (roscommoncounty.net/202/Board-of-Commissioners),
+    # read 2026-12-01 through the scraper's own robots gate, lists its five
+    # commissioners as plain text with NO mailto and no address anywhere in
+    # its HTML; on 2026-10-17 it carried four. The county stopped printing
+    # them; nothing failed to fetch.
+    "mi/data/app/mi-commissioner-members.json:143:email":
+        "2026-12-01 -- Roscommon's own board page now names its five "
+        "commissioners with no e-mail address (0 of 5, was 4 of 5 on "
+        "2026-10-17); names and the two officer roles still ship",
+
     # MOVED, NOT DROPPED, 2026-09-24. These four Michigan counties left
     # mi-commissioner-returns.json because they arrived in
     # mi-commissioner-members.json, which is a BETTER source for the same
@@ -282,7 +284,122 @@ ACCEPTED_DROPS = {
         "the directory was the only surface a reader could check a name "
         "against; the per-district pages name them, so each seat cites its own "
         "page instead. Jackson still carries this field and is still watched.",
+
+    # Mason County, Illinois. The two notes were the Clerk's own words about
+    # how two members reached mid-term seats ("will run for full term in
+    # 2026"); both ran and won, and the Clerk's sheet now lists them with
+    # terms to 2030 and no note at all.
+    "il/data/app/mason-county-board-members.json:seatNote":
+        "2026-11-25 -- Bender and Sarnes won full terms on 3 Nov; the Clerk's "
+        "sheet, read that day, carries a note on none of its 8 rows.",
+
+    # City council wards, Kansas and Nebraska, 2026-11-28. `wardsDrawn: false`
+    # is written only for a city that elects by ward and whose wards are NOT
+    # drawn (scripts/city_councils.py), so it leaves a city's record when the
+    # City Council District layer starts drawing that city's wards
+    # (<tag>/scripts/build_<tag>_city_wards.py). Kansas's seven drawn that day
+    # dropped it and Lenexa, Shawnee and Leawood keep it, so its entry records
+    # the three that remain; a further loss, or a city whose wards stop being
+    # drawn, fails here.
+    "ks/data/app/ks-city-councils.json:wardsDrawn": (
+        3, "2026-11-28 -- seven Kansas cities' wards are drawn on the City Council "
+           "District layer (ks/scripts/build_ks_city_wards.py); Lenexa, Shawnee "
+           "and Leawood still carry the flag"),
+    "ne/data/app/ne-city-councils.json:wardsDrawn":
+        "2026-11-28 -- all six Nebraska cities that elect by ward have their wards "
+        "drawn on the City Council District layer (ne/scripts/build_ne_city_wards.py)",
+    # County commission districts, Alabama, 2026-12-03: the same flag, written
+    # through scripts/city_councils.py by al/scripts/build_al_county_commissioners.py,
+    # left the six counties the County Commission District layer started drawing
+    # (al/scripts/build_al_commission_districts.py) and stays on the other 50
+    # whose commissioners are elected by district.
+    "al/data/app/al-county-commissioners.json:wardsDrawn": (
+        50, "2026-12-03 -- six Alabama counties' commission districts are drawn on the "
+            "County Commission District layer (al/scripts/build_al_commission_districts.py); "
+            "50 counties still carry the flag"),
+    # Mississippi, 2026-12-15: a judge's `note` said how they came to the bench
+    # since the Judiciary's list was printed (CHANGES in
+    # ms/scripts/build_ms_judges.py). The lists of 24 November 2026 print all five
+    # such judges, so the five notes left with the entries; the one that stays is
+    # the Governor's appointee named for a 2027 district (ELECTED_2027).
+    "ms/data/app/ms-judge-roster.json:note": (
+        1, "2026-12-15 -- the Judiciary's lists of 24 November 2026 print the five "
+           "judges the builder's CHANGES table had added, so their notes left with "
+           "the table's entries; one 2027 appointee's note stays"),
+    # Utah, 2026-12-03: the flag left both counties whose members are partly
+    # elected by district, Salt Lake and Grand, when the County Commission
+    # District layer started drawing them (ut/scripts/build_ut_commission_districts.py).
+    "ut/data/app/ut-county-commissioners.json:wardsDrawn":
+        "2026-12-03 -- Salt Lake County's and Grand County's districts, the only Utah "
+        "counties whose pages say a district's voters elect a member, are drawn on the "
+        "County Commission District layer (ut/scripts/build_ut_commission_districts.py)",
+    # Colorado county commissioners, 2026-12-03: `byUnknown` marks a seat whose
+    # county's page does not say who elects it. The Secretary of State's audit
+    # files of the 3 November 2026 general measured that El Paso's and
+    # Arapahoe's district seats and Weld's three are elected by their own
+    # districts' voters (co/scripts/build_co_county_commissioners.py, EL PASO,
+    # ARAPAHOE AND WELD ELECT BY DISTRICT), so those seats say `byWard` instead.
+    "co/data/app/co-county-commissioners.json:08041:byUnknown":
+        "2026-12-03 -- El Paso's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08005:byUnknown":
+        "2026-12-03 -- Arapahoe's five seats are measured as elected by district "
+        "(the Secretary of State's 2026 audit files)",
+    "co/data/app/co-county-commissioners.json:08123:byUnknown":
+        "2026-12-03 -- Weld's three district seats are measured as elected by "
+        "district (the Secretary of State's 2026 audit files)",
 }
+
+# The same flag left the 33 counties whose page does not say how their
+# commissioners are elected and whose 2026 commissioner race the same audit
+# files show on every ballot card the county's race for sheriff was on, so
+# their seats say the whole county elects them (San Juan, with no 2026 race,
+# keeps it).
+ACCEPTED_DROPS.update({
+    "co/data/app/co-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-03 -- measured as elected by the whole county (the Secretary of "
+        "State's 2026 audit files)"
+    for geoid in (
+        "08001", "08003", "08009", "08011", "08017", "08019", "08021",
+        "08023", "08025", "08027", "08035", "08039", "08043", "08045",
+        "08051", "08055", "08057", "08061", "08073", "08075", "08079",
+        "08089", "08091", "08099", "08101", "08103", "08105", "08107",
+        "08109", "08115", "08117", "08121", "08125")
+})
+
+# Wyoming county commissioners, 2026-12-03: the same flag left the 18 counties
+# whose own 2026 results or election proclamation measure every commissioner
+# as elected by the whole county (wy/scripts/build_wy_county_commissioners.py,
+# HOW EACH COUNTY ELECTS; Crook and Natrona joined them later the same day).
+# Fremont (by district, no published map), Johnson and Washakie keep it:
+# 11 seats.
+WY_AT_LARGE = ("56001", "56003", "56005", "56007", "56009", "56011", "56015",
+               "56017", "56021", "56023", "56025", "56027", "56029", "56031",
+               "56033", "56035", "56037", "56039", "56041", "56045")
+ACCEPTED_DROPS["wy/data/app/wy-county-commissioners.json:byUnknown"] = (
+    11, "2026-12-03 -- 20 Wyoming counties measured as electing every commissioner "
+        "countywide (their own results or proclamations); Fremont, Johnson and "
+        "Washakie still carry the flag")
+ACCEPTED_DROPS.update({
+    "wy/data/app/wy-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-03 -- measured as elected by the whole county (the county's own "
+        "results or election proclamation)"
+    for geoid in WY_AT_LARGE
+})
+
+# Maryland county councils and commissions, 2026-12-09: the same flag left the
+# 13 counties that elect by district once their districts were drawn on the
+# County Council or Commission District layer
+# (md/scripts/build_md_commission_districts.py); each district seat now says
+# `byWard` with its district.
+ACCEPTED_DROPS.update({
+    "md/data/app/md-county-commissioners.json:%s:byUnknown" % geoid:
+        "2026-12-09 -- district drawn on the County Council or Commission "
+        "District layer; the seat now names its district"
+    for geoid in ("24003", "24005", "24013", "24017", "24019", "24021",
+                  "24025", "24027", "24031", "24033", "24039", "24045",
+                  "24047")
+})
 
 
 def records_in(payload):
@@ -387,7 +504,7 @@ SOURCE_KEY_PREFIX = {
 }
 
 
-def groups_of(payload, name=None):
+def groups_of(payload, name=None, cap=True):
     """{group label -> sub-payload} for a file keyed by county/district, else {}.
 
     THIS IS THE FIX FOR THE CASE THAT PROMPTED THE WHOLE CHECK. Pooled across a
@@ -400,6 +517,9 @@ def groups_of(payload, name=None):
     `name` is the file's path; a file in SOURCE_KEY_PREFIX has its keys folded
     to that width first, because there its top-level key is a seat and its
     source is a county.
+
+    `cap=False` skips the MAX_GROUPS_FOR_PER_GROUP limit; compare() asks for it
+    on the NEW side only when the base was measured per group (see there).
     """
     if not isinstance(payload, dict):
         return {}
@@ -412,12 +532,12 @@ def groups_of(payload, name=None):
         # Out of band is not silently ignored — audit_source_prefixes() fails
         # the run for it. Returning {} here only decides what this one
         # comparison does while that failure is being printed.
-        if folded and len(folded) <= MAX_GROUPS_FOR_PER_GROUP:
+        if folded and (not cap or len(folded) <= MAX_GROUPS_FOR_PER_GROUP):
             return folded
         return {}
     groups = {key: value for key, value in payload.items()
               if isinstance(value, (dict, list)) and records_in(value)}
-    if not groups or len(groups) > MAX_GROUPS_FOR_PER_GROUP:
+    if not groups or (cap and len(groups) > MAX_GROUPS_FOR_PER_GROUP):
         return {}
     return groups
 
@@ -548,6 +668,24 @@ def audit_source_prefixes():
     return out
 
 
+def accepted_why(key, now=None):
+    """The reason recorded for an accepted drop, or None.
+
+    A value of `(remaining, why)` accepts a file-wide drop that leaves some
+    records behind: it holds only while exactly `remaining` records still carry
+    the field (`now`), so it cannot excuse any further loss, and audit_accepted
+    fails it the day the shipped count moves. Kansas's city councils are the
+    first (2026-11-28): `wardsDrawn` left the seven cities whose wards were
+    drawn that day and stays on the three that are not.
+    """
+    why = ACCEPTED_DROPS.get(key)
+    if isinstance(why, tuple):
+        remaining, why = why
+        if now != remaining:
+            return None
+    return why
+
+
 def audit_accepted():
     """Findings for the exception list itself: (severity, key, message).
 
@@ -561,6 +699,9 @@ def audit_accepted():
     out = []
     for key in sorted(ACCEPTED_DROPS):
         why = ACCEPTED_DROPS[key]
+        remaining = None
+        if isinstance(why, tuple):
+            remaining, why = why
         parts = key.split(":")
         if len(parts) < 2 or not parts[0].endswith(".json"):
             out.append(("FAIL", key, "is not in the form `<instance>/data/app/"
@@ -584,7 +725,11 @@ def audit_accepted():
         counts, _ = coverage(payload)
         groups = groups_of(payload, label)
         back = None
-        if len(rest) == 1:
+        if len(rest) == 1 and remaining is not None:
+            if counts.get(rest[0], 0) != remaining:
+                back = ("the field `%s` is on %d record(s), not the %d this entry "
+                        "records" % (rest[0], counts.get(rest[0], 0), remaining))
+        elif len(rest) == 1:
             name = rest[0]
             if counts.get(name, 0) >= MIN_PRESENT:
                 back = ("the field `%s` is back on %d record(s)"
@@ -696,7 +841,7 @@ def excused_group_drops(name, old_groups, new_groups):
             # and `name` and `party` then failed file-wide on exactly those
             # records. Without the group key the drop is NOT excused, so an
             # unexplained source disappearing still takes its fields with it.
-            if ACCEPTED_DROPS.get("%s:%s" % (name, label)):
+            if accepted_why("%s:%s" % (name, label)):
                 sub_old, sub_old_recs = coverage(old_sub)
                 if sub_old_recs >= MIN_GROUP_RECORDS:
                     for field, was in sub_old.items():
@@ -709,8 +854,8 @@ def excused_group_drops(name, old_groups, new_groups):
         for field, was in sub_old.items():
             if sub_new.get(field, 0) or was < MIN_PRESENT:
                 continue                  # still published, or too few to judge
-            if ACCEPTED_DROPS.get("%s:%s:%s" % (name, label, field)) \
-                    or ACCEPTED_DROPS.get("%s:%s" % (name, field)):
+            if accepted_why("%s:%s:%s" % (name, label, field)) \
+                    or accepted_why("%s:%s" % (name, field)):
                 excused[(label, field)] = was
     return excused
 
@@ -723,7 +868,18 @@ def compare(name, old, new):
 
     # Grouped FIRST, because BOTH file-wide passes have to know what the
     # per-source pass already excuses — see excused_group_drops.
-    old_groups, new_groups = groups_of(old, name), groups_of(new, name)
+    #
+    # THE BASE DECIDES HOW A FILE IS MEASURED, so a change that carries a file
+    # past MAX_GROUPS_FOR_PER_GROUP is still measured source by source against
+    # the base it is leaving. Measured 2026-11-17: tx-county-commissioners.json
+    # went from 192 counties to 222 in one change, the capped new side returned
+    # no groups, and every one of the 192 unchanged counties was reported as
+    # VANISHED. With the cap applied to the new side only when the base was
+    # already measured whole, the counties added are new groups, the ones kept
+    # are compared one by one, and from the next change on the file is
+    # measured whole like every other file past the limit.
+    old_groups = groups_of(old, name)
+    new_groups = groups_of(new, name, cap=not old_groups)
     excused = excused_group_drops(name, old_groups, new_groups)
     excused_recs = {}
     for (_, field), n in excused.items():
@@ -744,7 +900,7 @@ def compare(name, old, new):
     for label, old_sub in sorted(old_groups.items()):
         if label in new_groups:
             continue
-        if not ACCEPTED_DROPS.get("%s:%s" % (name, label)):
+        if not accepted_why("%s:%s" % (name, label)):
             continue
         _, lost = coverage(old_sub)
         gone_recs += lost
@@ -762,7 +918,7 @@ def compare(name, old, new):
         now = new_counts.get(field, 0)
         if now >= was:
             continue
-        accepted = ACCEPTED_DROPS.get("%s:%s" % (name, field))
+        accepted = accepted_why("%s:%s" % (name, field), now)
         spared = excused_recs.get(field, 0)
         # What is left once the accepted per-source drops are set aside. The
         # THRESHOLDS read this and the MESSAGES read the real counts, so a
@@ -809,7 +965,7 @@ def compare(name, old, new):
             _, lost_recs = coverage(old_sub)
             if lost_recs < MIN_PRESENT:
                 continue                  # a one-record group: turnover, not a source
-            accepted = ACCEPTED_DROPS.get("%s:%s" % (name, label))
+            accepted = accepted_why("%s:%s" % (name, label))
             # These files are keyed by FIPS, so the label alone is a number
             # nobody can act on. Where the group names itself, say the name.
             named = group_name(old_sub)
@@ -829,8 +985,8 @@ def compare(name, old, new):
         for field, was in sorted(sub_old.items()):
             if sub_new.get(field, 0) or was < MIN_PRESENT:
                 continue
-            accepted = ACCEPTED_DROPS.get("%s:%s:%s" % (name, label, field)) \
-                or ACCEPTED_DROPS.get("%s:%s" % (name, field))
+            accepted = accepted_why("%s:%s:%s" % (name, label, field)) \
+                or accepted_why("%s:%s" % (name, field))
             # The EXCEPTION KEY is the raw label and the MESSAGE is the named
             # one: `55065` is what an ACCEPTED_DROPS entry has to be written
             # against and is not something a reader can act on, so the county

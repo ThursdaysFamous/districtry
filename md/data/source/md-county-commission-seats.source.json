@@ -1,0 +1,422 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://cc.howardcountymd.gov/council-members": {
+   "bytes": 90692,
+   "client": "token",
+   "final": "https://cc.howardcountymd.gov/council-members",
+   "names": [
+    "Cat Carter",
+    "Christiana Rigby",
+    "Janssen Evelyn",
+    "Jessica Enriquez Nichols",
+    "Kevin Chin"
+   ],
+   "read": "2026-12-16",
+   "sha256": "293cbf86cec786310b384b8519aee4e25a7eda1c109cac4faab70320846eda4a"
+  },
+  "https://msa.maryland.gov/msa/mdmanual/36loc/bco/elect/general/bco2026.html": {
+   "bytes": 29155,
+   "client": "token",
+   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/bco/elect/general/bco2026.html",
+   "names": [
+    "Karson B. Kamenetz*"
+   ],
+   "read": "2026-12-16",
+   "sha256": "4f552214effeb183c6bcf03b90879a6e7bba4db40fd1b14d67a11f6795a52412"
+  },
+  "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html": {
+   "bytes": 7546,
+   "client": "token",
+   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/ke/elect/general/ke2026.html",
+   "names": [
+    "Albert Nickerson*",
+    "John F. Price*",
+    "Samuel Shoge*"
+   ],
+   "read": "2026-12-16",
+   "sha256": "772438bab994281fa90cd20e7d5affc834be31813c0a3866dbd33f8bcd8a2516"
+  },
+  "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html": {
+   "bytes": 8543,
+   "client": "token",
+   "final": "https://msa.maryland.gov/msa/mdmanual/36loc/so/elect/general/so2026.html",
+   "names": [
+    "Bryant C. Owens*",
+    "Craig N. Mathies, Sr.*",
+    "Darryl K. Webster*",
+    "Eldon S. Willing*",
+    "Randy Laird*"
+   ],
+   "read": "2026-12-16",
+   "sha256": "e70568b8d0b9e4b5a4ed471e8aab758eca3b31c76b0df3b657c583b13758bcb7"
+  },
+  "https://pgccouncil.us/27/The-Council": {
+   "bytes": 105159,
+   "client": "token",
+   "final": "https://pgccouncil.us/27/The-Council",
+   "names": [
+    "Danielle I. Hunter",
+    "Edward P. Burroughs III",
+    "Eric C. Olson",
+    "Jolene Ivey",
+    "Krystal Oriadha",
+    "Michelle J. García",
+    "Shayla D. Adams-Stafford",
+    "Sydney J. Harrison",
+    "Tamara Davis Brown",
+    "Timothy J. Adams",
+    "Victor Ramirez"
+   ],
+   "read": "2026-12-16",
+   "sha256": "d8feaab67661bb144ebc53804f9c627c64c8e7dda1cb90ffa1fa72c72240410a"
+  },
+  "https://worcestermd.gov/commissioners": {
+   "bytes": 65940,
+   "client": "token",
+   "final": "https://worcestermd.gov/commissioners",
+   "names": [
+    "Caryn Abbott",
+    "Dr. Roxie Dennis",
+    "Eric Fiori",
+    "Joseph M. Mitrecic",
+    "Joseph Schanno",
+    "Louis H. Taylor",
+    "Steve Green"
+   ],
+   "read": "2026-12-16",
+   "sha256": "2029ed2ded3589aeddac5ac8262b4008a869214ddf355c622594f046f299c12f"
+  },
+  "https://www.aacounty.org/county-council": {
+   "bytes": 33405,
+   "client": "token",
+   "final": "https://www.aacounty.org/county-council",
+   "names": [
+    "Catelyn Middlebrooks",
+    "Gavin Buckley",
+    "Julie Hummer",
+    "Kelly Smith",
+    "Natalie Ogilvie",
+    "Nathan Volke",
+    "Spencer Jones"
+   ],
+   "read": "2026-12-16",
+   "sha256": "392e228f3a4c0fae43451c04868c93d4e6b0775e04f16d89c9a45157d4ee55b6"
+  },
+  "https://www.alleganygov.org/377/Board-of-County-Commissioners": {
+   "bytes": 125215,
+   "client": "token",
+   "emails": [
+    "batkinson@alleganygov.org",
+    "commissioner.brodie@alleganygov.org",
+    "dcaporale@alleganygov.org"
+   ],
+   "final": "https://www.alleganygov.org/377/Board-of-County-Commissioners",
+   "names": [
+    "Creade V. Brodie, Jr.",
+    "David J. Caporale",
+    "William R. Atkinson"
+   ],
+   "read": "2026-12-16",
+   "sha256": "076323c8c66da3119919b48aa66b61076d1e8684f9e057ee80853811b503eee9"
+  },
+  "https://www.calvertcountymd.gov/140/Members": {
+   "bytes": 127936,
+   "client": "token",
+   "emails": [
+    "catherine.grasso@calvertcountymd.gov",
+    "judy.pedersen@calvertcountymd.gov",
+    "kenneth.lee@calvertcountymd.gov",
+    "mike.hart@calvertcountymd.gov",
+    "patti.stueckler@calvertcountymd.gov"
+   ],
+   "final": "https://www.calvertcountymd.gov/140/Members",
+   "names": [
+    "Catherine M. Grasso",
+    "Judith A. Pedersen",
+    "Kenneth B. Lee",
+    "Mike Hart",
+    "Patti Stueckler"
+   ],
+   "read": "2026-12-16",
+   "sha256": "03124f04d86d2385c1f9115121946ed765b424d425d8eecb9687d921eb6cc95c"
+  },
+  "https://www.carolinemd.org/319/Meet-the-Commissioners": {
+   "bytes": 77776,
+   "client": "token",
+   "final": "https://www.carolinemd.org/319/Meet-the-Commissioners",
+   "names": [
+    "J. Travis Breeding",
+    "Larry C. Porter",
+    "Michael A. Mann"
+   ],
+   "read": "2026-12-16",
+   "sha256": "8313e4c3e74cc4e277246d558868b80975107702dd378b1fc0492dcd06641d10"
+  },
+  "https://www.carrollcountymd.gov/government/commissioners/": {
+   "bytes": 37315,
+   "client": "token",
+   "final": "https://www.carrollcountymd.gov/government/commissioners/",
+   "names": [
+    "Joseph Vigliotti",
+    "Kenneth Kiler",
+    "Michael Guerin",
+    "Susan W. Krebs",
+    "Tom Gordon III"
+   ],
+   "read": "2026-12-16",
+   "sha256": "df79b2c8aa664ba7d7a630f55de045303bfe64f1baf93dc3becff7f5f151b9d7"
+  },
+  "https://www.cecilcountymd.gov/160/County-Council": {
+   "bytes": 132252,
+   "client": "token",
+   "final": "https://www.cecilcountymd.gov/160/County-Council",
+   "names": [
+    "Al Miller",
+    "Bob Meffley",
+    "Dawn Branch",
+    "Ray Conger",
+    "Wayne L. Tome, Sr."
+   ],
+   "read": "2026-12-16",
+   "sha256": "c5661d721b0703587f40c077b9ccbb368988464684d047c9bb32e408ba62a707"
+  },
+  "https://www.dorchestermd.gov/298/Council-Council": {
+   "bytes": 98312,
+   "client": "token",
+   "final": "https://www.dorchestermd.gov/298/County-Council",
+   "names": [
+    "George L. Pfeffer, Jr.",
+    "Mike Detmer",
+    "Ricky Travers",
+    "Rob Kramer, Jr.",
+    "Yvonne D. Penn"
+   ],
+   "read": "2026-12-16",
+   "sha256": "33594cb7594632eeb8477f8c8846523d08b51d9ca1f6dc1ec184d448e936f320"
+  },
+  "https://www.frederickcountymd.gov/591/County-Council": {
+   "bytes": 132183,
+   "client": "token",
+   "final": "https://www.frederickcountymd.gov/591/County-Council",
+   "names": [
+    "Christian Benford",
+    "Jamie Shopland",
+    "Kavonté Duckett",
+    "Louisa Conklin",
+    "Mason Carter",
+    "Renee Knapp",
+    "Tiffany Grant"
+   ],
+   "read": "2026-12-16",
+   "sha256": "94d3426622e15ef75392862fba2fc88ee338407061e195b6b9a99799a17cba84"
+  },
+  "https://www.garrettcountymd.gov/commissioners": {
+   "bytes": 225871,
+   "client": "token",
+   "final": "https://www.garrettcountymd.gov/commissioners",
+   "names": [
+    "Larry Tichnell",
+    "Paul Edwards",
+    "Ryan Savage"
+   ],
+   "read": "2026-12-16",
+   "sha256": "98ce32b2e6caabea0cb1a769278fdce203ef9e0ffbccdee4906e9f785ccaa0d4"
+  },
+  "https://www.harfordcountymd.gov/155/County-Council": {
+   "bytes": 164366,
+   "client": "token",
+   "final": "https://www.harfordcountymd.gov/155/County-Council",
+   "names": [
+    "Billy Boniface",
+    "Hunter Baker",
+    "John B. Carl, Jr.",
+    "Nolanda Robert",
+    "Paula Etting",
+    "Stephanie Flasch",
+    "Tamie Wainwright"
+   ],
+   "read": "2026-12-16",
+   "sha256": "ed12b3314086162f37be00ae6c66b2ec610879804b4f4bafb48ad7dfc1e46e67"
+  },
+  "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers": {
+   "bytes": 100805,
+   "client": "token",
+   "emails": [
+    "councilmember.ashman@montgomerycountymd.gov",
+    "councilmember.balcombe@montgomerycountymd.gov",
+    "councilmember.elrich@montgomerycountymd.gov",
+    "councilmember.fani-gonzalez@montgomerycountymd.gov",
+    "councilmember.goldberg@montgomerycountymd.gov",
+    "councilmember.luedtke@montgomerycountymd.gov",
+    "councilmember.mink@montgomerycountymd.gov",
+    "councilmember.sayles@montgomerycountymd.gov",
+    "councilmember.silvestre@montgomerycountymd.gov",
+    "councilmember.stewart@montgomerycountymd.gov",
+    "councilmember.yang@montgomerycountymd.gov"
+   ],
+   "final": "https://www.montgomerycountymd.gov/government/legislative-branch/county-council/councilmembers",
+   "names": [
+    "Dawn Luedtke",
+    "Jud Ashman",
+    "Julie Yang",
+    "Karla Silvestre",
+    "Kate Stewart",
+    "Kristin Mink",
+    "Laurie-Anne Sayles",
+    "Marc Elrich",
+    "Marilyn Balcombe",
+    "Natali Fani-González",
+    "Scott Goldberg"
+   ],
+   "phones": [
+    "2407777860",
+    "2407777870",
+    "2407777955",
+    "2407777960",
+    "2407777964",
+    "2407777968"
+   ],
+   "read": "2026-12-16",
+   "sha256": "863123f8e86777965331349b05db82388d000dd5b69c81fd4708050c2b1ee106"
+  },
+  "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html": {
+   "bytes": 9233,
+   "client": "token",
+   "final": "https://www.msa.maryland.gov/msa/mdmanual/36loc/bco/html/bcol.html",
+   "names": [
+    "Arkia A. Wade",
+    "David S. Marks",
+    "Josh Sines",
+    "Makeda Scott",
+    "Michael P. Ertel",
+    "Paul Dongarra",
+    "Ruben Amaya",
+    "Shawn McIntosh"
+   ],
+   "read": "2026-12-16",
+   "sha256": "1f0f28f96542f4138be00b31b70f1b23329da02801d0a51861869a64be089c9b"
+  },
+  "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html": {
+   "bytes": 8919,
+   "client": "token",
+   "final": "https://www.msa.maryland.gov/msa/mdmanual/36loc/ch/html/chl.html",
+   "names": [
+    "Amanda M. Stewart",
+    "Brandon A. Paulin",
+    "Gilbert Obie (B. J.) Bowling III",
+    "McKayla Wilkes",
+    "Ralph E. Patterson II"
+   ],
+   "read": "2026-12-16",
+   "sha256": "cebf5bf983b82d10b6b91ec3aee2ebcdbd2a41ef4a5f1f16a77d8dd78666aa2e"
+  },
+  "https://www.qac.org/617/Board-of-County-Commissioners": {
+   "bytes": 138787,
+   "client": "token",
+   "final": "https://www.qac.org/617/Board-of-County-Commissioners",
+   "names": [
+    "Barry Donadio",
+    "Chris Corchiarino",
+    "J. Patrick McLaughlin",
+    "Jack N. Wilson, Jr.",
+    "James J. Moran"
+   ],
+   "read": "2026-12-16",
+   "sha256": "f136300ebf732e8853ffac773fa67884aa61ad9229a4ccb7ed7ce8412a8cf623"
+  },
+  "https://www.stmaryscountymd.gov/CSMC/": {
+   "bytes": 47795,
+   "client": "token",
+   "emails": [
+    "eric.colvin@stmaryscountymd.gov",
+    "john.oconnor@stmaryscountymd.gov",
+    "roy.alvey@stmaryscountymd.gov",
+    "scott.ostrow@stmaryscountymd.gov",
+    "tom.phelan@stmaryscountymd.gov"
+   ],
+   "final": "https://www.stmaryscountymd.gov/CSMC/",
+   "names": [
+    "Eric S. Colvin",
+    "John E. O'Connor",
+    "Roy H. Alvey",
+    "Scott R. Ostrow",
+    "Tom P. Phelan"
+   ],
+   "read": "2026-12-16",
+   "sha256": "269cd75cb7159b6df4dbefe2bdc85c2518b93ee8bc6c30ef11c46c57daafe43c"
+  },
+  "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council": {
+   "bytes": 97306,
+   "client": "token",
+   "emails": [
+    "plesher@talbotcountymd.gov"
+   ],
+   "final": "https://www.talbotcountymd.gov/council-government/county-council/meet-the-council",
+   "names": [
+    "Chuck Callahan",
+    "Dave Stepp",
+    "Pete Lesher",
+    "Susan Delean-Botkin",
+    "Wade Strickland"
+   ],
+   "read": "2026-12-16",
+   "sha256": "b650ae7f4f45bb118429a88712c753c80ca684f17d21da0b23a98eb88358919c"
+  },
+  "https://www.washco-md.net/county-commissioners/": {
+   "bytes": 356153,
+   "client": "token",
+   "emails": [
+    "cburkett@washco-md.net",
+    "dyoung@washco-md.net",
+    "jcline@washco-md.net",
+    "lshepherd@washco-md.net"
+   ],
+   "final": "https://www.washco-md.net/county-commissioners/",
+   "names": [
+    "Charles A. Burkett",
+    "Daniel N. Young",
+    "Jeffrey A. Cline",
+    "Lara A. Shepherd",
+    "Randal A. Leatherman"
+   ],
+   "phones": [
+    "2403132208",
+    "2403132209",
+    "2403132215",
+    "2403132217"
+   ],
+   "read": "2026-12-16",
+   "sha256": "42f1f2f2f8b90d0be54426a15c0bdbfcbbe072c172618b4e026cb586ec893848"
+  },
+  "https://www.wicomicocounty.org/185/County-Council": {
+   "bytes": 115045,
+   "client": "token",
+   "emails": [
+    "epatterson@wicomicocounty.org",
+    "hpetion@wicomicocounty.org",
+    "jwhite@wicomicocounty.org",
+    "jwinn@wicomicocounty.org",
+    "mhouck@wicomicocounty.org",
+    "moutten@wicomicocounty.org",
+    "sshields@wicomicocounty.org"
+   ],
+   "final": "https://www.wicomicocounty.org/185/County-Council",
+   "names": [
+    "Erin Patterson",
+    "Habacuc Petion",
+    "James Winn",
+    "Joe White",
+    "Megan Outten",
+    "Michael Houck, Sr.",
+    "Shanie Shields"
+   ],
+   "phones": [
+    "4434930653",
+    "4435230084"
+   ],
+   "read": "2026-12-16",
+   "sha256": "1376a88f24effbbcd957fe0191e3dc7f77188bd26b868fda4e32a36569785dc4"
+  }
+ }
+}

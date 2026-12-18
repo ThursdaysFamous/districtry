@@ -1,0 +1,62 @@
+{
+ "districts_per_geoid": {
+  "5010675": 12
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 12,
+  "sha256": "65f3bad1bb278147c4966b9ef3d91d9d29fb7401c5489150be37a8bba0567873"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "2bfb491a765ff5c908f8b0cc053c03bb3f3031a08a3f876894929b97e93677ab",
+ "sources": {
+  "5010675": {
+   "city": "Burlington",
+   "covers_place_pct": 66.9,
+   "districts": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8"
+   ],
+   "field": "shortname",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "528c6ee59dd1bdf67ba980ef166f1d7be1eac9f75cee00ddebb307eb915bb4da"
+   },
+   "item": "29bc6cb78a9f4f508f3db1542d37e1a6",
+   "layer": "https://maps.burlingtonvt.gov/arcgis/rest/services/City_Wards_2024/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "5010675-districts": {
+   "city": "Burlington",
+   "covers_place_pct": 66.9,
+   "districts": [
+    "Central",
+    "East",
+    "North",
+    "South"
+   ],
+   "field": "shortname",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "942d50ff361f2d7059d130b47673ddc27306e55a5c2719300b2408d846714a26"
+   },
+   "item": "29bc6cb78a9f4f508f3db1542d37e1a6",
+   "layer": "https://maps.burlingtonvt.gov/arcgis/rest/services/City_Wards_2024/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 4,
+   "records": 8,
+   "where": "1=1"
+  }
+ }
+}

@@ -87,26 +87,31 @@ CAPABILITIES = [
 # ==== GENERATED:BEGIN validator-config ====
 # Floor, not a moving target: new layers only raise this; a drop means
 # modules were lost.
-MIN_REGISTER_LAYER = 8
+MIN_REGISTER_LAYER = 10
 
 # Every layer id that must be registered in index.html. Most modules register
 # through the factories, so deleting one would NOT lower the raw registerLayer(
 # count above — this per-id list is the direct module-loss guard. Emitted in
 # LAYER_AREA_RANK order; check 5 keeps the two naming the same set.
 EXPECT_LAYER_IDS = [
-    "us-house", "id-senate", "id-house", "county", "school-district-unified",
-    "zip-code", "municipality", "tribal-government", "police-station",
-    "fire-station", "post-office",
+    "us-house", "id-judicial-district", "id-senate", "id-house", "county",
+    "school-district-unified", "zip-code", "county-subdivision",
+    "voting-precinct", "municipality", "city-ward", "tribal-government",
+    "police-station", "fire-station", "post-office",
 ]
 
 # file -> (min features, max features) for the boundary layers fetched by the app.
 GEOMETRY_FILES = {
+    "district-search.json": (90, 90),  # The district-name search index (scripts/build_district_search.py --national): one Point per U.S. House, state senate and state house district at the spot inside it farthest from its edges, with its extent, so the search box answers 'State Senate District 12' without a geocoder and another state's app answers 'Idaho Senate District 12' by reading this file. GENERATED from data/district-search-national.json and this state's own boundary files; --check re-derives every point, extent and name from them. Exact count, because a changed count means a chamber was redistricted and the index must be rebuilt, not waved through.
     "metro-outline.json": (1, 1),  # The whole-Idaho outline for the coverage wash (loadMetroOutline), dissolved from the county fabric (44 counties).
     "state-counties.json": (44, 44),  # Idaho's 44 counties — the instance's offline anchor layer and the ground the coverage tests use.
     "congress-districts.json": (2, 2),  # The 2 U.S. House districts, TIGERweb layer 0 (CD120), the same map as layer 4 (CD119).
     "id-legislative-districts.json": (35, 35),  # The 35 legislative districts, TIGERweb layer 1 (2026 State Legislative Districts - Upper), checked against layer 2 on every build; one file serves both the Senate and the House layer, because Idaho elects both from the same districts.
     "zip-index.json": (278, 278),  # The ZIP code search index (scripts/build_zip_index.mjs): one Point per ZIP code the app's ZIP layer draws, at the spot inside it on the layer's own ground farthest from every edge, with its extent and its layer, so a ZIP code typed into the search box selects that spot, turns the ZIP layer on and pins it for comparison (ENGINE geocoder-search, showZip). A ZIP code with no spot 75 m clear of every edge is left out, and one that crosses into another app's state is listed by whichever app holds more of it. GENERATED from data/app/tiles/zip-code.pmtiles, with each spot inside metro-outline.json (the outline its coverage test reads); --check rebuilds it from the committed archive and outline. Exact count, because it changes only when the Census Bureau changes its ZIP Code Tabulation Areas, and that wants reading rather than a widened bound.
     "tribal-areas.json": (7, 7),  # Idaho's tribal land (scripts/build_tribal_areas.py) — five reservations and two pieces of off-reservation trust land, the Duck Valley Reservation drawn whole into Nevada, at the Census's own detail (313 KB). The floor and the ceiling are equal because that is what the Census publishes inside the state on the current vintage, measured 2026-11-13; a change in either direction is a change in the Census's own map and wants reading rather than a widened bound.
+    "id-judicial-districts.json": (7, 7),  # The 7 court districts, dissolved from the county fabric by scripts/build_state_courts.py from the county lists in id/data/source/courts/id-courts.txt.
+    "id-city-wards.json": (18, 18),  # The council districts of Boise, Meridian and Nampa (six each), pre-built by id/scripts/build_id_city_wards.py through scripts/city_ward_maps.py from the map each city publishes (Douglas-Peucker at 4 m; each map held to the Census outline of its city), fetched only when a reader switches the layer on.
+    "id-precincts.json": (976, 976),  # Every active Idaho precinct, pre-built by id/scripts/build_id_precincts.py through scripts/statewide_precincts.py from the state's layer of every county's precincts (ten overlaps across county lines and four inside counties resolved, and 25 left by drawing trimmed; Douglas-Peucker at 4 m; a 6,000-point agreement gate, measured 100.00% with zero overlaps; an exact 976 count; Bonner County's cover floor lowered for Lake Pend Oreille and Priest Lake and Bannock County's for an undrawn part of the Fort Hall Reservation). 6.4 MB, 1.7 MB gzipped, fetched only when a reader switches the layer on.
 }
 
 # file -> minimum key count (officeholder rosters).
@@ -117,6 +122,9 @@ ROSTER_FILES = {
     "coverage-gaps.json": 0,  # The recorded gaps this instance ships with, rendered by the data-gaps panel.
     "tribal-councils.json": 1,  # The council of the Shoshone-Paiute Tribes of the Duck Valley Reservation, from its own page, the same council Nevada's card names, keyed by the Census AIANNH code of each piece of land — scripts/build_tribal_areas.py --rosters from data/tribal-councils.json, which scripts/tribal_council_scraper.py re-reads weekly (update-tribal-councils.yml, listed in the Wisconsin worksheet because one root workflow belongs to one instance). Merged onto tribal-areas.json by the layer's loader, so the land stays cache-first and the names network-first.
     "statewide-officials.json": 5,  # The officers Idaho elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from id/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
+    "id-district-judges.json": 7,  # The judges of each of the 7 court districts, keyed by district, 51 seats read 2026-11-27 from the state's own court website into id/data/source/courts/id-courts.txt and built by scripts/build_state_courts.py, whose --check holds this file to that text; no weekly job. Network-first: a corrected list must reach a returning visitor at once.
+    "id-city-councils.json": 13,  # The mayor and council of each of Idaho's thirteen cities of 25,000 people or more, keyed by Census place id, written down from each city's own pages and proved against them by id/scripts/build_id_city_councils.py, whose --check runs in CI; re-read weekly by watch-city-council-pages.yml, the hand-read Meridian and Nampa pages by id/WATCH.md. Network-first: a new member must reach a returning visitor at once.
+    "id-county-commissioners.json": 45,  # Every Idaho county's board of three county commissioners, keyed by county GEOID beside `_source`, which is why min_keys is 45: it asserts all 44 counties are present, and the builder's own floor (132 members, every board's three seats named) is held by its --check in CI. Each member is the winner of the seat's most recent general election, 2022 or 2024, read from the Secretary of State's Elections Database, with Ada County's 2024 races from the county's own official results, except three seats held by appointees named from the Governor's notice or the county's own page, by id/scripts/build_id_county_commissioners.py, whose --check holds this file to the record of the results it was read from: 132 members, read 2026-11-30. The 88 seats on the 3 November 2026 ballot are marked as changing in January 2027; rebuilt by hand after the new members take office to name them (id/WATCH.md). Network-first: a new member must reach a returning visitor at once.
 }
 
 # Files the app references DYNAMICALLY — the URL is built from a slug at

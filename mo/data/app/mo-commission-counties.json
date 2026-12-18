@@ -1,4 +1,15 @@
 {
+ "29001": {
+  "county": "Adair County",
+  "people2020": {
+   "First District": 12796,
+   "Second District": 12518
+  },
+  "read": "2026-12-07",
+  "source": "traced",
+  "spreadPct": 2.2,
+  "unplaced2020": 0
+ },
  "29007": {
   "county": "Audrain County",
   "people2020": {
@@ -32,6 +43,17 @@
   "spreadPct": 4.3,
   "unplaced2020": 0
  },
+ "29017": {
+  "county": "Bollinger County",
+  "people2020": {
+   "First District": 4422,
+   "Second District": 6145
+  },
+  "read": "2026-11-18",
+  "source": "traced",
+  "spreadPct": 32.6,
+  "unplaced2020": 0
+ },
  "29021": {
   "county": "Buchanan County",
   "people2020": {
@@ -41,6 +63,28 @@
   "read": "2026-10-26",
   "source": "viewer",
   "spreadPct": 4.0,
+  "unplaced2020": 0
+ },
+ "29025": {
+  "county": "Caldwell County",
+  "people2020": {
+   "Eastern District": 4018,
+   "Western District": 4797
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 17.7,
+  "unplaced2020": 0
+ },
+ "29027": {
+  "county": "Callaway County",
+  "people2020": {
+   "Eastern District": 20872,
+   "Western District": 23411
+  },
+  "read": "2026-12-01",
+  "source": "sent",
+  "spreadPct": 11.5,
   "unplaced2020": 0
  },
  "29029": {
@@ -74,6 +118,17 @@
   "read": "2026-10-26",
   "source": "sent",
   "spreadPct": 11.0,
+  "unplaced2020": 0
+ },
+ "29039": {
+  "county": "Cedar County",
+  "people2020": {
+   "Northern District": 7380,
+   "Southern District": 6808
+  },
+  "read": "2026-11-24",
+  "source": "townships",
+  "spreadPct": 8.1,
   "unplaced2020": 0
  },
  "29041": {
@@ -131,6 +186,17 @@
   "spreadPct": 14.7,
   "unplaced2020": 0
  },
+ "29059": {
+  "county": "Dallas County",
+  "people2020": {
+   "Northern District": 8665,
+   "Southern District": 8406
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 3.0,
+  "unplaced2020": 0
+ },
  "29063": {
   "county": "DeKalb County",
   "people2020": {
@@ -164,6 +230,28 @@
   "spreadPct": 15.7,
   "unplaced2020": 0
  },
+ "29077": {
+  "county": "Greene County",
+  "people2020": {
+   "First District": 149444,
+   "Second District": 149471
+  },
+  "read": "2026-12-03",
+  "source": "ballot",
+  "spreadPct": 0.0,
+  "unplaced2020": 0
+ },
+ "29079": {
+  "county": "Grundy County",
+  "people2020": {
+   "First District": 4395,
+   "Second District": 5413
+  },
+  "read": "2026-11-25",
+  "source": "listed",
+  "spreadPct": 20.8,
+  "unplaced2020": 0
+ },
  "29089": {
   "county": "Howard County",
   "people2020": {
@@ -186,6 +274,28 @@
   "spreadPct": 27.5,
   "unplaced2020": 0
  },
+ "29101": {
+  "county": "Johnson County",
+  "people2020": {
+   "Eastern District": 30572,
+   "Western District": 23441
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 26.4,
+  "unplaced2020": 0
+ },
+ "29107": {
+  "county": "Lafayette County",
+  "people2020": {
+   "Northern District": 18103,
+   "Southern District": 14881
+  },
+  "read": "2026-12-01",
+  "source": "viewer",
+  "spreadPct": 19.5,
+  "unplaced2020": 0
+ },
  "29109": {
   "county": "Lawrence County",
   "people2020": {
@@ -195,6 +305,17 @@
   "read": "2026-10-26",
   "source": "townships",
   "spreadPct": 5.2,
+  "unplaced2020": 0
+ },
+ "29111": {
+  "county": "Lewis County",
+  "people2020": {
+   "Northern District": 4850,
+   "Southern District": 5182
+  },
+  "read": "2026-11-18",
+  "source": "townships",
+  "spreadPct": 6.6,
   "unplaced2020": 0
  },
  "29113": {
@@ -217,6 +338,17 @@
   "read": "2026-10-30",
   "source": "townships",
   "spreadPct": 2.5,
+  "unplaced2020": 0
+ },
+ "29117": {
+  "county": "Livingston County",
+  "people2020": {
+   "Eastern District": 11975,
+   "Western District": 2582
+  },
+  "read": "2026-11-18",
+  "source": "townships",
+  "spreadPct": 129.1,
   "unplaced2020": 0
  },
  "29119": {
@@ -263,6 +395,28 @@
   "spreadPct": 10.3,
   "unplaced2020": 4
  },
+ "29135": {
+  "county": "Moniteau County",
+  "people2020": {
+   "First District": 8517,
+   "Second District": 6956
+  },
+  "read": "2026-12-04",
+  "source": "townships",
+  "spreadPct": 20.2,
+  "unplaced2020": 0
+ },
+ "29141": {
+  "county": "Morgan County",
+  "people2020": {
+   "Eastern District": 10441,
+   "Western District": 10565
+  },
+  "read": "2026-12-02",
+  "source": "townships",
+  "spreadPct": 1.2,
+  "unplaced2020": 0
+ },
  "29143": {
   "county": "New Madrid County",
   "people2020": {
@@ -272,6 +426,39 @@
   "read": "2026-10-29",
   "source": "posted",
   "spreadPct": 29.5,
+  "unplaced2020": 0
+ },
+ "29145": {
+  "county": "Newton County",
+  "people2020": {
+   "First District": 28309,
+   "Second District": 30339
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 6.9,
+  "unplaced2020": 0
+ },
+ "29151": {
+  "county": "Osage County",
+  "people2020": {
+   "Eastern District": 6530,
+   "Western District": 6744
+  },
+  "read": "2026-12-04",
+  "source": "townships",
+  "spreadPct": 3.2,
+  "unplaced2020": 0
+ },
+ "29155": {
+  "county": "Pemiscot County",
+  "people2020": {
+   "First District": 5377,
+   "Second District": 10284
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 62.7,
   "unplaced2020": 0
  },
  "29157": {
@@ -285,6 +472,17 @@
   "spreadPct": 3.9,
   "unplaced2020": 0
  },
+ "29159": {
+  "county": "Pettis County",
+  "people2020": {
+   "Eastern District": 21861,
+   "Western District": 21119
+  },
+  "read": "2026-12-01",
+  "source": "townships",
+  "spreadPct": 3.5,
+  "unplaced2020": 0
+ },
  "29161": {
   "county": "Phelps County",
   "people2020": {
@@ -294,6 +492,17 @@
   "read": "2026-10-26",
   "source": "viewer",
   "spreadPct": 7.8,
+  "unplaced2020": 0
+ },
+ "29163": {
+  "county": "Pike County",
+  "people2020": {
+   "Eastern District": 7202,
+   "Western District": 10385
+  },
+  "read": "2026-12-02",
+  "source": "townships",
+  "spreadPct": 36.2,
   "unplaced2020": 0
  },
  "29167": {
@@ -368,7 +577,7 @@
    "Northern District": 10207,
    "Southern District": 13126
   },
-  "read": "2026-10-26",
+  "read": "2026-12-01",
   "source": "listed",
   "spreadPct": 25.0,
   "unplaced2020": 0
@@ -382,6 +591,17 @@
   "read": "2026-10-26",
   "source": "arcgis",
   "spreadPct": 0.1,
+  "unplaced2020": 0
+ },
+ "29207": {
+  "county": "Stoddard County",
+  "people2020": {
+   "First District": 13412,
+   "Second District": 15260
+  },
+  "read": "2026-12-01",
+  "source": "listed",
+  "spreadPct": 12.9,
   "unplaced2020": 0
  },
  "29217": {
@@ -404,6 +624,17 @@
   "read": "2026-10-26",
   "source": "viewer",
   "spreadPct": 0.9,
+  "unplaced2020": 0
+ },
+ "29221": {
+  "county": "Washington County",
+  "people2020": {
+   "First District": 12323,
+   "Second District": 11191
+  },
+  "read": "2026-12-02",
+  "source": "arcgis",
+  "spreadPct": 9.6,
   "unplaced2020": 0
  },
  "29223": {

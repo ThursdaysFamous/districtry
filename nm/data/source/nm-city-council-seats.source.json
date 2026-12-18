@@ -1,0 +1,678 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://ci.alamogordo.nm.us/1019/Warren-Robinson": {
+   "bytes": 89888,
+   "client": "token",
+   "emails": [
+    "wrobinson@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/1019/Warren-Robinson",
+   "names": [
+    "Warren Robinson"
+   ],
+   "phones": [
+    "5752952153"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4df7b34903d23b955afded50715c662389ad314d3aeaa3508003b64796f75bd4"
+  },
+  "https://ci.alamogordo.nm.us/1020/Mark-Tapley": {
+   "bytes": 89848,
+   "client": "token",
+   "emails": [
+    "mtapley@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/1020/Mark-Tapley",
+   "names": [
+    "Mark Tapley"
+   ],
+   "phones": [
+    "5752952053"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4194aa45c98f88755918cf075bf6bb39a2290b1f116cf88e2303971960cd6ab7"
+  },
+  "https://ci.alamogordo.nm.us/1162/Al-Hernandez": {
+   "bytes": 89899,
+   "client": "token",
+   "emails": [
+    "ahernandez@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/1162/Al-Hernandez",
+   "names": [
+    "Al Hernandez"
+   ],
+   "phones": [
+    "5752149371"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d268ccafb7c1b2229dd70d4ce12a3de1f1d6e1c66109e2019addc0e050393107"
+  },
+  "https://ci.alamogordo.nm.us/338/Baxter-Pattillo": {
+   "bytes": 89847,
+   "client": "token",
+   "emails": [
+    "bpattillo@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/338/Baxter-Pattillo",
+   "names": [
+    "Baxter Pattillo"
+   ],
+   "phones": [
+    "5754468626"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3c3a1251c84604423e50e99ec2caf01e40fe0240247be989a974624aeb51d25a"
+  },
+  "https://ci.alamogordo.nm.us/341/Josh-Rardin": {
+   "bytes": 89844,
+   "client": "token",
+   "emails": [
+    "jrardin@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/341/Josh-Rardin",
+   "names": [
+    "Josh Rardin"
+   ],
+   "phones": [
+    "5752952154"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f563b2bd6b08862d25921713d908e36ee6fcd2293c9a1308bc1af3ff3615115e"
+  },
+  "https://ci.alamogordo.nm.us/342/Sharon-McDonald": {
+   "bytes": 99356,
+   "client": "token",
+   "emails": [
+    "smcdonald@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/342/Sharon-McDonald",
+   "names": [
+    "Sharon McDonald"
+   ],
+   "phones": [
+    "5752952155"
+   ],
+   "read": "2026-11-28",
+   "sha256": "22a48dcfe180a038823570b23b14e48a9733714edce97bcabe5e2a0664968185"
+  },
+  "https://ci.alamogordo.nm.us/756/Stephen-Burnett": {
+   "bytes": 89845,
+   "client": "token",
+   "emails": [
+    "sburnett@ci.alamogordo.nm.us"
+   ],
+   "final": "https://ci.alamogordo.nm.us/756/Stephen-Burnett",
+   "names": [
+    "Stephen Burnett"
+   ],
+   "phones": [
+    "5752952152"
+   ],
+   "read": "2026-11-28",
+   "sha256": "49ddec03a8435c1c3ca5bd43c52d2d1a648f2ef0a20bdf33e25090ce74723eec"
+  },
+  "https://rrnm.gov/1350/District-3": {
+   "bytes": 103100,
+   "client": "token",
+   "emails": [
+    "btyler@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/1350/District-3",
+   "names": [
+    "Bob Tyler"
+   ],
+   "phones": [
+    "5052643753"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9943f8ea997d375ec7d2a0105fd1248e44b5de54f4b3e2354ecbf249ffab9ce1"
+  },
+  "https://rrnm.gov/1479/District-5": {
+   "bytes": 102476,
+   "client": "token",
+   "emails": [
+    "kculbreath@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/1479/District-5",
+   "names": [
+    "Karissa Culbreath"
+   ],
+   "phones": [
+    "5052643755"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e98264c1de50b01144487d8792f0748e884dbc2b1cbf2323a4e5fb5ebcca0e09"
+  },
+  "https://rrnm.gov/1781/District-1": {
+   "bytes": 102568,
+   "client": "token",
+   "emails": [
+    "ddapson@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/1781/District-1",
+   "names": [
+    "Deborah Dapson"
+   ],
+   "phones": [
+    "5052643751"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fb483092b37ab22107e12d7849b1b1cc6c8b4f59c9b1b927d2b71bd7e10b9942"
+  },
+  "https://rrnm.gov/1811/District-4": {
+   "bytes": 103348,
+   "client": "token",
+   "emails": [
+    "dmann@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/1811/District-4",
+   "names": [
+    "David Mann"
+   ],
+   "phones": [
+    "5052643754"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a440919a74a81504cabf96b3346a04d06c74c310321ea1ad4d2f1266b38ceca3"
+  },
+  "https://rrnm.gov/1812/District-6": {
+   "bytes": 102269,
+   "client": "token",
+   "emails": [
+    "nlist@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/1812/District-6",
+   "names": [
+    "Nicole List"
+   ],
+   "phones": [
+    "5052643756"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a9d9b927a25fe48c44a1d5fc5cb15b5befba0ff7b2dcd482e206b3b3646de7f6"
+  },
+  "https://rrnm.gov/29/Governing-Body": {
+   "bytes": 110350,
+   "client": "token",
+   "emails": [
+    "pwymer@rrnm.gov"
+   ],
+   "final": "https://rrnm.gov/29/Governing-Body",
+   "names": [
+    "Paul Wymer"
+   ],
+   "read": "2026-11-28",
+   "sha256": "908a69ff648a37d0a8299177d7b9621fdc3a8aa671169bb3eb94fe30d3b80611"
+  },
+  "https://rrnm.gov/57/District-2": {
+   "bytes": 101799,
+   "client": "token",
+   "final": "https://rrnm.gov/57/District-2",
+   "names": [
+    "resigned from his position and vacated his seat effective November 19, 2026"
+   ],
+   "read": "2026-11-28",
+   "sha256": "efa31ed2b857d3c135a9b8dd626757909b33d640d00cd61ec741439ebdeb867b"
+  },
+  "https://santafenm.gov/elected-officials": {
+   "bytes": 82056,
+   "client": "token",
+   "emails": [
+    "acchavez@santafenm.gov",
+    "agcastro@santafenm.gov",
+    "eabarrett@santafenm.gov",
+    "jcassutt@santafenm.gov",
+    "lagarcia@santafenm.gov",
+    "pcbustamante@santafenm.gov",
+    "pcfeghali@santafenm.gov",
+    "pfhfaulkner@santafenm.gov"
+   ],
+   "final": "https://santafenm.gov/elected-officials",
+   "names": [
+    "Alma Castro",
+    "Amanda Chavez",
+    "Elizabeth Barrett",
+    "Jamie Cassutt",
+    "Lee Garcia",
+    "Michael J. Garcia",
+    "Patricia Feghali",
+    "Paul C. Bustamante",
+    "Pilar F.H. Faulkner"
+   ],
+   "phones": [
+    "5054694693",
+    "5055317612",
+    "5059556337",
+    "5059556811",
+    "5059556813",
+    "5059556814",
+    "5059556816",
+    "5059556817",
+    "5059556818"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3a4081721593c2b51938bedefd7008221fbe299444bff39d65147eba4782dddc"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-1": {
+   "bytes": 140499,
+   "client": "token",
+   "emails": [
+    "district1@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-1",
+   "names": [
+    "Stephanie Telles"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f40ca0787f4e46b88059eb17ef7c0d7204dddb6eacd56c070a88f0539df74420"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-2": {
+   "bytes": 134268,
+   "client": "token",
+   "emails": [
+    "joaquinbaca@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-2",
+   "names": [
+    "Joaquín Baca"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b1edda4b5b7b9822b390c56ff21cf4bf0457a0cda86f04ff573bd5db5db463ef"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-3": {
+   "bytes": 147617,
+   "client": "token",
+   "emails": [
+    "kpena@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-3",
+   "names": [
+    "Klarissa J. Peña"
+   ],
+   "read": "2026-11-28",
+   "sha256": "038894b0d35e918c3a2a7273c617133b5b610da8e5232754ddc1b7dfd0d25ec9"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-4": {
+   "bytes": 140037,
+   "client": "token",
+   "emails": [
+    "bbassan@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-4",
+   "names": [
+    "Brook Bassan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6dae671ca1d86554c9ddd450be44d2fa3f93e497e282f76d3eb415d8c57f4242"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-5": {
+   "bytes": 142924,
+   "client": "token",
+   "emails": [
+    "danlewis@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-5",
+   "names": [
+    "Dan Lewis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9cbb9b59451592eeb3946f5ecc9ed00daf26b9448fec9a860208508eb3a4be79"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-6": {
+   "bytes": 194267,
+   "client": "token",
+   "emails": [
+    "district6@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-6",
+   "names": [
+    "Nichole Rogers"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b57220f31f0eddedaf82e90db1998039016182c6a33263791f9b2ced8960d5e3"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-7": {
+   "bytes": 145021,
+   "client": "token",
+   "emails": [
+    "tfiebelkorn@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-7",
+   "names": [
+    "Tammy Fiebelkorn"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0081f6313d238166bc0a273026985312a137f2bf676c1212e6631dce7991ba6c"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-8": {
+   "bytes": 180931,
+   "client": "token",
+   "emails": [
+    "district8@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-8",
+   "names": [
+    "Dan Champine"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bb67ab090925c0f293893ae82ee7c5d81f6a29f41fb584ee7c95ef2930d254eb"
+  },
+  "https://www.cabq.gov/council/find-your-councilor/district-9": {
+   "bytes": 143654,
+   "client": "token",
+   "emails": [
+    "rgrout@cabq.gov"
+   ],
+   "final": "https://www.cabq.gov/council/find-your-councilor/district-9",
+   "names": [
+    "Renée Grout"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1194a8a662b240dacbf1fd0de036154cc0043b020cf5217cf68ad8fdc04a9e3e"
+  },
+  "https://www.cabq.gov/mayor/mayor-tim-keller": {
+   "bytes": 125919,
+   "client": "token",
+   "final": "https://www.cabq.gov/mayor/mayor-tim-keller",
+   "names": [
+    "Tim Keller"
+   ],
+   "read": "2026-11-28",
+   "sha256": "435fe9d7a71edd446d8f6bbf489d7c0b63902b5e969f6a0e03670ffc319fdf45"
+  },
+  "https://www.cityofcarlsbadnm.com/Government/Elected-Officials": {
+   "bytes": 116858,
+   "client": "token",
+   "emails": [
+    "arforeman@cityofcarlsbadnm.com",
+    "etrodriguez@cityofcarlsbadnm.com",
+    "jjforrest@cityofcarlsbadnm.com",
+    "jochavez@cityofcarlsbadnm.com",
+    "kjniemeier@cityofcarlsbadnm.com",
+    "laflores@cityofcarlsbadnm.com",
+    "mcwalterscheid@cityofcarlsbadnm.com",
+    "mg@cityofcarlsbadnm.com"
+   ],
+   "final": "https://www.cityofcarlsbadnm.com/Government/Elected-Officials",
+   "names": [
+    "Anthony Foreman",
+    "Edward T. Rodriguez",
+    "J.J. Chavez",
+    "Jeff Forrest",
+    "Karla Niemeier",
+    "Lisa A. Anaya-Flores",
+    "Mark Walterscheid",
+    "Mary Garwood",
+    "Richard D. Lopez"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fd1f8acbe3232545e9e5a7ad364f747cc06814699705286c11016ca6a6141fc5"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=18": {
+   "bytes": 95159,
+   "client": "token",
+   "emails": [
+    "cbryant@plateautel.net"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=18",
+   "names": [
+    "Chris Bryant"
+   ],
+   "phones": [
+    "5757623509",
+    "5757637995"
+   ],
+   "read": "2026-11-28",
+   "sha256": "586e03c1754a0401e88100aa282f1f65a26c951ce0d6cf9b2fbd5a2e7f41444d"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=19": {
+   "bytes": 94090,
+   "client": "token",
+   "emails": [
+    "dzamora@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=19",
+   "names": [
+    "Debbie Zamora"
+   ],
+   "phones": [
+    "5757996112"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2bdd19487705fb6175fe8b909746b627ed2f23cf41f0c32c432a2881062faa6b"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=20": {
+   "bytes": 94080,
+   "client": "token",
+   "emails": [
+    "gtarson@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=20",
+   "names": [
+    "Gail Tarson"
+   ],
+   "phones": [
+    "5756936389"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fd2cba2fe98b666717711a2a1185d7cc83d7f205dc7f6684172751d1fcdf43f2"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=21": {
+   "bytes": 94080,
+   "client": "token",
+   "emails": [
+    "rporter@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=21",
+   "names": [
+    "Gene Porter"
+   ],
+   "phones": [
+    "5756935042"
+   ],
+   "read": "2026-11-28",
+   "sha256": "da042ed3864389553282edc329f585753ac98a1bd1945ac094df86f0a82ef224"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=22": {
+   "bytes": 94083,
+   "client": "token",
+   "emails": [
+    "gjones@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=22",
+   "names": [
+    "George Jones"
+   ],
+   "phones": [
+    "5757911411"
+   ],
+   "read": "2026-11-28",
+   "sha256": "b5e08f415f12e47a00a0f9455776d691393f5a3c4b1aebe81eef5ffa88cafde8"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=23": {
+   "bytes": 94085,
+   "client": "token",
+   "emails": [
+    "hcasaus@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=23",
+   "names": [
+    "Helen Casaus"
+   ],
+   "phones": [
+    "5757992725"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9e90f2081e217fd09c7b0c93f8888e95c20e7fff8493a68b6b23cd94190e5585"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=24": {
+   "bytes": 95112,
+   "client": "token",
+   "emails": [
+    "jgarza@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=24",
+   "names": [
+    "Juan F. Garza"
+   ],
+   "phones": [
+    "5757606364",
+    "5757639754"
+   ],
+   "read": "2026-11-28",
+   "sha256": "54fb955dfd1d1a16666fb3c043f60200c699fbb7a004acdadb9ce5c99c14ff74"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=25": {
+   "bytes": 95109,
+   "client": "token",
+   "emails": [
+    "mmorris@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=25",
+   "names": [
+    "Mike Morris"
+   ],
+   "phones": [
+    "5752146791"
+   ],
+   "read": "2026-11-28",
+   "sha256": "82c4fa784ee797daed1c06e8baa9cc2f7b2a7121d703517c533288d93ada799e"
+  },
+  "https://www.clovisnm.gov/m/directory/employee?eid=26": {
+   "bytes": 94078,
+   "client": "token",
+   "emails": [
+    "mpalla@cityofclovis.org"
+   ],
+   "final": "https://www.clovisnm.gov/m/directory/employee?eid=26",
+   "names": [
+    "Megan Palla"
+   ],
+   "phones": [
+    "5757602502"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e641ba140b8c729f5208395c4a39b17f784a4980f8f7a16c9edf7e686eaf3158"
+  },
+  "https://www.farmingtonnm.gov/141/Meet-Your-City-Council": {
+   "bytes": 118137,
+   "client": "token",
+   "emails": [
+    "jbkelly@farmingtonnm.gov",
+    "jjakino@farmingtonnm.gov",
+    "lrodgers@farmingtonnm.gov",
+    "slogan@farmingtonnm.gov"
+   ],
+   "final": "https://www.farmingtonnm.gov/141/City-Council",
+   "names": [
+    "Janis Jakino",
+    "Jeanine Bingham-Kelly",
+    "Linda Rodgers",
+    "Nate Duckett",
+    "Stewart Logan"
+   ],
+   "phones": [
+    "5055991105",
+    "5055991112",
+    "5055991141",
+    "5055991155"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f60377a94ae78fe9896e5fe9553a47b1230819bfcdb97e52e90b64580f62aec4"
+  },
+  "https://www.hobbsnm.gov/commission.html": {
+   "bytes": 23604,
+   "client": "token",
+   "emails": [
+    "calderon@valornet.com",
+    "cmills@hobbsnm.gov",
+    "dgerth@hobbsnm.gov",
+    "dpenick@hobbsnm.gov",
+    "fsmith@hobbsnm.gov",
+    "jonathan.sena@hobbsnm.gov",
+    "lfields@hobbsnm.gov"
+   ],
+   "final": "https://www.hobbsnm.gov/commission.html",
+   "names": [
+    "Christopher Mills",
+    "Don R. Gerth",
+    "Jonathan Sena",
+    "Joseph Calderon",
+    "Larron Fields",
+    "R. Finn Smith",
+    "Roy Dwayne Penick"
+   ],
+   "phones": [
+    "5753189725",
+    "5753698302",
+    "5753907162",
+    "5753917890",
+    "5759648999"
+   ],
+   "read": "2026-11-28",
+   "sha256": "36c5e23ba4f43ad1de7e1ea7bde6fde99b9333e931d9d9e383008c1b4c9b6f8b"
+  },
+  "https://www.lascruces.gov/government/city-council/": {
+   "bytes": 617,
+   "client": "hand",
+   "excerpt": "nm/data/source/councils/las-cruces-2026-11-28.txt",
+   "final": "https://www.lascruces.gov/government/city-council/",
+   "names": [
+    "Becky Corran",
+    "Bill Mattiace",
+    "Cassie McClure",
+    "Eric Enriquez",
+    "Johana Bencomo",
+    "John Munoz",
+    "Michael Harris"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9b6f36328a22ed4db6d401540ec6b706242300b6741d34a6fe0cb55f357dde61"
+  },
+  "https://www.roswell-nm.gov/Directory.aspx?DID=69": {
+   "bytes": 124811,
+   "client": "token",
+   "emails": [
+    "a.moore@roswell-nm.gov",
+    "c.arnold@roswell-nm.gov",
+    "c.marrujo@roswell-nm.gov",
+    "d.johnson@roswell-nm.gov",
+    "e.heldenbrand@roswell-nm.gov",
+    "j.halvorson@roswell-nm.gov",
+    "j.oropesa@roswell-nm.gov",
+    "mayortimjennings@roswell-nm.gov",
+    "r.corn@roswell-nm.gov"
+   ],
+   "final": "https://www.roswell-nm.gov/m/directory/department?did=69",
+   "names": [
+    "Angela Moore",
+    "Carlos Marrujo",
+    "Cristina Arnold",
+    "Darrell Johnson",
+    "Ed Heldenbrand",
+    "Juan Oropesa",
+    "Juliana Halvorson",
+    "Kurt Gass",
+    "Riley Armstrong",
+    "Robert Corn",
+    "Tim Jennings"
+   ],
+   "phones": [
+    "5053536669",
+    "5752916252",
+    "5753171568",
+    "5753174267",
+    "5754161165",
+    "5754163180",
+    "5754164516",
+    "5754200359",
+    "5756262043",
+    "5756263232"
+   ],
+   "read": "2026-11-28",
+   "sha256": "7f1cea4a846061c795fe883b21b6286f3c7435284ec44b10a6ce0b08ca16c855"
+  }
+ }
+}

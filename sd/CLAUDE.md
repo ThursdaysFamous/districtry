@@ -52,11 +52,41 @@ matches `/api/`.
 (layer 4): 310 records, 157 cities and 153 towns, every one an active government, under 1% of the state's
 land (1,438.5 of 196,345.1 km2, measured 2026-11-12). An empty card says the point is outside every city
 and town and that the county is the local government there, with the civil township where one is
-organized. No mayor or council member is named yet (gap `sd-municipal-officeholders`).
+organized.
+
+**THE 3 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL SINCE
+2026-11-27** (Sioux Falls, Rapid City and Aberdeen). No state office's list of city officials has been read, so
+`data/source/sd-city-council-seats.json` writes each city's mayor and members down by hand from the
+city's own pages, and `sd/scripts/build_sd_city_councils.py`, through the fleet module
+`scripts/city_councils.py`, re-reads every page it cites on each build and refuses to write unless
+every name is on its page; the builder's docstring says how each city elects and what says so (the
+city's page, its charter, state law, or election results). The card ships network-first as
+`sd-city-councils.json`, and every seat says whether its ward's own voters or the whole city elect
+it. Every page is read by this project's own reader; Sioux Falls's charter, which says which
+seats are at large, was read once by hand in Adam's Chrome. All three elect members by ward or district; Sioux Falls's and Aberdeen's districts are drawn
+on the City Council District layer (below), and for Rapid City the card says why not. A member's own e-mail address or number ships where the city's page prints it
+beside that member alone. The weekly re-read is `.github/workflows/watch-city-council-pages.yml`,
+and the pages it cannot read are a monthly row in `WATCH.md`. Every smaller city and every town names nobody (gap
+`sd-municipal-officeholders`).
+
+**THE CITY COUNCIL DISTRICT LAYER DRAWS 9 DISTRICTS IN SIOUX FALLS AND ABERDEEN** (`city-ward`, since
+2026-11-28), each from the city's own map, built by `sd/scripts/build_sd_city_wards.py` through the fleet
+module `scripts/city_ward_maps.py` (Douglas-Peucker at 4 m), cache-first as `sd-city-wards.json`. Rapid
+City elects by ward and is not drawn (`NOT_DRAWN` in the council builder): no map of its wards that can
+be read as lines was found. The card names the member or members for the district from the council
+file. The quarterly re-read is a row in `WATCH.md`.
 
 **THE SCHOOL LAYER IS ONE TILING.** TIGER holds 147 unified districts for South Dakota and nothing on its
 elementary or secondary layers (measured 2026-11-12), so those two layers are not drawn. No school board
 member is named yet (gap `sd-school-board-members`).
+
+**THE TOWNSHIP OR CITY LAYER DRAWS ALL 1,327 OF SOUTH DAKOTA'S COUNTY SUBDIVISIONS**
+(`county-subdivision`, since 2026-11-27, under the County layer), from a tile archive mirrored from
+TIGERweb's layer 1: 898 civil townships the Census records as active governments, one it records as
+inactive, 108 unorganized territories it draws for counting people, and 166 cities and 154 towns it
+counts as areas of their own. The card names the subdivision and its county and states its
+functional status in the Census's own terms; a status it does not know prints no row. No township
+officer is named (gap `sd-township-officers`).
 
 **NO COUNTY OFFICIAL IS NAMED YET**, and the card says so rather than leave a reader to assume the office
 is empty. Each county is governed by an elected board of county commissioners and elects officers such
@@ -83,6 +113,16 @@ made 1.32 MB, the Rosebud trust land alone in 580 parts, so it goes through one 
 at 3 m and is 603 KB (163 KB gzipped), the worst stray 3.4 m against a 25 m ceiling (`SIMPLIFY` in
 `scripts/build_tribal_areas.py`). The other eleven nations' councils are not carried yet
 (`ROSTER_NOT_SOUGHT`), recorded in gap `sd-tribal-government`.
+
+**THE COURT LAYER DRAWS SOUTH DAKOTA'S 7 JUDICIAL CIRCUITS AND NAMES THEIR JUDGES**
+(`sd-judicial-circuit`, since 2026-11-27). Each circuit is whole counties, dissolved from
+`state-counties.json` by `scripts/build_state_courts.py` from the Unified Judicial System's circuit
+pages; each circuit's contacts page names its circuit judges (45, read 2026-11-27; magistrates are
+not kept), in a dated excerpt in `data/source/courts/sd-courts.txt`, shipped network-first as
+`sd-district-judges.json`. The card says the circuit's voters elect its judges in a nonpolitical
+election for eight-year terms and the Governor fills a seat that comes open early (South Dakota
+Constitution, Article V, section 7). No job refreshes the names; the monthly re-read is a row in
+`WATCH.md`.
 
 **THE ZIP LAYER HIDES OUTSIDE SOUTH DAKOTA.** A ZCTA carries no state field, so over the line the
 live service answers with a neighbouring state's ZIP. The coverage test reads the shipped outline,
@@ -112,8 +152,8 @@ every other instance via `scripts/compose_app.py`.
 
 - Metro: South Dakota (`southdakota`) — https://districtry.com/sd/
 - Geocoders: address Photon (South Dakota-bounded type-ahead); unbounded Photon (whole-coverage, sibling-instance lookup); POI Nominatim (office-address pin lookup, South Dakota-bounded, serial >=1s queue)
-- Ground truth: 44.36706,-100.34604 (South Dakota State Capitol, 500 East Capitol Avenue, Pierre, Hughes County) → county Hughes County; us-house Congressional District (at Large); sd-senate 24; sd-house 24. Negative point 46.05000,-100.10000 (Emmons County, North Dakota, north of the South Dakota line — outside South Dakota and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names North Dakota here (control: the South Dakota State Capitol returns South Dakota), none of the state's shipped boundary files contains it, and of every outline in the fleet only North Dakota's does (North Dakota goes live in the same change as South Dakota). South Dakota borders no water and no other country, and every one of its neighbours (North Dakota, Minnesota, Iowa, Nebraska, Wyoming and Montana) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.).
-- Layers: 11 registered (political 4, safety 2, schools 1, geography 4); `registerLayer(` floor 8. Debug namespace `window.SouthDakotaExplorer`.
+- Ground truth: 44.36706,-100.34604 (South Dakota State Capitol, 500 East Capitol Avenue, Pierre, Hughes County) → county Hughes County; us-house Congressional District (at Large); sd-senate 24; sd-house 24; sd-judicial-circuit Sixth Judicial Circuit. Negative point 46.05000,-100.10000 (Emmons County, North Dakota, north of the South Dakota line — outside South Dakota and inside permalink_gate, so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names North Dakota here (control: the South Dakota State Capitol returns South Dakota), none of the state's shipped boundary files contains it, and of every outline in the fleet only North Dakota's does (North Dakota goes live in the same change as South Dakota). South Dakota borders no water and no other country, and every one of its neighbours (North Dakota, Minnesota, Iowa, Nebraska, Wyoming and Montana) is live once this change lands, so no point this app's gate reaches lies outside every instance: the point stays where it is, as Illinois's sits in Indiana's waters, and a selection the app makes from its own link never leaves for another app.).
+- Layers: 14 registered (political 6, safety 2, schools 1, geography 5); `registerLayer(` floor 10. Debug namespace `window.SouthDakotaExplorer`.
 - Scheduled workflows: `update-sd-congress-roster.yml` (Wed 23:17 UTC); `update-sd-legislature-roster.yml` (Thu 23:17 UTC); `sd-validate-sources.yml` (2nd of month 23:17 UTC).
 - Source registry: `sd/scripts/validate_sources.py` (machine-checked monthly)
 <!-- ==== GENERATED:END metro-facts ==== -->
@@ -178,8 +218,9 @@ the others).
 **Honesty rules (non-negotiable):** officeholder data is never guessed — where no verifiable
 roster source exists, cards say who is not named instead of inventing a name. The chamber cards
 degrade to the district + the chamber's own member list on a roster miss, and a vacant or unlisted
-seat says so with the day it was read; the County, municipality and school district cards carry no
-roster and **say so on the card**. External strings always render through
+seat says so with the day it was read; the County and school district cards carry no roster and
+**say so on the card**, and the City or Town card names the mayor and council of
+the cities of 25,000 people or more and says so on the card for every other city or town. External strings always render through
 `sanitize()`/`textContent`. Roster refreshes always land as PRs for review — never as direct commits
 to main.
 

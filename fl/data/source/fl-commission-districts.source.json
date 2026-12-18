@@ -1,0 +1,149 @@
+{
+ "districts_per_geoid": {
+  "12009": 5,
+  "12033": 5,
+  "12057": 4,
+  "12073": 5,
+  "12086": 13,
+  "12103": 4,
+  "12115": 5,
+  "12127": 5
+ },
+ "fetched": "2026-12-06",
+ "fingerprint": {
+  "districts": 46,
+  "sha256": "dcf76dd642b9dc8cdd4b611762033a33365c49f85b6247b493d7ca0253c3b493"
+ },
+ "places_layer": "fl/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "9b159349fe14fbe5ace1530c57bc57c44d5c2ac33aacee11a846a9244756d1ed",
+ "sources": {
+  "12009": {
+   "city": "Brevard County",
+   "covers_place_pct": 83.1,
+   "field": "CNTYCOM",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "881b511af2dbfe04c2036779e5a20301dbf3590dc9a0839d9bfa42f0165bc330"
+   },
+   "item": "6cc1bd967cce48e0950d4cfe28e1ce0f",
+   "layer": "https://gis.brevardfl.gov/gissrv/rest/services/Base_Map/General_WKID2881/MapServer/1",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "12033": {
+   "city": "Escambia County",
+   "covers_place_pct": 59.6,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "39ec7356f5a9c8d69ecbea10e5f8021f9f082675b6acc7f354f5c39374a0898f"
+   },
+   "item": null,
+   "layer": "https://gismaps.myescambia.com/arcgis/rest/services/Individual_Layers/Commissioner_Districts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "12057": {
+   "city": "Hillsborough County",
+   "covers_place_pct": 99.5,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "4f633867ab664b5098bbc2d9fbabe3b9723a282f56cc9b0b9a318bfa85155029"
+   },
+   "item": null,
+   "layer": "https://maps.hillsboroughcounty.org/arcgis/rest/services/DSD_Viewer_Services/DSD_Viewer_Governance/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "12073": {
+   "city": "Leon County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "46f75de60e6332836f9c10c7ae41405a7ace66876f4fe1bbe1e9df337f765af8"
+   },
+   "item": null,
+   "layer": "https://intervector.leoncountyfl.gov/intervector/rest/services/MapServices/SOE_DistrictsCurrent_D_WM/MapServer/1",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "12086": {
+   "city": "Miami-Dade County",
+   "covers_place_pct": 82.8,
+   "field": "ID",
+   "fingerprint": {
+    "districts": 13,
+    "sha256": "26d73be1a449490c2593c1ea2f7d9bb1df175c0250eede1f82cf9b52c01602b6"
+   },
+   "item": null,
+   "layer": "https://gisweb.miamidade.gov/arcgis/rest/services/MD_CommissionDistrict/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 13,
+   "where": "1=1"
+  },
+  "12103": {
+   "city": "Pinellas County",
+   "covers_place_pct": 52.6,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "b38bc456c423fb1e75b3a2a240b10c7fde7b8906fd9e3435b0d0ae80a3a99cbf"
+   },
+   "item": null,
+   "layer": "https://egis.pinellas.gov/gis/rest/services/PublicWebGIS/Districts/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "12115": {
+   "city": "Sarasota County",
+   "covers_place_pct": 61.4,
+   "field": "districtnumber",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "ea64ab403321dd7d2a0d22c67afd0acb44828cb6e7af1148885d542bc76f1a06"
+   },
+   "item": "304d7d8741224031b6814109477e5241",
+   "layer": "https://ags3.scgov.net/server/rest/services/Hosted/BCCDistrictAdopted/FeatureServer/0",
+   "layer_edited": "2026-11-19T18:10:08Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "12127": {
+   "city": "Volusia County",
+   "covers_place_pct": 88.1,
+   "field": "COUNCIL",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "597f45437f76ce3d7a17b184cae99f93519ea18f71c2bd76975f3182b57e9d82"
+   },
+   "item": null,
+   "layer": "https://maps5.vcgov.org/arcgis/rest/services/Redistricting/MapServer/18",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

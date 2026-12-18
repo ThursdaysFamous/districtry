@@ -1,0 +1,804 @@
+{
+ "districts_per_geoid": {
+  "4804000": 5,
+  "4805000": 10,
+  "4805372": 5,
+  "4806128": 6,
+  "4807000": 4,
+  "4810912": 5,
+  "4814920": 4,
+  "4817000": 5,
+  "4819000": 14,
+  "4821628": 5,
+  "4824000": 8,
+  "4825452": 5,
+  "4827000": 10,
+  "4828068": 6,
+  "4829000": 8,
+  "4829336": 7,
+  "4830464": 6,
+  "4830920": 6,
+  "4832372": 5,
+  "4835000": 11,
+  "4837000": 6,
+  "4839952": 3,
+  "4841212": 6,
+  "4841440": 6,
+  "4841464": 8,
+  "4845000": 6,
+  "4845744": 4,
+  "4848072": 4,
+  "4850256": 4,
+  "4850820": 6,
+  "4853388": 5,
+  "4858820": 4,
+  "4863284": 4,
+  "4864472": 6,
+  "4865000": 10,
+  "4866644": 8,
+  "4868636": 4,
+  "4870808": 4,
+  "4872176": 4,
+  "4872368": 6,
+  "4872392": 4,
+  "4872530": 4,
+  "4874144": 6,
+  "4875428": 6,
+  "4877272": 4
+ },
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "districts": 267,
+  "sha256": "22e19cf196ac1bf38aa539ac0384d5cf8bf23993453d574b720a89885c923cb7"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "02788ca63ee5f2b69c4b208c7550b8e3889bbd1b9673e9489ce1357df8d83d90",
+ "sources": {
+  "4804000": {
+   "city": "Arlington",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "0dceb1992ffe291aff5e9c79c1e7d58d4924efd2472a97354ede95d44d573f12"
+   },
+   "item": null,
+   "layer": "https://gis2.arlingtontx.gov/agsext2/rest/services/OpenData/OD_PoliticalBoundary/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "DISTRICTID >= 1 AND DISTRICTID <= 5"
+  },
+  "4805000": {
+   "city": "Austin",
+   "covers_place_pct": 99.9,
+   "field": "COUNCIL_DISTRICT",
+   "fingerprint": {
+    "districts": 10,
+    "sha256": "2dc65e7337fba9168a3fa737aebd646fb6e1152c35f30906ec945109ffa54a8c"
+   },
+   "item": "8251869f87e24d3abff3d7a36fc7c4f4",
+   "layer": "https://services.arcgis.com/0L95CJ0VTaxqcmED/arcgis/rest/services/BOUNDARIES_single_member_districts/FeatureServer/0",
+   "layer_edited": "2026-11-28T00:39:37Z",
+   "outside_place_pct": 6.9,
+   "part_records_joined": 0,
+   "records": 10,
+   "where": "1=1"
+  },
+  "4805372": {
+   "city": "Balch Springs",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "0ff518f5518be14538079aa5274564c76c270ca2505c8266be2641e244d6e226"
+   },
+   "item": "20825f7c0ae44690b550bb2e103fe8ef",
+   "layer": "https://services5.arcgis.com/HmZrfXtpyBP9VLYQ/arcgis/rest/services/District_Boundaries/FeatureServer/1",
+   "layer_edited": "2026-01-12T18:39:13Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4806128": {
+   "city": "Baytown",
+   "covers_place_pct": 98.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "31bba3d0799a038badf0f0d39f7d6b206926e541a73e728ed371cc54547ba4bc"
+   },
+   "item": "38480f5621464fad9e638b879c7e4731",
+   "layer": "https://services8.arcgis.com/2iaYWEMdQLPv0ZUw/arcgis/rest/services/Council_Districts/FeatureServer/7",
+   "layer_edited": "2026-02-18T15:44:28Z",
+   "outside_place_pct": 1.9,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4807000": {
+   "city": "Beaumont",
+   "covers_place_pct": 99.8,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f8145e2b6471d5d4c7383e3da765982847fe0abb9ec76593dac81a9cca15f148"
+   },
+   "item": "893bbe2d650c45edb13a03343afa0fb1",
+   "layer": "https://services.arcgis.com/wyDgaTdYqIafVmj4/arcgis/rest/services/Ward_Map_WFL1/FeatureServer/0",
+   "layer_edited": "2025-10-21T13:20:05Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4810912": {
+   "city": "Bryan",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "699586ffbb56064a382cba95a70fe542dabb6dc70efd30096f4bdd4c663eb819"
+   },
+   "item": null,
+   "layer": "https://maps.bryantx.gov/server/rest/services/PublishedWebMapServices/Council/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4814920": {
+   "city": "Cibolo",
+   "covers_place_pct": 99.4,
+   "field": "Place",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3e6edfa7e8904e8dc44561a93c7c237d25cd3687826f2df2287ec0b8c40e494e"
+   },
+   "item": "d70225b74828487184627aae84c53bbc",
+   "layer": "https://services3.arcgis.com/D32JCd9p0r1BYMwd/arcgis/rest/services/2023_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-09-29T21:04:29Z",
+   "outside_place_pct": 1.6,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4817000": {
+   "city": "Corpus Christi",
+   "covers_place_pct": 99.7,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "f9d5eadd09ceb86eb5c9aeee019798177f8aa01c1fc2a77e0cc97bd5ce2fb1bb"
+   },
+   "item": "233a6083600842b88d130e4a0f9e1ec4",
+   "layer": "https://services.arcgis.com/0J4ZNc4NaTguvRy0/arcgis/rest/services/Single_Member_District/FeatureServer/0",
+   "layer_edited": "2025-01-16T04:23:30Z",
+   "outside_place_pct": 5.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4819000": {
+   "city": "Dallas",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 14,
+    "sha256": "e2a72b65950a56c78277fb59bd71dbf2d3f3b258345b81110696245a5be9c4a0"
+   },
+   "item": "7c6653c150514ffc996b26c953492973",
+   "layer": "https://services2.arcgis.com/rwnOSbfKSwyTBcwN/arcgis/rest/services/CouncilBoundaries/FeatureServer/0",
+   "layer_edited": "2025-06-16T18:43:56Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 14,
+   "where": "1=1"
+  },
+  "4821628": {
+   "city": "Duncanville",
+   "covers_place_pct": 99.8,
+   "field": "City_SMD",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "71b42a922236813d63a9df9b95a96821dc2b88a0093cac6795a9fad1d50a1801"
+   },
+   "item": "9b6c230c902d4a539e370844d3edf830",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/City_SMD_20250722/FeatureServer/0",
+   "layer_edited": "2026-04-14T17:02:41Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "FIRST_City_Whole='Duncanville'"
+  },
+  "4824000": {
+   "city": "El Paso",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "92442f793c7488561fe5938a16c8bcc4cffd25e8ea98259b5ae1229208ee531c"
+   },
+   "item": null,
+   "layer": "https://gis.elpasotexas.gov/arcgis/rest/services/RepresentativeDistricts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "4825452": {
+   "city": "Farmers Branch",
+   "covers_place_pct": 99.8,
+   "field": "City_SMD",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "14ccae6cc198cd5f7677810a0699971b164da6d8cd4c26db30aea1201c3e3374"
+   },
+   "item": "9b6c230c902d4a539e370844d3edf830",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/City_SMD_20250722/FeatureServer/0",
+   "layer_edited": "2026-04-14T17:02:41Z",
+   "outside_place_pct": 1.5,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "FIRST_City_Whole='Farmers Branch'"
+  },
+  "4827000": {
+   "city": "Fort Worth",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 10,
+    "sha256": "b377dca7db6077974d5059f3ba6340a26beae87dad34f92e84f986ede893087e"
+   },
+   "item": null,
+   "layer": "https://mapit.fortworthtexas.gov/ags/rest/services/CIVIC/OpenData_Boundaries/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 10,
+   "where": "1=1"
+  },
+  "4828068": {
+   "city": "Galveston",
+   "covers_place_pct": 25.0,
+   "field": "DISTRICTNO",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "c19622432fd618c08eb1cab0487195e82125ebf9d15fd765863fb4aed45461c7"
+   },
+   "item": "395b5e17cec544cfb4c4038b6faecd21",
+   "layer": "https://services2.arcgis.com/uGo7PKALPg93ZiO2/arcgis/rest/services/City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-06-16T13:35:36Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4829000": {
+   "city": "Garland",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT_NUMBER",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "92cfb03e0ae2d24c5c52e1b5e81dce2c5bda8e378d3356ad59bbd7d94d2070e0"
+   },
+   "item": "23676ab7610f422992fb793e350aa9bc",
+   "layer": "https://maps2.garlandtx.gov/server1/rest/services/BASEMAP/COUNCIL_DISTRICTS/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "4829336": {
+   "city": "Georgetown",
+   "covers_place_pct": 99.4,
+   "field": "District",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "851b91e98286a3988ada1d197a309043a28ee34bd162858c8935eaa414061628"
+   },
+   "item": null,
+   "layer": "https://gis.georgetowntexas.gov/arcgis/rest/services/PublicWebMaps/CityCouncilDistricts_WebMap/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.9,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "4830464": {
+   "city": "Grand Prairie",
+   "covers_place_pct": 92.0,
+   "field": "DISTRICT_NUM",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "f40c4230cd814a04c4f1e6b8233ff4b41cc4ce60efdf1c9ba549d6c9ce31cac3"
+   },
+   "item": "028ce7e0204e4b84882f4aafa85acee3",
+   "layer": "https://services2.arcgis.com/CqeHAxo0ujDIfHnl/arcgis/rest/services/Council_Districts/FeatureServer/373",
+   "layer_edited": "2026-10-08T20:31:08Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4830920": {
+   "city": "Greenville",
+   "covers_place_pct": 99.7,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "ba5f3d3c984f4cc0154c784f10cbb3b42f2ab37260c1dde69f601bde50794c5a"
+   },
+   "item": "f841d4be09b84ab5a56cf216756dc94e",
+   "layer": "https://services3.arcgis.com/PbnvqazCuoNZ4rzO/arcgis/rest/services/CityCouncil/FeatureServer/432",
+   "layer_edited": "2026-08-10T18:38:26Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4832372": {
+   "city": "Harlingen",
+   "covers_place_pct": 98.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "8257ee4b049f0186f7499377f5ccb480e839ed56b5f5c76f7cbfa5ce8095e4cb"
+   },
+   "item": "4a8014cba02248999e36f319994b4dca",
+   "layer": "https://services3.arcgis.com/gSCPzHZGMdbiljnH/arcgis/rest/services/Harlingen_Single_Member_Districts_2022/FeatureServer/0",
+   "layer_edited": "2026-01-26T23:15:58Z",
+   "outside_place_pct": 1.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4835000": {
+   "city": "Houston",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 11,
+    "sha256": "6865f42279cb4ecaf130f1dbc12430b07ec281dd60a3ac436d9db715fef9b806"
+   },
+   "item": "329a0df8096c4d4a8152fdbdb822a9cc",
+   "layer": "https://services.arcgis.com/NummVBqZSIJKUeVR/arcgis/rest/services/CouncilDistrict2024/FeatureServer/0",
+   "layer_edited": "2023-09-15T13:29:19Z",
+   "outside_place_pct": 3.9,
+   "part_records_joined": 0,
+   "records": 11,
+   "where": "1=1"
+  },
+  "4837000": {
+   "city": "Irving",
+   "covers_place_pct": 99.8,
+   "field": "City_SMD",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "d03f1c8a70f13387475fd621e0484b360a0338e91af0f635da66a6bc750e1034"
+   },
+   "item": "9b6c230c902d4a539e370844d3edf830",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/City_SMD_20250722/FeatureServer/0",
+   "layer_edited": "2026-04-14T17:02:41Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "FIRST_City_Whole='Irving'"
+  },
+  "4839952": {
+   "city": "Kyle",
+   "covers_place_pct": 99.6,
+   "field": "District",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "9488872f330786302db842f5f648f92399b9a73d305c9f897bc3d348f0a5f26a"
+   },
+   "item": "13b82250cc6d4cb291dbfd365e854e55",
+   "layer": "https://utility.arcgis.com/usrsvcs/servers/bf8ee5e64eff46598ba7d5984055356e/rest/services/KCH-ESRI/VotingDistrict/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "4841212": {
+   "city": "Lancaster",
+   "covers_place_pct": 99.7,
+   "field": "City_SMD",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "642ff10ca96335ec8cd598deaa72e5c26af7ca300dcfbc40f0143b8d4f87d3ca"
+   },
+   "item": "9b6c230c902d4a539e370844d3edf830",
+   "layer": "https://services3.arcgis.com/zqe2kwz79KUqUvxC/arcgis/rest/services/City_SMD_20250722/FeatureServer/0",
+   "layer_edited": "2026-04-14T17:02:41Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "FIRST_City_Whole='Lancaster'"
+  },
+  "4841440": {
+   "city": "La Porte",
+   "covers_place_pct": 98.1,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "2b1b4351379ed3d054ad546de0696bd51d7c7f36b43278be5c6d8773b617eedd"
+   },
+   "item": "9f40c653c73a445a82eef68651c7fbfd",
+   "layer": "https://services3.arcgis.com/K8W2oZWmBOVHwjhP/arcgis/rest/services/COUNCIL_DISTRICTS_Web_AppBuilder_Single_Services/FeatureServer/0",
+   "layer_edited": "2024-07-05T13:42:04Z",
+   "outside_place_pct": 1.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4841464": {
+   "city": "Laredo",
+   "covers_place_pct": 98.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "e4508e084c27c55bb13ee9b2ea6dd9adde98513f36c17ecdbb98294d3bf4bf1f"
+   },
+   "item": "484708de77b7482398401a9250572562",
+   "layer": "https://services3.arcgis.com/h9QEFLHkUI1SIRs7/arcgis/rest/services/OL___Council_Districts__New_/FeatureServer/4",
+   "layer_edited": "2025-02-12T20:35:52Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "4845000": {
+   "city": "Lubbock",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "a3f77979c9073daddcd704adcff5402899a6f9431838ac515bb55aeb7c9091ca"
+   },
+   "item": "16b5b0254a884ef88294089a5d30d09c",
+   "layer": "https://services2.arcgis.com/eYXun6c1pgy8Qpta/arcgis/rest/services/Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-04-22T19:06:12Z",
+   "outside_place_pct": 1.2,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4845744": {
+   "city": "McKinney",
+   "covers_place_pct": 99.7,
+   "field": "DIST",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "04e8eb40b896506b60d06d40f15c86212dbb8ef125867a616a3465595dcae672"
+   },
+   "item": null,
+   "layer": "https://maps.mckinneytexas.org/mckinney/rest/services/OpenData/Addresses_Boundaries/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 4.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4848072": {
+   "city": "Midland",
+   "covers_place_pct": 99.9,
+   "field": "SUBTYPEFIELD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "b7ff7da8c3b65576d3107a43b39c556d11a7815e2bb70d772dd34c6aa53c940c"
+   },
+   "item": "034e34aceb3e440e81bc27cbba075488",
+   "layer": "https://services.arcgis.com/0H6bQdxd9223gQB5/arcgis/rest/services/Council_District_Collab/FeatureServer/2",
+   "layer_edited": "2026-11-16T17:32:34Z",
+   "outside_place_pct": 1.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "SUBTYPEFIELD <= 4"
+  },
+  "4850256": {
+   "city": "Nacogdoches",
+   "covers_place_pct": 99.9,
+   "field": "ward",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "0070e145a983367a2280f442e6d8ad3ee05a542099c81f5a72073f0d1a221fef"
+   },
+   "item": "c35bdfc17233497f8293bf43a54800c2",
+   "layer": "https://services.arcgis.com/yA8uipuHzEEjGgU1/arcgis/rest/services/Boundaries_Sync/FeatureServer/41",
+   "layer_edited": "2026-05-14T21:25:25Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 1,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4850820": {
+   "city": "New Braunfels",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "b92e9fa71cabfff70ad5baa122b105859a8fd0fec52fbf010eefe481b979e9cd"
+   },
+   "item": "74fd6713a3b541e184433d8edfc33d4f",
+   "layer": "https://gismaps.newbraunfels.gov/arcserverwa22/rest/services/OpenData/AddressesBoundaries/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.8,
+   "part_records_joined": 7,
+   "records": 13,
+   "where": "1=1"
+  },
+  "4853388": {
+   "city": "Odessa",
+   "covers_place_pct": 99.5,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "27004599326a1adaa5e4111c4b5dd67c53ac4ebed046e568409b12ff525e5225"
+   },
+   "item": "e319d33539684f9c9f61ac336fcf46f5",
+   "layer": "https://services6.arcgis.com/96XBo0KviQ3nV6zg/arcgis/rest/services/Local_District_(public_view)/FeatureServer/4",
+   "layer_edited": "2026-11-25T16:19:09Z",
+   "outside_place_pct": 1.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "DISTRICTID <> '0'"
+  },
+  "4858820": {
+   "city": "Port Arthur",
+   "covers_place_pct": 95.6,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "33ea49e27ebca1fbbecec828e6ac0e9230604f7463926fd3902838adab011259"
+   },
+   "item": "b0d23c64a5d34c1084b8c7558f28c564",
+   "layer": "https://services1.arcgis.com/kFBW8xGuknyS8WK0/arcgis/rest/services/Official_Redistricting_Lines_for_Port_Arthur_/FeatureServer/0",
+   "layer_edited": "2022-09-07T16:24:30Z",
+   "outside_place_pct": 20.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4863284": {
+   "city": "Rosenberg",
+   "covers_place_pct": 99.4,
+   "field": "DIST",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "701967ee53fa6d9cb0a289582fee65a43fb68bfba33eefdccef8c40b8c63f5e3"
+   },
+   "item": "43d1812f97904c82b0be0410a86e88f2",
+   "layer": "https://maps.rosenbergtx.gov/server/rest/services/AGOL/AGOL_INDV_CouncilDistricts/FeatureServer/39",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4864472": {
+   "city": "San Angelo",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "6c0f61f104b3fa02e9603e508593939e276b5b27cfd71ce1a6fd965e24d32109"
+   },
+   "item": "b309d3212a834f9db15ecc15d1a7cab9",
+   "layer": "https://services7.arcgis.com/FMMKUgitF67uKfgb/arcgis/rest/services/elections_p/FeatureServer/2",
+   "layer_edited": "2025-07-01T15:12:36Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4865000": {
+   "city": "San Antonio",
+   "covers_place_pct": 99.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 10,
+    "sha256": "b463994a55be143777f0b38f4f87fe309de7658451b0cd4fef74e26170d01178"
+   },
+   "item": "513cfef832df4b7489a2df499972401f",
+   "layer": "https://services.arcgis.com/g1fRTDLeMgspWrYp/arcgis/rest/services/CouncilDistricts/FeatureServer/2",
+   "layer_edited": "2026-11-16T16:30:50Z",
+   "outside_place_pct": 0.6,
+   "part_records_joined": 0,
+   "records": 10,
+   "where": "1=1"
+  },
+  "4866644": {
+   "city": "Seguin",
+   "covers_place_pct": 99.6,
+   "field": "council_district",
+   "fingerprint": {
+    "districts": 8,
+    "sha256": "d3e3765d3549532154aada79b56cf8cb23647248a3afa94044b105b096213980"
+   },
+   "item": "e2a2fe35cda34abd97956e0f8f09ed9f",
+   "layer": "https://gis.seguintexas.gov/arcgis/rest/services/Data_Download/Council_Districts_Open_Data/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 2.8,
+   "part_records_joined": 0,
+   "records": 8,
+   "where": "1=1"
+  },
+  "4868636": {
+   "city": "Socorro",
+   "covers_place_pct": 99.3,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "67942cea9e8d04a6fd51b40435cc2ec5a182ca8b7813d9f676c5da33e641365c"
+   },
+   "item": "0a7c562969bc45cf894f4e8164924504",
+   "layer": "https://services7.arcgis.com/qFZTU3XIcy565xhg/arcgis/rest/services/Districts_2022/FeatureServer/36",
+   "layer_edited": "2024-12-27T22:59:05Z",
+   "outside_place_pct": 1.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "DISTRICT <> 'At-Large'"
+  },
+  "4870808": {
+   "city": "Sugar Land",
+   "covers_place_pct": 99.7,
+   "field": "District",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3cc234426ba8bd24089289f0bab08ca8e7bf8d1e1ced3ef8691de7c92f37165d"
+   },
+   "item": "f59556ab700e404781e628e83aa6dde2",
+   "layer": "https://interactivemaps.sugarlandtx.gov/512/rest/services/Interactive_Map/Voting_Council_District_Map/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4872176": {
+   "city": "Temple",
+   "covers_place_pct": 96.9,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e490e741db84664548abbd70ceae6d69410f210b81fd2e135c195124e50fae98"
+   },
+   "item": "48a2ff9b1ba34441a510fb8405082086",
+   "layer": "https://services3.arcgis.com/jjDKBbyoUNyhuTYf/arcgis/rest/services/TempleCi_CD_IP1_JPB_EDGE_Export_AdoptedDec162021/FeatureServer/0",
+   "layer_edited": "2022-01-07T18:41:03Z",
+   "outside_place_pct": 0.6,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4872368": {
+   "city": "Texarkana",
+   "covers_place_pct": 99.9,
+   "field": "districtid",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "a55116992aad45306bc4ca02d27e40e9583c837fbc6cb7dc5f2c6caa7f4f3fee"
+   },
+   "item": "b270a22b98d44ae8a2ae4b2a2eaa6bfd",
+   "layer": "https://utility.arcgis.com/usrsvcs/servers/7e895da725f847c38be60f72aa97e1c1/rest/services/TxkTXWards/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4872392": {
+   "city": "Texas City",
+   "covers_place_pct": 98.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "75652637ae9f47a30d3fa58e931158906126655b1c0721d7f00b5ef308d8a650"
+   },
+   "item": "be2bf14d7f6c4c8eb595b30ac1fc19e9",
+   "layer": "https://services7.arcgis.com/2iAOv9D7729Bn31m/arcgis/rest/services/Commissioner_Districts_ReadOnly_view/FeatureServer/17",
+   "layer_edited": "2025-12-24T17:54:47Z",
+   "outside_place_pct": 2.9,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4872530": {
+   "city": "The Colony",
+   "covers_place_pct": 84.1,
+   "field": "PLACE",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "81b749289ef183d7a2525fcf0c867494473bb85cfbd11495cde92912abd0846d"
+   },
+   "item": "4fe371a8904c45eda1914a18a1541079",
+   "layer": "https://services7.arcgis.com/NtagReHcEIgwlvoP/arcgis/rest/services/Council_Districts/FeatureServer/140",
+   "layer_edited": "2024-11-08T16:34:30Z",
+   "outside_place_pct": 2.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4874144": {
+   "city": "Tyler",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "ee5832cb4512231495ddaf1d3ac5e83deff514a63d7d6da76a69b1d79b5a5ed1"
+   },
+   "item": "1081bf680c7d4bb7a28e05c52319bb79",
+   "layer": "https://gis.cityoftyler.net/arcgis/rest/services/Tyler_Council_Districts/FeatureServer/4",
+   "layer_edited": null,
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "4875428": {
+   "city": "Victoria",
+   "covers_place_pct": 99.6,
+   "districts": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "field": "District",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e622d00b3d08289d5d0aab174d88ab8f5c2ee4ffb1ecb3bfa55c42429de39cc2"
+   },
+   "item": "329e5eb68c93423a81cf901f6c4ec675",
+   "layer": "https://services6.arcgis.com/z8Duli34FfmN3nn5/arcgis/rest/services/City_of_Victoria_Council_Districts/FeatureServer/0",
+   "layer_edited": "2023-08-24T21:56:10Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4875428-sd": {
+   "city": "Victoria",
+   "covers_place_pct": 99.6,
+   "districts": [
+    "5",
+    "6"
+   ],
+   "field": "District",
+   "fingerprint": {
+    "districts": 2,
+    "sha256": "ddf23f75008499c10571f88d1153dc7f41ea9202a06f7987357fbce146b47e7c"
+   },
+   "item": "86406a549f924101b8bdac8bc6b163a0",
+   "layer": "https://services6.arcgis.com/z8Duli34FfmN3nn5/arcgis/rest/services/City_of_Victoria_Super_Council_Districts/FeatureServer/0",
+   "layer_edited": "2023-08-24T22:00:39Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 2,
+   "where": "1=1"
+  },
+  "4877272": {
+   "city": "Weslaco",
+   "covers_place_pct": 99.4,
+   "field": "District_N",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "848aae122c8760228e523f88f5cc62f341f8a9874c8fa26e5630ba1d26e7bc65"
+   },
+   "item": "2090041330df4656ab0813f2d00887d9",
+   "layer": "https://services7.arcgis.com/9yzEIJbAp0HzkDjg/arcgis/rest/services/COW_SINGLE_MEMBER_DISTRICTS/FeatureServer/2",
+   "layer_edited": "2026-09-07T21:01:58Z",
+   "outside_place_pct": 0.8,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}

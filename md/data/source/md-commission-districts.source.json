@@ -1,0 +1,234 @@
+{
+ "districts_per_geoid": {
+  "24003": 7,
+  "24005": 9,
+  "24013": 5,
+  "24017": 4,
+  "24019": 5,
+  "24021": 5,
+  "24025": 6,
+  "24027": 5,
+  "24031": 7,
+  "24033": 9,
+  "24039": 5,
+  "24045": 7,
+  "24047": 7
+ },
+ "fetched": "2026-12-09",
+ "fingerprint": {
+  "districts": 81,
+  "sha256": "01ea42e100b3c203d877f513fc5f702026c67f18f669d50700bf96fc25e4776f"
+ },
+ "places_layer": "md/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "212e61e5a19358e0672efad6bd846a65292ccf73c63f730fb12239c872f5fa9f",
+ "sources": {
+  "24003": {
+   "city": "Anne Arundel County",
+   "covers_place_pct": 79.7,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "2f6ea60faa8742d10896fa7751cbb033e37d9812b83291537de0a3858ecbca38"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 188,
+   "records": 195,
+   "where": "COUNTY='24003' AND LABEL NOT IN ('01-098','01-099','04-098','04-099','07-099')"
+  },
+  "24005": {
+   "city": "Baltimore County",
+   "covers_place_pct": 89.3,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 9,
+    "sha256": "e7ee0609e6b98837df727ce4428ee7b0e28eb5c59aa5fc57f6a7eaeae185d37b"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 249,
+   "records": 258,
+   "where": "COUNTY='24005'"
+  },
+  "24013": {
+   "city": "Carroll County",
+   "covers_place_pct": 99.8,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "47b7d874c6ab08c7ad8494e80c34bfc63632fb6ce22bcbe687eeda2675a0bd52"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 44,
+   "records": 49,
+   "where": "COUNTY='24013' AND LABEL NOT IN ('04-008','05-007')"
+  },
+  "24017": {
+   "city": "Charles County",
+   "covers_place_pct": 72.5,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e9a4be1143ec09ac3f57d320e1babeb0bc80fd8c372909732ff851211c74bd9c"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 30,
+   "records": 34,
+   "where": "COUNTY='24017'"
+  },
+  "24019": {
+   "city": "Dorchester County",
+   "covers_place_pct": 58.5,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "cf5c4d272917cb23f99b91bc33df841da7b5836761c2e7e7c000eb1fb1dc0e7b"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 41,
+   "records": 46,
+   "where": "COUNTY='24019'"
+  },
+  "24021": {
+   "city": "Frederick County",
+   "covers_place_pct": 99.9,
+   "field": "COUNCIL_DIST",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "c8336df51f4f88a5e02c79c588d9d1632effb30b76bd9325676145658d42d194"
+   },
+   "item": null,
+   "layer": "https://fcgis.frederickcountymd.gov/server_pub/rest/services/Elections/Elections/MapServer/8",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 69,
+   "records": 74,
+   "where": "1=1"
+  },
+  "24025": {
+   "city": "Harford County",
+   "covers_place_pct": 83.5,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "2d181bf083c0563cdd83eac8643fcfc47316056e38d1584e8a81a5982bae352c"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 57,
+   "records": 63,
+   "where": "COUNTY='24025'"
+  },
+  "24027": {
+   "city": "Howard County",
+   "covers_place_pct": 100.0,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "00a653e27f3d3f6d49628f89de32b997451222cd17db7c614c22c669901f6244"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 62,
+   "records": 67,
+   "where": "COUNTY='24027'"
+  },
+  "24031": {
+   "city": "Montgomery County",
+   "covers_place_pct": 99.9,
+   "field": "COUNCIL",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "3b9875ec4d571c6a70cbb53c4ea3f8d45267b31fb76628a1ae36c43af6891716"
+   },
+   "item": "977af9e2b1af48d0bae83b4b569848cb",
+   "layer": "https://geohub.montgomerycountymd.gov/mapping1/rest/services/Boundaries/Council_Districts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "24033": {
+   "city": "Prince George's County",
+   "covers_place_pct": 96.8,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 9,
+    "sha256": "81769bfb947488295efd8df5df0f032ddac8f7e12220f5b60c79f4a202576c7d"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 317,
+   "records": 326,
+   "where": "COUNTY='24033' AND LABEL NOT IN ('02-096','02-097','02-098','02-099','06-097','06-098','06-099','07-098','07-099','09-015','09-099','13-099','14-099','16-098','16-099','18-099','19-098','19-099','20-097','20-098','20-099','21-091','21-092','21-094','21-095','21-096','21-097','21-098','21-099')"
+  },
+  "24039": {
+   "city": "Somerset County",
+   "covers_place_pct": 54.6,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "8e11a567db37d25f7a23bb3fed19ba18a68155c48a8dcb438358749a21b8db62"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 18,
+   "records": 23,
+   "where": "COUNTY='24039'"
+  },
+  "24045": {
+   "city": "Wicomico County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "c05269e7f52edc23ac28e9ad433a1e0bbea475b2024f737988e90f5e6ea0cfd6"
+   },
+   "item": "5553360f284240b1889aa5aea718de5f",
+   "layer": "https://services6.arcgis.com/Hx8jJ6McXQ0jnqLk/arcgis/rest/services/Wicomico_Councilmanic_Districts_2025/FeatureServer/1",
+   "layer_edited": "2026-06-30T18:33:26Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "24047": {
+   "city": "Worcester County",
+   "covers_place_pct": 100.0,
+   "field": "LABEL",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "01d9536d088de140b03debc95ed797c8b6882b58f885f01717b2ee763c9f48cd"
+   },
+   "item": null,
+   "layer": "https://mdgeodata.md.gov/imap/rest/services/Boundaries/MD_ElectionBoundaries/FeatureServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 13,
+   "records": 20,
+   "where": "COUNTY='24047'"
+  }
+ }
+}

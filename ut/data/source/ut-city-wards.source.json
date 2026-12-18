@@ -1,0 +1,302 @@
+{
+ "districts_per_geoid": {
+  "4916270": 4,
+  "4934970": 4,
+  "4936070": 5,
+  "4940470": 4,
+  "4947290": 5,
+  "4949710": 5,
+  "4950150": 4,
+  "4953230": 5,
+  "4955980": 4,
+  "4962470": 5,
+  "4964340": 5,
+  "4967000": 7,
+  "4967440": 4,
+  "4970850": 5,
+  "4971070": 5,
+  "4975360": 5,
+  "4982950": 4
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 80,
+  "sha256": "24617d508fc5b4b60d57e3d795e48152c81c8dd90fd587e50386d0780cb614d2"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "9912abaeb7863d5735c934ebf0e116f4750f562c373956f97884629b737655a8",
+ "sources": {
+  "4916270": {
+   "city": "Cottonwood Heights",
+   "covers_place_pct": 99.8,
+   "field": "DistrictID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "9c3d0dc6f051f7b64c2dbfcb3bb428aee28e5315f18d404103cc3d38e4f5f109"
+   },
+   "item": "980ef5436e3242a6a1e80bbd18e00264",
+   "layer": "https://services2.arcgis.com/3v8WCLenemzHlYhU/arcgis/rest/services/Council_Districts/FeatureServer/15",
+   "layer_edited": "2026-08-11T14:10:17Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4934970": {
+   "city": "Herriman",
+   "covers_place_pct": 99.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "a97dc5ba41746ce6fa5d6ac42a56f69b6584b666c79f7bd40b6fa9569c26826f"
+   },
+   "item": "f1f6105c8bf54503a14de94ac655f872",
+   "layer": "https://services2.arcgis.com/XBmqwOHlPh25M7aJ/arcgis/rest/services/Herriman_Districts/FeatureServer/1",
+   "layer_edited": "2026-01-16T17:05:41Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4936070": {
+   "city": "Holladay",
+   "covers_place_pct": 99.5,
+   "field": "D_STRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "7e4844749342113134d4d8f8d6e10ed6e9600814a0d5e64ee65cea38eb6eda33"
+   },
+   "item": "2a6fe1893ba148319b29de4e60cfab37",
+   "layer": "https://services6.arcgis.com/mGvwEqK9FI5j4ecF/arcgis/rest/services/Holladay_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-11-09T17:31:31Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4940470": {
+   "city": "Kearns",
+   "covers_place_pct": 99.7,
+   "field": "district",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "c71b243f0cc35a353d90ccfd07de060a0ee97cb9c741243f6ca6c35fbfa80dd5"
+   },
+   "item": "cf3df2441fb446e18929de58724a2162",
+   "layer": "https://gis.msd.utah.gov/server/rest/services/Clerk/KearnsCouncilDistricts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4947290": {
+   "city": "Magna",
+   "covers_place_pct": 99.8,
+   "field": "district",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "6c8d27222a8889c95a24b5bf01ee6e38d1998d8983e5b62561a61637e632582c"
+   },
+   "item": "d1c1bc73526e42b4b85c3e2919db2a4f",
+   "layer": "https://gis.msd.utah.gov/server/rest/services/Clerk/CouncilDistrictsMSD/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "citytown='Magna'"
+  },
+  "4949710": {
+   "city": "Midvale",
+   "covers_place_pct": 99.1,
+   "field": "Council_District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "999636e26f0d395e4b6f9d1886f77facbaf4b815bd3274ea266feafcb8996292"
+   },
+   "item": "cbf95654340b492e9697b1dbd183b56f",
+   "layer": "https://services6.arcgis.com/8xmMYBLanDLIUCUt/arcgis/rest/services/City_Council_Districts/FeatureServer/0",
+   "layer_edited": "2026-11-24T20:55:27Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4950150": {
+   "city": "Millcreek",
+   "covers_place_pct": 99.8,
+   "field": "DIST",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "c09cfa4864ad6a149e35c2869a5fed804ea332a8d21ef84125aa0dcb5ee150a8"
+   },
+   "item": "5bf2141feb434742918a1c7b20f4b7e1",
+   "layer": "https://services9.arcgis.com/XRrSFvEwSsReIxuA/arcgis/rest/services/Millcreek_City_Council_Dist_2022/FeatureServer/2",
+   "layer_edited": "2026-08-28T22:22:34Z",
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4953230": {
+   "city": "Murray",
+   "covers_place_pct": 99.6,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "e08e1b3c4e01d5fba1a90059a74ef95e31e49a80bcee7df0fffc1f6712122f76"
+   },
+   "item": null,
+   "layer": "https://murraycemetery.org/web/rest/services/Public_Base_Layers/MapServer/7",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4955980": {
+   "city": "Ogden",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "8be60899c0509d71004e3c080c1b59ee048a6103e34effaa1f5f34092ea58d73"
+   },
+   "item": "c79bbd6bc74d49eca0ad5c57dc4479f7",
+   "layer": "https://data.ogdencity.com/server/rest/services/Ogden_Municipal_District/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "DISTRICTID IN ('1','2','3','4')"
+  },
+  "4962470": {
+   "city": "Provo",
+   "covers_place_pct": 74.4,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "5488dc639e28f64365c8d80d7be95a08ed3abbe1af857f948dbb052f92872c9f"
+   },
+   "item": "7a10e2e1725d497c8c64acbb08f3ecd2",
+   "layer": "https://services2.arcgis.com/u1JcjHKiYxDeQU3C/arcgis/rest/services/map_provo_org_data_gdb/FeatureServer/8",
+   "layer_edited": "2026-11-28T10:41:03Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4964340": {
+   "city": "Riverton",
+   "covers_place_pct": 99.7,
+   "field": "DIST_NAME",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "06154f396fe3bc664a90a63592d63b569962360b1c0b1249786e2f2cba1dccf5"
+   },
+   "item": "389a28a0f39a4b6faff170962fb82fa7",
+   "layer": "https://services2.arcgis.com/yvbiF5oSclyHzhNm/arcgis/rest/services/Council_District/FeatureServer/0",
+   "layer_edited": "2026-06-25T21:29:49Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4967000": {
+   "city": "Salt Lake City",
+   "covers_place_pct": 100.0,
+   "field": "CITYCOUNCIL_ID",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "5d294f1c60fd76d6e51475a8887bc23c8a159a10c9a56564947da0720ee68767"
+   },
+   "item": "ca908a7c600b4d808e2c5a0fe2d56159",
+   "layer": "https://services.arcgis.com/mMBpeYj0vPFotzbe/arcgis/rest/services/ResidentReprsentation/FeatureServer/0",
+   "layer_edited": "2026-09-24T16:49:06Z",
+   "outside_place_pct": 1.3,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "4967440": {
+   "city": "Sandy",
+   "covers_place_pct": 99.8,
+   "field": "City_Counc",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "e45fc2988df5d37680141d64b9f4ef8f17e76150d83598aba6ee53465c81d90b"
+   },
+   "item": null,
+   "layer": "https://gis.sandy.utah.gov/arcgis/rest/services/Common/City_Council_Districts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "4970850": {
+   "city": "South Jordan",
+   "covers_place_pct": 99.8,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "73e934dfb5b470cb398db7f77b6e53bdbe4cec9e85ea401a86a0b718e96e0e27"
+   },
+   "item": null,
+   "layer": "https://gis2.southjordanutah.gov/server/rest/services/Voting/Voting/MapServer/2",
+   "layer_edited": null,
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4971070": {
+   "city": "South Salt Lake",
+   "covers_place_pct": 99.3,
+   "field": "CITY_COUNC",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "eda848a430efc43361cdf4f670b59ae296281d878def816473826948ddf382f5"
+   },
+   "item": "f89bdce8a5f94fd5bbe994bf26a6c389",
+   "layer": "https://services5.arcgis.com/3nLdZUaMqOeKxP26/arcgis/rest/services/Council_Districts/FeatureServer/2",
+   "layer_edited": "2026-02-17T22:37:28Z",
+   "outside_place_pct": 0.6,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4975360": {
+   "city": "Taylorsville",
+   "covers_place_pct": 99.9,
+   "field": "District",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "aa4713bb08b6be93fefb516582755027d42d87826004549d096a3939061dde95"
+   },
+   "item": "50b73c9b8dd8495dae4117d08ff7d583",
+   "layer": "https://services3.arcgis.com/2mExWLvPG4dA2gsK/arcgis/rest/services/Council_Districts_New/FeatureServer/4",
+   "layer_edited": "2022-06-28T21:38:25Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "4982950": {
+   "city": "West Jordan",
+   "covers_place_pct": 99.8,
+   "field": "District_Quad",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "fc33a3b765daef1cfef417d034fb8426f50c604430eb51c19efc7f4d7ea4ce83"
+   },
+   "item": "f1e6ad2cb4574f8db81a4ae803cea962",
+   "layer": "https://services1.arcgis.com/yznraL2FyB2Sm732/arcgis/rest/services/WJC_Council_2025/FeatureServer/2",
+   "layer_edited": "2026-04-23T19:04:05Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}

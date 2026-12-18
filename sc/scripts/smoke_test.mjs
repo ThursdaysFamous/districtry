@@ -678,7 +678,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -883,8 +887,8 @@ try {
         service: "Places_CouSub_ConCity_SubMCD/MapServer/4",
         props: { GEOID: "4501360", NAME: "Anderson city", BASENAME: "Anderson", STATE: "45", LSADC: "25", FUNCSTAT: "A" },
         want: [/Anderson city/, /Tonya Winbush/, /Council, Seat 5/, /elected by District 5/,
-          /Anderson Observer/, /only as pictures in PDF files/],
-        reject: [/this point is in/, /Not named here/]
+          /Anderson Observer/, /only as pictures in PDF files/, /This app does not draw Anderson's districts yet/],
+        reject: [/layer draws Anderson's districts/, /Not named here/]
       },
       {
         name: "a town names itself a town, not a city, and names nobody",

@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/sugar_land/codes/code_of_ordinances?nodeId=PTICH
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+(a) The council shall consist of a mayor and six (6) council members elected by the voters for a term of three (3) years, or until their successors have been elected and qualified.
+(b) The mayor and two (2) council members shall be elected at-large. The two (2) at-large council member positions shall be respectively designated as Position 1 and Position 2. The remaining four (4) council members shall be elected by districts, designated as Districts 1, 2, 3, and 4.
+... (3) A petition for the recall of a council member elected from a single-member district must be signed by at least 15% of ...

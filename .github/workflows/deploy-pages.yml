@@ -140,7 +140,7 @@ jobs:
           mkdir _site
           EXCLUDES=(
             .git .github .claude scripts docs
-            # The short-link lookup runs on Deno Deploy, not on this site.
+            # The short-link lookup runs on Cloudflare (deploy-link-lookup.yml), not on this site.
             services
             il/data/source il/icons/source 'il/data/*.geojson'
             ny/data/source ny/icons/source 'ny/data/*.geojson'
@@ -324,17 +324,40 @@ jobs:
       # skipping it. main only, because the assemble job also runs on branch
       # dispatches and a branch's files must never replace the live ones.
       #
-      # THE BOUNDARY FILES GO TOO, SINCE 2026-11-16, AND SO FAR ONLY AS COPIES
-      # (Adam's "Start" of that day on moving the map files off GitHub).
+      # THE BOUNDARY FILES GO TOO, SINCE 2026-11-16, AND THE MAPS READ THEM
+      # THERE (Adam's "Start" of that day on moving the map files off GitHub).
       # Measured that day the tree after the step below was 664.6 MB, and
       # 463.5 MB of it was 902 boundary files, the whole-file geometry each
       # app's service worker lists as GEOMETRY_URLS. The script reads that
       # list out of each app's sw.js in _site and copies those files beside
-      # the two folders. No map reads them there yet and GitHub Pages still
-      # publishes them: the maps are switched in a change of its own once the
-      # copies exist, and GitHub stops publishing them in a third. Rosters and
-      # election results stay with the pages, because a page and the roster
-      # it prints are published together here and could not be on two hosts.
+      # the two folders. The copies went first, in a change of their own;
+      # since the change after it every map on the live site asks the files
+      # host for a file its page lists as BOUNDARY_FILES, so the reason above
+      # for stopping the publish on a failed copy covers these files too.
+      # GitHub Pages went on publishing them for a week so a tab opened before
+      # the switch kept working; the step below has left them out since the
+      # third change. Rosters and election results stay with the pages,
+      # because a page and the roster it prints are published together here
+      # and could not be on two hosts.
+      # THE FREE DOWNLOADS (Adam, 2026-12-01: "2 downloads", "6 leave out",
+      # "7 map only"). One zip per live state of the boundary files its app
+      # reads, less the files data/licence-register.json says may not be
+      # passed on, written to _site/downloads/ from the assembled tree so a
+      # dark instance is never in one. The step below copies the zips to the
+      # files host with everything else; the step after it leaves them out of
+      # GitHub Pages and keeps downloads/index.json, which data.html reads.
+      # Every zip entry carries a fixed date, so an unchanged state gives the
+      # same bytes and the copy uploads nothing for it.
+      - name: Build the free per-state downloads
+        run: python3 scripts/build_downloads.py --tree _site
+
+      # The officeholder name search's list, from the rosters and district
+      # lists being published, so it always matches them; never committed.
+      - name: Build the officeholder name list
+        run: |
+          python3 scripts/build_officeholder_search.py --tree _site
+          test -s _site/fleet-officeholders.json || { echo "::error::no fleet-officeholders.json — the search boxes could not find anyone by name"; exit 1; }
+
       - name: Copy tile archives, population files and boundary files to Cloudflare R2
         if: github.ref == 'refs/heads/main'
         timeout-minutes: 15
@@ -345,17 +368,20 @@ jobs:
         run: python3 scripts/sync_r2_files.py --tree _site --require
 
       # ...AND THEY ARE LEFT OUT OF WHAT GITHUB PAGES PUBLISHES, which is what
-      # keeps the site under the 1 GB limit as the remaining states arrive. No
-      # page on the live host asks GitHub for them any more; a copy of the site
-      # run anywhere else (localhost, the smoke tests) reads its own checkout.
-      # On a branch dispatch this runs too, so the verified artifact is the
-      # shape main would publish. To go back, set FILES_ORIGIN to null and
-      # delete this step in one change.
+      # keeps the site under the 1 GB limit. No map on the live host asks
+      # GitHub for them any more; a copy of the site run anywhere else
+      # (localhost, the smoke tests) reads its own checkout. The boundary files
+      # a page at the site's root names stay, because the front page and the
+      # coverage map are not apps and read this site: each app's coverage
+      # outline and six state or county outlines, 55 files and 5.2 MB. Measured 2026-11-24 on a tree
+      # assembled from main, the boundary files took the published tree from
+      # 674.0 MB to 215.7 MB. The script fails if a file a root page names is
+      # gone afterwards. On a branch dispatch this runs too, so the verified
+      # artifact is the shape main would publish. It must run after the copy,
+      # which reads the same tree.
       - name: Leave the large files to files.districtry.com
         run: |
-          rm -rf _site/*/data/app/tiles _site/*/data/app/population
-          left=$(find _site -path '*/data/app/tiles/*' -o -path '*/data/app/population/*' | wc -l)
-          test "$left" -eq 0 || { echo "::error::$left tile or population file(s) are still in the published tree"; exit 1; }
+          python3 scripts/sync_r2_files.py --tree _site --leave-out
           echo "Published tree without them: $(du -sh _site | cut -f1), $(find _site -type f | wc -l) files"
 
       - uses: actions/configure-pages@v5

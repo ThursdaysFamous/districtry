@@ -1595,6 +1595,10 @@ the two overlap Part 5 is the shorter statement of the same rule.
   licence's Credits clause is honoured ON THE CARD, not just in the builder.
   The order of operations is the whole lesson: Bureau's $150 quote is still a
   block because its permission e-mail does not exist yet.
+  **A source whose terms you can meet still gets recorded:** a credit or notice, a
+  free-of-charge-only condition, or display on districtry only goes in
+  `data/licence-register.json` in the same change that ships the file, and
+  `scripts/build_licence_register.py --check` fails when an entry stops matching the tree.
 
 - **AND THE INVERSE, WHICH COSTS A WHOLE LAYER WHEN YOU GET IT WRONG: "ALL RIGHTS
   RESERVED" ON AN ITEM CAN BE THE TEXT OF A REQUIRED NOTICE RATHER THAN A REFUSAL OF

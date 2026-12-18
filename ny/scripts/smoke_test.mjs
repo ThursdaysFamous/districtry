@@ -243,7 +243,7 @@ try {
       route.fulfill({ status: c.geoStatus || 200, headers: cors, contentType: "application/json",
         body: JSON.stringify(c.geo || {}) });
     });
-    await page.route("**/link-lookup.districtry.deno.net/**", (route) => {
+    await page.route("**/lookup.districtry.com/**", (route) => {
       const a = new URL(route.request().url()).searchParams.get("a");
       censusAsked.push(a);
       const c = pinAnswers[a];
@@ -577,11 +577,13 @@ try {
   //     while pinning nothing would let a broken card pass. The POINT is a
   //     literal, because it is in the middle of Monticello.
   //
-  //     IT ALSO ASSERTS THE CARD NAMES NOBODY, which is a claim about honesty
-  //     rather than about plumbing: nothing published names a Sullivan fire
-  //     commissioner or library trustee, so the card has to say so. A card that
-  //     started naming people would mean a roster had been joined from
-  //     somewhere, which is exactly the change a person should read first.
+  //     IT ALSO ASSERTS WHO THE CARD NAMES, which is a claim about honesty
+  //     rather than about plumbing. Nothing published names a Sullivan fire
+  //     commissioner, so that card has to say so; a fire card that started
+  //     naming people would mean a roster had been joined from somewhere, which
+  //     is exactly the change a person should read first. The library card
+  //     names the board the State Education Department sent (records request
+  //     FL-CE-26/2223), compared against the shipped trustee file.
   {
     const MONTICELLO = "41.6553,-74.6896";       // the middle of Monticello, Sullivan County
     for (const [layer, file, label] of [
@@ -596,19 +598,46 @@ try {
         .filter((name) => card.text.includes(name));
       check(`${layer} answers inside Sullivan County and names a district the shipped file carries`,
         !card.error && named.length === 1, `${named.join(", ") || "none"} | ${card.text.slice(0, 70)}`);
-      check(`the ${label}-district card names nobody, because nothing published names them`,
-        /names none rather than guessing/.test(card.text), card.text.slice(-80));
+      if (label === "fire") {
+        check(`the ${label}-district card names nobody, because nothing published names them`,
+          /names none rather than guessing/.test(card.text), card.text.slice(-80));
+      } else {
+        const trustees = JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/ny-library-trustees.json"), "utf8"));
+        const code = trustees.sullivan[named[0]];
+        const board = (trustees.libraries[code] || {}).board || [];
+        const shown = board.filter((p) => card.text.includes(p.name)).length;
+        check(`the ${label}-district card names the State's list of its trustees, every one`,
+          board.length > 0 && shown === board.length && /reported them to the New York State Library for 2025/.test(card.text),
+          `${shown} of ${board.length} | ${card.text.slice(0, 90)}`);
+      }
       check(`the ${label}-district card credits the county's own GIS`,
         /Sullivan County Real Property Services/.test(card.text), card.text.slice(-70));
       await context.close();
     }
   }
   {
-    // hidden where no county in either table covers the point: the upstate
-    // anchor, which is in Albany County, and inside the city.
+    // THE SCHOOL-DISTRICT LIBRARIES. The upstate anchor is in the Albany City
+    // School District, whose public library's trustees the district's voters
+    // elect, so the library-district layer answers there with that board —
+    // compared against the shipped file, never a pinned name.
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=library-district`);
+    const card = await cardText(page, "library-district");
+    const trustees = JSON.parse(readFileSync(join(INSTANCE_DIR, "data/app/ny-library-trustees.json"), "utf8"));
+    const record = Object.values(trustees.libraries).find((r) => r.schoolDistrict && card.text.includes(r.name));
+    const shown = record ? record.board.filter((p) => card.text.includes(p.name)).length : 0;
+    check("library-district answers at the upstate anchor with its school-district library's board",
+      !card.error && !!record && shown === record.board.length && /Elected by the voters of the school district/.test(card.text),
+      `${record ? record.name : "no library"} ${shown} of ${record ? record.board.length : 0} | ${card.text.slice(0, 90)}`);
+    await context.close();
+  }
+  {
+    // hidden where no entry covers the point: fire-district at the upstate
+    // anchor, which is in Albany County, and both inside the city.
     for (const layer of ["fire-district", "library-district"]) {
       for (const [where, pt] of [["the upstate anchor, outside Sullivan", POINT],
                                  ["New York City", NYC_POINT]]) {
+        if (layer === "library-district" && pt === POINT) continue;   // answers there (above)
         const context = await browser.newContext({ serviceWorkers: "block" });
         const page = await booted(context, `${BASE}#point=${pt}&layers=${layer}`);
         // wait for the coverage test's outline fetch to answer before reading,
@@ -976,7 +1005,8 @@ try {
   // and the United States does not, so its card must say so and link the
   // state law that names it (Adam's ruling, 2026-10-10); Onondaga names
   // nobody and has to say why. Points are shapely's representative point for
-  // each shipped area (2026-10-10).
+  // each shipped area (2026-10-10). The President named is the one sni.org
+  // shows: Tina Abrams, who followed J. Conrad Seneca (page read 2026-12-01).
   {
     const context = await browser.newContext({ serviceWorkers: "block" });
     const fieldsOf = (page) => page.$$eval("#card-tribal-government .card-field",
@@ -993,7 +1023,7 @@ try {
     check("Allegany names the Seneca Nation and its council from the nation's own page",
           seneca.text.indexOf("Seneca Nation of Indians") !== -1 &&
           field(f1, "Land") === "Allegany Reservation" &&
-          seneca.text.indexOf("J. Conrad Seneca") !== -1 &&
+          seneca.text.indexOf("Tina Abrams") !== -1 &&
           seneca.text.indexOf("From the nation's own council page") !== -1 &&
           !field(f1, "Why no names"),
           JSON.stringify(seneca.text.slice(0, 200)));

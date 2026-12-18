@@ -1,0 +1,26 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://meridiancity.org/city-council/
+(the city's site answers this project's reader with HTTP 403 on its pages; its robots.txt is not found). The page's opening paragraphs and its member list, as the page prints them:
+
+City Council
+Meridian City Council is an elected body of six representatives for Meridian residents. As local legislators, councilmembers are responsible for and responsive to the citizens who elected them across Meridian's six local districts.
+Meridian created these districts in 2022 to comply with state law, and elections by district began with the November 2023 election.
+Meridian City Council Members
+Brian Whitlock
+City Council Member, District 1
+bwhitlock@meridiancity.org
+Liz Strader
+City Council Member, District 2
+lstrader@meridiancity.org
+Doug Taylor
+City Council Member, District 3
+dtaylor@meridiancity.org
+John Overton
+City Council President, District 4
+joverton@meridiancity.org
+Anne Little Roberts
+City Council Vice President, District 5
+alittleroberts@meridiancity.org
+Luke Cavener
+City Council Member, District 6
+lcavener@meridiancity.org
+Meridian's District Interactive Map: https://gis.meridiancity.org/portal/apps/instant/lookup/index.html?appid=181cc427558b4ab298521a8742fb826a

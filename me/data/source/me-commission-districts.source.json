@@ -1,0 +1,31 @@
+{
+ "districts_per_county": {
+  "Androscoggin County": 7,
+  "Aroostook County": 3,
+  "Cumberland County": 5,
+  "Franklin County": 5,
+  "Hancock County": 3,
+  "Kennebec County": 3,
+  "Knox County": 3,
+  "Lincoln County": 3,
+  "Oxford County": 3,
+  "Penobscot County": 3,
+  "Piscataquis County": 3,
+  "Sagadahoc County": 3,
+  "Somerset County": 5,
+  "Waldo County": 3,
+  "Washington County": 3,
+  "York County": 5
+ },
+ "fetched": "2026-12-02",
+ "fingerprint": {
+  "districts": 60,
+  "sha256": "96482acf70252e3595cc2712b19196fbe73b35138856ee72b31c9dc389b05a95"
+ },
+ "item": null,
+ "layer": "https://services1.arcgis.com/RbMX0mRVOFNTdLzd/ArcGIS/rest/services/MaineVotingDistricts2021CountyCommissioners/FeatureServer/0",
+ "layer_edited": null,
+ "part_records_joined": 0,
+ "shipped_sha256": "6345beda0839d06df3b2b14c1a3b0e4e957845c61e83e3cc4b642101d1fc6636",
+ "skipped_records": 3
+}

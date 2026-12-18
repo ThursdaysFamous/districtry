@@ -101,6 +101,66 @@ STATE_COUNTY = "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/St
 # Same-origin data/app files and the upstream source each was built from.
 PROVENANCE = [
     {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Voting_Precincts_(2026_)/FeatureServer/0",
+        "note": "Maricopa County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/8",
+        "note": "Pima County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/ArcGIS/rest/services/Election_Districts_2024_WFL1/FeatureServer/0",
+        "note": "Yavapai County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/Voting_Precincts_2023/FeatureServer/0",
+        "note": "Mohave County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+        "note": "Coconino County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/Ele_Precinct2022/FeatureServer/0",
+        "note": "Cochise County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/VotePrecincts/FeatureServer/10",
+        "note": "Navajo County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services1.arcgis.com/PEZ16KoOWXoETFQ5/arcgis/rest/services/GilaPrecincts_2022_12/FeatureServer/0",
+        "note": "Gila County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services.arcgis.com/rr5PkYU3R3HXxyDH/arcgis/rest/services/Voting_WFL1/FeatureServer/3",
+        "note": "Graham County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
+        "layer": "voting-precinct",
+        "app_file": "az-precincts.json",
+        "source_url": "https://services3.arcgis.com/RUEfB1MgvBVnXMHq/arcgis/rest/services/VoterPrecinct2282024/FeatureServer/0",
+        "note": "Greenlee County's own precinct layer, one of the ten county layers az/scripts/build_az_precincts.py reads through scripts/statewide_precincts.py's CountyLayers; its --watch reads every county's layer and compares it with the fingerprint recorded when the shipped file was built (quarterly row in az/WATCH.md).",
+    },
+    {
         "layer": "us-house",
         "app_file": "congress-districts.json",
         "source_url": LEGISLATIVE + "/0",
@@ -175,6 +235,76 @@ PROVENANCE = [
             "Its --check is offline and holds the shipped file to one INSIDE "
             "anchor per county plus OUTSIDE anchors over the state line."
         ),
+    },
+    {
+        "layer": "city-ward",
+        "app_file": "az-city-wards.json",
+        "source_url": ("https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/"
+                       "Maricopa_County_City_Council_Districts/FeatureServer/0"),
+        "note": (
+            "The council districts of Phoenix, Mesa, Glendale, Peoria, Surprise "
+            "and Buckeye from Maricopa County Elections' map of city council "
+            "districts, each cut to the Census outline of its city, pre-built by "
+            "az/scripts/build_az_city_wards.py through scripts/city_ward_maps.py, "
+            "which takes the cities to draw from "
+            "az/data/source/az-city-council-seats.json; the quarterly --watch "
+            "row in az/WATCH.md compares each city's map with the fingerprint "
+            "recorded when the shipped file was built."
+        ),
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services6.arcgis.com/Yxem0VOcqSy8T6TE/arcgis/rest/services/BOS_CochiseCo_2022/FeatureServer/0",
+        "note": "Cochise County's 3 supervisor districts from Cochise County's own map of its supervisor districts, pre-built by az/scripts/build_az_supervisor_districts.py through scripts/city_ward_maps.py, which takes the counties to draw from az/data/source/az-county-supervisor-seats.json and stops a county whose 2020 census populations differ by more than 10% across its districts; the quarterly --watch row in az/WATCH.md compares each map's fingerprint recorded at the build. The names on the cards come from az-county-supervisors.json, and az/scripts/build_az_county_supervisors.py is what notices one of those changing.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services1.arcgis.com/Rlvx5g8pKeK13apH/arcgis/rest/services/Adopted_Districts/FeatureServer/0",
+        "note": "Coconino County's 5 supervisor districts from Coconino County's own map of its supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services.arcgis.com/ykpntM6e3tHvzKRJ/arcgis/rest/services/Maricopa_County_Supervisor_Districts_(2024-)/FeatureServer/0",
+        "note": "Maricopa County's 5 supervisor districts from the Maricopa County Elections Department's map of the supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services7.arcgis.com/lmLFfg1NId9XINIK/arcgis/rest/services/BOS_Districts_Outline/FeatureServer/0",
+        "note": "Mohave County's 5 supervisor districts from Mohave County's own map of its supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services.arcgis.com/cghC2lEIpJ2TRrs5/arcgis/rest/services/SupervisorDistricts/FeatureServer/9",
+        "note": "Navajo County's 5 supervisor districts from Navajo County's own map of its supervisor districts, shared under the Creative Commons Attribution 4.0 licence, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://gisdata.pima.gov/arcgis1/rest/services/GISOpenData/Boundaries/MapServer/5",
+        "note": "Pima County's 5 supervisor districts from Pima County's own map of its supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://gis.pinal.gov/mapping/rest/services/Supervisor_Dist/MapServer/0",
+        "note": "Pinal County's 5 supervisor districts from Pinal County's own map of its supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://services1.arcgis.com/BajuNXbtZNiBKFkx/arcgis/rest/services/Supervisor_Districts_for_Yavapai_County/FeatureServer/8",
+        "note": "Yavapai County's 5 supervisor districts from Yavapai County's own map of its supervisor districts, pre-built by the same builder into the same file.",
+    },
+    {
+        "layer": "county-supervisor",
+        "app_file": "az-supervisor-districts.json",
+        "source_url": "https://arcgis.yumacountyaz.gov/webgis/rest/services/Elections/MapServer/10",
+        "note": "Yuma County's 5 supervisor districts from Yuma County's own map of its supervisor districts, pre-built by the same builder into the same file.",
     },
 ]
 

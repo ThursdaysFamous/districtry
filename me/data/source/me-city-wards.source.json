@@ -1,0 +1,47 @@
+{
+ "districts_per_geoid": {
+  "2338740": 7,
+  "2360545": 5
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 12,
+  "sha256": "04345ebc9b6961d72e26b524d625eabb364040325d49dafd124d4177cf2ea21e"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "35a9462e97fe8194dd7ef064696ea8a37930e285a247480b45ffbd51f34e1b68",
+ "sources": {
+  "2338740": {
+   "city": "Lewiston",
+   "covers_place_pct": 100.0,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 7,
+    "sha256": "ba5e8bbcd4d9e5acefe9c487281ffb64de0c0568ee70e8a30fe9acdb3d17810f"
+   },
+   "item": null,
+   "layer": "https://maps2.lewistonmaine.gov/arcgis/rest/services/Public/Wards_council/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 7,
+   "where": "1=1"
+  },
+  "2360545": {
+   "city": "Portland",
+   "covers_place_pct": 63.7,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "c308cedf96adfa513fcef1b7f5c08b7d5a3561239c81f998407ea02084e5ce6c"
+   },
+   "item": "f78cca7dbf8b4095ad54f41f54ecaa24",
+   "layer": "https://gis.portlandmaine.gov/maps/rest/services/Political/Council_Districts/FeatureServer/112",
+   "layer_edited": null,
+   "outside_place_pct": 18.6,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  }
+ }
+}

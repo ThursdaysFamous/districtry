@@ -1,0 +1,11 @@
+Read by hand in Adam's Chrome on 2026-11-28 (Claude in Chrome, one page, read by eye).
+Page: https://schuylkillcountypa.gov/government/commissioners/index.php
+Why: the county's robots.txt disallows every automated reader ("User-agent: *", "Disallow: /", measured 2026-11-28).
+Excerpt (the page's text as shown, with its "Commissioners" section opened):
+
+Commissioners
+A Message From the Commissioners...
+Commissioners
+Larry J. Padora Jr.
+Barron L Hetherington
+Gary J. Hess

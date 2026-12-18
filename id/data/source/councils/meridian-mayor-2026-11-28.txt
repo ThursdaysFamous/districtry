@@ -1,0 +1,9 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://meridiancity.org/mayors-office/meet-mayor/
+(the city's site answers this project's reader with HTTP 403 on its pages; its robots.txt is not found). The page's heading, the start of its second paragraph and its contact box, as the page prints them:
+
+Mayor Robert Simison
+Elected as the 26th Mayor of Meridian in 2019, ...
+Contact the Mayor
+Phone: 208-489-0529
+rsimison@meridiancity.org
+Send a Message to Mayor's Office

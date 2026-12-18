@@ -22,7 +22,9 @@ C. Adkins", "James (Lamont) Sneed"). Three entries end in a committee note,
 "(Chairman - Public Works - Pending Appointment)" and "(Chairman - General
 Welfare - Pending Appointment)"; a committee chairmanship is not a commission
 office, and the page says it is pending, so the note is cut off the name and
-nothing is recorded for it. The one commission office on the page, "Walker
+nothing is recorded for it. By 2026-12-16 the notes read "(Chair - Finance
+Committee)" and "(Chair - Public Works)", no longer pending; each is still a
+committee's chair, so it is still cut off and not recorded. The one commission office on the page, "Walker
 Adams, District 4 - Chairman Pro Tempore" in the page header, is recorded on
 the District 4 member of that name; the parse raises if the header names a
 member the district does not list.
@@ -76,7 +78,7 @@ AT_LARGE = 0
 
 COMMITTEES = ("Finance & Administration Committee", "General Welfare & Public Works Committees")
 LABEL = re.compile(r"<strong>\s*<em>\s*(District\s+\d{1,2})\s*</em>\s*</strong>")
-NOTE = re.compile(r"\s*\((Chair(?:man|woman)\b[^)]*Pending Appointment)\)$")
+NOTE = re.compile(r"\s*\((Chair(?:man|woman)?\s*-\s*[^)]+)\)$")
 NAME = re.compile(r"^[A-Z][A-Za-z.'’() -]+$")
 HEADER_ROLE = re.compile(r"^(?P<name>[^,]+),\s*District\s+(?P<d>\d{1,2})\s*-\s*(?P<role>.+)$")
 SUFFIX = {"jr", "sr", "ii", "iii", "iv"}

@@ -1,0 +1,7624 @@
+{
+ "_about": "The mayor and council or commission of each of Texas's 119 cities and towns of 25,000 people or more (Census 2020), written down by hand from each one's own pages and proved against them on every build by tx/scripts/build_tx_city_councils.py. Each seat names the page it was read from; by is 'ward' where a district's own voters elect the seat and 'city' where the whole city does, whether or not the seat is tied to a district; 'as' is the page's own spelling where it differs. A member's own e-mail address and number ship where the page prints them beside that member alone; 'officeLines' and 'officeMailboxes' are the office's.",
+ "cities": {
+  "4801000": {
+   "name": "Abilene",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Six City Councilors represent each of six places in the city (three north of South 1st Street and three south of South 1st) but are elected and serve at-large, representing all the citizens of Abilene.\" The mayor is also elected at large.",
+   "sources": {
+    "council": "https://www.abilenetx.gov/526/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Weldon W. Hurt",
+     "email": "weldon.hurt@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Shane Price",
+     "email": "shane.price@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Lynn Beard",
+     "email": "lynn.beard@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Jay Patterson",
+     "email": "jay.patterson@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Benjamin Bailey",
+     "email": "benjamin.bailey@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Miguel Espinoza",
+     "email": "miguel.espinoza@abilenetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Travis Craver",
+     "email": "travis.craver@abilenetx.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "council@abilenetx.gov"
+   ]
+  },
+  "4801924": {
+   "name": "Allen",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Allen City Council consists of the mayor and six councilmembers, all elected citywide, not by district.\"",
+   "sources": {
+    "council": "https://www.allentx.gov/government/city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Chris Schulmeister",
+     "phone": "(214) 509-4120",
+     "email": "cschulmeister@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Michael Schaeffer",
+     "phone": "(214) 509-4121",
+     "email": "michael.schaeffer@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Tommy Baril",
+     "phone": "(214) 509-4122",
+     "email": "tommy.baril@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Ken Cook",
+     "phone": "(214) 509-4123",
+     "email": "ken.cook@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Amy Gnadt",
+     "phone": "(214) 509-4124",
+     "email": "amy.gnadt@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Carl Clemencich",
+     "phone": "(214) 509-4125",
+     "email": "carl.clemencich@allentx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Ben Trahan",
+     "phone": "(214) 509-4126",
+     "email": "ben.trahan@allentx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4802272": {
+   "name": "Alvin",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II): \"The mayor and councilmembers for At-Large Positions 1 and 2 shall be elected from the city at-large. Councilmembers for Districts A, B, C, D and E shall each be elected by vote of the qualified voters residing within a corresponding lettered single member district established by ordinance.\"",
+   "sources": {
+    "council": "https://www.alvin.gov/176/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Gabe Adame",
+     "email": "gadame@cityofalvin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Keko Moore",
+     "email": "kmoore@cityofalvin.com",
+     "from": "council"
+    },
+    {
+     "seat": "At Large 2",
+     "by": "city",
+     "name": "Scott Salter",
+     "email": "scott.salter@alvin.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District A",
+     "by": "ward",
+     "name": "Martin Vela",
+     "ward": "A",
+     "email": "mvela@cityofalvin.com",
+     "from": "council"
+    },
+    {
+     "seat": "District B",
+     "by": "ward",
+     "name": "Chris Vaughn",
+     "ward": "B",
+     "email": "cvaughn@cityofalvin.com",
+     "from": "council"
+    },
+    {
+     "seat": "District C",
+     "by": "ward",
+     "name": "Richard Garivey",
+     "ward": "C",
+     "email": "rgarivey@cityofalvin.com",
+     "from": "council"
+    },
+    {
+     "seat": "District D",
+     "by": "ward",
+     "name": "Ashley Davis",
+     "ward": "D",
+     "email": "ashley.davis@alvin.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District E",
+     "by": "ward",
+     "name": "Meagan DeKeyzer",
+     "ward": "E",
+     "email": "mdekeyzer@cityofalvin.com",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4803000": {
+   "name": "Amarillo",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (section 5): the mayor and four councilmembers, Places One to Four, are each \"elected by a majority of the registered voters within the city, for the City at large.\"",
+   "sources": {
+    "council": "https://www.amarillo.gov/mayor-council-members/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Cole Stanley",
+     "phone": "806-584-6175",
+     "email": "cole.stanley@amarillo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Tim Reid",
+     "phone": "806-376-0780",
+     "email": "tim.reid@amarillo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Don Tipps",
+     "phone": "806-673-7770",
+     "email": "don.tipps@amarillo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "David Prescott",
+     "phone": "806-674-6062",
+     "email": "david.prescott@amarillo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Les Simpson",
+     "phone": "806-681-9452",
+     "email": "les.simpson@amarillo.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4804000": {
+   "name": "Arlington",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Mayor Ross represents the City at Large\"; Districts 1 to 5 each have a member who \"represents District\" 1 to 5, and the members for Districts 6, 7 and 8 each represent an \"At-Large District\".",
+   "sources": {
+    "council": "https://www.arlingtontx.gov/Government/City-Government/City-Council/City-Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jim Ross",
+     "phone": "817-459-6122",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Mauricio Galante",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Raul H. Gonzalez",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Nikkie Hunter",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Tom Ware",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Brittney Garcia-Dumas",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large District 6",
+     "by": "city",
+     "name": "Long Pham",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large District 7",
+     "by": "city",
+     "name": "Bowie Hogg",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large District 8",
+     "by": "city",
+     "name": "Jason Shelton",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "817-459-6141",
+    "817-459-6143"
+   ],
+   "wardWord": "District"
+  },
+  "4805000": {
+   "name": "Austin",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Austin City Council consists of the Mayor and 10 Council Members, each elected by and representing a district of Austin.\"",
+   "sources": {
+    "council": "https://www.austintexas.gov/council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Kirk Watson",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Natasha Harper-Madison",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Vanessa Fuentes",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "José Velásquez",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "José “Chito” Vela",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Ryan Alter",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Krista Laine",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Mike Siegel",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Paige Ellis",
+     "ward": "8",
+     "from": "council"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "name": "Zohaib \"Zo\" Qadri",
+     "ward": "9",
+     "from": "council"
+    },
+    {
+     "seat": "District 10",
+     "by": "ward",
+     "name": "Marc Duchen",
+     "ward": "10",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4805372": {
+   "name": "Balch Springs",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council shall consist of seven council members, five of whom shall be elected from single-member districts, and two of whom shall be elected at large. One of the two at-large members shall be the Mayor of the City.\" The city's council district map of 13 October 2026 marks Place 2 at large and draws Places 3 to 7.",
+   "sources": {
+    "council": "https://www.balchspringstx.gov/180/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rodney Taylor",
+     "email": "rtaylor@balchspringstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Tartisha Hill",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "ward",
+     "name": "Paula Garcia",
+     "ward": "3",
+     "email": "pgarcia@balchspringstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "ward",
+     "name": "Vincent Gabriel",
+     "ward": "4",
+     "email": "vgabriel@balchspringstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "ward",
+     "name": "Jessie Patino",
+     "ward": "5",
+     "email": "jpatino@balchspringstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "ward",
+     "ward": "6",
+     "as": "Vacant",
+     "from": "council",
+     "vacant": true
+    },
+    {
+     "seat": "Place 7",
+     "by": "ward",
+     "name": "Yemi Salau",
+     "ward": "7",
+     "email": "ysalau@balchspringstx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Place"
+  },
+  "4806128": {
+   "name": "Baytown",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter: \"The mayor shall be elected by the qualified voters from the city at large and the six (6) council members shall be elected from single-member districts by the qualified voters from each of the six (6) districts\".",
+   "sources": {
+    "council": "https://www.baytown.org/593/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Charles Johnson",
+     "email": "mayor@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Laura Alvarado",
+     "ward": "1",
+     "email": "district1@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Sarah Graham",
+     "ward": "2",
+     "email": "district2@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Ken Griffith",
+     "ward": "3",
+     "email": "district3@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "James Franco",
+     "ward": "4",
+     "email": "district4@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Jacob Powell",
+     "ward": "5",
+     "email": "district5@baytown.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Mike Lester",
+     "ward": "6",
+     "email": "district6@baytown.org",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4807000": {
+   "name": "Beaumont",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III, section 2): four \"ward Councilmembers\" are each \"elected only by the qualified voters residing in the ward\", and \"the Mayor and Councilmembers-at-large shall be elected by all the qualified voters of the City.\"",
+   "sources": {
+    "council": "https://www.beaumonttexas.gov/676/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Roy West",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem, At-large",
+     "by": "city",
+     "name": "Albert “A.J.” Turner",
+     "from": "council"
+    },
+    {
+     "seat": "At-large",
+     "by": "city",
+     "name": "Mike Williams",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "name": "Cory Crenshaw",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "name": "Joey Hilliard",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "name": "LaDonna Sherwood",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "name": "Chris Durio",
+     "ward": "4",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "409-880-3770"
+   ],
+   "wardWord": "Ward"
+  },
+  "4807132": {
+   "name": "Bedford",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: the Mayor and six Council Members \"are elected at-large\", and \"At-large means each Council Member is elected by all residents and represents the whole community, not individual districts.\"",
+   "sources": {
+    "council": "https://www.bedfordtx.gov/249/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dan Cogan",
+     "email": "dan.cogan@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Nichelle D. Dawkins",
+     "email": "nichelle.dawkins@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Joy Donovan Brandon",
+     "email": "joy.brandon@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Amy Sabol",
+     "email": "amy.sabol@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Shelly Lemman",
+     "email": "shelly.lemman@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Steve Farco",
+     "email": "steve.farco@bedfordtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Rob Gagliardi",
+     "email": "rob.gagliardi@bedfordtx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4808236": {
+   "name": "Big Spring",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article IV): \"The six (6) councilmen and/or councilwomen shall be elected from six (6) single member districts.\" The mayor is elected separately.",
+   "sources": {
+    "council": "https://www.bigspringtx.gov/399/Mayor-or-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Robert Moore",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Josephine Ochoa",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Diane Yanez",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Gary Gillihan",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Homer Wilkerson",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Gloria Blackburn",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Daniel Moreno",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4810768": {
+   "name": "Brownsville",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city charter (article V, section 1): two commissioners \"shall be elected at-large by the qualified voters of the City of Brownsville\", and four \"shall be elected from four districts to be numbered 1, 2, 3, and 4\", which are \"electoral single member districts\". Each district commissioner must live in the district and be an elector there.",
+   "sources": {
+    "commission": "https://www.brownsvilletx.gov/807/City-Commission"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "John Cowen, Jr.",
+     "email": "john.cowen@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "At-Large \"A\"",
+     "by": "city",
+     "name": "Tino Villarreal, Jr.",
+     "email": "tino@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "At-Large \"B\"",
+     "by": "city",
+     "name": "Nurith Galonsky",
+     "email": "nurith.galonsky@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Bryan L. Martinez",
+     "ward": "1",
+     "email": "bryan.martinez@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Linda C. Macias",
+     "ward": "2",
+     "email": "linda.macias@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Gustavo De León",
+     "ward": "3",
+     "email": "gustavo.deleon@brownsvilletx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Pedro Cardenas",
+     "ward": "4",
+     "email": "pedro.cardenas@brownsvilletx.gov",
+     "from": "commission"
+    }
+   ],
+   "officeLines": [
+    "956-548-6007"
+   ],
+   "wardWord": "District"
+  },
+  "4810912": {
+   "name": "Bryan",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page calls the district seats \"Single Member District 1\" to \"Single Member District 5\" and Place 6 \"At Large\"; the mayor is elected by the whole city.",
+   "sources": {
+    "council": "https://www.bryantx.gov/mayor-city-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bobby Gutierrez",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Paul Torres",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Ray Arrington",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jared Salvato",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "James Edge",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Marca Ewers-Shurtleff",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "At large, Place 6",
+     "by": "city",
+     "name": "Kevin Boriskie",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "979-209-5008"
+   ],
+   "wardWord": "District"
+  },
+  "4811428": {
+   "name": "Burleson",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Citizens are represented on the City Council by the mayor and six council members, all elected at large to serve three-year terms.\"",
+   "sources": {
+    "council": "https://www.burlesontx.com/69/City-Council",
+    "place3": "https://www.burlesontx.com/2312/Council-Place-3"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Chris Fletcher",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Victoria Johnson",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Phil Anderson",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Alexa Boedeker",
+     "from": "place3"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Larry Scott",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Dan McClendon",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Adam Russell",
+     "from": "council"
+    }
+   ]
+  },
+  "4813024": {
+   "name": "Carrollton",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"All members of the Council are elected at-large and serve three-year staggered terms.\" Places 1, 3, 5 and 7 must live in their place's part of the city.",
+   "sources": {
+    "council": "https://www.cityofcarrollton.com/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Steve Babick",
+     "phone": "972-466-3167",
+     "email": "steve.babick@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Christopher Axberg",
+     "phone": "972-466-3205",
+     "email": "christopher.axberg@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Jason Carpenter",
+     "phone": "972-466-4235",
+     "email": "jason.carpenter@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Richard Fleming",
+     "phone": "972-466-3203",
+     "email": "richard.fleming@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Lisa Sutter",
+     "phone": "972-466-4231",
+     "email": "lisa.sutter@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Nancy S. Cline",
+     "phone": "972-466-3082",
+     "email": "nancy.cline@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Daisy Palomo",
+     "phone": "972-466-4232",
+     "email": "daisy.palomo@cityofcarrollton.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Rowena Watters",
+     "phone": "972-466-3088",
+     "email": "rowena.watters@cityofcarrollton.com",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "mayor.council@cityofcarrollton.com"
+   ]
+  },
+  "4813492": {
+   "name": "Cedar Hill",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.cedarhilltx.com/68/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Stephen Mason",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Gregory Glover",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Gerald L. Malone",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Patricia Bushart",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Alan E. Sims",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Chad A. McCurdy",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Maranda K. Auzenne",
+     "from": "council"
+    }
+   ]
+  },
+  "4813552": {
+   "name": "Cedar Park",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"All positions are elected at large, meaning no council member represents a specific area or district of the city.\"",
+   "sources": {
+    "council": "https://www.cedarparktexas.gov/338/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jim Penniman-Morin",
+     "phone": "512-923-4472",
+     "email": "mayor.jim@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Alexis Frezza",
+     "phone": "512-290-3121",
+     "email": "council.frezza@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Darron Jurajda",
+     "phone": "512-720-9283",
+     "email": "council.jurajda@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Anne Duffy",
+     "phone": "512-645-8805",
+     "email": "council.duffy@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Michael Endres",
+     "phone": "512-373-2158",
+     "email": "council.endres@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Kevin Harris",
+     "phone": "512-820-3893",
+     "email": "council.harris@cedarparktexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Shweta Padmanabha",
+     "phone": "737-742-0084",
+     "email": "council.padmanabha@cedarparktexas.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "council@cedarparktexas.gov"
+   ]
+  },
+  "4814920": {
+   "name": "Cibolo",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III): the city is divided into Places 1 to 4, and \"The qualified voters of each Place shall elect one (1) Council Member\"; \"The Mayor and three (3) of the City Council Members shall be elected at large\", in Places 5, 6 and 7.",
+   "sources": {
+    "council": "https://www.cibolotx.gov/government/city_council.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Kara Latimer",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "ward",
+     "name": "Jeff McGlothin",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "ward",
+     "name": "Randy Roberts",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "ward",
+     "name": "Marissa-Ellen Patterson",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "ward",
+     "name": "Katie Cunningham",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place 5",
+     "by": "city",
+     "name": "Norma Sanchez-Stephens",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place 6",
+     "by": "city",
+     "name": "Donetta Roberts",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place 7",
+     "by": "city",
+     "name": "Summer Marie Brown",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Place"
+  },
+  "4815364": {
+   "name": "Cleburne",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The council members are elected by their representing single-member districts (SMD), and the mayor is elected at-large.\"",
+   "sources": {
+    "council": "https://www.cleburne.net/238/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Derek Weathers",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Mark Wickey",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Blake Jones",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Oliver Cozby",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Diana Weaver",
+     "ward": "4",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4815976": {
+   "name": "College Station",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The city council is composed of the mayor and six councilmembers elected at large.\"",
+   "sources": {
+    "council": "https://www.cstx.gov/your-government/city-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bob Yancy",
+     "email": "byancy@cstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Mark Smith",
+     "email": "msmith@cstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Chandler Arden",
+     "email": "carden@cstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "David White",
+     "email": "dwhite@cstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Melissa McIlhaney",
+     "email": "mcilhaney@cstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "from": "council",
+     "unnamed": "The city's page lists Place 5 as \"TBD\"."
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Scott Shafer",
+     "email": "sshafer@cstx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4815988": {
+   "name": "Colleyville",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Councilmembers are elected by all voters in the city, not a voter group defined by a geographical area.\"",
+   "sources": {
+    "council": "https://www.colleyville.com/389/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bobby Lindamood",
+     "phone": "214-232-8147",
+     "email": "blindamood@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Brandi Elder",
+     "phone": "817-706-6090",
+     "email": "belder@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Mark Alphonso",
+     "phone": "214-929-6446",
+     "email": "malphonso@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Scotty Richardson",
+     "phone": "817-676-2120",
+     "email": "srichardson@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Ben Graves",
+     "email": "bgraves@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Kimberly Holt Gunderson",
+     "email": "kgunderson@colleyville.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Tim Raine",
+     "phone": "817-360-6119",
+     "email": "traine@colleyville.com",
+     "from": "council"
+    }
+   ]
+  },
+  "4816432": {
+   "name": "Conroe",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.cityofconroe.org/government/city_council/index.php",
+    "mayor": "https://www.cityofconroe.org/government/mayor.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Duke W. Coon",
+     "email": "duke.coon@cityofconroe.org",
+     "from": "mayor"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "David Hairel",
+     "email": "david.hairel@cityofconroe.org",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Shana R. Arthur",
+     "email": "shana.arthur@cityofconroe.org",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Kristin Hoisington",
+     "email": "khoisington@cityofconroe.org",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Ken Blevins",
+     "email": "kblevins@cityofconroe.org",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "John Sellars",
+     "email": "jsellars@cityofconroe.org",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "(936) 522-3010"
+   ]
+  },
+  "4816468": {
+   "name": "Converse",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Converse City Council is comprised of seven members, a Mayor, and six council members. They all serve at-large, which means all seven members represent the entire city.\"",
+   "sources": {
+    "council": "https://www.conversetx.gov/government/city_council.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Al Suarez",
+     "email": "mayor@conversetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Stephanie Gonzalez",
+     "email": "council1@conversetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Renee Paschall",
+     "phone": "726-260-3399",
+     "email": "council2@conversetx.net",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Kassandra Leon",
+     "phone": "210-544-3062",
+     "email": "council3@conversetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Jessica Hannah",
+     "phone": "210-716-8011",
+     "email": "council4@conversetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Stacey L. Adams, Sr.",
+     "email": "council5@conversetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Nancy Droneburg",
+     "email": "council6@conversetx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4816612": {
+   "name": "Coppell",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City of Coppell is governed by a Mayor and seven Council members all elected at-large to their respective offices by the qualified voters of the city.\"",
+   "sources": {
+    "council": "https://www.coppelltx.gov/702/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Wes Mays",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Jim Walker",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Brianna Hinojosa-Smith",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Don Carroll",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Kevin Nevels",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Ramesh Premkumar",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Biju Mathew",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Mark Hill",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "citycouncil@coppelltx.gov"
+   ]
+  },
+  "4816624": {
+   "name": "Copperas Cove",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.copperascovetx.gov/164/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dan Yancey",
+     "email": "dyancey@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Christina Strohfus",
+     "email": "cstrohfus@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Rita Hogan",
+     "email": "rhogan@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Howard Hawk",
+     "email": "hhawk@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "John Hale",
+     "email": "jhale@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Dale Treadway",
+     "email": "dtreadway@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Vonya Hart",
+     "email": "vhart@copperascovetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Jack Smith",
+     "email": "jacksmith@copperascovetx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4817000": {
+   "name": "Corpus Christi",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council is the City's Legislative body and is composed of the Mayor, one Member from each of the five Districts, and three At-Large Members.\"",
+   "sources": {
+    "members": "https://www.corpuschristitx.gov/our-government/mayor-and-council/council-members/",
+    "mayor": "https://www.corpuschristitx.gov/our-government/mayor-and-council/mayor-s-office/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Paulette M. Guajardo",
+     "from": "mayor"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Roland Barrera",
+     "from": "members"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Mark Scott",
+     "from": "members"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Carolyn Vaughn",
+     "from": "members"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Everett Roy",
+     "ward": "1",
+     "from": "members"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Sylvia Campos",
+     "ward": "2",
+     "from": "members"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Eric Cantu",
+     "ward": "3",
+     "from": "members"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Kaylynn Paxson",
+     "ward": "4",
+     "from": "members"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Gil Hernandez",
+     "ward": "5",
+     "from": "members"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4817060": {
+   "name": "Corsicana",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (section 4): the city \"shall be divided into four Council member precincts\"; \"The Mayor shall be elected at large\" and \"One Council member shall be elected by the voters of each of the four precincts.\"",
+   "sources": {
+    "council": "https://www.cityofcorsicana.com/258/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Joe Hill",
+     "email": "jhill@corsicanatx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Precinct 1",
+     "by": "ward",
+     "name": "Jim Pannell",
+     "ward": "1",
+     "email": "jpannell@corsicanatx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Precinct 2",
+     "by": "ward",
+     "name": "Shayla Johnson",
+     "ward": "2",
+     "email": "sjohnson@corsicanatx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Precinct 3",
+     "by": "ward",
+     "name": "Chris Woolsey",
+     "ward": "3",
+     "email": "cwoolsey@corsicanatx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Precinct 4",
+     "by": "ward",
+     "name": "Jeff Smith",
+     "ward": "4",
+     "email": "jsmith@corsicanatx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Precinct"
+  },
+  "4819000": {
+   "name": "Dallas",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (chapter III): \"One member of the city council, Place 15, shall be elected by the qualified voters of the entire city and 14 members by the qualified voters residing in a particular district, Places 1 through 14 respectively\". Place 15 is the mayor.",
+   "sources": {
+    "council": "https://dallascityhall.com/government/Pages/city-council.aspx",
+    "mayor": "https://dallascityhall.com/government/citymayor/Pages/default.aspx"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Eric L. Johnson",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Chad West",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Jesse Moreno",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Zarin D. Gracey",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Maxie Johnson",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Jaime Resendez",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Laura Cadena",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Adam Bazaldua",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Lorie Blair",
+     "ward": "8",
+     "from": "council"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "name": "Paula Blackmon",
+     "ward": "9",
+     "from": "council"
+    },
+    {
+     "seat": "District 10",
+     "by": "ward",
+     "name": "Kathy Stewart",
+     "ward": "10",
+     "from": "council"
+    },
+    {
+     "seat": "District 11",
+     "by": "ward",
+     "name": "William Roth",
+     "ward": "11",
+     "from": "council"
+    },
+    {
+     "seat": "District 12",
+     "by": "ward",
+     "name": "Cara Mendelsohn",
+     "ward": "12",
+     "from": "council"
+    },
+    {
+     "seat": "District 13",
+     "by": "ward",
+     "name": "Gay Donnell Willis",
+     "ward": "13",
+     "from": "council"
+    },
+    {
+     "seat": "District 14",
+     "by": "ward",
+     "name": "Paul E. Ridley",
+     "ward": "14",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4819624": {
+   "name": "Deer Park",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III): \"The mayor and the other members of the council shall be elected from the city at large.\"",
+   "sources": {
+    "council": "https://www.deerparktx.gov/256/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jerry Mouton Jr.",
+     "from": "council"
+    },
+    {
+     "seat": "Position 1",
+     "by": "city",
+     "name": "Sherry Garrison",
+     "from": "council"
+    },
+    {
+     "seat": "Position 2",
+     "by": "city",
+     "name": "TJ Haight",
+     "from": "council"
+    },
+    {
+     "seat": "Position 3",
+     "by": "city",
+     "name": "Tommy Ginn",
+     "from": "council"
+    },
+    {
+     "seat": "Position 4",
+     "by": "city",
+     "name": "Justin League",
+     "from": "council"
+    },
+    {
+     "seat": "Position 5",
+     "by": "city",
+     "name": "Eric Ripley",
+     "from": "council"
+    },
+    {
+     "seat": "Position 6",
+     "by": "city",
+     "name": "Georgette Ford",
+     "from": "council"
+    }
+   ]
+  },
+  "4819792": {
+   "name": "Del Rio",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (section 12): \"The mayor and three (3) of the councilpersons shall be elected from the city at large\", and each of the other three \"shall be a resident of and elected from one (1) of the three (3) numbered districts\" by the voters of that district.",
+   "sources": {
+    "council": "https://www.cityofdelrio.com/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Alvaro “Al” Arreola",
+     "email": "drmayor@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place A",
+     "by": "city",
+     "name": "Carmen Gutierrez",
+     "email": "carmen.gutierrez@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place B",
+     "by": "city",
+     "name": "JP Sanchez",
+     "email": "jpsanchez@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place C",
+     "by": "city",
+     "name": "LeRoy Briones",
+     "email": "leroy.briones.council@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Elsa Reyes",
+     "ward": "1",
+     "email": "elsa.reyes.council@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Leno Hernandez",
+     "ward": "2",
+     "email": "leno.hernandez.council@cityofdelrio.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Randy A. Quiñones",
+     "ward": "3",
+     "email": "randy.quinones@cityofdelrio.com",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4819972": {
+   "name": "Denton",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II): the members for districts one to four \"shall be residents of and elected by the qualified voters of single-member geographical districts of the city\"; \"Two (2) members of the council and the mayor shall be elected by the qualified voters of the entire city\".",
+   "sources": {
+    "council": "https://www.cityofdenton.com/413/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Chris Watts",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "ward": "1",
+     "as": "Resigned",
+     "from": "council",
+     "vacant": true
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Nick Stevens",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Suzi Rumohr",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Joe Holland",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place 5",
+     "by": "city",
+     "name": "George Ferrie",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Place 6",
+     "by": "city",
+     "name": "Jill Jester",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4820092": {
+   "name": "DeSoto",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"All are elected at large, by qualified voters of the entire city, and members must reside in the district they represent.\"",
+   "sources": {
+    "council": "https://www.desototexas.gov/173"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rachel L. Proctor",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Pierette Parker",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Ken Waters",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Brian Wesley",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Debrah North",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Crystal Chism",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Letitia Hughes",
+     "from": "council"
+    }
+   ]
+  },
+  "4821628": {
+   "name": "Duncanville",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Duncanville City Council consists of seven members, including the mayor elected at large, one council member elected at large, and five council members elected from single-member districts.\"",
+   "sources": {
+    "council": "https://www.duncanvilletx.gov/416/Duncanville-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Greg Contreras",
+     "phone": "469-616-8368",
+     "email": "greg.contreras@duncanville.com",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "DeMonica Gooden",
+     "phone": "214-228-8259",
+     "email": "demonica.gooden@duncanvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Joe Veracruz",
+     "ward": "1",
+     "phone": "972-965-7809",
+     "email": "joe.veracruz@duncanvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Don McBurnett",
+     "ward": "2",
+     "phone": "972-296-4179",
+     "email": "don.mcburnett@duncanvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jeremy Koontz",
+     "ward": "3",
+     "phone": "210-240-1547",
+     "email": "jeremy.koontz@duncanvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Jarred D. Davis",
+     "ward": "4",
+     "email": "jarred.davis@duncanvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Kyle Pennebaker",
+     "ward": "5",
+     "phone": "214-929-4969",
+     "email": "kyle.pennebaker@duncanvilletx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4821892": {
+   "name": "Eagle Pass",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Charter provides that the City Council shall be elected from the City at large for a term of 4 years.\"",
+   "sources": {
+    "council": "https://www.eaglepasstx.gov/199/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Aaron Valdez",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "William Davis",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Elias Diaz",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Mario E. Garcia",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Jessica Rey Ramon",
+     "from": "council"
+    }
+   ]
+  },
+  "4822660": {
+   "name": "Edinburg",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The City Council is elected for a four-year term, elected at large, by places and majority vote required.\"",
+   "sources": {
+    "council": "https://www.cityofedinburg.com/government/city_council.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Omar Ochoa",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "David Salazar Jr.",
+     "email": "davidsalazar@cityofedinburg.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Daniel 'Dan' Diaz",
+     "email": "dandiaz@cityofedinburg.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Jason De Leon",
+     "email": "jasondeleon@cityofedinburg.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Gerardo \"Gerry\" Lozano",
+     "email": "glozano@cityofedinburg.com",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "(956) 388-8204"
+   ]
+  },
+  "4824000": {
+   "name": "El Paso",
+   "body": "City Council",
+   "member": "City Representative",
+   "how": "Each district's page: \"Thank you for electing me as your City Representative for District 1\" (and so on for each district). The mayor is elected by the whole city.",
+   "sources": {
+    "mayor": "https://www.elpasotexas.gov/government/mayor",
+    "d1": "https://www.elpasotexas.gov/government/district-1",
+    "d2": "https://www.elpasotexas.gov/government/district-2",
+    "d3": "https://www.elpasotexas.gov/government/district-3",
+    "d4": "https://www.elpasotexas.gov/government/district-4",
+    "d5": "https://www.elpasotexas.gov/government/district-5",
+    "d6": "https://www.elpasotexas.gov/government/district-6",
+    "d7": "https://www.elpasotexas.gov/government/district-7",
+    "d8": "https://www.elpasotexas.gov/government/district-8"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Renard U. Johnson",
+     "phone": "(915) 212-0021",
+     "email": "mayor@elpasotexas.gov",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Alejandra Chávez",
+     "ward": "1",
+     "phone": "(915) 212-0001",
+     "email": "district1@elpasotexas.gov",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Dr. Josh Acevedo",
+     "ward": "2",
+     "phone": "(915) 212-0002",
+     "email": "district2@elpasotexas.gov",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Deanna Maldonado-Rocha",
+     "ward": "3",
+     "phone": "(915) 212-0003",
+     "email": "district3@elpasotexas.gov",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Cynthia Boyar Trejo",
+     "ward": "4",
+     "phone": "(915) 212-0004",
+     "email": "district4@elpasotexas.gov",
+     "from": "d4"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Ivan Niño",
+     "ward": "5",
+     "phone": "(915) 212-0005",
+     "email": "district5@elpasotexas.gov",
+     "from": "d5"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Art Fierro",
+     "ward": "6",
+     "phone": "(915) 212-0006",
+     "email": "district6@elpasotexas.gov",
+     "from": "d6"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Lily Limón",
+     "ward": "7",
+     "phone": "(915) 212-0007",
+     "email": "district7@elpasotexas.gov",
+     "from": "d7"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Chris Canales",
+     "ward": "8",
+     "phone": "(915) 212-0008",
+     "email": "district8@elpasotexas.gov",
+     "from": "d8"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4824768": {
+   "name": "Euless",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II): \"The Mayor and City Councilmembers shall be the only elective officers of the City and shall be elected from the City at-large in the manner provided in Article III.\"",
+   "sources": {
+    "council": "https://www.eulesstx.gov/city-hall/euless-city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tim Stinneford",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Zariyan Stark",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Jeremy Tompkins",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Eddie Price",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Perry Bynum",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Annabel Eads",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Tika Paudel",
+     "from": "council"
+    }
+   ]
+  },
+  "4825452": {
+   "name": "Farmers Branch",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II): \"The mayor shall be elected by the voters from the City at large\", and \"The five Councilmembers shall be elected by the voters residing in a particular district, Districts 1 through 5, respectively\".",
+   "sources": {
+    "council": "https://www.farmersbranchtx.gov/mayor-city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Terry Lynne",
+     "phone": "214-790-9231",
+     "email": "mayor@farmersbranchtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Lupe Gonzalez",
+     "ward": "1",
+     "phone": "214-790-4014",
+     "email": "district1@farmersbranchtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Dr. Tina Bennett-Burton",
+     "ward": "2",
+     "phone": "214-790-3850",
+     "email": "district2@farmersbranchtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "David Reid",
+     "ward": "3",
+     "phone": "214-790-6969",
+     "email": "district3@farmersbranchtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Elizabeth Villafranca",
+     "ward": "4",
+     "phone": "214-790-9601",
+     "email": "district4@farmersbranchtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "ward",
+     "name": "Roger Neal",
+     "ward": "5",
+     "phone": "214-907-5861",
+     "email": "district5@farmersbranchtx.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "972-919-2515"
+   ],
+   "wardWord": "District"
+  },
+  "4826232": {
+   "name": "Flower Mound",
+   "body": "Town Council",
+   "member": "Council Member",
+   "how": "The town's page: \"Flower Mound Town Council Members are elected “at-large” for a 3-year term\".",
+   "sources": {
+    "council": "https://www.flowermound.gov/161/Town-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Cheryl Moore",
+     "phone": "972.874.6520",
+     "email": "cheryl.moore@flowermound.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Adam Schiestel",
+     "phone": "972.874.6521",
+     "email": "adam.schiestel@flowermound.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Chris Drew",
+     "phone": "972.874.6522",
+     "email": "chris.drew@flowermound.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Brian Taylor",
+     "phone": "972.874.6523",
+     "email": "brian.taylor@flowermound.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Janvier Werner",
+     "phone": "972.874.6524",
+     "email": "janvier.werner@flowermound.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Clare Harris",
+     "phone": "972.874.6525",
+     "email": "clare.harris@flowermound.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "towncouncil@flowermound.gov"
+   ]
+  },
+  "4827000": {
+   "name": "Fort Worth",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: elections are \"held every two years for a mayor, elected at large, and ten council members, elected by district.\" The districts are numbered 2 to 11.",
+   "sources": {
+    "council": "https://www.fortworthtexas.gov/government/elected-officials"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mattie Parker",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Carlos Flores",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Michael D. Crain",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Charles Lauersdorf",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Deborah Peoples",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Dr. Mia Hall",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Macy Hill",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Chris Nettles",
+     "ward": "8",
+     "from": "council"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "name": "Elizabeth M. Beck",
+     "ward": "9",
+     "from": "council"
+    },
+    {
+     "seat": "District 10",
+     "by": "ward",
+     "name": "Chris Jamieson",
+     "ward": "10",
+     "from": "council"
+    },
+    {
+     "seat": "District 11",
+     "by": "ward",
+     "name": "Jeanette Martinez",
+     "ward": "11",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4827648": {
+   "name": "Friendswood",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Mayor and six Councilmembers are elected from the City at large to serve three-year terms.\"",
+   "sources": {
+    "council": "https://www.ci.friendswood.tx.us/256/Mayor-City-Council",
+    "directory": "https://www.ci.friendswood.tx.us/m/directory/department?did=35"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Foreman",
+     "email": "mayor@friendswood.com",
+     "from": "directory"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "John Ellisor",
+     "email": "jellisor@friendswood.com",
+     "from": "directory"
+    },
+    {
+     "seat": "Position 2",
+     "by": "city",
+     "name": "Sally Branson",
+     "email": "sbranson@friendswood.com",
+     "from": "directory"
+    },
+    {
+     "seat": "Position 3",
+     "by": "city",
+     "name": "Trish Hanks",
+     "email": "thanks@friendswood.com",
+     "from": "directory"
+    },
+    {
+     "seat": "Position 4",
+     "by": "city",
+     "name": "Robert J. Griffon",
+     "email": "rgriffon@friendswood.com",
+     "from": "directory"
+    },
+    {
+     "seat": "Position 5",
+     "by": "city",
+     "name": "Randy Hale",
+     "from": "council"
+    },
+    {
+     "seat": "Position 6",
+     "by": "city",
+     "name": "Michael P. Ross",
+     "email": "mross@friendswood.com",
+     "from": "directory"
+    }
+   ]
+  },
+  "4827684": {
+   "name": "Frisco",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"All members are elected at-large, not by district.\"",
+   "sources": {
+    "council": "https://www.friscotexas.gov/585/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mark Hill",
+     "phone": "972-292-5050",
+     "email": "mhill@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Ann Anderson",
+     "phone": "972-292-5051",
+     "email": "aanderson@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Burt Thakur",
+     "phone": "972-292-5052",
+     "email": "bthakur@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Angelia Pelham",
+     "phone": "972-292-5053",
+     "email": "apelham@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Jared Elad",
+     "phone": "972-292-5054",
+     "email": "jelad@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Laura Rummel",
+     "phone": "972-292-5055",
+     "email": "lrummel@friscotexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Brittany Colberg",
+     "phone": "972-292-5056",
+     "email": "bcolberg@friscotexas.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4828068": {
+   "name": "Galveston",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The six council positions are elected by district to two-year terms, and the mayor is elected at large to a two-year term.\"",
+   "sources": {
+    "council": "https://www.galvestontx.gov/151/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "John Paul Listowski",
+     "email": "johnlistowski@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Sharon B. Lewis",
+     "ward": "1",
+     "email": "sharonlewis@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Jeff Taylor",
+     "ward": "2",
+     "email": "jeffreytaylor@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Bob Brown",
+     "ward": "3",
+     "email": "bobbrown@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Alex Porretto",
+     "ward": "4",
+     "email": "alexporretto@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Michael Niebuhr",
+     "ward": "5",
+     "email": "michaelniebuhr@galvestontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Jason Hardcastle",
+     "ward": "6",
+     "email": "jasonhardcastle@galvestontx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4829000": {
+   "name": "Garland",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III): \"The Mayor shall be nominated and elected by the qualified voters of the entire City\", and \"The eight Councilmembers shall be elected from eight (8) districts established by ordinance and shall be nominated and elected by the qualified voters of the respective Council district of such member.\"",
+   "sources": {
+    "council": "https://www.garlandtx.gov/758/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dylan Hedrick",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Jimmy Tran",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Justin Caraway",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Ed Moore",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Christina Segoviano",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Margaret Lucht",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Carissa Dutton",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Joe Thomas Jr.",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Chris Ott",
+     "ward": "8",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4829336": {
+   "name": "Georgetown",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council consists of eight members — a mayor, elected at large, and seven council members elected from individual single-member districts\".",
+   "sources": {
+    "council": "https://www.georgetowntexas.gov/government/city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Josh Schroeder",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Amanda Parr",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Doug Noble",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Ben Butler",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Ron Garland",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Kevin Pitts",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Jake French",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Ben Stewart",
+     "ward": "7",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4830464": {
+   "name": "Grand Prairie",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article IV): \"Six (6) councilmembers shall be elected from the districts in which they reside, two (2) councilmembers shall be elected at large and the mayor shall be elected at large\", each district's place decided \"by the qualified voters of\" that district.",
+   "sources": {
+    "council": "https://www.gptx.org/Government/Mayor-and-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Ron Jensen",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Jorja Clemson",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Jacquin Headen",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "David Chappelle",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "John Lopez",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Tony Shotwell",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Kurt G. Johnson",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "At Large",
+     "by": "city",
+     "name": "Bessye Adams",
+     "from": "council"
+    },
+    {
+     "seat": "At Large",
+     "by": "city",
+     "name": "Rodney Anderson",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4830644": {
+   "name": "Grapevine",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Mayor and Council Members are elected at large for three-year terms.\"",
+   "sources": {
+    "council": "https://www.grapevinetexas.gov/847/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "William D. Tate",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Paul Slechta",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Sharron Rogers",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Leon Leal",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Sean Shope",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Chris Coy",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Duff O'Dell",
+     "from": "council"
+    }
+   ]
+  },
+  "4830920": {
+   "name": "Greenville",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Greenville City Council is comprised of a Mayor elected at-large and six single-member district Councilmembers\"; it numbers the six seats Place 1 to Place 6.",
+   "sources": {
+    "council": "https://www.ci.greenville.tx.us/379/Mayor-and-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jerry Ransom",
+     "email": "jransom@ci.greenville.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "ward",
+     "name": "Ramon Rodriguez",
+     "ward": "1",
+     "email": "rrodriguez@ci.greenville.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "T.J. Goss",
+     "ward": "2",
+     "email": "tjgoss@ci.greenville.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "ward",
+     "name": "Philip Spencer",
+     "ward": "3",
+     "email": "prspencer@ci.greenville.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "ward",
+     "name": "Larry Davis",
+     "ward": "4",
+     "email": "ldavis@greenvilletx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "ward",
+     "name": "Ben Collins",
+     "ward": "5",
+     "email": "bcollins@ci.greenville.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "ward",
+     "name": "Kenneth Freeman",
+     "ward": "6",
+     "email": "kfreeman@ci.greenville.tx.us",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Place"
+  },
+  "4831928": {
+   "name": "Haltom City",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.haltomcitytx.com/449/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "An Truong",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Lin Thompson",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Kyle Hantz",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Ollie Anderson",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Scott Lindgren",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Troy Dunn",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Dana Coffman",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Don Cooper",
+     "from": "council"
+    }
+   ]
+  },
+  "4832312": {
+   "name": "Harker Heights",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.harkerheights.gov/165/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Michael Blomquist",
+     "email": "mblomquist@harkerheights.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Sam Halabi",
+     "email": "shalabi@harkerheights.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Brian Burt",
+     "email": "bburt@harkerheights.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Shane Hodyniak",
+     "email": "shodyniak@harkerheights.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Jesse Lee Myles III",
+     "email": "jmyles@harkerheights.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Roxanne Flores",
+     "email": "rflores@harkerheights.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4832372": {
+   "name": "Harlingen",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city charter (section 3): the city \"shall be divided into five (5) election districts for the purpose of electing one City Commissioner from each single member district\", and \"The Mayor shall be elected at-large by the voters of the City of Harlingen.\"",
+   "sources": {
+    "commission": "https://www.harlingentx.gov/government/mayor___city_commission/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Norma Sepulveda",
+     "phone": "(956) 556-6216",
+     "email": "nsepulveda@harlingentx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Delia Cavazos-Gamez",
+     "ward": "1",
+     "phone": "(956) 658-1831",
+     "email": "deliacg@harlingentx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Daniel Nemecio Lopez",
+     "ward": "2",
+     "phone": "(956) 556-5352",
+     "email": "danielnlopez@harlingentx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Michael Mezmar",
+     "ward": "3",
+     "phone": "(956) 244-3917",
+     "email": "mmezmar@harlingentx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Frank Morales",
+     "ward": "4",
+     "phone": "(956) 264-3631",
+     "email": "fmorales@harlingentx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Rene Perez",
+     "ward": "5",
+     "phone": "(956) 335-9380",
+     "email": "reneperez@harlingentx.gov",
+     "from": "commission"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4835000": {
+   "name": "Houston",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Five Council Members are elected At-Large, or city-wide, while the other eleven are elected to geographic districts of roughly the same proportion of population.\"",
+   "sources": {
+    "council": "https://www.houstontx.gov/council/",
+    "mayor": "https://www.houstontx.gov/mayor/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "John Whitmire",
+     "from": "mayor"
+    },
+    {
+     "seat": "District A",
+     "by": "ward",
+     "name": "Amy Peck",
+     "ward": "A",
+     "phone": "832.393.3010",
+     "email": "districta@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District B",
+     "by": "ward",
+     "name": "Tarsha Jackson",
+     "ward": "B",
+     "phone": "832.393.3009",
+     "email": "districtb@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District C",
+     "by": "ward",
+     "name": "Joe Panzarella",
+     "ward": "C",
+     "phone": "832.393.3004",
+     "email": "districtc@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District D",
+     "by": "ward",
+     "name": "Carolyn Evans-Shabazz",
+     "ward": "D",
+     "phone": "832.393.3001",
+     "email": "districtd@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District E",
+     "by": "ward",
+     "name": "Fred Flickinger",
+     "ward": "E",
+     "phone": "832.393.3008",
+     "email": "districte@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District F",
+     "by": "ward",
+     "name": "Tiffany D. Thomas",
+     "ward": "F",
+     "phone": "832.393.3002",
+     "email": "districtf@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District G",
+     "by": "ward",
+     "name": "Mary Nan Huffman",
+     "ward": "G",
+     "phone": "832.393.3007",
+     "email": "districtg@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District H",
+     "by": "ward",
+     "name": "Mario Castillo",
+     "ward": "H",
+     "phone": "832.393.3003",
+     "email": "districth@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District I",
+     "by": "ward",
+     "name": "Joaquin Martinez",
+     "ward": "I",
+     "phone": "832.393.3011",
+     "email": "districti@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District J",
+     "by": "ward",
+     "name": "Edward Pollard",
+     "ward": "J",
+     "phone": "832.393.3015",
+     "email": "districtj@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District K",
+     "by": "ward",
+     "name": "Martha Castex-Tatum",
+     "ward": "K",
+     "phone": "832.393.3016",
+     "email": "districtk@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 1",
+     "by": "city",
+     "name": "Julian Ramirez",
+     "phone": "832.393.3014",
+     "email": "atlarge1@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 2",
+     "by": "city",
+     "name": "Willie Davis",
+     "phone": "832.393.3013",
+     "email": "atlarge2@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 3",
+     "by": "city",
+     "name": "Twila Carter",
+     "phone": "832.393.3005",
+     "email": "atlarge3@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 4",
+     "by": "city",
+     "name": "Alejandra Salinas",
+     "phone": "832.393.3012",
+     "email": "atlarge4@houstontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 5",
+     "by": "city",
+     "name": "Sallie Alcorn",
+     "phone": "832.393.3017",
+     "email": "atlarge5@houstontx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4835528": {
+   "name": "Huntsville",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article IV): each voter votes for one councilmember \"from the qualified voter's ward\" and for each of the four at-large positions; at-large members may live anywhere in the city.",
+   "sources": {
+    "council": "https://www.huntsvilletx.gov/343/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Russell Humphrey",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "name": "Tore Fossum",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "name": "Casey Cox",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "name": "Anissa Antwine",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Jon Strong",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 1",
+     "by": "city",
+     "name": "Bert Lyle",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 2",
+     "by": "city",
+     "name": "Karen Denman",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 3",
+     "by": "city",
+     "name": "Vicki McKenzie",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 4",
+     "by": "city",
+     "name": "Pat Graham",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Ward",
+   "officeMailboxes": [
+    "council@huntsvilletx.gov"
+   ]
+  },
+  "4835576": {
+   "name": "Hurst",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (section 3.01), as the city's page prints it: \"The seven (7) councilmembers shall be elected to individual places, designated by number, from the city at large\"; the member elected to Place 3 is the mayor.",
+   "sources": {
+    "council": "https://www.hursttx.gov/about-us/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Henry Wilson",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Jimmy Meeks",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "John Miller",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Cathy Butler Brotherton",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Alan Heaton",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Jon McKenzie",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Gary N. Waldron",
+     "from": "council"
+    }
+   ]
+  },
+  "4835624": {
+   "name": "Hutto",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Mayor and all Council members are elected from the City at large and each Council member occupies a position on the City Council.\"",
+   "sources": {
+    "council": "https://www.huttotx.gov/433/City-Council",
+    "directory": "https://www.huttotx.gov/m/directory/department?did=30"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mike Snyder",
+     "email": "mike.snyder@huttotx.gov",
+     "from": "directory"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Jerrel W. Reynolds",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Dan Thornton",
+     "email": "dan.thornton@huttotx.gov",
+     "from": "directory"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Jim Morris",
+     "email": "jim.morris@huttotx.gov",
+     "from": "directory"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Corina I. Zepeda",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Evan Porterfield",
+     "email": "evan.porterfield@huttotx.gov",
+     "from": "directory"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Aaron King",
+     "email": "aaron.king@huttotx.gov",
+     "from": "directory"
+    }
+   ]
+  },
+  "4837000": {
+   "name": "Irving",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page lists the \"Mayor (at-large)\", \"District 2 (at-large)\" and \"District 8 (at-large)\", and Districts 1 and 3 to 7 without that word.",
+   "sources": {
+    "council": "https://www.irvingtx.gov/mayor-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Al Zapanta",
+     "phone": "(972) 721-2410",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "John Bloch",
+     "ward": "1",
+     "phone": "(682) 380-1223",
+     "email": "jbloch@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2 (at-large)",
+     "by": "city",
+     "name": "David Pfaff",
+     "phone": "(469) 849-9752",
+     "email": "davidpfaff@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Abdul Khabeer",
+     "ward": "3",
+     "phone": "(682) 978-2341",
+     "email": "akhabeer@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Luis Canosa",
+     "ward": "4",
+     "phone": "(469) 934-8054",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Mark Cronenwett",
+     "ward": "5",
+     "phone": "(682) 978-2342",
+     "email": "mcronenwett@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Fahad Ahmed",
+     "ward": "6",
+     "phone": "(469) 594-7703",
+     "email": "fahmed@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Adam Muller",
+     "ward": "7",
+     "phone": "(469) 918-4107",
+     "email": "amuller@irvingtx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 8 (at-large)",
+     "by": "city",
+     "name": "Dennis Webb",
+     "phone": "(469) 670-3682",
+     "email": "denniswebb@irvingtx.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "mayor@irvingtx.gov"
+   ],
+   "wardWord": "District"
+  },
+  "4838632": {
+   "name": "Keller",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: the mayor and six council members, in places 1 through 6, are \"all elected at-large for three-year terms by a majority of the registered voters within the city limits of Keller\".",
+   "sources": {
+    "council": "https://www.cityofkeller.com/services/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Ross McMullin",
+     "email": "rmcmullin@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Shannon Dubberly",
+     "email": "sdubberly@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Greg Will",
+     "email": "gwill@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Karen Brennan",
+     "email": "kbrennan@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Jarrett Armstrong",
+     "email": "jarmstrong@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Chris Whatley",
+     "email": "cwhatley@cityofkeller.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Charles Randklev",
+     "email": "crandklev@cityofkeller.com",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "mayorandcouncil@cityofkeller.com"
+   ]
+  },
+  "4839148": {
+   "name": "Killeen",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The city elects its mayor and three council members at large ... The other four council members represent specific districts of the city and are elected by voters living in their districts.\"",
+   "sources": {
+    "council": "https://www.killeentexas.gov/153/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Joseph Solomon",
+     "phone": "(254) 423-0737",
+     "email": "jsolomon@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Jessica Gonzalez",
+     "ward": "1",
+     "phone": "(254) 392-2719",
+     "email": "jgonzalez@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Charles F. Kimble",
+     "ward": "2",
+     "phone": "(254) 394-1964",
+     "email": "ckimble@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "David Bass",
+     "ward": "3",
+     "phone": "(254) 973-2261",
+     "email": "dbass@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Anthony Kendrick",
+     "ward": "4",
+     "phone": "(254) 290-7627",
+     "email": "akendrick@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Debbie Nash-King",
+     "phone": "(254) 973-1616",
+     "email": "dnash-king@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Mellisa Brown",
+     "phone": "(254) 604-2912",
+     "email": "mbrown@killeentexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Beverly Ann Williams",
+     "phone": "(254) 604-1422",
+     "email": "bwilliams@killeentexas.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4839352": {
+   "name": "Kingsville",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city's page names its commissioners by place number, not by district, so every commissioner is shown for every address in the city.",
+   "sources": {
+    "commission": "https://www.cityofkingsville.com/government/city-commission/commissioner-profiles/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Sam Fugate",
+     "phone": "(361) 595-8001",
+     "email": "mayor@cityofkingsville.com",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Edna Lopez",
+     "email": "comlopez@cityofkingsville.com",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Norma Nelda Alvarez",
+     "email": "comalvarez@cityofkingsville.com",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Hector Hinojosa",
+     "email": "comhinojosa@cityofkingsville.com",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Leo Alarcon",
+     "email": "comalarcon@cityofkingsville.com",
+     "from": "commission"
+    }
+   ],
+   "officeLines": [
+    "(361) 595-8002"
+   ]
+  },
+  "4839952": {
+   "name": "Kyle",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Three council members are elected at-large (Districts 1, 3, and 5), and three are elected by district (Districts 2, 4, and 6)\", and \"The mayor is elected at-large\".",
+   "sources": {
+    "council": "https://www.cityofkyle.gov/city-hall/mayor-and-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Yvonne Flores-Cale",
+     "email": "ycale@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 1, elected at large",
+     "by": "city",
+     "name": "Courtney Goza",
+     "email": "cgoza@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Melisa Medina",
+     "ward": "2",
+     "email": "mmedina@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 3, elected at large",
+     "by": "city",
+     "name": "Claudia Zapata",
+     "email": "czapata@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Dr. Lauralee Harris",
+     "ward": "4",
+     "email": "lharris@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 5, elected at large",
+     "by": "city",
+     "name": "Marc McKinney",
+     "email": "mmckinney@cityofkyle.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Michael Tobias",
+     "ward": "6",
+     "email": "mtobias@cityofkyle.com",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4840588": {
+   "name": "Lake Jackson",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council consists of a mayor and five council members, who serve two-year staggered terms and are elected at large. ... They are not assigned to a particular area of Lake Jackson.\"",
+   "sources": {
+    "council": "https://www.lakejackson-tx.gov/119/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rhonda Seth",
+     "email": "r.seth@lakejacksontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Position 1",
+     "by": "city",
+     "name": "Leonard Schooler",
+     "email": "l.schooler@lakejacksontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Position 2",
+     "by": "city",
+     "name": "Matthew Bjune",
+     "email": "m.bjune@lakejacksontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Position 3",
+     "by": "city",
+     "name": "Kevin Herrington",
+     "email": "k.herrington@lakejacksontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Position 4",
+     "by": "city",
+     "name": "Ralph L. Buell, III",
+     "email": "r.buell@lakejacksontx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Position 5",
+     "by": "city",
+     "name": "Jon \"J.B.\" Baker",
+     "email": "j.baker@lakejacksontx.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4841212": {
+   "name": "Lancaster",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"Pursuant to the Charter, the City Council is comprised of 6 single-member districts and a mayor elected at-large.\"",
+   "sources": {
+    "council": "https://www.lancaster-tx.com/141/Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Clyde C. Hairston",
+     "email": "chairston@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Carol Strain-Burk",
+     "ward": "1",
+     "email": "cstrainburk@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Stanley Jaglowski",
+     "ward": "2",
+     "email": "sjaglowski@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Marco Mejia",
+     "ward": "3",
+     "email": "mmejia@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Derrick Robinson",
+     "ward": "4",
+     "email": "drobinson@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "ward",
+     "name": "Mitchell Cheatham",
+     "ward": "5",
+     "email": "mcheatham@lancaster-tx.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Betty Gooden-Davis",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4841440": {
+   "name": "La Porte",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Mayor and the two councilpersons-at-large are elected by a majority vote of the qualified voters of the city at large. The city is divided into six districts and one councilperson is elected from each district by majority vote of the resident voters of the district.\"",
+   "sources": {
+    "council": "https://www.laportetx.gov/153"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rick Helton",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large A",
+     "by": "city",
+     "name": "Brandon Lunsford",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large B",
+     "by": "city",
+     "name": "Brent McCaulley",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Mandi Williams",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Chuck Engelken",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Bill Bentley",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Robert Guerra",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Jay Martin",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Robbie McLarrin",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4841464": {
+   "name": "Laredo",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (sections 2.01 and 2.14): the city is divided into eight districts and \"A City Council Member shall be elected from each of these eight districts\"; each must live and be registered to vote in the district. \"There shall be a Mayor elected by the qualified voters of the City at large.\"",
+   "sources": {
+    "council": "https://www.cityoflaredo.com/government/mayor-city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Dr. Victor D. Treviño",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Gilbert Gonzalez",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District II",
+     "by": "ward",
+     "name": "Ricardo Richie Rangel, Jr.",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District III",
+     "by": "ward",
+     "name": "Melissa R. Cigarroa",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District IV",
+     "by": "ward",
+     "name": "Ricardo \"Rick\" Garza",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District V",
+     "by": "ward",
+     "name": "Ruben Gutierrez, Jr.",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District VI",
+     "by": "ward",
+     "name": "Dr. Tyler King",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District VII",
+     "by": "ward",
+     "name": "Vanessa Perez",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District VIII",
+     "by": "ward",
+     "name": "Alyssa Cigarroa",
+     "ward": "8",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4841980": {
+   "name": "League City",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II, section 1): the mayor and the members for Council Positions 1 to 7 \"shall be elected by the qualified voters of the City at large.\"",
+   "sources": {
+    "council": "https://www.leaguecitytx.gov/412/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Nick Long",
+     "from": "council"
+    },
+    {
+     "seat": "Position 1",
+     "by": "city",
+     "name": "Andy Mann",
+     "from": "council"
+    },
+    {
+     "seat": "Position 2",
+     "by": "city",
+     "name": "Tommy Cones",
+     "from": "council"
+    },
+    {
+     "seat": "Position 3",
+     "by": "city",
+     "name": "Tom Crews",
+     "from": "council"
+    },
+    {
+     "seat": "Position 4",
+     "by": "city",
+     "name": "Courtney Chadwell",
+     "from": "council"
+    },
+    {
+     "seat": "Position 5",
+     "by": "city",
+     "name": "Scott Higginbotham",
+     "from": "council"
+    },
+    {
+     "seat": "Position 6",
+     "by": "city",
+     "name": "Sean Doyle",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Sean Saunders",
+     "from": "council"
+    }
+   ]
+  },
+  "4842016": {
+   "name": "Leander",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council is made up of a mayor and six council members, and each are elected at-large (by all voters)\".",
+   "sources": {
+    "council": "https://www.leandertx.gov/527/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Na'Cole Thompson",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Stephen Chang",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Michael Herrera",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Natomi Blair",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Annette Sponseller",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Andrew Naudin",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Becki Ross",
+     "from": "council"
+    }
+   ]
+  },
+  "4842508": {
+   "name": "Lewisville",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"Council members are elected at large (citywide) for three year terms.\"",
+   "sources": {
+    "council": "https://www.cityoflewisville.com/city-hall/city-council-and-mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "TJ Gilmore",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Brent Kuykendall",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "William J. Meridith",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Ronni Cade",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Lonnie Tipton",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Kristin Green",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Patrick Kelly",
+     "from": "council"
+    }
+   ]
+  },
+  "4843012": {
+   "name": "Little Elm",
+   "body": "Town Council",
+   "member": "Council Member",
+   "how": "The town charter (chapter three): the mayor and the members for Places 1 and 6 may live anywhere in the town, and \"Council Members for Place 2, 3, 4 and 5 must reside in, and be elected from the district for which the specific place applies.\"",
+   "sources": {
+    "council": "https://www.littleelm.gov/525/Mayors-Welcome-and-Town-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Curtis J. Cornelious",
+     "email": "curtis.cornelious@littleelm.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At Large Place 1",
+     "by": "city",
+     "name": "Jamell T. Johnson",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Tony Singh",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Ken Eaken",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Idalia Maria Amaya",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Andrew Evans",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Michel Hambrick",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4843888": {
+   "name": "Longview",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council is comprised of a Mayor, who is elected at large, and 6 Council Members, 1 elected from each district.\"",
+   "sources": {
+    "council": "https://www.longviewtexas.gov/2144/Government"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Kristen Ishihara",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Derrick Conley",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Shannon Moore",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Brandon Smith",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "John Nustad",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Jody Berryhill",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Sidney Allen",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4845000": {
+   "name": "Lubbock",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article IX, section 5): \"The Councilmembers other than the Mayor shall be elected from geographical districts and shall be designated Councilmember, Districts 1 through 6, each of whom shall be elected to the office sought by a majority of the qualified voters of the appropriate District\".",
+   "sources": {
+    "council": "https://www.mylubbock.us/835/City-Council",
+    "mayor": "https://www.mylubbock.us/832/Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mark W. McBrayer",
+     "phone": "806-775-2010",
+     "email": "mmcbrayer@mylubbock.us",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Christy Martinez-Garcia",
+     "ward": "1",
+     "phone": "806-775-2027",
+     "email": "christymartinez@mylubbock.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Gordon Harris",
+     "ward": "2",
+     "phone": "806-775-2007",
+     "email": "gharris@mylubbock.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "David Bruegel",
+     "ward": "3",
+     "phone": "806-775-2023",
+     "email": "dbruegel@mylubbock.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Tim Green",
+     "ward": "4",
+     "phone": "806-775-2008",
+     "email": "tgreen@mylubbock.us",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Dr. Jennifer Wilson",
+     "ward": "5",
+     "phone": "806-775-2011",
+     "email": "jenniferwilson@mylubbock.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Tim Collins",
+     "ward": "6",
+     "phone": "806-775-2031",
+     "email": "tcollins@mylubbock.us",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "806-775-2050"
+   ],
+   "wardWord": "District"
+  },
+  "4845072": {
+   "name": "Lufkin",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's election page: \"Only those persons residing in Ward No. 2 of the City of Lufkin may vote in the General Election for the election of a Councilmember for Ward No. 2.\" The city charter (article III, section 1) gives the council a mayor \"who may reside in any portion of the city\" and one councilmember from each of six wards.",
+   "sources": {
+    "council": "https://www.cityoflufkin.com/government/lufkin_city_council.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mark Hicks",
+     "phone": "(936) 633-0299",
+     "email": "mhicks@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "name": "Angela Hobbs-Spencer",
+     "ward": "1",
+     "email": "ahobbs-spencer@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "name": "Robert Shankle",
+     "ward": "2",
+     "phone": "936-632-1251",
+     "email": "rshankle@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "name": "Kimberly Abeldt",
+     "ward": "3",
+     "email": "kabeldt@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "name": "Kim Ogden",
+     "ward": "4",
+     "email": "kogden@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "name": "Jimmy Ford",
+     "ward": "5",
+     "email": "jford@cityoflufkin.com",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "name": "William Price",
+     "ward": "6",
+     "email": "wprice@cityoflufkin.com",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Ward"
+  },
+  "4845384": {
+   "name": "McAllen",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city's page: \"The Mayor is elected at-large while the six City Commission members are elected by district.\"",
+   "sources": {
+    "commission": "https://www.mcallen.net/departments/commission"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Javier Villalobos",
+     "email": "javier.villalobos@mcallen.net",
+     "from": "commission"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Tony Aguirre",
+     "ward": "1",
+     "email": "tony.aguirre@mcallen.net",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Joaquin \"J.J.\" Zamora",
+     "ward": "2",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Rolando \"Rolly\" Rios",
+     "ward": "3",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Rodolfo \"Rudy\" Castillo",
+     "ward": "4",
+     "from": "commission"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Michael Fallek",
+     "ward": "5",
+     "from": "commission"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Pepe Cabeza de Vaca",
+     "ward": "6",
+     "email": "pepecdv@mcallen.net",
+     "from": "commission"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4845744": {
+   "name": "McKinney",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The McKinney City Council has seven members. Four council members are elected to single-member districts; two council members and the mayor are elected at large.\"",
+   "sources": {
+    "council": "https://www.mckinneytexas.org/1167/Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bill Cox",
+     "phone": "972-547-7507",
+     "email": "mayor@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "At Large 1",
+     "by": "city",
+     "name": "Ernest Lynch",
+     "email": "atlarge1@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "At Large 2",
+     "by": "city",
+     "name": "Michael Jones",
+     "email": "atlarge2@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Justin Beller",
+     "ward": "1",
+     "email": "district1@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Patrick Cloutier",
+     "ward": "2",
+     "email": "district2@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Geré Feltus",
+     "ward": "3",
+     "email": "district3@mckinneytexas.org",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Rick Franklin",
+     "ward": "4",
+     "email": "district4@mckinneytexas.org",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "contact-citycouncil@mckinneytexas.org"
+   ],
+   "officeLines": [
+    "972-547-7501"
+   ],
+   "wardWord": "District"
+  },
+  "4846452": {
+   "name": "Mansfield",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Each member of the Council, including the Mayor, is elected at large to serve three-year terms.\"",
+   "sources": {
+    "council": "https://www.mansfieldtexas.gov/382/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Michael Evans",
+     "email": "michael.evans@mansfieldtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Tamera Bounds",
+     "email": "tamera.bounds@mansfieldtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Brent Newsom",
+     "email": "brent.newsom@mansfieldtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Juan Fresquez",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Todd Simmons",
+     "email": "todd.simmons@mansfieldtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Todd Tonore",
+     "email": "todd.tonore@mansfieldtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Jim Vaszauskas",
+     "email": "jim.vaszauskas@mansfieldtexas.gov",
+     "from": "council"
+    }
+   ]
+  },
+  "4847892": {
+   "name": "Mesquite",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (article IV): \"All qualified voters of the city shall be entitled to vote for mayor. The qualified voters of the respective districts shall be entitled to vote for one candidate from Place 1, 2, 3, 4, 5 or 6, corresponding to the district of which the voter is a resident.\"",
+   "sources": {
+    "council": "https://www.cityofmesquite.com/131/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Daniel Alemán, Jr.",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Jeff Casper",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Kenny Green",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Elizabeth Rodriguez-Ross",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Andrew Hubacek",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "B.W. Smith",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Brandon Murden",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4848072": {
+   "name": "Midland",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter: \"Four council members shall be elected from single-member districts, being Districts 1, 2, 3 and 4. The mayor and the other two council members shall be elected at-large.\"",
+   "sources": {
+    "council": "https://www.midlandtexas.gov/238/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Lori Blong",
+     "email": "lblong@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Brian Stubbs",
+     "ward": "1",
+     "email": "bstubbs@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "John Norman",
+     "ward": "2",
+     "email": "jnorman@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jack Ladd",
+     "ward": "3",
+     "email": "jladd@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Amy Stretcher Burkes",
+     "ward": "4",
+     "email": "aburkes@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large",
+     "by": "city",
+     "name": "Robin Poole",
+     "email": "rpoole@midlandtexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large",
+     "by": "city",
+     "name": "John Burkholder",
+     "email": "jburkholder@midlandtexas.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4848096": {
+   "name": "Midlothian",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The City Council consists of the Mayor and six Councilmembers all at large and each serving three-year terms.\"",
+   "sources": {
+    "council": "https://www.midlothian.tx.us/m/directory/department?did=3"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Justin Coffman",
+     "email": "justin.coffman@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Richard Reno",
+     "phone": "(214) 801-8911",
+     "email": "richard.reno@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Kasey Cheshier",
+     "email": "kasey.cheshier@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Anna Hammonds",
+     "phone": "(972) 824-6408",
+     "email": "anna.hammonds@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Clark Wickliffe",
+     "email": "clark.wickliffe@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Ross Weaver",
+     "phone": "(214) 505-4095",
+     "email": "john.weaver@midlothian.tx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Wayne Shuffield",
+     "email": "wayne.shuffield@midlothian.tx.us",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "(972) 775-7101"
+   ]
+  },
+  "4848768": {
+   "name": "Mission",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The members of the city council are elected from the City of Mission, Texas, by an at-large election.\"",
+   "sources": {
+    "council": "https://www.missiontexas.us/160/City-Council",
+    "mayor": "https://www.missiontexas.us/159/City-Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Norie Gonzalez Garza",
+     "email": "mayorgarza@missiontexas.us",
+     "from": "mayor"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Jessica Ortega",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Ruben Plata",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Marissa Ortega Gerlach",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Jose Alberto Vela",
+     "from": "council"
+    }
+   ]
+  },
+  "4848804": {
+   "name": "Missouri City",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III): \"The mayor and two (2) councilmembers shall be elected from the city at large\", and \"The four (4) district councilmembers shall be elected by a majority of the qualified votes cast for the office of district councilmember within their respective districts.\"",
+   "sources": {
+    "council": "https://www.missouricitytx.gov/183/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Robin J. Elackatt",
+     "email": "robin.elackatt@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Lynn Clouser",
+     "email": "lynn.clouser@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large Position 1",
+     "by": "city",
+     "name": "Sonya Brown-Marshall",
+     "email": "sonya.brown-marshall@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District A",
+     "by": "ward",
+     "name": "Monica Riley",
+     "ward": "A",
+     "email": "monica.riley@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District B",
+     "by": "ward",
+     "name": "Sharita L. Thompson",
+     "ward": "B",
+     "email": "sharita.thompson@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District C",
+     "by": "ward",
+     "name": "Joanna Ouderkirk",
+     "ward": "C",
+     "email": "joanna.ouderkirk@missouricitytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District D",
+     "by": "ward",
+     "name": "Floyd Emery",
+     "ward": "D",
+     "email": "femery@missouricitytx.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "281-403-8500"
+   ],
+   "wardWord": "District"
+  },
+  "4850256": {
+   "name": "Nacogdoches",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Nacogdoches City Council consists of five members – one member elected by each of the four wards and one member elected at-large as Mayor\".",
+   "sources": {
+    "council": "https://www.nactx.us/838/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Randy Johnson",
+     "email": "johnsonre@nactx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Northeast Ward",
+     "by": "ward",
+     "name": "Kathleen Belanger",
+     "ward": "Northeast",
+     "email": "belangerk@nactx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Northwest Ward",
+     "by": "ward",
+     "name": "Brad Maule",
+     "ward": "Northwest",
+     "email": "mauleb@nactx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Southwest Ward",
+     "by": "ward",
+     "name": "Chad Huckaby",
+     "ward": "Southwest",
+     "email": "huckabyc@nactx.us",
+     "from": "council"
+    },
+    {
+     "seat": "Southeast Ward",
+     "by": "ward",
+     "name": "Blane Williams",
+     "ward": "Southeast",
+     "email": "williamsbl@nactx.us",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Ward"
+  },
+  "4850820": {
+   "name": "New Braunfels",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (article III): the city is divided into six districts and \"The qualified voters of each district shall elect one (1) Councilmember\"; \"The Mayor of the City of New Braunfels shall be elected by the qualified voters of the City at large.\"",
+   "sources": {
+    "council": "https://www.newbraunfels.gov/298/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Michael French",
+     "email": "mfrench@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Toni Carter",
+     "ward": "1",
+     "phone": "(618) 531-1935",
+     "email": "tcarter@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Michael Capizzi",
+     "ward": "2",
+     "phone": "(830) 302-6065",
+     "email": "mcapizzi@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "D. Lee Edwards",
+     "ward": "3",
+     "phone": "(830) 515-6454",
+     "email": "dledwards@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Lawrence Spradley",
+     "ward": "4",
+     "phone": "(830) 822-8704",
+     "email": "lspradley@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Mary Ann (Castilleja) Labowski",
+     "ward": "5",
+     "phone": "(830) 359-0019",
+     "email": "mlabowski@newbraunfels.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Nikki Shaw",
+     "ward": "6",
+     "email": "nshaw@newbraunfels.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "(830) 221-4659"
+   ],
+   "wardWord": "District"
+  },
+  "4852356": {
+   "name": "North Richland Hills",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"While there are seven (7) Council places, they are not divided into geographic districts. Each Council member is elected at-large and represents the entire community.\"",
+   "sources": {
+    "council": "https://www.nrhtx.com/359/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jack McCarty",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Cecille Delaney",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Brianne Goetz",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Danny Roberts",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Matt Blake",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Billy Parks",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Russ Mitchell",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Kelvin Deupree",
+     "from": "council"
+    }
+   ]
+  },
+  "4853388": {
+   "name": "Odessa",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Odessa City Council is comprised: 5 City Council members elected by districts 1 At-Large member and the Mayor\".",
+   "sources": {
+    "council": "https://www.odessa-tx.gov/670/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Cal Hendrick",
+     "from": "council"
+    },
+    {
+     "seat": "At-Large",
+     "by": "city",
+     "name": "Craig Stoker",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Eddie Mitchell",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Steven P. Thompson",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Richard Pierce",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Dallas Kennedy",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Chris Hanie",
+     "ward": "5",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4856000": {
+   "name": "Pasadena",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter, as changed by a federal court order of 2017: \"the City of Pasadena City Council consists of a Mayor elected at large and eight Councilmembers elected from single-member districts\".",
+   "sources": {
+    "council": "https://www.pasadenatx.gov/2027/City-Council-Members",
+    "mayor": "https://www.pasadenatx.gov/578/Mayor-Thomas-Schoenbein"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Thomas Schoenbein",
+     "email": "mayor@pasadenatx.gov",
+     "from": "mayor"
+    },
+    {
+     "seat": "District A",
+     "by": "ward",
+     "name": "Carlos Heredia Sr.",
+     "ward": "A",
+     "from": "council"
+    },
+    {
+     "seat": "District B",
+     "by": "ward",
+     "name": "Bianca Valerio",
+     "ward": "B",
+     "from": "council"
+    },
+    {
+     "seat": "District C",
+     "by": "ward",
+     "name": "Emmanuel Guerrero",
+     "ward": "C",
+     "from": "council"
+    },
+    {
+     "seat": "District D",
+     "by": "ward",
+     "name": "Pat Van Houte",
+     "ward": "D",
+     "from": "council"
+    },
+    {
+     "seat": "District E",
+     "by": "ward",
+     "name": "Jonathan Estrada",
+     "ward": "E",
+     "from": "council"
+    },
+    {
+     "seat": "District F",
+     "by": "ward",
+     "name": "Dolan Dow",
+     "ward": "F",
+     "from": "council"
+    },
+    {
+     "seat": "District G",
+     "by": "ward",
+     "name": "Johnny Fusilier Jr.",
+     "ward": "G",
+     "from": "council"
+    },
+    {
+     "seat": "District H",
+     "by": "ward",
+     "name": "Aaron E. Styron",
+     "ward": "H",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "counciladmin@pasadenatx.gov"
+   ],
+   "wardWord": "District"
+  },
+  "4856348": {
+   "name": "Pearland",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: the council \"consists of the Mayor and seven (7) Councilmembers at large\".",
+   "sources": {
+    "council": "https://www.pearlandtx.gov/government/city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Quentin Wiltz",
+     "from": "council"
+    },
+    {
+     "seat": "Position 1",
+     "by": "city",
+     "name": "Joseph Koza",
+     "from": "council"
+    },
+    {
+     "seat": "Position 2",
+     "by": "city",
+     "name": "Tommy Echols",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Mona Chavarria",
+     "from": "council"
+    },
+    {
+     "seat": "Position 4",
+     "by": "city",
+     "name": "Clint Byrom",
+     "from": "council"
+    },
+    {
+     "seat": "Position 5",
+     "by": "city",
+     "name": "Layni Cade",
+     "from": "council"
+    },
+    {
+     "seat": "Position 6",
+     "by": "city",
+     "name": "Rick Fernandez",
+     "from": "council"
+    },
+    {
+     "seat": "Position 7",
+     "by": "city",
+     "name": "Rushi Patel",
+     "from": "council"
+    }
+   ]
+  },
+  "4857176": {
+   "name": "Pflugerville",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (section 3.01): \"The city council shall be composed of the mayor and six council members, who shall be elected from the city at large.\"",
+   "sources": {
+    "council": "https://www.pflugervilletx.gov/city-council-mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Doug Weiss",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Jonathan Coffman",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Ceasar Ruiz",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Kimberly Holiday",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Rudy Metayer",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Melody Ryan",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Oscar R. Mitchell",
+     "from": "council"
+    }
+   ]
+  },
+  "4857200": {
+   "name": "Pharr",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city's page names its commissioners by place number, not by district, so every commissioner is shown for every address in the city.",
+   "sources": {
+    "commission": "https://pharr-tx.gov/government/mayor-and-city-commissioners/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Ambrosio “Amos” Hernandez, MD",
+     "email": "mayor@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Michael Pacheco",
+     "email": "commissioner1@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Roberto “Bobby” Carrillo",
+     "email": "commissioner2@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Ramiro Caballero, MD",
+     "email": "commissioner3@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Daniel Chavez",
+     "email": "commissioner4@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Ricardo Medina",
+     "email": "commissioner5@pharr-tx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Itza Flores",
+     "email": "commissioner6@pharr-tx.gov",
+     "from": "commission"
+    }
+   ]
+  },
+  "4858016": {
+   "name": "Plano",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The City Council consists of the mayor and seven City Council members, all of whom are elected at-large\", with \"an additional district-specific residency requirement for candidates who run for Places 1 through 4.\" The places are those of the city's council term chart; the mayor holds Place 6.",
+   "sources": {
+    "council": "https://www.plano.gov/contact-mayor-and-city-council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "John B. Muns",
+     "email": "mayor@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Maria Tu",
+     "email": "mariatu@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Bob Kehr",
+     "email": "bobkehr@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Rick Horne",
+     "email": "rickhorne@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Chris Krupa Downs",
+     "email": "chrisdowns@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Steve Lavine",
+     "email": "stevelavine@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Shun Thomas",
+     "email": "shunthomas@plano.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Vidal Quintanilla Jr.",
+     "email": "vidalquintanilla@plano.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "972-941-7107"
+   ]
+  },
+  "4858820": {
+   "name": "Port Arthur",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"Elected officials are under a mixed system of single-member districts and at-large seats.\" For a district seat, \"Only registered voters that live within the specified district's boundaries can vote\"; Positions 5 and 6 are at large.",
+   "sources": {
+    "council": "https://www.portarthurtx.gov/250/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Charlotte M. Moses",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Taylor Getwood",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Cal J. Jones",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Warren Pena",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Kaala Jacobs",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Thomas Kinlaw, III",
+     "from": "council"
+    },
+    {
+     "seat": "Position 6, at large",
+     "by": "city",
+     "name": "Donald Frank, Sr.",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4859696": {
+   "name": "Prosper",
+   "body": "Town Council",
+   "member": "Council Member",
+   "how": "The town's page: \"The Town of Prosper is a Home Rule Town with a Mayor and six Council Members who are elected at large for three-year terms.\"",
+   "sources": {
+    "council": "https://prospertx.gov/223/Town-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "David F. Bristol",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Marcus E. Ray",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Craig Andres",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Amy Bartley",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Chris Kern",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Doug Charles",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Cameron Reeves",
+     "from": "council"
+    }
+   ]
+  },
+  "4861796": {
+   "name": "Richardson",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Though members representing Place 1 thru 4 must reside in those areas, all members of the City Council are elected at-large by voters.\"",
+   "sources": {
+    "council": "https://www.cor.net/government/city-council/who-are-our-city-council-members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Amir Omar",
+     "email": "amir.omar@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Curtis Dorian",
+     "email": "curtis.dorian@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Jennifer Justice",
+     "email": "jennifer.justice@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Daniel Burdette",
+     "email": "daniel.burdette@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Joe Corcoran",
+     "email": "joe.corcoran@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Ken Hutchenrider",
+     "email": "ken.hutchenrider@cor.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Arefin Shamsul",
+     "email": "arefin.shamsul@cor.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "972-744-4203"
+   ]
+  },
+  "4862828": {
+   "name": "Rockwall",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article III): \"The Council will be composed of a Mayor and six Council members, elected at large\"; the members other than the mayor are elected by place.",
+   "sources": {
+    "council": "https://www.rockwall.com/council.asp"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tim McCallum",
+     "email": "timmccallum@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Richard Henson",
+     "email": "richardhenson@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Mark Moeller",
+     "email": "markmoeller@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Melba Jeffus",
+     "email": "melbajeffus@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "John Hagaman",
+     "email": "johnhagaman@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Dennis Lewis",
+     "email": "dennislewis@rockwall.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Anna Campbell",
+     "email": "annacampbell@rockwall.com",
+     "from": "council"
+    }
+   ]
+  },
+  "4863284": {
+   "name": "Rosenberg",
+   "body": "City Council",
+   "member": "Councilor",
+   "how": "The city's page: \"the mayor and six council members, including two at large council members and four council members elected by districts\".",
+   "sources": {
+    "council": "https://www.rosenbergtx.gov/346/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "William Benton",
+     "from": "council"
+    },
+    {
+     "seat": "At Large, Position 1",
+     "by": "city",
+     "name": "Richard Olson",
+     "from": "council"
+    },
+    {
+     "seat": "At Large, Position 2",
+     "by": "city",
+     "name": "Amanda J. Barta",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Felix Vargas, Jr.",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Steven DeGregorio",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Scott Peterson",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "George A. Zepeda",
+     "ward": "4",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4863500": {
+   "name": "Round Rock",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"It consists of 7 members elected at-large for 3-year, staggered terms.\"",
+   "sources": {
+    "council": "https://www.roundrocktexas.gov/city-about-round-rock/city-council/city-council-members/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Craig Morgan",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Michelle Ly",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Rene Flores",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Melissa Fleming",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Frank Ortega",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Kristin Stevens",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Hilda Montgomery",
+     "from": "council"
+    }
+   ]
+  },
+  "4863572": {
+   "name": "Rowlett",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.rowletttx.gov/530"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jeff Winget",
+     "phone": "(214) 952-5931",
+     "email": "jwinget@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Chris Kizziar",
+     "phone": "(945) 387-3923",
+     "email": "ckizziar@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Marvin Gibbs",
+     "phone": "(214) 939-1442",
+     "email": "magibbs@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Byron Fassett",
+     "phone": "(945) 387-4179",
+     "email": "bfassett@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Mike Britton",
+     "phone": "(214) 557-5573",
+     "email": "mbritton@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Carter Holston",
+     "phone": "(945) 387-4018",
+     "email": "cholston@rowlett.com",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "John P. Bowers III",
+     "phone": "(469) 982-6973",
+     "email": "jbowers@rowlett.com",
+     "from": "council"
+    }
+   ]
+  },
+  "4864064": {
+   "name": "Sachse",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"Councilmembers are elected at-large, representing the entire city, and serve three-year terms.\"",
+   "sources": {
+    "council": "https://www.cityofsachse.com/253/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jeff Bickerstaff",
+     "email": "jbickerstaff@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Brett Franks",
+     "email": "bfranks@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Michelle Howarth",
+     "email": "mhowarth@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Frank Millsap",
+     "email": "fmillsap@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Tim Legh-Page",
+     "email": "tlegh-page@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Lindsay Buhler",
+     "email": "lbuhler@cityofsachse.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Matt Prestenberg",
+     "email": "mprestenberg@cityofsachse.com",
+     "from": "council"
+    }
+   ]
+  },
+  "4864472": {
+   "name": "San Angelo",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (section 7): \"Each Member with the exception of the Mayor shall be required to be a resident of and elected by the registered voters residing in that district. The Mayor may reside anywhere in the City and shall be elected at large.\"",
+   "sources": {
+    "council": "https://www.sanangelo.gov/485/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tom Thompson",
+     "phone": "325-315-1380",
+     "email": "tom.thompson@sanangelo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Tommy Hiebert",
+     "ward": "1",
+     "phone": "325-450-8638",
+     "email": "tommy.hiebert@sanangelo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Joe Self",
+     "ward": "2",
+     "phone": "325-450-6658",
+     "email": "joe.self@sanangelo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Harry Thomas",
+     "ward": "3",
+     "phone": "325-657-4241",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Patrick Keely",
+     "ward": "4",
+     "phone": "325-340-2667",
+     "email": "patrick.keely@sanangelo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Karen Hesse Smith",
+     "ward": "5",
+     "phone": "325-253-5599",
+     "email": "karen.hesse_smith@sanangelo.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Mary Coffey",
+     "ward": "6",
+     "phone": "325-812-1592",
+     "email": "mary.coffey@sanangelo.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4865000": {
+   "name": "San Antonio",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (section 4): the members for Places 1 to 10 \"shall be elected from such districts\" and each \"shall be elected by a majority vote of the qualified electors voting in the election in the particular district.\" The mayor, Place 11, is elected by all the city's voters.",
+   "sources": {
+    "council": "https://www.sa.gov/Directory/Departments/Mayor-Council/City-Council",
+    "mayor": "https://www.sa.gov/Directory/Departments/Mayor-Council/Mayor/Biography"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Gina Ortiz Jones",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Sukh Kaur",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Jalen McKee-Rodriguez",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Phyllis Viagran",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Edward Mungia",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Teri Castillo",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Ric Galvan",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Marina Alderete Gavito",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Ivalis Meza Gonzalez",
+     "ward": "8",
+     "from": "council"
+    },
+    {
+     "seat": "District 9",
+     "by": "ward",
+     "name": "Misty Spears",
+     "ward": "9",
+     "from": "council"
+    },
+    {
+     "seat": "District 10",
+     "by": "ward",
+     "name": "Marc Whyte",
+     "ward": "10",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4865516": {
+   "name": "San Juan",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city's page names its commissioners without districts, so every commissioner is shown for every address in the city.",
+   "sources": {
+    "commission": "https://www.sjtx.us/departments/city-commission"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Mario Garza",
+     "from": "commission"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Jesus Jesse Ramirez",
+     "from": "commission"
+    },
+    {
+     "seat": "Commissioner",
+     "by": "city",
+     "name": "Gilbert Garza",
+     "from": "commission"
+    },
+    {
+     "seat": "Commissioner",
+     "by": "city",
+     "name": "Mario Cantu",
+     "from": "commission"
+    },
+    {
+     "seat": "Commissioner",
+     "by": "city",
+     "name": "Marco Villegas",
+     "from": "commission"
+    }
+   ]
+  },
+  "4865600": {
+   "name": "San Marcos",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The San Marcos City Council is composed of a Mayor elected at-large by the people for a 2-year term and 6 Council Members elected at-large for staggered 3-year terms.\"",
+   "sources": {
+    "council": "https://sanmarcostx.gov/149/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Amanda Rodriguez",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Matthew Mendoza",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Josh Paselk",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Alyssa Garza",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Heather Hunter",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Lorenzo Gonzalez",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Lisa Prewitt",
+     "from": "council"
+    }
+   ]
+  },
+  "4866128": {
+   "name": "Schertz",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page names its council members by place number, not by district, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.schertz.com/government/city_leadership/city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Ralph Rodriguez",
+     "phone": "210-619-1040",
+     "email": "ralphrodriguez@schertz.com",
+     "from": "council",
+     "phonesExtra": [
+      "210-517-9961"
+     ]
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Mark Davis",
+     "phone": "210-376-9141",
+     "email": "markdavis@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Michelle Watson",
+     "phone": "210-419-8472",
+     "email": "mwatson@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Paul Macaluso",
+     "phone": "210-419-4972",
+     "email": "paulmacaluso@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Benjamin Guerrero",
+     "phone": "210-917-4681",
+     "email": "benguerrero@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Robert Westbrook",
+     "phone": "210-846-8768",
+     "email": "robertwestbrook@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Sarah Dietz",
+     "phone": "210-540-5252",
+     "email": "sarahdietz@schertz.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 7",
+     "by": "city",
+     "name": "Dr. Robert Sheridan III",
+     "phone": "210-608-2381",
+     "email": "robertsheridan@schertz.com",
+     "from": "council"
+    }
+   ]
+  },
+  "4866644": {
+   "name": "Seguin",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (section 3.01): the city is divided into eight districts; \"Councilmembers shall be elected by voters in their respective districts. The mayor shall be elected by the city at large.\"",
+   "sources": {
+    "council": "https://www.seguintexas.gov/990/Meet-the-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Donna Dodgen",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Joe Rea",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "David Eveld",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jim Lievens",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "John Carlsson",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Chris Aviles",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Monica Napier",
+     "ward": "6",
+     "from": "council"
+    },
+    {
+     "seat": "District 7",
+     "by": "ward",
+     "name": "Jason Biesenbach",
+     "ward": "7",
+     "from": "council"
+    },
+    {
+     "seat": "District 8",
+     "by": "ward",
+     "name": "Bill Keller",
+     "ward": "8",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4867496": {
+   "name": "Sherman",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.ci.sherman.tx.us/103/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Shawn Teamann",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor",
+     "by": "city",
+     "name": "Clay Barnett",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Pamela L. Howeth",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Josh Stevenson",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Henry Marroquin",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Juston Dobbs",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Ryan Stoll",
+     "from": "council"
+    }
+   ]
+  },
+  "4868636": {
+   "name": "Socorro",
+   "body": "City Council",
+   "member": "Representative",
+   "how": "The city charter (section 3.01): \"Council members shall be elected from single member districts numbered 1, 2, 3, and 4, and one position shall be at large.\" The mayor is elected separately.",
+   "sources": {
+    "council": "https://costx.us/city-manager-city-council/"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Rudy Cruz Jr",
+     "phone": "(915) 208-3955",
+     "email": "mayor@costx.us",
+     "from": "council"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Ruben Reyes",
+     "phone": "(915) 497-1732",
+     "email": "atlarge@costx.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Cesar Nevarez",
+     "ward": "1",
+     "phone": "(915) 248-7464",
+     "email": "district1@costx.us",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Alejandro Garcia",
+     "ward": "2",
+     "phone": "(915) 238-4907",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Maria “Gina” Cordero",
+     "ward": "3",
+     "phone": "(915) 238-8197",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Irene Rojas",
+     "ward": "4",
+     "phone": "(915) 248-8892",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4869032": {
+   "name": "Southlake",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"the Southlake City Council shall consist of the Mayor and six Council members elected by numbered places and are elected at-large by the registered voters of Southlake\".",
+   "sources": {
+    "council": "https://www.cityofsouthlake.com/246/Mayor-and-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Shawn McCaskill",
+     "email": "mayor@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Gary Fawks",
+     "email": "councilmemberfawks@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Randy Robbins",
+     "email": "councilmemberrobbins@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Frances Scharli",
+     "email": "councilmemberscharli@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Deputy Mayor Pro Tem",
+     "by": "city",
+     "name": "Austin Reynolds",
+     "email": "councilmemberreynolds@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Chuck Taggart",
+     "email": "councilmembertaggart@cityofsouthlake.com",
+     "from": "council"
+    },
+    {
+     "seat": "Place 6",
+     "by": "city",
+     "name": "Eric Wang",
+     "email": "councilmemberwang@cityofsouthlake.com",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "mayorandcitycouncil@cityofsouthlake.com"
+   ]
+  },
+  "4870808": {
+   "name": "Sugar Land",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter: \"The mayor and two (2) council members shall be elected at-large\" (Positions 1 and 2), and \"The remaining four (4) council members shall be elected by districts, designated as Districts 1, 2, 3, and 4\", each from a single-member district.",
+   "sources": {
+    "council": "https://www.sugarlandtx.gov/160/Mayor-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Carol McCutcheon",
+     "from": "council"
+    },
+    {
+     "seat": "At Large Position 1",
+     "by": "city",
+     "name": "Jim Vonderhaar",
+     "from": "council"
+    },
+    {
+     "seat": "At Large Position 2",
+     "by": "city",
+     "name": "Robert Boettcher",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Suzanne Whatley",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Sanjay Singhal",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Stewart Jacobson",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Rick Miller",
+     "ward": "4",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4872176": {
+   "name": "Temple",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter: \"The City Council is composed of five councilmembers, a Mayor elected from the City at large, and four Councilmembers elected from single member districts.\"",
+   "sources": {
+    "council": "https://www.templetx.gov/departments/city_council/meet_the_council.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tim Davis",
+     "email": "tdavis@templetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Jessica Walker",
+     "ward": "1",
+     "email": "jwalker@templetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Dr. Zoe Grant",
+     "ward": "2",
+     "email": "zgrant@templetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Mike Emmons",
+     "ward": "3",
+     "email": "memmons@templetx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Mike Pilkington",
+     "ward": "4",
+     "email": "mpilkington@templetx.gov",
+     "from": "council"
+    }
+   ],
+   "officeLines": [
+    "(254) 298-5700"
+   ],
+   "wardWord": "District"
+  },
+  "4872368": {
+   "name": "Texarkana",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II): \"Candidates for mayor shall be voted on by the qualified voters of the city at large. Candidates for ward councilmember shall be voted on only by the qualified voters residing in the ward from which the candidate seeks election.\"",
+   "sources": {
+    "council": "https://www.texarkanatexas.gov/171/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Bob Bruggeman",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 1",
+     "by": "ward",
+     "name": "Jean H. Matlock",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 2",
+     "by": "ward",
+     "name": "Mary Hart",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 3",
+     "by": "ward",
+     "name": "Steve Thompson",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 4",
+     "by": "ward",
+     "name": "Christie Page",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 5",
+     "by": "ward",
+     "name": "Cole Meador",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "Ward 6",
+     "by": "ward",
+     "name": "Jay Davis",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "Ward"
+  },
+  "4872392": {
+   "name": "Texas City",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city charter (article II): \"The mayor an[d] two (2) commissioners, called “at-large commissioners,” shall be elected by a vote from the qualified voters from the entire city, and each of the four commissioners called “district commissioners” shall be elected by a vote from the qualified voters within their respective districts.\"",
+   "sources": {
+    "commission": "https://www.texascitytx.gov/178/City-Commission-Mayor"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Abel Garza, Jr.",
+     "email": "agarza@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Wade Johnson",
+     "email": "wjohnson@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Brian Goetschius",
+     "email": "bgoetschius@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "DeAndre' Knoxson",
+     "ward": "1",
+     "email": "dknoxson@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Barbie Tucker",
+     "ward": "2",
+     "email": "btucker@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Chris Sharp",
+     "ward": "3",
+     "email": "csharp@texascitytx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Jason Delgado",
+     "ward": "4",
+     "email": "jdelgado@texascitytx.gov",
+     "from": "commission"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4872530": {
+   "name": "The Colony",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city charter (chapter II): places 3, 4, 5 and 6 \"shall be residents of and elected by the qualified voters of single-member geographical districts of the city\"; \"Places 1 and 2 and the mayor shall be elected by the qualified voters of the entire city\".",
+   "sources": {
+    "council": "https://www.thecolonytx.gov/552/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Richard Boyer",
+     "email": "mayor@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1, at large",
+     "by": "city",
+     "name": "Judy Ensweiler",
+     "email": "jensweiler@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2, at large",
+     "by": "city",
+     "name": "Robyn Holtz",
+     "email": "rholtz@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "ward",
+     "name": "Brian Wade",
+     "ward": "3",
+     "email": "tcplace3@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "ward",
+     "name": "Dan Rainey",
+     "ward": "4",
+     "email": "drainey@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "ward",
+     "name": "Perry Schrag",
+     "ward": "5",
+     "email": "tcplace5@thecolonytx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Joel Marks",
+     "ward": "6",
+     "email": "tcplace6@thecolonytx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4874144": {
+   "name": "Tyler",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page: \"The Tyler City Council is comprised of a Mayor elected at-large and six single-member district Councilmembers\".",
+   "sources": {
+    "council": "https://www.cityoftyler.org/City-Government/Mayor-and-Council/City-Council-Members"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Stuart Hene",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "David Long",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Petra Hawkins",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Shonda Marsh",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Clint Childs",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Lloyd Nichols",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "District 6",
+     "by": "ward",
+     "name": "Carleen Dark-Bays",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4874492": {
+   "name": "University Park",
+   "body": "City Council",
+   "member": "Councilmember",
+   "how": "The city's page names its council members without districts, so every member is shown for every address in the city.",
+   "sources": {
+    "council": "https://www.uptexas.org/326/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Randy Biddle",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Phillip B. Philbin",
+     "from": "council"
+    },
+    {
+     "seat": "Councilmember",
+     "by": "city",
+     "name": "Alex Bell",
+     "from": "council"
+    },
+    {
+     "seat": "Councilmember",
+     "by": "city",
+     "name": "Darrell B. Lane",
+     "from": "council"
+    },
+    {
+     "seat": "Councilmember",
+     "by": "city",
+     "name": "Melissa Rieman",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "city-council@uptexas.org"
+   ]
+  },
+  "4875428": {
+   "name": "Victoria",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city charter (article II, section 3): \"Mayor elected at large, Councilmembers elected from districts\". The city's redistricting page calls the council districts \"single-member electoral district boundaries\"; Districts 5 and 6 are its two super districts.",
+   "sources": {
+    "council": "https://www.victoriatx.gov/501/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Duane Crocker",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Rafael DeLaGarza, III",
+     "ward": "1",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Steven Kidder",
+     "ward": "2",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "April L. Butler",
+     "ward": "3",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Jan Scott",
+     "ward": "4",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Dr. Andrew Young",
+     "ward": "5",
+     "from": "council"
+    },
+    {
+     "seat": "Super District 6",
+     "by": "ward",
+     "name": "Mark Loffgren",
+     "ward": "6",
+     "from": "council"
+    }
+   ],
+   "wardWords": {
+    "5": "Super District",
+    "6": "Super District"
+   },
+   "wardWord": "District"
+  },
+  "4876000": {
+   "name": "Waco",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"Citizens are represented on the City Council by six elected members; five from single-member districts and a mayor who is elected at-large.\"",
+   "sources": {
+    "mayor": "https://www.waco-texas.com/Government/City-Council/Mayor",
+    "d1": "https://www.waco-texas.com/Government/City-Council/District-One",
+    "d2": "https://www.waco-texas.com/Government/City-Council/District-Two",
+    "d3": "https://www.waco-texas.com/Government/City-Council/District-Three",
+    "d4": "https://www.waco-texas.com/Government/City-Council/District-Four",
+    "d5": "https://www.waco-texas.com/Government/City-Council/District-Five"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Jim Holmes",
+     "email": "wacomayor@wacotx.gov",
+     "from": "mayor"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Andrea J. Barefield",
+     "ward": "1",
+     "email": "ccouncil1@wacotx.gov",
+     "from": "d1"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Isabel Lozano",
+     "ward": "2",
+     "email": "ccouncil2@wacotx.gov",
+     "from": "d2"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jed Cole",
+     "ward": "3",
+     "email": "ccouncil3@wacotx.gov",
+     "from": "d3"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Darius Ewing",
+     "ward": "4",
+     "email": "ccouncil4@wacotx.gov",
+     "from": "d4"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "George Chase",
+     "ward": "5",
+     "email": "ccouncil5@wacotx.gov",
+     "from": "d5"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4876816": {
+   "name": "Waxahachie",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Waxahachie City Council is a five-member body that is elected at-large by the citizens.\"",
+   "sources": {
+    "council": "https://www.waxahachietx.gov/239"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Billie Wallace",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Travis Smith",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Tres Atkins",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Patrick Souter",
+     "from": "council"
+    },
+    {
+     "seat": "Council Member",
+     "by": "city",
+     "name": "Chris Wright",
+     "from": "council"
+    }
+   ]
+  },
+  "4876864": {
+   "name": "Weatherford",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Mayor and Council Members are elected at-large by place, with all five representing the entire City of Weatherford\".",
+   "sources": {
+    "council": "https://www.weatherfordtx.gov/680/City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Paul Paschall",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "Rod White",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Zack Smith",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Matt Ticzkus",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Luke Williams",
+     "from": "council"
+    }
+   ]
+  },
+  "4877272": {
+   "name": "Weslaco",
+   "body": "City Commission",
+   "member": "Commissioner",
+   "how": "The city charter (article V): the city is divided into four single-member districts, each electing one commissioner, and \"The position of mayor and two (2) city commissioners shall be elected at-large by the voters of the City of Weslaco\".",
+   "sources": {
+    "commission": "https://www.weslacotx.gov/government/city_commission/index.php",
+    "mayor": "https://www.weslacotx.gov/government/office_of_the_mayor/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Adrian Gonzalez",
+     "email": "agonzalez@weslacotx.gov",
+     "from": "mayor"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "ward",
+     "name": "Josh Pedraza",
+     "ward": "1",
+     "from": "commission"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Israel Gonzalez Jr.",
+     "email": "igonzalez@weslacotx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "At large",
+     "by": "city",
+     "name": "Pete Garcia Jr.",
+     "from": "commission"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Letty Lopez",
+     "ward": "2",
+     "email": "letty.lopez@weslacotx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "Jose \"JP\" Rodriguez",
+     "ward": "3",
+     "email": "jprodriguez@weslacotx.gov",
+     "from": "commission"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Adrian Farias",
+     "ward": "4",
+     "email": "afarias@weslacotx.gov",
+     "from": "commission"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4879000": {
+   "name": "Wichita Falls",
+   "body": "City Council",
+   "member": "Councilor",
+   "how": "The city code (section 2-28): \"The mayor and one councilor shall be elected from the city at large. The other five councilors shall be elected from the five single-member districts.\"",
+   "sources": {
+    "council": "https://www.wichitafallstx.gov/29/Wichita-Falls-City-Council"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Tim Short",
+     "email": "tim.short@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "At Large",
+     "by": "city",
+     "name": "Austin Cobb",
+     "email": "austin.cobb@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 1",
+     "by": "ward",
+     "name": "Whitney Flack",
+     "ward": "1",
+     "email": "whitney.flack@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 2",
+     "by": "ward",
+     "name": "Robert Brooks",
+     "ward": "2",
+     "email": "robert.brooks@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 3",
+     "by": "ward",
+     "name": "David Coleman",
+     "ward": "3",
+     "email": "david.coleman@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 4",
+     "by": "ward",
+     "name": "Mike Battaglino",
+     "ward": "4",
+     "email": "mike.battaglino@wichitafallstx.gov",
+     "from": "council"
+    },
+    {
+     "seat": "District 5",
+     "by": "ward",
+     "name": "Heather Reitsma",
+     "ward": "5",
+     "email": "heather.reitsma@wichitafallstx.gov",
+     "from": "council"
+    }
+   ],
+   "wardWord": "District"
+  },
+  "4880356": {
+   "name": "Wylie",
+   "body": "City Council",
+   "member": "Council Member",
+   "how": "The city's page: \"The Mayor and Council are elected at-large, meaning they represent the entire city, and all registered voters may vote for all seven places.\"",
+   "sources": {
+    "council": "https://www.wylietexas.gov/city_government/mayor_and_city_council/index.php"
+   },
+   "seats": [
+    {
+     "seat": "Mayor",
+     "by": "city",
+     "name": "Matthew Porter",
+     "email": "matthew.porter@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 1",
+     "by": "city",
+     "name": "David R. Duke",
+     "email": "david.duke@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 2",
+     "by": "city",
+     "name": "Dave Strang",
+     "email": "dave.strang@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 3",
+     "by": "city",
+     "name": "Todd Pickens",
+     "email": "todd.pickens@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 4",
+     "by": "city",
+     "name": "Scott Williams",
+     "email": "scott.williams@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Place 5",
+     "by": "city",
+     "name": "Sid Hoover",
+     "email": "sid.hoover@wylietexas.gov",
+     "from": "council"
+    },
+    {
+     "seat": "Mayor Pro Tem",
+     "by": "city",
+     "name": "Gino Mulliqi",
+     "email": "gino.mulliqi@wylietexas.gov",
+     "from": "council"
+    }
+   ],
+   "officeMailboxes": [
+    "mayor@wylietexas.gov",
+    "council@wylietexas.gov"
+   ]
+  }
+ }
+}

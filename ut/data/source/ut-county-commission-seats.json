@@ -1,0 +1,1173 @@
+{
+  "cities": {
+    "49001": {
+      "name": "Beaver County",
+      "census": "Beaver County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.beaver.utah.gov/108/Meet-Your-Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Wade Hollingshead",
+          "phone": "(435) 421-1949"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tammy Pearson",
+          "phone": "(435) 691-2409"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Brandon Yardley",
+          "phone": "435-691-4438"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(435) 438-6464"
+      ]
+    },
+    "49003": {
+      "name": "Box Elder County",
+      "census": "Box Elder County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.boxeldercountyut.gov/334/County-Commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Boyd Bingham",
+          "email": "bbingham@boxeldercountyut.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lee Perry",
+          "email": "lbperry@boxeldercountyut.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tyler Vincent",
+          "email": "tvincent@boxeldercountyut.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "435-734-3347"
+      ]
+    },
+    "49005": {
+      "name": "Cache County",
+      "census": "Cache County",
+      "body": "County Council",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.cachecounty.gov/countycouncil/"
+      },
+      "seats": [
+        {
+          "seat": "Logan Seat #1",
+          "by": "unknown",
+          "from": "page",
+          "name": "Keegan Garrity",
+          "phone": "(435) 512-7905"
+        },
+        {
+          "seat": "Logan Seat #2",
+          "by": "unknown",
+          "from": "page",
+          "name": "JoAnn Bennett",
+          "phone": "(801) 825-9866"
+        },
+        {
+          "seat": "Logan Seat #3",
+          "by": "unknown",
+          "from": "page",
+          "name": "Sandi Goodlander",
+          "phone": "(435) 994-2305"
+        },
+        {
+          "seat": "North District",
+          "by": "unknown",
+          "from": "page",
+          "name": "David Erickson",
+          "phone": "(435) 770-0283"
+        },
+        {
+          "seat": "Northeast District",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mark Hurd",
+          "phone": "(435) 890-9956"
+        },
+        {
+          "seat": "South District",
+          "by": "unknown",
+          "from": "page",
+          "name": "Nolan P. Gunnell",
+          "phone": "(435) 760-2902"
+        },
+        {
+          "seat": "Southeast District",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kathryn Beus",
+          "phone": "(435) 512-5680"
+        }
+      ]
+    },
+    "49007": {
+      "name": "Carbon County",
+      "census": "Carbon County",
+      "body": "Board of Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.carbon.utah.gov/department/commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jared Haddock",
+          "phone": "435-636-3272",
+          "email": "jared.haddock@carbon.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Larry Jensen",
+          "phone": "435-636-3273",
+          "email": "larry.jensen@carbon.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tony Martines",
+          "phone": "435-636-3271",
+          "email": "tony.martines@carbon.utah.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(435) 636-3226"
+      ],
+      "officeMailboxes": [
+        "commission@carbon.utah.gov"
+      ]
+    },
+    "49009": {
+      "name": "Daggett County",
+      "census": "Daggett County",
+      "body": "County Commission",
+      "how": "Every commissioner is elected by the whole county, as the county's own page says.",
+      "sources": {
+        "page": "https://www.daggettcounty.gov/26/Commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Randy Asay",
+          "email": "rasay@daggettcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Jack Lytle",
+          "email": "jlytle@daggettcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Matt Tippets",
+          "email": "mtippets@daggettcounty.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "435-784-3218"
+      ],
+      "officeMailboxes": [
+        "commission@daggettcounty.gov"
+      ]
+    },
+    "49011": {
+      "name": "Davis County",
+      "census": "Davis County",
+      "body": "Board of Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.daviscountyutah.gov/commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bob J Stevenson"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lorene Kamalu"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "John Crofts"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49013": {
+      "name": "Duchesne County",
+      "census": "Duchesne County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://duchesne.utah.gov/departments/commissioners/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tracy Killian"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Greg Miles"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jeff Chugg"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49015": {
+      "name": "Emery County",
+      "census": "Emery County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://emery.utah.gov/home/offices/commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dennis Worwood",
+          "phone": "(435) 381-3572",
+          "email": "dennisw@emery.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Keven Jensen",
+          "phone": "(435) 381-3571",
+          "email": "kevenj@emery.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jordan Leonard",
+          "phone": "(435) 381-3573",
+          "email": "jordanl@emery.utah.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "(435) 381-3570"
+      ]
+    },
+    "49017": {
+      "name": "Garfield County",
+      "census": "Garfield County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.garfield.utah.gov/Departments/Commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Leland F. Pollock",
+          "phone": "435-616-2718",
+          "email": "leland.pollock@garfield.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jerry A. Taylor",
+          "phone": "801-856-5566",
+          "email": "jerry.taylor@garfield.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "David B. Tebbs",
+          "phone": "435-231-1272",
+          "email": "david.tebbs@garfield.utah.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49019": {
+      "name": "Grand County",
+      "census": "Grand County",
+      "body": "County Commission",
+      "how": "Five members are each elected by the voters of one voting district and two by the whole county, as the county's own page lists each member's voting district.",
+      "sources": {
+        "page": "https://www.grandcountyutah.net/134/County-Commission"
+      },
+      "seats": [
+        {
+          "seat": "District 1",
+          "by": "ward",
+          "from": "page",
+          "name": "Trisha Hedin",
+          "ward": "1",
+          "email": "thedin@grandcountyutah.gov"
+        },
+        {
+          "seat": "District 2",
+          "by": "ward",
+          "from": "page",
+          "name": "Melodie McCandless",
+          "ward": "2",
+          "email": "mmccandless@grandcountyutah.gov"
+        },
+        {
+          "seat": "District 3",
+          "by": "ward",
+          "from": "page",
+          "name": "Jacques Hadler",
+          "ward": "3",
+          "email": "jhadler@grandcountyutah.gov"
+        },
+        {
+          "seat": "District 4",
+          "by": "ward",
+          "from": "page",
+          "name": "Mary McGann",
+          "ward": "4",
+          "email": "mmcgann@grandcountyutah.gov"
+        },
+        {
+          "seat": "District 5",
+          "by": "ward",
+          "from": "page",
+          "name": "Mike McCurdy",
+          "ward": "5",
+          "email": "mmccurdy@grandcountyutah.gov"
+        },
+        {
+          "seat": "At Large",
+          "by": "city",
+          "from": "page",
+          "name": "Bill Winfield",
+          "email": "bwinfield@grandcountyutah.gov"
+        },
+        {
+          "seat": "At Large",
+          "by": "city",
+          "from": "page",
+          "name": "Brian Martinez",
+          "email": "bmartinez@grandcountyutah.gov"
+        }
+      ],
+      "member": "Commission member",
+      "wardWord": "District",
+      "officeLines": [
+        "435-259-1342"
+      ],
+      "officeMailboxes": [
+        "commission@grandcountyutah.gov"
+      ]
+    },
+    "49021": {
+      "name": "Iron County",
+      "census": "Iron County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.ironcountyut.gov/commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Ken Robinson",
+          "phone": "435-691-5014"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mike Bleak",
+          "phone": "435-590-9666"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Paul Cozzens",
+          "phone": "435-590-7618"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49023": {
+      "name": "Juab County",
+      "census": "Juab County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://juabcounty.gov/government/commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Clinton Painter"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Marty Palmer"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Marvin Kenison"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49025": {
+      "name": "Kane County",
+      "census": "Kane County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://kane.utah.gov/217/County-Commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Gwen Brown",
+          "phone": "435-899-1424",
+          "email": "gbrown@kane.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Celeste Meyeres",
+          "phone": "435-689-0907",
+          "email": "cmeyeres@kane.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Patty Kubeja",
+          "phone": "253-315-1518",
+          "email": "pkubeja@kane.utah.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49027": {
+      "name": "Millard County",
+      "census": "Millard County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://millardcounty.gov/your-government/elected-officials/commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Trevor Johnson",
+          "email": "tjohnson@millardcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bill Wright",
+          "email": "bwright@millardcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Vicki Lyman",
+          "email": "vlyman@millardcounty.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49029": {
+      "name": "Morgan County",
+      "census": "Morgan County",
+      "body": "County Council",
+      "how": "One member is elected from each of the county's three districts and two at large, as the county's own page says; it does not say whether the whole county or only a district's own voters elect each district's member.",
+      "sources": {
+        "page": "https://www.morgancountyutah.gov/county-council94ad6c50"
+      },
+      "seats": [
+        {
+          "seat": "District 1",
+          "by": "unknown",
+          "from": "page",
+          "name": "Raelene Blocker",
+          "phone": "801-865-6062",
+          "email": "rblocker@morgancountyutah.gov"
+        },
+        {
+          "seat": "District 2",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mike Newton",
+          "phone": "801-317-6275",
+          "email": "mnewton@morgancountyutah.gov"
+        },
+        {
+          "seat": "District 3",
+          "by": "unknown",
+          "from": "page",
+          "name": "Vaughn Nickerson",
+          "phone": "385-350-1718",
+          "email": "vnickerson@morgancountyutah.gov"
+        },
+        {
+          "seat": "At Large A",
+          "by": "city",
+          "from": "page",
+          "name": "Matt Wilson",
+          "phone": "801-725-4457",
+          "email": "mwilson@morgancountyutah.gov"
+        },
+        {
+          "seat": "At Large B",
+          "by": "city",
+          "from": "page",
+          "name": "Blaine Fackrell",
+          "phone": "801-668-0101",
+          "email": "bfackrell@morgancountyutah.gov"
+        }
+      ]
+    },
+    "49031": {
+      "name": "Piute County",
+      "census": "Piute County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://piute.gov/your-government/elected-officials/commissioners/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Dalton",
+          "email": "sdalton@piute.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Will Talbot",
+          "email": "williet@piute.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Sam Steed",
+          "email": "sam.steed@piute.utah.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "435.577.2840"
+      ]
+    },
+    "49033": {
+      "name": "Rich County",
+      "census": "Rich County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.richcounty.gov/commissioners/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Bill Cox",
+          "phone": "(435) 757-8248",
+          "email": "bcox@richcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jonathan B. Lee",
+          "phone": "(385) 355-5555",
+          "email": "jlee@richcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Sim Weston",
+          "phone": "(435) 757-0921",
+          "email": "sweston@richcounty.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49035": {
+      "name": "Salt Lake County",
+      "census": "Salt Lake County",
+      "body": "County Council",
+      "how": "Three members are elected by the whole county and six each by the voters of one district, as the county's own page says.",
+      "sources": {
+        "page": "https://www.saltlakecounty.gov/council/"
+      },
+      "seats": [
+        {
+          "seat": "At-Large A",
+          "by": "city",
+          "from": "page",
+          "name": "Laurie Stringham",
+          "email": "llstringham@saltlakecounty.gov"
+        },
+        {
+          "seat": "At-Large B",
+          "by": "city",
+          "from": "page",
+          "name": "Suzanne Harrison",
+          "email": "suharrison@saltlakecounty.gov"
+        },
+        {
+          "seat": "At-Large C",
+          "by": "city",
+          "from": "page",
+          "name": "Natalie Pinkney",
+          "email": "npinkney@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 1",
+          "by": "ward",
+          "from": "page",
+          "name": "Jiro Johnson",
+          "ward": "1",
+          "email": "jijohnson@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 2",
+          "by": "ward",
+          "from": "page",
+          "name": "Carlos A. Moreno",
+          "ward": "2",
+          "email": "carlosmoreno@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 3",
+          "by": "ward",
+          "from": "page",
+          "name": "Aimee Winder Newton",
+          "ward": "3",
+          "email": "anewton@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 4",
+          "by": "ward",
+          "from": "page",
+          "name": "Ross Romero",
+          "ward": "4",
+          "email": "rromero@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 5",
+          "by": "ward",
+          "from": "page",
+          "name": "Sheldon Stewart",
+          "ward": "5",
+          "email": "sstewart@saltlakecounty.gov"
+        },
+        {
+          "seat": "District 6",
+          "by": "ward",
+          "from": "page",
+          "name": "Dea Theodore",
+          "ward": "6",
+          "email": "dhtheodore@saltlakecounty.gov"
+        }
+      ],
+      "wardWord": "District",
+      "officeMailboxes": [
+        "council@saltlakecounty.gov"
+      ]
+    },
+    "49037": {
+      "name": "San Juan County",
+      "census": "San Juan County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://sanjuancountyut.gov/203/Commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Lori Maughan"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jamie Harvey"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Silvia Stubbs"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49039": {
+      "name": "Sanpete County",
+      "census": "Sanpete County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.sanpetecountyutah.gov/170/Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Bartholomew",
+          "phone": "435-813-2729"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mike Bennett",
+          "phone": "435-851-7107"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jim Cheney",
+          "phone": "435-469-0342"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49041": {
+      "name": "Sevier County",
+      "census": "Sevier County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "greg_jensen": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/greg_jensen.php",
+        "ralph_brown": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/ralph_brown.php",
+        "scott_johnson": "https://www.sevier.utah.gov/departments/county_officials/county_commissioners/scott_johnson.php"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "greg_jensen",
+          "name": "Greg Jensen"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "ralph_brown",
+          "name": "Ralph Brown"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "scott_johnson",
+          "name": "Scott Johnson"
+        }
+      ],
+      "member": "Commissioner",
+      "page": "https://www.sevier.utah.gov/departments/county_commissioners/index.php"
+    },
+    "49043": {
+      "name": "Summit County",
+      "census": "Summit County",
+      "body": "County Council",
+      "how": "Every member was elected by the whole county, as the county's own page on council districting says. A state law passed in 2025 moves the council to districts.",
+      "sources": {
+        "page": "https://www.summitcountyutah.gov/314/Meet-the-Council"
+      },
+      "seats": [
+        {
+          "seat": "Council member",
+          "by": "city",
+          "from": "page",
+          "name": "Tonja Hanson"
+        },
+        {
+          "seat": "Council member",
+          "by": "city",
+          "from": "page",
+          "name": "Canice Harte"
+        },
+        {
+          "seat": "Council member",
+          "by": "city",
+          "from": "page",
+          "name": "Roger Armstrong"
+        },
+        {
+          "seat": "Council member",
+          "by": "city",
+          "from": "page",
+          "name": "Megan McKenna"
+        },
+        {
+          "seat": "Council member",
+          "by": "city",
+          "from": "page",
+          "name": "Chris Robinson"
+        }
+      ],
+      "officeMailboxes": [
+        "countycouncil@summitcountyutah.gov"
+      ]
+    },
+    "49045": {
+      "name": "Tooele County",
+      "census": "Tooele County",
+      "body": "County Council",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://tooeleco.gov/council/council_members.php"
+      },
+      "seats": [
+        {
+          "seat": "District 1",
+          "by": "unknown",
+          "from": "page",
+          "name": "Scott Wardle"
+        },
+        {
+          "seat": "District 2",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kendal Thomas"
+        },
+        {
+          "seat": "District 3",
+          "by": "unknown",
+          "from": "page",
+          "name": "Tye Hoffmann"
+        },
+        {
+          "seat": "District 4",
+          "by": "unknown",
+          "from": "page",
+          "name": "Jared Hamner"
+        },
+        {
+          "seat": "District 5",
+          "by": "unknown",
+          "from": "page",
+          "name": "Erik Stromberg"
+        }
+      ]
+    },
+    "49047": {
+      "name": "Uintah County",
+      "census": "Uintah County",
+      "body": "County Commission",
+      "how": "Every commissioner is elected by the voters of the whole county, as the county's own page says.",
+      "sources": {
+        "page": "https://www.uintah.gov/180/Commissioners"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "John Laursen"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Sonja Norton"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Willis LeFevre"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "435-781-5380"
+      ]
+    },
+    "49049": {
+      "name": "Utah County",
+      "census": "Utah County",
+      "body": "Board of County Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "amelia-powers-gardner": "https://www.utahcounty.gov/portfolio/amelia-powers-gardner",
+        "brandon-gordon": "https://www.utahcounty.gov/portfolio/brandon-gordon",
+        "skyler-beltran": "https://www.utahcounty.gov/portfolio/skyler-beltran"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "amelia-powers-gardner",
+          "name": "Amelia Powers Gardner",
+          "phone": "(801) 851-8136",
+          "email": "ameliap@utahcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "brandon-gordon",
+          "name": "Brandon Gordon",
+          "phone": "(801) 851-8135",
+          "email": "brandong@utahcounty.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "skyler-beltran",
+          "name": "Skyler Beltran",
+          "phone": "(801) 851-8133",
+          "email": "skylerb@utahcounty.gov"
+        }
+      ],
+      "member": "Commissioner",
+      "page": "https://www.utahcounty.gov/elected-officials"
+    },
+    "49051": {
+      "name": "Wasatch County",
+      "census": "Wasatch County",
+      "body": "County Council",
+      "how": "Two members are elected at large and five from the county's geographic regions, as the county's own page says; it does not say whether the whole county or only a region's own voters elect each regional member.",
+      "sources": {
+        "page": "https://www.wasatchcounty.gov/189/County-Council-Office"
+      },
+      "seats": [
+        {
+          "seat": "Seat A, at large",
+          "by": "city",
+          "from": "page",
+          "name": "Luke Searle"
+        },
+        {
+          "seat": "Seat B, at large",
+          "by": "city",
+          "from": "page",
+          "name": "Colleen Bonner"
+        },
+        {
+          "seat": "Seat C",
+          "by": "unknown",
+          "from": "page",
+          "name": "Erik Rowland"
+        },
+        {
+          "seat": "Seat D",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kendall Crittenden"
+        },
+        {
+          "seat": "Seat E",
+          "by": "unknown",
+          "from": "page",
+          "name": "Mark Nelson"
+        },
+        {
+          "seat": "Seat F",
+          "by": "unknown",
+          "from": "page",
+          "name": "Michael Murphy"
+        },
+        {
+          "seat": "Seat G",
+          "by": "unknown",
+          "from": "page",
+          "name": "Spencer Park"
+        }
+      ],
+      "officeLines": [
+        "435-657-3180"
+      ]
+    },
+    "49053": {
+      "name": "Washington County",
+      "census": "Washington County",
+      "body": "County Commission",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://www.washco.utah.gov/departments/commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Adam Snow"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Victor Iverson"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Gil Almquist"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "435-301-7000"
+      ]
+    },
+    "49055": {
+      "name": "Wayne County",
+      "census": "Wayne County",
+      "body": "Board of Commissioners",
+      "how": "The county's own page does not say whether the whole county or each district's own voters elect its members.",
+      "sources": {
+        "page": "https://waynecountyutah.gov/pages/wayne-county-commission"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Dennis Blackburn",
+          "email": "dennis@wayne.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Roger Brian",
+          "email": "roger@wayne.utah.gov"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "unknown",
+          "from": "page",
+          "name": "Kerry Cook",
+          "email": "kerry@wayne.utah.gov"
+        }
+      ],
+      "member": "Commissioner"
+    },
+    "49057": {
+      "name": "Weber County",
+      "census": "Weber County",
+      "body": "County Commission",
+      "how": "Every commissioner is elected at large by the whole county, as the county's own page says.",
+      "sources": {
+        "page": "https://www.webercountyutah.gov/County_Commission/"
+      },
+      "seats": [
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Gage Froerer"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Sharon Bolos"
+        },
+        {
+          "seat": "Commissioner",
+          "by": "city",
+          "from": "page",
+          "name": "Jim Harvey",
+          "as": "James H. \"Jim\" Harvey"
+        }
+      ],
+      "member": "Commissioner",
+      "officeLines": [
+        "801-399-8406"
+      ]
+    }
+  }
+}

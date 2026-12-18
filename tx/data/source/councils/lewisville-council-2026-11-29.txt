@@ -1,0 +1,12 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.cityoflewisville.com/city-hall/city-council-and-mayor
+(www.cityoflewisville.com answers this project's reader with HTTP 403, robots.txt included. The address the federal .gov registry lists for the city, www.cityoflewisvilletx.gov, sends every visitor to a page headed "uSkinned License Error", in Adam's Chrome too.)
+
+Council members are elected at large (citywide) for three year terms.
+TJ Gilmore Mayor
+Brent Kuykendall Councilmember Place No. 1
+William J. Meridith Mayor Pro Tem Place No. 2
+Ronni Cade Councilmember Place No. 3
+Lonnie Tipton Deputy Mayor Pro Tem Place No. 4
+Kristin Green Councilmember Place No. 5
+Patrick Kelly Councilmember Place No. 6

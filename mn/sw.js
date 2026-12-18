@@ -29,7 +29,7 @@
 // template starts at -v1: the app shell, icons, and the starter data
 // files bootstrap_state.py builds.)
 /* ==== GENERATED:BEGIN sw-metro-config ==== */
-const CACHE_NAME = "districtry-mn-shell-v14";
+const CACHE_NAME = "districtry-mn-shell-v19";
 
 const SHELL_URLS = [
   "./",
@@ -44,6 +44,7 @@ const SHELL_URLS = [
 // works offline once used) and refresh in the background. Cached the first
 // time a layer uses them, never at install (sw-handlers, PRECACHE_URLS).
 const GEOMETRY_URLS = [
+  "./data/app/district-search.json",
   "./data/app/metro-outline.json",
   "./data/app/state-counties.json",
   "./data/app/congress-districts.json",
@@ -69,6 +70,7 @@ const ROSTER_URLS = [
   "./data/app/congress-roster.json",
   "./data/app/mn-senate-members.json",
   "./data/app/mn-house-members.json",
+  "./data/app/mn-judicial-judges.json",
   "./data/app/mn-county-commissioners.json",
   "./data/app/mn-swcd-supervisors.json",
   "./data/app/mn-city-councils.json",
@@ -92,29 +94,59 @@ const ROSTER_URLS = [
    * the byte ranges a tile archive is read by; Cloudflare's page hosting
    * answers a range with the whole file, measured that day).
    *
+   * THE BOUNDARY FILES FOLLOWED (Adam's "Start" of 2026-11-16): measured that
+   * day with all fifty states live, the 902 whole-file boundary sets the apps
+   * read were 463.5 MB of the 664.6 MB GitHub still published. A boundary
+   * file is one the worksheet lists under data_files.geometry, which the
+   * generator writes into the page as BOUNDARY_FILES (bare names) and into the
+   * worker as GEOMETRY_URLS, so the page, its worker and the deploy's copy
+   * (which reads the worker's list) name the same files. Rosters and election
+   * results are not among them and stay on this site: a page and the roster
+   * it prints are published together here.
+   *
    * filesUrl(path, base) is the address to fetch one of those files from.
-   * The live site reads the two folders from FILES_ORIGIN, at the path they
-   * have on this site, and only while the page itself is on FILES_SITE_HOST,
-   * so a copy served on localhost, in a test or on a preview reads its own
-   * files and never the live host's. Anything outside the two folders is left
-   * on this site. The deploy copies the folders there and then leaves them out
-   * of what GitHub Pages publishes (scripts/sync_r2_files.py,
+   * The live site reads the two folders and its boundary files from
+   * FILES_ORIGIN, at the path they have on this site, and only while the page
+   * itself is on FILES_SITE_HOST, so a copy served on localhost, in a test or
+   * on a preview reads its own files and never the live host's. Anything else
+   * is left on this site. The deploy copies the files there and leaves the two
+   * folders out of what GitHub Pages publishes (scripts/sync_r2_files.py,
    * deploy-pages.yml). Null would read every file from this site again, as
    * every page did until the switch, which is the way back if the files host
-   * fails: set it to null and stop the deploy dropping the folders, in one
+   * fails: set it to null and stop the deploy dropping the files, in one
    * change. This block is ONE copy spliced into every app's index.html and
    * sw.js (engine/shared/), so the page and its service worker cannot
    * disagree about where a file lives.
+   *
+   * The boundary paths are worked out the first time one is asked for and
+   * kept. A list that is not there yet (a `var` read before the line that
+   * sets it has run) answers "none" and is NOT kept, so an early caller cannot
+   * leave every later one reading this site; the page's one fetch helper also
+   * waits for the script to finish before it asks (fetch-retry).
    * ------------------------------------------------------------------------ */
   var FILES_ORIGIN = "https://files.districtry.com";
   var FILES_SITE_HOST = "districtry.com";
   var FILES_FOLDERS = ["/data/app/tiles/", "/data/app/population/"];
+  var FILES_BOUNDARY_PATHS = null;
+  function filesBoundaryPaths() {
+    if (FILES_BOUNDARY_PATHS) return FILES_BOUNDARY_PATHS;
+    var names = typeof BOUNDARY_FILES !== "undefined" ? BOUNDARY_FILES
+      : typeof GEOMETRY_URLS !== "undefined" ? GEOMETRY_URLS : null;
+    if (!names) return {};
+    var paths = {};
+    for (var i = 0; i < names.length; i++) {
+      var name = names[i].slice(names[i].lastIndexOf("/") + 1);
+      paths[new URL("data/app/" + name, location.href).pathname] = true;
+    }
+    return (FILES_BOUNDARY_PATHS = paths);
+  }
   function filesUrl(path, base) {
     var url = new URL(path, base);
     if (!FILES_ORIGIN || url.origin !== location.origin || location.hostname !== FILES_SITE_HOST) return url.href;
     for (var i = 0; i < FILES_FOLDERS.length; i++) {
       if (url.pathname.indexOf(FILES_FOLDERS[i]) !== -1) return FILES_ORIGIN + url.pathname + url.search;
     }
+    if (filesBoundaryPaths()[url.pathname] === true) return FILES_ORIGIN + url.pathname + url.search;
     return url.href;
   }
 /* ==== ENGINE:END files-origin ==== */
@@ -238,16 +270,32 @@ function rangeKey(request) {
   url.searchParams.set("dxrange", request.headers.get("range"));
   return url.href;
 }
-function partial(body, type, from, to, total) {
+// Last-Modified is kept on every copy because the page holds each range's to
+// the archive's first one, to notice an archive rebuilt while it was open
+// (ENGINE vector-tiles tileRangeFetcher).
+function partial(body, type, from, to, total, modified) {
   return new Response(body, {
     status: 206,
     headers: {
       "Content-Type": type || "application/octet-stream",
-      "Content-Range": "bytes " + from + "-" + to + "/" + total
+      "Content-Range": "bytes " + from + "-" + to + "/" + total,
+      "Last-Modified": modified || ""
     }
   });
 }
+// The page asks with cache: "no-store" after it found an archive changed
+// under it (not "reload": Chrome gives that to every request a reloading page
+// makes): every copy of that archive held here is from before, so drop them all.
+function dropArchive(url) {
+  const base = url.split("?")[0];
+  return caches.open(CACHE_NAME).then((cache) =>
+    cache.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k.url.split("?")[0] === base).map((k) => cache.delete(k)))
+    )
+  );
+}
 function cachedRange(request) {
+  if (request.cache === "no-store") return dropArchive(request.url).then(() => rangeFromNetwork(request));
   const key = rangeKey(request);
   const m = /bytes=(\d+)-(\d+)/.exec(request.headers.get("range") || "");
   return caches.match(key).then((hit) => {
@@ -256,7 +304,8 @@ function cachedRange(request) {
         status: 206,
         headers: {
           "Content-Type": hit.headers.get("Content-Type") || "application/octet-stream",
-          "Content-Range": hit.headers.get("X-Content-Range") || ""
+          "Content-Range": hit.headers.get("X-Content-Range") || "",
+          "Last-Modified": hit.headers.get("Last-Modified") || ""
         }
       }));
     }
@@ -264,27 +313,33 @@ function cachedRange(request) {
       if (whole && m) {
         return whole.arrayBuffer().then((buf) => {
           const from = +m[1], to = Math.min(+m[2], buf.byteLength - 1);
-          return partial(buf.slice(from, to + 1), whole.headers.get("Content-Type"), from, to, buf.byteLength);
+          return partial(buf.slice(from, to + 1), whole.headers.get("Content-Type"), from, to, buf.byteLength,
+            whole.headers.get("Last-Modified"));
         });
       }
-      return fetch(request).then((response) => {
-        const clone = response.clone();
-        if (response.status === 206) {
-          clone.arrayBuffer().then((body) =>
-            caches.open(CACHE_NAME).then((cache) => cache.put(key, new Response(body, {
-              status: 200,
-              headers: {
-                "Content-Type": clone.headers.get("Content-Type") || "application/octet-stream",
-                "X-Content-Range": clone.headers.get("Content-Range") || ""
-              }
-            })))
-          );
-        } else if (response.ok) {
-          caches.open(CACHE_NAME).then((cache) => cache.put(request.url, clone));
-        }
-        return response;
-      });
+      return rangeFromNetwork(request);
     });
+  });
+}
+function rangeFromNetwork(request) {
+  const key = rangeKey(request);
+  return fetch(request).then((response) => {
+    const clone = response.clone();
+    if (response.status === 206) {
+      clone.arrayBuffer().then((body) =>
+        caches.open(CACHE_NAME).then((cache) => cache.put(key, new Response(body, {
+          status: 200,
+          headers: {
+            "Content-Type": clone.headers.get("Content-Type") || "application/octet-stream",
+            "X-Content-Range": clone.headers.get("Content-Range") || "",
+            "Last-Modified": clone.headers.get("Last-Modified") || ""
+          }
+        })))
+      );
+    } else if (response.ok) {
+      caches.open(CACHE_NAME).then((cache) => cache.put(request.url, clone));
+    }
+    return response;
   });
 }
 
@@ -294,6 +349,49 @@ function cachedRange(request) {
 function underFolder(href, folder) {
   return href.startsWith(new URL(folder, self.registration.scope).href) ||
     href.startsWith(filesUrl(folder, self.registration.scope));
+}
+
+// Boundary geometry lives at two addresses and is ONE file here. On the live
+// site the page asks the files host for it (filesUrl, the files-origin block);
+// everywhere else, and from any tab loaded before the maps were switched on
+// 2026-11-16, it asks this site. geometryKey answers either address with the
+// file's address on THIS site, which is the one key it is cached under.
+//
+// That key is why the switch needed no CACHE_NAME bump: every copy a returning
+// visitor already held was cached under its address on this site, so the
+// first request for the same file at the files host is a cache hit, offline
+// included. A bump would have made every returning visitor download every
+// boundary file again for bytes that had not changed.
+//
+// A miss is fetched from wherever filesUrl says the file lives, whichever
+// address was asked for, so a tab still running the page from before the
+// switch is served from the files host too and keeps working once this site
+// stops publishing the files. It asks with cache: "no-cache" for the reason
+// cacheOnlyElseNetwork gives.
+let GEOMETRY_KEYS = null;
+function geometryKey(href) {
+  if (!GEOMETRY_KEYS) {
+    GEOMETRY_KEYS = new Map();
+    GEOMETRY_URLS.forEach((url) => {
+      const own = new URL(url, self.registration.scope).href;
+      GEOMETRY_KEYS.set(own, own);
+      GEOMETRY_KEYS.set(filesUrl(own), own);
+    });
+  }
+  return GEOMETRY_KEYS.get(href);
+}
+function boundaryFile(key) {
+  return caches.match(key).then(
+    (cached) =>
+      cached ||
+      fetch(filesUrl(key), { cache: "no-cache" }).then((response) => {
+        if (response.ok) {
+          const clone = response.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(key, clone));
+        }
+        return response;
+      })
+  );
 }
 
 self.addEventListener("fetch", (event) => {
@@ -326,9 +424,11 @@ self.addEventListener("fetch", (event) => {
 
   // Boundary geometry: changes only with a CACHE_NAME bump, so served from the
   // cache without revalidation, for instant toggles, offline use, and no bytes
-  // on a repeat visit.
-  if (inList(href, GEOMETRY_URLS)) {
-    event.respondWith(cacheOnlyElseNetwork(event.request));
+  // on a repeat visit. Asked for on this site or on the files host, it is the
+  // same file under the same key (geometryKey, above).
+  const boundary = geometryKey(href);
+  if (boundary) {
+    event.respondWith(boundaryFile(boundary));
     return;
   }
 

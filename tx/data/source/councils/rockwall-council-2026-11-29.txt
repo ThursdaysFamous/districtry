@@ -1,0 +1,13 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.rockwall.com/council.asp
+(www.rockwall.com refuses this project's reader: on 2026-11-29 its robots.txt failed certificate verification over https and answered HTTP 503 over http, which reads as disallow all.)
+
+Mayor & Council
+MAYOR Tim McCallum [mail:TimMcCallum@rockwall.com]
+PLACE 1 Richard Henson [mail:RichardHenson@rockwall.com]
+PLACE 2 Mark Moeller [mail:MarkMoeller@rockwall.com]
+Mayor Pro Tem
+PLACE 3 Melba Jeffus [mail:MelbaJeffus@rockwall.com]
+PLACE 4 John Hagaman [mail:JohnHagaman@rockwall.com]
+PLACE 5 Dennis Lewis [mail:DennisLewis@rockwall.com]
+PLACE 6 Anna Campbell [mail:AnnaCampbell@rockwall.com]

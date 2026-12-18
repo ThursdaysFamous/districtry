@@ -2,14 +2,14 @@
   "1": {
     "members": [
       {
-        "email": "hmpklausing@gmail.com",
+        "email": "holly.klausing@macoupincountyil.gov",
         "name": "Holly Klausing",
-        "nextElection": "2026"
+        "nextElection": "2030"
       },
       {
-        "email": "ryan.kilduff@macoupincountyil.gov",
-        "name": "Ryan A. Kilduff",
-        "nextElection": "2026"
+        "email": "joseph.bateman@macoupincountyil.gov",
+        "name": "Joe Bateman",
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -18,12 +18,14 @@
     "members": [
       {
         "appointed": true,
+        "email": "derekspudich@macoupincountyil.gov",
         "name": "Derek Spudich",
-        "nextElection": "2026"
+        "nextElection": "2028"
       },
       {
         "name": "Jon C. Payne",
-        "nextElection": "2028"
+        "nextElection": "2028",
+        "role": "Chair"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -31,13 +33,14 @@
   "3": {
     "members": [
       {
+        "email": "john.trevino@principa.edu",
         "name": "John Trevino",
-        "nextElection": "2026"
+        "nextElection": "2030"
       },
       {
         "email": "kristi.dunnagan@macoupincountyil.gov",
         "name": "Kristi Dunnagan",
-        "nextElection": "2026"
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -60,15 +63,12 @@
   "5": {
     "members": [
       {
-        "email": "john.blank@macoupincountyil.gov",
-        "name": "John J. Blank",
-        "nextElection": "2026"
+        "name": "Kimberly Rossini",
+        "nextElection": "2030"
       },
       {
-        "email": "lschmidtsos@yahoo.com",
-        "name": "Larry Schmidt",
-        "nextElection": "2026",
-        "role": "Chair"
+        "name": "William Heyen",
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -78,12 +78,12 @@
       {
         "email": "aaron.stayton@outlook.com",
         "name": "Aaron Stayton",
-        "nextElection": "2026"
+        "nextElection": "2030"
       },
       {
         "email": "leann.barr@macoupincountyil.gov",
         "name": "Leann Barr",
-        "nextElection": "2026"
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -93,12 +93,12 @@
       {
         "email": "Kielbernie@yahoo.com",
         "name": "Bernard C. Kiel",
-        "nextElection": "2026"
+        "nextElection": "2030"
       },
       {
         "email": "ibbersonjim@yahoo.ca",
         "name": "James Ibberson",
-        "nextElection": "2026"
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"
@@ -107,11 +107,11 @@
     "members": [
       {
         "name": "Harry Starr IV",
-        "nextElection": "2026"
+        "nextElection": "2030"
       },
       {
         "name": "Robert \"Tony\" Wiggins",
-        "nextElection": "2026"
+        "nextElection": "2030"
       }
     ],
     "sourceUrl": "https://www.macoupinvotes.gov/election-results/elected-officials/"

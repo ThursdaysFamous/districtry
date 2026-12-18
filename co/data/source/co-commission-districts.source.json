@@ -1,0 +1,143 @@
+{
+ "districts_per_geoid": {
+  "08005": 5,
+  "08041": 5,
+  "08123": 3
+ },
+ "fetched": "2026-12-03",
+ "fingerprint": {
+  "districts": 13,
+  "sha256": "895fd22b69edb219f29fd5b05e65ffb3d8afaa126416561a6213352547782bcd"
+ },
+ "places_layer": "co/data/app/state-counties.json (the Census Bureau's county outlines)",
+ "shipped_sha256": "3a487b4ec6c6ca977acd234415265364be0fcd42d0d131ab56e06cb85b1cee38",
+ "sources": {
+  "08005": {
+   "city": "Arapahoe County",
+   "covers_place_pct": 99.9,
+   "field": "DISTRICT_NUM",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "82c25b492567e86ded4c603242d6918e2146f85d8ea6f0d24f4fddb787516ab5"
+   },
+   "item": "a5c72a6280f142c5b37028478dd9ee81",
+   "layer": "https://services2.arcgis.com/OSbOBWdLkmvu5I9F/arcgis/rest/services/County_Commissioners/FeatureServer/5",
+   "layer_edited": "2025-05-21T22:19:44Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "08041-1": {
+   "city": "El Paso County",
+   "covers_place_pct": 9.3,
+   "districts": [
+    "1"
+   ],
+   "field": "COM_DIST",
+   "fingerprint": {
+    "districts": 1,
+    "sha256": "ac9b81e36e07dd4a9be8379f200b751d30d70095e6f458ca802e4f83e009e676"
+   },
+   "item": "d14a1b6af6094afe86125ab31fa9e740",
+   "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/12",
+   "layer_edited": "2026-08-24T21:16:06Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 1,
+   "where": "1=1"
+  },
+  "08041-2": {
+   "city": "El Paso County",
+   "covers_place_pct": 30.0,
+   "districts": [
+    "2"
+   ],
+   "field": "COM_DIST",
+   "fingerprint": {
+    "districts": 1,
+    "sha256": "dcd50da134eb553ae90295db474b08aea8bad3d40990a6fbbcd61ddedcaae7d6"
+   },
+   "item": "d14a1b6af6094afe86125ab31fa9e740",
+   "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/13",
+   "layer_edited": "2026-08-24T21:16:03Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 1,
+   "where": "1=1"
+  },
+  "08041-3": {
+   "city": "El Paso County",
+   "covers_place_pct": 14.7,
+   "districts": [
+    "3"
+   ],
+   "field": "COM_DIST",
+   "fingerprint": {
+    "districts": 1,
+    "sha256": "f76bf7c5d87481e2845f0ba8a5f64009dc72bdd092cce1745049613fdbf7e1ff"
+   },
+   "item": "d14a1b6af6094afe86125ab31fa9e740",
+   "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/14",
+   "layer_edited": "2026-08-24T21:16:03Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 1,
+   "where": "1=1"
+  },
+  "08041-4": {
+   "city": "El Paso County",
+   "covers_place_pct": 44.4,
+   "districts": [
+    "4"
+   ],
+   "field": "COM_DIST",
+   "fingerprint": {
+    "districts": 1,
+    "sha256": "8f65f4a62ee3c57e3e24f1a6bb665f1e179246ef38d258ad7303c71871139b46"
+   },
+   "item": "d14a1b6af6094afe86125ab31fa9e740",
+   "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/15",
+   "layer_edited": "2026-08-24T21:16:03Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 1,
+   "where": "1=1"
+  },
+  "08041-5": {
+   "city": "El Paso County",
+   "covers_place_pct": 1.6,
+   "districts": [
+    "5"
+   ],
+   "field": "COM_DIST",
+   "fingerprint": {
+    "districts": 1,
+    "sha256": "34b5fc18157ccb245cec2fcfb4621a6cd5bc8de9a3c76cdd083e907f7180bd94"
+   },
+   "item": "d14a1b6af6094afe86125ab31fa9e740",
+   "layer": "https://services3.arcgis.com/r1Gf4AJYRBIM0N25/arcgis/rest/services/Commissioner_Districts_Web_Map/FeatureServer/16",
+   "layer_edited": "2026-08-24T21:16:03Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 1,
+   "where": "1=1"
+  },
+  "08123": {
+   "city": "Weld County",
+   "covers_place_pct": 100.0,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "a7f91cd39e83aeba629f6e2cde79bdc58e51bde17f660e9a0921bfc960320255"
+   },
+   "item": "7a3673d257304be38a5e48c873325da6",
+   "layer": "https://services.arcgis.com/ewjSqmSyHJnkfBLL/arcgis/rest/services/Commissioner_Districts_open_data/FeatureServer/0",
+   "layer_edited": "2025-11-12T14:36:45Z",
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  }
+ }
+}

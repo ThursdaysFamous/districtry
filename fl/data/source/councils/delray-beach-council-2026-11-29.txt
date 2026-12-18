@@ -1,0 +1,10 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+URL: https://www.delraybeachfl.gov/government/city-commission
+(This app's reader: robots.txt and the home page both answer HTTP 403, measured 2026-11-28. Home page https://www.delraybeachfl.gov/ opened once to find the link.)
+"Meet the City Commissioners"
+Mayor Tom Carney
+Vice Mayor Angela Burns
+Deputy Vice Mayor Tom Markert
+Commissioner Juli Casale
+Commissioner Judy Mollica
+(The page prints no telephone or e-mail address beside any commissioner.)

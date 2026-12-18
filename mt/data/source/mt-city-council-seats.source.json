@@ -1,0 +1,222 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://billingsmt.gov/Directory.aspx?DID=3": {
+   "bytes": 123652,
+   "client": "token",
+   "emails": [
+    "aguirrea@billingsmt.gov",
+    "aspenlieders@billingsmt.gov",
+    "boyettm@billingsmt.gov",
+    "kennedyb@billingsmt.gov",
+    "lindleya@billingsmt.gov",
+    "neeser@billingsmt.gov",
+    "nelsonm@billingsmt.gov",
+    "nicholsonm@billingsmt.gov",
+    "pitmand@billingsmt.gov",
+    "shawk@billingsmt.gov",
+    "tonyodonnell@billingsmt.gov"
+   ],
+   "final": "https://billingsmt.gov/m/directory/department?did=3",
+   "names": [
+    "Amy Aguirre",
+    "Andrew  Lindley",
+    "Bill Kennedy",
+    "Denis Pitman",
+    "Kendra Shaw",
+    "Mark Nicholson",
+    "Mike Boyett",
+    "Mike Nelson",
+    "Roy Neese",
+    "Scott Aspenlieder",
+    "Tony O'Donnell"
+   ],
+   "phones": [
+    "4064618392",
+    "4065340105",
+    "4065983527",
+    "4066578296",
+    "4066707430",
+    "4066707772",
+    "4066900332",
+    "4066942436",
+    "4066985229",
+    "4066987346",
+    "4067943318"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d74557955bc4af9049ab3a7a8e7baca66106004fabbb0a71f1b17ea92c451b18"
+  },
+  "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593": {
+   "bytes": 215036,
+   "client": "token",
+   "final": "https://greatfallsmt.gov/AgendaCenter/ViewFile/Minutes/_11042026-593",
+   "names": [
+    "Casey Schreiner",
+    "Cory Reeves",
+    "Joe McKenney",
+    "Rick Tryon",
+    "Shannon Wilson"
+   ],
+   "read": "2026-11-28",
+   "sha256": "293488f00b5d33c381db5c6b69154bb06041c73af63018477596a25c00db5d11"
+  },
+  "https://missoula.gov/Directory.aspx?DID=13": {
+   "bytes": 139417,
+   "client": "token",
+   "emails": [
+    "andersons@ci.missoula.mt.us",
+    "becerram@ci.missoula.mt.us",
+    "campbellb@ci.missoula.mt.us",
+    "craskeb@ci.missoula.mt.us",
+    "jonesg@ci.missoula.mt.us",
+    "jordank@ci.missoula.mt.us",
+    "mccoys@ci.missoula.mt.us",
+    "melsone@ci.missoula.mt.us",
+    "nugentm@ci.missoula.mt.us",
+    "pontonj@ci.missoula.mt.us",
+    "savagej@ci.missoula.mt.us",
+    "sherrilla@ci.missoula.mt.us"
+   ],
+   "final": "https://missoula.gov/m/directory/department?did=13",
+   "names": [
+    "Amber Sherrill",
+    "Betsy Craske",
+    "Bob Campbell",
+    "Eric Melson",
+    "Gwen Jones",
+    "Jennifer Savage",
+    "Justin Ponton",
+    "Kristen Jordan",
+    "Mike Nugent",
+    "Mirtha Becerra",
+    "Sean McCoy",
+    "Stacie M. Anderson"
+   ],
+   "phones": [
+    "4065317052",
+    "4065467900",
+    "4065493295",
+    "4065526090",
+    "4065526344",
+    "4065526602",
+    "4065526604",
+    "4065526653",
+    "4065526654",
+    "4065526655",
+    "4065526658",
+    "4065526659"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cd8d52debd5e22ebcc53a133e0c8649e100f8677849cbe968730f32c53d7733d"
+  },
+  "https://missoula.gov/Directory.aspx?EID=1240": {
+   "bytes": 102009,
+   "client": "token",
+   "final": "https://missoula.gov/m/directory/employee?eid=1240",
+   "names": [
+    "Andrea Davis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c635bab75e31ae2e715495c2edabd6216a30b4e7a709740d8ca233469ba7efe0"
+  },
+  "https://www.bozemanmt.gov/departments/city-commission": {
+   "bytes": 1080,
+   "client": "hand",
+   "excerpt": "mt/data/source/councils/bozeman-2026-11-28.txt",
+   "final": "https://www.bozemanmt.gov/departments/city-commission",
+   "names": [
+    "Alison Sweeney",
+    "Douglas Fischer",
+    "Emma Bode",
+    "Jennifer Madgic",
+    "Joey Morrison"
+   ],
+   "read": "2026-11-28",
+   "sha256": "dc9df9266197c8d9c98b76a34c1c757720218b0bf3eb87c84d3f8caafbd2fa76"
+  },
+  "https://www.bsbmt.gov/Directory.aspx?DID=5": {
+   "bytes": 102718,
+   "client": "token",
+   "emails": [
+    "jgallagher@bsb.mt.gov"
+   ],
+   "final": "https://www.bsbmt.gov/m/directory/department?did=5",
+   "names": [
+    "J.P. Gallagher"
+   ],
+   "read": "2026-11-28",
+   "sha256": "367a777387d82e232c22317498542449c0a992f6054e644680344b9b99741223"
+  },
+  "https://www.bsbmt.gov/Directory.aspx?DID=73": {
+   "bytes": 121359,
+   "client": "token",
+   "emails": [
+    "bboyle@bsb.mt.gov",
+    "dcallahan@bsb.mt.gov",
+    "emankins@bsb.mt.gov",
+    "hgerbrandt@bsb.mt.gov",
+    "hthatcher@bsb.mt.gov",
+    "jfisher@bsb.mt.gov",
+    "jomorgan@bsb.mt.gov",
+    "joneil@bsb.mt.gov",
+    "mshea@bsb.mt.gov",
+    "roleary@bsb.mt.gov",
+    "thealy@bsb.mt.gov",
+    "twalker@bsb.mt.gov"
+   ],
+   "final": "https://www.bsbmt.gov/m/directory/department?did=73",
+   "names": [
+    "Bill Boyle",
+    "Butch Gerbrandt",
+    "Dan Callahan",
+    "Eric Mankins",
+    "Hattie Thatcher",
+    "Jim Fisher",
+    "John Morgan",
+    "Josh O'Neill",
+    "Michele Shea",
+    "Russell O'Leary",
+    "Thomas Walker",
+    "Trudy Healy"
+   ],
+   "phones": [
+    "4064905365",
+    "4064906165",
+    "4064906595",
+    "4064908609",
+    "4064909245",
+    "4064914446",
+    "4064916504",
+    "4064918427",
+    "4064988495",
+    "4065335808",
+    "4065650664",
+    "4066918155"
+   ],
+   "read": "2026-11-28",
+   "sha256": "813d7307e0b2237eb6c6b6028df7e03c7c76cbc8ea32605f5c0673e09bd12979"
+  },
+  "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners": {
+   "bytes": 97709,
+   "client": "token",
+   "emails": [
+    "brigby@helenamt.gov",
+    "edean@helenamt.gov",
+    "jugustafson@helenamt.gov",
+    "mreed@helenamt.gov",
+    "slogan@helenamt.gov"
+   ],
+   "final": "https://www.helenamt.gov/Government/City-Commission/Mayor-and-Commissioners",
+   "names": [
+    "Ben Rigby",
+    "Emily Dean",
+    "Julia Gustafson",
+    "Melinda Reed",
+    "Sean Logan"
+   ],
+   "read": "2026-11-28",
+   "sha256": "699011d0c8c650354c09c904a353b5332d6d2d53f297bdc270bca81a6635b4f4"
+  }
+ }
+}

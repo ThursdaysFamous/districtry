@@ -1,0 +1,2914 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://cityofbradenton.com/council": {
+   "bytes": 39328,
+   "client": "token",
+   "final": "https://cityofbradenton.com/council",
+   "names": [
+    "Gene Brown",
+    "Kemp Schuessler",
+    "Lisa Gonzalez Moore",
+    "Marianne Barnebey",
+    "Pam Coachman",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "03475cd58958dd4b1f6df70853d711029c77c629d825ab69b0a51d7dbc484354"
+  },
+  "https://cityofwinterpark.org/government/city-commission/bios/": {
+   "bytes": 65360,
+   "client": "token",
+   "final": "https://cityofwinterpark.org/government/city-commission/bios/",
+   "names": [
+    "Craig Russell",
+    "Elizabeth Ingram",
+    "Kris Cruzada",
+    "Sheila DeCiccio",
+    "Warren Lindsey"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9ad2cccda7719d214e3886399cb92290210ce84cde28257eeb96f0c9076d2017"
+  },
+  "https://enr.electionsfl.org/BRE/3704/Summary/": {
+   "bytes": 724694,
+   "client": "token",
+   "final": "https://enr.electionsfl.org/BRE/3704/Summary/",
+   "names": [
+    "Chandler Langevin",
+    "Richard Mike Hammer"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3011bd228f46d2b05ce6b0fdf404c0fed57b780e0063bcace2c083b46a48fb26"
+  },
+  "https://enr.electionsfl.org/BRE/3995/Summary/": {
+   "bytes": 329581,
+   "client": "token",
+   "final": "https://enr.electionsfl.org/BRE/3995/Summary/",
+   "names": [
+    "Mike Jaffe"
+   ],
+   "read": "2026-11-29",
+   "sha256": "56b6f9854002299fe1ae328eaeff4e32977585542d41a359c0a578e7d66583db"
+  },
+  "https://estero-fl.gov/council/": {
+   "bytes": 1948489,
+   "client": "token",
+   "emails": [
+    "fayhee@estero-fl.gov",
+    "jribble@estero-fl.gov",
+    "lopez@estero-fl.gov",
+    "mclain@estero-fl.gov",
+    "ward@estero-fl.gov",
+    "zalucki@estero-fl.gov"
+   ],
+   "final": "https://estero-fl.gov/council/",
+   "names": [
+    "Jeff Hunt",
+    "Jim Ward",
+    "Jon McLain",
+    "Lori Fayhee",
+    "Mayor",
+    "Rafael Lopez",
+    "Vice Mayor"
+   ],
+   "phones": [
+    "2392921119",
+    "2393261588",
+    "2393261590",
+    "2393261591",
+    "2393263605",
+    "2394130316",
+    "2394130317"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d7272a0a9a02f8a4ba6a62e24bd12c7f8495d8ed86740bd4fb693872bc9d6d3a"
+  },
+  "https://fortmyers.gov/1168/City-Mayor-Council": {
+   "bytes": 95334,
+   "client": "token",
+   "final": "https://fortmyers.gov/1168/City-Mayor-Council",
+   "names": [
+    "Amber P. Ware"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8da09614ef4b67fda50fbab34a17eb25432c2a06af6e3e6ba1da1fff2bcef0d2"
+  },
+  "https://fortmyers.gov/1305/Ward-1": {
+   "bytes": 71043,
+   "client": "token",
+   "emails": [
+    "twatkinsbrown@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1305/Ward-1",
+   "names": [
+    "Teresa Watkins Brown"
+   ],
+   "phones": [
+    "2393217001"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6c8dccee7e202c0d02a4d25d8b8fc8b7f710f51c9e7df4d082495ed6f9027e3a"
+  },
+  "https://fortmyers.gov/1306/Ward-2": {
+   "bytes": 68828,
+   "client": "token",
+   "emails": [
+    "dgiraldo@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1306/Ward-2",
+   "names": [
+    "Diana Giraldo"
+   ],
+   "phones": [
+    "2393217002"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0d6efbe489db778a1d072b3835cfb6b22c60fdee9d4742e3796e4b3df4615fd1"
+  },
+  "https://fortmyers.gov/1307/Ward-3": {
+   "bytes": 67762,
+   "client": "token",
+   "emails": [
+    "twatson@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1307/Ward-3",
+   "names": [
+    "Terolyn Watson"
+   ],
+   "phones": [
+    "2393217003"
+   ],
+   "read": "2026-11-29",
+   "sha256": "23dffefc266e70828fec31b391034269666e5cddc982034fc564dc16b331cc1a"
+  },
+  "https://fortmyers.gov/1308/Ward-4": {
+   "bytes": 68622,
+   "client": "token",
+   "emails": [
+    "lbochette@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1308/Ward-4",
+   "names": [
+    "Liston Bochette III"
+   ],
+   "phones": [
+    "2393217004"
+   ],
+   "read": "2026-11-29",
+   "sha256": "054a22f49217969a57b145655e103c607f0810953fe6aa5dcf726ed8040f3176"
+  },
+  "https://fortmyers.gov/1309/Ward-5": {
+   "bytes": 67912,
+   "client": "token",
+   "emails": [
+    "fburson@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1309/Ward-5",
+   "names": [
+    "Fred Burson"
+   ],
+   "phones": [
+    "2393217005"
+   ],
+   "read": "2026-11-29",
+   "sha256": "06168b09326ccd3b7b87230d9706ae3fd07349ddd469591571bd97cd201170c2"
+  },
+  "https://fortmyers.gov/1310/Ward-6": {
+   "bytes": 67567,
+   "client": "token",
+   "emails": [
+    "dbonk@fortmyers.gov"
+   ],
+   "final": "https://fortmyers.gov/1310/Ward-6",
+   "names": [
+    "Darla Bonk"
+   ],
+   "phones": [
+    "2393217006"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3041f8073c57bdf2cd89f61e9fecf48cfd9fed54ee6d80a0a37710c446883fcf"
+  },
+  "https://hainescity.com/225/City-Commission": {
+   "bytes": 119037,
+   "client": "token",
+   "emails": [
+    "anne.huffman@hainescity.com",
+    "kim.downing@hainescity.com",
+    "lekia.johnson@hainescity.com",
+    "morris.west@hainescity.com",
+    "vernel.smith@hainescity.com"
+   ],
+   "final": "https://hainescity.com/225/City-Commission",
+   "names": [
+    "Anne Huffman",
+    "Lekia Johnson",
+    "Mayor",
+    "Morris L. West",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7604ccc0a8e3d4be4d80be56e0daf3332bb7fdb082cc2bd2fcb7d764028b50e9"
+  },
+  "https://hallandalebeachfl.gov/292/Commission-Members": {
+   "bytes": 116311,
+   "client": "token",
+   "final": "https://hallandalebeachfl.gov/292/Commission-Members",
+   "names": [
+    "Joy Cooper",
+    "Joy D. Adams",
+    "Michele Lazarow",
+    "Mike Butler",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2d710d79bbebcd762a8f08f7abfb7040367fa64117b435b05d64a582b341a005"
+  },
+  "https://lakeworthbeachfl.gov/government/city-commission": {
+   "bytes": 326695,
+   "client": "token",
+   "final": "https://lakeworthbeachfl.gov/government/city-commission",
+   "names": [
+    "Anthony Segrich",
+    "Betty Resch",
+    "Christopher McVoy",
+    "Elizabeth Smith",
+    "Mimi May"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5ba118bd70c8267570fa9b243487fd8a777aace06fb308d2849b5f1d86ce765e"
+  },
+  "https://oaklandparkfl.gov/642/Mayor-Aisha-Gordon": {
+   "bytes": 107266,
+   "client": "token",
+   "emails": [
+    "aisha.gordon@oaklandparkfl.gov"
+   ],
+   "final": "https://oaklandparkfl.gov/642/Mayor-Aisha-Gordon",
+   "names": [
+    "Aisha Gordon"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8752ce150656ff5607b00f4902a7ea95749d3eeaa99a4a8f66f4a730df8c7045"
+  },
+  "https://oaklandparkfl.gov/744/Commissioner-Tim-Lonergan": {
+   "bytes": 107330,
+   "client": "token",
+   "emails": [
+    "timl@oaklandparkfl.gov"
+   ],
+   "final": "https://oaklandparkfl.gov/744/Commissioner-Tim-Lonergan",
+   "names": [
+    "Tim Lonergan"
+   ],
+   "read": "2026-11-29",
+   "sha256": "786073b301f9e4632f13310e23ec9e4870869edf9dd8a8656b6e04687958020d"
+  },
+  "https://oaklandparkfl.gov/747/Commissioner-Letitia-Newbold": {
+   "bytes": 106459,
+   "client": "token",
+   "emails": [
+    "letitia.newbold@oaklandparkfl.gov"
+   ],
+   "final": "https://oaklandparkfl.gov/747/Vice-Mayor-Letitia-Newbold",
+   "names": [
+    "Letitia Newbold"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2b3ebe9f973b8d77d947f0cab9922cd90e2038b232b3edbc53613df2e341b6f9"
+  },
+  "https://oaklandparkfl.gov/792/Commissioner-Fitz-Budhoo": {
+   "bytes": 105997,
+   "client": "token",
+   "emails": [
+    "fitz.budhoo@oaklandparkfl.gov"
+   ],
+   "final": "https://oaklandparkfl.gov/792/Commissioner-Fitz-Budhoo",
+   "names": [
+    "Fitz Budhoo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "31632318bbbfc80cbe249602d85a225bb1bee0b20b928c4e6a85bedada891d3c"
+  },
+  "https://oaklandparkfl.gov/895/Commissioner-Chris-Fischer": {
+   "bytes": 103589,
+   "client": "token",
+   "emails": [
+    "chris.fischer@oaklandparkfl.gov"
+   ],
+   "final": "https://oaklandparkfl.gov/895/Commissioner-Chris-Fischer",
+   "names": [
+    "Chris Fischer"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f38bed791ab83bd523dcf17b0e766699fe08b23ad4a998ca22de576546a98480"
+  },
+  "https://sanfordfl.gov/government/city-commission/": {
+   "bytes": 377313,
+   "client": "token",
+   "final": "https://sanfordfl.gov/government/city-commission/",
+   "names": [
+    "Art Woodruff",
+    "Claudia Thomas",
+    "Kerry S. Wiggins, Sr.",
+    "Sheena Britton",
+    "Vice Mayor"
+   ],
+   "phones": [
+    "4076885001"
+   ],
+   "read": "2026-11-29",
+   "sha256": "74ab216e75635c70e3e0775ca1bed94aac51665c65847e47e6bc2cbafc549b0c"
+  },
+  "https://www.altamonte.org/352/City-Commission": {
+   "bytes": 91998,
+   "client": "token",
+   "emails": [
+    "bsrodes@altamonte.org",
+    "ddouglas@altamonte.org",
+    "esoto@altamonte.org",
+    "jturney@altamonte.org",
+    "sreece@altamonte.org"
+   ],
+   "final": "https://www.altamonte.org/352/City-Commission",
+   "names": [
+    "Brody Srodes",
+    "Dominique Douglas",
+    "Eric Soto",
+    "Jim Turney",
+    "Sarah Reece"
+   ],
+   "phones": [
+    "4075718970",
+    "4075718972",
+    "4075718974",
+    "4075718981",
+    "4075718983"
+   ],
+   "read": "2026-11-29",
+   "sha256": "61c8165cb84ed6505204b60a7c12834417707e5fc59569fd84ae91fa559a4fdc"
+  },
+  "https://www.apopka.gov/193/City-Commission": {
+   "bytes": 112738,
+   "client": "token",
+   "emails": [
+    "dvelazquez@apopka.net",
+    "nlanderson@apopka.net",
+    "nnesta@apopka.net",
+    "sruth@apopka.net",
+    "ybaron@apopka.net"
+   ],
+   "final": "https://www.apopka.gov/193/City-Commission",
+   "names": [
+    "Diane Velazquez",
+    "Nadia L. Anderson",
+    "Nick Nesta",
+    "Sam Ruth",
+    "Yesenia “Jesi” Baron"
+   ],
+   "read": "2026-11-29",
+   "sha256": "dcf68b943f9d890577eefb4b09f6c1dcd7b8ae071b4d2b1a897ac4cf0d4bec81"
+  },
+  "https://www.boynton-beach.org/174/City-Commission": {
+   "bytes": 103831,
+   "client": "token",
+   "emails": [
+    "cruza@bbfl.us",
+    "kelleya@bbfl.us",
+    "mccraym@bbfl.us",
+    "sheltonr@bbfl.us",
+    "turkint@bbfl.us"
+   ],
+   "final": "https://www.boynton-beach.org/174/City-Commission",
+   "names": [
+    "Aimee Kelley",
+    "Angela Cruz",
+    "Mack McCray",
+    "Rebecca Shelton",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ae96ff429676940e8912e505f14e2a060e6986218c1d4594918819f176e5c2a3"
+  },
+  "https://www.capecoral.gov/government/city_council/index.php": {
+   "bytes": 127476,
+   "client": "token",
+   "emails": [
+    "awarren@capecoral.gov",
+    "ddonnell@capecoral.gov",
+    "dnewton@capecoral.gov",
+    "jkilraine@capecoral.gov",
+    "jnelson-lastra@capecoral.gov",
+    "llehmann@capecoral.gov",
+    "rkaduk@capecoral.gov"
+   ],
+   "final": "https://www.capecoral.gov/government/city_council/index.php",
+   "names": [
+    "Annette Warren",
+    "Dave Newton",
+    "Dr. Derrick Donnell",
+    "Jennifer Nelson-Lastra",
+    "Joe Kilraine",
+    "Laurie Lehmann",
+    "Rachel Kaduk"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1a7cd6f9e8629f8bbfbb0b06521fd8d43df815b358d18c2097ba42fa33c62982"
+  },
+  "https://www.capecoral.gov/government/city_council/mayor/index.php": {
+   "bytes": 119430,
+   "client": "token",
+   "emails": [
+    "rerickson@capecoral.gov"
+   ],
+   "final": "https://www.capecoral.gov/government/city_council/mayor/index.php",
+   "names": [
+    "Rick Erickson"
+   ],
+   "phones": [
+    "2395740436"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6aed9209193395fcdfb25369fc35c617272803fe20c90eb344c5efd85d9de96e"
+  },
+  "https://www.casselberry.org/114/City-Commission": {
+   "bytes": 178099,
+   "client": "token",
+   "final": "https://www.casselberry.org/114/City-Commission",
+   "names": [
+    "Mark Busch",
+    "Mayor",
+    "Nancy Divita",
+    "Thomas E. Kirk",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6c0d6d14f6c32d3ce4d82b52dd9d110ae1471d3e856b6648f7e08f567e15483f"
+  },
+  "https://www.citynmb.com/385/Mayor-City-Commission": {
+   "bytes": 120556,
+   "client": "token",
+   "emails": [
+    "daniela.jean@citynmb.com",
+    "fortuna.smukler@citynmb.com",
+    "jay.chernoff@citynmb.com",
+    "lynn.su@citynmb.com",
+    "mckenzie.fleurimond@citynmb.com",
+    "michael.joseph@citynmb.com",
+    "phyllis.smith@citynmb.com"
+   ],
+   "final": "https://www.citynmb.com/385/Mayor-City-Commission",
+   "names": [
+    "Daniela Jean",
+    "Fortuna Smukler",
+    "Jay Chernoff",
+    "Lynn Su",
+    "McKenzie Fleurimond",
+    "Michael Joseph",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "84366f985089b9fa62af244d7cf6e58e3589c904b217f3d8773d59205415ba89"
+  },
+  "https://www.cityofaventura.com/200/City-Commission": {
+   "bytes": 115250,
+   "client": "token",
+   "emails": [
+    "cain@cityofaventura.com",
+    "corlinsky@cityofaventura.com",
+    "gblachman@cityofaventura.com",
+    "pkruss@cityofaventura.com",
+    "rfriedland@cityofaventura.com"
+   ],
+   "final": "https://www.cityofaventura.com/200/City-Commission",
+   "names": [
+    "Amit Bloom",
+    "Cindy Orlinsky",
+    "Clifford B. Ain",
+    "Gustavo Blachman",
+    "Howard S. Weinberg",
+    "Paul A. Kruss",
+    "Rachel S. Friedland"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a42fb05e04436424e02f089ffec5a0099bbc910f6ea9e55cd5ca8bb43e5c1dca"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_1": {
+   "bytes": 100816,
+   "client": "token",
+   "emails": [
+    "jamie.bogacz@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_1",
+   "names": [
+    "Jamie Bogacz"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a1248bd303ff49ac6f94bbafb016c0c7500bf1887894e96df29aeaa4ed5a8638"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_2": {
+   "bytes": 99908,
+   "client": "token",
+   "emails": [
+    "jesse.purdon@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_2",
+   "names": [
+    "Jesse Purdon"
+   ],
+   "read": "2026-11-29",
+   "sha256": "0ca8a02e91c70df7168c536b4f5f1bd0e820552ba3ddd606a513de079f6adbc3"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_3": {
+   "bytes": 95542,
+   "client": "token",
+   "emails": [
+    "ruth.condit@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_3",
+   "names": [
+    "Ruth Condit"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a07e5db9821eda90835349b4033370e3e54041fc85446faeca95c53e1492b3f3"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_4": {
+   "bytes": 96887,
+   "client": "token",
+   "emails": [
+    "chris.corrie@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_4",
+   "names": [
+    "Chris Corrie"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6ea514d0619fe89b9220708f8d44290e9d26b78eb81f5973158369e4ea0e1b0d"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_5": {
+   "bytes": 95848,
+   "client": "token",
+   "emails": [
+    "james.anderst@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_5",
+   "names": [
+    "James Anderst"
+   ],
+   "read": "2026-11-29",
+   "sha256": "762439db59a77e0c1c87e5c3ad630e086ef43b1de4a3ef9d22c20628015027b9"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/district_6": {
+   "bytes": 95882,
+   "client": "token",
+   "emails": [
+    "jim.fitzpatrick@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/district_6",
+   "names": [
+    "Jim Fitzpatrick"
+   ],
+   "read": "2026-11-29",
+   "sha256": "cf5e0adcd1efcdcf4c9e734a11b410da030c8f69c763a2ed8577c178bab8242c"
+  },
+  "https://www.cityofbonitasprings.org/government/mayor___council/mayor": {
+   "bytes": 95692,
+   "client": "token",
+   "emails": [
+    "mike.gibson@cityofbonitasprings.org"
+   ],
+   "final": "https://www.cityofbonitasprings.org/government/mayor___council/mayor",
+   "names": [
+    "Mike Gibson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d8a383a46f0c14d0bd4a1760c73f8ca2961dd4062e36d0c0ea07b3e2cd4bc366"
+  },
+  "https://www.cityofcrestview.org/557/City-Council-Members": {
+   "bytes": 96356,
+   "client": "token",
+   "final": "https://www.cityofcrestview.org/557/City-Council-Members",
+   "names": [
+    "Brandon Frost",
+    "Doug Capps",
+    "Dusty Allison",
+    "Shannon Hayes",
+    "Sylvester Echols"
+   ],
+   "read": "2026-11-29",
+   "sha256": "523bc7fc14c6b0190aa67e0f35e7c4afc5324b7b9d2630d039aaf220712ebf5d"
+  },
+  "https://www.cityofcrestview.org/567/Office-of-the-Mayor": {
+   "bytes": 146147,
+   "client": "token",
+   "emails": [
+    "jbwhitten@cityofcrestview.org"
+   ],
+   "final": "https://www.cityofcrestview.org/567/Office-of-the-Mayor",
+   "names": [
+    "JB Whitten"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b90367870dd43ac76d907bd279cea6d2b1ce177ccff9be4f6550be2a7d993cb4"
+  },
+  "https://www.cityofdoral.com/Elected-officials": {
+   "bytes": 89191,
+   "client": "token",
+   "emails": [
+    "christi.fraga@cityofdoral.com",
+    "maureen.porras@cityofdoral.com",
+    "nicole.reinoso@cityofdoral.com",
+    "rafael.pineyro@cityofdoral.com"
+   ],
+   "final": "https://www.cityofdoral.com/Elected-officials",
+   "names": [
+    "Christi Fraga",
+    "Maureen Porras",
+    "Nicole Reinoso",
+    "Peter Espinosa",
+    "Rafael Pineyro"
+   ],
+   "read": "2026-11-29",
+   "sha256": "dd25c974a8100a3b35ceddb852a029c08ace357b2b9423ed8ae53b270342a183"
+  },
+  "https://www.cityoffortpierce.com/182/Mayor-City-Commission": {
+   "bytes": 111752,
+   "client": "token",
+   "emails": [
+    "againes@cityoffortpierce.com",
+    "cdzadovsky@cityoffortpierce.com",
+    "cjohnson@cityoffortpierce.com",
+    "lhudson@cityoffortpierce.com",
+    "mbroderick@cityoffortpierce.com"
+   ],
+   "final": "https://www.cityoffortpierce.com/182/Mayor-City-Commission",
+   "names": [
+    "Arnold S. Gaines",
+    "Chris Dzadovsky",
+    "Curtis Johnson, Jr.",
+    "Linda Hudson",
+    "Michael Broderick"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fe5ccdf5298dd3da44363c85407f8e8f8be7c8a4037650131011f49360e0d177"
+  },
+  "https://www.cityofkeywest-fl.gov/1286/Meet-the-Mayor-of-Key-West-Sam-Kaufman": {
+   "bytes": 101649,
+   "client": "token",
+   "final": "https://www.cityofkeywest-fl.gov/1286/Meet-the-Mayor-of-Key-West-Sam-Kaufman",
+   "names": [
+    "Sam Kaufman"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4e305aa6324c6ef7334f6f0557938c0138a90ff3960c54a124314d64c390b75b"
+  },
+  "https://www.cityofkeywest-fl.gov/379/City-Commissioners": {
+   "bytes": 103312,
+   "client": "token",
+   "final": "https://www.cityofkeywest-fl.gov/379/City-Commissioners",
+   "names": [
+    "Aaron Castillo",
+    "Chris Massicotte",
+    "Donald \"Donie\" Lee",
+    "Mark Rossi",
+    "Monica Haskell",
+    "Sarah Compton"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5e30b90eb1b4d5d4e6457c67ae9ebee7abadfb066471910fcc188a6931904bec"
+  },
+  "https://www.cityofnsb.com/1306/Mayor-Fred-Cleveland": {
+   "bytes": 99119,
+   "client": "token",
+   "final": "https://www.cityofnsb.com/1306/Mayor-Fred-Cleveland",
+   "names": [
+    "Fred Cleveland"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e37555aba4b151015dd24f27ad868a914721562ab03f00873c6daff7a4cf1711"
+  },
+  "https://www.cityofnsb.com/1309/Zone-3-Commissioner-Jason-McGuirk": {
+   "bytes": 96563,
+   "client": "token",
+   "emails": [
+    "jmcguirk@cityofnsb.com"
+   ],
+   "final": "https://www.cityofnsb.com/1309/Zone-3-Commissioner-Jason-McGuirk",
+   "names": [
+    "Jason McGuirk"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bfa0bb57eeeed2da4ff64f7b0c5fac8f0c91d2e07575628c911f385c5d33e610"
+  },
+  "https://www.cityofnsb.com/1310/Zone-4-Commissioner-Brian-Ashley": {
+   "bytes": 98359,
+   "client": "token",
+   "emails": [
+    "bashley@cityofnsb.com"
+   ],
+   "final": "https://www.cityofnsb.com/1310/Zone-4-Commissioner-Brian-Ashley",
+   "names": [
+    "Brian Ashley"
+   ],
+   "read": "2026-11-29",
+   "sha256": "96626914100d3ff9b79f9d29e6d02cb95e154a3f5243a28f252f7f4329f761f7"
+  },
+  "https://www.cityofnsb.com/1540/Zone-2-Commissioner-Jennifer-Devine": {
+   "bytes": 97007,
+   "client": "token",
+   "emails": [
+    "jdevine@cityofnsb.com"
+   ],
+   "final": "https://www.cityofnsb.com/1540/Zone-2-Commissioner-Jennifer-Devine",
+   "names": [
+    "Jennifer Devine"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b8b517e45b394a77b6acd44613614e4354cf43f9123d7d87de08a3cd1e6d5386"
+  },
+  "https://www.cityofnsb.com/1541/Zone-1-Commissioner-Curtis-Hodges": {
+   "bytes": 96237,
+   "client": "token",
+   "emails": [
+    "chodges@cityofnsb.com"
+   ],
+   "final": "https://www.cityofnsb.com/1541/Zone-1-Commissioner-Curtis-Hodges",
+   "names": [
+    "Curtis Hodges"
+   ],
+   "read": "2026-11-29",
+   "sha256": "579c6c3e1037af6f03c554e362948bceae121320bfcde9b2df42e1b55d9b5702"
+  },
+  "https://www.cityofoviedo.net/340/Mayor-Council": {
+   "bytes": 115923,
+   "client": "token",
+   "final": "https://www.cityofoviedo.net/340/Mayor-Council",
+   "names": [
+    "Alan Ott",
+    "Deputy Mayor",
+    "Jeff Boddiford",
+    "Keith Britton",
+    "Megan Sladek"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2397f79cf9913995ec2eb7febaca930c5b73357acaa659d85aa7bd415dc81f5e"
+  },
+  "https://www.cityofparkland.org/127/City-Commission": {
+   "bytes": 77073,
+   "client": "token",
+   "final": "https://www.cityofparkland.org/127/City-Commission",
+   "names": [
+    "Cindy Murphy-Salomone",
+    "Jordan Isrow",
+    "Rich Walker",
+    "Simeon Brier",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e546bb71b0ddb4f96e2a6e979ac3e513a19a72b620fafd4467835aea86bd32eb"
+  },
+  "https://www.cityofpensacola.com/134/Office-of-the-Mayor": {
+   "bytes": 141199,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/134/Office-of-the-Mayor",
+   "names": [
+    "D.C. Reeves"
+   ],
+   "phones": [
+    "8504351625"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bb23a8903cc1baa997717d35257a7ca89d7ecfc5e66e114842edc6ae83999c0b"
+  },
+  "https://www.cityofpensacola.com/3206/Casey-Jones": {
+   "bytes": 129785,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/3206/Casey-Jones",
+   "names": [
+    "Casey Jones"
+   ],
+   "read": "2026-11-29",
+   "sha256": "20e2918e5bce889d29bfea3ab0b077f7274de3b885da23b8cd7ae72fd2622d7d"
+  },
+  "https://www.cityofpensacola.com/3209/Jennifer-Brahier": {
+   "bytes": 131567,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/3209/Jennifer-Brahier",
+   "names": [
+    "Council Vice President"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4ce7985872b86bda89bafdda1e23e596021a154a3de1537e0e9b5e8d7253288e"
+  },
+  "https://www.cityofpensacola.com/3211/Teniad-Broughton": {
+   "bytes": 128845,
+   "client": "token",
+   "emails": [
+    "tbroughton@cityofpensacola.com"
+   ],
+   "final": "https://www.cityofpensacola.com/3211/Teniad-Broughton",
+   "names": [
+    "Teniadé Broughton"
+   ],
+   "phones": [
+    "8509032051"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3270e02059a48232732a2cf8f7932d33489f34f8487eadf68d806bea0ff87134"
+  },
+  "https://www.cityofpensacola.com/3212/Delarian-Wiggins": {
+   "bytes": 130141,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/3212/Delarian-Wiggins",
+   "names": [
+    "Delarian Wiggins"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3d472b057f03a1b9a4c1f7758fb5204be8537a71d321f40b198aef9faae39f32"
+  },
+  "https://www.cityofpensacola.com/3407/Charles-Bare": {
+   "bytes": 133362,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/3407/Charles-Bare",
+   "names": [
+    "Charles Bare"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a14809b4650b076724f6724c3f18bd4b46c329eb6026db7f272c44a8454c6804"
+  },
+  "https://www.cityofpensacola.com/3408/Allison-Patton": {
+   "bytes": 132131,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/3408/Allison-Patton",
+   "names": [
+    "Council President"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2a62590430dcddabdc745e4a4549e14c35b459e934d06e4168c34ce41e4d658d"
+  },
+  "https://www.cityofpensacola.com/512/Jared-Moore": {
+   "bytes": 130463,
+   "client": "token",
+   "final": "https://www.cityofpensacola.com/512/Jared-Moore",
+   "names": [
+    "Jared Moore"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f3a831d5c85fdb06d1d2f442cae854f5b8443c0cd27a7926745b782e324ebdfd"
+  },
+  "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council": {
+   "bytes": 125943,
+   "client": "token",
+   "final": "https://www.cityofpsl.com/Government/Your-City-Government/Mayor-City-Council",
+   "names": [
+    "David Pickett",
+    "Jim Norton",
+    "Jolien Caraballo",
+    "Rick Meltzer",
+    "Steven Giordano"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d638abbc208bd2502b92e5f08c60819834f58b253cbaa55dd3c733c5ddc1ea7c"
+  },
+  "https://www.cityofrockledge.org/129/City-Council": {
+   "bytes": 121568,
+   "client": "token",
+   "emails": [
+    "ddaski@cityofrockledge.org",
+    "jdiaz@cityofrockledge.org",
+    "mcadore@cityofrockledge.org",
+    "rjolley@cityofrockledge.org",
+    "sferguson@cityofrockledge.org",
+    "tconnor@cityofrockledge.org"
+   ],
+   "final": "https://www.cityofrockledge.org/129/City-Council",
+   "names": [
+    "Council Seat 2, Vacant",
+    "Duane A. Daski",
+    "Judy Diaz",
+    "Michael A. Cadore Sr.",
+    "R. Shaun Ferguson",
+    "Rachele Jolley",
+    "Tara L. Connor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e3f7318c4c5189823ca6f0ea59ed12589118f9aacf58ff2b102f639356526be9"
+  },
+  "https://www.cityofsebastian.org/266/City-Council": {
+   "bytes": 115977,
+   "client": "token",
+   "final": "https://www.cityofsebastian.org/266/City-Council",
+   "names": [
+    "Christopher Nunn",
+    "Ed Dodd",
+    "Mayor",
+    "Sherrie Matthews",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8e347b78d97f9f116b0f02c1a29c39312cd3b48eaf7ee3e35efa2b1fae46fd4e"
+  },
+  "https://www.clermontfl.gov/160/City-Council": {
+   "bytes": 79273,
+   "client": "token",
+   "emails": [
+    "astrange@clermontfl.org",
+    "bbain@clermontfl.org",
+    "cmyers@clermontfl.org",
+    "tmurry@clermontfl.org",
+    "wpetersen@clermontfl.org"
+   ],
+   "final": "https://www.clermontfl.gov/160/City-Council",
+   "names": [
+    "Alison Strange",
+    "Bryan Bain",
+    "Mayor",
+    "Mayor Pro Tem",
+    "William Petersen"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5ef228dac265aa1dfbcad5201c527d4e33b4cc46140ff11d41279ff714ced56b"
+  },
+  "https://www.coconutcreek.gov/government/city-commission/city-commission": {
+   "bytes": 230650,
+   "client": "token",
+   "emails": [
+    "jbrodie@coconutcreek.gov",
+    "jrailey@coconutcreek.gov",
+    "jrydell@coconutcreek.gov",
+    "jwasserman@coconutcreek.gov",
+    "swelch@coconutcreek.gov"
+   ],
+   "final": "https://www.coconutcreek.gov/government/city-commission/city-commission",
+   "names": [
+    "Jacqueline M. Railey",
+    "Joshua Rydell",
+    "Mayor",
+    "Sandra L. Welch",
+    "Vice Mayor"
+   ],
+   "phones": [
+    "9549561401",
+    "9549561402",
+    "9549561403",
+    "9549561404",
+    "9549561405"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3ceebd15945dc646469d4f88acdc0a782b4a0d4e7c150ac8c4398d1afb59c771"
+  },
+  "https://www.coopercity.gov/page/city-commission-contact-us/": {
+   "bytes": 1554566,
+   "client": "token",
+   "final": "https://www.coopercity.gov/page/city-commission-contact-us/",
+   "names": [
+    "James Curran",
+    "Jason Smith",
+    "Jeremy Katzman",
+    "Lisa Mallozzi",
+    "Ryan C. Shrouder"
+   ],
+   "read": "2026-11-29",
+   "sha256": "e25d4226d3376e84e5e4159a86b9eaeb5deabf40bac76283d0f135d14d3052e4"
+  },
+  "https://www.coralgables.com/department/city-commission": {
+   "bytes": 40671,
+   "client": "token",
+   "emails": [
+    "ariel@coralgables.com",
+    "mcastro@coralgables.com",
+    "randerson@coralgables.com",
+    "rlara@coralgables.com",
+    "vlago@coralgables.com"
+   ],
+   "final": "https://www.coralgables.com/department/city-commission",
+   "names": [
+    "Ariel Fernandez",
+    "Melissa Castro",
+    "Rhonda Anderson",
+    "Richard D. Lara",
+    "Vince C. Lago"
+   ],
+   "read": "2026-11-29",
+   "sha256": "dffacf30f59debb2d807c110477b848842578d84b4884420c0d0168691a0b123"
+  },
+  "https://www.coralsprings.gov/Government/City-Commission": {
+   "bytes": 85816,
+   "client": "token",
+   "final": "https://www.coralsprings.gov/Government/City-Commission",
+   "names": [
+    "Jennifer Levi",
+    "Joseph McHugh",
+    "Scott J. Brook",
+    "Shawn Cerra",
+    "William \"Bill\" Capplis"
+   ],
+   "read": "2026-11-29",
+   "sha256": "259a9c4832c562fb149adc0f4d7016d8d359bb94507745893371067ba7737f57"
+  },
+  "https://www.ctsfl.us/272/Board-of-Commissioners": {
+   "bytes": 144730,
+   "client": "token",
+   "emails": [
+    "dbanther@ctsfl.us",
+    "jkoulianos@ctsfl.us",
+    "lweaver@ctsfl.us",
+    "meisner@ctsfl.us"
+   ],
+   "final": "https://www.ctsfl.us/272/Board-of-Commissioners",
+   "names": [
+    "David Banther",
+    "John Koulianos",
+    "Lori Weaver",
+    "Michael Eisner",
+    "Panagiotis (Peter) Koulias"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7ffa86810f195aaec2a7d55d179074c8a8c49a2daf45f6c53c5bf4c7a26b0b5e"
+  },
+  "https://www.cutlerbay-fl.gov/town-council": {
+   "bytes": 50403,
+   "client": "token",
+   "emails": [
+    "bjduncan@cutlerbay-fl.gov",
+    "mcallahan@cutlerbay-fl.gov",
+    "rgomez@cutlerbay-fl.gov",
+    "tmeerbott@cutlerbay-fl.gov"
+   ],
+   "final": "https://www.cutlerbay-fl.gov/town-council",
+   "names": [
+    "Michael P. Callahan",
+    "Rene Gomez",
+    "Robert \"B.J.\" Duncan",
+    "Tim Meerbott"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d37e318e9d7ba17e9554ac72f22365e9be5a393d9112db7e7a2adf0ff312d2c9"
+  },
+  "https://www.cwgdn.com/329/City-Commission": {
+   "bytes": 109250,
+   "client": "token",
+   "final": "https://www.cwgdn.com/329/City-Commission",
+   "names": [
+    "Chloe Johnson-Brunson",
+    "Colin Sharman",
+    "Iliana R. Jones",
+    "John Rees",
+    "Mayor Pro-Tem"
+   ],
+   "read": "2026-11-29",
+   "sha256": "17fbfe24a78bc3940ffdb1cb10b80260ccdf58d74d9ede4740a79dcc3120a4b1"
+  },
+  "https://www.daniabeachfl.gov/city-commission": {
+   "bytes": 528538,
+   "client": "token",
+   "final": "https://www.daniabeachfl.gov/city-commission",
+   "names": [
+    "Colman Ryan",
+    "Diana Fahmie",
+    "Joyce L. Davis",
+    "Luis Rimoli",
+    "Marco A. Salvino, Sr."
+   ],
+   "phones": [
+    "2196701066",
+    "9546583955",
+    "9546867340",
+    "9548158213",
+    "9549145416"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a37794bf8089077748bb6f5402a8148bb6067c5a9558731f5a9d8efc47d9510a"
+  },
+  "https://www.davie-fl.gov/151/Mayor-Town-Council": {
+   "bytes": 659,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/davie-council-2026-11-29.txt",
+   "final": "https://www.davie-fl.gov/151/Mayor-Town-Council",
+   "names": [
+    "Daniel Alfonso",
+    "Judy Paul",
+    "Marlon Luis",
+    "Michelle Whitman",
+    "Susan Starkey"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3c92857862c28bd6d51355051292aa94d1ebe0924a4b15be016489ea42e3405f"
+  },
+  "https://www.daytonabeach.gov/384/City-Commission": {
+   "bytes": 103537,
+   "client": "token",
+   "final": "https://www.daytonabeach.gov/384/City-Commission",
+   "names": [
+    "Derrick L. Henry",
+    "Ken Strickland",
+    "Monica Paris",
+    "Paula R. Reed",
+    "Stacy Cantu",
+    "Steve Miller",
+    "Willie Williams"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3c26e07f0ce706f4ccd32d4b467ca3a4c8c5d9f719010656d2ed199fa2389e15"
+  },
+  "https://www.deerfield-beach.com/331/District-1-Commissioner": {
+   "bytes": 90025,
+   "client": "token",
+   "emails": [
+    "mhudak@deerfieldbeachfl.gov"
+   ],
+   "final": "https://www.deerfield-beach.com/331/District-1-Commissioner",
+   "names": [
+    "Michael Hudak"
+   ],
+   "read": "2026-11-29",
+   "sha256": "cd5b094b85db70c9cbec836e11954edb67d2702fb1a8609f9e000daa44e96a50"
+  },
+  "https://www.deerfield-beach.com/332/District-3-Commissioner": {
+   "bytes": 83270,
+   "client": "token",
+   "emails": [
+    "dshanetzky@deerfieldbeachfl.gov"
+   ],
+   "final": "https://www.deerfield-beach.com/332/District-3-Commissioner",
+   "names": [
+    "Daniel Shanetzky"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d479b0e0a6cb0c707b1c9058ca67f62d1f93272d34b4650b0ae4e5f7f2b5e9b2"
+  },
+  "https://www.deerfield-beach.com/333/District-2-Commissioner": {
+   "bytes": 87813,
+   "client": "token",
+   "emails": [
+    "bpreston@deerfieldbeachfl.gov"
+   ],
+   "final": "https://www.deerfield-beach.com/333/District-2-Commissioner",
+   "names": [
+    "Ben Preston"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b2135e05fb77357d2ad8f220af083e8e782ac99747d6adab229e02453fbca65c"
+  },
+  "https://www.deerfield-beach.com/92/Mayor": {
+   "bytes": 85318,
+   "client": "token",
+   "emails": [
+    "tdrosky@deerfieldbeachfl.gov"
+   ],
+   "final": "https://www.deerfield-beach.com/92/Mayor",
+   "names": [
+    "Todd Drosky"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b47f5939e9e389ba974a74f5378a1afc60d5a4e5c68eac98f5726bfc3c5922e3"
+  },
+  "https://www.deerfield-beach.com/96/District-4-Commissioner": {
+   "bytes": 83994,
+   "client": "token",
+   "emails": [
+    "tplaut@deerfieldbeachfl.gov"
+   ],
+   "final": "https://www.deerfield-beach.com/96/District-4-Commissioner",
+   "names": [
+    "Tom Plaut"
+   ],
+   "read": "2026-11-29",
+   "sha256": "af95275f7dfd6ad56c31951a237e189ad74c82e407a58a0f170a75ec795cefc8"
+  },
+  "https://www.deland.org/333/City-Commission": {
+   "bytes": 154417,
+   "client": "token",
+   "final": "https://www.deland.org/333/City-Commission",
+   "names": [
+    "Chris Cloudman",
+    "Daniel Reed",
+    "Jessica Davis",
+    "Kevin Reid",
+    "Richard Paiva"
+   ],
+   "phones": [
+    "3866267105",
+    "3866267120",
+    "3866267121",
+    "3866267122",
+    "3866267123"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1cb23aba382ab2f58711a2ea0d6c40e3521470baa5ab979139b14ba63cd3ea8d"
+  },
+  "https://www.delraybeachfl.gov/government/city-commission": {
+   "bytes": 501,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/delray-beach-council-2026-11-29.txt",
+   "final": "https://www.delraybeachfl.gov/government/city-commission",
+   "names": [
+    "Angela Burns",
+    "Judy Mollica",
+    "Juli Casale",
+    "Tom Carney",
+    "Tom Markert"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7e78253479242d9cbf6eb10fb5baea510b5ff96973385956e5e1645767fafd88"
+  },
+  "https://www.deltonafl.gov/408/Mayor-City-Commission": {
+   "bytes": 110345,
+   "client": "token",
+   "final": "https://www.deltonafl.gov/408/Mayor-City-Commission",
+   "names": [
+    "Brandy White",
+    "Christian O'Brien",
+    "Christopher Bellingham",
+    "Dori Howington",
+    "Emma Santiago",
+    "Maritza Avila-Vazquez",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c57b24d618ee8bbf202a12ebae66c60fa090abc994dd386791c3edac56f70d65"
+  },
+  "https://www.dunedin.gov/Your-Government/Mayor-and-Commission": {
+   "bytes": 120556,
+   "client": "token",
+   "final": "https://www.dunedin.gov/Your-Government/Mayor-and-Commission",
+   "names": [
+    "Maureen \"Moe\" Freaney",
+    "Nan Bennett",
+    "Robert Walker",
+    "Steven Sandbergen",
+    "Tom Dugard"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5873a64f0f25c750d71bf26fbb32ea2c84fbdc906813ce8fff7953125526ae1a"
+  },
+  "https://www.fortlauderdale.gov/Government/City-Commission": {
+   "bytes": 110388,
+   "client": "token",
+   "emails": [
+    "bsorensen@fortlauderdale.gov",
+    "dtrantalis@fortlauderdale.gov",
+    "pbeasleypittman@fortlauderdale.gov",
+    "sglassman@fortlauderdale.gov"
+   ],
+   "final": "https://www.fortlauderdale.gov/Government/City-Commission",
+   "names": [
+    "Ben Sorensen",
+    "Dean J. Trantalis",
+    "Heather Moraitis",
+    "Pamela Beasley-Pittman",
+    "Steven Glassman"
+   ],
+   "phones": [
+    "9542702302",
+    "9548285028",
+    "9548285314"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1beef081040cc0f55d447871cee849f0d96159358f01494198161e31c5754074"
+  },
+  "https://www.gainesvillefl.gov/City-Commission": {
+   "bytes": 100991,
+   "client": "token",
+   "emails": [
+    "bookea@gainesvillefl.gov",
+    "chestnutcm@gainesvillefl.gov",
+    "eastmanbm@gainesvillefl.gov",
+    "inglejw@gainesvillefl.gov",
+    "walkerdn@gainesvillefl.gov",
+    "wardhl@gainesvillefl.gov",
+    "willitscw@gainesvillefl.gov"
+   ],
+   "final": "https://www.gainesvillefl.gov/City-Commission",
+   "names": [
+    "Bryan Eastman",
+    "Casey Willits",
+    "Cynthia Chestnut",
+    "Desmon Duncan-Walker",
+    "Ed Book",
+    "Harvey Ward",
+    "James Ingle"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1f078b7583f1ace2000dea4c6a17d184c31d04d390d28f551e22dcad6e97354a"
+  },
+  "https://www.greenacresfl.gov/229/Susy-Daz-Councilmember": {
+   "bytes": 142258,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/229/Susy-Daz-Councilmember",
+   "names": [
+    "Susy Díaz"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b72fc81d53aed4e7bcf78f08f5eb30742f5c45b36d27dd26abf37f31d03d4389"
+  },
+  "https://www.greenacresfl.gov/230/Peter-A-Noble-Councilmember": {
+   "bytes": 140092,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/230/Peter-A-Noble-Councilmember",
+   "names": [
+    "Peter A. Noble"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6038531674a05f6b6667534d0453c16b21b3623f5ae67324c6f87648857e37f8"
+  },
+  "https://www.greenacresfl.gov/231/Judith-Dugo-Councilmember": {
+   "bytes": 140514,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/231/Judith-Dugo-Councilmember",
+   "names": [
+    "Judith Dugo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c5f16c65c26dd149a1a89e14176511ca481cb7ad83d03af7a173e72fa14d8c45"
+  },
+  "https://www.greenacresfl.gov/232/John-Tharp-Deputy-Mayor": {
+   "bytes": 140261,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/232/John-Tharp-Deputy-Mayor",
+   "names": [
+    "Deputy Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fc5e7808404f68f82e1f7c61630c016fcde3d4dd5e3dc61ca06c4fcf1bfaca03"
+  },
+  "https://www.greenacresfl.gov/233/Elisa-Leheny-Councilmember": {
+   "bytes": 139309,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/233/Elisa-Leheny-Councilmember",
+   "names": [
+    "Elisa Leheny"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d45363b9161b29c52de6336048be591917feb8c50da63cafde2ad54bd118564b"
+  },
+  "https://www.greenacresfl.gov/235/Chuck-Shaw-Mayor": {
+   "bytes": 140246,
+   "client": "token",
+   "final": "https://www.greenacresfl.gov/235/Chuck-Shaw-Mayor",
+   "names": [
+    "Chuck Shaw"
+   ],
+   "read": "2026-11-29",
+   "sha256": "24f1cb4171770579e2c01a58aa101db78e9fe4da698b43461dc1d1b66951bc1a"
+  },
+  "https://www.hialeahfl.gov/1133/Melinda-De-La-Vega": {
+   "bytes": 94573,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/1133/Melinda-De-La-Vega",
+   "names": [
+    "Melinda de la Vega"
+   ],
+   "read": "2026-11-29",
+   "sha256": "cc8528764fe3438ba614992be4ec7591cd745b9ee66523541ae20cdad45293e3"
+  },
+  "https://www.hialeahfl.gov/1183/Gelien-Perez": {
+   "bytes": 98621,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/1183/Gelien-Perez",
+   "names": [
+    "Gelien Perez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d1b74ea33df8099357088c0a405f58c58ac532badcad0dfce9def42da832e0f8"
+  },
+  "https://www.hialeahfl.gov/1184/William-Marrero": {
+   "bytes": 96771,
+   "client": "token",
+   "emails": [
+    "wfmarrero@hialeahfl.gov"
+   ],
+   "final": "https://www.hialeahfl.gov/1184/William-Marrero",
+   "names": [
+    "William Marrero"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f503d22b69146a24c7a3c33bd3d2f67a1c6328f576d377809e5faec56e8b571b"
+  },
+  "https://www.hialeahfl.gov/1190/Luis-Gonzalez": {
+   "bytes": 95187,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/1190/Luis-Gonzalez",
+   "names": [
+    "Luis Gonzalez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "216cd2a4edaacc8ca30a83a60b0971c3b3d274988107024d2479fae832420fcd"
+  },
+  "https://www.hialeahfl.gov/195/City-Mayor": {
+   "bytes": 95622,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/195/City-Mayor",
+   "names": [
+    "Bryan Calvo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a4d031959cedf7e6b1ebe31b0b7287ea211ec4d3df32382eaf49ed9062c4cb78"
+  },
+  "https://www.hialeahfl.gov/443/Carl-Zogby": {
+   "bytes": 95839,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/443/Carl-Zogby",
+   "names": [
+    "Carl Zogby"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5e1a19f581b7cf2cc3c1fd9f1fe23a46100379dd8d5db4e54d8dc61f4bf8be7f"
+  },
+  "https://www.hialeahfl.gov/804/Monica-Perez": {
+   "bytes": 97251,
+   "client": "token",
+   "final": "https://www.hialeahfl.gov/804/Monica-Perez",
+   "names": [
+    "Monica Perez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a3d443bb9d1f721563acb96aab917e2219e0016ed9c8519ec17ecd74f496efc5"
+  },
+  "https://www.hialeahfl.gov/964/Luis-Rodriguez": {
+   "bytes": 92666,
+   "client": "token",
+   "emails": [
+    "lmrodriguez@hialeahfl.gov"
+   ],
+   "final": "https://www.hialeahfl.gov/964/Luis-Rodriguez",
+   "names": [
+    "Luis Rodriguez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ce2d5ad5dd2ea751c0ec5c6375e85cb11e24f5aa3370a969f0cfbac1cddd2027"
+  },
+  "https://www.hollywoodfl.org/89/City-Commission": {
+   "bytes": 138285,
+   "client": "token",
+   "emails": [
+    "agruber@hollywoodfl.org",
+    "cshuham@hollywoodfl.org",
+    "iquintana@hollywoodfl.org",
+    "jlevy@hollywoodfl.org",
+    "kbiederman@hollywoodfl.org",
+    "phernandez@hollywoodfl.org",
+    "tcallari@hollywoodfl.org"
+   ],
+   "final": "https://www.hollywoodfl.org/89/City-Commission",
+   "names": [
+    "Adam Gruber",
+    "Caryl S. Shuham",
+    "Idelma Quintana",
+    "Josh Levy",
+    "Kevin D. Biederman",
+    "Peter D. Hernandez",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ac7f9da9f5a45d1a917109f67856526e6e8b4493fcb1de225fa86ff3f1048350"
+  },
+  "https://www.homesteadfl.gov/89/Elected-Officials": {
+   "bytes": 103251,
+   "client": "token",
+   "final": "https://www.homesteadfl.gov/89/Elected-Officials",
+   "names": [
+    "Clemente Canabal",
+    "Erica G. Ávila",
+    "Jenifer N. Bailey",
+    "Kimberly Konsky",
+    "Larry Roth",
+    "Sean L. Fletcher",
+    "Steven D. Losner"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a36fa940e720306b654b68944a2dd48c4d669798adba8bb2b7490c2097b5d4ab"
+  },
+  "https://www.jacksonville.gov/city-council": {
+   "bytes": 183999,
+   "client": "token",
+   "emails": [
+    "ariasr@coj.net",
+    "chrismiller@coj.net",
+    "joecarlucci@coj.net",
+    "jpeluso@coj.net",
+    "jpittman@coj.net",
+    "kamaro@coj.net",
+    "kcarrico@coj.net",
+    "mboylan@coj.net",
+    "mcarlucci@coj.net",
+    "mgay@coj.net",
+    "mholder@coj.net",
+    "nhowland@coj.net",
+    "rahman@coj.net",
+    "randywhite@coj.net",
+    "rdiamond@coj.net",
+    "rgaffneyjr@coj.net",
+    "rsalem@coj.net",
+    "tclarkmurray@coj.net",
+    "wlahnen@coj.net"
+   ],
+   "final": "https://www.jacksonville.gov/city-council",
+   "names": [
+    "Chris Miller",
+    "Jimmy Peluso",
+    "Joe Carlucci",
+    "Ju'Coby Pittman",
+    "Ken Amaro",
+    "Kevin Carrico",
+    "Matt Carlucci",
+    "Michael Boylan",
+    "Mike Gay",
+    "Moné Holder",
+    "Nick Howland",
+    "Rahman Johnson",
+    "Randy White",
+    "Raul Arias",
+    "Reggie Gaffney, Jr.",
+    "Ronald B. Salem",
+    "Rory Diamond",
+    "Tyrona Clark-Murray",
+    "Will Lahnen"
+   ],
+   "phones": [
+    "9042555201",
+    "9042555202",
+    "9042555203",
+    "9042555204",
+    "9042555205",
+    "9042555206",
+    "9042555207",
+    "9042555208",
+    "9042555209",
+    "9042555210",
+    "9042555211",
+    "9042555212",
+    "9042555213",
+    "9042555214",
+    "9042555215",
+    "9042555216",
+    "9042555217",
+    "9042555218",
+    "9042555219"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4b1e998a494dd775944d292e8c463b618a7834fea79a12c6a12762427b39383e"
+  },
+  "https://www.jacksonville.gov/mayor": {
+   "bytes": 108261,
+   "client": "token",
+   "final": "https://www.jacksonville.gov/mayor",
+   "names": [
+    "Donna Deegan"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b337b333ccf1f35a12c75f871adf73ccb4f2e0eb7522484082ca5eb275bea6b7"
+  },
+  "https://www.jupiter.fl.us/243/Town-Council": {
+   "bytes": 107208,
+   "client": "token",
+   "final": "https://www.jupiter.fl.us/243/Town-Council",
+   "names": [
+    "Dan Guisinger",
+    "Jim Kuretski",
+    "Malise Sundstrom",
+    "Phyllis Choy",
+    "Ron Delaney"
+   ],
+   "read": "2026-11-29",
+   "sha256": "378b55a9a717d9b3a02c69d0911990f09a9c666a1d2006491efffcf02ded76c8"
+  },
+  "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners": {
+   "bytes": 100879,
+   "client": "token",
+   "emails": [
+    "angela.eady@kissimmee.gov",
+    "carlos.alvarez@kissimmee.gov",
+    "janette.martinez@kissimmee.gov",
+    "noel.ortiz@kissimmee.gov"
+   ],
+   "final": "https://www.kissimmee.gov/My-Government/City-Commission/Current-City-Commissioners",
+   "names": [
+    "Angela Eady",
+    "Carlos Alvarez III",
+    "Janette Martinez",
+    "Noel Ortiz"
+   ],
+   "phones": [
+    "4075182318",
+    "4075182325",
+    "4075182326",
+    "4075182327"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b07771605290f52647bc4352ba0ea45ad32d206316dce9cb0aa1efb9329a5a30"
+  },
+  "https://www.lakelandgov.net/government/mayor-city-commission/": {
+   "bytes": 54974,
+   "client": "token",
+   "emails": [
+    "ashley.troutman@lakelandgov.net",
+    "chad.mcleod@lakelandgov.net",
+    "guy.lalondejr@lakelandgov.net",
+    "michael.musick@lakelandgov.net",
+    "sara.mccarley@lakelandgov.net",
+    "stephanie.madden@lakelandgov.net",
+    "terry.coney@lakelandgov.net"
+   ],
+   "final": "https://www.lakelandgov.net/government/mayor-city-commission/",
+   "names": [
+    "Ashley C. Troutman",
+    "Chad McLeod",
+    "Guy LaLonde Jr.",
+    "Mike Musick",
+    "Sara Roberts McCarley",
+    "Stephanie Madden",
+    "Terry G. Coney"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d4907c09d5bb6f91215b7f5efd7b6155671d5465790b98c9f45804e148f25edc"
+  },
+  "https://www.largo.com/connect/mayor_and_commission/index.php": {
+   "bytes": 123742,
+   "client": "token",
+   "final": "https://www.largo.com/connect/mayor_and_commission/index.php",
+   "names": [
+    "Chris Johnson",
+    "Curtis Holmes",
+    "Donna Holck",
+    "John Lauser",
+    "Michael Smith",
+    "Mike DiBrizzi",
+    "Woody Brown"
+   ],
+   "read": "2026-11-29",
+   "sha256": "86aff628f90d10ab1439e913e625155007f6055e4a88cae8878b725f976f5021"
+  },
+  "https://www.lauderdalelakes.org/123/City-Commission": {
+   "bytes": 107536,
+   "client": "token",
+   "final": "https://www.lauderdalelakes.org/123/City-Commission",
+   "names": [
+    "Easton K. Harrison",
+    "Karlene Maxwell-Williams",
+    "Sharon Thomas",
+    "Tycie Causwell",
+    "Veronica Edwards Phillips"
+   ],
+   "read": "2026-11-29",
+   "sha256": "01299a0d0b2d63a24fb5be133564d2ce0fcdf65313bfe72d46355e1feca7f257"
+  },
+  "https://www.lauderhill-fl.gov/commission": {
+   "bytes": 456,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/lauderhill-council-2026-11-29.txt",
+   "final": "https://www.lauderhill-fl.gov/commission",
+   "names": [
+    "Denise D. Grant",
+    "John T. Hodgson",
+    "Melissa P. Dunn",
+    "Richard Campbell",
+    "Sarai \"Ray\" Martin"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1f7a8a60ca67786dacef549c64fce07ff58518e89d67cc5c264ee5947038acc8"
+  },
+  "https://www.leesburgflorida.gov/my_city/city_commission.php": {
+   "bytes": 106269,
+   "client": "token",
+   "final": "https://www.leesburgflorida.gov/my_city/city_commission.php",
+   "names": [
+    "Alan Reisman",
+    "Jay Connell",
+    "Jimmy Burry",
+    "Mayor",
+    "Mayor Pro-Tem"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a8ded59747e155b8ba7b471ca5c007c7a03eb112cd8855e83f4b6ff948db59e6"
+  },
+  "https://www.margatefl.com/287/City-Commission": {
+   "bytes": 101403,
+   "client": "token",
+   "final": "https://www.margatefl.com/287/City-Commission",
+   "names": [
+    "Antonio V. Arserio",
+    "Arlene R. Schwartz",
+    "Mayor",
+    "Nina Culver",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "64baf6e1328834d1a1f5466ed644e95652178c9eed23d09bea8ee3b5b83fa9df"
+  },
+  "https://www.melbourneflorida.org/Government/City-Council": {
+   "bytes": 90464,
+   "client": "token",
+   "emails": [
+    "david.neuman@mlbfl.org",
+    "hunter.benninger@mlbfl.org",
+    "leigh.hinton@mlbfl.org",
+    "marcus.smith@mlbfl.org",
+    "mimi.hanley@mlbfl.org",
+    "paul.alfrey@mlbfl.org",
+    "rachael.bassett@mlbfl.org"
+   ],
+   "final": "https://www.melbourneflorida.org/Government/City-Council",
+   "names": [
+    "David Neuman",
+    "Hunter Benninger",
+    "Leigh Hinton",
+    "Marcus Smith",
+    "Mimi Hanley",
+    "Paul Alfrey",
+    "Rachael Bassett"
+   ],
+   "phones": [
+    "3212902712",
+    "3214511450",
+    "3214682076",
+    "3214688399",
+    "3215084339"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ca58955fdaa12e2554bf19bfbb2a6803e7290b611d7840a8edf713404bd1da5f"
+  },
+  "https://www.miami.gov/My-Government/City-Officials": {
+   "bytes": 348469,
+   "client": "token",
+   "final": "https://www.miami.gov/My-Government/City-Officials",
+   "names": [
+    "Christine King",
+    "Damian Pardo",
+    "Eileen Higgins",
+    "Miguel Angel Gabela",
+    "Ralph \"Rafael\" Rosado",
+    "Rolando Escalona"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9c338885773afec7a7f3e640bc2b510cd130afa58c5e5764a8d5b7e268ba135d"
+  },
+  "https://www.miamibeachfl.gov/city-hall/elected-officials/": {
+   "bytes": 1197097,
+   "client": "token",
+   "final": "https://www.miamibeachfl.gov/city-hall/elected-officials/",
+   "names": [
+    "Alex J. Fernandez",
+    "David Suarez",
+    "Joseph Magazine",
+    "Laura Dominguez",
+    "Monica Matteo-Salinas",
+    "Steven Meiner",
+    "Tanya K. Bhatt"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4352ee61d7f98fd4391303df87b1241d16548654c6198523d49c366f72fc218f"
+  },
+  "https://www.miamigardens-fl.gov/270/Rodney-Harris": {
+   "bytes": 85775,
+   "client": "token",
+   "emails": [
+    "rharris@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/270/Rodney-Harris",
+   "names": [
+    "Rodney Harris"
+   ],
+   "read": "2026-11-29",
+   "sha256": "84ac91ebae33990a856804e7a01da4fd857e2b4dfbbcecd560bca0b78317fd3c"
+  },
+  "https://www.miamigardens-fl.gov/274/Michelle-C-Powell": {
+   "bytes": 82937,
+   "client": "token",
+   "emails": [
+    "mpowell@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/274/Michelle-C-Powell",
+   "names": [
+    "Michelle C. Powell"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1cf8d48a9825f42119e01ddb51af424768a984b2b2aa9b245bae33065f4c19b4"
+  },
+  "https://www.miamigardens-fl.gov/275/Katrina-L-Baskin": {
+   "bytes": 83492,
+   "client": "token",
+   "emails": [
+    "kbaskin@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/275/Katrina-L-Baskin",
+   "names": [
+    "Katrina L. Baskin"
+   ],
+   "read": "2026-11-29",
+   "sha256": "36efcf2a84d4a5ae961af8ce6e5f0099484138a3c5146a791c8d68193b34473b"
+  },
+  "https://www.miamigardens-fl.gov/277/Linda-Julien": {
+   "bytes": 82377,
+   "client": "token",
+   "emails": [
+    "ljulien@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/277/Linda-Julien",
+   "names": [
+    "Linda Julien"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ef2e0e465d58ea1fddd57d0da89ccb2fd01f33ff9617231361a3cab51c1d3c1c"
+  },
+  "https://www.miamigardens-fl.gov/807/Paul-V-Wilson": {
+   "bytes": 82653,
+   "client": "token",
+   "emails": [
+    "pwilson@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/807/Paul-V-Wilson",
+   "names": [
+    "Paul V. Wilson, Jr."
+   ],
+   "read": "2026-11-29",
+   "sha256": "a4974cb4cd821f3d69d1d88dbfcafe8f27b00cb96a5fce001358c9f81a5c9c58"
+  },
+  "https://www.miamigardens-fl.gov/808/Mykita-Cherry-Prime": {
+   "bytes": 80529,
+   "client": "token",
+   "final": "https://www.miamigardens-fl.gov/808/Mykita-Cherry-Prime",
+   "names": [],
+   "read": "2026-11-29",
+   "sha256": "51a52971b2342aac09d051de88cfd873f488c54998612197c07790e1da0153d2"
+  },
+  "https://www.miamigardens-fl.gov/888/Robert-L-Stephens-III": {
+   "bytes": 85296,
+   "client": "token",
+   "emails": [
+    "rstephens@miamigardens-fl.gov"
+   ],
+   "final": "https://www.miamigardens-fl.gov/888/Robert-L-Stephens-III",
+   "names": [
+    "Robert L. Stephens III"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3d80cc52decbcdd6325298805e7bfb5f3e18b0d86d7e11ff39e17f897f1056e4"
+  },
+  "https://www.miamilakes-fl.gov/departments/mayor-town-council/": {
+   "bytes": 361401,
+   "client": "token",
+   "emails": [
+    "dieguezj@miamilakes-fl.gov"
+   ],
+   "final": "https://www.miamilakes-fl.gov/departments/mayor-town-council/",
+   "names": [
+    "Joshua Dieguez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "feddef82d497bf1b896c3ba958044adccd11750b4ae5dea7fe73817a92cbcf93"
+  },
+  "https://www.miamilakes-fl.gov/departments/town-council/": {
+   "bytes": 259976,
+   "client": "token",
+   "emails": [
+    "fernandezjc@miamilakes-fl.gov",
+    "garciaa@miamilakes-fl.gov",
+    "garciar@miamilakes-fl.gov",
+    "herzbergs@miamilakes-fl.gov",
+    "morerab@miamilakes-fl.gov",
+    "sanchezal@miamilakes-fl.gov"
+   ],
+   "final": "https://www.miamilakes-fl.gov/departments/town-council/",
+   "names": [
+    "Alex Sanchez",
+    "Angelo Cuadra Garcia",
+    "Juan Carlos Fernandez",
+    "Ray Garcia",
+    "Steven Herzberg",
+    "Vice Mayor"
+   ],
+   "phones": [
+    "3054239885",
+    "3054501975",
+    "7868159925"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8aec75d248b0ce9d16e7ad606559688b06219265f4684208f2c08a7e97e8d210"
+  },
+  "https://www.miramarfl.gov/City-Government/Office-of-the-Commission": {
+   "bytes": 134778,
+   "client": "token",
+   "emails": [
+    "acherasard@miramarfl.gov",
+    "cedwards@miramarfl.gov",
+    "mbchambers@miramarfl.gov",
+    "wmessam@miramarfl.gov",
+    "ycolbourne@miramarfl.gov"
+   ],
+   "final": "https://www.miramarfl.gov/City-Government/Office-of-the-Commission",
+   "names": [
+    "Avril Cherasard",
+    "Carson \"Eddy\" Edwards",
+    "Maxwell B. Chambers",
+    "Wayne M. Messam",
+    "Yvette Colbourne"
+   ],
+   "phones": [
+    "9546023131",
+    "9546023151",
+    "9546023154",
+    "9546023830",
+    "9546023889"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f70ad054948823167b976dd3d5c6dab2d12d8faf3ae4f9b3e01ff18c81a41b1e"
+  },
+  "https://www.myboca.us/769/City-Council": {
+   "bytes": 110575,
+   "client": "token",
+   "final": "https://www.myboca.us/769/City-Council",
+   "names": [
+    "Jon Pearlman",
+    "Michelle Grau",
+    "Stacy Sipple"
+   ],
+   "read": "2026-11-29",
+   "sha256": "60018c1f8c9d21f86c6e74b25de81234a2acff4b3e9cc133d748602110d20991"
+  },
+  "https://www.myboca.us/772/Mayor": {
+   "bytes": 122638,
+   "client": "token",
+   "final": "https://www.myboca.us/772/Mayor",
+   "names": [
+    "Andy Thomson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d9715801cf2ef6559f40ecdd0e67930302516e90cdf3a9f562d9eb681b472fa1"
+  },
+  "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council": {
+   "bytes": 166100,
+   "client": "token",
+   "emails": [
+    "bruce.rector@myclearwater.com",
+    "jared.leone@myclearwater.com",
+    "michael.mannino@myclearwater.com",
+    "ryan.cotton@myclearwater.com",
+    "sam.wilson@myclearwater.com"
+   ],
+   "final": "https://www.myclearwater.com/My-Government/0-Mayor-and-City-Council",
+   "names": [
+    "Bruce Rector",
+    "Jared Leone",
+    "Mike Mannino",
+    "Ryan Cotton",
+    "Sam Wilson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ab3f211fa4555ec7c2e5644c34bd77bec9f4af2d7b3327c4d74dcb4c11df807a"
+  },
+  "https://www.mywinterhaven.com/220/City-Commission": {
+   "bytes": 144064,
+   "client": "token",
+   "emails": [
+    "byates@mywinterhaven.com",
+    "cadavis@mywinterhaven.com",
+    "cdollison@mywinterhaven.com",
+    "nbirdsong@mywinterhaven.com",
+    "tmercer@mywinterhaven.com"
+   ],
+   "final": "https://www.mywinterhaven.com/220/City-Commission",
+   "names": [
+    "Chad Davis",
+    "Clifton E. Dollison",
+    "Mayor",
+    "Mayor Pro Tem",
+    "Nathaniel J. Birdsong, Jr."
+   ],
+   "phones": [
+    "8632892944",
+    "8632894036",
+    "8632899813",
+    "8633648998",
+    "8636629131"
+   ],
+   "read": "2026-11-29",
+   "sha256": "984920174a6943cd0e1d8375045424ded9b4e17a814b4877f0a10a2f07cf9022"
+  },
+  "https://www.nlauderdale.org/quick_links/city_commission/index.php": {
+   "bytes": 852,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/north-lauderdale-council-2026-11-29.txt",
+   "final": "https://www.nlauderdale.org/quick_links/city_commission/index.php",
+   "names": [
+    "Darrell (Dee) Lewis- Ricketts",
+    "Luke Lewis",
+    "Mario Bustamante",
+    "Regina Martin",
+    "Samson Borgelin"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6858162eed14dc9e17cb9c32d516c2f7b43a16f27ffb4820669bb2a56fd8edd6"
+  },
+  "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office": {
+   "bytes": 123796,
+   "client": "token",
+   "final": "https://www.northmiamifl.gov/390/Mayor-and-Councils-Office",
+   "names": [
+    "George Morgan",
+    "Kassandra Timothe",
+    "Kevin A. Burns",
+    "Mary Estimé-Irvin",
+    "Pierre Frantz Charles"
+   ],
+   "read": "2026-11-29",
+   "sha256": "c7c29750ee08149b31b4b7689840b7e63cc5c3f726cb88601af05a622d40351a"
+  },
+  "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission": {
+   "bytes": 93567,
+   "client": "token",
+   "final": "https://www.northportfl.gov/City-Government/City-Leadership/City-Commission",
+   "names": [
+    "Barbara Langdon",
+    "David Duval",
+    "Demetrius Petrow",
+    "Elaine Allen-Emrich",
+    "Oleg Lisitsyn"
+   ],
+   "read": "2026-11-29",
+   "sha256": "19eca1e0dc269ab404d7587269c5945509373d06c6c7c1b9de865c85c931e2c2"
+  },
+  "https://www.ocalafl.gov/government/meet-the-city-council": {
+   "bytes": 1344,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/ocala-council-2026-11-29.txt",
+   "final": "https://www.ocalafl.gov/government/meet-the-city-council",
+   "names": [
+    "Barry Mansfield",
+    "Ben Marciano",
+    "Ire Bethea, Sr.",
+    "James Hilty, Sr.",
+    "Jay Musleh",
+    "Kristen Dreyer"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7a05dc1b898ea47cd47312af15e99b62c4eeadbec7e767b59181babc75a9cd2f"
+  },
+  "https://www.ocoee.org/125/City-Commission": {
+   "bytes": 104379,
+   "client": "token",
+   "final": "https://www.ocoee.org/125/City-Commission",
+   "names": [
+    "Commissioner Pro-Tem",
+    "George Oliver III",
+    "Rosemary Wilsen",
+    "Rusty Johnson",
+    "Scott R Kennedy"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a11f7c3be31d78afb0e0bbd0bd83832842893f7fe0fa9863035f71f76c948570"
+  },
+  "https://www.orlando.gov/Our-Government/Mayor-City-Council": {
+   "bytes": 215673,
+   "client": "token",
+   "emails": [
+    "buddy.dyer@orlando.gov",
+    "patty.sheehan@orlando.gov"
+   ],
+   "final": "https://www.orlando.gov/Our-Government/Mayor-City-Council",
+   "names": [
+    "Bakari F. Burns",
+    "Buddy Dyer",
+    "Patty Sheehan",
+    "Roger Chapin",
+    "Shan Rose",
+    "Tom Keen",
+    "Tony Ortiz"
+   ],
+   "phones": [
+    "4072462001",
+    "4072462002",
+    "4072462003",
+    "4072462004",
+    "4072462005",
+    "4072462006"
+   ],
+   "read": "2026-11-29",
+   "sha256": "b20f9cb766daa375fe9b411e103f3d1f8273a1bb198f9feb8b040c49f5b5340f"
+  },
+  "https://www.ormondbeach.org/116/City-Commission": {
+   "bytes": 110817,
+   "client": "token",
+   "emails": [
+    "amber.bobak@ormondbeach.org",
+    "jennifer.bright@ormondbeach.org",
+    "kristin.deaton@ormondbeach.org",
+    "lori.tolland@ormondbeach.org",
+    "melissa.devriese@ormondbeach.org"
+   ],
+   "final": "https://www.ormondbeach.org/116/City-Commission",
+   "names": [
+    "Amber Bobak",
+    "Deputy Mayor",
+    "Jennifer Bright",
+    "Lori Tolland",
+    "Melissa DeVriese"
+   ],
+   "phones": [
+    "3863927469",
+    "3863927743",
+    "3863928959",
+    "3863929186",
+    "3863929812"
+   ],
+   "read": "2026-11-29",
+   "sha256": "dee7822f21a4c8d0550bd187130e7ec0fcc9a13a6ef0ae9ef6ea87967c642464"
+  },
+  "https://www.palmbayfl.gov/government/mayor-city-council": {
+   "bytes": 1188,
+   "client": "hand",
+   "emails": [
+    "mayorrobmedina@palmbayfl.gov",
+    "seat4@palmbayfl.gov"
+   ],
+   "excerpt": "fl/data/source/councils/palm-bay-council-2026-11-29.txt",
+   "final": "https://www.palmbayfl.gov/government/mayor-city-council",
+   "names": [
+    "Kenny Johnson",
+    "Rob Medina"
+   ],
+   "read": "2026-11-29",
+   "sha256": "93c9b07dc0947b351bbd73d139288af94843996b217ee526673a41ed8473387e"
+  },
+  "https://www.palmcoast.gov/council": {
+   "bytes": 243230,
+   "client": "token",
+   "final": "https://www.palmcoast.gov/council",
+   "names": [
+    "Darlene Shelley",
+    "Mike Norris",
+    "Ray Stevens",
+    "Tony Amaral Jr.",
+    "Ty Miller"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d107645078f689d23a014cb57624ff1abcdc8d3a844c64679c328bf4a1120bcf"
+  },
+  "https://www.panamacity.gov/395/city-commission": {
+   "bytes": 114350,
+   "client": "token",
+   "final": "https://www.panamacity.gov/395/City-Commission",
+   "names": [
+    "Allan Branch",
+    "Brian Grainger",
+    "Janice Lucas",
+    "Josh Street",
+    "Robbie Hughes"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7d290610d2cb9cb272b250c76b6da8ef467c7101bd133b9c1e396f69abbc4f8f"
+  },
+  "https://www.pbgfl.gov/244/City-Council": {
+   "bytes": 93845,
+   "client": "token",
+   "final": "https://www.pbgfl.gov/244/City-Council",
+   "names": [
+    "Marcie Tinsley",
+    "Mayor",
+    "Rachelle A. Litt",
+    "Robert G. Premuroso",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9fec69b56087c5d924076abcdf111af302cb0e90c50edbba1d5f23b976118c7e"
+  },
+  "https://www.pinellaspark.gov/416/Tim-Caddell": {
+   "bytes": 76948,
+   "client": "token",
+   "emails": [
+    "tcaddell@pinellaspark.gov"
+   ],
+   "final": "https://www.pinellaspark.gov/416/Tim-Caddell",
+   "names": [
+    "Tim Caddell"
+   ],
+   "read": "2026-11-29",
+   "sha256": "339aaae4da91700776ce714b5c9c76cfd124fee865b772b368b6a878bc682c15"
+  },
+  "https://www.pinellaspark.gov/435/Patti-Reed": {
+   "bytes": 77870,
+   "client": "token",
+   "emails": [
+    "preed@pinellaspark.gov"
+   ],
+   "final": "https://www.pinellaspark.gov/435/Patti-Reed",
+   "names": [
+    "Patricia \"Patti\" Reed"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fc8a162e17a11a7ece841f04123624ee6038d618245197be6ce75b66b5cae671"
+  },
+  "https://www.pinellaspark.gov/438/Ricky-Butler": {
+   "bytes": 77327,
+   "client": "token",
+   "emails": [
+    "rcbutler@pinellaspark.gov"
+   ],
+   "final": "https://www.pinellaspark.gov/438/Ricky-Butler",
+   "names": [
+    "Ricky Butler"
+   ],
+   "read": "2026-11-29",
+   "sha256": "16bd34f254ecd8095f8a22fd923c87a01c0b95498a8249df779eba1f6629fc97"
+  },
+  "https://www.pinellaspark.gov/440/Sandra-Bradbury": {
+   "bytes": 76713,
+   "client": "token",
+   "emails": [
+    "sbradbury@pinellaspark.gov"
+   ],
+   "final": "https://www.pinellaspark.gov/440/Sandra-Bradbury",
+   "names": [
+    "Sandra Bradbury"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8e09880206fb1bf03ce0d14ac92c708a971bf4fe7292ca3e0f8fcdade937b830"
+  },
+  "https://www.pinellaspark.gov/441/Keith-V-Sabiel": {
+   "bytes": 76032,
+   "client": "token",
+   "emails": [
+    "ksabiel@pinellaspark.gov"
+   ],
+   "final": "https://www.pinellaspark.gov/441/Keith-V-Sabiel",
+   "names": [
+    "Keith V. Sabiel"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f67f3e11ca529fabcfb4864b091186dc74d8ddcfcc35a9ef4a9d1a81a2e56090"
+  },
+  "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council": {
+   "bytes": 1276,
+   "client": "hand",
+   "emails": [
+    "dhorland@plantation.org",
+    "eanderson@plantation.org",
+    "jandreu@plantation.org",
+    "lreinstein@plantation.org",
+    "nsortal@plantation.org"
+   ],
+   "excerpt": "fl/data/source/councils/plantation-council-2026-11-29.txt",
+   "final": "https://www.plantation.org/i-want-to/contact-connect/mayor-city-council",
+   "names": [
+    "Anderson, Erik",
+    "Andreu, Jennifer",
+    "Bright, Aston",
+    "Horland, Denise",
+    "Reinstein, Louis",
+    "Sortal, Nick"
+   ],
+   "phones": [
+    "9544983794",
+    "9544984080",
+    "9544985337",
+    "9544986616",
+    "9546541694",
+    "9547972221"
+   ],
+   "read": "2026-11-29",
+   "sha256": "421ac04bde21df331d40869c848fb260c0df49feb236f007af6613073b3725cf"
+  },
+  "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php": {
+   "bytes": 158402,
+   "client": "token",
+   "emails": [
+    "jhaney@plantcitygov.com",
+    "jjones@plantcitygov.com",
+    "kkerr@plantcitygov.com",
+    "mtmathis@plantcitygov.com",
+    "nkilton@plantcitygov.com"
+   ],
+   "final": "https://www.plantcitygov.com/departments/chartered_officials/city_commission/index.php",
+   "names": [
+    "John L. Haney",
+    "Karen Kerr",
+    "Mary Y. Thomas-Mathis",
+    "Mayor",
+    "Vice-Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "96d49013b11eeef86c02b9d4cc55f6fd1735bb5435c5c00f986a295df5eba72d"
+  },
+  "https://www.pompanobeachfl.gov/government/city-commission": {
+   "bytes": 34520,
+   "client": "token",
+   "final": "https://www.pompanobeachfl.gov/government/city-commission",
+   "names": [
+    "Alison Fournier",
+    "Audrey Fesik",
+    "Darlene Smith",
+    "Patricia Williams",
+    "Rex Hardin",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "606525f50597f8d3805919676955c448b0bf94e14fa70c86c5b89e03bb0adeb6"
+  },
+  "https://www.port-orange.org/173/City-Council": {
+   "bytes": 214700,
+   "client": "token",
+   "final": "https://www.port-orange.org/173/City-Council",
+   "names": [
+    "Jonathan Foley",
+    "Lance Green",
+    "Scott Stiltner",
+    "Shawn Goepfert",
+    "Vice Mayor"
+   ],
+   "phones": [
+    "3862144795",
+    "3862146514",
+    "3862957429",
+    "3864515492",
+    "3864515865"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1417761e5cb833fc20cf68d2bdb1802be9e25d04de011a4b38a0da5b407f6dcd"
+  },
+  "https://www.ppines.com/157/Commissioner-Thomas-Good-Jr": {
+   "bytes": 99442,
+   "client": "token",
+   "emails": [
+    "tgood@ppines.com"
+   ],
+   "final": "https://www.ppines.com/157/Commissioner-Thomas-Good-Jr",
+   "names": [
+    "Thomas Good, Jr."
+   ],
+   "read": "2026-11-29",
+   "sha256": "af4467de52660124a9bdcb8ef87fcd108c260a0c49ec81831c3863ea34fd9a23"
+  },
+  "https://www.ppines.com/158/Commissioner-Maria-Rodriguez": {
+   "bytes": 98644,
+   "client": "token",
+   "emails": [
+    "mrodriguez@ppines.com"
+   ],
+   "final": "https://www.ppines.com/158/Commissioner-Maria-Rodriguez",
+   "names": [
+    "Maria Rodriguez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fbc5b3e41d643f024388d6f6c4a789adcd331b3914f4e60caadd4b7746224547"
+  },
+  "https://www.ppines.com/159/Commissioner-Jay-D-Schwartz": {
+   "bytes": 99602,
+   "client": "token",
+   "emails": [
+    "jschwartz@ppines.com"
+   ],
+   "final": "https://www.ppines.com/159/Commissioner-Jay-D-Schwartz",
+   "names": [
+    "Jay D. Schwartz"
+   ],
+   "read": "2026-11-29",
+   "sha256": "99151754655d6015bea55e249d7d5a60909602fbac38d0049022efa1aa20a384"
+  },
+  "https://www.ppines.com/160/Mayor-Angelo-Castillo": {
+   "bytes": 103023,
+   "client": "token",
+   "emails": [
+    "acastillo@ppines.com"
+   ],
+   "final": "https://www.ppines.com/160/Mayor-Angelo-Castillo",
+   "names": [
+    "Angelo Castillo"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f73e39537afef31032a2ed4000420479bf341995406c52096372e26d4889e333"
+  },
+  "https://www.ppines.com/161/Vice-Mayor-Michael-Hernandez": {
+   "bytes": 101006,
+   "client": "token",
+   "final": "https://www.ppines.com/161/Vice-Mayor-Michael-Hernandez",
+   "names": [
+    "Michael Hernandez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "1d0368027dd38f9bb670a7f6fcaa147e9f891219e5306397b035d604cbf9f1ae"
+  },
+  "https://www.rivierabch.com/elected-officials/council-members/district-1": {
+   "bytes": 98011,
+   "client": "token",
+   "emails": [
+    "bguyton@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/council-members/district-1",
+   "names": [
+    "Chair Person"
+   ],
+   "read": "2026-11-29",
+   "sha256": "317c063133a22c3990ad16569f59e5e49686497ebdd39dde0bf71299731457c3"
+  },
+  "https://www.rivierabch.com/elected-officials/council-members/district-2": {
+   "bytes": 98504,
+   "client": "token",
+   "emails": [
+    "kmiller@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/council-members/district-2",
+   "names": [
+    "KaShamba Miller-Anderson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "306f8d2f909270b747205292ddebf1197e2c1c58e89ad36e2c73475b6e1352e3"
+  },
+  "https://www.rivierabch.com/elected-officials/council-members/district-3": {
+   "bytes": 100970,
+   "client": "token",
+   "emails": [
+    "slanier@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/council-members/district-3",
+   "names": [
+    "Shirley D. Lanier"
+   ],
+   "read": "2026-11-29",
+   "sha256": "efae58f02374386220236b3735d48702174df73710efae30b72eac0c31e620d1"
+  },
+  "https://www.rivierabch.com/elected-officials/council-members/district-4": {
+   "bytes": 96219,
+   "client": "token",
+   "emails": [
+    "gspiritis@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/council-members/district-4",
+   "names": [
+    "Chair Pro Tem"
+   ],
+   "read": "2026-11-29",
+   "sha256": "ede1ca55d7499c8f5bc88870a3088df0e1e3743f054a9193ab56161eabcfa785"
+  },
+  "https://www.rivierabch.com/elected-officials/council-members/district-5": {
+   "bytes": 104267,
+   "client": "token",
+   "emails": [
+    "fpanier@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/council-members/district-5",
+   "names": [
+    "Fercella Davis Panier"
+   ],
+   "read": "2026-11-29",
+   "sha256": "147858a7562368632c0cd09a1683dd8111cfc831f801a32310f9ef9e440eae51"
+  },
+  "https://www.rivierabch.com/elected-officials/mayor": {
+   "bytes": 100035,
+   "client": "token",
+   "emails": [
+    "dlawson@rivierabeach.org"
+   ],
+   "final": "https://www.rivierabch.com/elected-officials/mayor",
+   "names": [
+    "Douglas Lawson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fd4725950878bdf0e524475f1b97833bdc8ceba202b22a7b6fd3c311ce96a959"
+  },
+  "https://www.royalpalmbeachfl.gov/404/Sylvia-Sharps": {
+   "bytes": 92048,
+   "client": "token",
+   "final": "https://www.royalpalmbeachfl.gov/404/Sylvia-Sharps",
+   "names": [
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a1cb160e12a543f61da36b0cff6c97f90219dee46ab4b770e5a5478a38404369"
+  },
+  "https://www.royalpalmbeachfl.gov/405/Richard-Valuntas": {
+   "bytes": 92952,
+   "client": "token",
+   "final": "https://www.royalpalmbeachfl.gov/405/Richard-Valuntas",
+   "names": [
+    "Richard Valuntas"
+   ],
+   "read": "2026-11-29",
+   "sha256": "a7c7cdb3c2f15c75a0feb6079ca173ce57b67218b5d9fd35a1556b4a413952d9"
+  },
+  "https://www.royalpalmbeachfl.gov/408/Jeff-Hmara": {
+   "bytes": 91998,
+   "client": "token",
+   "final": "https://www.royalpalmbeachfl.gov/408/Jeff-Hmara",
+   "names": [
+    "Jeff Hmara"
+   ],
+   "read": "2026-11-29",
+   "sha256": "24fc7d95612d7484e66ec4018013eac3e42b1ea6f07ff4f63e4f63612fd8a17a"
+  },
+  "https://www.royalpalmbeachfl.gov/409/Jan-Rodusky": {
+   "bytes": 93450,
+   "client": "token",
+   "final": "https://www.royalpalmbeachfl.gov/409/Jan-Rodusky",
+   "names": [
+    "Jan Rodusky"
+   ],
+   "read": "2026-11-29",
+   "sha256": "31496117f6f8038d05a54b165849d625a890e7fa3a20ba16777551a9905383f3"
+  },
+  "https://www.royalpalmbeachfl.gov/414/Selena-Samios": {
+   "bytes": 91599,
+   "client": "token",
+   "final": "https://www.royalpalmbeachfl.gov/414/Selena-Samios",
+   "names": [
+    "Selena Samios"
+   ],
+   "read": "2026-11-29",
+   "sha256": "9b59506d9f783f082b070652c022041f1a66cff1e68ece4ddf9dd74922438b63"
+  },
+  "https://www.sarasotafl.gov/Department-Pages/City-Commission": {
+   "bytes": 104280,
+   "client": "token",
+   "emails": [
+    "flo.entler@sarasotafl.gov",
+    "jen.ahearn-koch@sarasotafl.gov",
+    "kathy.kelleyohlrich@sarasotafl.gov",
+    "kyle.battie@sarasotafl.gov",
+    "liz.alpert@sarasotafl.gov"
+   ],
+   "final": "https://www.sarasotafl.gov/Department-Pages/City-Commission",
+   "names": [
+    "Flo Entler",
+    "Jen Ahearn-Koch",
+    "Kathy Kelley Ohlrich",
+    "Kyle Battie",
+    "Liz Alpert"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4607c99a6e42311a83f1d238db9f2ffd60f20aaf0e6a8a290c761ef1ec094804"
+  },
+  "https://www.stcloudfl.gov/2/City-Council": {
+   "bytes": 111625,
+   "client": "token",
+   "final": "https://www.stcloudfl.gov/2/City-Council",
+   "names": [
+    "Alex Rodriguez",
+    "Chris Robertson",
+    "Jennifer A. Paul",
+    "Ken Gilbert",
+    "Kolby Urban"
+   ],
+   "read": "2026-11-29",
+   "sha256": "bc3df08d2ee624163af64a2533eda26eb1310b0b8765bb9f1b0c52f862678b18"
+  },
+  "https://www.stpete.org/government/mayor___city_council/city_council/index.php": {
+   "bytes": 123965,
+   "client": "token",
+   "final": "https://www.stpete.org/government/mayor___city_council/city_council/index.php",
+   "names": [
+    "Brandi Gabbard",
+    "Copley Gerdes",
+    "Corey Givens Jr.",
+    "Deborah Figgs-Sanders",
+    "Gina Driscoll",
+    "Lisset Hanewicz",
+    "Mike Harting",
+    "Richie Floyd"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4d11633b478ef6bf1d50b9711280212834e65c16ce6523858c30cb6f057e13cd"
+  },
+  "https://www.stpete.org/government/mayor___city_council/mayor_s_office/index.php": {
+   "bytes": 130423,
+   "client": "token",
+   "final": "https://www.stpete.org/government/mayor___city_council/mayor_s_office/index.php",
+   "names": [
+    "Kenneth T. Welch"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7530f6925e966afc2ca18796a16421a07f7c8f01ebeb6b7f0fb5dd6564909636"
+  },
+  "https://www.sunrisefl.gov/city-commission/meet-the-city-commission": {
+   "bytes": 768,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/sunrise-council-2026-11-29.txt",
+   "final": "https://www.sunrisefl.gov/city-commission/meet-the-city-commission",
+   "names": [
+    "Jacqueline A. Guzman",
+    "Joseph A. Scuotto",
+    "Latoya S. Clarke",
+    "Michael J. Ryan",
+    "Neil C. Kerch"
+   ],
+   "read": "2026-11-29",
+   "sha256": "92269c12daa809839c1ebc921f58bb43c076c6ac9b0ba57061d344d84e4f7896"
+  },
+  "https://www.talgov.com/cityleadership/matlow": {
+   "bytes": 99672,
+   "client": "token",
+   "final": "https://www.talgov.com/cityleadership/matlow",
+   "names": [
+    "Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "4fa164614fbf8f80028ca4bb687229bdd3d4d90119c1baf288b8fb65cfac436f"
+  },
+  "https://www.talgov.com/cityleadership/perez": {
+   "bytes": 98494,
+   "client": "token",
+   "final": "https://www.talgov.com/cityleadership/perez",
+   "names": [
+    "PJ Perez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "06f67f0fd7a319c20a5447c61766672aee7669b8fd6c7e9c52b18ace372eaee2"
+  },
+  "https://www.talgov.com/cityleadership/porter": {
+   "bytes": 98270,
+   "client": "token",
+   "final": "https://www.talgov.com/cityleadership/porter",
+   "names": [
+    "Mayor Pro Tem"
+   ],
+   "read": "2026-11-29",
+   "sha256": "d881c60fa88cebaf4a77c2fafeea5ce4d5fa3b1c85d86b3b460376d49d8b243e"
+  },
+  "https://www.talgov.com/cityleadership/richardson": {
+   "bytes": 100516,
+   "client": "token",
+   "final": "https://www.talgov.com/cityleadership/richardson",
+   "names": [
+    "Curtis Richardson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "f39226f173ff6d2075416e76fe3e30ab0cb492b265b22e7dc7ce559461ca263e"
+  },
+  "https://www.talgov.com/cityleadership/williams-cox": {
+   "bytes": 101423,
+   "client": "token",
+   "final": "https://www.talgov.com/cityleadership/williams-cox",
+   "names": [
+    "Dianne Williams-Cox"
+   ],
+   "read": "2026-11-29",
+   "sha256": "55124665c80ca52cdcef81f587b71740ee73e0620aa6034ca7ae50f431d6429d"
+  },
+  "https://www.tamarac.gov/1081/Commissioner---Mike-Gelin-Dist-2": {
+   "bytes": 149324,
+   "client": "token",
+   "final": "https://www.tamarac.gov/1081/Commissioner---Mike-Gelin-Dist-2",
+   "names": [
+    "Mike Gelin"
+   ],
+   "read": "2026-11-29",
+   "sha256": "8f7cdb7bf86749cfa2091f1e3fc94a1540439503367034e7a0942fa181a5d535"
+  },
+  "https://www.tamarac.gov/1280/Commissioner---Kicia-Daniel-District-4": {
+   "bytes": 149407,
+   "client": "token",
+   "emails": [
+    "kicia.daniel@tamarac.gov"
+   ],
+   "final": "https://www.tamarac.gov/1280/Commissioner---Kicia-Daniel-Dist-4",
+   "names": [
+    "Kicia Daniel"
+   ],
+   "read": "2026-11-29",
+   "sha256": "af89b396e844d36877cd2958d7e025c64c8c99ddca845631b462541c55d79282"
+  },
+  "https://www.tamarac.gov/1444/Commissioner---Krystal-Patterson-Dist-3": {
+   "bytes": 162276,
+   "client": "token",
+   "emails": [
+    "district3@tamarac.gov"
+   ],
+   "final": "https://www.tamarac.gov/1444/Commissioner---Krystal-Patterson-Dist-3",
+   "names": [
+    "Krystal Patterson"
+   ],
+   "read": "2026-11-29",
+   "sha256": "7500f7f7192dc44eb9e31381cba13f0aba58074b021b6e7367e08283c13cd3c1"
+  },
+  "https://www.tamarac.gov/152/Mayor---Michelle-J-Gomez": {
+   "bytes": 155754,
+   "client": "token",
+   "emails": [
+    "michelle.gomez@tamarac.gov"
+   ],
+   "final": "https://www.tamarac.gov/152/Mayor---Michelle-J-Gomez",
+   "names": [
+    "Michelle J. Gomez"
+   ],
+   "read": "2026-11-29",
+   "sha256": "93e6795ee671b291af679f29bad4724fa08628b77350788218b783aea44c9f13"
+  },
+  "https://www.tamarac.gov/944/Vice-Mayor---Marlon-D-Bolton-Dist-1": {
+   "bytes": 161018,
+   "client": "token",
+   "final": "https://www.tamarac.gov/944/Vice-Mayor---Marlon-D-Bolton-Dist-1",
+   "names": [
+    "Marlon D. Bolton"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fe8eb4ac27f662c53efb17ad1d0502e382e7969a91797e744fe140cd346086fd"
+  },
+  "https://www.tampa.gov/city-council": {
+   "bytes": 141380,
+   "client": "token",
+   "final": "https://www.tampa.gov/city-council",
+   "names": [
+    "Alan Clendenin",
+    "Bill Carlson",
+    "Charlie Miranda",
+    "Guido Maniscalco",
+    "Lynn Hurtak",
+    "Naya Young",
+    "Robin Lockett"
+   ],
+   "read": "2026-11-29",
+   "sha256": "2d8dc37f7a230b20e8ab173bfdf40493871b97a3a03d127cc9347237bc7d0350"
+  },
+  "https://www.tampa.gov/mayor": {
+   "bytes": 125999,
+   "client": "token",
+   "final": "https://www.tampa.gov/mayor",
+   "names": [
+    "Jane Castor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "086b0ae25e7842f022c83b7ef65b51a29e088691b8434575b55a19334f3f4200"
+  },
+  "https://www.templeterrace.gov/108/City-Council-Mayor": {
+   "bytes": 106680,
+   "client": "token",
+   "final": "https://www.templeterrace.gov/108/City-Council-Mayor",
+   "names": [
+    "Alison Fernandez",
+    "Andy Ross",
+    "Erik Kravets",
+    "Gil Schisler",
+    "James Chambers"
+   ],
+   "read": "2026-11-29",
+   "sha256": "716621a84bdaf76800eb26ee709054e07a1d3b3465bc577125f70571f5f412f3"
+  },
+  "https://www.titusville.com/515/City-Council": {
+   "bytes": 139881,
+   "client": "token",
+   "emails": [
+    "andrew.connors@titusville.com",
+    "elizabeth.baker@titusville.com",
+    "kayla.manning@titusville.com",
+    "megan.moscoso@titusville.com",
+    "sarah.stoeckel@titusville.com"
+   ],
+   "final": "https://www.titusville.com/515/City-Council",
+   "names": [
+    "Andrew Connors",
+    "Dr. Sarah Stoeckel",
+    "Elizabeth Baker",
+    "Kayla Manning",
+    "Megan Moscoso"
+   ],
+   "read": "2026-11-29",
+   "sha256": "6fb7bc8c8b717b6987dd3c85bad2e5be6b5678be1016df0599d023d7b63722cc"
+  },
+  "https://www.venicegov.com/government/mayor-city-council": {
+   "bytes": 1674,
+   "client": "hand",
+   "emails": [
+    "christopher.derbak@venicefl.gov",
+    "jboldt@venicefl.gov",
+    "kengelke@venicefl.gov",
+    "lweed@venicefl.gov",
+    "rfrank@venicefl.gov",
+    "rhoward@venicefl.gov"
+   ],
+   "excerpt": "fl/data/source/councils/venice-council-2026-11-29.txt",
+   "final": "https://www.venicegov.com/government/mayor-city-council",
+   "names": [
+    "Chris Derbak",
+    "Jim Boldt",
+    "Kevin Engelke",
+    "Lloyd Weed",
+    "Rachel Frank",
+    "Rick Howard",
+    "fill the vacancy in Seat 4"
+   ],
+   "phones": [
+    "9413033485",
+    "9414683191",
+    "9414684188",
+    "9417247453",
+    "9417247829",
+    "9418008889"
+   ],
+   "read": "2026-11-29",
+   "sha256": "5c8f558e8de665514b6c98e874ca7f118b72cbcc3134bd29f4f14b1d55bb9736"
+  },
+  "https://www.vpsfl.org/349/Village-Council": {
+   "bytes": 96162,
+   "client": "token",
+   "final": "https://www.vpsfl.org/349/Village-Council",
+   "names": [
+    "Bev Smith",
+    "Gary Ready",
+    "Kim Schmitz",
+    "Mayor Pro Tem",
+    "Vice Mayor"
+   ],
+   "read": "2026-11-29",
+   "sha256": "900211171a68e8d57a700c47dbe05a8f0829256cbd024c5a0078d341a6a97216"
+  },
+  "https://www.wellingtonfl.gov/320/Village-Council": {
+   "bytes": 553,
+   "client": "hand",
+   "excerpt": "fl/data/source/councils/wellington-council-2026-11-29.txt",
+   "final": "https://www.wellingtonfl.gov/320/Village-Council",
+   "names": [
+    "Amanda Silvestri",
+    "Johnny Meier",
+    "Maria S. Antuña",
+    "Michael J. Napoleone",
+    "Stephen A. Levin"
+   ],
+   "read": "2026-11-29",
+   "sha256": "fcf80701005a528bf13556a5dcfb0760612e463e16e048743b1ea40d931a75b5"
+  },
+  "https://www.westmelbourne.gov/122/City-Council": {
+   "bytes": 110223,
+   "client": "token",
+   "final": "https://www.westmelbourne.gov/122/City-Council",
+   "names": [
+    "Alexis McGuire",
+    "Andrea Young",
+    "Austin Gaylord",
+    "Diana Adams",
+    "Helen Voltz",
+    "John Dittmore",
+    "Pat Bentley"
+   ],
+   "read": "2026-11-29",
+   "sha256": "cfeeacbffd9dbdc46fb9e71c47319a18870eec6da52537e8ec4743e2cb041233"
+  },
+  "https://www.westonfl.org/government/city-commission/the-city-commission": {
+   "bytes": 1668,
+   "client": "hand",
+   "emails": [
+    "aortega@westonfl.org",
+    "pbernardini@westonfl.org"
+   ],
+   "excerpt": "fl/data/source/councils/weston-council-2026-11-29.txt",
+   "final": "https://www.westonfl.org/government/city-commission/the-city-commission",
+   "names": [
+    "Alfredo Ortega",
+    "Fabio A. Andrade",
+    "Henry Mead",
+    "Margaret Brown",
+    "Patricia C. Bernardini"
+   ],
+   "phones": [
+    "9544052487",
+    "9544052861",
+    "9544053406",
+    "9548928378",
+    "9548928383"
+   ],
+   "read": "2026-11-29",
+   "sha256": "3df6b049270381ce3e9ecbf5adb9f7f336e0ce2e87980b9e4f5ff9e31618f8cb"
+  },
+  "https://www.winterspringsfl.org/217/Mayor-Commission": {
+   "bytes": 118557,
+   "client": "token",
+   "emails": [
+    "kmccann@winterspringsfl.org"
+   ],
+   "final": "https://www.winterspringsfl.org/217/Mayor-Commission",
+   "names": [
+    "Deputy Mayor",
+    "Kevin McCann",
+    "Mark Caruso",
+    "Paul Diaz",
+    "Sarah Baker",
+    "Victoria Bruce"
+   ],
+   "phones": [
+    "4073275956"
+   ],
+   "read": "2026-11-29",
+   "sha256": "da6fcdf78c4e92ed5024953504558822b0716870dc6f1cd59fbf70548154e025"
+  },
+  "https://www.wpb.org/Our-City/City-Commission": {
+   "bytes": 124888,
+   "client": "token",
+   "emails": [
+    "cfox@wpb.org",
+    "cward@wpb.org",
+    "jpeduzzi@wpb.org",
+    "ssylvester@wpb.org",
+    "swarren@wpb.org"
+   ],
+   "final": "https://www.wpb.org/Our-City/City-Commission",
+   "names": [
+    "Cathleen Ward",
+    "Christy Fox",
+    "Joseph Peduzzi",
+    "Keith A. James",
+    "Shalonda Warren",
+    "Stephen Sylvester"
+   ],
+   "read": "2026-11-29",
+   "sha256": "192aed66cbb166380df84ce6310185abe7c0efc3d752ece5b2dfbaabfd57af03"
+  }
+ }
+}

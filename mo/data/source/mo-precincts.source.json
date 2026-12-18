@@ -1,0 +1,100 @@
+{
+ "fetched": "2026-11-29",
+ "fingerprint": {
+  "precincts": 2634,
+  "sha256": "fbbd632bb8e93b8b19cb25813a314dd7acca1367bd06a0cf58840bacd54b4511"
+ },
+ "identical_duplicates_dropped": 0,
+ "item": null,
+ "layer": null,
+ "layer_edited": null,
+ "layers": {
+  "29021": {
+   "item": "545bea2b4f9d4a1f82a12ab3126e7959",
+   "layer": "https://services2.arcgis.com/wTcQ72xtx5Lnk2YJ/arcgis/rest/services/Voting_Information_Map_New_WFL1/FeatureServer/3",
+   "layer_edited": "2026-10-19T14:48:46Z",
+   "records": 22
+  },
+  "29031": {
+   "item": "95dcf2a338f04a03a3a116e1da420669",
+   "layer": "https://services2.arcgis.com/lrno2vk99ZWWXL1M/arcgis/rest/services/Elections_PublicView/FeatureServer/0",
+   "layer_edited": "2025-02-28T17:27:17Z",
+   "records": 221
+  },
+  "29047": {
+   "item": "043a392eaf984a3d9e82d81a9790afc2",
+   "layer": "https://services3.arcgis.com/kJEeRPrdQ0Y3Jq8x/arcgis/rest/services/BallotLookup112026PL_WFL1/FeatureServer/0",
+   "layer_edited": "2026-09-21T12:53:15Z",
+   "records": 104
+  },
+  "29071": {
+   "item": "2fc74a291c564578aeab7ba4efbe5fba",
+   "layer": "https://services7.arcgis.com/HM4C7tGF5KT34U6h/arcgis/rest/services/PRECINCT11_3_2026/FeatureServer/0",
+   "layer_edited": "2026-10-19T17:38:28Z",
+   "records": 35
+  },
+  "29077": {
+   "item": "f174eae376594dde8353182254dc7495",
+   "layer": "https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/FebSampleBallot/FeatureServer/1",
+   "layer_edited": "2026-10-27T15:15:30Z",
+   "records": 464
+  },
+  "29095/county": {
+   "item": "ed178279151c4a04affe6ca8b374d30f",
+   "layer": "https://services3.arcgis.com/4LOAHoFXfea6Y3Et/arcgis/rest/services/Jackson_County_Precincts/FeatureServer/0",
+   "layer_edited": "2024-02-27T21:12:59Z",
+   "records": 647
+  },
+  "29095/kc": {
+   "item": "d18c80471a294f32a9691bd53557e6d5",
+   "layer": "https://services3.arcgis.com/Ayu3EsYWkD5ZwKLW/arcgis/rest/services/Precincts_2023_view/FeatureServer/22",
+   "layer_edited": "2025-03-14T20:54:31Z",
+   "records": 436
+  },
+  "29097": {
+   "item": "3c53027325424685b3ea102a4f2ef7fb",
+   "layer": "https://services6.arcgis.com/f6278XvXrNz6PmsX/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2019-09-17T21:15:25Z",
+   "records": 74
+  },
+  "29099": {
+   "item": "77f76af9f81442979f70f81069b79d87",
+   "layer": "https://services1.arcgis.com/Ur3TPhgM56qvxaar/arcgis/rest/services/Voting_Precincts/FeatureServer/0",
+   "layer_edited": "2025-09-10T15:44:25Z",
+   "records": 88
+  },
+  "29183": {
+   "item": "95cd156e1dbc406586dd0a179a8a167f",
+   "layer": "https://services1.arcgis.com/YuFpgTDhSxjvnQtm/arcgis/rest/services/ElectionGeography_public_892c9ac2e9d74748b3dd7b83efb79489/FeatureServer/9",
+   "layer_edited": "2026-09-03T19:32:23Z",
+   "records": 115
+  },
+  "29189": {
+   "item": "0db524e22de24af4b022df7a583991e0",
+   "layer": "https://services6.arcgis.com/wkbq75VVf2MvUvs7/arcgis/rest/services/11_3_2026_Precincts/FeatureServer/0",
+   "layer_edited": "2026-09-22T17:47:48Z",
+   "records": 1213
+  },
+  "29510": {
+   "item": "2c7fec941b9b478d9bdbe04034a1effd",
+   "layer": "https://services6.arcgis.com/HZXbCkpCSqbGd0vK/arcgis/rest/services/Precincts_2024_Standard/FeatureServer/0",
+   "layer_edited": "2025-09-08T02:57:43Z",
+   "records": 207
+  }
+ },
+ "part_records_joined": 992,
+ "precincts_per_county": {
+  "29021": 22,
+  "29031": 32,
+  "29047": 82,
+  "29071": 35,
+  "29077": 118,
+  "29095": 657,
+  "29097": 69,
+  "29099": 84,
+  "29183": 115,
+  "29189": 1213,
+  "29510": 207
+ },
+ "shipped_sha256": "06bc922db9d4989cc30f33872eef7f9d9b3698b664b913f8ad8f9aad36034b4d"
+}

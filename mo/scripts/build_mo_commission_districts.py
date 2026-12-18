@@ -53,7 +53,55 @@ wrote, on 2026-10-30, that one district is the City of Cape Girardeau and the
 other the rest of the county, so the first is drawn from the city limits on
 the county's own map at SEMO GIS (CITY below). And Douglas's and Linn's
 clerks e-mailed, the same day, maps whose lines run along whole townships.
-Those 38 are SOURCES below. The other 76 counties and the City of St. Louis are not
+And Livingston's clerk's office e-mailed, on 2026-10-26, and Lewis's on
+2026-11-18, maps whose lines run along whole townships, and Bollinger's, on
+2026-11-18, a map whose line splits one township through Marble Hill, traced
+from the page like Ste. Genevieve's. And Cedar's, on 2026-11-23, a township
+map whose line runs along whole townships. And Grundy's clerk listed, on
+2026-11-25, the townships and Trenton wards in each district, drawn like
+Saline's from TIGER's townships and, inside Trenton township, the 2020
+voting districts of the city's four wards. And Pettis's clerk's own
+election site posts, read 2026-12-01, township maps coloured by district
+whose line runs along township lines but through Sedalia township, which it
+splits by the city's ward precincts, drawn the same way. And Johnson's
+Elections Office e-mailed, the same day, a scanned map whose line runs the
+same way through Warrensburg township, drawn from its 2020 precincts. And
+Stoddard's clerk's office listed, the same day, the whole townships in each
+district. And Newton's clerk listed, the same day, the voting precincts in
+each district, drawn from the Census Bureau's 2020 voting districts alone.
+And Dallas's county office listed, the same day, the precincts in each
+district, writing that its own line is slightly different, so it is drawn
+the same way and marked approximate. And Caldwell's clerk e-mailed, on
+2026-11-19, a map of its townships in two colours, west and east, drawn from
+TIGER's townships; and Lafayette's clerk pointed, on 2026-11-30, to the
+Commissioner District layer of its own map viewer. And Pemiscot's clerk
+listed, on 2026-12-01, the precincts in each district, drawn like Newton's.
+And Callaway's clerk forwarded, the same day, a shapefile of each district
+from the county's GIS Specialist. And Pike's Elections Clerk e-mailed, on
+2026-12-02, a map of its districts whose line runs along township lines,
+drawn from TIGER's townships; and Washington's clerk's office pointed, the
+same day, to the Commissioner District layer of its map at SEMO GIS. And
+Morgan's Voter Registration/Elections office e-mailed, the same day, a
+scanned map whose line runs along township lines but through Osage
+township, where it follows the 2020 precinct line, drawn like Johnson's.
+And Greene's GIS office e-mailed, on 2026-12-03, a map whose line runs along
+precinct lines; the county's own precinct layer, the one the sample ballot
+map on its election website reads, records the commission district of each
+precinct, and every precinct is on the side of the map's line that the
+layer records, so each district is drawn as its precincts (BALLOT below).
+And Osage's clerk e-mailed, on 2026-11-19, a township plat page whose
+straight line runs along township lines and on through Washington township,
+drawn from TIGER's townships and, in Washington, along that line carried on
+straight from the township line it follows (LINE below).
+And Moniteau's clerk e-mailed, on 2026-12-04, a two-colour map whose
+colours, she wrote, are the two districts, which fall along township lines,
+drawn from TIGER's townships.
+And Adair's clerk's office e-mailed, on 2026-12-07, a PDF map whose line
+runs along Kirksville's current precinct lines and city limits and through
+one precinct; the PDF draws the line as a path, which was read from the file
+itself, and each district is drawn as the 2020 census blocks on its side
+(TRACED below, with "fromFile").
+Those 59 are SOURCES below. The other 55 counties and the City of St. Louis are not
 drawn, and the layer is hidden there; the County card names every county's commissioners either
 way.
 
@@ -89,7 +137,7 @@ to FIDELITY_MAX_M: every vertex of the source's own dividing line must lie
 within that distance of the drawn one.
 
 Build (network: the viewers, the Cole download and TIGERweb; Cass's and Howard's files and
-Ste. Genevieve's, Audrain's and New Madrid's block lists are read from disk; shapely and
+Ste. Genevieve's, Bollinger's, Audrain's and New Madrid's block lists are read from disk; shapely and
 pyproj):
     python3 mo/scripts/build_mo_commission_districts.py
 Check (offline, stdlib only; in CI):
@@ -289,6 +337,349 @@ SOURCES = {
                 "Northern District": ["Marshall 3", "Marshall 4"],
                 "Southern District": ["Marshall 1", "Marshall 2"]}},
             "listed": "2026-10-23"},
+    # Grundy's county clerk (Courtney Campbell, the county's election
+    # authority) answered the letter on 2026-11-25 that no GIS file exists,
+    # listed the townships and Trenton wards in each district, and sent a
+    # page of a 2026 Mapping Solutions plat book, "Political Townships with
+    # Commissioners' Districts", kept out of this repository because it is
+    # that publisher's page (SHA-256 ea297fbe1046ac8a95f48338dfc356c6e36bd27b
+    # c7bb9e2a56786589cad82b8d). District 1: Taylor, Madison, Jefferson,
+    # Jackson and Wilson townships and Trenton Wards 1 and 4; District 2:
+    # Washington, Harrison, Franklin, Lincoln, Myers, Liberty and Marion
+    # townships and Trenton Wards 2 and 3. The roster prints First and Second
+    # District. Trenton township is not in her list because its precincts are
+    # the city's four wards: the Census's 2020 Trenton Ward 1-4 voting
+    # districts tile Trenton township, and the map's red line crosses it
+    # through the city as their line does. Trenton may have redrawn its wards
+    # since 2020, which this does not see.
+    "079": {"townships": {
+                "First District": ["Jackson", "Jefferson", "Madison", "Taylor", "Wilson"],
+                "Second District": ["Franklin", "Harrison", "Liberty", "Lincoln", "Marion",
+                                    "Myers", "Washington"]},
+            "precincts": {"Trenton": {
+                "First District": ["Trenton Ward 1", "Trenton Ward 4"],
+                "Second District": ["Trenton Ward 2", "Trenton Ward 3"]}},
+            "listed": "2026-11-25"},
+    # Pettis's clerk (Megan Page) answered the follow-up letter on 2026-12-01
+    # that the districts are on the county's Beacon parcel viewer. That site
+    # refused this app's reader with a challenge, and in a browser it asks the
+    # reader to agree to terms that forbid automated reading, so it was not
+    # used. The clerk's own election site posts the same line instead: its
+    # County/City Map page (https://pettisclerk.gov/county-city-map, robots.txt
+    # allows it) shows two "Townships of Pettis County" maps coloured East and
+    # West, kept out of this repository (SHA-256 b025f9ea92fda6281e6b036b681b
+    # 07db0b4924db7854da7e9220cfb2c3e19658 and b3aae481239c277ea88ef3b9e8c447
+    # 84c3630b10688f94f77d8e8635f7d19a3d). The line runs along township lines
+    # but through Sedalia township, which it splits by precinct: Wards 1 and 4
+    # and Sedalia West are West, Wards 2 and 3 and Sedalia East are East. The
+    # Census's 2020 voting districts of those names cover Sedalia township;
+    # the wards reach past it, and 1st Ward 2nd Precinct's part in Cedar
+    # township is East on the map, as Cedar is. Sedalia may have redrawn its
+    # wards since 2020, which this does not see.
+    "159": {"townships": {
+                "Eastern District": ["Bowling Green", "Cedar", "Flat Creek", "Heath Creek",
+                                     "Lake Creek", "Longwood", "Smithton"],
+                "Western District": ["Blackwater", "Dresden", "Elk Fork", "Green Ridge",
+                                     "Houstonia", "Hughesville", "La Monte", "Prairie",
+                                     "Washington"]},
+            "precincts": {"Sedalia": {
+                "Eastern District": ["2nd Ward 1st Precinct", "2nd Ward 2nd Precinct",
+                                     "2nd Ward 3rd Precinct", "3rd Ward 1st Precinct",
+                                     "3rd Ward 2nd Precinct", "3rd Ward 3rd Precinct",
+                                     "Sedalia East"],
+                "Western District": ["1st Ward 1st Precinct", "1st Ward 2nd Precinct",
+                                     "1st Ward 3rd Precinct", "4th Ward 1st Precinct",
+                                     "4th Ward 2nd Precinct", "4th Ward 3rd Precinct",
+                                     "Sedalia West"]}},
+            "map": "https://pettisclerk.gov/county-city-map"},
+    # Johnson's Elections Office (Jennifer Pyle) e-mailed, on 2026-12-01 after
+    # the follow-up letter, a scanned county map shading the Western District
+    # purple and labelling the rest East (kept out of this repository; SHA-256
+    # caafc4276794db5fc53e10cb809075d658ac6e53f525a2c9ed46a66dbf9ade05). The
+    # map's frame cuts off the county's edges, so it was lined up with TIGER
+    # by fitting its purple edge to the line below (scan vs that line: 98.6% of
+    # purple and 98.3% of the rest on their side, the misses in strips along
+    # the edge where the scan is stretched). The line runs along township
+    # lines but through Warrensburg township, where it follows the Census's
+    # 2020 precinct line between Warrensburg Northwest and Southwest (West) and
+    # Northeast and Southeast No. 1 and 2 (East) north and south of the city.
+    # The map leaves the city itself uncoloured, so inside Warrensburg the line
+    # is that precinct line, not read off the map. Warrensburg may have
+    # redrawn its precincts since 2020, which this does not see.
+    "101": {"townships": {
+                "Eastern District": ["Grover", "Hazel Hill", "Jefferson", "Montserrat",
+                                     "Post Oak", "Simpson", "Washington"],
+                "Western District": ["Centerview", "Chilhowee", "Columbus", "Jackson",
+                                     "Kingsville", "Madison", "Rose Hill"]},
+            "precincts": {"Warrensburg": {
+                "Eastern District": ["Warrensburg Northeast",
+                                     "Warrensburg Southeast No. 1",
+                                     "Warrensburg Southeast No. 2"],
+                "Western District": ["Warrensburg Northwest",
+                                     "Warrensburg Southwest"]}},
+            "sent": "2026-12-01"},
+    # Stoddard's clerk's office (Courtney Aslin, Election Supervisor) answered
+    # the follow-up letter on 2026-12-01 that the county keeps no district map
+    # because "the associate commissioner boundaries are determined by the
+    # township boundaries", and listed them: District I is Castor, Duck Creek,
+    # New Lisbon, Pike and Richland townships, District II Liberty and Elk,
+    # each with the special road districts inside it. The roster prints First
+    # and Second District. She sent the county 911 office's 2026 township and
+    # special road district map (kept out of this repository; SHA-256
+    # 4537925265a2a52d533b6652b34fc8680aa68e881a9822ccc61e56f5ec6eccd2). Lined
+    # up with TIGER's county outline (median 50 m off), each township's colour
+    # falls at least 99.8% inside TIGER's township of that name, and each road
+    # district inside one township: Bluff in Castor, Crowder Zeta in Pike,
+    # Dudley in Duck Creek, Essex and Gray Ridge in Richland, Lavalle in Elk.
+    "207": {"townships": {
+                "First District": ["Castor", "Duck Creek", "New Lisbon", "Pike", "Richland"],
+                "Second District": ["Elk", "Liberty"]},
+            "listed": "2026-12-01"},
+    # Newton's county clerk (Tami Owens) answered the follow-up letter on
+    # 2026-12-01 with a one-page list headed COMMISSION (kept out of this
+    # repository as the county's own record; SHA-256 505e886f45e54399f452f7
+    # 921a669a2e2c6b50ce17793382e385f39c57cdf2ed) and wrote that maps "will
+    # come from the Assessor's Office". The list puts 12 precincts under
+    # District #1 and 11 under District #2, and they are the Census Bureau's
+    # 23 voting districts of 2020 for the county, name for name (the list
+    # prints "E. Neosho", "W. Neosho" and "Neosho #3" where the Census prints
+    # East Neosho, West Neosho and Neosho No. 3). Newton's townships do not
+    # govern and their lines do not follow the precincts, so the districts
+    # are drawn from the precincts alone. Each district is one piece. The
+    # roster prints First and Second District.
+    # A handwritten note on the page reads "Crowder District / #2 - everything
+    # except / #1 - Stella, Fairview". The clerk wrote on 2026-12-01 that it
+    # "pertains to precincts that are in Crowder College Board of Trustees"
+    # and has nothing to do with the commission districts, so it is not
+    # drawn, and Crowder precinct is drawn whole in the Second District, as
+    # typed.
+    # Dallas's county office answered the follow-up letter on 2026-12-01 that
+    # the county has no map of the line, and listed the precincts of each
+    # commissioner: North is Lincoln, Sherman, Grant, Miller, Jasper and North
+    # Benton, South is Sheridan, Washington, Wilson, Jackson and South Benton.
+    # It wrote: "The line will not be exact as their line is slightly
+    # different but it will give you a good idea." So the line is drawn from
+    # the precincts and marked approximate, and the card says so. The 11 are
+    # the Census Bureau's 11 voting districts of 2020 for the county (the
+    # Census prints Benton North and Benton South). It also sent a screenshot
+    # of the county's precinct map (kept out of this repository; SHA-256
+    # e4925e6e898074382dd8cf1cb89ddce69cb7583374e9743310e29a8e40357836): lined
+    # up with TIGER's county outline, each of its 11 labels falls inside the
+    # 2020 voting district of that name, and 97.9% of its coloured pixels have
+    # the colour of a precinct in the same district as the 2020 voting district
+    # under them. The roster prints Northern and Southern District.
+    # Caldwell's county clerk (Jamy Aubrey) answered the 18 November follow-up
+    # on 2026-11-19 with a map of the county's twelve townships in two colours
+    # and no title or legend (kept out of this repository; SHA-256 7587b03cd4
+    # 16284b2eca1943135c9a962b51b16a31ee6ef30bbe7978033a76ee): blue Kidder,
+    # Hamilton, Mirabile, Kingston and Rockford in the west, tan the other
+    # seven in the east, and the split runs along township lines only. The
+    # roster prints Eastern and Western District, and the clerk wrote on
+    # 2026-12-03 that the blue western half is the Western District and the
+    # tan half the Eastern. Lined up with TIGER's county outline, 98.6% of the
+    # coloured area falls in a township of the colour's side.
+    "025": {"townships": {
+                "Eastern District": ["Breckenridge", "Davis", "Fairview", "Gomer", "Grant",
+                                     "Lincoln", "New York"],
+                "Western District": ["Hamilton", "Kidder", "Kingston", "Mirabile", "Rockford"]},
+            "sent": "2026-11-19"},
+    # Pemiscot's county clerk (Pam Treece) answered the follow-up letter on
+    # 2026-12-01: "We have an Associate Commissioner for District 1, and
+    # Associate Commissioner for District 2", with a spreadsheet listing each
+    # district's precincts (created 2012, last saved 2014; kept out of this
+    # repository, SHA-256 3de5f22ccdcb38c29f275b58843b65d577423f423d7e0268b8
+    # 07616016d5a98b). Its 20 names are the Census Bureau's 20 voting districts
+    # of 2020 for the county (the list prints "Hayti 1 & 2", "Hayti Heights",
+    # "Steele" and "Caruthersville 1, 2, 3 & 4", which the Census draws as
+    # Hayti 1 and Hayti 2, Hayti Heights 1,2,3, Steele 1,2,Rural and one
+    # Caruthersville). The precincts put every one of TIGER's 12 townships
+    # whole in one district (Braggadocio, Butler, Concord, Godair, Hayti,
+    # Little River and Pascola in District 1), as RSMo 49.010 asks. The roster
+    # prints First and Second District.
+    "155": {"precincts": {
+                "First District": ["Bragg City", "Braggadocio", "Butler", "Concord", "Deering",
+                                   "Godair", "Hayti 1", "Hayti 2", "Hayti Heights 1,2,3",
+                                   "Homestown", "Pascola", "Wardell"],
+                "Second District": ["Caruthersville", "Cooter", "Cottonwood", "Holland",
+                                    "McCarty", "Steele 1,2,Rural", "Tyler", "Virginia"]},
+            "listed": "2026-12-01"},
+    # Callaway's county clerk (Ronda Miller) forwarded, on 2026-12-01, two
+    # shapefiles from the county's GIS Specialist, one per district, exported
+    # that day from the county's Commissioner District layer and named EASTERN
+    # DISTRICT and WESTERN DISTRICT. Each file's one record carries only the
+    # county's own fields (its name, 2020 people and area), so the file's name
+    # is the district's. The roster prints Eastern and Western District. The
+    # .shp, .shx, .dbf and .prj are kept as sent, renamed eastern.* and
+    # western.*, and held to their SHA-256 below.
+    # Pike's Elections Clerk (Stacey Johnson) e-mailed, on 2026-12-02, two
+    # scanned pages of the county's map (kept out of this repository, SHA-256
+    # cd65f938afff53e12ea17c1a0729c0f874f176e14141413aa074d25929de8f72): the
+    # first colours the Western District red and the Eastern District green,
+    # and the second lays the county's ten townships over it. The line runs
+    # along township lines only. Lined up with TIGER's county outline, 100.0%
+    # of the first page's coloured area falls in a township of the colour's
+    # side (99.9% to 100% per township). A precinct map sent with it (dated
+    # 2018, SHA-256 e0faa8693e29e88eda0645b3b2c4efafe96901797f4c0ab12598c23eb789daa7)
+    # letters the precincts inside the same ten townships. The roster prints
+    # Eastern and Western District.
+    "163": {"townships": {
+                "Eastern District": ["Buffalo", "Calumet", "Prairieville", "Salt River"],
+                "Western District": ["Ashley", "Cuivre", "Hartford", "Indian", "Peno",
+                                     "Spencer"]},
+            "sent": "2026-12-02"},
+    # Washington's county clerk's office (Courtney Robinson, election clerk)
+    # answered the follow-up letter on 2026-12-02 by pointing to the county's
+    # Voting & Political District Map at SEMO GIS, whose Commissioner District
+    # layer is this one (named CommissDistrict, DistNumber 1 and 2). The map
+    # service's copyright reads "Washington County Clerk" and its description
+    # "Temporary service for approval". The roster prints First and Second
+    # District.
+    "221": {"arcgis": ("https://maps.semogis.com/server/rest/services/Washington_CO/"
+                       "WashingtonCo_Districts/MapServer/4"),
+            "field": "DistNumber",
+            "names": {"1": "First District", "2": "Second District"},
+            "clerk": "2026-12-02"},
+    # Morgan's Voter Registration/Elections office (Lynnda Meeker) e-mailed,
+    # on 2026-12-02 after the follow-up letter, one scanned page: a 2025
+    # Mapping Solutions township plat (that publisher's page, kept out of this
+    # repository; SHA-256 4abecc20a8d68950b91abd24cc99e10d5d16a545bd7e19c25d9b1e1efe45de3d)
+    # with a dashed red line between the WESTERN and EASTERN DISTRICT drawn on
+    # it, and pointed to the Assessor for a more detailed map. Lined up with
+    # TIGER's county outline (0.15% of the page's coloured county falls outside
+    # it, about 20 m to a pixel), the line runs along township lines but
+    # through Osage township: every Census 2020 block of Buffalo, Haw Creek and
+    # Richland lies west of it and every block of Mill Creek and Moreau east
+    # (one empty sliver block apart). In Osage it runs along the 2020 precinct
+    # line between Laurie (west) and Gravois Mills and Indian Creek (east):
+    # 454 of Osage's 460 blocks lie on their precinct's side of the red line,
+    # and the other 6 (36 people) are blocks the line crosses. So Osage is
+    # split by those precincts, which may have been redrawn since 2020. The
+    # roster prints Eastern and Western District.
+    "141": {"townships": {
+                "Eastern District": ["Mill Creek", "Moreau"],
+                "Western District": ["Buffalo", "Haw Creek", "Richland"]},
+            "precincts": {"Osage": {
+                "Eastern District": ["Gravois Mills", "Indian Creek"],
+                "Western District": ["Laurie"]}},
+            "sent": "2026-12-02"},
+    # Osage's clerk (Brooke Dudenhoeffer) e-mailed, on 2026-11-19, one scanned
+    # page of a 2026 Mapping Solutions plat book, "Political Townships with
+    # Commissioners' Districts Map" (that publisher's page, kept out of this
+    # repository; SHA-256 f4fb0538ce2b3803e549d8963907fccbcced68defee4af26518594fc4937f848),
+    # and wrote on 2026-12-02 that its blue line down the middle of the county
+    # marks the districts, East and West; the page prints Commissioner District
+    # #2 under the west half and #1 under the east. Lined up with TIGER's
+    # county outline (1.2% of the page's coloured county falls outside it,
+    # about 22 m to a pixel), the line is straight and lies on the range line
+    # between Ranges 8 and 9 West that the page marks at its foot: within a
+    # pixel of TIGER's Linn-Benton and Linn-Crawford township lines, then on
+    # straight through Washington township to the south county line (the
+    # line's pixels there lie a median 2 to 26 m from the township line
+    # carried on). It splits Washington and two of its 2020 precincts
+    # (Rich Fountain and Freeburg), and the Census blocks there do not follow
+    # it (10 blocks lose more than a fifth of their area to the other side),
+    # so Washington is cut along the line itself, carried on from those two
+    # township lines (split_by_line). The roster prints Eastern and Western
+    # District.
+    "151": {"townships": {
+                "Eastern District": ["Benton", "Crawford", "Jefferson"],
+                "Western District": ["Jackson", "Linn"]},
+            "line": {"Washington": {
+                "along": [["Linn", "Benton"], ["Linn", "Crawford"]],
+                "west": "Western District", "east": "Eastern District"}},
+            "sent": "2026-11-19"},
+    # Moniteau's clerk (Roberta Elliott) e-mailed, on 2026-12-04 after the
+    # follow-up letter, a screenshot of a county map titled "Road Districts"
+    # (kept out of this repository; SHA-256 e1154a6293cea9d2e6a798747c14379734e2f5dc50f6b165ee1efd92666fa72a)
+    # and wrote that its purple is the South or Second District and its green
+    # the North or First District; she pointed to the Assessor's office if
+    # that would not do. Lined up with TIGER's county outline (0.18% of the
+    # map's coloured county falls outside it, about 80 m to a pixel), the
+    # colours fall along township lines: Linn's coloured pixels are 100% green
+    # and Walker's 99.4%, and Burris Fork's, Harrison's, Moreau's, Pilot
+    # Grove's and Willow Fork's at least 98.5% purple. Of the 1,124 Census
+    # 2020 blocks with at least 10 coloured pixels, 1,114 lie on their
+    # township's side; the other 10 (1.41 km2, 12 people) lie along the
+    # creek that Walker's southern township line follows, where the map's
+    # colours follow property lines instead, most of them in one empty block
+    # of Pilot Grove (0.86 km2) south of the creek below California. The
+    # statute has a county draw its districts without dividing townships, so
+    # they are drawn from whole townships. The roster prints First and Second
+    # District.
+    "135": {"townships": {
+                "First District": ["Linn", "Walker"],
+                "Second District": ["Burris Fork", "Harrison", "Moreau", "Pilot Grove",
+                                    "Willow Fork"]},
+            "sent": "2026-12-04"},
+    # Adair's clerk's office (Deputy Clerk Tammy Miller) e-mailed, on
+    # 2026-12-07 after the follow-up letter, a PDF of the county's map of the
+    # commission district lines adopted in 2023, "Adair County, Missouri,
+    # Voting Districts-Kirksville" (exported 2023-11-28, marked effective
+    # 1/1/2024; kept out of this repository, SHA-256 5dacde439729ae5fc49c835cb
+    # 3401605d60c267d49c0f198aa21e9daa2b71b93), and wrote that the county has
+    # no GIS or shapefile. The map labels the east part of Kirksville District
+    # 1 and the rest of the county District 2; its dashed orange line runs
+    # along the lines of Kirksville's current voting precincts and the city
+    # limits and splits precinct KV2 along South 1st Street. Those precincts
+    # are newer than the Census Bureau's 2020 voting districts, so neither
+    # townships nor 2020 voting districts draw it. The PDF draws the line as a
+    # path, not a picture, so the path was read from the file and carried onto
+    # the Census map by lining up the map's street centrelines with the Census
+    # Bureau's roads (median 3.6 m in Web Mercator), and each of the county's
+    # 1,511 2020 census blocks put on its side: the TRACED file, whose
+    # "method" says how. Every block the map shades KV1 or Rural Benton is in
+    # the Second District and every block it shades KV3, KV4 or Truman State
+    # University in the First, and the 2020 populations are 12,796 and 12,518.
+    # The Missouri Roster names the seats First and Second District.
+    "001": {"traced": "adair-commission-blocks.json", "sent": "2026-12-07", "fromFile": True},
+    # Greene's GIS office (Anthony Gifford) e-mailed, on 2026-12-03 after the
+    # follow-up letter, a one-page map from ArcMap, "Commission District's in
+    # Greene County" (kept out of this repository; SHA-256 72e7fe9218ee1d2ad98b0f
+    # ca48057c793644cdf3e6b8ac7b17d346dfbcf52a0e): District 1 west and District 2
+    # east, a red line along precinct lines with each precinct named. The
+    # county's own precinct layer, the one the sample ballot map its election
+    # website links to reads (and mo-precincts.json draws), carries a
+    # commission field on each of its 464 records: 52 of its 118 precincts in
+    # 1 and 66 in 2, no precinct in both. Read off the PDF's own drawing (the
+    # red line and the blue precinct labels), every one of the 118 labels lies
+    # on the side of the line the field records. The roster prints First and
+    # Second District.
+    "077": {"ballot": ("https://services6.arcgis.com/E1lZOgrJSlHhpKQQ/arcgis/rest/services/"
+                       "FebSampleBallot/FeatureServer/1"),
+            "layer": "Voter District Outlines",
+            "field": "commission",
+            "names": {"1": "First District", "2": "Second District"},
+            "sent": "2026-12-03"},
+    "027": {"files": {"Eastern District": "callaway-commission-districts/eastern",
+                      "Western District": "callaway-commission-districts/western"},
+            "sha256": {
+                "Eastern District": {
+                    "shp": "b8323e03ce2a96ee0b7e4d0e3ad42adb7100d773343c87a0ebec72d10339af34",
+                    "shx": "df0d860118045cbaa1c53524a906db0406a65086e9e55d60a40ab3e1286af242",
+                    "dbf": "7d7ee666f47503a80781da54d22c8849254cbdbc7a83a17f6e02d359b645d63d",
+                    "prj": "2cb3df10960dd1fbed52369195c67be1af9b6a09d0764cc47f1a1930e4f7a52d"},
+                "Western District": {
+                    "shp": "103bd2f00cdeed7fe5e844ba3046912a1ad2f1efee3117529a96f7c065101301",
+                    "shx": "1a9e988beff3505f35f46a8deb88eb990ee4f58706dc6e2aa3300c02aab9cb7f",
+                    "dbf": "2a642c7da37d7a677391cbcb4ef0fc13cab613b5e1db0c69c737a6198a7a82ac",
+                    "prj": "2cb3df10960dd1fbed52369195c67be1af9b6a09d0764cc47f1a1930e4f7a52d"}},
+            "names": {"Eastern District": "Eastern District",
+                      "Western District": "Western District"},
+            "sent": "2026-12-01"},
+    "059": {"precincts": {
+                "Northern District": ["Benton North", "Grant", "Jasper", "Lincoln", "Miller",
+                                      "Sherman"],
+                "Southern District": ["Benton South", "Jackson", "Sheridan", "Washington",
+                                      "Wilson"]},
+            "listed": "2026-12-01", "approximate": True},
+    "145": {"precincts": {
+                "First District": ["Diamond", "Granby", "Hornet", "Newtonia", "Reding",
+                                   "Ritchey", "Staples East", "Staples West", "Staples #21",
+                                   "Staples #27", "Thurman", "Wentworth"],
+                "Second District": ["Crowder", "East Neosho", "Fairview", "Neosho #1",
+                                    "Neosho #2", "Neosho No. 3", "Neosho #4", "Seneca",
+                                    "Stella", "West Neosho", "Westview"]},
+            "listed": "2026-12-01"},
     # Wayne's clerk's office answered on 2026-10-26 with a map of the county's
     # ten townships (a 2014 Mapping Solutions plat page, kept out of this
     # repository because it is that firm's work; SHA-256 5e415b83d49c7409ba
@@ -320,6 +711,76 @@ SOURCES = {
     # seven precincts it puts whole in one district are whole there, and the
     # 2020 populations are 9,427 and 9,052.
     "186": {"traced": "ste-genevieve-commission-blocks.json", "sent": "2026-10-27"},
+    # Bollinger's clerk's office e-mailed, on 2026-11-18, a page of a 2026
+    # Mapping Solutions plat book, "Political Townships and Commissioners'
+    # Districts Map", kept out of this repository because it is that
+    # publisher's page (SHA-256 65f3c03ed047c5e84d4d31ddd35f081f8584fd9cf394e6
+    # 193e789b20b8cadfe4). Its blue line puts Union, Whitewater, Crooked Creek
+    # and Scopus townships in the 2nd Commissioner's District and Filmore,
+    # Liberty and Wayne in the 1st, and splits Lorance township through
+    # Marble Hill, so the line was traced from the page in Lorance and each of
+    # the county's 927 2020 census blocks put on its side: the TRACED file,
+    # whose "method" says how. The Missouri Roster names the seats First and
+    # Second District.
+    "017": {"traced": "bollinger-commission-blocks.json", "sent": "2026-11-18"},
+    # Lewis's clerk's office e-mailed, on 2026-11-18, a page of a Mapping
+    # Solutions plat book with the line between the two districts drawn on
+    # it, kept out of this repository because it is that publisher's page
+    # (SHA-256 e68da9ede9c3374cb52163a3b905c779ae3ce17d7101af2c409c07ef4ea4f6f7).
+    # The line runs along township lines only: Reddish, Lyon, Dickerson and
+    # Canton townships in the Northern District and La Belle, Salem, Highland
+    # and Union in the Southern. The eight match TIGER's eight.
+    "111": {"townships": {
+                "Northern District": ["Canton", "Dickerson", "Lyon", "Reddish"],
+                "Southern District": ["Highland", "La Belle", "Salem", "Union"]},
+            "sent": "2026-11-18"},
+    # Cedar's county clerk's voter registration office (the clerk is the
+    # county's election authority) answered the letter on 2026-11-23 with the
+    # Assessor's office's copy of the county's "Political Townships of Cedar
+    # County" map (marked "Copyright Cedar County, MO", so not kept here;
+    # SHA-256 80c95c75b8c3c0593181c376ddcb32f3ff7489f0260c4d0bf4393f491afe6501)
+    # with a red line drawn on it, marked Northern and Southern Commission.
+    # The same office wrote that day: "The Associate commissioners boundaries
+    # are the off set through the middle of the map", and that it had
+    # combined the Washington and Jefferson precincts, Madison and North Linn,
+    # and Box and Cedar. The map's typed labels put Washington north of the
+    # line and Washington-Jefferson south of it, so the combined precinct may
+    # lie on both sides; the line is drawn as the map draws it, and the card
+    # says it is not checked against election records. The line runs along
+    # township lines only: Box, Cedar and
+    # Washington north of it, Benton, Jefferson, Linn and Madison south of
+    # it, and the seven match TIGER's seven. Measured 2026-11-24 by lining
+    # the scan up with TIGER's county corners (an affine fit, eight corners,
+    # 104-291 m residuals): every red pixel inside the county lies within
+    # 456 m of TIGER's line between those townships (median 150 m), the
+    # line's step around Jefferson township included.
+    "039": {"townships": {
+                "Northern District": ["Box", "Cedar", "Washington"],
+                "Southern District": ["Benton", "Jefferson", "Linn", "Madison"]},
+            "sent": "2026-11-23"},
+    # Livingston's clerk's office e-mailed, on 2026-10-26, a map of the
+    # county's townships headed by its two commissioner districts, kept out
+    # of this repository as the county's own record (SHA-256 18dd3a44de19
+    # 68bcaa6742e2d91e305413220300e47d2c099dbf15158fc37901). A red line marked
+    # Western and Eastern Commissioner District runs along township lines
+    # only: Jackson, Cream Ridge, Sampsel, Mooresville, Green, Monroe and Blue
+    # Mound townships west of it, and Medicine, Rich Hill, Wheeling,
+    # Chillicothe, Fairview and Grand River east of it. The 13 match TIGER's
+    # 13. The Eastern District holds Chillicothe and most of the county's
+    # people (11,975 to 2,582 in 2020); Chillicothe township alone holds more
+    # than half the county, so no line along whole townships divides it
+    # evenly. The county's own website says the same: its Commissioner page
+    # (livingstoncountymo.gov/commissioner, whose people list the page loads
+    # from the site's own feed, read 2026-11-18 after its robots.txt answered
+    # 404) says the Eastern District Commissioner "is elected by and
+    # represents the following townships: Chillicothe, Fairview, Grand River,
+    # Medicine, Rich Hill, and Wheeling".
+    "117": {"townships": {
+                "Eastern District": ["Chillicothe", "Fairview", "Grand River", "Medicine",
+                                     "Rich Hill", "Wheeling"],
+                "Western District": ["Blue Mound", "Cream Ridge", "Green", "Jackson",
+                                     "Monroe", "Mooresville", "Sampsel"]},
+            "sent": "2026-10-26"},
     # St. Clair's clerk's office answered on 2026-10-28 with a screenshot of
     # the county's map viewer, named "North&South Districts", kept out of
     # this repository because it is the county's image (SHA-256
@@ -415,6 +876,13 @@ SOURCES = {
     "143": {"posted": "new-madrid-commission-blocks.json", "clerk": "2026-10-29"},
     "113": {"viewer": ("phelpsgis", "Lincoln_County_MO", "1", "35"),
             "names": {"DISTRICT I": "First District", "DISTRICT II": "Second District"}},
+    # Lafayette's county clerk (Jessica White) answered the follow-up letter on
+    # the evening of 2026-11-30 that the county's public GIS site has the
+    # lines: "In this instance Commissioner District is what you would select".
+    "107": {"viewer": ("lafayettegis", "Lafayette_County_MO", "3", "51"),
+            "names": {"NORTHERN COMMISSIONER DISTRICT": "Northern District",
+                      "SOUTHERN COMMISSIONER DISTRICT": "Southern District"},
+            "clerk": "2026-11-30"},
     "119": {"viewer": ("christiangis", "McDonald_County_MO", "2", "35"), "field": "district_n",
             "names": {"EASTERN COMMISSIONER DISTRICT": "Eastern District",
                       "WESTERN COMMISSIONER DISTRICT": "Western District"}},
@@ -454,6 +922,10 @@ MAX_GAP = 0.005
 MAX_OVERLAP = 0.0005
 SIMPLIFY_M = 5.0
 FIDELITY_MAX_M = 8.0
+# How far a township line carried on across a township (split_by_line) may
+# stray from straight: Osage's Linn-Benton and Linn-Crawford lines lie within
+# 25.3 m of one line (measured 2026-12-03), one pixel of the county's page.
+LINE_STRAIGHT_M = 40.0
 # A county line drawn by the County card and the line between the districts
 # meet; within this distance of a county line the witness does not count a
 # disagreement (the two files are rounded to 6 decimals on their own).
@@ -541,11 +1013,12 @@ def fetch_viewer(spec):
 
 def fetch_arcgis(spec):
     """A county's own ArcGIS map service layer, queried anonymously. The
-    layer's own name must still be Commissioner Districts, so a renumbered
-    service is caught rather than read as commission districts."""
+    layer's own name must still be Commissioner Districts (or Washington's
+    CommissDistrict), so a renumbered service is caught rather than read as
+    commission districts."""
     url = spec["arcgis"]
     name = _get(url, {"f": "json"}).get("name")
-    if not name or not re.match(r"Commissioners? Districts?$", name):
+    if not name or not re.match(r"Commiss(ioners?)? ?Districts?$", name):
         raise RuntimeError("%s is %r, not the Commissioner Districts layer" % (url, name))
     data = _get(url + "/query", {
         "where": "1=1", "outFields": spec["field"], "returnGeometry": "true",
@@ -554,6 +1027,33 @@ def fetch_arcgis(spec):
         raise RuntimeError("%s: the commissioner layer hit the transfer cap" % url)
     return [(str(f["attributes"].get(spec["field"])), _esri_rings_to_shape(f["geometry"]["rings"]))
             for f in data.get("features") or []]
+
+
+def fetch_ballot(spec):
+    """A county's own precinct layer whose records each carry the commission
+    district they vote in (Greene's, behind its sample ballot map): each
+    district is the union of its records. The layer's own name must still be
+    the one SOURCES names, and every record must carry one of SOURCES's
+    district values, so a renamed layer or a new district value stops the
+    build rather than being drawn."""
+    from shapely.ops import unary_union  # noqa: PLC0415
+    url = spec["ballot"]
+    name = (_get(url, {"f": "json"}).get("name") or "").strip()
+    if name != spec["layer"]:
+        raise RuntimeError("%s is %r, not %r" % (url, name, spec["layer"]))
+    data = _get(url + "/query", {
+        "where": "1=1", "outFields": spec["field"], "returnGeometry": "true",
+        "outSR": "4326", "f": "json"})
+    if data.get("exceededTransferLimit"):
+        raise RuntimeError("%s: the precinct layer hit the transfer cap" % url)
+    parts = {}
+    for f in data.get("features") or []:
+        value = str(f["attributes"].get(spec["field"]))
+        if value not in spec["names"]:
+            raise RuntimeError("%s: a record's %s is %r, not one of %r"
+                               % (url, spec["field"], value, sorted(spec["names"])))
+        parts.setdefault(value, []).append(_esri_rings_to_shape(f["geometry"]["rings"]))
+    return [(value, unary_union(gs).buffer(0)) for value, gs in sorted(parts.items())]
 
 
 def fetch_city(spec, county):
@@ -578,7 +1078,12 @@ def fetch_city(spec, county):
 def fetch_split_township(c3, township, shape_, seats):
     """A township a county splits by precinct, as {seat: part}, from the
     Census Bureau's 2020 voting districts. The precincts named must be every
-    voting district inside the township, and together they must tile it."""
+    voting district inside the township, and together they must cover it.
+    A precinct may reach past the township (Sedalia's ward precincts reach
+    into four neighbouring townships); that part is cut off here, and the
+    neighbouring township is drawn whole in the district SOURCES names.
+    A county listed precinct by precinct (Newton) passes the whole county as
+    the township."""
     from shapely.ops import unary_union  # noqa: PLC0415
     data = _get(VTD2020, {
         "where": "STATE='%s' AND COUNTY='%s'" % (STATE, c3),
@@ -595,11 +1100,50 @@ def fetch_split_township(c3, township, shape_, seats):
         raise RuntimeError("county %s %s: SOURCES names precincts %r, the Census draws %r"
                            % (c3, township, sorted(named), sorted(inside)))
     whole = unary_union(list(inside.values()))
-    if whole.symmetric_difference(shape_).area > 0.001 * shape_.area:
-        raise RuntimeError("county %s: the %s precincts do not tile the township"
+    if shape_.difference(whole).area > 0.001 * shape_.area:
+        raise RuntimeError("county %s: the %s precincts do not cover the township"
                            % (c3, township))
     return {seat: unary_union([inside[p] for p in ps]).intersection(shape_)
             for seat, ps in seats.items()}
+
+
+def split_by_line(c3, township, shapes, cut):
+    """A township a county's map cuts with a straight line that runs on from
+    a township line (Osage's Washington, cut along the range line between
+    Ranges 8 and 9 West), as {seat: part}. The line is fitted through the
+    edges that the township pairs in cut["along"] share, which must run
+    north-south and lie within LINE_STRAIGHT_M of one straight line, and is
+    carried on across the township; the part west of it is cut["west"]'s."""
+    from pyproj import Transformer  # noqa: PLC0415
+    from shapely.geometry import Polygon  # noqa: PLC0415
+    from shapely.ops import transform as shp_transform  # noqa: PLC0415
+    fwd = Transformer.from_crs("EPSG:4326", CRS_EQUAL_AREA, always_xy=True).transform
+    inv = Transformer.from_crs(CRS_EQUAL_AREA, "EPSG:4326", always_xy=True).transform
+    pts = []
+    for a, b in cut["along"]:
+        edge = shp_transform(fwd, shapes[a]).boundary.intersection(
+            shp_transform(fwd, shapes[b]).boundary)
+        got = [xy for g in getattr(edge, "geoms", [edge]) for xy in getattr(g, "coords", [])]
+        if len(got) < 2:
+            raise RuntimeError("county %s: %s and %s share no edge" % (c3, a, b))
+        pts += got
+    # least squares x = x0 + slope * y
+    n = float(len(pts))
+    my, mx = sum(y for _, y in pts) / n, sum(x for x, _ in pts) / n
+    slope = (sum((y - my) * (x - mx) for x, y in pts) / sum((y - my) ** 2 for _, y in pts))
+    x0 = mx - slope * my
+    stray = max(abs(x - (x0 + slope * y)) for x, y in pts)
+    if abs(slope) > 0.1 or stray > LINE_STRAIGHT_M:
+        raise RuntimeError("county %s: the township line to carry on is not straight "
+                           "(slope %.3f, a point %.1f m off)" % (c3, slope, stray))
+    part = shp_transform(fwd, shapes[township])
+    lo, hi = part.bounds[1] - 1000.0, part.bounds[3] + 1000.0
+    west_of = Polygon([(x0 + slope * lo, lo), (x0 + slope * hi, hi),
+                       (x0 + slope * hi - 1e5, hi), (x0 + slope * lo - 1e5, lo)]).segmentize(100.0)
+    west, east = part.intersection(west_of), part.difference(west_of)
+    if min(west.area, east.area) < 0.01 * part.area:
+        raise RuntimeError("county %s: the line does not cut %s" % (c3, township))
+    return {cut["west"]: shp_transform(inv, west), cut["east"]: shp_transform(inv, east)}
 
 
 def fetch_townships(c3, spec):
@@ -617,7 +1161,8 @@ def fetch_townships(c3, spec):
     for f in data.get("features") or []:
         shapes[f["attributes"]["BASENAME"]] = _esri_rings_to_shape(f["geometry"]["rings"])
     split = spec.get("precincts") or {}
-    named = [t for ts in spec["townships"].values() for t in ts] + list(split)
+    cut = spec.get("line") or {}
+    named = [t for ts in spec["townships"].values() for t in ts] + list(split) + list(cut)
     if sorted(named) != sorted(shapes) or len(set(named)) != len(named):
         raise RuntimeError("county %s: SOURCES names townships %r, the Census draws %r"
                            % (c3, sorted(named), sorted(shapes)))
@@ -627,6 +1172,12 @@ def fetch_townships(c3, spec):
             raise RuntimeError("county %s %s: split among %r, not the districts %r"
                                % (c3, township, sorted(seats), sorted(parts)))
         for seat, part in fetch_split_township(c3, township, shapes[township], seats).items():
+            parts[seat].append(part)
+    for township, line in cut.items():
+        if sorted((line["west"], line["east"])) != sorted(parts):
+            raise RuntimeError("county %s %s: cut between %r, not the districts %r"
+                               % (c3, township, sorted((line["west"], line["east"])), sorted(parts)))
+        for seat, part in split_by_line(c3, township, shapes, line).items():
             parts[seat].append(part)
     return [(seat, unary_union(ps).buffer(0)) for seat, ps in sorted(parts.items())]
 
@@ -676,10 +1227,11 @@ def _source_kind(spec):
     return ("cole" if "zip" in spec else "traced" if "traced" in spec
             else "posted" if "posted" in spec
             else "city" if "city" in spec
+            else "ballot" if "ballot" in spec
             else "arcgis" if "arcgis" in spec
             else "listed" if "listed" in spec
             else "townships" if "townships" in spec
-            else "sent" if "file" in spec else "viewer")
+            else "sent" if "file" in spec or "files" in spec else "viewer")
 
 
 def _dbf_rows(raw):
@@ -744,7 +1296,13 @@ def _raw_file(spec, ext):
 
 
 def read_sent(spec):
-    """A shapefile a county sent, kept under data/source/raw/."""
+    """A shapefile a county sent, kept under data/source/raw/; or, under
+    "files", one shapefile per district, named for the district it draws."""
+    if "files" in spec:
+        from shapely.ops import unary_union  # noqa: PLC0415
+        return [(seat, unary_union([g for _, g in read_sent(
+                    {"file": stem, "sha256": spec["sha256"][seat], "field": None})]).buffer(0))
+                for seat, stem in sorted(spec["files"].items())]
     from pyproj import Transformer  # noqa: PLC0415
     t = Transformer.from_crs(_raw_file(spec, "prj").decode("latin-1"), "EPSG:4326",
                              always_xy=True)
@@ -796,6 +1354,12 @@ def build_county(c3, spec, county_feature, roster, today):
     if "townships" in spec:
         got = fetch_townships(c3, spec)
         spec = dict(spec, names={seat: seat for seat in spec["townships"]})
+    elif "precincts" in spec:
+        # a whole county listed precinct by precinct: one "township" the size of the county
+        parts = fetch_split_township(c3, name, shape(county_feature["geometry"]).buffer(0),
+                                     spec["precincts"])
+        got = sorted(parts.items())
+        spec = dict(spec, names={seat: seat for seat in parts})
     elif "traced" in spec or "posted" in spec or "blocks" in spec:
         got = fetch_traced(c3, spec)
         spec = dict(spec, names={seat: seat for seat, _ in got})
@@ -803,7 +1367,8 @@ def build_county(c3, spec, county_feature, roster, today):
         got = fetch_city(spec, shape(county_feature["geometry"]).buffer(0))
         spec = dict(spec, names={seat: seat for seat, _ in got})
     else:
-        got = (fetch_zip(spec) if "zip" in spec else read_sent(spec) if "file" in spec
+        got = (fetch_zip(spec) if "zip" in spec else read_sent(spec) if "file" in spec or "files" in spec
+               else fetch_ballot(spec) if "ballot" in spec
                else fetch_arcgis(spec) if "arcgis" in spec else fetch_viewer(spec))
     if len(got) != 2:
         raise RuntimeError("%s: the source answers %d districts, not 2" % (name, len(got)))
@@ -896,10 +1461,18 @@ def build_county(c3, spec, county_feature, roster, today):
             feats[-1]["properties"]["describedOn"] = spec["described"]
             feats[-1]["properties"]["city"] = spec["cityName"]
             feats[-1]["properties"]["cityDistrict"] = spec["inside"]
+        if spec.get("precincts"):
+            feats[-1]["properties"]["byPrecinct"] = True
+            if "townships" not in spec:
+                feats[-1]["properties"]["precinctsOnly"] = True
+        if spec.get("line"):
+            feats[-1]["properties"]["byLine"] = True
+        if spec.get("fromFile"):
+            feats[-1]["properties"]["fromFile"] = True
+        if spec.get("approximate"):
+            feats[-1]["properties"]["approximate"] = True
         if spec.get("listed"):
             feats[-1]["properties"]["listedOn"] = spec["listed"]
-            if spec.get("precincts"):
-                feats[-1]["properties"]["byPrecinct"] = True
             if spec.get("blocks"):
                 feats[-1]["properties"]["byStreet"] = True
     people = {spec["names"][n]: 0 for n in names}
@@ -1084,6 +1657,16 @@ def check_problems(fc, records, counties, roster):
             problems.append("%s: read %r is not a date" % (where, p.get("read")))
         if bool(p.get("byStreet")) != ("blocks" in spec):
             problems.append("%s: byStreet %r" % (where, p.get("byStreet")))
+        if bool(p.get("byPrecinct")) != ("precincts" in spec):
+            problems.append("%s: byPrecinct %r" % (where, p.get("byPrecinct")))
+        if bool(p.get("precinctsOnly")) != ("precincts" in spec and "townships" not in spec):
+            problems.append("%s: precinctsOnly %r" % (where, p.get("precinctsOnly")))
+        if bool(p.get("byLine")) != ("line" in spec):
+            problems.append("%s: byLine %r" % (where, p.get("byLine")))
+        if bool(p.get("fromFile")) != bool(spec.get("fromFile") and "traced" in spec):
+            problems.append("%s: fromFile %r" % (where, p.get("fromFile")))
+        if bool(p.get("approximate")) != bool(spec.get("approximate")):
+            problems.append("%s: approximate %r" % (where, p.get("approximate")))
         if "traced" in spec or "posted" in spec or "blocks" in spec:
             t = read_traced(spec)
             listed = [g for gs in t["blocks"].values() for g in gs]

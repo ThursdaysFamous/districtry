@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "39.16384,-119.76637"; // Nevada State Capitol, 101 North Carson Street, Carson City
-const OFFLINE = ["county", "us-house", "nv-senate", "nv-assembly"];
-const EXPECT_DISTRICT = { "county": "Carson City", "us-house": "2", "nv-senate": "16", "nv-assembly": "40" };
+const OFFLINE = ["county", "us-house", "nv-senate", "nv-assembly", "nv-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Carson City", "us-house": "2", "nv-senate": "16", "nv-assembly": "40", "nv-judicial-district": "1st Judicial District", "voting-precinct": "Precinct 401.1" };
 const NEGATIVE_POINT = "42.15000,-115.50000"; // Owyhee County, Idaho, about 17 km north of the Nevada line and 40 km east of the Duck Valley Reservation — outside Nevada and inside permalink_gate, so the app answers a selection there and every shipped layer correctly returns nothing. MOVED 2026-11-12 FROM 42.15, -116.0, 41 km west, when the Tribal Government layer shipped: that layer draws the whole Duck Valley Reservation, its Idaho half included, and the old point lay about 0.9 km inside the reservation's northern edge, so validate_index.py found it inside data/app/tribal-areas.json. Measured that day from the shipped files: the Idaho app's own county outlines (id/data/app/state-counties.json, from TIGERweb) put the new point in Owyhee County, it is inside Idaho's outline in fleet-outlines.json and no other, and none of this app's shipped boundary files contains it. The old point had been measured 2026-11-10, when TIGERweb's state layer named Idaho there (controls: the State Capitol returns Nevada, and a point in the open Pacific returns no state). Every neighbour of Nevada is a live app since Idaho's go-live (batch 4 of the state-level launch, 2026-11-12), and measured that day on a 0.05-degree grid no ground in this app's gate lies more than 2 km from every outline in fleet-outlines.json, so the point is inside Idaho's outline wherever it goes. That is all right: the checks that use it boot on it or select it, which asks only that it be outside Nevada and outside every shipped boundary file, and a selection the app makes itself never leaves; the click that had to stay here became an Idaho routing case in the change that published Idaho, and the click-stays-here check went with it, the way Kentucky's and Tennessee's points stayed put once every neighbour was served.
 const APP_NAME = "districtry Nevada";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "NevadaExplorer";
@@ -645,7 +645,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -807,26 +811,28 @@ try {
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
     const LOCAL = /Not named here/;
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3260600", NAME: "Reno city", BASENAME: "Reno", STATE: "32", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Reno city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, LOCAL],
-        reject: [/city and a county in one government/]
+        want: [/Reno city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Vice Mayor/, /How the seats are elected/, /elected by the whole city/],
+        reject: [/city and a county in one government/, LOCAL]
       },
       {
         name: "Carson City says it is a city and a county in one government",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3209700", NAME: "Carson City", BASENAME: "Carson City", STATE: "32", LSADC: "00", FUNCSTAT: "A" },
-        want: [/Carson City/, /a city and a county in one government/, /Your mayor and supervisors/, LOCAL],
-        reject: [/Incorporated city —/, /Your mayor and council/]
+        want: [/Carson City/, /a city and a county in one government/, /Supervisor, Ward 1/, /elected by the whole city/],
+        reject: [/Incorporated city —/, /Your mayor and council/, LOCAL]
       },
       {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "3299999", NAME: "Nowhere village", BASENAME: "Nowhere", STATE: "32", LSADC: "47", FUNCSTAT: "A" },
-        want: [/Nowhere village/],
+        want: [/Nowhere village/, LOCAL, /Las Vegas, Henderson, Reno, North Las Vegas, Sparks and Carson City/],
         reject: [/local government over this point/]
       },
       {
@@ -835,7 +841,28 @@ try {
         props: { GEOID: "3200060", NAME: "Washoe County School District", STATE: "32" },
         want: [/Washoe County School District/],
         reject: []
-      }
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3251094140", NAME: "Carson City CCD", BASENAME: "Carson City", STATE: "32", COUNTY: "510", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Carson City/, /Carson City/, /no one is elected from it/, /no township governments/, /outside a city the county governs/],
+        reject: [/Carson City CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3251094140", NAME: "Carson City CCD", BASENAME: "Carson City", STATE: "32", COUNTY: "510", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Carson City/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "3251094140", NAME: "Carson City CCD", BASENAME: "Carson City", STATE: "32", COUNTY: "510", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Carson City/, /Carson City/],
+        reject: [/Government/]
+      },
     ];
 
     for (const c of cases) {
@@ -905,6 +932,30 @@ try {
     await context.close();
   }
 
+
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Carson City CCD, Carson City
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Carson City/, /Carson City/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
 
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
@@ -977,33 +1028,124 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO, AND CARSON CITY SAYS WHY
-  //    ITS GOVERNMENT IS ONE. No list of county officials has been read (gap
-  //    nv-county-officials), so the card must say nobody is named rather than
-  //    leave a reader to assume the list is empty, and Carson City's card must
-  //    not claim a board of county commissioners for a county that has none.
-  //    The Capitol is in Carson City, so Reno City Hall carries the ordinary
-  //    county case. Which county holds each point is read from the shipped
-  //    county file, so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES EACH COUNTY'S COMMISSIONERS AND SAYS WHO ELECTS
+  //    THEM, AND CARSON CITY SAYS WHY ITS GOVERNMENT IS ONE. Every name is
+  //    read from the shipped roster (nv-county-commissioners.json) for the
+  //    county the shipped county file puts the point in, so the fixture moves
+  //    with a rebuild. Clark elects by district, and its card says the County
+  //    Commission District layer draws its districts; Washoe elects by
+  //    district, which is not drawn; Douglas
+  //    elects every seat countywide; Elko's page does not say, and the card
+  //    must then claim neither; Esmeralda's page was read by hand; Lincoln's
+  //    page names no one for one seat. Carson City's card must not claim a
+  //    board of county commissioners for a county that has none.
   {
     const counties = shipped("state-counties.json");
+    const roster = shipped("nv-county-commissioners.json");
     const RENO = "39.52630,-119.81244"; // Reno City Hall, 1 East First Street
     const cases = [
       { name: "Carson City's County card at the Capitol says the city and county are one government", point: POINT,
-        want: [/County government/, /a city and a county in one government/], reject: [/county commissioners/] },
-      { name: "the County card at Reno City Hall says no county official is named", point: RENO,
-        want: [/County officials/, /board of county commissioners/, /None of them is named here yet/], reject: [/one government/] },
+        want: [/County government/, /a city and a county in one government/, /The City card names them/],
+        reject: [/County commissioners/, /Commissioner,/] },
+      { name: "the County card at Reno City Hall names Washoe's five commissioners, each elected by one district, and says the districts are not drawn",
+        point: RENO,
+        want: [/Commissioner, District 1/, /elected by District 1/, /does not draw Washoe County's districts/, /January 4, 2027/],
+        reject: [/elected by the whole county/, /one government/] },
+      { name: "the County card in Las Vegas names Clark's seven commissioners, each elected by one district, and says the layer draws the districts",
+        point: "36.16760,-115.14650",
+        want: [/Commissioner, District A/, /elected by District A/, /The County Commission District layer draws Clark County's districts/],
+        reject: [/elected by the whole county/, /does not draw/] },
+      { name: "the County card in Minden names Douglas's commissioners, each elected by the whole county",
+        point: "38.95410,-119.76600",
+        want: [/elected by the whole county/, /Commissioner, District 5/],
+        reject: [/elected by District/, /does not say whether/] },
+      { name: "the County card in Elko says the county's page does not say who elects each seat, and claims neither",
+        point: "40.83240,-115.76310",
+        want: [/does not say whether the whole county or only a district's voters elect each seat/, /cell 775/],
+        reject: [/elected by the whole county/, /elected by District/] },
+      { name: "the County card in Goldfield says Esmeralda's page was read once by hand",
+        point: "37.70860,-117.23560",
+        want: [/county's website is closed to this app's automated reader/, /read once by hand/],
+        reject: [/city's website/] },
+      { name: "the County card in Pioche says Lincoln's page names no one for one seat",
+        point: "37.92970,-114.45220",
+        want: [/names no one for District A/, /1 of the 5 seats/],
+        reject: [] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const board = roster[String(at.GEOID)] || { seats: [] };
+      const names = board.seats.filter((s) => s.name).map((s) => s.name);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(names.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
       check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+    // a roster that fails to load leaves the card standing and says so
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${RENO}&layers=county`, async (p) => {
+      await p.route("**/data/app/nv-county-commissioners.json", (r) => r.fulfill({ status: 503, body: "down" }));
+    });
+    const info = await cardText(page, "county");
+    const text = info.text || "";
+    check("the County card still names the county, and names nobody, when the commissioners file fails",
+      !info.error && /Washoe County/.test(text) && /did not load, so no name is shown/.test(text) && !/Commissioner, District/.test(text),
+      `text=${text.slice(0, 160)}`);
+    await context.close();
+  }
+
+  // 9b. THE COUNTY COMMISSION DISTRICT LAYER DRAWS CLARK COUNTY
+  //     (nv-commission-districts.json, since 2026-12-03). The district at each
+  //     point and the commissioner's name are read from the shipped files, so
+  //     the fixture moves with a rebuild.
+  //       - In downtown Las Vegas and at build_nv_commission_districts.py's own
+  //         `inside` point (District A, which its --check holds there) the
+  //         card names the district and its own commissioner alone, and whose
+  //         map the line is drawn from.
+  //       - At Reno City Hall, in Washoe County, whose map is not drawn, and at
+  //         the Capitol, in Carson City, the layer hides and stays on.
+  {
+    const districts = shipped("nv-commission-districts.json");
+    const roster = shipped("nv-county-commissioners.json");
+    for (const point of ["36.16760,-115.14650", "35.55871,-114.99640"]) {
+      const hits = propsAt(districts, point);
+      const unit = hits[0] || {};
+      const board = roster[String(unit.geoid)] || { seats: [] };
+      const own = board.seats.filter((s) => s.byWard && s.ward === unit.ward && s.name).map((s) => s.name);
+      const others = board.seats.filter((s) => s.byWard && s.ward !== unit.ward && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      check(`the County Commission District card at ${point} names ${unit.label || "?"} and its own commissioner alone`,
+        !info.error && hits.length === 1 && unit.city === "Clark County" && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          text.includes(unit.label) && /Clark County's own map of its commission districts/.test(text) &&
+          /drawn here to within 4 metres/.test(text),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["at Reno City Hall, in Washoe County, whose map is not drawn", "39.52630,-119.81244"],
+                                  ["at the Capitol, in Carson City", POINT]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      check(`the County Commission District layer hides ${where}`,
+        hidden && stillOn && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn}`);
       await context.close();
     }
   }
@@ -1168,6 +1310,132 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("35 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE SIX CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND THE WARDS OF LAS VEGAS, HENDERSON, RENO, NORTH LAS VEGAS AND
+  //     SPARKS ARE DRAWN (nv-city-councils.json and nv-city-wards.json, since
+  //     2026-11-28). The ward at each point and every name are read from the
+  //     shipped files, so the fixture moves with a rebuild. Each ward point is
+  //     800 m or more inside its ward on the map it is drawn from
+  //     (city_ward_maps --check holds it there).
+  //       - The City card at the Capitol, in Carson City, names the mayor and
+  //         the four supervisors, says the whole city elects each and that the
+  //         page was read once by hand, and says nothing of drawn wards; in
+  //         Las Vegas it names all 7 and says the City Council District layer
+  //         draws its wards; in Henderson it names all 5 and says the page was
+  //         read once by hand.
+  //       - The ward card in each of the five cities names the ward's one
+  //         member alone and says the whole city elects the mayor; in Reno
+  //         that member is the vice mayor, elected to the council by the ward.
+  //       - In Paradise, which no city governs, no ward is drawn, and the ward
+  //         card says which cities it draws.
+  {
+    const wards = shipped("nv-city-wards.json");
+    const councils = shipped("nv-city-councils.json");
+    const LAS_VEGAS = "36.18096,-115.24241";
+    const HENDERSON = "35.96084,-115.10770";
+    const RENO = "39.48910,-119.76715";
+    const NORTH_LAS_VEGAS = "36.28208,-115.14708";
+    const SPARKS = "39.59635,-119.72435";
+    const PARADISE = "36.08715,-115.13552";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "3209700", word: "Carson City", count: 5,
+        want: [/Supervisor, Ward 1/, /elected by the whole city/, /read once by hand in a web browser/],
+        reject: [/this point is in/, /elected by Ward/] },
+      { point: LAS_VEGAS, geoid: "3240000", word: "Las Vegas city", count: 7,
+        want: [/City Council District layer draws Las Vegas's wards|City Council District layer draws Las Vegas' wards/,
+          /Council, Ward 1/, /elected by Ward 1/], reject: [/read once by hand/] },
+      { point: HENDERSON, geoid: "3231900", word: "Henderson city", count: 5,
+        want: [/read once by hand in a web browser/, /City Council District layer draws Henderson's wards/], reject: [] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: LAS_VEGAS, geoid: "3240000", label: "Ward 1", word: "Las Vegas",
+        drawn: "City of Las Vegas' own map of its wards" },
+      { point: HENDERSON, geoid: "3231900", label: "Ward 2", word: "Henderson",
+        drawn: "City of Henderson's own map of its wards" },
+      { point: RENO, geoid: "3260600", label: "Ward 3", word: "Reno",
+        drawn: "City of Reno's own map of its wards", extra: /Vice Mayor[\s\S]*elected to the council by Ward 3/ },
+      { point: NORTH_LAS_VEGAS, geoid: "3251800", label: "Ward 4", word: "North Las Vegas",
+        drawn: "Clark County's map of North Las Vegas' wards" },
+      { point: SPARKS, geoid: "3268400", label: "Ward 5", word: "Sparks",
+        drawn: "City of Sparks' own map of its wards" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          /Elected by the whole city\s*The mayor\./.test(text) && text.includes(c.drawn) &&
+          (!c.extra || c.extra.test(text)),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${PARADISE}&layers=city-ward`);
+    const none = await cardText(page, "city-ward");
+    check("a point in Paradise is in no drawn ward, and the ward card says which cities it draws",
+      propsAt(wards, PARADISE).length === 0 && !none.error &&
+        /not in a council ward this map draws/.test(none.text || "") &&
+        /Las Vegas, Henderson, Reno, North Las Vegas and Sparks/.test(none.text || "") &&
+        /Carson City elects its mayor and supervisors by the whole city/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
+  }
+
+  // 12. Voting Precinct, from the Secretary of State's map of the precincts for
+  //     2026: downtown Las Vegas gives the Clark County precinct the shipped
+  //     file puts there, numbered as that map writes it, the sentence naming
+  //     the map, and the footer link to the Secretary's 2026 polling places.
+  {
+    const precincts = shipped("nv-precincts.json");
+    const LAS_VEGAS = "36.16760,-115.14650"; // downtown Las Vegas; its county is read from the file
+    const hits = propsAt(precincts, LAS_VEGAS);
+    const unit = hits[0] || {};
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${LAS_VEGAS}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card in Las Vegas names the Clark precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "32003" && !!unit.name &&
+        text.includes("Precinct " + unit.name) && /Clark County/.test(text) &&
+        /From the Nevada Secretary of State's map of the precincts for 2026\./.test(text) &&
+        /No one to public office/.test(text) &&
+        /2026 polling places/.test(link.text) && link.href.includes("nvsos.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(-260)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

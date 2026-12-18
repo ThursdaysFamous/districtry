@@ -134,7 +134,7 @@ INSTANCES = {
 # The installed app's launcher, app/index.html, is listed with them for its one
 # fence, the Google Play app's mark: a place shared into that app arrives at
 # the launcher, which must set the mark before it hands on (see the page).
-ROOT_SUBPAGES = ["privacy.html", "sponsorship.html", "traffic.html", "app/index.html"]
+ROOT_SUBPAGES = ["privacy.html", "sponsorship.html", "traffic.html", "data.html", "app/index.html"]
 
 
 # A discovered page that carries NO ENGINE fence is not composed and is named

@@ -44,7 +44,7 @@ permissions:
 jobs:
   mirror:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 120
     steps:
       # Pushed and PR-opened as BOT_PR_TOKEN so the resulting PR actually runs
       # CI; a PR opened with the default GITHUB_TOKEN fires no workflows.
@@ -67,7 +67,10 @@ jobs:
           pip install -c scripts/requirements.txt shapely numpy mapbox-vector-tile pmtiles jsonschema
 
       - name: Re-mirror every TIGERweb layer
-        timeout-minutes: 45
+        # A week when the Census moves nearly every set fetches them all: 36
+        # minutes on 2026-12-14, and two runs on 2026-12-17 stopped at the
+        # old 45 with 190 and 176 of 220 layers done.
+        timeout-minutes: 100
         run: |
           python3 scripts/mirror_tiger_tiles.py --refresh
           python3 scripts/mirror_tiger_tiles.py --check

@@ -1168,7 +1168,7 @@
   "body": "City Council",
   "how": "Each of the city's six districts elects its own council member, and three more members are elected by the whole city, as is the mayor. Until 2025 the whole city also voted in each district's final election: District 5's member was elected that way in 2023, and the other five were elected by their own districts' voters in November 2025.",
   "name": "Knoxville",
-  "note": "The city's six districts are not drawn on this map yet: the only copy of their lines published as data, from Knoxville and Knox County's mapping agency (KGIS), reserves all rights and allows no copy without its written permission.",
+  "note": "As listed on Knoxville's own website. The city's six districts are not drawn on this map yet: the only copy of their lines published as data, from Knoxville and Knox County's mapping agency (KGIS), reserves all rights and allows no copy without its written permission.",
   "read": "2026-10-17",
   "seats": [
    {
@@ -1316,7 +1316,7 @@
   "body": "City Council",
   "how": "Each of the city's six wards elects its own councilor. The mayor is elected by the whole city.",
   "name": "Lebanon",
-  "note": "The mayor's name is from the city's staff directory listing for the Mayor's Office. The city's six wards are not drawn on this map yet: they are published only as the Wilson County Election Commission's PDF files.",
+  "note": "As listed on Lebanon's own website, the mayor's name from the city's staff directory listing for the Mayor's Office. The city's six wards are not drawn on this map yet: they are published only as the Wilson County Election Commission's PDF files.",
   "read": "2026-10-17",
   "seats": [
    {
@@ -1568,7 +1568,11 @@
     "ward": "9"
    }
   ],
-  "wardWord": "District"
+  "wardWord": "District",
+  "wardWords": {
+   "8": "Super District",
+   "9": "Super District"
+  }
  },
  "4750280": {
   "body": "City Council",

@@ -1,0 +1,1290 @@
+{
+ "23001": {
+  "ballot2026": [
+   "District 2",
+   "District 3",
+   "District 5",
+   "District 7"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Androscoggin County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Shukri Idris Abdirahman",
+    "partOf": [
+     "Lewiston"
+    ],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [],
+    "writeIn": true
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Roland L. Poirier",
+    "partOf": [
+     "Lewiston"
+    ],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": []
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Brian Ames",
+    "partOf": [
+     "Lewiston"
+    ],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Durham",
+     "Greene"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Garrett Paul Mason",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 4",
+    "towns": [
+     "Lisbon",
+     "Sabattus",
+     "Wales"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Andrew Taylor Lewis",
+    "partOf": [
+     "Auburn"
+    ],
+    "party": "Democratic",
+    "seat": "District 5",
+    "towns": []
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Jane E. Pentheny",
+    "partOf": [
+     "Auburn"
+    ],
+    "party": "Democratic",
+    "seat": "District 6",
+    "towns": [
+     "Mechanic Falls",
+     "Poland"
+    ],
+    "writeIn": true
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Sally A. Christner",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 7",
+    "towns": [
+     "Leeds",
+     "Livermore",
+     "Livermore Falls",
+     "Minot",
+     "Turner"
+    ]
+   }
+  ],
+  "size": 7
+ },
+ "23003": {
+  "ballot2026": [
+   "District 1"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Aroostook County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "William Dobbins",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Amity",
+     "Benedicta/Silver Ridge Twps",
+     "Blaine",
+     "Bridgewater",
+     "Crystal",
+     "Dyer Brook",
+     "Easton",
+     "Fort Fairfield",
+     "Glenwood Plt",
+     "Hammond",
+     "Haynesville",
+     "Hersey",
+     "Hodgdon/Cary Twp",
+     "Houlton",
+     "Island Falls",
+     "Linneus",
+     "Littleton",
+     "Ludlow",
+     "Macwahoc Plt/Molunkus Twp",
+     "Mars Hill",
+     "Merrill",
+     "Molunkus Twp",
+     "Molunkus Twp/T1 R5 WELS",
+     "Monticello",
+     "Moro Plt",
+     "New Limerick",
+     "Oakfield",
+     "Orient",
+     "Reed Plt",
+     "Sherman",
+     "Smyrna",
+     "Weston"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Paul J. Underwood",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Ashland",
+     "Caribou",
+     "Castle Hill",
+     "Chapman",
+     "E Twp",
+     "Mapleton",
+     "Oxbow North Twp",
+     "Presque Isle",
+     "T11 R4 WELS Twp",
+     "T7 R5 WELS Twp",
+     "TD R2 WELS Twp",
+     "Washburn",
+     "Westfield"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Daniel Victor Deveau",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Allagash",
+     "Caswell",
+     "Connor Twp",
+     "Cross Lake Twp",
+     "Cyr Plantation",
+     "Eagle Lake/T15 R6 WELS Twp",
+     "Fort Kent",
+     "Frenchville",
+     "Garfield Plantation",
+     "Grand Isle",
+     "Hamlin",
+     "Limestone",
+     "Madawaska",
+     "Madawaska Lake Twp",
+     "Masardis",
+     "Nashville Plt",
+     "New Canada",
+     "New Sweden",
+     "Perham",
+     "Portage Lake",
+     "Saint Agatha",
+     "Saint Francis",
+     "Saint John Plantation",
+     "Stockholm",
+     "T15 R6 WELS Twp",
+     "Van Buren",
+     "Wade",
+     "Wallagrass",
+     "Westmanland",
+     "Winterville Plt",
+     "Woodland"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23005": {
+  "ballot2026": [
+   "District 3",
+   "District 4",
+   "District 5"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Cumberland County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Jean-Marie Caterina",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Baldwin",
+     "Bridgton",
+     "Gorham",
+     "Scarborough",
+     "Sebago",
+     "Standish"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Thomas M. Tyler",
+    "partOf": [],
+    "party": "Unenrolled",
+    "seat": "District 2",
+    "towns": [
+     "Casco",
+     "Falmouth",
+     "Frye Island",
+     "Gray",
+     "Harrison",
+     "Naples",
+     "New Gloucester",
+     "Raymond",
+     "Windham"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Stephen F. Gorden",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Brunswick",
+     "Chebeague Island",
+     "Cumberland",
+     "Freeport",
+     "Harpswell",
+     "Long Island",
+     "North Yarmouth",
+     "Pownal",
+     "Yarmouth"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Patricia A. Smith",
+    "partOf": [
+     "Portland"
+    ],
+    "party": "Democratic",
+    "seat": "District 4",
+    "towns": [
+     "Cape Elizabeth",
+     "South Portland",
+     "Westbrook"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "James F. Cloutier",
+    "partOf": [
+     "Portland"
+    ],
+    "party": "Democratic",
+    "seat": "District 5",
+    "towns": []
+   }
+  ],
+  "size": 5
+ },
+ "23007": {
+  "ballot2026": [
+   "District 4",
+   "District 5"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Franklin County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Thomas B. Saviello",
+    "partOf": [
+     "Farmington"
+    ],
+    "party": "Independent",
+    "seat": "District 1",
+    "towns": [
+     "Temple",
+     "Wilton"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Fenwick L. Fowler",
+    "partOf": [
+     "Farmington"
+    ],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": []
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Thomas H. Skolfield",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Avon",
+     "Carthage",
+     "Coplin Plantation",
+     "Eustis/Twps",
+     "Phillips",
+     "Rangeley",
+     "Rangeley Plt",
+     "Sandy River Plantation",
+     "Strong",
+     "Washington Twp",
+     "Weld"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Robert Carlton",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 4",
+    "towns": [
+     "Carrabassett Valley",
+     "Dallas Plt",
+     "Freeman/Salem Twp",
+     "Industry",
+     "Kingfield",
+     "Madrid Twp",
+     "New Sharon",
+     "New Vineyard",
+     "Wyman Twp"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Jeffrey P. Gilbert",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 5",
+    "towns": [
+     "Chesterville",
+     "Jay"
+    ]
+   }
+  ],
+  "size": 5
+ },
+ "23009": {
+  "ballot2026": [
+   "District 2"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Hancock County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "William F. Clark",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Amherst",
+     "Aurora",
+     "Blue Hill",
+     "Eastbrook",
+     "Ellsworth/Fletchers Landing Twp",
+     "Gouldsboro/T7 SD Twp",
+     "Great Pond",
+     "Mariaville",
+     "Osborn",
+     "Otis",
+     "Sorrento",
+     "Sullivan",
+     "Surry",
+     "T10 SD Twp (Cherryfield)",
+     "T10 SD Twp (Milbridge)",
+     "T22 MD Twp (Beddington)",
+     "T3 ND Twp (Burlington)",
+     "T7 SD Twp (Steuben)",
+     "T9/T10 SD Twp (Franklin)",
+     "Waltham",
+     "Winter Harbor"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "John A. Wombacher",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": [
+     "Brooklin",
+     "Brooksville",
+     "Bucksport",
+     "Castine",
+     "Dedham",
+     "Deer Isle",
+     "Orland",
+     "Penobscot",
+     "Sedgwick",
+     "Stonington",
+     "Verona Island"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Samuel D. Dibella",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Bar Harbor",
+     "Cranberry Isles",
+     "Franklin",
+     "Frenchboro",
+     "Hancock",
+     "Lamoine",
+     "Mount Desert",
+     "Southwest Harbor",
+     "Swans Island",
+     "Tremont",
+     "Trenton"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23011": {
+  "ballot2026": [
+   "District 2"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Kennebec County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Patsy A. Crockett",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Augusta",
+     "Chelsea",
+     "China",
+     "Manchester",
+     "Sidney",
+     "Vassalboro",
+     "Windsor"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Joseph J. Pietroski Jr.",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Farmingdale",
+     "Fayette",
+     "Gardiner",
+     "Hallowell",
+     "Litchfield",
+     "Monmouth",
+     "Mount Vernon",
+     "Pittston",
+     "Randolph",
+     "Readfield",
+     "Vienna",
+     "Wayne",
+     "West Gardiner",
+     "Winthrop"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "George M. Jabar II",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Albion/Unity Twp",
+     "Belgrade",
+     "Benton",
+     "Clinton",
+     "Oakland",
+     "Rome",
+     "Waterville",
+     "Winslow"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23013": {
+  "ballot2026": [
+   "District 1"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Knox County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Edward B. Glaser",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Rockland",
+     "Saint George",
+     "South Thomaston",
+     "Thomaston"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Morgan Hynd",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": [
+     "Appleton",
+     "Cushing",
+     "Friendship",
+     "Union",
+     "Warren",
+     "Washington"
+    ],
+    "writeIn": true
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Marc Ratner",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Camden",
+     "Hope",
+     "Isle Au Haut",
+     "Matinicus Isle Plantation",
+     "North Haven",
+     "Owls Head",
+     "Rockport",
+     "Vinalhaven"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23015": {
+  "ballot2026": [
+   "District 2"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Lincoln County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Evan C. Goodkowsky",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Boothbay",
+     "Boothbay Harbor",
+     "Edgecomb",
+     "Southport",
+     "Westport Island",
+     "Wiscasset"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "William B. Blodgett",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": [
+     "Bremen",
+     "Bristol/Louds Island Twp",
+     "Monhegan Island Plt",
+     "Nobleboro",
+     "South Bristol",
+     "Waldoboro"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "David J. Levesque",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Alna",
+     "Damariscotta",
+     "Dresden",
+     "Jefferson",
+     "Newcastle",
+     "Somerville",
+     "Whitefield"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23017": {
+  "ballot2026": [
+   "District 3"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Oxford County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "H. Sawin Millett Jr.",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Albany Township",
+     "Brownfield",
+     "Denmark",
+     "Fryeburg",
+     "Greenwood",
+     "Hiram",
+     "Lovell",
+     "Mason Twp",
+     "Norway",
+     "Porter",
+     "Stoneham",
+     "Stow",
+     "Sweden",
+     "Waterford"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Lisa M. Keim",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Andover",
+     "Bethel",
+     "Byron",
+     "Canton",
+     "Dixfield",
+     "Gilead",
+     "Hanover",
+     "Lincoln Plantation",
+     "Mexico",
+     "Milton Twp",
+     "Newry",
+     "Peru",
+     "Rangeley/Twps",
+     "Roxbury",
+     "Rumford",
+     "Upton"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Timothy Greg Turner",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Buckfield",
+     "Hartford",
+     "Hebron",
+     "Otisfield",
+     "Oxford",
+     "Paris",
+     "Sumner",
+     "West Paris",
+     "Woodstock"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23019": {
+  "ballot2026": [
+   "District 3"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Penobscot County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Daniel J. Tremble",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Bangor",
+     "Brewer",
+     "Clifton",
+     "Eddington",
+     "Holden",
+     "Orrington"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Andre E. Cushing III",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Carmel",
+     "Charleston",
+     "Corinna",
+     "Corinth",
+     "Dexter",
+     "Dixmont",
+     "Etna",
+     "Exeter",
+     "Garland",
+     "Glenburn",
+     "Hampden",
+     "Hermon",
+     "Hudson",
+     "Kenduskeag",
+     "Levant",
+     "Newburgh",
+     "Newport",
+     "Plymouth",
+     "Stetson"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "David S. Marshall",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Alton",
+     "Argyle Twp",
+     "Bradford",
+     "Bradley",
+     "Burlington",
+     "Carroll Plt",
+     "Chester/Mattamiscontis Twp",
+     "Drew Twp",
+     "East Millinocket",
+     "Edinburg",
+     "Enfield",
+     "Greenbush",
+     "Howland",
+     "Lagrange",
+     "Lakeville",
+     "Lee",
+     "Lincoln",
+     "Lowell",
+     "Mattawamkeag",
+     "Maxfield",
+     "Medway",
+     "Milford/Greenfield Twp",
+     "Millinocket/Penobscot Twps",
+     "Mount Chase",
+     "Old Town/Argyle Twp",
+     "Orono",
+     "Passadumkeag",
+     "Patten",
+     "Penobscot Nation Voting District/Argyle Twp",
+     "Seboeis Plt",
+     "Springfield/Kingman Twp/Prentiss Twp",
+     "Stacyville/Herseytown Twp",
+     "Veazie",
+     "Webster Plt",
+     "Winn",
+     "Woodville"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23021": {
+  "ballot2026": [
+   "District 1",
+   "District 3"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Piscataquis County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Paul T. Davis Sr.",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Abbot",
+     "Bowerbank",
+     "Guilford/Kingsbury Plt",
+     "Monson/Blanchard Twp",
+     "Parkman",
+     "Sangerville",
+     "Shirley",
+     "Wellington",
+     "Willimantic"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Andrew R. Torbett",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Atkinson Township",
+     "Dover-Foxcroft",
+     "Medford",
+     "Orneville Twp",
+     "Sebec"
+    ]
+   },
+   {
+    "appointed": "2025-10-16",
+    "changes": "2027-01",
+    "name": "Adam B. Coover",
+    "partOf": [],
+    "seat": "District 3",
+    "source": "the Governor's notice of appointment",
+    "sourceUrl": "https://www.maine.gov/governor/mills/sites/maine.gov.governor.mills/files/2026-01/Piscataquis%20County%20Commissioner%20District%203-Adam%20CooverOct16.docx",
+    "towns": [
+     "Beaver Cove",
+     "Brownville/Twps",
+     "Elliotsville Twp",
+     "Greenville",
+     "Lake View Plt",
+     "Millinocket PIS Twps",
+     "Milo"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23023": {
+  "ballot2026": [
+   "District 2"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Sagadahoc County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Charles Earl Crosby III",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 1",
+    "towns": [
+     "Bowdoin",
+     "Topsham"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2024-11-05",
+    "name": "Stephen M. August",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": [
+     "Bath",
+     "Bowdoinham"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Todd W. McPhee",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Arrowsic",
+     "Georgetown",
+     "Phippsburg",
+     "Richmond",
+     "West Bath",
+     "Woolwich"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23025": {
+  "ballot2026": [
+   "District 2",
+   "District 3",
+   "District 4",
+   "District 5"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Somerset County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "Robert Sezak",
+    "partOf": [],
+    "seat": "District 1",
+    "towns": [
+     "Fairfield",
+     "Norridgewock"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "name": "Don Skillings",
+    "partOf": [],
+    "seat": "District 2",
+    "source": "Somerset County's commissioners page",
+    "sourceUrl": "https://somersetcounty-me.org/county-commissioners/",
+    "towns": [
+     "Anson",
+     "Attean Twp/Raytown Twp/Upper Enchanted",
+     "Carrying Place Twp/Concord Twp",
+     "Concord Twp",
+     "Highland Plt",
+     "Lexington Twp",
+     "Madison",
+     "Mercer",
+     "New Portland",
+     "Smithfield",
+     "Spring Lake Twp",
+     "Starks"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Scott A. Seekins",
+    "partOf": [],
+    "seat": "District 3",
+    "towns": [
+     "Cambridge",
+     "Detroit",
+     "Harmony",
+     "Palmyra",
+     "Pittsfield",
+     "Ripley",
+     "Saint Albans"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "John D. Alsop",
+    "partOf": [],
+    "seat": "District 4",
+    "towns": [
+     "Cornville",
+     "Skowhegan"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Joel R. Stetkis",
+    "partOf": [],
+    "seat": "District 5",
+    "towns": [
+     "Athens",
+     "Bingham",
+     "Brighton Plt",
+     "Canaan",
+     "Caratunk",
+     "Dennistown Plt",
+     "Embden",
+     "Hartland",
+     "Jackman/Long Pond Twp/Parlin Pond Twp",
+     "Moose River",
+     "Moscow",
+     "Moxie Gore",
+     "Pleasant Ridge Plt",
+     "Rockwood Strip Twp",
+     "Sapling Twp/Seeboomook Twp/Tomhegan Twp",
+     "Solon",
+     "The Forks Plt",
+     "West Forks Plt"
+    ]
+   }
+  ],
+  "size": 5
+ },
+ "23027": {
+  "ballot2026": [
+   "District 1"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Waldo County",
+  "seats": [
+   {
+    "appointed": "2026-01-29",
+    "changes": "2027-01",
+    "name": "Breanna Pinkham-Bebb",
+    "partOf": [],
+    "seat": "District 1",
+    "source": "the Governor's notice of appointment",
+    "sourceUrl": "https://www.maine.gov/governor/mills/sites/maine.gov.governor.mills/files/2026-04/Jan29.Waldo%20County%20Commissioner-District%201-Breanna%20Pinkham%20Bebb.docx",
+    "towns": [
+     "Belfast",
+     "Belmont",
+     "Islesboro",
+     "Lincolnville",
+     "Northport",
+     "Waldo"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Kevin J. Kelley",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Frankfort",
+     "Jackson",
+     "Monroe",
+     "Prospect",
+     "Searsport",
+     "Stockton Springs",
+     "Swanville",
+     "Winterport"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Timothy Allen Parker Jr.",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 3",
+    "towns": [
+     "Brooks",
+     "Burnham",
+     "Freedom",
+     "Knox",
+     "Liberty",
+     "Montville",
+     "Morrill",
+     "Palermo",
+     "Searsmont",
+     "Thorndike",
+     "Troy",
+     "Unity"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23029": {
+  "ballot2026": [
+   "District 3"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "Washington County",
+  "seats": [
+   {
+    "election": "2024-11-05",
+    "name": "William W. Howard III",
+    "partOf": [
+     "Centerville Twp"
+    ],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Alexander",
+     "Baileyville",
+     "Baring Plantation",
+     "Beddington",
+     "Calais",
+     "Charlotte",
+     "Cooper",
+     "Crawford",
+     "Danforth/Brookton Twp",
+     "Day Block Twp (T31 MD BPP)",
+     "Deblois",
+     "Grand Lake Stream Plantation",
+     "Greenlaw Chopping Twp",
+     "Indian Township",
+     "Marshfield",
+     "Meddybemps",
+     "Northfield",
+     "Princeton/Big Lake Twp",
+     "Robbinston",
+     "Sakom Twp",
+     "Talmadge",
+     "Topsfield",
+     "Vanceboro",
+     "Waite",
+     "Wesley",
+     "Whitneyville"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "David C. Burns",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 2",
+    "towns": [
+     "Cathance Twp",
+     "Cutler",
+     "Dennysville/Edmunds Twp",
+     "East Machias",
+     "Eastport",
+     "Lubec",
+     "Machias",
+     "Pembroke",
+     "Perry",
+     "Pleasant Point Voting District",
+     "Whiting"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "name": "Courtney Hammond",
+    "partOf": [
+     "Columbia Falls/Centerville Twp"
+    ],
+    "seat": "District 3",
+    "source": "Washington County's commissioners page",
+    "sourceUrl": "https://washingtoncountymaine.com/policies/commissioners/",
+    "towns": [
+     "Addison",
+     "Beals",
+     "Cherryfield",
+     "Columbia",
+     "Harrington",
+     "Jonesboro",
+     "Jonesport",
+     "Machiasport",
+     "Milbridge",
+     "Roque Bluffs",
+     "Steuben"
+    ]
+   }
+  ],
+  "size": 3
+ },
+ "23031": {
+  "ballot2026": [
+   "District 1",
+   "District 2",
+   "District 3"
+  ],
+  "body": "Board of County Commissioners",
+  "county": "York County",
+  "seats": [
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Robert L. Andrews",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 1",
+    "towns": [
+     "Acton",
+     "Berwick",
+     "Cornish",
+     "Lebanon",
+     "Limington",
+     "Newfield",
+     "North Berwick",
+     "Parsonsfield",
+     "Shapleigh",
+     "South Berwick"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Richard R. Dutremble",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 2",
+    "towns": [
+     "Arundel",
+     "Biddeford",
+     "Kennebunk",
+     "Kennebunkport"
+    ]
+   },
+   {
+    "changes": "2027-01",
+    "election": "2022-11-08",
+    "name": "Justin M. Chenette",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 3",
+    "towns": [
+     "Buxton",
+     "Hollis",
+     "Old Orchard Beach",
+     "Saco"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Donna L. Ring",
+    "partOf": [],
+    "party": "Republican",
+    "seat": "District 4",
+    "towns": [
+     "Alfred",
+     "Dayton",
+     "Limerick",
+     "Lyman",
+     "Sanford",
+     "Waterboro"
+    ]
+   },
+   {
+    "election": "2024-11-05",
+    "name": "Richard Clark",
+    "partOf": [],
+    "party": "Democratic",
+    "seat": "District 5",
+    "towns": [
+     "Eliot",
+     "Kittery",
+     "Ogunquit",
+     "Wells",
+     "York"
+    ]
+   }
+  ],
+  "size": 5
+ },
+ "_source": {
+  "name": "Maine Secretary of State, county commissioner tabulations of the general elections of 8 November 2022 and 5 November 2024, with the 3 November 2026 tabulation for the seats that change in January 2027; appointees from the Governor's notices of appointment and the counties' own pages",
+  "read": "2026-11-30",
+  "takesOffice": "2027-01",
+  "url": "https://www.maine.gov/sos/elections-voting/election-results-data/election-results-2024",
+  "witnessUrl": "https://www.maine.gov/sos/elections-voting/election-results-data"
+ }
+}

@@ -1,0 +1,371 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://humboldtcountynv.gov/350/Profiles": {
+   "bytes": 91878,
+   "client": "token",
+   "final": "https://humboldtcountynv.gov/350/Profiles",
+   "names": [
+    "Jesse Hill",
+    "Ken Tipton",
+    "Mark Evatz",
+    "Paige Brooks",
+    "Ron Cerri"
+   ],
+   "read": "2026-11-30",
+   "sha256": "c7b2fa816dc9bfd4424b0cc678283f0545bc4d289e837cd3ae4e0673392e8816"
+  },
+  "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/": {
+   "bytes": 373032,
+   "client": "token",
+   "final": "https://lincolncountynv.org/departments/commissioners/board-of-commissioners/",
+   "names": [
+    "Janine Woodworth",
+    "Keith Pearson",
+    "Lisa Poulsen",
+    "Mike Reese"
+   ],
+   "phones": [
+    "7024006501",
+    "7759621407",
+    "7759622105",
+    "7759628002"
+   ],
+   "read": "2026-11-30",
+   "sha256": "89ff6aaf498b8ea65945d53f37fc6943d9c57a8c3aae3f5878b356492d76671c"
+  },
+  "https://mineralcountynv.us/government/board_of_county_commissioners/meet_the_board.php": {
+   "bytes": 72923,
+   "client": "token",
+   "emails": [
+    "atownsend@mineralcountynv.org",
+    "lgrant@mineralcountynv.org",
+    "truse@mineralcountynv.org"
+   ],
+   "final": "https://mineralcountynv.us/government/board_of_county_commissioners/meet_the_board.php",
+   "names": [
+    "Andrew Townsend",
+    "Larry Grant",
+    "Tony Ruse"
+   ],
+   "phones": [
+    "7753162424",
+    "7753162483",
+    "7753162502"
+   ],
+   "read": "2026-11-30",
+   "sha256": "1084ceb0cfd60a737db605553f5706810f80c0d15a5ea2f647ed5ddeabbcea00"
+  },
+  "https://storeycounty.org/214/Board-of-Commissioners": {
+   "bytes": 96972,
+   "client": "token",
+   "final": "https://storeycounty.org/214/Board-of-Commissioners",
+   "names": [
+    "Clay Mitchell",
+    "Donald Gilman",
+    "Jay Carmona"
+   ],
+   "read": "2026-11-30",
+   "sha256": "538c495748079a7fca0c8996d959a741ae9e7bb9a936d4037d2d8d7eee74edc5"
+  },
+  "https://www.accessesmeralda.com/county_offices/commissioners/index.php": {
+   "bytes": 645,
+   "client": "hand",
+   "emails": [
+    "fperez@esmeraldacountynv.gov",
+    "mjzakas@esmeraldacountynv.gov",
+    "rholt@esmeraldacountynv.gov"
+   ],
+   "excerpt": "nv/data/source/councils/esmeralda-2026-11-30.txt",
+   "final": "https://www.accessesmeralda.com/county_offices/commissioners/index.php",
+   "names": [
+    "Fred Perez",
+    "Mary Jane Zakas",
+    "Rachel Holt"
+   ],
+   "phones": [
+    "7752770717",
+    "7755569221",
+    "7755669212"
+   ],
+   "read": "2026-11-30",
+   "sha256": "5fc9915a077409fab077a614c6704fe06b4eb7f978651383cc12c1ffa4aaefe7"
+  },
+  "https://www.churchillcountynv.gov/128/County-Commissioners": {
+   "bytes": 109717,
+   "client": "token",
+   "emails": [
+    "eric.blakey@churchillcountynv.gov",
+    "matt.hyde@churchillcountynv.gov",
+    "myles.getto@churchillcountynv.gov"
+   ],
+   "final": "https://www.churchillcountynv.gov/128/County-Commissioners",
+   "names": [
+    "Eric Blakey",
+    "Matt Hyde",
+    "Myles Getto"
+   ],
+   "phones": [
+    "7756665757",
+    "7756665878",
+    "7758661289"
+   ],
+   "read": "2026-11-30",
+   "sha256": "5c56b34cd26ad8e6f023ab6ae9fd66e120f50c0cddaecd6b599c4c55697f1b0f"
+  },
+  "https://www.clarkcountynv.gov/government/board_of_county_commissioners/": {
+   "bytes": 9471,
+   "client": "token",
+   "final": "https://www.clarkcountynv.gov/government/board_of_county_commissioners/",
+   "names": [
+    "April Becker",
+    "James B. Gibson",
+    "Justin Jones",
+    "Marilyn Kirkpatrick",
+    "Michael Naft",
+    "Tick Segerblom",
+    "William McCurdy II"
+   ],
+   "read": "2026-11-30",
+   "sha256": "71053362a825219a1c4af07e91aff24692dcb69a1ee495f34cdf4505845e5468"
+  },
+  "https://www.douglascountynv.gov/government/board-of-county-commissioners": {
+   "bytes": 313569,
+   "client": "token",
+   "final": "https://www.douglascountynv.gov/government/board-of-county-commissioners",
+   "names": [
+    "Danny Tarkanian",
+    "Mark Gardner",
+    "Nathan Tolbert",
+    "Sharla Hales",
+    "Wesley Rice"
+   ],
+   "phones": [
+    "7755463170",
+    "7757810818",
+    "7757811378",
+    "7757811503",
+    "7757829821"
+   ],
+   "read": "2026-11-30",
+   "sha256": "c422ab170dc34d0f7f4516c412ce2f96335b9121e2f36efe49b1c7d31e93a3b8"
+  },
+  "https://www.elkocountynv.net/boards/commissioners/commission/members19.php": {
+   "bytes": 91103,
+   "client": "token",
+   "emails": [
+    "delmo.andreozzi@elkocountynv.gov",
+    "rex.steninger@elkocountynv.gov",
+    "travis.gerber@elkocountynv.gov"
+   ],
+   "final": "https://www.elkocountynv.net/boards/commissioners/commission/members19.php",
+   "names": [
+    "Brian Gale",
+    "Delmo Andreozzi",
+    "Jon Karr",
+    "Rex Steninger",
+    "Travis Gerber"
+   ],
+   "phones": [
+    "7757383926",
+    "7757389258",
+    "7757536466",
+    "7759348117"
+   ],
+   "read": "2026-11-30",
+   "sha256": "e32f0533a2bc4a46362f670848b4522a44b7c5e248c3a8b43d8405aacfbae679"
+  },
+  "https://www.eurekacountynv.gov/departments/commissioners": {
+   "bytes": 97963,
+   "client": "token",
+   "final": "https://www.eurekacountynv.gov/departments/commissioners",
+   "names": [
+    "Martin \"Marty\" Plaskett",
+    "Mike Schoenwald",
+    "Rich McKay"
+   ],
+   "read": "2026-11-30",
+   "sha256": "4a16e3df1d44809dda32f66e6dac6f41f8f8e1f4fd4fb5e498ed3d621bd1fed6"
+  },
+  "https://www.landercountynv.org/government/commissioners/district_1.php": {
+   "bytes": 49294,
+   "client": "token",
+   "emails": [
+    "bsparks@landercountynv.org"
+   ],
+   "final": "https://www.landercountynv.org/government/commissioners/district_1.php",
+   "names": [
+    "Bryan Sparks"
+   ],
+   "read": "2026-11-30",
+   "sha256": "9ea4f3da00031b1ff522671ae5f9d116f7b2d6626c00064793c3de13454d52e0"
+  },
+  "https://www.landercountynv.org/government/commissioners/district_2.php": {
+   "bytes": 49248,
+   "client": "token",
+   "emails": [
+    "mchopp@landercountynv.org"
+   ],
+   "final": "https://www.landercountynv.org/government/commissioners/district_2.php",
+   "names": [
+    "Michael Chopp"
+   ],
+   "read": "2026-11-30",
+   "sha256": "448bdb368abbca6a3b9446cae3523991742e37b0d043c3013dea0322fa716821"
+  },
+  "https://www.landercountynv.org/government/commissioners/district_3.php": {
+   "bytes": 49284,
+   "client": "token",
+   "emails": [
+    "dhelming@landercountynv.org"
+   ],
+   "final": "https://www.landercountynv.org/government/commissioners/district_3.php",
+   "names": [
+    "Deann Helming"
+   ],
+   "read": "2026-11-30",
+   "sha256": "0ec5ad22dbd6248ac7a8929958abc9294b5ad70c1a9777e01b7cf3f426090652"
+  },
+  "https://www.landercountynv.org/government/commissioners/district_4.php": {
+   "bytes": 49281,
+   "client": "token",
+   "emails": [
+    "ledgar@landercountynv.org"
+   ],
+   "final": "https://www.landercountynv.org/government/commissioners/district_4.php",
+   "names": [
+    "Lamont Edgar"
+   ],
+   "read": "2026-11-30",
+   "sha256": "089a8eff0ad49953860860302461877ddf97bd2f5802f254335d299a621ca701"
+  },
+  "https://www.landercountynv.org/government/commissioners/district_5.php": {
+   "bytes": 49281,
+   "client": "token",
+   "emails": [
+    "aprice@landercountynv.org"
+   ],
+   "final": "https://www.landercountynv.org/government/commissioners/district_5.php",
+   "names": [
+    "Alicia Price"
+   ],
+   "read": "2026-11-30",
+   "sha256": "1b65fc21c3cb3b7c24c7ba9af2e00376444d4d009da02791a262fab76cfcd67d"
+  },
+  "https://www.lyon-county.org/205/Board-of-Commissioners": {
+   "bytes": 71092,
+   "client": "token",
+   "emails": [
+    "dhockaday@lyon-county.org",
+    "jcassinelli@lyon-county.org",
+    "rjacobson@lyon-county.org",
+    "skeller@lyon-county.org",
+    "thendrix@lyon-county.org"
+   ],
+   "final": "https://www.lyon-county.org/205/Board-of-Commissioners",
+   "names": [
+    "Dave Hockaday",
+    "John Cassinelli",
+    "Robert Jacobson",
+    "Scott Keller",
+    "Tammy Hendrix"
+   ],
+   "phones": [
+    "7752407267",
+    "7754616223",
+    "7754616283",
+    "7754616296",
+    "7754616302"
+   ],
+   "read": "2026-11-30",
+   "sha256": "4a9266f2d25a7e27b3fcab838040b02553e47d2eb72c33010d6a13614e8411c7"
+  },
+  "https://www.nyecountynv.gov/552/Board-of-County-Commissioners": {
+   "bytes": 108540,
+   "client": "token",
+   "emails": [
+    "bjjabbour@nyecountynv.gov",
+    "commissionerbayne@gmail.com",
+    "dlstrickland@nyecountynv.gov",
+    "jkoenig@nyecountynv.gov",
+    "reboskovich@nyecountynv.gov"
+   ],
+   "final": "https://www.nyecountynv.gov/552/Board-of-County-Commissioners",
+   "names": [
+    "Bruce Jabbour",
+    "Debra Strickland",
+    "Ian Bayne",
+    "John Koenig",
+    "Ron Boskovich"
+   ],
+   "phones": [
+    "7752770066",
+    "7752770333",
+    "7755138491",
+    "7755377528",
+    "7755378461"
+   ],
+   "read": "2026-11-30",
+   "sha256": "ff82ddeeb249f2474ca18394413d139f9cd95cf6fdfad1d8220794aa4f5647b3"
+  },
+  "https://www.pershingcounty.net/government/board_of_commissioners/index.php": {
+   "bytes": 48111,
+   "client": "token",
+   "emails": [
+    "cgottschalk@pershingcountynv.gov",
+    "csayles@pershingcountynv.gov",
+    "jcrim@pershingcountynv.gov"
+   ],
+   "final": "https://www.pershingcounty.net/government/board_of_commissioners/index.php",
+   "names": [
+    "Chuck Sayles",
+    "Connie Gottschalk",
+    "Joe Crim, Jr."
+   ],
+   "read": "2026-11-30",
+   "sha256": "6540388217e1847b4c1d926b79925bba80a5a26708cfa5111b8079d1b3344435"
+  },
+  "https://www.washoecounty.gov/bcc/index.php": {
+   "bytes": 113522,
+   "client": "token",
+   "emails": [
+    "ahill@washoecounty.gov",
+    "candriola@washoecounty.gov",
+    "jherman@washoecounty.gov",
+    "mcgarcia@washoecounty.gov",
+    "meclark@washoecounty.gov"
+   ],
+   "final": "https://www.washoecounty.gov/bcc/index.php",
+   "names": [
+    "Alexis Hill",
+    "Clara Andriola",
+    "Jeanne Herman",
+    "Mariluz Garcia",
+    "Michael Clark"
+   ],
+   "phones": [
+    "7753580555",
+    "7754440628",
+    "7754445185",
+    "7754473017",
+    "7756860342"
+   ],
+   "read": "2026-11-30",
+   "sha256": "4af0d0085cec0bb3aa3ae78f6274dfec4d7aa7f60b31fb9eb0a2f9eb53813d6c"
+  },
+  "https://www.whitepinecounty.net/89/Board-of-Commissioners": {
+   "bytes": 92520,
+   "client": "token",
+   "final": "https://www.whitepinecounty.net/89/Board-of-Commissioners",
+   "names": [
+    "Hank Vogler",
+    "Jose Noriega",
+    "Patricia Robison",
+    "Paula Carson",
+    "Tim Pauley"
+   ],
+   "read": "2026-11-30",
+   "sha256": "b91f0528c1cfb4e8a7728c1a3e934bc6b0c917bdf0ca6f73845718cafc8e0890"
+  }
+ }
+}

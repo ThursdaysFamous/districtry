@@ -1,0 +1,6 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://www.cityoflaredo.com/government/city-charter
+(www.cityoflaredo.com answers this app's reader with HTTP 403, measured 2026-11-29. The page opens the charter document; read from its pages 10 and 17, shown as images.)
+ARTICLE II CITY COUNCIL Section 2.01 Composition, Qualifications, and Terms (A) Composition There is hereby created as the governing body of the City, a City Council composed of a Mayor and eight Council Members. The City shall be divided into eight districts which shall be drawn by ordinance. A City Council Member shall be elected from each of these eight districts.
+(B) Qualifications ... Additionally, City Council Members shall reside and be registered to vote in the district for which they file for candidacy for one hundred and eighty (180) days preceding the last day for filing of an application for candidacy and continue to reside their residence in the district from which elected throughout their term of office.
+Section 2.14 Mayor: Election and Term There shall be a Mayor elected by the qualified voters of the City at large.

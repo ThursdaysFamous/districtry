@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "40.26450,-76.88330"; // Pennsylvania State Capitol, 501 North 3rd Street, Harrisburg, Dauphin County
-const OFFLINE = ["county", "us-house", "pa-senate", "pa-house"];
-const EXPECT_DISTRICT = { "county": "Dauphin County", "us-house": "10", "pa-senate": "15", "pa-house": "103" };
+const OFFLINE = ["county", "us-house", "pa-senate", "pa-house", "pa-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Dauphin County", "us-house": "10", "pa-senate": "15", "pa-house": "103", "pa-judicial-district": "12th Judicial District", "voting-precinct": "Precinct HARRISBURG WD 04" };
 const NEGATIVE_POINT = "42.62000,-79.85000"; // Lake Erie on the Canadian side of the international line, north of Erie — outside Pennsylvania and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-10: TIGERweb's state layer places it in no state (controls: the State Capitol returns Pennsylvania, and a point in the open Atlantic returns no state), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does. IT IS WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Pennsylvania";
-const EXPECT_LAYERS = 10;
+const EXPECT_LAYERS = 13;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "PennsylvaniaExplorer";
@@ -87,9 +87,10 @@ const MOVE_POINT = { lat: 0, lng: 0, district: "0" };
 const STRAGGLER_FILE = "data/app/state-counties.json";
 const STRAGGLER_POINT = "0,0";
 // Layers expected to HIDE (not merely report no district) at NEGATIVE_POINT.
-// None of the four anchors declares a coverage() test, so none hide — they
-// all take the honest "no district here" branch instead.
-const NEGATIVE_HIDDEN = [];
+// Voting Precinct's coverage is inPennsylvania, so it hides on Lake Erie's
+// Canadian side; the anchors declare no coverage() test and take the honest
+// "no district here" branch instead.
+const NEGATIVE_HIDDEN = ["voting-precinct"];
 const BOOT_TIMEOUT = 45000; // Leaflet CDN + first paint on a cold CI runner
 const QUERY_TIMEOUT = 25000;
 
@@ -666,7 +667,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -818,7 +823,19 @@ try {
   //        county subdivision that is not one (LSADC 00), names no place: the
   //        card is empty and says the point is on the lake.
   //    (d) The school district card names the district.
+  //    (e) The City, Borough or Township card names the mayor and governing
+  //        body the shipped officials file carries for that subdivision, says
+  //        where they come from, carries Sandy Township's note that it joined
+  //        the City of DuBois, says so when no entry matches, and says so
+  //        when the file does not load. An inactive township names nobody.
   {
+    const OFFICIALS = shipped("pa-municipal-officials.json");
+    // the first named official of a subdivision, as the card prints it
+    const firstName = (geoid) => {
+      const o = (OFFICIALS[geoid].officials || []).find((x) => x.name);
+      return new RegExp(o.name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    };
+    const SOURCE = /Department of Community and Economic Development's list of local officials/;
     // a ring around the State Capitol, the point every case selects
     const RING = [[-77.5, 40.0], [-76.5, 40.0], [-76.5, 40.6], [-77.5, 40.6], [-77.5, 40.0]];
     function esriBody(props) {
@@ -830,27 +847,28 @@ try {
       });
     }
     const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
-    const LOCAL = /Not named here/;
     const cases = [
       {
         name: "a township names itself a township, with its county",
         layer: "municipality", service: COUSUB,
-        props: { GEOID: "4204344128", NAME: "Lower Paxton township", BASENAME: "Lower Paxton", STATE: "42", COUNTY: "043", LSADC: "44", FUNCSTAT: "A" },
-        want: [/Lower Paxton township/, /Township — the local government over this point, alongside the county/, /Dauphin County/, LOCAL],
-        reject: [/Borough —/, /City —/, /inactive government/]
+        props: { GEOID: "4204345056", NAME: "Lower Paxton township", BASENAME: "Lower Paxton", STATE: "42", COUNTY: "043", LSADC: "44", FUNCSTAT: "A" },
+        want: [/Lower Paxton township/, /Township — the local government over this point, alongside the county/, /Dauphin County/,
+          /Board of Supervisors/i, firstName("4204345056"), SOURCE],
+        reject: [/Borough —/, /City —/, /inactive government/, /Not named here/]
       },
       {
         name: "a city names itself a city, not a township",
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4204332800", NAME: "Harrisburg city", BASENAME: "Harrisburg", STATE: "42", COUNTY: "043", LSADC: "25", FUNCSTAT: "F" },
-        want: [/Harrisburg city/, /City — the local government over this point/, /Dauphin County/],
-        reject: [/Township —/, /Borough —/]
+        want: [/Harrisburg city/, /City — the local government over this point/, /Dauphin County/,
+          /Mayor/i, firstName("4204332800"), /City Council/i, SOURCE],
+        reject: [/Township —/, /Borough —/, /Not named here/]
       },
       {
         name: "a borough names itself a borough",
         layer: "municipality", service: COUSUB,
-        props: { GEOID: "4204373808", NAME: "Steelton borough", BASENAME: "Steelton", STATE: "42", COUNTY: "043", LSADC: "21", FUNCSTAT: "F" },
-        want: [/Steelton borough/, /Borough — the local government over this point/],
+        props: { GEOID: "4204373888", NAME: "Steelton borough", BASENAME: "Steelton", STATE: "42", COUNTY: "043", LSADC: "21", FUNCSTAT: "F" },
+        want: [/Steelton borough/, /Borough — the local government over this point/, /Borough Council/i, firstName("4204373888")],
         reject: [/Township —/, /City —/]
       },
       {
@@ -872,14 +890,29 @@ try {
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4207515472", NAME: "Cold Spring township", BASENAME: "Cold Spring", STATE: "42", COUNTY: "075", LSADC: "44", FUNCSTAT: "I" },
         want: [/Cold Spring township/, /The Census Bureau records this township as an inactive government/, /Lebanon County/],
-        reject: []
+        reject: [SOURCE, /Mayor/i]
       },
       {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: COUSUB,
         props: { GEOID: "4209999999", NAME: "Nowhere village", BASENAME: "Nowhere", STATE: "42", COUNTY: "043", LSADC: "47", FUNCSTAT: "A" },
-        want: [/Nowhere village/],
+        want: [/Nowhere village/, /the state's list of local officials has no entry matched to this place/],
         reject: [/local government over this point/]
+      },
+      {
+        name: "Sandy Township, which the Census still draws, names the City of DuBois's officials and says why",
+        layer: "municipality", service: COUSUB,
+        props: { GEOID: "4203367792", NAME: "Sandy township", BASENAME: "Sandy", STATE: "42", COUNTY: "033", LSADC: "44", FUNCSTAT: "A" },
+        want: [/Sandy township/, /became part of the City of DuBois on 5 January 2026/, /City Council/i, firstName("4203367792")],
+        reject: [/Board of Supervisors/i]
+      },
+      {
+        name: "a municipal officials file that does not load names nobody and says so",
+        layer: "municipality", service: COUSUB,
+        props: { GEOID: "4204332800", NAME: "Harrisburg city", BASENAME: "Harrisburg", STATE: "42", COUNTY: "043", LSADC: "25", FUNCSTAT: "F" },
+        block: "**/data/app/pa-municipal-officials.json",
+        want: [/Harrisburg city/, /The list of local officials did not load/],
+        reject: [firstName("4204332800")]
       },
       {
         name: "Pennsylvania's part of Lake Erie names no municipality and says it is the lake",
@@ -912,6 +945,7 @@ try {
         await p.route(`**/data/app/tiles/${c.layer}.pmtiles`, (r) => r.abort());
         await p.route(`**/${c.service}/query**`, (r) =>
           r.fulfill({ status: 200, contentType: "application/json", body: esriBody(c.props) }));
+        if (c.block) await p.route(c.block, (r) => r.abort());
       });
       const info = await cardText(page, c.layer);
       const text = info.text || "";
@@ -1067,32 +1101,142 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO, AND PHILADELPHIA SAYS WHY ITS
-  //    GOVERNMENT IS THE CITY'S. No list of county officials has been read
-  //    (gap pa-county-officials), so the card must say nobody is named rather
-  //    than leave a reader to assume the list is empty, and Philadelphia's
-  //    card must not claim three commissioners for a county that has none.
-  //    Which county holds each point is read from the shipped county file,
-  //    so the fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE COUNTY'S GOVERNMENT FROM THE SHIPPED FILE.
+  //    At the Capitol (Dauphin County) the card must name the three
+  //    commissioners, the constitution that says how they are chosen and when
+  //    the next election is; in Philadelphia it must say the city and county
+  //    are one government, name the mayor and every council member, and say
+  //    the council's districts are not drawn, never claiming three
+  //    commissioners. Which county holds each point, and who governs it, are
+  //    read from the shipped files, so the fixture moves with a rebuild.
   {
     const counties = shipped("state-counties.json");
+    const govs = shipped("pa-county-commissioners.json") || {};
     const PHILADELPHIA = "39.95260,-75.16350"; // Philadelphia City Hall
     const cases = [
-      { name: "the County card at the Capitol says no county official is named", point: POINT,
-        want: [/County officials/, /None of them is named here yet/], reject: [/one government/] },
-      { name: "Philadelphia's County card says the city governs the county", point: PHILADELPHIA,
-        want: [/Philadelphia County/, /County government/, /are one government/], reject: [/three commissioners/] },
+      { name: "the County card at the Capitol names the county's three commissioners from the shipped file",
+        point: POINT, people: (g) => g.members || [], count: 3,
+        want: [/Board of Commissioners/i, /Article IX, section 4/, /November 2027/], reject: [/one government/] },
+      { name: "Philadelphia's County card names the mayor and City Council and says the city governs the county",
+        point: PHILADELPHIA, people: (g) => [g.executive].concat((g.members || []).map((m) => m.name)), count: 18,
+        want: [/are one government/, /Mayor/i, /Your district member/, /10 elected from districts and 7 by the whole county/],
+        reject: [/three commissioners/i] },
     ];
     for (const c of cases) {
       const at = propsAt(counties, c.point)[0] || {};
+      const people = c.people(govs[at.GEOID] || {}).filter(Boolean);
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${c.point}&layers=county`);
       const info = await cardText(page, "county");
       const text = info.text || "";
-      const missing = c.want.filter((re) => !re.test(text));
+      const missing = c.want.filter((re) => !re.test(text)).concat(people.filter((n) => !text.includes(n)));
       const present = c.reject.filter((re) => re.test(text));
-      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0 && present.length === 0,
-        `file=${at.NAME} missing=${missing} unwanted=${present} text=${text.slice(0, 120)}`);
+      check(c.name, !info.error && !!at.NAME && text.includes(at.NAME) && people.length === c.count &&
+        missing.length === 0 && present.length === 0,
+        `file=${at.NAME} people=${people.length} missing=${missing} unwanted=${present} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+  // 10. VOTING PRECINCT, DRAWN COUNTY BY COUNTY FROM EACH COUNTY'S OWN MAP
+  //     (pa-precincts.json, since 2026-11-29):
+  //       - At Philadelphia City Hall the card names the division the shipped
+  //         file puts there, by number, whose map it is, the date the city
+  //         last edited its layer, and links the Department of State's
+  //         polling-place page.
+  //       - In the city of Lancaster no precinct is drawn (the county's terms
+  //         forbid altering its map), and the card says which counties the
+  //         map draws.
+  {
+    const precincts = shipped("pa-precincts.json");
+    // measured 2026-11-29 in state-counties.json: inside Philadelphia's
+    // outline 2.4 km from its edge, and Lancaster's 15.7 km
+    const CITY_HALL = "39.95240,-75.16360";
+    const LANCASTER = "40.03790,-76.30550";
+    const hits = propsAt(precincts, CITY_HALL);
+    const unit = hits[0] || {};
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${CITY_HALL}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card at Philadelphia City Hall names the division the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "42101" && !!unit.number && !!unit.edited &&
+        text.includes("Precinct " + unit.number) &&
+        /City of Philadelphia's layer of its political divisions/.test(text) &&
+        /last edited its precinct layer on/.test(text) && text.includes(unit.edited.slice(0, 4)) &&
+        /No one to public office/.test(text) &&
+        /Find your polling place, from the Department of State/.test(link.text) &&
+        link.href.includes("pa.gov"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(0, 220)}`);
+    await context.close();
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${LANCASTER}&layers=voting-precinct`);
+    const none = await cardText(page, "voting-precinct");
+    check("a point in the city of Lancaster is in no drawn precinct, and the card says which counties the map draws",
+      propsAt(precincts, LANCASTER).length === 0 && !none.error &&
+        /in no precinct this map draws/.test(none.text || "") &&
+        /22 of Pennsylvania's 67 counties/.test(none.text || "") && /board of elections/.test(none.text || ""),
+      (none.text || "").slice(0, 160));
+    await context.close();
+  }
+
+  // THE COUNTY COUNCIL DISTRICT LAYER DRAWS ALLEGHENY'S, ERIE'S AND
+  // PHILADELPHIA'S DISTRICTS (pa-council-districts.json, since 2026-12-14).
+  // The district at each point, whose map it is and the member's name are
+  // read from the shipped files, so the fixture moves with a rebuild; the
+  // points are build_pa_council_districts.py's own `inside` points. In Lehigh
+  // County, whose districts are not drawn, and in Delaware County, whose
+  // council the whole county elects, the layer hides and stays on, and
+  // Lehigh's County card still says no district member is shown.
+  {
+    const districts = shipped("pa-council-districts.json");
+    const roster = shipped("pa-county-commissioners.json");
+    for (const point of ["40.50055,-80.23738", "42.07169,-80.14854", "39.95020,-75.14976"]) {
+      const unit = propsAt(districts, point)[0] || {};
+      const members = (roster[String(unit.geoid)] || {}).members || [];
+      const own = members.filter((m) => m.seat === unit.label).map((m) => m.name);
+      const others = members.filter((m) => /^District /.test(m.seat || "") && m.seat !== unit.label)
+        .map((m) => m.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const county = await cardText(page, "county");
+      check(`the County Council District card at ${point} names ${unit.city || "?"} ${unit.label || "?"} and its own member alone`,
+        !info.error && own.length === 1 && own.every((n) => text.includes(n)) &&
+          !others.some((n) => text.includes(n)) && text.includes(unit.label) &&
+          !!unit.drawnFrom && text.includes(unit.drawnFrom) && /drawn here to within 4 metres/.test(text) &&
+          /County Council District layer draws the council's districts/.test(county.text || ""),
+        `unit=${unit.city} ${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+    for (const [where, point] of [["in Lehigh County, whose districts are not drawn", "40.60016,-75.58121"],
+                                  ["in Delaware County, whose council the whole county elects", "39.93399,-75.37796"]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner,county`);
+      const hidden = await page
+        .waitForFunction(() => {
+          const box = document.getElementById("toggle-county-commissioner");
+          const block = box && box.closest(".layer-block");
+          return block && block.hidden === true;
+        }, null, { timeout: QUERY_TIMEOUT })
+        .then(() => true, () => false);
+      const stillOn = await page.evaluate(
+        (n) => window[n].state.layersOn["county-commissioner"] === true, EXPORTS_NAME);
+      let said = true;
+      if (/Lehigh/.test(where)) {
+        const c = await cardText(page, "county");
+        said = !c.error && /does not draw the council's districts yet/.test(c.text || "");
+      }
+      check(`the County Council District layer hides ${where}`,
+        hidden && stillOn && said && propsAt(districts, point).length === 0,
+        `hidden=${hidden} layersOn=${stillOn} said=${said}`);
       await context.close();
     }
   }

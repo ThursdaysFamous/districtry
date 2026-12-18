@@ -19,9 +19,14 @@ when:
   * the 50 wards, the 22 police districts or the three citywide offices are
     not each there exactly once;
   * a status is not one the page explains (STATUS_WORDS): the Board prints
-    "Candidate" and "Challenged" today, and a new word, such as one for a
-    candidate removed by an objection, is exactly the change a reader must not
-    be shown unexplained;
+    "Candidate", "Challenged", "Removed" and "Withdrawn" today, and a new word
+    is exactly the change a reader must not be shown unexplained. "Removed"
+    first appeared on the 2026-11-25 list and stopped the daily refresh. The
+    Board's Summary of Decisions of 2026-11-24 marks each such name "CANDIDATE
+    OFF", decided "Objections sustained" or "Candidate defaulted" for every
+    Removed name and "Candidate Withdrew" for every Withdrawn one. The Board's
+    list keeps both in their ballot place with that status, so this file and
+    the page do too;
   * a name carries a digit or is implausibly long, which is what an address,
     a page footer or two rows run together would look like. The scraper never
     reads the address line; this is the second lock on that door.
@@ -47,6 +52,8 @@ OUT = os.path.join(REPO_ROOT, "il", "data", "source", "chicago-candidates.json")
 STATUS_WORDS = {
     "Candidate": "no objection on file",
     "Challenged": "an objection has been filed",
+    "Removed": "the Board ruled the name off the ballot",
+    "Withdrawn": "the candidate withdrew",
 }
 
 CITYWIDE = ("Mayor", "Clerk", "Treasurer")
@@ -178,9 +185,11 @@ def main():
     with open(OUT, "w", encoding="utf-8") as f:
         f.write(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
     n = sum(len(c["candidates"]) for c in out["contests"])
-    ch = sum(1 for c in out["contests"] for p in c["candidates"] if p["status"] == "Challenged")
-    print("wrote %s: %d races, %d candidates (%d challenged), list as of %s"
-          % (os.path.relpath(OUT, REPO_ROOT), len(out["contests"]), n, ch, out["listAsOf"]))
+    count = {k: sum(1 for c in out["contests"] for p in c["candidates"] if p["status"] == k)
+             for k in STATUS_WORDS}
+    print("wrote %s: %d races, %d candidates (%s), list as of %s"
+          % (os.path.relpath(OUT, REPO_ROOT), len(out["contests"]), n,
+             ", ".join("%d %s" % (v, k.lower()) for k, v in count.items()), out["listAsOf"]))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,1022 @@
+{
+ "_about": "Written by the builder, never by hand: for every page the seats file cites, the date it was last read, the client it was read with, the address it ended at, its size and hash, the names found on it, and the e-mail addresses and the ten digits of the numbers its seats carry that were found on it.",
+ "pages": {
+  "https://bouldercolorado.gov/government/city-council": {
+   "bytes": 56961,
+   "client": "token",
+   "final": "https://bouldercolorado.gov/government/city-council",
+   "names": [
+    "Aaron Brockett",
+    "Matt Benjamin",
+    "Nicole Speer",
+    "Rob Kaplan",
+    "Ryan Schuchard",
+    "Taishya Adams",
+    "Tara Winer",
+    "Tina Marquis"
+   ],
+   "read": "2026-11-28",
+   "sha256": "427c472ff5e2bb8a355cda7a4ee43e796caad244449742ad78859963db032b19"
+  },
+  "https://coloradosprings.gov/get-know-your-councilmembers": {
+   "bytes": 35081,
+   "client": "token",
+   "final": "https://coloradosprings.gov/get-know-your-councilmembers",
+   "names": [
+    "Brandy Williams",
+    "Brian Risley",
+    "Dave Donelson",
+    "David Leinweber",
+    "Ken Casey",
+    "Kimberly Gold",
+    "Lynette Crow-Iverson",
+    "Nancy Henjum",
+    "Roland Rainey"
+   ],
+   "read": "2026-11-28",
+   "sha256": "d2340f5311a9a07c7bd1573979606fbcca20e0e7429007639f25c35bb9769eec"
+  },
+  "https://coloradosprings.gov/mayor": {
+   "bytes": 64074,
+   "client": "token",
+   "final": "https://coloradosprings.gov/mayor",
+   "names": [
+    "Yemi Mobolade"
+   ],
+   "read": "2026-11-28",
+   "sha256": "85fe5c393d2eba53482e16e61487d8be0bd34f657cd5698a44b3fec86648e3c1"
+  },
+  "https://fountain.colorado.gov/government/city-council": {
+   "bytes": 1096,
+   "client": "hand",
+   "emails": [
+    "aruffennach@fountaincolorado.org",
+    "grick@fountaincolorado.org",
+    "jherzberg@fountaincolorado.org",
+    "mgieck@fountaincolorado.org",
+    "sthompson@fountaincolorado.org",
+    "sverhoeff@fountaincolorado.org",
+    "tjestes@fountaincolorado.org"
+   ],
+   "excerpt": "co/data/source/councils/fountain-council-2026-11-28.txt",
+   "final": "https://fountain.colorado.gov/government/city-council",
+   "names": [
+    "Audra Ruffennach",
+    "Gordon Rick",
+    "Jennifer Herzberg",
+    "Marcia Gieck",
+    "Sean Verhoeff",
+    "Sharon Thompson",
+    "Tamara Estes"
+   ],
+   "phones": [
+    "7192144654",
+    "7192145654",
+    "7193081041",
+    "7193084793",
+    "7193294315",
+    "7198200331",
+    "7199673473"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9f711c37552045628b41b329c6faa0e078b9e1efcc1197e2c2d026d0ecd0ed2a"
+  },
+  "https://greeleyco.gov/city-council": {
+   "bytes": 331452,
+   "client": "token",
+   "emails": [
+    "brian.rudy@greeleygov.com",
+    "craig.huddleston@greeleygov.com",
+    "dale.hall@greeleygov.com",
+    "deb.deboutez@greeleygov.com",
+    "johnny.olson@greeleygov.com",
+    "melissa.mcdonald@greeleygov.com",
+    "ryan.roth@greeleygov.com"
+   ],
+   "final": "https://greeleyco.gov/city-council",
+   "names": [
+    "Brian Rudy",
+    "Craig Huddleston",
+    "Dale Hall",
+    "Deb DeBoutez",
+    "Johnny Olson",
+    "Melissa McDonald",
+    "Ryan Roth"
+   ],
+   "phones": [
+    "9703364293",
+    "9703364296",
+    "9703817918",
+    "9706570310",
+    "9706577821",
+    "9708881191",
+    "9708881885"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c5f3ab102c8508ef35ee6bb8efdf50c69d0d2666e3f0247d131aacd251a6c2de"
+  },
+  "https://lafayetteco.gov/247/City-Council": {
+   "bytes": 131766,
+   "client": "token",
+   "final": "https://lafayetteco.gov/247/City-Council",
+   "names": [
+    "Adam Gianola",
+    "Annmarie Jensen",
+    "Crystal Gallegos",
+    "David Fridland",
+    "Kyle Beaulieu",
+    "Saul Tapia Vega",
+    "Tim Barnes"
+   ],
+   "read": "2026-11-28",
+   "sha256": "67e6fac541a64359dd16393196a3d434b775a5c585a9a685b3368c6476919f02"
+  },
+  "https://longmontcolorado.gov/government/mayor-city-council-members/": {
+   "bytes": 196880,
+   "client": "token",
+   "emails": [
+    "alex.kalkhofer@longmontcolorado.gov",
+    "crystal.prieto@longmontcolorado.gov",
+    "diane.crist@longmontcolorado.gov",
+    "jake.marsing@longmontcolorado.gov",
+    "matthew.popkin@longmontcolorado.gov",
+    "sean.mccoy@longmontcolorado.gov",
+    "susie.hidalgo-fahring@longmontcolorado.gov"
+   ],
+   "final": "https://longmontcolorado.gov/government/mayor-city-council-members/",
+   "names": [
+    "Alex Kalkhofer",
+    "Crystal Prieto",
+    "Diane Crist",
+    "Jake Marsing",
+    "Matthew Popkin",
+    "Sean McCoy",
+    "Susie Hidalgo-Fahring"
+   ],
+   "phones": [
+    "3037743612",
+    "3037743613",
+    "3037743614",
+    "3037743615",
+    "3037743617",
+    "3037743618",
+    "3037743619"
+   ],
+   "read": "2026-11-28",
+   "sha256": "58727e94be07a1b997a27a545da5ee8d0efbfd1cd86d94671491efdc685d6adb"
+  },
+  "https://www.arvadaco.gov/157/City-Council": {
+   "bytes": 116557,
+   "client": "browser",
+   "final": "https://www.arvadaco.gov/157/City-Council",
+   "names": [
+    "Bob Fifer",
+    "Lauren Simpson",
+    "Michael Griffith",
+    "Randy Moorman",
+    "Rebecka Lovisone",
+    "Sharon Davis",
+    "Shawna Ambrose"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0437f466553a6309988d6fd412735422aa35f8ea5d70544b981ddfcff403a01f"
+  },
+  "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members": {
+   "bytes": 257013,
+   "client": "token",
+   "final": "https://www.auroragov.org/city_hall/mayor___city_council/mayor___council_members",
+   "names": [
+    "Alison Coombs",
+    "Alli Jackson",
+    "Amy Wiles",
+    "Angela Lawson",
+    "Curtis Gardner",
+    "Françoise Bergan",
+    "Gianina Horton",
+    "Mike Coffman",
+    "Rob Andrews",
+    "Ruben Medina",
+    "Stephanie Hancock"
+   ],
+   "read": "2026-11-28",
+   "sha256": "c112888c88ba6c0b832231425a99b409f90084c4ea455ae0a7dd68ef9e77557d"
+  },
+  "https://www.brightonco.gov/203/City-Council": {
+   "bytes": 81214,
+   "client": "token",
+   "final": "https://www.brightonco.gov/203/City-Council",
+   "names": [
+    "Ann Taddeo",
+    "Chris Fiedler",
+    "Greg Mills",
+    "Jim Snyder",
+    "Lloyd Worth",
+    "Melinda Carbajal",
+    "Peter Padilla",
+    "Rhianon Collins",
+    "Tom Green"
+   ],
+   "read": "2026-11-28",
+   "sha256": "cd446c2bf59912e2196d96572f4aa164b0fa4020a22310854a439242c4062276"
+  },
+  "https://www.broomfield.org/954/Council-Members": {
+   "bytes": 117318,
+   "client": "token",
+   "final": "https://www.broomfield.org/954/Council-Members",
+   "names": [
+    "Austin Ward",
+    "Guyleen Castriotta",
+    "Heidi Henkel",
+    "Jean Lim",
+    "Julie Twiss",
+    "Katie Peterson",
+    "Laurie Anderson",
+    "Paloma Delgadillo",
+    "Sarah Braun",
+    "Sean McKenzie",
+    "Todd Cohen"
+   ],
+   "phones": [
+    "3033492745",
+    "3038170991",
+    "7209166406",
+    "9203789654"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e892158d5b619e1b9495a6532ff55ad4879a5e6ce2874fecc32fe22d941a9dac"
+  },
+  "https://www.c3gov.com/Government/City-Council": {
+   "bytes": 155879,
+   "client": "token",
+   "emails": [
+    "cdukes@c3gov.com",
+    "ckim@c3gov.com",
+    "jguardiola@c3gov.com",
+    "jsandoval@c3gov.com",
+    "lyoung@c3gov.com",
+    "rteter@c3gov.com",
+    "sdouglas@c3gov.com",
+    "snoble@c3gov.com",
+    "strujillo@c3gov.com"
+   ],
+   "final": "https://www.c3gov.com/Government/City-Council",
+   "names": [
+    "Charles Dukes",
+    "Craig Kim",
+    "Joanna Sandoval",
+    "José Guardiola",
+    "Lori Young",
+    "Rocky Teter",
+    "Stefanie Trujillo",
+    "Steve Douglas",
+    "Susan Noble"
+   ],
+   "phones": [
+    "3038104336",
+    "5712931419",
+    "7202042905",
+    "7202498869",
+    "7203796919",
+    "7205742263",
+    "7206639347",
+    "7207731773",
+    "7208156521"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e9db5c27c6ec55ef2248c8a619d3d40a77640353106ca7fc061ab510d2563acb"
+  },
+  "https://www.centennialco.gov/Government/Mayor-Council/Elected-Officials": {
+   "bytes": 113448,
+   "client": "token",
+   "emails": [
+    "atharp@centennialco.gov",
+    "avaidya@centennialco.gov",
+    "csandhu@centennialco.gov",
+    "csweetland@centennialco.gov",
+    "dmiddleton@centennialco.gov",
+    "dsheehan@centennialco.gov",
+    "rdwiggins@centennialco.gov",
+    "rholt@centennialco.gov",
+    "scarmine@centennialco.gov"
+   ],
+   "final": "https://www.centennialco.gov/Government/Mayor-Council/Elected-Officials",
+   "names": [
+    "Amy Tharp",
+    "Ashish Vaidya",
+    "Christine Sweetland",
+    "Cindy Sandhu",
+    "Don Sheehan",
+    "Durrell Middleton",
+    "Richard Holt",
+    "Ryan Dwiggins",
+    "Steve Carmine"
+   ],
+   "phones": [
+    "3037543311",
+    "3037543346",
+    "3037543350",
+    "3037543354",
+    "3037543359",
+    "3037543367",
+    "3037543407",
+    "3037543412",
+    "3037543451"
+   ],
+   "read": "2026-11-28",
+   "sha256": "4034c44dfba7f308e8128e8c53f53cc9389689c3f7f83e8b2574af35693f8c1d"
+  },
+  "https://www.ci.wheatridge.co.us/1711/District-I": {
+   "bytes": 103984,
+   "client": "browser",
+   "final": "https://www.ci.wheatridge.co.us/1711/District-I",
+   "names": [
+    "Jenny Snell",
+    "Kathleen Martell"
+   ],
+   "phones": [
+    "3036384551",
+    "8327716128"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9fb50a88887a3c9877aa69d1eb6432a486cd4cc10e854052576fd171f9e62698"
+  },
+  "https://www.ci.wheatridge.co.us/1712/District-II": {
+   "bytes": 105069,
+   "client": "browser",
+   "final": "https://www.ci.wheatridge.co.us/1712/District-II",
+   "names": [
+    "Rachel Hultin",
+    "Scott Ohm"
+   ],
+   "phones": [
+    "3036670609",
+    "7207221173"
+   ],
+   "read": "2026-11-28",
+   "sha256": "bd8e7fafacdf3db7cc7b16d9b47d617d9afc9c71d91adf2765f0665aac78e042"
+  },
+  "https://www.ci.wheatridge.co.us/1713/District-III": {
+   "bytes": 104031,
+   "client": "browser",
+   "final": "https://www.ci.wheatridge.co.us/1713/District-III",
+   "names": [
+    "Patrick Quinn",
+    "Susan Wood"
+   ],
+   "phones": [
+    "3035944556",
+    "3039687574"
+   ],
+   "read": "2026-11-28",
+   "sha256": "6e1e2748e4be5db7f30f3225975f41ff71e5347db126d398265a18a29906bed9"
+  },
+  "https://www.ci.wheatridge.co.us/1714/District-IV": {
+   "bytes": 103952,
+   "client": "browser",
+   "final": "https://www.ci.wheatridge.co.us/1714/District-IV",
+   "names": [
+    "Dan Larson",
+    "Mike Okada"
+   ],
+   "phones": [
+    "3035851122",
+    "3039290525"
+   ],
+   "read": "2026-11-28",
+   "sha256": "464582d9ba5bfa7f8da37520d92659a14f561ec28205ceb8603c8261e72ee723"
+  },
+  "https://www.ci.wheatridge.co.us/88/Mayor": {
+   "bytes": 109869,
+   "client": "browser",
+   "final": "https://www.ci.wheatridge.co.us/88/Mayor",
+   "names": [
+    "Korey Stites"
+   ],
+   "read": "2026-11-28",
+   "sha256": "fe0ef7222900901d8f9311c35e23bf4ec0e1c714eee5efcca1c5d1ef873648e5"
+  },
+  "https://www.crgov.com/2270/Meet-Council": {
+   "bytes": 131074,
+   "client": "browser",
+   "final": "https://www.crgov.com/2270/Meet-Council",
+   "names": [
+    "Jason Gray",
+    "Kevin Bracken",
+    "Laura Cavey",
+    "Mark Davis",
+    "Max Brooks",
+    "Ryan Hollingshead",
+    "Tim Dietz"
+   ],
+   "phones": [
+    "3036634401",
+    "3036634402",
+    "3036634403",
+    "3036634405",
+    "3036634406",
+    "7207332278",
+    "7207333585"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2bac08d49916bfb6a3948b9cbbfe965e356eb8ac9f51a923249c5b0a9d7895a0"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-P-Sandoval-Council-District-1": {
+   "bytes": 195921,
+   "client": "token",
+   "emails": [
+    "district1@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-P-Sandoval-Council-District-1",
+   "names": [
+    "Amanda P. Sandoval"
+   ],
+   "phones": [
+    "7203377701"
+   ],
+   "read": "2026-11-28",
+   "sha256": "546b56e1d36bb7019e8afdbf1bc9e9b7b4c8b791b4f81ab0677bc16d3bf636c6"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-Sawyer-Council-District-5": {
+   "bytes": 175434,
+   "client": "token",
+   "emails": [
+    "denvercouncil5@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Amanda-Sawyer-Council-District-5",
+   "names": [
+    "Amanda Sawyer"
+   ],
+   "phones": [
+    "7203375555"
+   ],
+   "read": "2026-11-28",
+   "sha256": "70f85bde8e9d60effee623904fb6e33a62ac1314db339c5e876fa8453b4146bb"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Chris-Hinds-Council-District-10": {
+   "bytes": 166642,
+   "client": "token",
+   "emails": [
+    "district10@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Chris-Hinds-Council-District-10",
+   "names": [
+    "Chris Hinds"
+   ],
+   "phones": [
+    "7203377710"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a738da2284597308eecfbf3286256561acfe6b5302ae09caf59e5b44a7b99c86"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Diana-Romero-Campbell-District-4": {
+   "bytes": 182127,
+   "client": "token",
+   "emails": [
+    "district4@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Diana-Romero-Campbell-District-4",
+   "names": [
+    "Diana Romero Campbell"
+   ],
+   "phones": [
+    "7203374444"
+   ],
+   "read": "2026-11-28",
+   "sha256": "04e26e54fe3aca3d7d2c0ca0cb3f4613e026f0916a204431b5774917a7ea7f60"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-8": {
+   "bytes": 164717,
+   "client": "token",
+   "emails": [
+    "district8@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-8",
+   "names": [
+    "Shontel M. Lewis"
+   ],
+   "phones": [
+    "7203378888"
+   ],
+   "read": "2026-11-28",
+   "sha256": "40cc09a4332e2eb637662636a156c0181b7327171a008db00db804ac3adb14a7"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-9": {
+   "bytes": 167678,
+   "client": "token",
+   "emails": [
+    "district9@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/District-9",
+   "names": [
+    "Darrell Watson"
+   ],
+   "phones": [
+    "7203377709"
+   ],
+   "read": "2026-11-28",
+   "sha256": "5f7a14ffbbd53851238e09043b9794d6b41d04f722e5d96f57d8d8a7098d0cf8"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Flor-Alvidrez-District-7": {
+   "bytes": 180388,
+   "client": "token",
+   "emails": [
+    "district7@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Flor-Alvidrez-District-7",
+   "names": [
+    "Flor Alvidrez"
+   ],
+   "phones": [
+    "7203377777"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ac7ed6a661274991d57435553d62fd6596b7b1623bffba8376925b1f58c51b78"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/GonzalesGutierrezAtLarge": {
+   "bytes": 171876,
+   "client": "token",
+   "emails": [
+    "g-gutierrez.atlarge@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/GonzalesGutierrezAtLarge",
+   "names": [
+    "Serena Gonzales-Gutierrez"
+   ],
+   "phones": [
+    "7203377712"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a78f7ac0d12a2fc667805f276c72b6f8061a24cca2c275702738fe06a4c907b3"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Jamie-Torres-Council-District-3": {
+   "bytes": 175872,
+   "client": "token",
+   "emails": [
+    "district3@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Jamie-Torres-Council-District-3",
+   "names": [
+    "Jamie Torres"
+   ],
+   "phones": [
+    "7203373333"
+   ],
+   "read": "2026-11-28",
+   "sha256": "efb3cc4e81c7a18fbd532d9015440183fa9a83562c889a6508e1af9cd5452a1e"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Kevin-Flynn-Council-District-2": {
+   "bytes": 170242,
+   "client": "token",
+   "emails": [
+    "kevin.flynn@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Kevin-Flynn-Council-District-2",
+   "names": [
+    "Kevin Flynn"
+   ],
+   "phones": [
+    "7203372222"
+   ],
+   "read": "2026-11-28",
+   "sha256": "92c268527e995710283794553dc1a34f40c10fe0f509d308ea680befda60611f"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Paul-Kashmann-Council-District-6": {
+   "bytes": 185169,
+   "client": "token",
+   "emails": [
+    "paul.kashmann@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Paul-Kashmann-Council-District-6",
+   "names": [
+    "Paul Kashmann"
+   ],
+   "phones": [
+    "7203376666"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f82f9534d64dd38880a9651dd1912648b5471e55118715f1d104c6906c30bfcc"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Stacie-Gilmore-Council-District-11": {
+   "bytes": 180799,
+   "client": "token",
+   "emails": [
+    "stacie.gilmore@denvergov.org"
+   ],
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/Stacie-Gilmore-Council-District-11",
+   "names": [
+    "Stacie Gilmore"
+   ],
+   "phones": [
+    "7203377711"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a4d0510f383c105cee2a21f062c191f419f7c70f7b1cba530926ab18836bf39c"
+  },
+  "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/mejia-at-large": {
+   "bytes": 163389,
+   "client": "token",
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Denver-City-Council/Council-Members-Websites-Info/mejia-at-large",
+   "names": [
+    "Melissa Mejía"
+   ],
+   "read": "2026-11-28",
+   "sha256": "1cf2986b00c25f27a3465fec864b7ee7f526edabff84eaa0a2df16894c4ea980"
+  },
+  "https://www.denvergov.org/Government/Elected-Officials/Mayor": {
+   "bytes": 175719,
+   "client": "token",
+   "final": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Mayors-Office",
+   "names": [
+    "Mike Johnston"
+   ],
+   "read": "2026-11-28",
+   "sha256": "3d5861518c8f837b681897c449d04d66842bc207f0795c9bf77b2862570dd71f"
+  },
+  "https://www.englewoodco.gov/government/city-council/city-council-members": {
+   "bytes": 2000,
+   "client": "hand",
+   "excerpt": "co/data/source/councils/englewood-council-2026-11-28.txt",
+   "final": "https://www.englewoodco.gov/government/city-council/city-council-members",
+   "names": [
+    "Jack Bethel",
+    "Rick Somerson",
+    "Rita Russell",
+    "Steven Ward",
+    "Tena Prange"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0c33da0854a78917b29cb13d951e64a114e38a1f31dd4c32f6ffc2beb8766ed9"
+  },
+  "https://www.englewoodco.gov/government/city-council/city-council-members/aaron-martinez-district-3": {
+   "bytes": 2000,
+   "client": "hand",
+   "emails": [
+    "amartinez@englewoodco.gov"
+   ],
+   "excerpt": "co/data/source/councils/englewood-council-2026-11-28.txt",
+   "final": "https://www.englewoodco.gov/government/city-council/city-council-members/aaron-martinez-district-3",
+   "names": [
+    "Aaron Martinez"
+   ],
+   "phones": [
+    "7208371810"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0c33da0854a78917b29cb13d951e64a114e38a1f31dd4c32f6ffc2beb8766ed9"
+  },
+  "https://www.englewoodco.gov/government/city-council/othoniel-sierra-mayor": {
+   "bytes": 2000,
+   "client": "hand",
+   "emails": [
+    "osierra@englewoodco.gov"
+   ],
+   "excerpt": "co/data/source/councils/englewood-council-2026-11-28.txt",
+   "final": "https://www.englewoodco.gov/government/city-council/othoniel-sierra-mayor",
+   "names": [
+    "Othoniel Sierra"
+   ],
+   "phones": [
+    "7205513301"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0c33da0854a78917b29cb13d951e64a114e38a1f31dd4c32f6ffc2beb8766ed9"
+  },
+  "https://www.erieco.gov/318/Town-Council": {
+   "bytes": 115669,
+   "client": "token",
+   "final": "https://www.erieco.gov/318/Town-Council",
+   "names": [
+    "Andrew J. Moore",
+    "Anil Pesaramelli",
+    "Brandon Bell",
+    "Brian O'Connor",
+    "Dan Hoback",
+    "Emily Baer",
+    "John Mortellaro"
+   ],
+   "read": "2026-11-28",
+   "sha256": "86fded7bace4c84653f2d550452c726e70d445491580d497358aa12547b4cb48"
+  },
+  "https://www.fortcollins.gov/Government/City-Council": {
+   "bytes": 137216,
+   "client": "token",
+   "emails": [
+    "ahoeven@fortcollins.gov",
+    "anelsen@fortcollins.gov",
+    "cconway@fortcollins.gov",
+    "efrancis@fortcollins.gov",
+    "jfudge@fortcollins.gov",
+    "jpignataro@fortcollins.gov",
+    "mpotyondy@fortcollins.gov"
+   ],
+   "final": "https://www.fortcollins.gov/Government/City-Council",
+   "names": [
+    "Amy Hoeven",
+    "Anne Nelsen",
+    "Chris Conway",
+    "Emily Francis",
+    "Josh Fudge",
+    "Julie Pignataro",
+    "Melanie Potyondy"
+   ],
+   "phones": [
+    "9702175817",
+    "9705562869",
+    "9705564748",
+    "9708171926",
+    "9708178784",
+    "9708292506",
+    "9708296956"
+   ],
+   "read": "2026-11-28",
+   "sha256": "2490d3818565b3a0f4735552c74370b0e39f42a1b8ec454df13eb87220d6af32"
+  },
+  "https://www.gjcity.org/313/City-Council": {
+   "bytes": 163214,
+   "client": "token",
+   "final": "https://www.gjcity.org/313/City-Council",
+   "names": [
+    "Anna Stout",
+    "Ben Van Dyke",
+    "Cody Kennedy",
+    "Jason Nguyen",
+    "Laurel Lutz",
+    "Robert Ballard",
+    "Scott Beilfuss"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0f036626a730b665730533349f62b5665d619cf1f0ec6704de82118eafcb28ae"
+  },
+  "https://www.lakewoodco.gov/Local-Government/City-Council/City-Council-Members": {
+   "bytes": 132752,
+   "client": "token",
+   "emails": [
+    "bill.furman@lakewoodco.gov",
+    "david.rein@lakewoodco.gov",
+    "glenda.sinks@lakewoodco.gov",
+    "isabel.cruz@lakewoodco.gov",
+    "jacob.labure@lakewoodco.gov",
+    "jeslin.shahrezaei@lakewoodco.gov",
+    "ken.cruz@lakewoodco.gov",
+    "liz.black@lakewoodco.gov",
+    "paula.nystrom@lakewoodco.gov",
+    "roger.low@lakewoodco.gov",
+    "wendi.strom@lakewoodco.gov"
+   ],
+   "final": "https://www.lakewoodco.gov/Local-Government/City-Council/City-Council-Members",
+   "names": [
+    "Bill Furman",
+    "David Rein",
+    "Glenda Sinks",
+    "Isabel Cruz",
+    "Jacob LaBure",
+    "Jeslin Shahrezaei",
+    "Ken Cruz",
+    "Liz Black",
+    "Paula Nystrom",
+    "Roger Low",
+    "Wendi Strom"
+   ],
+   "phones": [
+    "3039877040",
+    "3039877728",
+    "3039877729",
+    "3039877738",
+    "3039877739",
+    "3039877740",
+    "3039877743",
+    "3039877748",
+    "3039877766",
+    "3039877767",
+    "3039877776"
+   ],
+   "read": "2026-11-28",
+   "sha256": "e65150ea18b59d121e9c2f040105be1b81a454570a94ea87f8367bf20cae3dd0"
+  },
+  "https://www.littletonco.gov/Government/Littleton-Leadership/City-Council-Members": {
+   "bytes": 113240,
+   "client": "token",
+   "emails": [
+    "ahenderson@littletonco.gov",
+    "apeters@littletonco.gov",
+    "jzink@littletonco.gov",
+    "kschlachter@littletonco.gov",
+    "mstillwell@littletonco.gov",
+    "pgrove@littletonco.gov",
+    "rreichardt@littletonco.gov"
+   ],
+   "final": "https://www.littletonco.gov/Government/Littleton-Leadership/City-Council-Members",
+   "names": [
+    "Amanda Henderson",
+    "Andrea Peters",
+    "Joel R. Zink",
+    "Kyle Schlachter",
+    "Merrill Stillwell",
+    "Pam Grove",
+    "Robert Reichardt"
+   ],
+   "phones": [
+    "3032631152",
+    "3038034412",
+    "7205074646",
+    "7207730401",
+    "7209351958"
+   ],
+   "read": "2026-11-28",
+   "sha256": "0288f38184893ce81e4af90125eae6f0cb4ce1faea0d3ffc4b0cf60415c2c9d6"
+  },
+  "https://www.lovgov.org/city-government/city-council/council-members": {
+   "bytes": 1868,
+   "client": "hand",
+   "emails": [
+    "andrea.samson@cityofloveland.org",
+    "caitlin.wyrick@cityofloveland.org",
+    "geoff.frahm@cityofloveland.org",
+    "jen.swanty@cityofloveland.org",
+    "kalina.middleton@cityofloveland.org",
+    "laura.light-kovacs@cityofloveland.org",
+    "patrick.mcfall@cityofloveland.org",
+    "sarah.rothberg@cityofloveland.org",
+    "zeke.cortez@cityofloveland.org"
+   ],
+   "excerpt": "co/data/source/councils/loveland-council-2026-11-28.txt",
+   "final": "https://www.lovgov.org/city-government/city-council/council-members",
+   "names": [
+    "Andrea Samson",
+    "Caitlin Wyrick",
+    "Geoff Frahm",
+    "Jen Swanty",
+    "Kalina Middleton",
+    "Laura Light-Kovacs",
+    "Patrick McFall",
+    "Sarah Rothberg",
+    "Zeke Cortez"
+   ],
+   "phones": [
+    "9702900102",
+    "9702905510",
+    "9702949663",
+    "9704023709",
+    "9705280412",
+    "9705419520",
+    "9705991192",
+    "9706892016",
+    "9708525462",
+    "9709622190",
+    "9709622191",
+    "9709622192",
+    "9709622193",
+    "9709622194",
+    "9709622195",
+    "9709622196",
+    "9709622197",
+    "9709622198"
+   ],
+   "read": "2026-11-28",
+   "sha256": "203c134d49ab02ab5d45e352c56bdef84064210dfce79cc8026720dd69d67705"
+  },
+  "https://www.northglenn.org/government/city_council/index.php": {
+   "bytes": 152805,
+   "client": "token",
+   "final": "https://www.northglenn.org/government/city_council/index.php",
+   "names": [
+    "Adam Nowicki",
+    "Jody Roper",
+    "Joshua Sievers",
+    "Katherine E. Goff",
+    "Madison Leighty",
+    "Megan Burns",
+    "Meredith Leighty",
+    "Richard Kondo",
+    "Shannon Lukeman-Hiromasa"
+   ],
+   "read": "2026-11-28",
+   "sha256": "ff2ce38ff8912d7bcfcda8595e09520fe8672b1f64e20223965385d551d7aa92"
+  },
+  "https://www.parkerco.gov/90/Mayor-and-Town-Council": {
+   "bytes": 100499,
+   "client": "token",
+   "final": "https://www.parkerco.gov/90/Mayor-and-Town-Council",
+   "names": [
+    "Anne Barrington",
+    "Brandi Wilks",
+    "Erik Frandsen",
+    "John Diak",
+    "Joshua Rivero",
+    "Laura Hefta",
+    "Todd Hendreks"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9fbfa4e2d136cf024a7e56c996148b0878a5012c37f686bc67f589c199e1de3d"
+  },
+  "https://www.pueblo.us/2941/Mayor-Heather-Graham": {
+   "bytes": 83461,
+   "client": "token",
+   "final": "https://www.pueblo.us/2941/Mayor-Heather-Graham",
+   "names": [
+    "Heather Graham"
+   ],
+   "read": "2026-11-28",
+   "sha256": "120bf21447f56ddfc48a3497fa77aa7f6dc7c1c2a8ccc4b0df0caf95005baab4"
+  },
+  "https://www.pueblo.us/585/Council-Members": {
+   "bytes": 106171,
+   "client": "token",
+   "final": "https://www.pueblo.us/585/Council-Members",
+   "names": [
+    "Brett Boston",
+    "Dianne Danti",
+    "Joe Latino",
+    "Mark Aliff",
+    "Roger Gomez",
+    "Selena Ruiz-Gomez",
+    "Ted Hernandez"
+   ],
+   "read": "2026-11-28",
+   "sha256": "a55868abd97c15876f5ff755d6fe5582eaeb2d7e1f822aa963dce5519760e20e"
+  },
+  "https://www.thorntonco.gov/government/mayor-council": {
+   "bytes": 131337,
+   "client": "token",
+   "final": "https://www.thorntonco.gov/government/mayor-council",
+   "names": [
+    "Cherish Salazar",
+    "Chris Russell",
+    "David Acunto",
+    "Devin Byrd",
+    "Drew Morris",
+    "Jan Kulmann",
+    "John Alge",
+    "Justin Martinez",
+    "Roberta Ayala"
+   ],
+   "read": "2026-11-28",
+   "sha256": "f6b2b8c99d3fa7c39d0a2dbeef0a52575c774e401b7ee1505780d4ec1eeb5cbd"
+  },
+  "https://www.westminsterco.gov/158/Our-Councilors": {
+   "bytes": 108300,
+   "client": "token",
+   "emails": [
+    "abarajas@westminsterco.gov",
+    "ahott@westminsterco.gov",
+    "ccarmeli@westminsterco.gov",
+    "jejohnso@westminsterco.gov",
+    "kireland@westminsterco.gov",
+    "oezeadi@westminsterco.gov",
+    "snurmela@westminsterco.gov"
+   ],
+   "final": "https://www.westminsterco.gov/158/Our-Councillors",
+   "names": [
+    "Adam Barajas",
+    "Amber Hott",
+    "Claire Carmelia",
+    "Jack Johnson",
+    "Kristine Ireland",
+    "Obi Ezeadi",
+    "Sarah Nurmela"
+   ],
+   "phones": [
+    "3035171970",
+    "7194239886",
+    "7203368170",
+    "7204475606",
+    "7204609277",
+    "7204743785",
+    "7205046019"
+   ],
+   "read": "2026-11-28",
+   "sha256": "79c540243c76b81e5d73acbdfdf9ef40ab41cd114cebfe47f9429cc2707caeb1"
+  },
+  "https://www.windsorco.gov/149/Town-Board-Members": {
+   "bytes": 219574,
+   "client": "browser",
+   "emails": [
+    "bjones@windsorgov.com",
+    "jcline@windsorgov.com",
+    "jhallett@windsorgov.com",
+    "ksymsack@windsorgov.com",
+    "lpeltz@windsorgov.com",
+    "rklimek@windsorgov.com",
+    "rsteinbach@windsorgov.com"
+   ],
+   "final": "https://www.windsorco.gov/149/Town-Board-Members",
+   "names": [
+    "Brian Jones",
+    "Jason Hallett",
+    "Julie Cline",
+    "Ken Symsack",
+    "Lainie Peltz",
+    "Rick Klimek",
+    "Ron Steinbach"
+   ],
+   "phones": [
+    "9702901980",
+    "9703011783",
+    "9705451864",
+    "9706927819"
+   ],
+   "read": "2026-11-28",
+   "sha256": "9fca107d2f15df3e2b064c35e621711b7f9a926a0976c5516bc44111b7dc9eb4"
+  }
+ }
+}

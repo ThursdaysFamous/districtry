@@ -1,0 +1,7 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+https://library.municode.com/tx/san_antonio/codes/code_of_ordinances?nodeId=PTICH_ARTIICICO_S4CRCOPO
+(library.municode.com answers this app's reader with HTTP 403, measured 2026-11-29.)
+Sec. 4. - Creation, composition and powers. There is created as the governing body of the City a Council which shall consist of eleven (11) members, each of whom shall be elected to and occupy a place, such places being numbered consecutively beginning with Place 1 and ending with Place 11.
+The Councilmembers shall be elected from districts which shall be drawn by ordinance and shall be as nearly equal in population as practicable.
+Members of the Council for Place 1 through Place 10 shall be elected from such districts which shall be numbered accordingly and each such member shall be elected by a majority vote of the qualified electors voting in the election in the particular district.
+Candidates for and the person elected as member of the council in the remaining place, Place 11, may reside anywhere in the City and shall be elected by a majority of all qualified electors voting in the City election, with the Council Member to serve as Mayor as provided in Section 9 of this Charter.

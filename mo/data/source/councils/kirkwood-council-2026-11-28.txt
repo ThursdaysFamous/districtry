@@ -1,0 +1,37 @@
+Read once by hand in Adam's Chrome on 2026-11-28 (the city's site answers this project's reader with HTTP 403, Server AkamaiGHost, robots.txt included, with its own token and with a browser's client):
+https://www.kirkwoodmo.org/government/mayor-city-council
+
+Mayor & City Council Members
+
+Mayor Liz Gibbons
+Mayor term: 2024-2028
+Phone: 314-822-5804
+Email: gibbonew@kirkwoodmo.org
+
+Justin Arnold
+City Council term: 2026-2030
+Email: arnoldjl@kirkwoodmo.org
+
+Sheila Burkett
+City Council term: 2026-2030
+Email: burketsa@kirkwoodmo.org
+
+Gina Jaksetic
+City Council service: 2008-2016, 2024-2028
+Email: jaksetgm@kirkwoodmo.org
+
+Deb Lavender
+City Council term: 2026-2030
+Email: lavenddj@kirkwoodmo.org
+
+Mark McLean
+City Council term: 2024-2028
+Email: mcleanmg@kirkwoodmo.org
+
+Paul Schaefer
+City Council term: 2024-2028
+Email: schaefpw@kirkwoodmo.org
+
+About Kirkwood City Government
+
+The Mayor and six Council members are elected at large, meaning they represent all Kirkwood residents rather than individual wards or districts.

@@ -750,7 +750,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -1314,17 +1318,17 @@ try {
   for (const c of [
     { name: "Charlotte", point: "35.24796,-80.80292",
       want: [/District 1\b/, /Charlotte City Council/, /Danté Anderson/, /Council, District 1/,
-        /elected by District 1/, /The mayor and four more members\. The City or Town card names them\./,
+        /elected by District 1/, /The mayor and four council members\. The City or Town card names them\./,
         /the City of Charlotte's own map/, /within 4 metres/],
       reject: [/Malcolm Graham/, /Dimple Ajmera/, /Rob Harrington/, /elected by Ward/] },
     { name: "Raleigh", point: POINT,
       want: [/District C\b/, /Raleigh City Council/, /Corey Branch/, /elected by District C/,
-        /The mayor and two more members/, /Raleigh's website does not let this app read it/,
+        /The mayor and two council members/, /Raleigh's website does not let this app read it/,
         /published by the city in November 2021/, /2024 election/],
       reject: [/Mitchell Silver/, /Janet Cowell/, /Stormie Denise Forte/] },
     { name: "Greensboro", point: "36.07530,-79.86492",
       want: [/District 4\b/, /Greensboro City Council/, /Adam Marshall/, /elected by District 4/,
-        /The mayor and three more members/, /Guilford County's map of Greensboro's districts/],
+        /The mayor and three council members/, /Guilford County's map of Greensboro's districts/],
       reject: [/Tammi Thurm/, /Hugh Holston/, /Marikay Abuzuaiter/] },
     { name: "Winston-Salem", point: "36.09319,-80.16777",
       want: [/East Ward/, /Winston-Salem City Council/, /Annette Scippio/, /Council, East Ward/,
@@ -1332,7 +1336,7 @@ try {
       reject: [/Denise D\. Adams/, /J\. Allen Joines/, /elected by Ward/] },
     { name: "Gastonia's Ward 3", point: "35.22074,-81.14536",
       want: [/Ward 3\b/, /Gastonia City Council/, /James Gallagher/, /Council, Ward 3/,
-        /elected by the whole city/, /The mayor and two more members/,
+        /elected by the whole city/, /The mayor and two council members/,
         /from 2027 those wards elect their own members too/],
       reject: [/Demetrios Koutsoupias/, /Angela Dreher/, /elected by Ward 3/] },
     { name: "Durham", point: "35.99400,-78.89860",

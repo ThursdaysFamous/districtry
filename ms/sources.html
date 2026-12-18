@@ -1207,7 +1207,7 @@ table.matrix code {
                     <li><a href="https://courts.ms.gov/appellatecourts/sc/scdistricts.php" target="_blank" rel="noopener">State of Mississippi Judiciary — the Supreme Court's district page, which lists the counties in each of the three districts; read 2026-10-15 and kept in ms/data/source/courts/ with its SHA-256. Drawn by dissolving this app's own county outlines, so every line is a county line.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">ms-judge-roster.json, rebuilt weekly by CI from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site.</td>
+                <td data-label="Who it names">ms-judge-roster.json, from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.</td>
                 <td data-label="Where it applies">Mississippi — statewide, all 3 districts.</td>
               </tr>
               <tr id="layer-us-house">
@@ -1229,7 +1229,7 @@ table.matrix code {
                     <li><a href="https://courts.ms.gov/appellatecourts/coa/coadistricts.php" target="_blank" rel="noopener">State of Mississippi Judiciary — the Court of Appeals' district page, which lists the counties in each of the five districts and, for Attala, Grenada, Hinds, Jones, Leake, Madison, Montgomery, Panola, Tallahatchie and Wayne Counties, the precincts that belong to one of two districts; read 2026-10-15 and kept in ms/data/source/courts/. Drawn by dissolving this app's own county outlines; each of the ten divided counties is drawn on its own, because this app has no map of those precincts.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">ms-judge-roster.json, rebuilt weekly by CI from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site.</td>
+                <td data-label="Who it names">ms-judge-roster.json, from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.</td>
                 <td data-label="Where it applies">Mississippi — statewide, all 5 districts.</td>
               </tr>
               <tr id="layer-ms-chancery-court">
@@ -1241,7 +1241,7 @@ table.matrix code {
                     <li><a href="https://billstatus.ls.state.ms.us/documents/2025/html/SB/2700-2799/SB2768SG.htm" target="_blank" rel="noopener">Mississippi Legislature — Senate Bill 2768 (2025), as sent to the Governor, which writes each chancery district's counties until and from 1 January 2027, and House Bill 1 (2026), which rewrote the Third Chancery District's section with the same counties. Both kept in ms/data/source/courts/. The app draws the 2027 map from midnight on that day in Mississippi.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">ms-judge-roster.json, rebuilt weekly by CI from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. The list read 2026-10-15 is dated 1 August 2025, so the builder applies the changes since then that this project confirmed from the court's own news and the Governor's announcements — two appointments and two deaths — each with its source, and fails once the list catches up.</td>
+                <td data-label="Who it names">ms-judge-roster.json, from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the four chancellors appointed in 2026. When a list falls behind the bench, the builder applies the changes this project confirmed from the court's own news and the Governor's announcements, each with its source, and fails once the list catches up; none is applied now. From 1 January 2027, while that list still describes the earlier districts, the card names the chancellors elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 51 named; five seats went to the runoff of 1 December 2026, and one names the chancellor the Governor appointed after the certified candidate's death, and the card says so), without telephones, which the certification does not print.</td>
                 <td data-label="Where it applies">Mississippi — statewide, all 20 districts.</td>
               </tr>
               <tr id="layer-ms-circuit-court">
@@ -1253,7 +1253,7 @@ table.matrix code {
                     <li><a href="https://billstatus.ls.state.ms.us/documents/2025/html/HB/1500-1599/HB1544SG.htm" target="_blank" rel="noopener">Mississippi Legislature — House Bill 1544 (2025), as sent to the Governor, which writes each circuit district's counties until and from 1 January 2027 (the 23rd Circuit District ends on that day), and House Bill 580 (2026), which rewrote the Fourth and Seventh Circuit Districts' sections with the same counties. Both kept in ms/data/source/courts/. The app draws the 2027 map from midnight on that day in Mississippi.</a></li>
                   </ul>
                 </td>
-                <td data-label="Who it names">ms-judge-roster.json, rebuilt weekly by CI from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. The list read 2026-10-15 is dated 4 February 2026; the one appointment since then that this project confirmed, from the Governor's announcement, is applied by the builder with its source.</td>
+                <td data-label="Who it names">ms-judge-roster.json, from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the one circuit judge appointed since the list before it. From 1 January 2027, while that list still describes the earlier districts, the card names the circuit judges elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 61 named; two seats went to the runoff of 1 December 2026), without telephones, which the certification does not print.</td>
                 <td data-label="Where it applies">Mississippi — statewide, all 23 districts (22 from 1 January 2027).</td>
               </tr>
               <tr id="layer-ms-senate">
@@ -1469,7 +1469,7 @@ table.matrix code {
       "@id": "https://districtry.com/ms/sources.html#dataset-ms-supreme-court",
       "identifier": "ms-supreme-court",
       "name": "Supreme Court District",
-      "description": "The Mississippi Supreme Court district covering the point, and the three justices elected from it. ms-judge-roster.json, rebuilt weekly by CI from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site.",
+      "description": "The Mississippi Supreme Court district covering the point, and the three justices elected from it. ms-judge-roster.json, from the Supreme Court's own page of its justices: each justice's name, title and place, and a link to the justice's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.",
       "url": "https://districtry.com/ms/sources.html#layer-ms-supreme-court",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ms/sources.html#catalog"
@@ -1513,7 +1513,7 @@ table.matrix code {
       "@id": "https://districtry.com/ms/sources.html#dataset-ms-court-of-appeals",
       "identifier": "ms-court-of-appeals",
       "name": "Court of Appeals District",
-      "description": "The Mississippi Court of Appeals district covering the point, and the two judges elected from it. In the ten counties two districts divide by voting precinct, the card names both districts, says which takes the listed precincts, and lists the judges of both. ms-judge-roster.json, rebuilt weekly by CI from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site.",
+      "description": "The Mississippi Court of Appeals district covering the point, and the two judges elected from it. In the ten counties two districts divide by voting precinct, the card names both districts, says which takes the listed precincts, and lists the judges of both. ms-judge-roster.json, from the Court of Appeals' own page of its judges: each judge's name, title and position, and a link to the judge's page on the court's site. A weekly CI job reads the page; the court's website has refused that job since 27 November 2026, so the page was last read in a browser on 2026-12-15, and the card prints both dates.",
       "url": "https://districtry.com/ms/sources.html#layer-ms-court-of-appeals",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ms/sources.html#catalog"
@@ -1535,7 +1535,7 @@ table.matrix code {
       "@id": "https://districtry.com/ms/sources.html#dataset-ms-chancery-court",
       "identifier": "ms-chancery-court",
       "name": "Chancery Court District",
-      "description": "The chancery court district covering the point and its chancellors, and, until 1 January 2027, what the redrawn map changes at the point. ms-judge-roster.json, rebuilt weekly by CI from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. The list read 2026-10-15 is dated 1 August 2025, so the builder applies the changes since then that this project confirmed from the court's own news and the Governor's announcements — two appointments and two deaths — each with its source, and fails once the list catches up.",
+      "description": "The chancery court district covering the point and its chancellors, and, until 1 January 2027, what the redrawn map changes at the point. ms-judge-roster.json, from the Judiciary's PDF list of chancellors: each chancellor's name and, since 2026-10-17, the chancellor's own telephone, where the list prints one for no other judge (a number several judges share is the court office's line). The list also prints court staff, some with street addresses, which are never carried. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the four chancellors appointed in 2026. When a list falls behind the bench, the builder applies the changes this project confirmed from the court's own news and the Governor's announcements, each with its source, and fails once the list catches up; none is applied now. From 1 January 2027, while that list still describes the earlier districts, the card names the chancellors elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 51 named; five seats went to the runoff of 1 December 2026, and one names the chancellor the Governor appointed after the certified candidate's death, and the card says so), without telephones, which the certification does not print.",
       "url": "https://districtry.com/ms/sources.html#layer-ms-chancery-court",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ms/sources.html#catalog"
@@ -1562,7 +1562,7 @@ table.matrix code {
       "@id": "https://districtry.com/ms/sources.html#dataset-ms-circuit-court",
       "identifier": "ms-circuit-court",
       "name": "Circuit Court District",
-      "description": "The circuit court district covering the point and its circuit judges, and, until 1 January 2027, what the redrawn map changes at the point. ms-judge-roster.json, rebuilt weekly by CI from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. The list read 2026-10-15 is dated 4 February 2026; the one appointment since then that this project confirmed, from the Governor's announcement, is applied by the builder with its source.",
+      "description": "The circuit court district covering the point and its circuit judges, and, until 1 January 2027, what the redrawn map changes at the point. ms-judge-roster.json, from the Judiciary's PDF list of circuit judges: names and, as for the chancellors, each judge's own telephone. A weekly CI job reads the list; the court's website has refused that job since 27 November 2026 (its last read was 20 November), so the list was read once in a browser on 2026-12-15, and the card prints both dates. It is dated 24 November 2026 and prints the one circuit judge appointed since the list before it. From 1 January 2027, while that list still describes the earlier districts, the card names the circuit judges elected on 3 November 2026 to the districts as drawn from that day, each linked to the Secretary of State's certification of 30 November 2026 (read 2026-12-04: 61 named; two seats went to the runoff of 1 December 2026), without telephones, which the certification does not print.",
       "url": "https://districtry.com/ms/sources.html#layer-ms-circuit-court",
       "includedInDataCatalog": {
         "@id": "https://districtry.com/ms/sources.html#catalog"
@@ -1947,7 +1947,7 @@ table.matrix code {
       <a href="https://github.com/sponsors/ThursdaysFamous" target="_blank" rel="noopener">💛 Support this project</a>
       <a href="faq.html">Common questions</a>
       <a href="../privacy.html">Privacy</a>
-      <a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+      <a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
       <a href="https://github.com/ThursdaysFamous/districtry" target="_blank" rel="noopener">View source on GitHub</a>
       <!-- ==== ENGINE:BEGIN footer-byline ==== -->
       <!-- ONE copy of the author byline, for every page that is not the app.

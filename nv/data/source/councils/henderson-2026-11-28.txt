@@ -1,0 +1,12 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://www.cityofhenderson.com/government/departments/mayor-and-council
+(the city's site refuses this project's reader and a browser identity with an Akamai "Access Denied", 2026-11-28).
+The page's "Bios & More Info" box and its side menu, as printed:
+
+Mayor Michelle Romero
+Ward I - Jim Seebock
+Ward II - Monica Larson
+Ward III - Carrie Cox
+Ward IV - Dan H. Stewart
+
+From the page's text:
+The Mayor is elected at large on a nonpartisan basis. City Council are elected by ward (four wards total).

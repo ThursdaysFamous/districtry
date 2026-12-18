@@ -216,22 +216,23 @@ COMMON_RECIPIENTS = [
 # THE SHORT-LINK LOOKUP (from 2026-10-13). A short Google Maps or Apple Maps
 # link holds no position, and a browser cannot read where another site
 # redirects, so engine/shared/map-link.txt sends a pasted short link to
-# districtry's own lookup (services/link-lookup/main.ts, run on Deno Deploy),
+# districtry's own lookup (services/link-lookup/main.ts, run on Deno Deploy
+# until 2026-11 and as a Cloudflare Worker since, with its request logs off),
 # which follows it and answers with the full link. It is a recipient in its own
-# right: hosted by Deno, it sees the reader's IP address and the short link.
+# right: hosted by Cloudflare, it sees the reader's IP address and the short link.
 # Its presence is MEASURED per surface like CARTO's, so the row names exactly
 # the surfaces that carry the host, and a host change in the engine block that
 # is not made here fails the build (the row would name no surface).
-LINK_LOOKUP_HOST = "link-lookup.districtry.deno.net"
+LINK_LOOKUP_HOST = "lookup.districtry.com"
 LINK_LOOKUP_ROW = (
-    "Deno Deploy", "short map-link lookup", "https://deno.com/privacy",
+    "Cloudflare (Workers)", "short map-link lookup", "https://www.cloudflare.com/privacypolicy/",
     "Only when you paste a <strong>short</strong> Google Maps or Apple Maps link "
     "(maps.app.goo.gl, maps.apple) into a search box, or share one into the installed "
     "app: that link, sent to districtry&#39;s "
-    "own lookup, which runs on Deno&#39;s servers, follows it to the full link and "
-    "sends that back. Deno receives your IP address and the short link. The lookup&#39;s "
-    "own code stores neither; Deno, not this project, keeps whatever request logs its "
-    "platform keeps. A map link or a coordinate pair that carries its position is read in "
+    "own lookup, which runs on Cloudflare&#39;s servers, follows it to the full link and "
+    "sends that back. Cloudflare receives your IP address and the short link. The "
+    "lookup&#39;s own code stores neither, and its request logging is turned off; "
+    "Cloudflare, not this project, keeps whatever records its network keeps. A map link or a coordinate pair that carries its position is read in "
     "your browser and goes nowhere; a map link that names a place without one is searched "
     "like typed text, by the address search below.",
     "Only when you paste or share a short map link.", "link_lookup")
@@ -250,8 +251,8 @@ LINK_LOOKUP_ROW = (
 # none (engine map-link addressForLookup), and an address whose street it
 # knows is asked about with the ZIP code the street's answers carry when they
 # carry one and the address none (engine geocoder-search showStreetOnly). That
-# sends the address to Deno and from Deno to the Census Bureau, which sees
-# Deno's address and not the reader's. MEASURED from the call itself, so the
+# sends the address to the lookup's host and from it to the Census Bureau,
+# which sees the host's address and not the reader's. MEASURED from the call itself, so the
 # row names exactly the surfaces that make it: the front door reads the same
 # map-link block and carries the lookup's host, and never makes this call; an
 # address typed there is handed to the app that covers it, which does.
@@ -264,7 +265,7 @@ HOUSE_LOOKUP_ROW = (
     "know the street in that town at all, and you typed the address and sent the search "
     "(with Search or Enter, or by picking its street from the list) or a map link you paste "
     "or share carries it: the address, with its state and its street&#39;s ZIP code filled in "
-    "when you left them out, sent through districtry&#39;s lookup on Deno Deploy, which asks "
+    "when you left them out, sent through districtry&#39;s lookup on Cloudflare, which asks "
     "the Census Bureau&#39;s geocoder where that number falls on the street and sends its "
     "estimate back. The Census Bureau receives the address and the lookup&#39;s IP address, "
     "not yours. Nothing is sent this way while you are still typing.",
@@ -279,14 +280,24 @@ HOUSE_LOOKUP_ROW = (
 # reads both from GitHub Pages and keeps the tile sentence on that row. The
 # host is read from the block, so a change to it changes the row, and an app
 # naming any other host fails the build.
+#
+# THE BOUNDARY FILES FOLLOWED ON 2026-11-16 (Adam's "Start" of that day on
+# moving the map files off GitHub): the whole-file geometry an app's worker
+# serves cache-first. An app reads one from the files host when its block
+# looks a file up by name (filesBoundaryPaths) AND its page carries a
+# BOUNDARY_FILES list with a name in it, so both are measured, and an app
+# whose block predates the switch keeps its boundary files on GitHub's row.
 FILES_ORIGIN_RE = re.compile(r'var FILES_ORIGIN = ("[^"]*"|null);')
+BOUNDARY_LIST_RE = re.compile(r'^  var BOUNDARY_FILES = \[\s*"', re.M)
+BOUNDARY_LOOKUP = "filesBoundaryPaths()[url.pathname]"
 FILES_HOST = "files.districtry.com"
 FILES_HOST_ROW = (
     "Cloudflare (R2)", "file hosting", "https://www.cloudflare.com/privacypolicy/",
     "The large files the maps read, served from " + FILES_HOST + ", a Cloudflare storage "
     "bucket: the ordinary web-server request for each one, with your IP address and "
     "browser. Cloudflare, not this project, keeps those logs.",
-    "Whenever a map draws a layer from vector tiles, or the comparison report counts people.",
+    "Whenever a map reads a boundary file or draws a layer from vector tiles, or the "
+    "comparison report counts people.",
     "files_host")
 
 
@@ -294,7 +305,7 @@ FILES_HOST_ROW = (
 # Census"). An app's office-pin provider (its own poiGeocodeRequest) may hand an
 # office's address to the engine's lookupAddressRanges when its usual geocoder
 # cannot place it, which sends the PUBLIC ADDRESS OF AN OFFICE A CARD SHOWS to
-# Deno and on to the Census Bureau. Which office a card shows says which
+# the lookup and on to the Census Bureau. Which office a card shows says which
 # district the reader selected, so the two rows name this use for exactly the
 # apps that make it.
 #
@@ -570,13 +581,21 @@ def measure_address_list(src, name):
 # reminder) and the app, and never the election's place or the point. The same
 # notice on a results page, a candidates page and the front page counts
 # nothing, so the sentence about pages that are not apps stays true.
+# `officeholder-search/` joined on 2026-12-03 (engine `geocoder-search`
+# findPeople; Adam: "First and last name", across apps): a name typed into the
+# search box is matched in the browser against the deploy-built list of
+# officeholders, and picking one records `officeholder-search/<layer id>`, the
+# layer of the person's district, or `officeholder-search/statewide` for a
+# statewide official. Never the name, the district or the point: the
+# district-search/ rule. A pick that opens another state's app records the
+# `metro-portal-go/<app>` that every hand-off to another app records.
 EXPECTED_EVENTS = ["address-map/", "address-search", "app-install/", "app-launch/", "app-shortcut/", "boundary-streets/", "compare-stats-link/", "compare-stats-print/", "compare-stats-reopen/",
                    "compare-stats-row/", "compare-stats/", "compare-stop", "compare/",
                    "copy-coordinates", "district-search/", "embed-iframe", "feedback-link",
                    "feedback-open/button", "feedback-open/link", "feedback-send/email",
                    "feedback-send/github", "first-use/", "gaps-open",
                    "gaps-suggest/", "gaps-why/", "geolocate",
-                   "geolocate-success", "install-invite/", "layer/", "locate-fail/", "map-link-read/", "map-link/", "metro-portal-go/", "more-item/", "more-open", "next-election/", "osm-note", "select/",
+                   "geolocate-success", "install-invite/", "layer/", "locate-fail/", "map-link-read/", "map-link/", "metro-portal-go/", "more-item/", "more-open", "next-election/", "officeholder-search/", "osm-note", "select/",
                    "share-in/", "share-native", "share-open", "share-permalink", "share-qr",
                    "sponsor/", "statewide-officials/", "visit/", "zip-search/"]
 EXPECTED_COORD_EVENTS = ["geolocate-success", "select/"]
@@ -760,7 +779,10 @@ def measure(rel, name, url, tag):
     if origin and origin != "https://" + FILES_HOST:
         fail("%s reads its large files from %s; this page names %s" % (rel, origin, FILES_HOST))
     app["files_origin"] = origin
-    app["files_host"] = bool(origin) and (app["vector_tiles"] or app["population"])
+    # Boundary files read from the files host: the block's lookup by name and
+    # a page list with at least one name, both in the shipped page.
+    app["boundary_files"] = bool(origin) and BOUNDARY_LOOKUP in src and bool(BOUNDARY_LIST_RE.search(src))
+    app["files_host"] = bool(origin) and (app["vector_tiles"] or app["population"] or app["boundary_files"])
     app["address_list_hosts"] = measure_address_list(src, app["name"])
 
     # A layer that asks a government server about the SELECTED POINT rather than
@@ -1070,7 +1092,7 @@ def measure_office_house_lookup(src, where):
             if not inside(m.start(), HOUSE_LOOKUP_FN):
                 fail("%s line %d: the house-number lookup's `?a=` request is made outside "
                      "%s. This page names what that request sends from where it is made, "
-                     "so call %s instead, or describe the new use here and in the Deno "
+                     "so call %s instead, or describe the new use here and in the lookup "
                      "and Census rows" % (where, line_of(m.start()), HOUSE_LOOKUP_FN,
                                           HOUSE_LOOKUP_FN))
         for m in references(code, HOUSE_LOOKUP_FN):
@@ -1082,7 +1104,7 @@ def measure_office_house_lookup(src, where):
             fail("%s line %d: %s is used outside the map's own search (ENGINE "
                  "geocoder-search) and outside %s, so an address reaches the Census "
                  "Bureau from a place this page does not describe. Describe that use "
-                 "in the Deno and Census rows and measure it here"
+                 "in the lookup and Census rows and measure it here"
                  % (where, line_of(m.start()), HOUSE_LOOKUP_FN, OFFICE_PIN_PROVIDER))
         for m in references(code, OFFICE_PIN_PROVIDER):
             if declared(m.start()):
@@ -1284,6 +1306,10 @@ COUNTER_EXCEPTIONS = {
         "you used last, where the visit is counted",
     "coverage-map.html":
         "the front door\u2019s iframe body, counted by the page that embeds it",
+    "<state>/s/<layer>/":
+        "the page a shared map link opens first, which names the link\u2019s "
+        "layer for the apps that show a link preview and hands straight on to "
+        "the map, where the visit is counted",
 }
 
 
@@ -1310,7 +1336,10 @@ def measure_counter_coverage(apps):
             page = f.read()
         if va.REDIRECT_SHELL.search(page):
             continue
-        (counted if va.GC_TAG.search(page) else uncounted).append(rel)
+        if va.GC_TAG.search(page):
+            counted.append(rel)
+        elif va.page_key(rel) not in uncounted:
+            uncounted.append(va.page_key(rel))
 
     if not counted:
         fail("no page on this site carries the GoatCounter tag, and the "
@@ -1490,7 +1519,7 @@ def office_lookup_groups(apps):
             continue
         if not (a.get("house_lookup") and a.get("link_lookup")):
             fail("%s: its office pins call the house-number lookup, but the lookup's "
-                 "host or its `?a=` request is not in the file, so the Deno and Census "
+                 "host or its `?a=` request is not in the file, so the lookup and Census "
                  "rows would not name it" % a["file"])
         pins = [GEOCODERS[h][0] for h in a["geocoders"] if "office pins" in GEOCODERS[h][1]]
         if len(pins) != 1:
@@ -1530,8 +1559,13 @@ def render_recipient_rows(apps):
         elif key == "files_host":
             tiled = [a["name"] for a in users if a.get("vector_tiles")]
         if label == "GitHub Pages" and not tiled and any(a.get("files_host") for a in users):
-            what += (" The vector tiles and population files the maps read are served by Cloudflare instead "
-                     "(the next row).")
+            bounded = [a for a in users if a.get("boundary_files")]
+            if bounded and len(bounded) != len([a for a in users if a.get("has_map")]):
+                fail("%d of the apps read their boundary files from %s and the rest do not; the "
+                     "GitHub Pages row has one sentence for all of them"
+                     % (len(bounded), FILES_HOST))
+            what += (" The %svector tiles and population files the maps read are served by Cloudflare instead "
+                     "(the next row)." % ("boundary files, " if bounded else ""))
         if label in ("GitHub Pages", "Cloudflare (R2)") and tiled:
             all_maps = set(mapped) if label == "GitHub Pages" else {a["name"] for a in apps if a.get("has_map")}
             where = ("every app" if set(tiled) == all_maps else
@@ -1541,6 +1575,14 @@ def render_recipient_rows(apps):
                      "to answer its card, <strong>the square of about 7 km around the point "
                      "you select</strong>." % esc(where))
         if key == "files_host":
+            bounded = [a["name"] for a in users if a.get("boundary_files")]
+            if bounded:
+                where = ("every app" if set(bounded) == {a["name"] for a in apps if a.get("has_map")}
+                         else joined(bounded))
+                what += (" In %s, a layer that reads its districts as one whole file requests "
+                         "that file by name the first time it is needed, which says which layers "
+                         "you use and, where a file holds one county&#39;s or one city&#39;s "
+                         "districts, which county or city you selected a point in." % esc(where))
             counted = [a["name"] for a in users if a.get("population")]
             if counted:
                 where = ("every app" if set(counted) == {a["name"] for a in apps if a.get("has_map")}
@@ -1626,7 +1668,8 @@ def render_recipient_rows(apps):
             "A page count and a few named events. See "
             '<a href="#analytics">Analytics, precisely</a>.',
             "Every visit to any page. The named events come from an app\u2019s map, "
-            "and two from the front page: its address box and its worked example.",
+            "two from the front page: its address box and its worked example, and two from "
+            "the page of data and embeds: its download links and its embed code.",
             counter_who(), once=True))
     ga_users = [a["name"] for a in apps if a["ga"]]
     if ga_users:
@@ -1715,20 +1758,22 @@ def render_storage_paragraphs(apps):
                      "and no app offers that app any more, so the sentence about it would "
                      "be false: retire the front page's NOTICE with the offer" % key)
             if play:
-                lead = ("On a phone, the map makes an invitation only once: on Android, to get "
+                lead = ("On a phone, the map makes an invitation once: on Android, to get "
                         "districtry’s app on Google Play, and elsewhere, to add districtry to "
-                        "your home screen. An Android phone that was invited to the app’s test "
-                        "before it was published is asked once more, about the published app.")
+                        "your home screen. On Android, if you neither close the invitation to "
+                        "the app nor follow its link, it is shown once more on a later visit "
+                        "and never after that. An Android phone that was invited to the app’s "
+                        "test before it was published is asked about the published app too.")
                 if front:
                     lead += (" On Android the front door links the app too, until you close "
                              "that notice or follow its link. The map records the invitation it "
-                             "made in %s under %s, so it does not make it again. Closing either "
+                             "made in %s under %s, so it does not repeat it. Closing either "
                              "invitation to the app, or following its link, records that under "
                              "the same name, and then neither the map nor the front door shows "
                              "it again.")
                 else:
                     lead += (" It records the invitation it made in %s under %s, so it does "
-                             "not make it again.")
+                             "not repeat it.")
             else:
                 lead = ("On a phone, the map offers once to add districtry to your home screen. "
                         "It records that it has asked in %s under %s, so it does not ask again.")
@@ -1738,6 +1783,16 @@ def render_storage_paragraphs(apps):
                 # "The front door" heads a table cell; in the middle of this
                 # sentence it takes a small letter.
                 % esc(re.sub(r"^The ", "the ", joined(users))))
+        elif key == "districtry-rate-ask":
+            # Written only inside the Play app (engine install-app, 2026-12-16).
+            out.append(
+                "<p><strong>Asking for a rating.</strong> Inside districtry’s Android app "
+                "from Google Play, each time you open the app adds one to a number in %s "
+                "under %s. From the third time, the map shows one bar asking you to rate "
+                "the app on Google Play, and then the number is replaced by the word "
+                "%s so the bar is not shown again. This is on %s. It never leaves your "
+                "browser, and the website outside the app never writes it.</p>"
+                % (code(store), code(key), code("asked"), esc(joined(users))))
         elif key == "districtry-app-launch":
             out.append(
                 "<p><strong>A launch already counted.</strong> When you open the installed "
@@ -1961,7 +2016,11 @@ def render_analytics_section(apps):
         "counts a visit once per window as visit/first/front or visit/return/front, and a visit "
         "counted there is not counted again on a map you go on to. A press of its Sponsor "
         "button sends sponsor/front, as a press of a map\u2019s sends sponsor/ followed by that "
-        "map\u2019s tag, and nothing about you. Any other page that is not an app, such as a county list, a question "
+        "map\u2019s tag, and nothing about you. "
+        "The page of data and embeds sends download/ followed by a state\u2019s tag when you follow one "
+        "of its download links, such as download/il, and embed-code/ followed by the tag when you "
+        "copy its embed code; neither says anything about you or the view you set up. "
+        "Any other page that is not an app, such as a county list, a question "
         "page or this one, sends the page view and nothing else. <strong>Nothing you type is "
         "ever sent to it.</strong></p>"
         % (where,
@@ -2237,7 +2296,7 @@ SHELL_TAIL = """
     <div class="footer-links">
       <a href="/">&larr; districtry</a>
       %(footerlinks)s
-      <a href="https://overberg.co/why/still-incomplete/" target="_blank" rel="noopener">Why this exists</a>
+      <a href="https://overberg.co/why/one-place/" target="_blank" rel="noopener">Why this exists</a>
       <a href="%(repo)s" target="_blank" rel="noopener">View source on GitHub</a>
 %(byline)s
     </div>

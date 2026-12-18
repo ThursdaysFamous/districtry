@@ -1,0 +1,336 @@
+{
+ "districts_per_geoid": {
+  "0803455": 4,
+  "0804000": 6,
+  "0808675": 4,
+  "0809280": 5,
+  "0812415": 6,
+  "0812815": 4,
+  "0816000": 6,
+  "0820000": 11,
+  "0824950": 3,
+  "0827425": 6,
+  "0827865": 3,
+  "0832155": 4,
+  "0843000": 5,
+  "0845255": 4,
+  "0845970": 3,
+  "0846465": 4,
+  "0862000": 4,
+  "0877290": 4,
+  "0884440": 4
+ },
+ "fetched": "2026-11-28",
+ "fingerprint": {
+  "districts": 90,
+  "sha256": "df02e553911ba668916bed77a7c893deab7fc140f781523efb7850eecde67832"
+ },
+ "places_layer": "https://tigerweb.geo.census.gov/arcgis/rest/services/TIGERweb/Places_CouSub_ConCity_SubMCD/MapServer/4",
+ "shipped_sha256": "e95bd0cd7ac4a14137b528b8871e377f87b81f35b6ecdc505328afd9ad11ae82",
+ "sources": {
+  "0803455": {
+   "city": "Arvada",
+   "covers_place_pct": 99.7,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "69cf1837dbb46131b8fa147ea4aa40df5e83877ef3300a7dfc75e2514712f6b6"
+   },
+   "item": "a6bfdc31a8dd4e128d388032fe5a0bf6",
+   "layer": "https://services1.arcgis.com/eQyVgDz2cjhzbzN7/arcgis/rest/services/Council_Districts/FeatureServer/1",
+   "layer_edited": "2026-10-18T13:13:12Z",
+   "outside_place_pct": 2.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "0804000": {
+   "city": "Aurora",
+   "covers_place_pct": 99.9,
+   "field": "WARDNUM",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "9f582042738b3b532787bb181767fbc4cea01804faed2cc1790efd44155182d7"
+   },
+   "item": "9ffddeff15c0486488f683e468b38eea",
+   "layer": "https://ags.auroragov.org/aurora/rest/services/OpenData/MapServer/22",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "0808675": {
+   "city": "Brighton",
+   "covers_place_pct": 99.6,
+   "field": "Ward_Dist",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "bef442fdcdf66949575fa1493b143e99485cd488703b218c099addc25348e93f"
+   },
+   "item": null,
+   "layer": "https://maps.brightonco.gov/public/rest/services/CoreLayers/Ward_Districts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 1.1,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "0809280": {
+   "city": "Broomfield",
+   "covers_place_pct": 99.8,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "b31809ebf199835a1dda0df53dcb47c2cf19e597d48dc2f7d98cb64d89dd7647"
+   },
+   "item": "d16b686fae0140d1bde70964bd33bdaa",
+   "layer": "https://services1.arcgis.com/vXSRPZbyyOmH9pek/arcgis/rest/services/DistrictCouncilWards/FeatureServer/0",
+   "layer_edited": "2026-11-28T10:17:00Z",
+   "outside_place_pct": 0.2,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "0812415": {
+   "city": "Castle Rock",
+   "covers_place_pct": 99.8,
+   "field": "DIST_ID",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "782ebfa95ed875760c908ef33f8c5e643ad7d3565fb4a7f203d991e8036d5dae"
+   },
+   "item": null,
+   "layer": "https://maps.crgov.com/web/rest/services/Accessibility/ElectionDistrictsCache/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.4,
+   "part_records_joined": 1,
+   "records": 7,
+   "where": "DIST_ID IS NOT NULL"
+  },
+  "0812815": {
+   "city": "Centennial",
+   "covers_place_pct": 99.6,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "dbde9a639e5489a4a0880c39bfa17b3a93507e094f60539f3d6493d4cb89fb7d"
+   },
+   "item": "023f66ec5a774dd6b5d0a3b5510ca35b",
+   "layer": "https://maps.centennialco.gov/arcgis/rest/services/Council_Council_Districts/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "0816000": {
+   "city": "Colorado Springs",
+   "covers_place_pct": 97.5,
+   "field": "DISTRICT",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "f3e4578efa8641489141409208259392fc7d9cfc7cba83ac71a8d7026d6b3846"
+   },
+   "item": "be3fe47ffbe44a3e862b8f4b292458eb",
+   "layer": "https://services1.arcgis.com/V0JDguEsaeBdf94U/arcgis/rest/services/CityCouncilDistricts2023/FeatureServer/0",
+   "layer_edited": "2023-07-26T19:08:06Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 6,
+   "where": "1=1"
+  },
+  "0820000": {
+   "city": "Denver",
+   "covers_place_pct": 99.9,
+   "field": "DIST_NUM",
+   "fingerprint": {
+    "districts": 11,
+    "sha256": "b561fe8167a154bd1a9c709672d8fac96789872a41f5c48a8d1b8d1342d426ff"
+   },
+   "item": "1f9d2c1e2fdd4957b465257e25d55e54",
+   "layer": "https://services1.arcgis.com/zdB7qR0BtYrg0Xpl/arcgis/rest/services/ODC_ADMN_COUNCILDIST_A/FeatureServer/3",
+   "layer_edited": "2026-06-29T17:01:08Z",
+   "outside_place_pct": 0.1,
+   "part_records_joined": 0,
+   "records": 11,
+   "where": "DIST_NUM IS NOT NULL"
+  },
+  "0824950": {
+   "city": "Erie",
+   "covers_place_pct": 99.4,
+   "field": "Name",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "bbd4337bb177a3389b18e48c5d3cce10a11a1f7b82a8654058dd3490657bbb4b"
+   },
+   "item": "e2ec77b01ead43b6949a4b43b250b7ca",
+   "layer": "https://eags.erieco.gov/arcgis/rest/services/OpenData/MapServer/20",
+   "layer_edited": null,
+   "outside_place_pct": 5.3,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "0827425": {
+   "city": "Fort Collins",
+   "covers_place_pct": 99.8,
+   "field": "DIST",
+   "fingerprint": {
+    "districts": 6,
+    "sha256": "09e466c01991b2c5e1e3914639f839f4cd63845a4253e800a56da7e27d66774e"
+   },
+   "item": "26e0094406904d6e852cce788b2df8cd",
+   "layer": "https://services1.arcgis.com/dLpFH5mwVvxSN4OE/arcgis/rest/services/DistrictPrecinct/FeatureServer/0",
+   "layer_edited": "2026-11-23T08:07:25Z",
+   "outside_place_pct": 0.6,
+   "part_records_joined": 61,
+   "records": 67,
+   "where": "1=1"
+  },
+  "0827865": {
+   "city": "Fountain",
+   "covers_place_pct": 95.8,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "8bc3b08b8061c049809b6d63c4e4deac022510fb9d233a98ce61601a41e1c907"
+   },
+   "item": "7c7f3ec388244bbf96d3391a784695f5",
+   "layer": "https://services.arcgis.com/5gc69Jsswzt1M6r4/arcgis/rest/services/Council_Wards/FeatureServer/0",
+   "layer_edited": "2025-03-28T19:23:22Z",
+   "outside_place_pct": 4.3,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "1=1"
+  },
+  "0832155": {
+   "city": "Greeley",
+   "covers_place_pct": 99.3,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "3da02ad1d238a7ff1535c086b12152a637dedbab1b8b88505ccb8e230dcbf783"
+   },
+   "item": "94c4c8cdd8bb47be946602aa678797a1",
+   "layer": "https://gis.greeleygov.com/arcgis_svr/rest/services/Data_Services/VotingInfo/FeatureServer/1",
+   "layer_edited": null,
+   "outside_place_pct": 0.0,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "WARD IN ('I','II','III','IV')"
+  },
+  "0843000": {
+   "city": "Lakewood",
+   "covers_place_pct": 99.7,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 5,
+    "sha256": "122c954e965d2d002b22553fb227cd20b2e9c5a9da932f998867d19f14c0f3da"
+   },
+   "item": "7ad6ae6fb6404af0ae05eba8f35b12fd",
+   "layer": "https://services.arcgis.com/PFikmPaTMlt2KX1O/arcgis/rest/services/Wards_Update/FeatureServer/0",
+   "layer_edited": "2022-12-14T19:27:58Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 5,
+   "where": "1=1"
+  },
+  "0845255": {
+   "city": "Littleton",
+   "covers_place_pct": 99.8,
+   "field": "DISTRICTID",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "1fd02428856fde358c521e214ab84e2eeea45f4c5d4747a026dacdc4f6bcba6f"
+   },
+   "item": "60c35d75de01443cab8fb2adaf20bc75",
+   "layer": "https://services6.arcgis.com/lJUBf9F1fZJRB4zT/arcgis/rest/services/City_Council_District/FeatureServer/60",
+   "layer_edited": "2026-01-24T18:37:24Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "DISTRICTID <> 'At Large'"
+  },
+  "0845970": {
+   "city": "Longmont",
+   "covers_place_pct": 99.6,
+   "field": "Ward",
+   "fingerprint": {
+    "districts": 3,
+    "sha256": "90d95927ddba0b4d20822eb34352409056044e3435aa870726c0c59de1880f3e"
+   },
+   "item": "5d8572489ae24dc2af061ad93a3edfe5",
+   "layer": "https://maps.ci.longmont.co.us/arcgis_public/rest/services/Longmont/CityMapOverlays/MapServer/3",
+   "layer_edited": null,
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 3,
+   "where": "Ward LIKE 'Ward %'"
+  },
+  "0846465": {
+   "city": "Loveland",
+   "covers_place_pct": 99.6,
+   "field": "NAME",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "5a49acc3977379f2f92dcf8fe4bb764a440b7eae824bd6d708695ae5f693043a"
+   },
+   "item": null,
+   "layer": "https://mapserv.cityofloveland.org/arcgis/rest/services/layers/CityCouncilWards/FeatureServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.7,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  },
+  "0862000": {
+   "city": "Pueblo",
+   "covers_place_pct": 99.6,
+   "field": "D_CounDist",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "ce4fb1086e7e7db323da44ced14cff59c6c8bb4385a1e81eb8f20174f44af076"
+   },
+   "item": "e980e04453604e90bf1ed4e8babe742e",
+   "layer": "https://services1.arcgis.com/IL17xsvNU5Bmw3RY/arcgis/rest/services/Precincts_by_Council_District/FeatureServer/2",
+   "layer_edited": "2026-01-05T18:45:53Z",
+   "outside_place_pct": 0.3,
+   "part_records_joined": 106,
+   "records": 110,
+   "where": "1=1"
+  },
+  "0877290": {
+   "city": "Thornton",
+   "covers_place_pct": 99.6,
+   "field": "WARD",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "f448fe0fdd6c48f02855d4d3027c8d5725c6ed391cbe1d21d69be7536a052400"
+   },
+   "item": null,
+   "layer": "https://maps.thorntonco.gov/citydevweb/rest/services/PoliticalDistricts/MapServer/0",
+   "layer_edited": null,
+   "outside_place_pct": 0.9,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "WARD IS NOT NULL"
+  },
+  "0884440": {
+   "city": "Wheat Ridge",
+   "covers_place_pct": 99.8,
+   "field": "DistrictNumber",
+   "fingerprint": {
+    "districts": 4,
+    "sha256": "6e1cfde80a99c1a11431e769be680abcbc1871fceba441b4b5ef7e8ac6c72f8a"
+   },
+   "item": "f8c55d8b7e66404a8db26d3ab7c03533",
+   "layer": "https://services1.arcgis.com/aZEZgA7GEh819dvL/arcgis/rest/services/CouncilDistricts/FeatureServer/0",
+   "layer_edited": "2023-12-01T20:11:12Z",
+   "outside_place_pct": 0.5,
+   "part_records_joined": 0,
+   "records": 4,
+   "where": "1=1"
+  }
+ }
+}

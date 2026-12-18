@@ -12,8 +12,8 @@ which file each figure is read from, and why none of them is restated here.
 
 Hosts are extracted from each instance's own `index.html` and `sw.js` and
 classified by **path shape**, which is what separates a request this site
-makes from a link a reader clicks. Of **336 distinct hosts** those files
-name, **45 are fetched by the browser**; the other 291 are links.
+makes from a link a reader clicks. Of **381 distinct hosts** those files
+name, **45 are fetched by the browser**; the other 336 are links.
 
 ### Geocoder — 3 host(s)
 
@@ -32,10 +32,10 @@ per-app measurement, so the two cannot disagree.
 
 | host | instances |
 |---|---|
-| `link-lookup.districtry.deno.net` | il, ny, ca, wi, ia, mi, mn, ky, in, nc, ok, sc, tn, ar, ms, la, mo, va, wv, ga, pa, nv, az, nj, nh, tx, fl, oh, wa, ma, co, md, al, or, ct, ut, ks, nm, ne, id, hi, me, mt, ri, de, sd, nd, ak, vt, wy |
+| `lookup.districtry.com` | il, ny, ca, wi, ia, mi, mn, ky, in, nc, ok, sc, tn, ar, ms, la, mo, va, wv, ga, pa, nv, az, nj, nh, tx, fl, oh, wa, ma, co, md, al, or, ct, ut, ks, nm, ne, id, hi, me, mt, ri, de, sd, nd, ak, vt, wy |
 
-districtry's own service (`services/link-lookup/main.ts`, on Deno
-Deploy). It receives **a short Google Maps or Apple Maps link**, and
+districtry's own service (`services/link-lookup/main.ts`, on Cloudflare
+Workers). It receives **a short Google Maps or Apple Maps link**, and
 only when a reader pastes one or shares one into the installed app,
 and answers with the full link it leads to.
 Every app also sends it, at `?a=`, **the street address a reader searches for
@@ -170,44 +170,44 @@ prose.
 | ar | 0 | 18 |
 | ms | 0 | 17 |
 | la | 0 | 17 |
-| mo | 0 | 13 |
+| mo | 0 | 16 |
 | va | 0 | 17 |
-| wv | 0 | 12 |
+| wv | 0 | 13 |
 | ga | 0 | 16 |
-| pa | 0 | 10 |
-| nv | 0 | 11 |
-| az | 0 | 13 |
+| pa | 0 | 13 |
+| nv | 0 | 16 |
+| az | 0 | 17 |
 | nj | 0 | 12 |
 | nh | 0 | 12 |
-| tx | 0 | 13 |
-| fl | 0 | 11 |
-| oh | 0 | 10 |
-| wa | 0 | 11 |
+| tx | 0 | 18 |
+| fl | 0 | 16 |
+| oh | 0 | 13 |
+| wa | 0 | 15 |
 | ma | 0 | 13 |
-| co | 0 | 11 |
-| md | 0 | 10 |
-| al | 0 | 11 |
-| or | 0 | 13 |
+| co | 0 | 16 |
+| md | 0 | 15 |
+| al | 0 | 16 |
+| or | 0 | 17 |
 | ct | 0 | 13 |
-| ut | 0 | 11 |
-| ks | 0 | 11 |
-| nm | 0 | 11 |
-| ne | 0 | 10 |
-| id | 0 | 11 |
-| hi | 0 | 9 |
-| me | 0 | 13 |
-| mt | 0 | 13 |
+| ut | 0 | 16 |
+| ks | 0 | 14 |
+| nm | 0 | 18 |
+| ne | 0 | 13 |
+| id | 0 | 15 |
+| hi | 0 | 10 |
+| me | 0 | 16 |
+| mt | 0 | 19 |
 | ri | 0 | 13 |
-| de | 0 | 10 |
-| sd | 0 | 11 |
-| nd | 0 | 12 |
-| ak | 0 | 11 |
-| vt | 0 | 12 |
-| wy | 0 | 12 |
+| de | 0 | 11 |
+| sd | 0 | 14 |
+| nd | 0 | 15 |
+| ak | 0 | 15 |
+| vt | 0 | 14 |
+| wy | 0 | 16 |
 
 ### Where each layer's shapes come from
 
-Measured **2026-10-11** in a real browser by `scripts/probe_layer_sources.mjs`,
+Measured **2026-12-03** in a real browser by `scripts/probe_layer_sources.mjs`,
 which switches each layer on alone and reads every response the page
 fetches from another host. A layer **fetches** its shapes when a response
 carries polygon or line geometry: either the whole set, downloaded once
@@ -448,7 +448,20 @@ measured until the next run describes it.
 
 #### nh — not measured
 
-#### tx — not measured
+#### tx — 6 of 18 layers fetch their shapes
+
+| layer | whole set from | at the selected point from |
+|---|---|---|
+| School District (`school-district-unified`) | `tigerweb.geo.census.gov` | — |
+| ZIP Code (`zip-code`) | — | `tigerweb.geo.census.gov` |
+| Census County Division (`county-subdivision`) | `tigerweb.geo.census.gov` | — |
+| School District (Elementary) (`school-district-elementary`) | `tigerweb.geo.census.gov` | — |
+| School District (Secondary) (`school-district-secondary`) | `tigerweb.geo.census.gov` | — |
+| City, Town or Village (`municipality`) | `tigerweb.geo.census.gov` | — |
+
+- Drawn from this site's own files: `tx-court-of-appeals`, `tx-senate`, `us-house`, `tx-house`, `county`, `voting-precinct`, `city-ward`, `tribal-government`.
+- Point layers (locations, not shapes): `police-station`, `fire-station`, `post-office`.
+- **Not measured** — declared since the probe ran: `county-commissioner`.
 
 #### fl — not measured
 
@@ -502,59 +515,59 @@ measured until the next run describes it.
 
 | instance | manifest entries | shipped `data/app` files | sources measured as blocking |
 |---|---|---|---|
-| il | 131 | 419 | 6 |
-| ny | 38 | 38 | 0 |
-| ca | 21 | 22 | 0 |
-| wi | 92 | 268 | 5 |
-| ia | 72 | 57 | 0 |
-| mi | 40 | 71 | 1 |
-| mn | 33 | 27 | 0 |
-| ky | 33 | 21 | 0 |
-| in | 24 | 24 | 0 |
-| nc | 40 | 22 | 0 |
-| ok | 32 | 20 | 0 |
-| sc | 36 | 21 | 0 |
-| tn | 34 | 22 | 0 |
-| ar | 28 | 21 | 0 |
-| ms | 41 | 25 | 0 |
-| la | 28 | 25 | 0 |
-| mo | 23 | 15 | 0 |
-| va | 23 | 20 | 0 |
-| wv | 21 | 14 | 0 |
-| ga | 21 | 18 | 0 |
-| pa | 16 | 11 | 0 |
-| nv | 16 | 13 | 0 |
-| az | 17 | 12 | 0 |
-| nj | 17 | 10 | 0 |
-| nh | 19 | 11 | 0 |
-| tx | 16 | 13 | 0 |
-| fl | 16 | 13 | 0 |
-| oh | 16 | 11 | 0 |
-| wa | 15 | 12 | 0 |
-| ma | 18 | 12 | 0 |
-| co | 16 | 12 | 0 |
-| md | 16 | 11 | 0 |
-| al | 16 | 12 | 0 |
-| or | 18 | 13 | 0 |
-| ct | 18 | 12 | 0 |
-| ut | 16 | 13 | 0 |
-| ks | 16 | 13 | 0 |
-| nm | 16 | 13 | 0 |
-| ne | 13 | 11 | 0 |
-| id | 15 | 12 | 0 |
-| hi | 15 | 11 | 0 |
-| me | 18 | 12 | 0 |
-| mt | 18 | 12 | 0 |
-| ri | 18 | 12 | 0 |
-| de | 16 | 11 | 0 |
-| sd | 16 | 13 | 0 |
-| nd | 17 | 12 | 0 |
-| ak | 16 | 12 | 0 |
-| vt | 18 | 11 | 0 |
-| wy | 17 | 12 | 0 |
-| **total** | **1306** | **1528** | **12** |
+| il | 131 | 420 | 6 |
+| ny | 38 | 40 | 0 |
+| ca | 21 | 23 | 0 |
+| wi | 92 | 269 | 5 |
+| ia | 72 | 56 | 0 |
+| mi | 40 | 73 | 1 |
+| mn | 33 | 29 | 0 |
+| ky | 33 | 22 | 0 |
+| in | 24 | 25 | 0 |
+| nc | 40 | 23 | 0 |
+| ok | 32 | 22 | 0 |
+| sc | 36 | 22 | 0 |
+| tn | 34 | 24 | 0 |
+| ar | 28 | 22 | 0 |
+| ms | 41 | 26 | 0 |
+| la | 28 | 26 | 0 |
+| mo | 50 | 21 | 0 |
+| va | 23 | 21 | 0 |
+| wv | 23 | 17 | 0 |
+| ga | 21 | 19 | 0 |
+| pa | 44 | 18 | 0 |
+| nv | 25 | 21 | 0 |
+| az | 37 | 18 | 0 |
+| nj | 17 | 11 | 0 |
+| nh | 19 | 12 | 0 |
+| tx | 23 | 22 | 0 |
+| fl | 35 | 21 | 0 |
+| oh | 19 | 16 | 0 |
+| wa | 26 | 18 | 0 |
+| ma | 18 | 13 | 0 |
+| co | 59 | 20 | 0 |
+| md | 29 | 19 | 0 |
+| al | 49 | 21 | 0 |
+| or | 38 | 19 | 0 |
+| ct | 18 | 13 | 0 |
+| ut | 38 | 21 | 0 |
+| ks | 25 | 18 | 0 |
+| nm | 33 | 25 | 0 |
+| ne | 21 | 16 | 0 |
+| id | 22 | 19 | 0 |
+| hi | 15 | 12 | 0 |
+| me | 27 | 18 | 0 |
+| mt | 28 | 22 | 0 |
+| ri | 18 | 13 | 0 |
+| de | 16 | 12 | 0 |
+| sd | 20 | 18 | 0 |
+| nd | 20 | 17 | 0 |
+| ak | 20 | 18 | 0 |
+| vt | 21 | 16 | 0 |
+| wy | 31 | 19 | 0 |
+| **total** | **1651** | **1726** | **12** |
 
-**263 distinct source hosts** across the six manifests. Each instance's
+**378 distinct source hosts** across the six manifests. Each instance's
 `validate_sources.py` is the authority — it carries every dataset id and
 provenance URL the build depends on, and is machine-checked monthly. Two
 entry classes mean the source refuses this client, and the check

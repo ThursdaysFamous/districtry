@@ -24,6 +24,14 @@ name: Update Mississippi judges
 # address, a district heading whose counties match neither map, fewer judges
 # than the floors).
 #
+# A REFUSAL IS NOT A RED RUN WHILE THE CARDS SAY SO. courts.ms.gov has answered
+# HTTP 403 to this job since 27 November 2026. The shipped file then carries a
+# `refused` stamp, the court cards print when the lists were last read, and the
+# builder ends with a NOTE and leaves the file as it is, so nothing changes and
+# no PR is opened. The job keeps running so that the week the court serves it
+# again, the rebuilt file drops the stamp and the PR says so. A 403 with no
+# stamp in the file fails the run.
+#
 # THE PDF LISTS ALSO PRINT THE JUDGES' STAFF, WITH ADDRESSES AND TELEPHONES,
 # and nothing of theirs is read or kept: the builder reads only each judge's
 # name, and this job never saves what it fetched.
@@ -50,6 +58,7 @@ jobs:
         with:
           token: ${{ secrets.BOT_PR_TOKEN || github.token }}
           fetch-depth: 0
+          filter: blob:none  # every commit, old file contents only on demand
 
       - uses: actions/setup-python@v5
         with:

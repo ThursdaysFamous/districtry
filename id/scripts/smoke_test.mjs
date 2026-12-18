@@ -51,11 +51,11 @@ const INSTANCE_DIR = dirname(dirname(fileURLToPath(import.meta.url)));
 const BASE = process.env.BASE_URL || "http://localhost:8000/";
 // ==== GENERATED:BEGIN smoke-config ====
 const POINT = "43.61771,-116.19975"; // Idaho State Capitol, 700 West Jefferson Street, Boise, Ada County
-const OFFLINE = ["county", "us-house", "id-senate", "id-house"];
-const EXPECT_DISTRICT = { "county": "Ada County", "us-house": "2", "id-senate": "19", "id-house": "19" };
+const OFFLINE = ["county", "us-house", "id-senate", "id-house", "id-judicial-district", "voting-precinct"];
+const EXPECT_DISTRICT = { "county": "Ada County", "us-house": "2", "id-senate": "19", "id-house": "19", "id-judicial-district": "4th Judicial District", "voting-precinct": "Precinct 1921" };
 const NEGATIVE_POINT = "49.08000,-116.45000"; // British Columbia, Canada, north of Bonners Ferry — outside Idaho and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is in Canada (control: the Idaho State Capitol returns Idaho), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS IN CANADA, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Idaho";
-const EXPECT_LAYERS = 11;
+const EXPECT_LAYERS = 15;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "IdahoExplorer";
@@ -112,6 +112,27 @@ function propsAt(fc, point) {
     const polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
     return polys.some((rings) => rings.reduce((acc, ring) => acc !== inRing(lng, lat, ring), false));
   }).map((f) => f.properties);
+}
+// A point inside a feature: of a 19 x 19 grid over its box, the point nearest
+// the box's middle that propsAt places in it (a county's middle can fall
+// outside its own outline).
+function pointIn(feature) {
+  const fc = { features: [feature] };
+  const g = feature.geometry;
+  const coords = g.coordinates.flat(g.type === "Polygon" ? 1 : 2);
+  const box = coords.reduce(([x0, x1, y0, y1], [x, y]) =>
+    [Math.min(x0, x), Math.max(x1, x), Math.min(y0, y), Math.max(y1, y)],
+  [Infinity, -Infinity, Infinity, -Infinity]);
+  let best = null, bestD = Infinity;
+  for (let i = 1; i < 20; i++) {
+    for (let j = 1; j < 20; j++) {
+      const p = `${(box[2] + (box[3] - box[2]) * j / 20).toFixed(5)},` +
+        `${(box[0] + (box[1] - box[0]) * i / 20).toFixed(5)}`;
+      const d = (i - 10) ** 2 + (j - 10) ** 2;
+      if (d < bestD && propsAt(fc, p).length) { best = p; bestD = d; }
+    }
+  }
+  return best;
 }
 function shipped(name) {
   return JSON.parse(readFileSync(join(INSTANCE_DIR, "data", "app", name), "utf8"));
@@ -681,7 +702,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -840,13 +865,15 @@ try {
       });
     }
     const PLACES = "Places_CouSub_ConCity_SubMCD/MapServer/4";
+    const COUSUB = "Places_CouSub_ConCity_SubMCD/MapServer/1";
     const cases = [
       {
         name: "a city names itself an incorporated city",
         layer: "municipality", service: PLACES,
         props: { GEOID: "1608830", NAME: "Boise City city", BASENAME: "Boise City", STATE: "16", LSADC: "25", FUNCSTAT: "A" },
-        want: [/Boise City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/, /Not named here/],
-        reject: [/inactive government/]
+        want: [/Boise City city/, /Incorporated city — a general-purpose local government over this point, alongside the county/,
+          /Mayor/, /Council Member, District 1/, /How the seats are elected/, /elected by District 1/],
+        reject: [/inactive government/, /Not named here/]
       },
       {
         name: "a town, which Idaho does not have, prints NO type row",
@@ -866,7 +893,8 @@ try {
         name: "an affix the card does not carry prints NO type row",
         layer: "municipality", service: PLACES,
         props: { GEOID: "1699999", NAME: "Nowhere borough", BASENAME: "Nowhere", STATE: "16", LSADC: "21", FUNCSTAT: "A" },
-        want: [/Nowhere borough/],
+        want: [/Nowhere borough/, /Not named here/,
+          /Boise, Meridian, Nampa, Idaho Falls, Caldwell,\s+Pocatello, Coeur d'Alene, Twin Falls, Rexburg, Post Falls, Lewiston, Eagle and\s+Moscow/],
         reject: [/local government over this point/]
       },
       {
@@ -875,6 +903,27 @@ try {
         props: { GEOID: "1600360", NAME: "Boise City Independent School District 1", STATE: "16", LOGRADE: "PK", HIGRADE: "12" },
         want: [/Boise City Independent School District 1/],
         reject: []
+      },
+      {
+        name: "a census county division names itself and its county and says no one is elected from it",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "1600190345", NAME: "Boise City CCD", BASENAME: "Boise City", STATE: "16", COUNTY: "001", LSADC: "22", FUNCSTAT: "S" },
+        want: [/Boise City/, /Ada County/, /no one is elected from it/, /no township governments/, /outside a city the county governs/],
+        reject: [/Boise City CCD/]
+      },
+      {
+        name: "a subdivision the Census records as nonfunctioning says so",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "1600190345", NAME: "Boise City CCD", BASENAME: "Boise City", STATE: "16", COUNTY: "001", LSADC: "22", FUNCSTAT: "N" },
+        want: [/Boise City/, /no functioning government/],
+        reject: [/draws/]
+      },
+      {
+        name: "a status code the card does not carry prints NO government row",
+        layer: "county-subdivision", service: COUSUB,
+        props: { GEOID: "1600190345", NAME: "Boise City CCD", BASENAME: "Boise City", STATE: "16", COUNTY: "001", LSADC: "22", FUNCSTAT: "A" },
+        want: [/Boise City/, /Ada County/],
+        reject: [/Government/]
       }
     ];
 
@@ -957,6 +1006,30 @@ try {
   }
 
 
+  // 7e. THE COUNTY SUBDIVISION ARCHIVE ANSWERS, WITH THE CENSUS
+  //     UNREACHABLE. The State Capitol is in Boise City CCD, Ada County
+  //     (TIGERweb's layer 1, read 2026-11-27, which the archive is mirrored
+  //     from). An archive that stopped being read would send the click to
+  //     the Census, which this check refuses.
+  {
+    for (const [where, point, want] of [
+      ["the State Capitol", POINT, [/Boise City/, /Ada County/, /no one is elected from it/]]
+    ]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const census = [];
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-subdivision`, async (p) => {
+        await p.route("**/tigerweb.geo.census.gov/**", (r) => { census.push(r.request().url()); r.abort(); });
+      });
+      const card = await cardText(page, "county-subdivision");
+      const text = card.text || "";
+      const missing = want.filter((re) => !re.test(text));
+      check(`the county subdivision archive answers at ${where} with no Census request`,
+        !card.error && missing.length === 0 && census.every((u) => !/Places_CouSub_ConCity_SubMCD/.test(u)),
+        `census=${census.length} missing=${missing} ${text.slice(0, 120)}`);
+      await context.close();
+    }
+  }
+
   // 8. THE ZIP LAYER IS IN-STATE ONLY, AND THIS IS THE CHECK THAT PROVES IT.
   //    A ZCTA carries no STATE field, so this is the one layer here whose
   //    point query cannot be filtered server-side — and over a land border it
@@ -1030,25 +1103,65 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap id-county-officials), so the card must name the
-  //    county and say how an Idaho county is governed and say nobody is
-  //    named, rather than leave a reader to assume the list is empty. Which
-  //    county holds the Capitol is read from the shipped county file, so the
-  //    fixture moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election
+  //    (id-county-commissioners.json, keyed by county GEOID). Which county
+  //    holds the Capitol, and who its three commissioners are, are read from
+  //    the shipped files, so the fixture moves with a rebuild; what is asserted
+  //    is that the card names every one of them, marks each seat whose term
+  //    ends in January 2027, says where the names come from and that every
+  //    commissioner is elected by the whole county, and still says the other
+  //    county officers are not named.
   {
     const counties = shipped("state-counties.json");
     const at = propsAt(counties, POINT)[0] || {};
+    const boards = shipped("id-county-commissioners.json");
+    const board = boards[at.GEOID] || { seats: [] };
     const context = await browser.newContext({ serviceWorkers: "block" });
     const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
     const info = await cardText(page, "county");
     const text = info.text || "";
-    const want = [/County officials/, /elected board of three county commissioners/, /None of them is named here yet/];
+    const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+    const changing = board.seats.filter((s) => s.changes).length;
+    const marks = (text.match(/term ends January 2027/g) || []).length;
+    const want = [/Board of County Commissioners/i, /Secretary of State's election records/,
+      /appointed in their place/, /From January 2027/, /elected by the whole county/,
+      /Other county officials/, /None of them is named here yet/];
     const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
+    check("the County card at the Capitol names the county's three commissioners, marks the seats changing in January 2027, and says where the names come from",
+      !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length === 3 &&
+        unnamed.length === 0 && marks === changing && changing > 0 && missing.length === 0,
+      `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} missing=${missing} text=${text.slice(0, 160)}`);
     await context.close();
+  }
+
+  // 9c. A SEAT HELD BY AN APPOINTEE. The first seat the shipped file marks
+  //     appointed (scripts/county_appointees.py) is opened at a point inside
+  //     its county, and the County card must name the appointee and mark the
+  //     seat appointed, with the date where the file carries one. Read from
+  //     the file, so the fixture moves with a rebuild; a file with no
+  //     appointee has nothing to show here.
+  {
+    const counties = shipped("state-counties.json");
+    const boards = shipped("id-county-commissioners.json");
+    const [geoid, seat] = Object.entries(boards).filter(([g]) => !g.startsWith("_"))
+      .flatMap(([g, b]) => (b.seats || []).filter((s) => s.source).map((s) => [g, s]))[0] || [];
+    if (!seat) {
+      check("no seat in the shipped file is held by an appointee, so no card shows one", true, "");
+    } else {
+      const feature = counties.features.find((f) => f.properties.GEOID === geoid);
+      const point = feature && pointIn(feature);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = plain(info.text);
+      const mark = seat.appointed ? `appointed ${longDate(seat.appointed)}` : "appointed";
+      check(`the County card in ${boards[geoid].county} names ${seat.name}, appointed to ${seat.seat}, and marks the seat appointed`,
+        !info.error && !!point && text.includes(seat.name) && text.includes(mark) &&
+          /A seat marked appointed/.test(text),
+        `point=${point} mark=${mark} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are
@@ -1141,6 +1254,131 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("7 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 10. THE 13 CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND THE DISTRICTS OF BOISE, MERIDIAN AND NAMPA ARE DRAWN
+  //     (id-city-councils.json and id-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped
+  //     files, so the fixture moves with a rebuild. Each district point is
+  //     300 m or more inside its district on the map it is drawn from
+  //     (city_ward_maps --check holds it there); each City card point was
+  //     measured inside its Census place, 563 m or more from its edge.
+  //       - The City card at the Capitol, in Boise, names the mayor and all 6
+  //         members and says the City Council District layer draws the
+  //         city's districts; in Meridian it names all 7 and says the page
+  //         was read once by hand; in Idaho Falls and Twin Falls, whose whole
+  //         city elects every seat, it names all 7 and says nothing about
+  //         districts.
+  //       - The district card in each of the three cities names the
+  //         district's own member alone and says the whole city elects the
+  //         mayor.
+  //       - In Idaho Falls and at Fort Hall no district is drawn, and the
+  //         card says which cities it draws.
+  {
+    const wards = shipped("id-city-wards.json");
+    const councils = shipped("id-city-councils.json");
+    const MERIDIAN = "43.61523,-116.35795";
+    const IDAHO_FALLS = "43.48962,-112.03534";
+    const TWIN_FALLS = "42.55580,-114.47010";
+    const FORT_HALL = "43.01455,-112.45787";
+    const namesOf = (rec) => (rec || { seats: [] }).seats.filter((s) => s.name).map((s) => s.name);
+    const cities = [
+      { point: POINT, geoid: "1608830", word: "Boise City city", count: 7,
+        want: [/City Council District layer draws Boise's districts/, /Council Member, District 1/,
+          /elected by District 1/], reject: [/read once by hand/, /Council Member, At large/] },
+      { point: MERIDIAN, geoid: "1652120", word: "Meridian city", count: 7,
+        want: [/read once by hand in a web browser/, /City Council District layer draws Meridian's districts/,
+          /Council Member, District 6/], reject: [/does not draw/] },
+      { point: IDAHO_FALLS, geoid: "1639700", word: "Idaho Falls city", count: 7,
+        want: [/Council Member, Seat 1/, /elected by the whole city/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/] },
+      { point: TWIN_FALLS, geoid: "1682810", word: "Twin Falls city", count: 7,
+        want: [/Vice Mayor/, /Council Member, At large/],
+        reject: [/read once by hand/, /City Council District layer draws/, /does not draw/] }
+    ];
+    for (const c of cities) {
+      const names = namesOf(councils[c.geoid]);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=municipality`);
+      const info = await cardText(page, "municipality");
+      const text = info.text || "";
+      const missing = names.filter((n) => !text.includes(n));
+      check(`the City card in ${c.word} names all ${names.length} of its officials as the shipped file lists them`,
+        !info.error && names.length === c.count && missing.length === 0 && text.includes(c.word) &&
+          /How the seats are elected/.test(text) && /Read on /.test(text) &&
+          c.want.every((re) => re.test(text)) && !c.reject.some((re) => re.test(text)) &&
+          !/Not named here/.test(text),
+        `names=${names.length} missing=${missing} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    const cases = [
+      { point: "43.59699,-116.26219", geoid: "1608830", label: "District 3", word: "Boise" },
+      { point: MERIDIAN, geoid: "1652120", label: "District 4", word: "Meridian" },
+      { point: "43.60681,-116.50383", geoid: "1656260", label: "District 2", word: "Nampa" }
+    ];
+    for (const c of cases) {
+      const rec = councils[c.geoid] || { seats: [] };
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const mine = rec.seats.filter((s) => s.byWard && s.ward === unit.ward);
+      const own = mine.filter((s) => s.name).map((s) => s.name);
+      const others = rec.seats.filter((s) => !(s.byWard && s.ward === unit.ward) && s.name).map((s) => s.name);
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      const info = await cardText(page, "city-ward");
+      const text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own member alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && unit.geoid === c.geoid &&
+          mine.length === 1 && own.length === 1 &&
+          own.every((n) => text.includes(n)) && !others.some((n) => text.includes(n)) &&
+          /Elected by the whole city\s*The mayor\. The City card names the mayor\./.test(text) &&
+          !!unit.drawnFrom && unit.drawnFrom.includes(c.word) && text.includes(unit.drawnFrom),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    for (const [where, point] of [["Idaho Falls", IDAHO_FALLS], ["Fort Hall", FORT_HALL]]) {
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=city-ward`);
+      const none = await cardText(page, "city-ward");
+      check(`a point in ${where} is in no drawn district, and the card says which cities it draws`,
+        propsAt(wards, point).length === 0 && !none.error &&
+          /not in a council district this map draws/.test(none.text || "") &&
+          /districts of Boise, Meridian and Nampa/.test(none.text || ""),
+        (none.text || "").slice(0, 160));
+      await context.close();
+    }
+  }
+
+  // 11. Voting Precinct, from the state's layer of every county's precincts:
+  //     the Capitol gives the Ada County precinct the shipped file puts there,
+  //     named as the county names it, the sentence naming the layer with the
+  //     date it gives, and the footer link to the Secretary's where-to-vote page.
+  {
+    const precincts = shipped("id-precincts.json");
+    const hits = propsAt(precincts, POINT);
+    const unit = hits[0] || {};
+    const context = await browser.newContext({ serviceWorkers: "block" });
+    const page = await booted(context, `${BASE}#point=${POINT}&layers=voting-precinct`);
+    const info = await cardText(page, "voting-precinct");
+    const text = (info.text || "").replace(/\s+/g, " ");
+    // the footer link is a sibling of the card body, so cardText() never sees it
+    const link = await page.evaluate(() => {
+      const el = document.getElementById("card-voting-precinct");
+      const block = el && el.closest(".layer-block");
+      const a = block && block.querySelector(".card-footer-link");
+      return a ? { text: a.textContent.trim(), href: a.getAttribute("href") || "" } : { text: "", href: "" };
+    });
+    check("the Voting Precinct card at the Capitol names the Ada precinct the shipped file puts there",
+      !info.error && hits.length === 1 && unit.countyFips === "16001" && !!unit.name && !!unit.active &&
+        text.includes("Precinct " + unit.name) && /Ada County/.test(text) &&
+        /From the state's layer of every county's precincts/.test(text) &&
+        /It gives this precinct as active since /.test(text) &&
+        /No one to public office/.test(text) &&
+        /Where to vote, from the Secretary of State/.test(link.text) && link.href.includes("voteidaho.gov/casting-your-ballot/"),
+      `unit=${unit.key} link=${link.text} text=${text.slice(-260)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

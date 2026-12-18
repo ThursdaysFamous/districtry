@@ -1,0 +1,19 @@
+Read once by hand in Adam's Chrome on 2026-11-28 from https://www.gaithersburgmd.gov/government/mayor-city-council/mayor-city-council-biographies
+(the city's site answers this project's reader with HTTP 403, AkamaiGHost "Access Denied", robots.txt included). The headings and e-mail addresses as the page prints them, and the start of each member's "Civic Experience" line:
+
+Mayor & City Council Biographies
+Mayor Lisa Henderson
+Lisa.Henderson@gaithersburgmd.gov
+Civic Experience: City of Gaithersburg: Mayor 2026 – present, Council Member 2021 – 2026
+Council Vice President Neil Harris
+Neil.Harris@gaithersburgmd.gov
+Civic Experience: City of Gaithersburg: Council Member 2014 – present
+Council Member Yamil Hernández
+Yamil.Hernandez@gaithersburgmd.gov
+Civic Experience: City of Gaithersburg: Council Member 2023 – present
+Council Member Alyssa Krumlauf
+Civic Experience: City of Gaithersburg: Council Member 2026-present
+Council Member Jim McNulty
+Jim.McNulty@gaithersburgmd.gov
+Council Member Robert T. Wu
+Robert.Wu@gaithersburgmd.gov

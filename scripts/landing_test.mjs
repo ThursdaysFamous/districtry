@@ -665,7 +665,7 @@ try {
     let photonAsked = false;
     const lookupAsked = [];
     await page.route("**/photon.komoot.io/**", (r) => { photonAsked = true; return photonStub([])(r); });
-    await page.route("**/link-lookup.districtry.deno.net/**", (r) => {
+    await page.route("**/lookup.districtry.com/**", (r) => {
       lookupAsked.push(new URL(r.request().url()).searchParams.get("u"));
       return r.fulfill({ status: 200, contentType: "application/json",
         body: JSON.stringify({ url: "https://www.google.com/maps/place/Lambeau+Field/@44.50,-88.06,12z/data=!3m1!4b1!8m2!3d44.5013!4d-88.0622" }) });
@@ -698,7 +698,7 @@ try {
     const page = await ctx.newPage();
     let lookups = 0;
     await page.route("**/photon.komoot.io/**", photonStub([]));
-    await page.route("**/link-lookup.districtry.deno.net/**", (r) => ++lookups === 1
+    await page.route("**/lookup.districtry.com/**", (r) => ++lookups === 1
       ? r.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ error: "the link could not be followed" }) })
       : r.fulfill({ status: 200, contentType: "application/json",
           body: JSON.stringify({ url: "https://www.google.com/maps/place/Lambeau+Field/@44.50,-88.06,12z/data=!3m1!4b1!8m2!3d44.5013!4d-88.0622" }) }));
@@ -721,7 +721,7 @@ try {
     const page = await ctx.newPage();
     let photonAsked = false, lookups = 0;
     await page.route("**/photon.komoot.io/**", (r) => { photonAsked = true; return photonStub([])(r); });
-    await page.route("**/link-lookup.districtry.deno.net/**", (r) => {
+    await page.route("**/lookup.districtry.com/**", (r) => {
       lookups++;
       return r.fulfill({ status: 502, contentType: "application/json", body: JSON.stringify({ error: "the link could not be followed" }) });
     });
@@ -819,7 +819,7 @@ try {
       const page = await ctx.newPage();
       const asked = [], looked = [];
       await page.route("**/photon.komoot.io/**", (r) => { asked.push(new URL(r.request().url()).searchParams.get("q")); return photonStub([])(r); });
-      await page.route("**/link-lookup.districtry.deno.net/**", (r) => {
+      await page.route("**/lookup.districtry.com/**", (r) => {
         looked.push(new URL(r.request().url()).searchParams.get("u"));
         return r.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ url: FULL }) });
       });
@@ -1277,9 +1277,25 @@ try {
       check("on a phone it shows under the address box without widening the page",
         phone.line.shown && phone.line.under && phone.line.fits && !phone.wide,
         JSON.stringify({ under: phone.line.under, fits: phone.line.fits, wide: phone.wide }));
+      // the day after, the line shows only if another election's item does
+      // (a runoff's, which starts that day: 2026-11-17)
       check("it still shows on its last day and is gone the day after",
-        last.line.shown && last.line.items[0].shown && !after.line.shown && !after.line.items[0].shown,
+        last.line.shown && last.line.items[0].shown && !after.line.items[0].shown &&
+          after.line.shown === after.line.items.some((i) => i.shown),
         `last ${e.until}: ${last.line.shown}; next day: ${after.line.shown}`);
+      // An election that follows another (a runoff, `after` in the calendar)
+      // starts the day after that one rather than 60 days before its own.
+      const following = lineItems.filter((i, k) => k > 0 && day(i.date, -60) !== i.from);
+      for (const f of following) {
+        const at = lineItems.indexOf(f);
+        const eve = await on(day(f.from, -1));
+        const start = await on(f.from);
+        const firstRound = lineItems.find((i) => day(i.date, 1) === f.from);
+        check("an election that follows another shows from the day after that one, and not the day before",
+          !!firstRound && !eve.line.items[at].shown && start.line.shown && start.line.items[at].shown &&
+            !start.line.items[lineItems.indexOf(firstRound)].shown,
+          JSON.stringify({ from: f.from, date: f.date, eve: eve.line.items[at].shown, start: start.line.items[at].shown }));
+      }
     }
     if (!noteItems.length) {
       check("the calendar names no election ahead, so the results tile carries no note",

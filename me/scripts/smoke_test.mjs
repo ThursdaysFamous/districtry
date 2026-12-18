@@ -55,7 +55,7 @@ const OFFLINE = ["county", "us-house", "me-senate", "me-house"];
 const EXPECT_DISTRICT = { "county": "Kennebec County", "us-house": "2", "me-senate": "15", "me-house": "59" };
 const NEGATIVE_POINT = "43.50000,-69.40000"; // the Gulf of Maine about 40 km off Pemaquid Point — outside Maine and outside every other instance in the fleet, and inside permalink_gate so the app answers the click and every shipped layer correctly returns nothing. Measured 2026-11-12: TIGERweb's state layer names no state here, because it is open water (control: the Maine State House returns Maine), none of the state's shipped boundary files contains it, and no outline in fleet-outlines.json does, nor any outline in the change that opens the last thirteen states. IT IS OPEN WATER, SO NO NEIGHBOUR'S GO-LIVE MOVES IT.
 const APP_NAME = "districtry Maine";
-const EXPECT_LAYERS = 13;
+const EXPECT_LAYERS = 16;
 // ==== GENERATED:END smoke-config ====
 // Instance constants this file owns (the worksheet emits the block above).
 const EXPORTS_NAME = "MaineExplorer";
@@ -677,7 +677,11 @@ try {
       const coords = pop.querySelector(".share-popover-coords").textContent;
       // the values are built at open time, AFTER the click's syncUrlHash —
       // so location.hash here is exactly the hash both strings must carry
-      const wantUrl = location.origin + location.pathname + "?ref=share" + location.hash;
+      // one layer is on, so it is the layer the link-preview page names
+      // (scripts/build_share_pages.py) and the link goes through s/<code>/
+      const sharedCode = (location.hash.match(/[#&]l=([^&,]+)/) || [])[1];
+      const wantUrl = location.origin + location.pathname +
+        (sharedCode ? "s/" + sharedCode + "/" : "") + "?ref=share" + location.hash;
       document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
       return {
         opened: true,
@@ -1035,25 +1039,79 @@ try {
     }
   }
 
-  // 9. THE COUNTY CARD NAMES NOBODY AND SAYS SO. No list of county officials
-  //    has been read (gap me-county-officials), so the card must name the
-  //    county and say how a Maine county is governed and say nobody is named,
-  //    rather than leave a reader to assume the list is empty. Which county
-  //    holds the Capitol is read from the shipped county file, so the fixture
-  //    moves with a rebuild.
+  // 9. THE COUNTY CARD NAMES THE BOARD OF COUNTY COMMISSIONERS. Each name is
+  //    the winner of the seat's most recent general election, or an appointee
+  //    a government source names (me-county-commissioners.json, keyed by
+  //    county GEOID). Two points: the Capitol, in Kennebec County, and
+  //    Skowhegan (44.7651,-69.7193, measured 2026-11-30 inside Somerset County
+  //    on the shipped county file), whose District 2 is held by an appointee.
+  //    Which county holds each point, and who its commissioners are, are read
+  //    from the shipped files, so the fixture moves with a rebuild; what is
+  //    asserted is that the card names every one of them, marks each seat
+  //    whose term ends on December 31, 2026 and each appointed seat, lists
+  //    every district's towns, says where the names come from and that each
+  //    commissioner is elected by one district, and still says the other
+  //    county officers are not named.
   {
     const counties = shipped("state-counties.json");
-    const at = propsAt(counties, POINT)[0] || {};
-    const context = await browser.newContext({ serviceWorkers: "block" });
-    const page = await booted(context, `${BASE}#point=${POINT}&layers=county`);
-    const info = await cardText(page, "county");
-    const text = info.text || "";
-    const want = [/County officials/, /elected board of county commissioners/, /judge of probate/, /None of them is named here yet/];
-    const missing = want.filter((re) => !re.test(text));
-    check("the County card at the Capitol names the county and says no county official is named",
-      !info.error && !!at.NAME && text.includes(at.NAME) && missing.length === 0,
-      `file=${at.NAME} missing=${missing} text=${text.slice(0, 120)}`);
-    await context.close();
+    const boards = shipped("me-county-commissioners.json");
+    for (const [where, point, appointees] of [["the Capitol", POINT, 0], ["Skowhegan", "44.7651,-69.7193", 1]]) {
+      const at = propsAt(counties, point)[0] || {};
+      const board = boards[at.GEOID] || { seats: [] };
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county`);
+      const info = await cardText(page, "county");
+      const text = info.text || "";
+      const unnamed = board.seats.filter((s) => !text.includes(s.name)).map((s) => s.name);
+      const changing = board.seats.filter((s) => s.changes).length;
+      // the seat notes only: the "From January 2027" row says the phrase too
+      const marks = (text.match(/· term ends December 31, 2026/g) || []).length;
+      const appointed = board.seats.filter((s) => s.source).length;
+      const shown = (text.match(/\bappointed( [A-Z][a-z]+ \d+, \d{4})?(?= ·|\n|$)/gm) || []).length;
+      const townless = board.seats.filter((s) => !(s.towns || []).concat(s.partOf || []).every((t) => text.includes(t))).map((s) => s.seat);
+      const want = [/Board of County Commissioners/i, /Secretary of State's election results/,
+        /appointed in their place/, /From January 2027/, /elected by the voters of one district/,
+        /Other county officials/, /None of them is named here yet/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County card at ${where} names every commissioner, marks the seats changing on January 1, 2027 and the appointed ones, and lists each district's towns`,
+        !info.error && !!at.NAME && text.includes(at.NAME) && board.seats.length >= 3 &&
+          unnamed.length === 0 && marks === changing && changing > 0 &&
+          appointed === appointees && shown === appointees && townless.length === 0 && missing.length === 0,
+        `file=${at.NAME} seats=${board.seats.length} unnamed=${unnamed} marks=${marks}/${changing} appointed=${shown}/${appointed}/${appointees} townless=${townless} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
+  }
+
+  // 9b. THE COUNTY COMMISSIONER DISTRICT CARD names the district and the
+  //     commissioner the County card's file lists for that county and
+  //     district number. Two points: the Capitol, on the 2021 districts, and
+  //     a point in Franklin County District 3 (45.12297,-70.60786, the
+  //     district's shapely representative point on the shipped file, about
+  //     9 km inside its edge and inside Franklin County on the shipped county
+  //     file, measured 2026-12-03), on the 2024 update. The district and the
+  //     name are read from the shipped files, so the fixture moves with a
+  //     rebuild; what is asserted is that the card agrees with them and says
+  //     how exact the line is and where it comes from.
+  {
+    const districts = shipped("me-commission-districts.json");
+    const boards = shipped("me-county-commissioners.json");
+    for (const [where, point] of [["the Capitol", POINT], ["Franklin County", "45.12297,-70.60786"]]) {
+      const at = propsAt(districts, point)[0] || {};
+      const board = Object.values(boards).find((b) => b && b.county === at.county) || { seats: [] };
+      const seat = board.seats.find((s) => s.seat === `District ${at.seat}`) || {};
+      const context = await browser.newContext({ serviceWorkers: "block" });
+      const page = await booted(context, `${BASE}#point=${point}&layers=county-commissioner`);
+      const info = await cardText(page, "county-commissioner");
+      const text = info.text || "";
+      const want = [/drawn here to within 4 metres/, /the state's map of county commissioner districts/,
+        /Towns counted in this district's latest election/, /Where this name comes from/];
+      const missing = want.filter((re) => !re.test(text));
+      check(`the County Commissioner District card at ${where} names the district and its commissioner`,
+        !info.error && !!at.label && text.includes(at.label) && !!seat.name && text.includes(seat.name) &&
+          text.includes(at.county) && missing.length === 0,
+        `district=${at.label} name=${seat.name} missing=${missing} text=${text.slice(0, 160)}`);
+      await context.close();
+    }
   }
 
   // 10. TRIBAL GOVERNMENT. The nation, its seat and the land expected are
@@ -1139,6 +1197,72 @@ try {
           off.text.indexOf("not on tribal land") !== -1 && off.text.indexOf("8 tribal areas") !== -1,
         JSON.stringify(off.text.slice(0, 120)));
     }
+  }
+  // 11. THE FOUR CITIES OF 25,000 PEOPLE OR MORE NAME THEIR MAYOR AND COUNCIL,
+  //     AND PORTLAND'S DISTRICTS AND LEWISTON'S WARDS ARE DRAWN
+  //     (me-city-councils.json and me-city-wards.json, since 2026-11-28). The
+  //     district at each point and every name are read from the shipped files,
+  //     so the fixture moves with a rebuild. Each point is 1,300 m or more
+  //     inside its district or ward on the city's own map
+  //     (city_ward_maps --check holds it there).
+  //       - The Town or City card in Portland names all 9 and says how the
+  //         seats are elected.
+  //       - The district card in Portland names District 4's councilor and
+  //         says the mayor and three more are elected by the whole city; the
+  //         ward card in Lewiston names Ward 2's councilor.
+  //       - The State House, in Augusta: the Town or City card names no one
+  //         and says why, and no district or ward is drawn.
+  {
+    const wards = shipped("me-city-wards.json");
+    const councils = shipped("me-city-councils.json");
+    const PORTLAND = "43.68828,-70.27127";
+    const LEWISTON = "44.12481,-70.17712";
+    const portland = councils["2360545"] || { seats: [] };
+    const names = portland.seats.filter((s) => s.name).map((s) => s.name);
+    let context = await browser.newContext({ serviceWorkers: "block" });
+    let page = await booted(context, `${BASE}#point=${PORTLAND}&layers=municipality`);
+    let info = await cardText(page, "municipality");
+    let text = info.text || "";
+    const missing = names.filter((n) => !text.includes(n));
+    check(`the Town or City card in Portland names all ${names.length} of its mayor and councilors as the shipped file lists them`,
+      !info.error && names.length === 9 && missing.length === 0 && /Portland city/.test(text) &&
+        /How the seats are elected/.test(text) && /Read on November 28, 2026/.test(text) &&
+        /City Council District layer draws Portland's districts/.test(text),
+      `names=${names.length} missing=${missing} text=${text.slice(0, 160)}`);
+    await context.close();
+
+    const cases = [
+      { point: PORTLAND, rec: portland, label: "District 4", word: "Portland", whole: /The mayor and three city councilors\./ },
+      { point: LEWISTON, rec: councils["2338740"] || { seats: [] }, label: "Ward 2", word: "Lewiston", whole: /Elected by the whole city\s*The mayor\./ }
+    ];
+    for (const c of cases) {
+      const hits = propsAt(wards, c.point);
+      const unit = hits[0] || {};
+      const own = c.rec.seats.filter((s) => s.byWard && s.ward === unit.ward).map((s) => s.name);
+      const others = c.rec.seats.filter((s) => s.byWard && s.ward !== unit.ward).map((s) => s.name);
+      context = await browser.newContext({ serviceWorkers: "block" });
+      page = await booted(context, `${BASE}#point=${c.point}&layers=city-ward`);
+      info = await cardText(page, "city-ward");
+      text = info.text || "";
+      check(`the City Council District card in ${c.word} names ${unit.label || "?"} and its own councilor alone`,
+        !info.error && hits.length === 1 && unit.label === c.label && own.length === 1 &&
+          text.includes(own[0]) && !others.some((n) => text.includes(n)) && c.whole.test(text) &&
+          text.includes(`City of ${c.word}'s own map of its`),
+        `unit=${unit.label} own=${own} text=${text.slice(0, 200)}`);
+      await context.close();
+    }
+
+    context = await browser.newContext({ serviceWorkers: "block" });
+    page = await booted(context, `${BASE}#point=${POINT}&layers=municipality,city-ward`);
+    info = await cardText(page, "municipality");
+    const none = await cardText(page, "city-ward");
+    check("the State House, in Augusta, names no city official and is in no drawn district or ward, and both cards say why",
+      propsAt(wards, POINT).length === 0 && !info.error && /Augusta city/.test(info.text || "") &&
+        /four cities of 25,000 people or more, Portland, Lewiston, Bangor and South Portland/.test(info.text || "") &&
+        !names.some((n) => (info.text || "").includes(n)) &&
+        !none.error && /not in a council district or ward this map draws/.test(none.text || ""),
+      `${(info.text || "").slice(0, 120)} | ${(none.text || "").slice(0, 80)}`);
+    await context.close();
   }
 } finally {
   await browser.close();

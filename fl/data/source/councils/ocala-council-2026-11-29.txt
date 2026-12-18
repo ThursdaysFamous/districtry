@@ -1,0 +1,11 @@
+Read once by hand in Adam's Chrome on 2026-11-29
+URL: https://www.ocalafl.gov/government/meet-the-city-council
+(This app's reader: robots.txt and the home page both answer HTTP 403, measured 2026-11-28. Home page https://www.ocalafl.gov/ opened once to find the link.)
+"The City of Ocala is governed by the council-manager form of government. Voters elect a five-member city council and a mayor. The mayor serves a two-year term and council members serve four-year terms."
+Mayor - Ben Marciano / "Ben Marciano assumed the office of Mayor in December 2023."
+Council President - Ire Bethea, Sr. / "Ire Bethea, Sr. represents District 2 and assumed office in June 2020."
+Council President Pro-Tem - Jay Musleh / "Jay Musleh assumed office in May 2012 to fill an unexpired term, represents District 3."
+Councilmember - Barry Mansfield / "Barry Mansfield joined the City Council in December 2021 representing District 1 (at-large), which encompasses the entire City of Ocala."
+Councilmember - Kristen Dreyer / "Kristen Dreyer joined the City Council in December 2021 representing District 4."
+Councilmember - James Hilty, Sr. / "James Hilty Sr. joined the City Council in December 2021 representing District 5, which encompasses the City's far eastern region."
+(Each member's contact is a form link; the page prints no telephone or e-mail address.)

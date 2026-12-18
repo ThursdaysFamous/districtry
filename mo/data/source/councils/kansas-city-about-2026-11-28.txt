@@ -1,0 +1,8 @@
+Read once by hand in Adam's Chrome on 2026-11-28 (the city's site answers this project's reader with HTTP 403, Server AkamaiGHost, robots.txt included, with its own token and with a browser's client):
+https://www.kcmo.gov/city-hall/city-officials/about-city-council
+
+About City Council
+
+The 13-member City Council is the City's legislative and policy-making body. Its members, including the mayor, are elected to four-year terms and may serve two consecutive terms.
+
+Kansas City, Missouri is divided into six council districts that are revised according to population at least every five years. The mayor and six City Council members are elected at large. The other six members of the City Council are elected from within the districts they serve.
