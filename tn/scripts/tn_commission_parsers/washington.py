@@ -27,7 +27,14 @@ Malone absent) and record Greg Matherly elected chairman. District 13 was a
 Humphrey); the outgoing commission adopted Resolution 26-08-18 on 31 August
 2026 determining that tie under T.C.A. 2-8-111. The minutes record the
 adoption but not which alternative was written into it; Huffine is listed as
-a commissioner present at the 10 September meeting."""
+a commissioner present at the 10 September meeting.
+
+By 16 December 2026 the page lists each member's committees ("Serving on
+Committees: Budget Committee-Vice Chair, ..."), which are not commission roles
+and are not read, and prints "Commission Vice Chairman" for Jim Wheeler
+(District 14). The minutes cited above are cited for the chairman's election
+only, so no vice-chair role is recorded; any other vice-chair wording still
+stops the parse."""
 import re
 from ._common import (txt, district_number, member, page_field, add_phones, same_person,
                       Withheld, read_emails, member_email)
@@ -77,9 +84,12 @@ def _roster(pages):
         if not any(w in txt(link.group(2)) for w in surname if len(w) > 2):
             raise ValueError("link text %r does not match heading %r" % (link.group(2), name))
         role = None
-        btxt = txt(block)
+        # Committee posts ("Budget Committee-Vice Chair") are not commission roles.
+        btxt = txt(block).split("Serving on Committees:", 1)[0]
         if "Commission Chairman" in btxt:
             role = "Chairman"
+        # The vice chairman's election is not in the minutes read here: no role.
+        btxt = btxt.replace("Commission Vice Chairman", "")
         if re.search(r"Vice[- ]Chair", btxt):
             raise ValueError("a vice-chair line appeared for %r; decide how to record it" % name)
         districts.setdefault(str(d), []).append(member(name, role=role, profileUrl=url))

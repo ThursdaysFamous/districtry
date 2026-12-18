@@ -63,7 +63,8 @@ EMAIL = re.compile(r"^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$")
 MAP = re.compile(r"^District\s+(\d{1,2})\s+Map\b", re.I)
 NAME = re.compile(r"^[A-Z][A-Za-z.'’ -]+$")
 ROLES = {"chairman": "Chairman", "vice chairman": "Vice Chairman", "vice-chairman": "Vice Chairman",
-         "chairman pro tem": "Chairman Pro Tem", "chairman pro tempore": "Chairman Pro Tempore"}
+         "chairman pro tem": "Chairman Pro Tem", "chairman pro tempore": "Chairman Pro Tempore",
+         "chair pro tempore": "Chair Pro Tempore"}
 NOT_OFFICES = {"parliamentarian"}
 
 

@@ -23,9 +23,20 @@ def strip_comments(h):
     return re.sub(r"<!--.*?-->", "", h, flags=re.S)
 
 
+# An address Cloudflare hides from the HTML: the element carries the address
+# XOR-encoded in data-cfemail and shows "[email protected]" until the page's
+# script decodes it for every visitor. Read as the visitor sees it.
+CF_ELEMENT = re.compile(r'<(a|span)\b[^>]*\bdata-cfemail="([0-9a-fA-F]{6,})"[^>]*>.*?</\1>', re.S | re.I)
+
+
+def cf_reveal(fragment):
+    """The fragment with each Cloudflare-hidden address written out as text."""
+    return CF_ELEMENT.sub(lambda m: _html.escape(_html.unescape(cf_decode(m.group(2)))), fragment)
+
+
 def txt(fragment):
     """Visible text of an HTML fragment, whitespace collapsed."""
-    s = re.sub(r"<(script|style)\b.*?</\1>", " ", fragment, flags=re.S | re.I)
+    s = re.sub(r"<(script|style)\b.*?</\1>", " ", cf_reveal(fragment), flags=re.S | re.I)
     s = re.sub(r"<br\s*/?>", " ", s, flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
     return re.sub(r"\s+", " ", _html.unescape(s)).strip()
@@ -33,7 +44,7 @@ def txt(fragment):
 
 def lines(page):
     """The page's visible text as a list of non-empty lines (block tags break)."""
-    s = re.sub(r"<(script|style|noscript)\b.*?</\1>", "\n", page, flags=re.S | re.I)
+    s = re.sub(r"<(script|style|noscript)\b.*?</\1>", "\n", cf_reveal(page), flags=re.S | re.I)
     s = re.sub(r"<br\s*/?>|</?(p|div|li|tr|td|th|h[1-6]|section|article|ul|ol|table|header|footer|span|a|strong|b)\b[^>]*>",
                "\n", s, flags=re.I)
     s = re.sub(r"<[^>]+>", " ", s)
@@ -54,7 +65,9 @@ def mailtos(fragment):
     for m in re.finditer(r'mailto:\s*(?:%20)*([^"\'?>\s]+)', fragment, re.I):
         out.append(_html.unescape(m.group(1)).strip())
     for m in re.finditer(r'(?:data-cfemail="|/cdn-cgi/l/email-protection#)([0-9a-fA-F]{6,})', fragment):
-        out.append(cf_decode(m.group(1)).strip())
+        # Cloudflare encodes what the page wrote, which can itself be
+        # entity-escaped ("d&#105;strict1@...").
+        out.append(_html.unescape(cf_decode(m.group(1))).strip())
     seen, res = set(), []
     for e in out:
         if e.lower() not in seen:
@@ -184,7 +197,7 @@ def read_emails(fragment):
             return Withheld("a link prints one e-mail address and opens another")
         found.append((m.start(), opens))
     for m in CF_HIDDEN.finditer(body):
-        found.append((m.start(), cf_decode(m.group(1))))
+        found.append((m.start(), _html.unescape(cf_decode(m.group(1)))))
     for m in re.finditer(r"(?:^|>)([^<]+)", body):
         for a in EMAIL_SHAPE.finditer(_html.unescape(m.group(1))):
             found.append((m.start(1) + a.start(), address_of(a.group(0))))

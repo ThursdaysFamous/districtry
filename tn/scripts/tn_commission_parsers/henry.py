@@ -95,7 +95,7 @@ from ._common import member, vacant, member_email, ROLE, read_phones, Withheld
 COUNTY = "Henry"; FIPS = "079"
 DOMAINS = ("henrycountytn.gov", "henrycountytn.org")
 URLS = ["https://henrycountytn.gov/government?tab=commissioners",
-        "https://henrycountytn.gov/assets/index-C-CEYf2G.js"]
+        "https://henrycountytn.gov/assets/index-ycBPCsUq.js"]
 SEATS = {str(i): 3 for i in range(1, 6)}
 AT_LARGE = 0
 
