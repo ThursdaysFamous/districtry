@@ -1189,7 +1189,8 @@ try {
   // label, and the county's own name for a district the state numbers
   // (Dyer letters its districts), beside the state's number. The second half
   // stubs an empty roster and requires the not-named
-  // sentence, because a card that names nobody must still say why.
+  // sentence, because a card that names nobody must still say why, and a
+  // third stubs a seat the county counts filled without naming its holder.
   {
     const roster = {
       "47037": {
@@ -1215,7 +1216,15 @@ try {
         /District S\. The state's map numbers it District 19\./],
        /Not named here yet/],
       ["says it names nobody where the roster has not reached the county",
-       {}, [/Not named here yet/], /Fixture/]
+       {}, [/Not named here yet/], /Fixture/],
+      // a seat the county counts as filled without naming its holder (Henry,
+      // 2026-12-18) is "Not listed", never "Vacant"
+      ["prints a seat the county counts filled but does not name as not listed",
+       { "47037": Object.assign({}, roster["47037"], { districts: { "19": [
+         { name: "Fixture Member" }, { unnamed: true }] } }) },
+       [/Fixture Member/, /Not listed\. The county's own page counts this seat as filled/,
+        /elects 2 members: 1 named above and 1 seat not listed\./],
+       /Vacant/]
     ]) {
       const context = await browser.newContext({ serviceWorkers: "block" });
       const page = await booted(context, `${BASE}#point=${POINT}&layers=county-commissioner`, async (p) => {
