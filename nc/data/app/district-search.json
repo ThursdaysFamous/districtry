@@ -38,9 +38,9 @@
   }
  },
  "features": [
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.37518,36.12363]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-78.61426,35.00814,-75.70908,36.55215]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.32528,35.73034]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-78.61426,34.53174,-75.40012,36.55215]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-78.60601,35.78299]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-78.87235,35.64483,-78.28752,36.02084]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-76.66686,35.17437]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-78.64105,34.3997,-75.40012,36.24498]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-77.84559,35.1104]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-78.64105,34.3997,-77.04725,35.86721]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-79.04612,36.02537]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-79.37019,35.54048,-78.69932,36.24345]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.37872,36.16567]},"properties":{"layer":"us-house","id":"5","name":"Congressional District 5","bbox":[-81.91812,35.75715,-79.51364,36.58814]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.45858,35.76619]},"properties":{"layer":"us-house","id":"6","name":"Congressional District 6","bbox":[-80.78707,35.36279,-79.8146,36.25852]}},
@@ -50,7 +50,7 @@
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.21937,35.6104]},"properties":{"layer":"us-house","id":"10","name":"Congressional District 10","bbox":[-81.5376,35.40008,-80.10307,36.28793]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-82.66091,35.53924]},"properties":{"layer":"us-house","id":"11","name":"Congressional District 11","bbox":[-84.32182,34.98667,-81.73567,36.28713]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-80.82362,35.24809]},"properties":{"layer":"us-house","id":"12","name":"Congressional District 12","bbox":[-80.98695,35.05998,-80.59973,35.4002]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.34997,35.52479]},"properties":{"layer":"us-house","id":"13","name":"Congressional District 13","bbox":[-79.53186,35.19201,-78.00655,36.54254]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-78.34997,35.52478]},"properties":{"layer":"us-house","id":"13","name":"Congressional District 13","bbox":[-79.53186,35.19201,-78.00655,36.54254]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-81.68666,35.39326]},"properties":{"layer":"us-house","id":"14","name":"Congressional District 14","bbox":[-82.31354,35.00169,-80.75217,35.99991]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-76.00316,36.03013]},"properties":{"layer":"nc-senate","id":"1","name":"State Senate District 1","bbox":[-77.90008,35.14057,-75.40012,36.55215]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-76.20759,35.27353]},"properties":{"layer":"nc-senate","id":"2","name":"State Senate District 2","bbox":[-78.32399,34.53174,-75.73662,36.5446]}},
