@@ -592,3 +592,12 @@ def vacant(seat=None):
     if seat:
         out["seat"] = seat
     return out
+
+
+def unnamed(seat=None):
+    """A seat the county counts as filled without naming who holds it; the
+    card prints it "Not listed" (Adam, 2026-12-18, Henry)."""
+    out = {"unnamed": True}
+    if seat:
+        out["seat"] = seat
+    return out

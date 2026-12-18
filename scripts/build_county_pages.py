@@ -2288,7 +2288,8 @@ def tn_commissioners(inst):
     members from one district, so a district holds a list; a member may carry
     the county's own seat label, which this page prints beside the name; and a
     seat the county says is vacant is a record marked `vacant`, counted as a
-    vacancy and never as a name.
+    vacancy and never as a name; one the county counts as filled without
+    naming its holder is marked `unnamed` and printed as a note.
 
     ONLY THE COUNTIES THE ROSTER HAS READ GET A PAGE. The roster grows county by
     county as each county's page is proven, so a county it has not reached has
@@ -2337,9 +2338,22 @@ def tn_commissioners(inst):
         aliases = rec.get("districtLabels") or {}
         for label in sorted(named_districts, key=district_sort_key):
             ms = named_districts[label] or []
+            # `unnamed`: the county counts the seat filled and names nobody in
+            # it (Henry, 2026-12-18); printed as a note, never as a vacancy.
+            hidden = sum(1 for m in ms if m.get("unnamed"))
+            if hidden and any(m.get("vacant") for m in ms):
+                # the page prints a vacancy line or a note, not both
+                problems.append("tn %s County District %s has both a vacant and an "
+                                "unnamed seat, which these pages cannot say yet"
+                                % (name, label))
             districts.append(district(
-                label, [person(m) for m in ms if not m.get("vacant")],
+                label, [person(m) for m in ms if not (m.get("vacant") or m.get("unnamed"))],
                 vacancies=sum(1 for m in ms if m.get("vacant")),
+                note=("the county's own page counts %s here as filled but does not "
+                      "name who holds %s." % ("one seat" if hidden == 1 else
+                                              "%d seats" % hidden,
+                                              "it" if hidden == 1 else "them")
+                      if hidden else None),
                 alias=aliases.get(label)))
         countywide = rec.get("atLarge") or []
         if any(m.get("vacant") for m in countywide):

@@ -271,7 +271,11 @@ both print one that nothing confirms for the new term. **A PARSER'S `TITLE` IS A
 three of the twenty kept a compiled pattern under that name, which the scraper would have
 shipped as the seat title, so it now refuses a non-text `TITLE` or `BODY` at load. A county that cannot be read keeps its
 last good record for 45 days, dated to the day it was read, and past that the weekly run
-(`update-tn-commissioner-roster.yml`, Wednesday) fails. **PRIVACY IS A WHITELIST, NOT A
+(`update-tn-commissioner-roster.yml`, Wednesday) fails, **EXCEPT A COUNTY WHOSE ROBOTS.TXT REFUSES
+THIS PROJECT, WHICH IS CARRIED WITH NO LIMIT** (Adam, 2026-12-18, for Clay, refusing since
+2026-10-26): the refusal is the county's standing rule, not a fault a later week clears. **A SEAT
+THE COUNTY COUNTS AS FILLED WITHOUT NAMING ITS HOLDER IS `unnamed`**, printed "Not listed" and
+never "Vacant" (Adam, 2026-12-18, for Henry's District 2 seat decided on 3 November 2026). **PRIVACY IS A WHITELIST, NOT A
 FILTER**: county pages print home addresses, personal mobile numbers and personal e-mail beside
 the official ones, so a member record can carry only a name, a seat, a role, an e-mail on the
 county's own domain, telephone numbers and a link to the member's page on the county's site, and

@@ -51,7 +51,8 @@ GATES, AND A COUNTY FAILING ONE SHIPS NOTHING NEW
 
 A COUNTY THAT WAS NOT READ, OR FAILED A GATE, KEEPS ITS LAST GOOD RECORD for up
 to PRESERVE_MAX_AGE_DAYS, printed loudly every run, and past that the run
-fails. That is the operator's ruling of 2026-09-19 (a refusal stops the fetch
+fails, except for a county whose robots.txt refuses this project, which is
+carried with no ceiling (Adam, 2026-12-18). That is the operator's ruling of 2026-09-19 (a refusal stops the fetch
 and never unpublishes what was already read) with the ceiling Michigan's
 builder carries, so preserving cannot turn into a roster frozen for as long as
 nobody looks. Every county in the scraper's table must end up in the file,
@@ -86,7 +87,8 @@ DISTRICTS = os.path.join(APP, "tn-commission-districts.json")
 OUT = os.path.join(APP, "tn-commissioners.json")
 
 PRESERVE_MAX_AGE_DAYS = 45
-FIELDS = ("name", "seat", "role", "email", "phone", "phonesExtra", "profileUrl", "vacant")
+FIELDS = ("name", "seat", "role", "email", "phone", "phonesExtra", "profileUrl", "vacant",
+          "unnamed")
 # Members carrying at least one telephone number, across the whole file.
 # MEASURED 2026-10-17 on the first build under Adam's ruling of that day, from a
 # live read of all 57 counties: 780 of the 1,000 named members carry a number
@@ -169,12 +171,16 @@ def record_problems(rec, domains, where):
     extra = set(rec) - set(FIELDS)
     if extra:
         out.append("%s carries %s, which this file never ships" % (where, sorted(extra)))
-    if rec.get("vacant"):
-        if rec.get("name"):
-            out.append("%s is both vacant and named" % where)
+    if rec.get("vacant") or rec.get("unnamed"):
+        # unnamed: the county counts the seat filled and names nobody in it
+        if rec.get("vacant") and rec.get("unnamed"):
+            out.append("%s is both vacant and unnamed" % where)
+        if set(rec) - {"vacant", "unnamed", "seat"}:
+            out.append("%s is %s and carries %s" % (where, "vacant" if rec.get("vacant")
+                       else "unnamed", sorted(set(rec) - {"vacant", "unnamed", "seat"})))
         return out
     if not (rec.get("name") or "").strip():
-        out.append("%s names nobody and is not a stated vacancy" % where)
+        out.append("%s names nobody and is not a stated vacancy or unnamed seat" % where)
     # An e-mail ships whatever its domain (rule 6); the message never quotes
     # it, since a value that fails here may be text a parser misread.
     email = rec.get("email")
@@ -379,7 +385,11 @@ def build():
                                 "forward" % (spec["county"], why))
             continue
         age = (today - date.fromisoformat(prior["readAt"])).days
-        if age > PRESERVE_MAX_AGE_DAYS:
+        # A robots.txt refusal is the county's own standing rule, not a
+        # failure that a later week may clear, so it is carried with no
+        # ceiling (Adam, 2026-12-18, Clay: "Carry").
+        refused = entry is None and (unread.get(fips3) or {}).get("kind") == "robots"
+        if age > PRESERVE_MAX_AGE_DAYS and not refused:
             problems_all.append("%s County: %s, and its last good read (%s) is %d days "
                                 "old, past the %d-day ceiling" % (spec["county"], why,
                                 prior["readAt"], age, PRESERVE_MAX_AGE_DAYS))

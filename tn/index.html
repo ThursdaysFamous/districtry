@@ -17953,10 +17953,15 @@ function initTennesseeExplorer() {
     return /^[A-Za-z]{2,}/.test(s) ? s : "Seat " + s;
   }
   function tnPersonRows(members, title) {
-    var people = [], vacancies = [];
+    var people = [], vacancies = [], unlisted = [];
     (members || []).forEach(function (m) {
       if (m.vacant) {
         vacancies.push(tnSeatLabel(m.seat));
+        return;
+      }
+      // a seat the county counts as filled without naming who holds it
+      if (m.unnamed) {
+        unlisted.push(tnSeatLabel(m.seat));
         return;
       }
       if (!m.name) return;
@@ -17972,7 +17977,7 @@ function initTennesseeExplorer() {
       if (m.email) person.email = String(m.email);
       people.push(person);
     });
-    return { people: people, vacancies: vacancies };
+    return { people: people, vacancies: vacancies, unlisted: unlisted };
   }
 
   registerLayer({
@@ -18060,14 +18065,23 @@ function initTennesseeExplorer() {
         if (seats > 1) {
           // A vacant seat is not "listed above", so the sentence says how
           // many are named when the county reports one empty.
-          var open = district.vacancies.length;
+          var open = district.vacancies.length, unlisted = district.unlisted.length;
+          var parts = [];
+          if (open) parts.push(open + (open === 1 ? " seat" : " seats") + " empty");
+          if (unlisted) parts.push(unlisted + (unlisted === 1 ? " seat" : " seats") + " not listed");
+          var all = [(seats - open - unlisted) + " named above"].concat(parts);
           rows.push({ label: "Seats", value: "This district elects " + seats + " members" +
-            (open ? ": " + (seats - open) + " named above and " + open +
-              (open === 1 ? " seat" : " seats") + " empty." : ", each listed above.") });
+            (parts.length ? ": " + all.slice(0, -1).join(", ") + " and " +
+              all[all.length - 1] + "." : ", each listed above.") });
         }
         district.vacancies.forEach(function (seat) {
           rows.push({ label: seat ? seat : "Seat",
             value: "Vacant, as the county's own page says." });
+        });
+        district.unlisted.forEach(function (seat) {
+          rows.push({ label: seat ? seat : "Seat",
+            value: "Not listed. The county's own page counts this seat as filled " +
+              "but does not name who holds it, so this app names no one here." });
         });
         var read = tnReadDate(result.readAt);
         rows.push({
