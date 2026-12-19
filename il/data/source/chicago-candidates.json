@@ -1,10 +1,10 @@
 {
   "electionDate": "2027-02-23",
-  "listAsOf": "2026-12-10T10:41:36",
-  "read": "2026-12-10",
+  "listAsOf": "2026-12-17T15:21:49",
+  "read": "2026-12-18",
   "source": "Chicago Board of Election Commissioners",
   "sourcePage": "https://chicagoelections.gov/getting-ballot/candidates",
-  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261210-1.pdf",
+  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261217-1.pdf",
   "contests": [
     {
       "kind": "mayor",
@@ -18,7 +18,7 @@
         },
         {
           "name": "ALEXI GIANNOULIAS",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "MATT BREWER",
@@ -30,7 +30,7 @@
         },
         {
           "name": "MIKE QUIGLEY",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "BRANDON JOHNSON",
@@ -42,7 +42,7 @@
         },
         {
           "name": "LISA NEE",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "WILLIAM J. QUINLAN",
@@ -54,7 +54,7 @@
         },
         {
           "name": "MARIA PAPPAS",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "JOE HOLBERG",
@@ -182,11 +182,11 @@
       "candidates": [
         {
           "name": "DESMON C. YANCY",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "RYAN GREENLAW",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -202,7 +202,7 @@
         },
         {
           "name": "CURTISS. S. LLONG BEY",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "WILLIAM E. HALL",
@@ -218,7 +218,7 @@
       "candidates": [
         {
           "name": "GREGORY I. MITCHELL",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "NATHANIEL A. PENDLETON",
@@ -226,7 +226,7 @@
         },
         {
           "name": "SHEILA GUNN-WARD",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "RADYN FRANC",
@@ -402,7 +402,7 @@
         },
         {
           "name": "EDDIE JOHNSON III",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -418,15 +418,15 @@
         },
         {
           "name": "TIMOTHY \"TIM\" THOMAS, JR.",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "RAYNETTA GREENLEAF",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "THEODORE FULTON THOMPSON",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "JAMES 'BALDIE' STEWARD",
@@ -462,7 +462,7 @@
         },
         {
           "name": "TONI C. GALLOWAY",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -498,7 +498,7 @@
         },
         {
           "name": "TSHEY GEBRE",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "ANDRE SMITH",
@@ -642,15 +642,15 @@
         },
         {
           "name": "NATE CORNELL",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "TYHESHA C. HAYNES",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "DAN OLAS",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -666,7 +666,7 @@
         },
         {
           "name": "PRECIOUS JOY FRASIER",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -722,7 +722,7 @@
         },
         {
           "name": "RAMONA T. BONILLA-ANAIEL",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -746,7 +746,7 @@
         },
         {
           "name": "DON RILEY",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -986,7 +986,7 @@
         },
         {
           "name": "ANGELA CLAY",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "ONITA PATRICIAS ANN MACK",
@@ -1426,7 +1426,7 @@
         },
         {
           "name": "WILLIAM \"BRIAN\" WARDMAN",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -1482,7 +1482,7 @@
         },
         {
           "name": "SANDRA BERCOVITZ",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "SALESHEA M PETERSON",
