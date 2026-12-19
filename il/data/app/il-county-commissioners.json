@@ -23,21 +23,21 @@
   "county": "Brown County",
   "members": [
    {
+    "email": "r.akright@browncoil.org",
+    "name": "Robert Akright",
+    "phone": "217-801-8296",
+    "role": "Chairman"
+   },
+   {
     "email": "d.ferrill@browncoil.org",
     "name": "David Ferrill",
     "phone": "217-257-7508",
-    "role": "Chairman"
+    "role": "Vice Chairman"
    },
    {
     "email": "b.willis@browncoil.org",
     "name": "Bob Willis",
     "phone": "217-653-8827",
-    "role": "Vice Chairman"
-   },
-   {
-    "email": "e.koch@browncoil.org",
-    "name": "Ethan Koch",
-    "phone": "217-440-1917",
     "role": "Board Member"
    },
    {
@@ -53,15 +53,13 @@
     "role": "Board Member"
    },
    {
-    "email": "r.akright@browncoil.org",
-    "name": "Robert Akright",
-    "phone": "217-801-8296",
+    "email": "s.conley@browncoil.org",
+    "name": "Shawn Conley",
     "role": "Board Member"
    },
    {
-    "email": "m.myers@browncoil.org",
-    "name": "Mick Myers",
-    "phone": "217-322-7393",
+    "email": "c.garfield@browncoil.org",
+    "name": "Courtney Garfield",
     "role": "Board Member"
    }
   ],
@@ -143,22 +141,19 @@
   "county": "Gallatin County",
   "members": [
    {
-    "name": "Andrew Lunsford",
-    "phone": "618-499-0943",
-    "role": "Chairman"
+    "name": "Randy Drone (Chairman) Contact: (618)841-7554"
    },
    {
-    "name": "Gary Vickery"
+    "name": "Gary Vickery (Vice-Chairman)"
    },
    {
-    "name": "Randy Drone"
-   },
-   {
-    "name": "Warren Rollman",
-    "phone": "618-841-3608"
+    "name": "Warren Rollman Contact: (618)-841-3608"
    },
    {
     "name": "Terry Schmitt"
+   },
+   {
+    "name": "Chad Wargel Contact: (618)559-8977"
    }
   ],
   "sourceUrl": "https://gallatinco.illinois.gov/departments/board/",
@@ -191,8 +186,8 @@
     "name": "David Hicks"
    },
    {
-    "email": "cknox@greenecountyil.org",
-    "name": "Cary Knox"
+    "email": "shopkin@greenecountyil.org",
+    "name": "Sherry Hopkin"
    },
    {
     "email": "jlawson@greenecountyil.org",
@@ -210,7 +205,7 @@
   "county": "Hamilton County",
   "members": [
    {
-    "name": "John Carrell",
+    "name": "Landon Vaughan",
     "role": "Board Member"
    },
    {
@@ -218,7 +213,7 @@
     "role": "Board Member"
    },
    {
-    "name": "Landon Vaughan",
+    "name": "John Carrell",
     "role": "Board Member"
    },
    {
@@ -569,7 +564,7 @@
   "county": "Saline County",
   "members": [
    {
-    "name": "Jay Williams",
+    "name": "Justin Travelstead",
     "role": "Chairman"
    },
    {
@@ -577,16 +572,10 @@
     "role": "Vice Chairman"
    },
    {
-    "name": "Casey Perkins"
-   },
-   {
-    "name": "Chuck DePriest"
-   },
-   {
     "name": "Curt Hustedde"
    },
    {
-    "name": "Nathan Sumner"
+    "name": "Jay Williams"
    },
    {
     "name": "Jean Ellis"
@@ -595,7 +584,10 @@
     "name": "Jeff Guard"
    },
    {
-    "name": "Justin Travelstead"
+    "name": "Kathy Bush"
+   },
+   {
+    "name": "Nathan Sumner"
    },
    {
     "name": "Mike Barnhill"
@@ -604,7 +596,10 @@
     "name": "Roy Oldham"
    },
    {
-    "name": "Ryan Lambert"
+    "name": "Scott Stout"
+   },
+   {
+    "name": "Stephanie Church"
    },
    {
     "name": "Todd Horton"
