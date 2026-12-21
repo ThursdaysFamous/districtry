@@ -743,14 +743,15 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
+       },
        {
-        "title": "Runoff",
-        "text": "Place 3 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Gene D. Berry and David Bridges, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        "name": "Gene D. Berry",
+        "seat": "Place 3",
+        "note": "Won the runoff of 1 December 2026 against David Bridges, 7,785 votes to 5,069: this app's addition of the official reports of Holmes, Leake, Madison and Yazoo Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
        }
       ]
      },
@@ -783,14 +784,15 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
+       },
        {
-        "title": "Runoff",
-        "text": "Place 2 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between George Schmidt and John D. Smallwood, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
+        "name": "George Schmidt",
+        "seat": "Place 2",
+        "note": "Won the runoff of 1 December 2026 against John D. Smallwood, 3,666 votes to 2,037: this app's addition of the official reports of Forrest, Perry and Stone Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
        }
       ]
      },
@@ -845,6 +847,15 @@
      "16": {
       "members": [
        {
+        "name": "Jennifer Sekul Harris",
+        "seat": "Place 1",
+        "note": "Won the runoff of 1 December 2026 against D. Neil Harris Sr., 3,835 votes to 2,809: this app's addition of the official reports of George and Jackson Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
+       },
+       {
         "name": "Ashlee Cole",
         "seat": "Place 2",
         "source": {
@@ -867,14 +878,6 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "Runoff",
-        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between D. Neil Harris Sr. and Jennifer Sekul Harris, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
        }
       ]
      },
@@ -909,20 +912,21 @@
      "18": {
       "members": [
        {
+        "name": "Michael Watts",
+        "seat": "Place 1",
+        "note": "Won the runoff of 1 December 2026 against Jenessa Carter Hicks, 6,646 votes to 4,258: this app's addition of the official reports of Benton, Calhoun, Lafayette, Marshall and Tippah Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
+       },
+       {
         "name": "Bob Whitwell",
         "seat": "Place 2",
         "source": {
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "Runoff",
-        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Michael Watts and Jenessa Carter Hicks, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
        }
       ]
      },
@@ -949,6 +953,15 @@
      "20": {
       "members": [
        {
+        "name": "Bo Agnew",
+        "seat": "Place 1",
+        "note": "Won the runoff of 1 December 2026 against Keri H. Carroll, 9,211 votes to 4,635: Rankin County's official report, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
+       },
+       {
         "name": "Troy Farrell Odom",
         "seat": "Place 2",
         "source": {
@@ -963,14 +976,6 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "Runoff",
-        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Bo Agnew and Keri H. Carroll, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Chancery%20Court%20Judges.pdf"
        }
       ]
      }
@@ -1394,20 +1399,21 @@
         }
        },
        {
+        "name": "Bart M. Adams",
+        "seat": "Place 2",
+        "note": "Won the runoff of 1 December 2026 against Shirley C. Byers, 10,387 votes to 3,999: this app's addition of the official reports of Benton, Calhoun, Chickasaw, Lafayette, Marshall, Tippah and Union Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
+       },
+       {
         "name": "Kent E. Smith",
         "seat": "Place 3",
         "source": {
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "Runoff",
-        "text": "Place 2 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Bart M. Adams and Shirley C. Byers, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
        }
       ]
      },
@@ -1830,6 +1836,15 @@
      "20": {
       "members": [
        {
+        "name": "Sarah Butler",
+        "seat": "Place 1",
+        "note": "Won the runoff of 1 December 2026 against Scott Gilbert, 14,639 votes to 9,891: this app's addition of the official reports of Madison and Rankin Counties, which the Secretary of State publishes. The Secretary had published no statewide result of the runoff by 21 December 2026.",
+        "source": {
+         "label": "County reports of the runoff",
+         "url": "https://www.sos.ms.gov/elections-voting/election-results/2026/2026-general-election-runoff-results"
+        }
+       },
+       {
         "name": "Steve S. Ratcliff",
         "seat": "Place 2",
         "source": {
@@ -1844,14 +1859,6 @@
          "label": "Certified result",
          "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
         }
-       }
-      ],
-      "notes": [
-       {
-        "title": "Runoff",
-        "text": "Place 1 was not decided on 3 November 2026: no candidate had a majority. The runoff of 1 December 2026 between Sarah Butler and Scott Gilbert, the two with the most votes, decides it. The Secretary of State had published no result of that runoff by 4 December 2026.",
-        "label": "Certified result",
-        "url": "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/Circuit%20Court%20Judges.pdf"
        }
       ]
      },

@@ -237,14 +237,49 @@ CHANGES = ()
 # Secretary's Statewide Recapitulation Report. `seats` rows are (district, seat
 # as the certification names it, who). `who` is the person the certification
 # gives a majority; or the two candidates with the most votes where nobody had
-# one, which the runoff of 1 December 2026 decides (the Secretary had published
-# no runoff result by 2026-12-04; on 2026-12-14 the Secretary's runoff page
-# linked county reports for 25 counties, not yet Forrest, Perry or Tippah, and
-# no statewide or certified result); or a note where the certified name cannot
-# be printed as a judge; or, with a "name", the person another government
-# source names to the seat, with that source and a note saying how. Names are
-# as the certification prints them.
+# one, which the runoff of 1 December 2026 decides; or a note where the
+# certified name cannot be printed as a judge; or, with a "name", the person
+# another government source names to the seat, with that source and a note
+# saying how. Names are as the certification prints them.
+#
+# THE SEVEN RUNOFF SEATS ARE NAMED FROM THE COUNTIES' OFFICIAL REPORTS, ADDED UP
+# HERE (runoff() below). The Secretary of State's runoff page, read 2026-12-21,
+# carries one scanned Official Recapitulation per county (30 counties that day,
+# every county of the seven districts among them; 25 on 2026-12-14, without
+# Forrest, Perry and Tippah) and no statewide or certified result, which its
+# 2024 runoff page carried. Each county's TOTAL column was read by eye on
+# 2026-12-21 from the page that prints it, and the votes are kept here county
+# by county so the sum can be re-read against the scans; check() holds each
+# seat's counties to the 2027 map's. The smallest margin is 1,026 votes
+# (Chancery 16 Place 1). When the Secretary posts a statewide result, hold
+# these totals to it and link it instead.
 SOS_CERTIFIED = "https://www.sos.ms.gov/elections/electionresults/2026GeneralCertified/"
+SOS_RUNOFF = ("https://www.sos.ms.gov/elections-voting/election-results/2026/"
+              "2026-general-election-runoff-results")
+RUNOFF_READ = "21 December 2026"
+
+
+def runoff(pair, votes):
+    """The winner of a runoff between `pair`, as an ELECTED_2027 `who` with a
+    name. `votes` is {county: (votes for pair[0], votes for pair[1])}, each
+    county's official report."""
+    a, b = (sum(v[i] for v in votes.values()) for i in (0, 1))
+    assert a != b and all(len(v) == 2 for v in votes.values()), pair
+    won, lost = (pair[0], pair[1]) if a > b else (pair[1], pair[0])
+    names = sorted(votes)
+    where = ("%s County's official report" % names[0] if len(names) == 1 else
+             "this app's addition of the official reports of %s and %s Counties"
+             % (", ".join(names[:-1]), names[-1]))
+    return {
+        "name": won,
+        "note": "Won the runoff of 1 December 2026 against %s, {:,} votes to "
+                "{:,}: %s, which the Secretary of State publishes. The Secretary "
+                "had published no statewide result of the runoff by %s."
+                .format(max(a, b), min(a, b)) % (lost, where, RUNOFF_READ),
+        "label": "County reports of the runoff", "url": SOS_RUNOFF,
+        "counties": names}
+
+
 ELECTED_2027 = {
     "chancery": {
         "url": SOS_CERTIFIED + "Chancery%20Court%20Judges.pdf",
@@ -288,23 +323,30 @@ ELECTED_2027 = {
             (10, "Place 3", "Tara Kellar"), (10, "Place 4", "Chad Smith"),
             (11, "District 11-1", "Robert G. Clark III"),
             (11, "District 11-2", "Cynthia Lee Brewer"),
-            (11, "Place 3", ("Gene D. Berry", "David Bridges")),
+            (11, "Place 3", runoff(("Gene D. Berry", "David Bridges"), {
+                "Holmes": (407, 396), "Leake": (446, 280), "Madison": (6449, 4006),
+                "Yazoo": (483, 387)})),
             (12, "Place 1", "Austin C. Terry"), (12, "Place 2", "Amanda Trawick Rainey"),
             (13, "Place 1", "Sheila Havard Smallwood"),
-            (13, "Place 2", ("George Schmidt", "John D. Smallwood")),
+            (13, "Place 2", runoff(("George Schmidt", "John D. Smallwood"), {
+                "Forrest": (2734, 1567), "Perry": (437, 345), "Stone": (495, 125)})),
             (14, "District 14-1", "Rodney P. Faver"),
             (14, "District 14-2", "Joseph N. 'Joe' Studdard"),
             (14, "District 14-3", "Paula Drungole-Ellis"),
             (15, "Place 1", "Joseph Durr"), (15, "Place 2", "Price Henley"),
-            (16, "Place 1", ("D. Neil Harris Sr.", "Jennifer Sekul Harris")),
+            (16, "Place 1", runoff(("D. Neil Harris Sr.", "Jennifer Sekul Harris"), {
+                "George": (552, 662), "Jackson": (2257, 3173)})),
             (16, "Place 2", "Ashlee Cole"), (16, "Place 3", "Mark Maples"),
             (16, "Place 4", "Kaleigh Nelson"),
             (17, "Place 1", "Vicki Daniels"), (17, "Place 2", "William 'Ty' Scott"),
             (17, "District 17-1, Place 3", "Gwen Baptist"),
-            (18, "Place 1", ("Michael Watts", "Jenessa Carter Hicks")),
+            (18, "Place 1", runoff(("Michael Watts", "Jenessa Carter Hicks"), {
+                "Benton": (472, 278), "Calhoun": (547, 380), "Lafayette": (2467, 1605),
+                "Marshall": (1175, 1453), "Tippah": (1985, 542)})),
             (18, "Place 2", "Bob Whitwell"),
             (19, "Place 1", "Jerry D. Sharp"), (19, "Place 2", "Kathryn Dickerson Clay"),
-            (20, "Place 1", ("Bo Agnew", "Keri H. Carroll")),
+            (20, "Place 1", runoff(("Bo Agnew", "Keri H. Carroll"), {
+                "Rankin": (9211, 4635)})),
             (20, "Place 2", "Troy Farrell Odom"), (20, "Place 3", "Haydn J. Roberts"),
         ),
     },
@@ -318,7 +360,10 @@ ELECTED_2027 = {
             (2, "Place 1", "Lisa P. Dodson"), (2, "Place 2", "Chris Schmidt"),
             (2, "Place 3", "Larry Bourgeois"), (2, "Place 4", "Randi Peresich Mueller"),
             (3, "Place 1", "Gray Tollison"),
-            (3, "Place 2", ("Bart M. Adams", "Shirley C. Byers")),
+            (3, "Place 2", runoff(("Bart M. Adams", "Shirley C. Byers"), {
+                "Benton": (573, 192), "Calhoun": (749, 184), "Chickasaw": (852, 696),
+                "Lafayette": (2801, 1183), "Marshall": (1348, 1384),
+                "Tippah": (2427, 187), "Union": (1637, 173)})),
             (3, "Place 3", "Kent E. Smith"),
             (4, "District 4-1", "Richard A. Smith"),
             (4, "District 4-2", "Margaret Carey-McCray"),
@@ -351,7 +396,8 @@ ELECTED_2027 = {
             (18, "Place 1", "Brad R. Thompson"), (18, "Place 2", "Darryl A. Hurt Jr."),
             (19, "Place 1", "Matthew Lachaussee"), (19, "Place 2", "Kathy King Jackson"),
             (19, "Place 3", "Calvin Taylor"), (19, "Place 4", "George Huffman"),
-            (20, "Place 1", ("Sarah Butler", "Scott Gilbert")),
+            (20, "Place 1", runoff(("Sarah Butler", "Scott Gilbert"), {
+                "Madison": (7596, 3073), "Rankin": (7043, 6818)})),
             (20, "Place 2", "Steve S. Ratcliff"), (20, "Place 3", "Dewey Arthur"),
             (21, "Place 1", "Joseph 'Jody' Neyman"), (21, "Place 2", "Craig Treadway"),
             (21, "Place 3", "W. Douglas Hollowell III"),
@@ -941,6 +987,11 @@ def check(payload, maps, appellate_maps, changes=CHANGES, elected=None):
         # and nothing once the list describes the 2027 ones.
         want = (elected_block(court, set(maps[court]["from-2027"]), elected)
                 if structure == "until-2027" else None)
+        for d, seat, who in (elected or ELECTED_2027).get(court, {}).get("seats", ()):
+            if isinstance(who, dict) and "counties" in who and (
+                    {c.lower() for c in who["counties"]} != maps[court]["from-2027"].get(d)):
+                problems.append("ELECTED_2027 %s %d %s: the runoff's counties are not "
+                                "the 2027 district's" % (court, d, seat))
         if v.get("elected2027") != want:
             problems.append("%s elected2027 is not what ELECTED_2027 builds for a "
                             "list that is %s" % (court, structure))
@@ -1186,6 +1237,10 @@ def selftest():
     short = dict(appellate, supreme=appellate["supreme"][:-1])
     expect_fail("an appellate page one seat short", assemble, short, trial, all_maps,
                 appellate_maps, [swap, died], elect)
+    # A runoff seat names whoever the counties' reports add up to.
+    won = runoff(("First Runner", "Second Runner"), {"Alpha": (10, 30), "Beta": (25, 4)})
+    assert won["name"] == "First Runner" and "against Second Runner, 35 votes to 34" in won["note"] \
+        and won["counties"] == ["Alpha", "Beta"], won
     # A refusal ends the run quietly only where the shipped cards already say so.
     stamp = {"since": "2026-11-27", "lastRead": "2026-12-15"}
     assert "2026-12-15" in on_refusal("u", {"refused": stamp})

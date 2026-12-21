@@ -19111,7 +19111,10 @@ function initMississippiExplorer() {
         rows.push(bench.elected ? {
           label: "Where these names come from",
           value: "The Secretary of State's certification of the election of 3 November " +
-            "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name. " +
+            "2026" + (dated ? ", signed " + dated : "") + ", linked beside each name" +
+            (bench.members.some(function (m) { return !!m.note; })
+              ? " it names; a name with a note of its own comes from the source " +
+                "linked beside that note. " : ". ") +
             "The State of Mississippi Judiciary's " + opts.list + " still describes the " +
             "districts as they were before 1 January 2027, so its names are not used " +
             "here. " + msCourtChecked(bench.refused) + " This app names judges from " +

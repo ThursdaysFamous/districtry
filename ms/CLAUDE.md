@@ -301,7 +301,10 @@ WAS ELECTED TO THE NEW ONES** on 3 November 2026: `ELECTED_2027` in the builder,
 and vote total then found in the text of the Secretary's Statewide Recapitulation Report. The roster
 carries it as `elected2027` beside each `until-2027` list, every name with the certification as its
 source and no telephone; `--check` holds the block to the table, and drops it once the list is
-`from-2027`. Seven seats went to the runoff of 1 December 2026 and say so; Chancery District 5-1 names
+`from-2027`. Seven seats went to the runoff of 1 December 2026; each names the candidate with more
+votes in the counties' official reports, which the Secretary of State publishes one scanned report per
+county with no statewide result (read and added up on 2026-12-21, `runoff()` in the builder), and its
+note says the totals are this app's addition; Chancery District 5-1 names
 the Governor's appointee, from the Governor's announcement, because the certification names its only
 candidate and that chancellor died before the election. `ms/WATCH.md` carries what is still owed.
 
