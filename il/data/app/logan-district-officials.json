@@ -3,6 +3,7 @@
     "Armington": {
       "board": [
         {
+          "email": "cnystrom04@yahoo.com",
           "name": "Brad Robbins",
           "phone": "(309) 208-0019",
           "role": "President"
@@ -15,7 +16,7 @@
         }
       ],
       "comptrollerCode": "090/005/12",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Tazewell",
       "kind": "park",
       "office": {}
@@ -153,7 +154,7 @@
       "office": {}
     }
   },
-  "generated": "2026-12-14T09:57:17Z",
+  "generated": "2026-12-21T01:04:26Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
