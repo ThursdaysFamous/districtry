@@ -38,6 +38,16 @@ WHAT IT CHECKS, because each is a claim the page makes:
 
     python3 scripts/build_help_page.py           # write help.html
     python3 scripts/build_help_page.py --check   # drift gate + the two checks
+
+SHOW THE TIP AND TOUR AGAIN (Adam, 2026-12-22: "a way to manually reset the
+guided tour in browser without needing to clear cookies ... as an option in
+the how to use page"). Section 9's button removes the two keys that say a tip
+was shown (the maps' and the front page's) and opens the map the reader used
+last, where the tip shows again with its "Show me around" button. It writes
+nothing, so the privacy page's list of keys is unchanged. The three key names
+are read from the blocks that own them (engine `first-use`, engine
+`install-app`, build_landing_page.py), so a renamed key FAILS here rather than
+leaving a button that resets nothing.
 """
 
 import argparse
@@ -46,6 +56,7 @@ import glob
 import html
 import json
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -54,6 +65,8 @@ from build_privacy_page import SITE, render_page  # noqa: E402
 # The Android app's Google Play listing, read from the maps' own invitation so
 # every page that links the app names one listing (build_landing_page.play_link).
 from build_landing_page import play_link  # noqa: E402
+# The front page's own tip key, so "Show the tip and tour again" clears both.
+from build_landing_page import FIRST_USE_FRONT_KEY  # noqa: E402
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PAGE = os.path.join(REPO_ROOT, "help.html")
@@ -85,6 +98,7 @@ LABELS = {
     "Boundary streets": "engine",
     "Coverage": "engine",
     "How to use": "engine",
+    "Show me around": "engine",
     "What data is missing?": "all",
     "Feedback": "engine",
     "Bulk Address Checker": "il",
@@ -156,6 +170,46 @@ def check_only_in(tags):
                  "sentence and ONLY_IN together." % (what, ", ".join(named) or "none",
                                                     ", ".join(have) or "none"))
     return len(ONLY_IN)
+
+
+def engine_key(block, name):
+    """A storage key an engine block declares as `var NAME = "...";`."""
+    path = os.path.join(ENGINE_DIR, block)
+    m = re.search(r'\bvar %s = "([^"]+)";' % name, read(path))
+    if not m:
+        fail("engine/index.html/%s no longer declares %s as a string, so the "
+             "How to use page cannot name the key its reset button clears" % (block, name))
+    return m.group(1)
+
+
+def reset_script():
+    """Section 9's button: forget both tips, then open the last map (the launcher's rule)."""
+    keys = [engine_key("first-use.txt", "DST_FIRST_USE_KEY"), FIRST_USE_FRONT_KEY]
+    last = engine_key("install-app.txt", "DST_LAST_APP_KEY")
+    return """
+<script>
+(function () {
+  var btn = document.getElementById("restart-tour");
+  var note = document.getElementById("restart-tour-note");
+  if (!btn || !note) return;
+  btn.addEventListener("click", function () {
+    var tag = null;
+    try {
+      KEYS.forEach(function (k) { localStorage.removeItem(k); });
+      tag = localStorage.getItem(LAST);
+    } catch (e) {
+      // With storage blocked the maps show no tip at all (engine first-use).
+      note.textContent = "Your browser is not letting districtry keep anything, so the tip " +
+        "cannot be shown. Allow this site to store data, or leave private browsing, and try again.";
+      note.hidden = false;
+      return;
+    }
+    // Two lowercase letters or the front page, as the app launcher reads it.
+    location.href = /^[a-z]{2}$/.test(tag || "") ? "/" + tag + "/" : "/";
+  });
+})();
+</script>
+""".replace("KEYS", json.dumps(keys)).replace("LAST", json.dumps(last))
 
 
 def jsonld():
@@ -314,6 +368,17 @@ def body():
       Each state's sources page says where every answer comes from, and the
       <a href="/privacy.html">privacy page</a> says what is sent where.</p>
   </section>
+
+  <section id="tour">
+    <h2>9. See the tip and tour again</h2>
+    <p>The first time you open a map, a short tip says how it works, and its
+      <span class="ui">Show me around</span> button walks you through the map one part at a time.
+      The front page has a tip of its own. Each shows only once.</p>
+    <p>To see them again, press the button below. It takes you to the map you used last, where
+      the tip appears again.</p>
+    <p><button type="button" id="restart-tour" class="restart-tour">Show the tip and tour again</button></p>
+    <p id="restart-tour-note" role="status" hidden></p>
+  </section>
 """
     return page.replace("PLAY_LINK", html.escape(play_link("how-to-use"), quote=True))
 
@@ -325,6 +390,11 @@ EXTRA_CSS = """
 .facts + p { margin-top: 14px; }
 /* A control named by the words on it. */
 .ui { font-weight: 600; }
+.restart-tour {
+  font: inherit; font-weight: 600; cursor: pointer; padding: 8px 14px; border-radius: 8px;
+  background: transparent; color: var(--brand-700); border: 1px solid var(--brand-700);
+}
+.restart-tour:hover { background: var(--surface-2); }
 </style>
 """
 
@@ -337,7 +407,8 @@ def build():
         body=body().replace("%", "%%"),
         title=TITLE, desc=DESC, jsonld=jsonld(),
         footerlinks=links, canonical=CANONICAL,
-    ).replace("</head>", EXTRA_CSS.strip() + "\n</head>", 1)
+    ).replace("</head>", EXTRA_CSS.strip() + "\n</head>", 1).replace(
+        "</body>", reset_script().lstrip() + "</body>", 1)
 
 
 def main():
