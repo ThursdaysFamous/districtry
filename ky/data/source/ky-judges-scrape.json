@@ -5,11 +5,11 @@
  "pages": {
   "court-of-appeals-page": 14,
   "jefferson-circuit-court-site": 13,
-  "jefferson-district-court-site": 15,
+  "jefferson-district-court-site": 16,
   "jefferson-family-court-site": 10,
   "supreme-court-page": 7
  },
- "readOn": "2026-12-09",
+ "readOn": "2026-12-22",
  "rows": [
   {
    "court": "Supreme Court",
@@ -2554,7 +2554,7 @@
    "name": "Michael O. Caperton",
    "profileUrl": null,
    "readFrom": "Knox",
-   "role": "Judge",
+   "role": "Chief Circuit Judge",
    "tier": "circuit",
    "unit": 27
   },
@@ -2643,7 +2643,7 @@
    "name": "Michael O. Caperton",
    "profileUrl": null,
    "readFrom": "Laurel",
-   "role": "Judge",
+   "role": "Chief Circuit Judge",
    "tier": "circuit",
    "unit": 27
   },
@@ -5092,6 +5092,17 @@
    "court": "District Court",
    "division": null,
    "name": "Anne Delahanty",
+   "profileUrl": null,
+   "readFrom": "jefferson-district-court-site",
+   "role": "Judge",
+   "sourceUrl": "https://jeffersondistrictcourt.com/districtcourtjudges",
+   "tier": "district",
+   "unit": 30
+  },
+  {
+   "court": "District Court",
+   "division": null,
+   "name": "Faulkner.jpg",
    "profileUrl": null,
    "readFrom": "jefferson-district-court-site",
    "role": "Judge",
