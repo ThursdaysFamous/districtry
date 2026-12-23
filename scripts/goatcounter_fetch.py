@@ -68,6 +68,11 @@ WINDOW_DAYS = 62
 # the cost of asking the dashboard for each list once per window.
 PRESET_DAYS = (7, 14, 30)
 
+# The day the counter went on (#75), where the report's All time view starts
+# (Adam, 2026-12-23: "Add a custom range/all time filter to the traffic
+# page"). Until ROOT_MOVED it counted the Illinois app alone.
+COUNT_START = "2026-07-10"
+
 # The dashboard's widget indices, learned from the dashboard itself. These are
 # positional, not named, which is why --explore exists.
 # The dashboard's widget indices, read off the dashboard's own containers and
@@ -751,11 +756,11 @@ def explore(s, total, start, end):
 FOLD = []
 
 
-def collect(s, total, start, end, per_day=True):
+def collect(s, total, start, end, per_day=True, refs=True):
     """collect_window() with every daily series folded into the window."""
     FOLD[:] = [start, end, 0]
     try:
-        return collect_window(s, total, start, end, per_day)
+        return collect_window(s, total, start, end, per_day, refs)
     finally:
         if FOLD[2]:
             print("days outside %s..%s folded into the window's first or "
@@ -764,11 +769,12 @@ def collect(s, total, start, end, per_day=True):
         FOLD[:] = []
 
 
-def collect_window(s, total, start, end, per_day=True):
+def collect_window(s, total, start, end, per_day=True, refs=True):
     """Everything the traffic report reads, in one pass over the dashboard.
 
-    per_day=False leaves out the per-day referrer lists, which are about the
-    last REF_DAYS days whatever the window and are read once, for the full one.
+    per_day=False leaves out the daily series and the per-day referrer lists;
+    refs=False leaves out only the referrer lists, which are about the last
+    REF_DAYS days whatever the window and are read once, for the full one.
     """
     hits = widget(s, 1, total, start, end)
     mx = re.search(r'data-max="(\d+)"', hits)
@@ -946,7 +952,7 @@ def collect_window(s, total, start, end, per_day=True):
         out[name] = rows(widget(s, n, total, start, end))
     # Last, because it changes the session's period: everything above is read
     # against the window, and this asks the dashboard about one day at a time.
-    if per_day:
+    if per_day and refs:
         out["daily_referrers"] = daily_referrers(s, end)
     return out
 
@@ -968,6 +974,17 @@ def preset_windows(s, end):
         del w["daily"]
         out[str(n)] = dict({"start": start, "end": end, "days": n}, **w)
     return out
+
+
+def all_time(s, end):
+    """Every day from COUNT_START to `end`, read with its daily series as the
+    two-month window is, so the page can draw it and cut a range out of it."""
+    days = (datetime.date.fromisoformat(end)
+            - datetime.date.fromisoformat(COUNT_START)).days + 1
+    total = period_total(s, COUNT_START, end)
+    print("all time %s..%s (%d days)" % (COUNT_START, end, days))
+    w = collect(s, total, COUNT_START, end, refs=False)
+    return dict({"start": COUNT_START, "end": end, "days": days}, **w)
 
 
 # How many of the window's last days get a referrer list of their own.
@@ -1219,6 +1236,7 @@ def main():
 
     # After the full window, because it changes the session's period.
     data["windows"] = preset_windows(s, end)
+    data["all"] = all_time(s, end)
 
     attributed = sum(r["count"] for r in data["instances"])
     print("%d pageviews, %d events over %d days; instances sum to %d"
@@ -1232,7 +1250,8 @@ def main():
                      "rolling two months ending on the last full day. 'total' "
                      "is GoatCounter's deduplicated period total, which is "
                      "NOT the sum of the daily series. 'windows' holds the same "
-                     "lists read for the last 7, 14 and 30 days."),
+                     "lists read for the last 7, 14 and 30 days, and 'all' "
+                     "everything from the day the counter began."),
         "fetched": datetime.datetime.now(datetime.timezone.utc)
                            .strftime("%Y-%m-%dT%H:%M:%SZ"),
         "site": SITE,
