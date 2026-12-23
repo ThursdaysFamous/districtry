@@ -121,26 +121,22 @@
     "url": "https://www.palegis.us/house/members/bio/1868/rep-mustello"
   },
   "12": {
-    "name": "Brandon Dukes",
-    "party": "Democratic",
-    "capitolOffice": [
-      "25-A East Wing",
-      "PO Box 202012",
-      "Harrisburg, PA 17120-2012",
-      "(717) 783-4303"
-    ],
-    "url": "https://www.palegis.us/house/members/bio/2067/rep-dukes"
-  },
-  "13": {
-    "name": "John A. Lawrence",
+    "name": "Scott R. Timko",
     "party": "Republican",
     "capitolOffice": [
-      "105 Ryan Office Building",
-      "P.O. Box 202013",
-      "Harrisburg, PA 17120-2013",
-      "(717) 260-6117"
+      "PO Box 202012",
+      "Harrisburg, PA 17120-2012"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1215/rep-lawrence"
+    "url": "https://www.palegis.us/house/members/bio/2076/rep-timko"
+  },
+  "13": {
+    "name": "Madelyn G. Alvarino",
+    "party": "Democratic",
+    "capitolOffice": [
+      "PO Box 202013",
+      "Harrisburg, PA 17120-2013"
+    ],
+    "url": "https://www.palegis.us/house/members/bio/2087/rep-alvarino"
   },
   "14": {
     "name": "Roman Kozak",
@@ -187,15 +183,13 @@
     "url": "https://www.palegis.us/house/members/bio/1877/rep-bonner"
   },
   "18": {
-    "name": "Kathleen C. Tomlinson",
-    "party": "Republican",
+    "name": "Bryan Allen",
+    "party": "Democratic",
     "capitolOffice": [
-      "161A East Wing",
-      "P.O. Box 202018",
-      "Harrisburg, PA 17120-2018",
-      "(717) 783-7319"
+      "PO Box 202018",
+      "Harrisburg, PA 17120-2018"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1876/rep-tomlinson"
+    "url": "https://www.palegis.us/house/members/bio/2080/rep-allen"
   },
   "19": {
     "name": "Aerion Abney",
@@ -231,15 +225,9 @@
     "url": "https://www.palegis.us/house/members/bio/2016/rep-powell"
   },
   "22": {
-    "name": "Ana Tiburcio",
+    "name": "Ce-Ce Gerlach",
     "party": "Democratic",
-    "capitolOffice": [
-      "109 B East Wing",
-      "P.O. Box 202022",
-      "Harrisburg, PA 17120-2022",
-      "(717) 705-6433"
-    ],
-    "url": "https://www.palegis.us/house/members/bio/2062/rep-tiburcio"
+    "url": "https://www.palegis.us/house/members/bio/2075/rep-gerlach"
   },
   "23": {
     "name": "Dan Frankel",
@@ -338,7 +326,7 @@
       "Harrisburg, PA 17120-2031",
       "(717) 787-5475"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1743/rep-warren"
+    "url": "https://www.palegis.us/house/members/bio/1743/rep-p-warren"
   },
   "32": {
     "name": "Joe McAndrew",
@@ -440,15 +428,13 @@
     "url": "https://www.palegis.us/house/members/bio/1830/rep-mihalek"
   },
   "41": {
-    "name": "Brett R. Miller",
-    "party": "Republican",
+    "name": "Brad Chambers",
+    "party": "Democratic",
     "capitolOffice": [
-      "54A East Wing",
-      "P.O. Box 202041",
-      "Harrisburg, PA 17120-2041",
-      "(717) 705-7161"
+      "PO Box 202041",
+      "Harrisburg, PA 17120-2041"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1699/rep-b-miller"
+    "url": "https://www.palegis.us/house/members/bio/2084/rep-chambers"
   },
   "42": {
     "name": "Jen Mazzocco",
@@ -473,26 +459,22 @@
     "url": "https://www.palegis.us/house/members/bio/1632/rep-greiner"
   },
   "44": {
-    "name": "Valerie S. Gaydos",
-    "party": "Republican",
-    "capitolOffice": [
-      "107 Ryan Office Building",
-      "P.O. Box 202044",
-      "Harrisburg, PA 17120-2044",
-      "(717) 787-6651"
-    ],
-    "url": "https://www.palegis.us/house/members/bio/1831/rep-gaydos"
-  },
-  "45": {
-    "name": "Anita Astorino Kulik",
+    "name": "Hadley B. Haas",
     "party": "Democratic",
     "capitolOffice": [
-      "101 Irvis Office Building",
-      "P.O. Box 202045",
-      "Harrisburg, PA 17120-2045",
-      "(717) 783-3780"
+      "PO Box 202044",
+      "Harrisburg, PA 17120-2044"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1744/rep-kulik"
+    "url": "https://www.palegis.us/house/members/bio/2089/rep-haas"
+  },
+  "45": {
+    "name": "Brittany M. Bloam",
+    "party": "Democratic",
+    "capitolOffice": [
+      "PO Box 202045",
+      "Harrisburg, PA 17120-2045"
+    ],
+    "url": "https://www.palegis.us/house/members/bio/2081/rep-bloam"
   },
   "46": {
     "name": "Jason Ortitay",
@@ -509,7 +491,7 @@
     "name": "Joseph D'Orsie",
     "party": "Republican",
     "capitolOffice": [
-      "428 Irvis Office Building",
+      "113 Ryan Office Building",
       "P.O. Box 202047",
       "Harrisburg, PA 17120-2047",
       "(717) 705-7167"
@@ -539,15 +521,13 @@
     "url": "https://www.palegis.us/house/members/bio/1948/rep-smith-wade-el"
   },
   "50": {
-    "name": "Bud Cook",
+    "name": "Ben Humble",
     "party": "Republican",
     "capitolOffice": [
-      "B13 Main Capitol Building",
-      "P.O. Box 202050",
-      "Harrisburg, PA 17120-2050",
-      "(717) 783-8655"
+      "PO Box 202050",
+      "Harrisburg, PA 17120-2050"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1745/rep-cook"
+    "url": "https://www.palegis.us/house/members/bio/2068/rep-humble"
   },
   "51": {
     "name": "Charity Grimm Krupa",
@@ -957,15 +937,13 @@
     "url": "https://www.palegis.us/house/members/bio/1955/rep-kutz"
   },
   "88": {
-    "name": "Sheryl M. Delozier",
-    "party": "Republican",
+    "name": "Sara Agerton",
+    "party": "Democratic",
     "capitolOffice": [
-      "315J Main Capitol Building",
-      "P.O. Box 202088",
-      "Harrisburg, PA 17120-2088",
-      "(717) 783-5282"
+      "PO Box 202088",
+      "Harrisburg, PA 17120-2088"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1167/rep-delozier"
+    "url": "https://www.palegis.us/house/members/bio/2071/rep-agerton"
   },
   "89": {
     "name": "Rob W. Kauffman",
@@ -1067,12 +1045,13 @@
     "url": "https://www.palegis.us/house/members/bio/1642/rep-mentzer"
   },
   "98": {
-    "name": "Tom Jones",
+    "name": "Nicky Woods",
     "party": "Republican",
     "capitolOffice": [
+      "PO Box 202098",
       "Harrisburg, PA 17120-2098"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1957/rep-t-jones"
+    "url": "https://www.palegis.us/house/members/bio/2078/rep-woods"
   },
   "99": {
     "name": "David H. Zimmerman",
@@ -1086,15 +1065,14 @@
     "url": "https://www.palegis.us/house/members/bio/1711/rep-zimmerman"
   },
   "100": {
-    "name": "Bryan Cutler",
+    "name": "Dave Nissley",
     "party": "Republican",
     "capitolOffice": [
-      "45 East Wing",
-      "P.O. Box 202100",
-      "Harrisburg, PA 17120-2100",
-      "(717) 783-6424"
+      "411 Irvis Office Building",
+      "PO Box 202100",
+      "Harrisburg, PA 17120-2100"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1105/rep-cutler"
+    "url": "https://www.palegis.us/house/members/bio/2070/rep-nissley"
   },
   "101": {
     "name": "John A. Schlegel",
@@ -1317,15 +1295,13 @@
     "url": "https://www.palegis.us/house/members/bio/2033/rep-pugh"
   },
   "121": {
-    "name": "Eddie Day Pashinski",
+    "name": "Jessica McClay",
     "party": "Democratic",
     "capitolOffice": [
-      "212 Irvis Office Building",
-      "P.O. Box 202121",
-      "Harrisburg, PA 17120-2121",
-      "(717) 783-0686"
+      "PO Box 202121",
+      "Harrisburg, PA 17120-2121"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1112/rep-pashinski"
+    "url": "https://www.palegis.us/house/members/bio/2077/rep-mcclay"
   },
   "122": {
     "name": "Doyle Heffley",
@@ -1416,26 +1392,22 @@
     "url": "https://www.palegis.us/house/members/bio/1969/rep-cepeda-freytiz"
   },
   "130": {
-    "name": "David M. Maloney",
+    "name": "Melissa G. Brewer",
     "party": "Republican",
     "capitolOffice": [
-      "7 East Wing",
-      "P.O. Box 202130",
-      "Harrisburg, PA 17120-2130",
-      "(717) 260-6161"
+      "PO Box 202130",
+      "Harrisburg, PA 17120-2130"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1226/rep-maloney"
+    "url": "https://www.palegis.us/house/members/bio/2069/rep-brewer"
   },
   "131": {
-    "name": "Milou Mackenzie",
-    "party": "Republican",
+    "name": "Meriam H. Sabih",
+    "party": "Democratic",
     "capitolOffice": [
-      "405 Irvis Office Building",
-      "P.O. Box 202131",
-      "Harrisburg, PA 17120-2131",
-      "(717) 783-1673"
+      "PO Box 202131",
+      "Harrisburg, PA 17120-2131"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1909/rep-m-mackenzie"
+    "url": "https://www.palegis.us/house/members/bio/2091/rep-sabih"
   },
   "132": {
     "name": "Michael H. Schlossberg",
@@ -1457,7 +1429,7 @@
       "Harrisburg, PA 17120-2133",
       "(717) 772-9902"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1793/rep-mcneill"
+    "url": "https://www.palegis.us/house/members/bio/1793/rep-j-mcneill"
   },
   "134": {
     "name": "Peter Schweyer",
@@ -1493,15 +1465,13 @@
     "url": "https://www.palegis.us/house/members/bio/136/rep-freeman"
   },
   "137": {
-    "name": "Joe Emrick",
-    "party": "Republican",
+    "name": "Jeff Warren",
+    "party": "Democratic",
     "capitolOffice": [
-      "401 Irvis Office Building",
-      "P.O. Box 202137",
-      "Harrisburg, PA 17120-2137",
-      "(717) 260-6159"
+      "PO Box 202137",
+      "Harrisburg, PA 17120-2137"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1207/rep-emrick"
+    "url": "https://www.palegis.us/house/members/bio/2086/rep-j-warren"
   },
   "138": {
     "name": "Ann Flood",
@@ -1548,26 +1518,22 @@
     "url": "https://www.palegis.us/house/members/bio/1204/rep-t-davis"
   },
   "142": {
-    "name": "Joe Hogan",
-    "party": "Republican",
+    "name": "Kristin Egan",
+    "party": "Democratic",
     "capitolOffice": [
-      "161B East Wing",
-      "P.O. Box 202142",
-      "Harrisburg, PA 17120-2142",
-      "(717) 260-6140"
+      "PO Box 202142",
+      "Harrisburg, PA 17120-2142"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1971/rep-hogan"
+    "url": "https://www.palegis.us/house/members/bio/2090/rep-egan"
   },
   "143": {
-    "name": "Shelby Labs",
-    "party": "Republican",
+    "name": "Tim Hayes",
+    "party": "Democratic",
     "capitolOffice": [
-      "153B East Wing",
-      "P.O. Box 202143",
-      "Harrisburg, PA 17120-2143",
-      "(717) 787-8556"
+      "PO Box 202143",
+      "Harrisburg, PA 17120-2143"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1911/rep-labs"
+    "url": "https://www.palegis.us/house/members/bio/2074/rep-hayes"
   },
   "144": {
     "name": "Brian Munroe",
@@ -1603,26 +1569,22 @@
     "url": "https://www.palegis.us/house/members/bio/1847/rep-ciresi"
   },
   "147": {
-    "name": "Donna Scheuren",
-    "party": "Republican",
-    "capitolOffice": [
-      "159A East Wing",
-      "P.O. Box 202147",
-      "Harrisburg, PA 17120-2147",
-      "(717) 787-9501"
-    ],
-    "url": "https://www.palegis.us/house/members/bio/1973/rep-scheuren"
-  },
-  "148": {
-    "name": "Mary Jo Daley",
+    "name": "Margaret Burke",
     "party": "Democratic",
     "capitolOffice": [
-      "225 Irvis Office Building",
-      "P.O. Box 202148",
-      "Harrisburg, PA 17120-2148",
-      "(717) 787-9475"
+      "PO Box 202147",
+      "Harrisburg, PA 17120-2147"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1622/rep-daley"
+    "url": "https://www.palegis.us/house/members/bio/2082/rep-burke"
+  },
+  "148": {
+    "name": "Megan Griffin-Shelley",
+    "party": "Democratic",
+    "capitolOffice": [
+      "PO Box 202148",
+      "Harrisburg, PA 17120-2148"
+    ],
+    "url": "https://www.palegis.us/house/members/bio/2072/rep-griffin-shelley"
   },
   "149": {
     "name": "Tim Briggs",
@@ -1746,15 +1708,13 @@
     "url": "https://www.palegis.us/house/members/bio/1976/rep-kazeem"
   },
   "160": {
-    "name": "Craig Williams",
-    "party": "Republican",
+    "name": "Elizabeth R. Moro",
+    "party": "Democratic",
     "capitolOffice": [
-      "3 East Wing",
-      "P.O. Box 202160",
-      "Harrisburg, PA 17120-2160",
-      "(717) 783-3038"
+      "PO Box 202160",
+      "Harrisburg, PA 17120-2160"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1916/rep-c-williams"
+    "url": "https://www.palegis.us/house/members/bio/2083/rep-moro"
   },
   "161": {
     "name": "Leanne Krueger",
@@ -1812,15 +1772,13 @@
     "url": "https://www.palegis.us/house/members/bio/1855/rep-o%27mara"
   },
   "166": {
-    "name": "Greg Vitali",
+    "name": "Judy Trombetta",
     "party": "Democratic",
     "capitolOffice": [
-      "30 East Wing",
-      "P.O. Box 202166",
-      "Harrisburg, PA 17120-2166",
-      "(717) 787-7647"
+      "PO Box 202166",
+      "Harrisburg, PA 17120-2166"
     ],
-    "url": "https://www.palegis.us/house/members/bio/210/rep-vitali"
+    "url": "https://www.palegis.us/house/members/bio/2085/rep-trombetta"
   },
   "167": {
     "name": "Kristine C. Howard",
@@ -2043,15 +2001,13 @@
     "url": "https://www.palegis.us/house/members/bio/1633/rep-j-harris"
   },
   "187": {
-    "name": "Gary W. Day",
-    "party": "Republican",
+    "name": "Rachel Cuevas",
+    "party": "Democratic",
     "capitolOffice": [
-      "432 Irvis Office Building",
-      "P.O. Box 202187",
-      "Harrisburg, PA 17120-2187",
-      "(717) 787-1000"
+      "PO Box 202187",
+      "Harrisburg, PA 17120-2187"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1190/rep-day"
+    "url": "https://www.palegis.us/house/members/bio/2079/rep-cuevas"
   },
   "188": {
     "name": "Rick Krajewski",
@@ -2131,15 +2087,13 @@
     "url": "https://www.palegis.us/house/members/bio/1983/rep-khan"
   },
   "195": {
-    "name": "Keith S. Harris",
+    "name": "Sierra McNeil",
     "party": "Democratic",
     "capitolOffice": [
-      "6A East Wing",
-      "P.O. Box 202195",
-      "Harrisburg, PA 17120-2195",
-      "(717) 787-3480"
+      "PO Box 202195",
+      "Harrisburg, PA 17120-2195"
     ],
-    "url": "https://www.palegis.us/house/members/bio/2020/rep-k-harris"
+    "url": "https://www.palegis.us/house/members/bio/2073/rep-s-mcneil"
   },
   "196": {
     "name": "George H Margetas",
@@ -2186,15 +2140,13 @@
     "url": "https://www.palegis.us/house/members/bio/1864/rep-gleim"
   },
   "200": {
-    "name": "Christopher M. Rabb",
+    "name": "Christopher M. Johnson",
     "party": "Democratic",
     "capitolOffice": [
-      "322 Irvis Office Building",
-      "P.O. Box 202200",
-      "Harrisburg, PA 17120-2200",
-      "(717) 783-2178"
+      "PO Box 202200",
+      "Harrisburg, PA 17120-2200"
     ],
-    "url": "https://www.palegis.us/house/members/bio/1760/rep-rabb"
+    "url": "https://www.palegis.us/house/members/bio/2088/rep-johnson"
   },
   "201": {
     "name": "Andre D. Carroll",
