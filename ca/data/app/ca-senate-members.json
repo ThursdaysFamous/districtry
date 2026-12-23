@@ -6,15 +6,23 @@
     "districtOffice": [
       "2635 Forest Ave., Suite 100, Chico, CA 95928",
       "Phone: 530-879-7424"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7230, Sacramento, CA 95814",
+      "Phone: 916-651-4001"
     ]
   },
   "2": {
-    "name": "Mike McGuire",
+    "name": "Damon Connolly",
     "party": "Democratic",
-    "url": "https://sd02.senate.ca.gov/",
+    "url": "https://a12.asmdc.org/",
     "districtOffice": [
-      "885 Lakeport Blvd., Lakeport, CA 95453",
-      "Phone: 707-468-8914"
+      "Room 412, 3501 Civic Center Drive, San Rafael, CA 94903",
+      "Phone: 415-479-4920"
+    ],
+    "capitolOffice": [
+      "Room 5240, 1021 O St. P.O. Box 942849, Sacramento, CA 94249",
+      "Phone: 916-319-2012"
     ]
   },
   "3": {
@@ -24,16 +32,15 @@
     "districtOffice": [
       "555 Mason St., Suite 275, Vacaville, CA 95688",
       "Phone: 707-454-3808"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7320, Sacramento, CA 95814",
+      "Phone: 916-651-4003"
     ]
   },
   "4": {
-    "name": "Marie Alvarado-Gil",
-    "party": "Republican",
-    "url": "https://sd04.senate.ca.gov/",
-    "districtOffice": [
-      "4364 Town Center Blvd., Suite 313, El Dorado Hills, CA 95762",
-      "Phone: 916-933-8680"
-    ]
+    "name": "Alexandra Duarte",
+    "party": "Republican"
   },
   "5": {
     "name": "Jerry McNerney",
@@ -42,6 +49,10 @@
     "districtOffice": [
       "2291 W. March Lane Suite B200, Stockton, CA 95207",
       "Phone: 209-472-9535"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6640, Sacramento, CA 95814",
+      "Phone: 916-651-4005"
     ]
   },
   "6": {
@@ -51,6 +62,10 @@
     "districtOffice": [
       "2729 Prospect Park Drive, Suite 130, Rancho Cordova, CA 95670",
       "Phone: 916-464-3980"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7110, Sacramento, CA 95814",
+      "Phone: 916-651-4006"
     ]
   },
   "7": {
@@ -60,6 +75,10 @@
     "districtOffice": [
       "1515 Clay St., Suite 2202, Oakland, CA 94612",
       "Phone: 510-286-1333"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6710, Sacramento, CA 95814",
+      "Phone: 916-651-4007"
     ]
   },
   "8": {
@@ -69,6 +88,10 @@
     "districtOffice": [
       "1510 14th St., Sacramento, CA 95814",
       "Phone: 916-319-0309"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 8630, Sacramento, CA 95814",
+      "Phone: 916-651-4008"
     ]
   },
   "9": {
@@ -78,12 +101,15 @@
     "districtOffice": [
       "51 Moraga Way, Suite 2, Orinda, CA 94563",
       "Phone: 925-258-1176"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7250, Sacramento, CA 95814",
+      "Phone: 916-651-4009"
     ]
   },
   "10": {
-    "vacant": true,
-    "asOf": "2026-12-02",
-    "sourceUrl": "https://www.senate.ca.gov/senators"
+    "name": "Scott Sakakihara",
+    "party": "Democratic"
   },
   "11": {
     "name": "Scott Wiener",
@@ -92,16 +118,15 @@
     "districtOffice": [
       "455 Golden Gate Ave., Suite 14800, San Francisco, CA 94102",
       "Phone: 415-557-1300"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 8620, Sacramento, CA 95814",
+      "Phone: 916-651-4011"
     ]
   },
   "12": {
-    "name": "Shannon Grove",
-    "party": "Republican",
-    "url": "https://senate.ca.gov/sd12",
-    "districtOffice": [
-      "5701 Truxtun Ave., Suite 150, Bakersfield, CA 93309",
-      "Phone: 661-323-0443"
-    ]
+    "name": "Nathan Magsig",
+    "party": "Republican"
   },
   "13": {
     "name": "Josh Becker",
@@ -110,15 +135,23 @@
     "districtOffice": [
       "3525 Alameda de las Pulgas, Menlo Park, CA 94025",
       "Phone: 650-233-2724"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6520, Sacramento, CA 95814",
+      "Phone: 916-651-4013"
     ]
   },
   "14": {
-    "name": "Anna Caballero",
+    "name": "Esmeralda Soria",
     "party": "Democratic",
     "url": "https://sd14.senate.ca.gov/",
     "districtOffice": [
-      "510 W. Main St. Suite E, Merced, CA 95340",
+      "510 West Main Street Suite E, Merced, CA 95340",
       "Phone: 209-726-5495"
+    ],
+    "capitolOffice": [
+      "Room 7620, 1021 O St., Sacramento, CA 95814",
+      "Phone: 916-651-4014"
     ]
   },
   "15": {
@@ -128,6 +161,10 @@
     "districtOffice": [
       "1155 Meridian Ave., Suite 100, San Jose, CA 95125",
       "Phone: 408-723-4154"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7520, Sacramento, CA 95814",
+      "Phone: 916-651-4015"
     ]
   },
   "16": {
@@ -137,6 +174,10 @@
     "districtOffice": [
       "5201 California Ave., Suite 220, Bakersfield, CA 93309",
       "Phone: 661-395-2620"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6510, Sacramento, CA 95814",
+      "Phone: 916-651-4016"
     ]
   },
   "17": {
@@ -146,6 +187,10 @@
     "districtOffice": [
       "99 Pacific St., Suite 575-F, Monterey, CA 93940",
       "Phone: 831-657-6315"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 8720, Sacramento, CA 95814",
+      "Phone: 916-651-4017"
     ]
   },
   "18": {
@@ -155,6 +200,10 @@
     "districtOffice": [
       "82013 Dr. Carreon Blvd. Suite J, Indio, CA 92201",
       "Phone: 760-398-6442"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7630, Sacramento, CA 95814",
+      "Phone: 916-651-4018"
     ]
   },
   "19": {
@@ -164,6 +213,10 @@
     "districtOffice": [
       "1758 Orange Tree Lane Suite B, Redlands, CA 92374",
       "Phone: 909-335-0271"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7220, Sacramento, CA 95814",
+      "Phone: 916-651-4019"
     ]
   },
   "20": {
@@ -173,6 +226,10 @@
     "districtOffice": [
       "6150 Van Nuys Blvd., Suite 400, Van Nuys, CA 91401",
       "Phone: 818-901-5588"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6630, Sacramento, CA 95814",
+      "Phone: 916-651-4020"
     ]
   },
   "21": {
@@ -182,6 +239,10 @@
     "districtOffice": [
       "300 E. Esplanade Drive, Suite 430, Oxnard, CA 93036",
       "Phone: 805-988-1940"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7610, Sacramento, CA 95814",
+      "Phone: 916-651-4021"
     ]
   },
   "22": {
@@ -191,6 +252,10 @@
     "districtOffice": [
       "1520 N. Mountain Ave. Building E, Suite 201, Ontario, CA 91762",
       "Phone: 909-460-6064"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 8710, Sacramento, CA 95814",
+      "Phone: 916-651-4022"
     ]
   },
   "23": {
@@ -200,16 +265,15 @@
     "districtOffice": [
       "42505 10th St. West, Suite 109, Lancaster, CA 93534",
       "Phone: 661-729-6232"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7140, Sacramento, CA 95814",
+      "Phone: 916-651-4023"
     ]
   },
   "24": {
-    "name": "Ben Allen",
-    "party": "Democratic",
-    "url": "https://sd24.senate.ca.gov/",
-    "districtOffice": [
-      "111 Penn St., Suite 101, El Segundo, CA 90245",
-      "Phone: 310-414-8190"
-    ]
+    "name": "Brian Goldsmith",
+    "party": "Democratic"
   },
   "25": {
     "name": "Sasha Pérez",
@@ -218,16 +282,15 @@
     "districtOffice": [
       "601 E. Glenoaks Blvd., Suite 210, Glendale, CA 91207",
       "Phone: 818-409-0402"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6720, Sacramento, CA 95814",
+      "Phone: 916-651-4025"
     ]
   },
   "26": {
-    "name": "María Elena Durazo",
-    "party": "Democratic",
-    "url": "https://sd26.senate.ca.gov/",
-    "districtOffice": [
-      "1808 W. Sunset Blvd., Los Angeles, CA 90026",
-      "Phone: 213-483-9300"
-    ]
+    "name": "Sara Hernandez",
+    "party": "Democratic"
   },
   "27": {
     "name": "Henry Stern",
@@ -236,6 +299,10 @@
     "districtOffice": [
       "14724 Ventura Blvd., Suite 1115, Sherman Oaks, CA 91403",
       "Phone: 818-501-0650"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7710, Sacramento, CA 95814",
+      "Phone: 916-651-4027"
     ]
   },
   "28": {
@@ -245,6 +312,10 @@
     "districtOffice": [
       "700 Exposition Park Drive, Los Angeles, CA 90037",
       "Phone: 213-745-6656"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6530, Sacramento, CA 95814",
+      "Phone: 916-651-4028"
     ]
   },
   "29": {
@@ -254,6 +325,10 @@
     "districtOffice": [
       "301 E. Vanderbilt Way, Suite 400, San Bernardino, CA 92408",
       "Phone: 909-888-5360"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7210, Sacramento, CA 95814",
+      "Phone: 916-651-4029"
     ]
   },
   "30": {
@@ -263,6 +338,10 @@
     "districtOffice": [
       "12501 Imperial Highway, Suite 110, Norwalk, CA 90650",
       "Phone: 562-406-1001"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 6620, Sacramento, CA 95814",
+      "Phone: 916-651-4030"
     ]
   },
   "31": {
@@ -272,6 +351,10 @@
     "districtOffice": [
       "3737 Main St., Suite 104, Riverside, CA 92501",
       "Phone: 951-680-6750"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7330, Sacramento, CA 95814",
+      "Phone: 916-651-4031"
     ]
   },
   "32": {
@@ -281,6 +364,10 @@
     "districtOffice": [
       "4740 Green River Road, Suite 212, Corona, CA 92878",
       "Phone: 951-280-1260"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7120, Sacramento, CA 95814",
+      "Phone: 916-651-4032"
     ]
   },
   "33": {
@@ -290,15 +377,23 @@
     "districtOffice": [
       "3939 Atlantic Ave., Suite 107, Long Beach, CA 90807",
       "Phone: 562-256-7921"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 8610, Sacramento, CA 95814",
+      "Phone: 916-651-4033"
     ]
   },
   "34": {
-    "name": "Tom Umberg",
+    "name": "Avelino Valencia",
     "party": "Democratic",
-    "url": "https://sd34.senate.ca.gov/",
+    "url": "https://a68.asmdc.org/",
     "districtOffice": [
-      "1000 E. Santa Ana Blvd., Suite 220B, Santa Ana, CA 92701",
-      "Phone: 714-558-3785"
+      "2400 E. Katella Ave., Suite 640, Anaheim, CA 92806",
+      "Phone: 714-939-8469"
+    ],
+    "capitolOffice": [
+      "Room 5510, 1021 O St. P.O. Box 942849, Sacramento, CA 94249",
+      "Phone: 916-319-2068"
     ]
   },
   "35": {
@@ -308,16 +403,15 @@
     "districtOffice": [
       "302 W. 5th St., Suite 203, San Pedro, CA 90731",
       "Phone: 310-514-8573"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7340, Sacramento, CA 95814",
+      "Phone: 916-651-4035"
     ]
   },
   "36": {
-    "name": "Tony Strickland",
-    "party": "Republican",
-    "url": "https://sr36.senate.ca.gov/",
-    "districtOffice": [
-      "301 Main St., Suite 212, Huntington Beach, CA 92648",
-      "Phone: 714-374-4000"
-    ]
+    "name": "Chris Duncan",
+    "party": "Democratic"
   },
   "37": {
     "name": "Steve Choi",
@@ -326,6 +420,10 @@
     "districtOffice": [
       "2151 Michelson Drive, Suite 258, Irvine, CA 92612",
       "Phone: 949-223-5472"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7130, Sacramento, CA 95814",
+      "Phone: 916-651-4037"
     ]
   },
   "38": {
@@ -335,6 +433,10 @@
     "districtOffice": [
       "24031 El Toro Road, Suite 201A, Laguna Hills, CA 92653",
       "Phone: 949-598-5850"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7720, Sacramento, CA 95814",
+      "Phone: 916-651-4038"
     ]
   },
   "39": {
@@ -344,15 +446,14 @@
     "districtOffice": [
       "7575 Metropolitan Drive, Suite 100, San Diego, CA 92108",
       "Phone: 619-688-6700"
+    ],
+    "capitolOffice": [
+      "1021 O St., Suite 7310, Sacramento, CA 95814",
+      "Phone: 916-651-4039"
     ]
   },
   "40": {
-    "name": "Brian Jones",
-    "party": "Republican",
-    "url": "https://senate.ca.gov/sd38",
-    "districtOffice": [
-      "720 N. Broadway, Suite 110, Escondido, CA 92025",
-      "Phone: 760-796-4655"
-    ]
+    "name": "Mara Elliott",
+    "party": "Democratic"
   }
 }
