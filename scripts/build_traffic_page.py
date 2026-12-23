@@ -579,7 +579,8 @@ def engine(doc, start, end, key=None):
     clicks = impressions = 0
     queries, first, last = {}, None, None
     for prop in doc["properties"].values():
-        for d in prop["days"]:
+        # All time carries its own days; the property's own are two months.
+        for d in prop.get("windows", {}).get(key, {}).get("days", prop["days"]):
             if not (start <= d["key"] <= end):
                 continue
             clicks += d["clicks"]
@@ -1175,6 +1176,24 @@ def windows_block(gc, gsc, bing):
             "barData": bd,
             "META": {"total": w["total"], "year": int(start[:4])},
         }
+    # ALL TIME (Adam, 2026-12-23): every day since the counter began, read
+    # with its own daily series, so nothing in it is cut from the two months.
+    # The per-day referrer rows are the last REF_DAYS days whatever the window.
+    a = gc.get("all")
+    if a:
+        rows_ = daily_rows(a)
+        out["all"] = {
+            "daily": rows_,
+            "searchData": engine(gsc, a["start"], a["end"], "all"),
+            "bingData": engine(bing, a["start"], a["end"], "all"),
+            "dayRefs": day_refs(gc),
+            "barData": bar_data(a, a["start"], a["end"], a, rows_)[0],
+            "META": {"total": a["total"], "year": int(a["start"][:4])},
+            # For "Choose your own dates": where the daily rows start, and the
+            # day before which the counter recorded the Illinois map alone.
+            "from": a["start"],
+            "onlyIllinoisUntil": ROOT_MOVED,
+        }
     return out
 
 
@@ -1187,6 +1206,11 @@ def windows_block(gc, gsc, bing):
 # draws it as not counted and never as 0. Searches, location requests, where
 # visits came from, screens and countries name no app and are not split.
 APP_LAUNCH_FROM = "2026-10-13"
+
+# A state counted before it was listed on the front door: Illinois's map was
+# the site's root from the day the counter began (2026-07-10) until
+# ROOT_MOVED, so All time starts its charts there and not at its listing.
+COUNTED_FROM = {"il": "2026-07-10"}
 
 
 def state_series():
@@ -1208,21 +1232,25 @@ def states_block(gc):
     cuts it to a shorter window as it cuts `daily`. The layer bars are the
     dashboard's own per-state lists for each window, its ten most used.
     """
-    bs = gc.get("by_state")
+    # The series run over All time when the file has it, so the page can cut
+    # every window, All time included, out of one copy of them.
+    base = gc.get("all") or gc
+    bs = base.get("by_state")
     if not bs:
         print("NOTE no per-state series in the data file (fetched before "
               "2026-11-09); the page offers no state filter")
         return {}
-    dates = [d["date"] for d in gc["daily"]]
-    v = gc.get("visits") or {}
+    dates = [d["date"] for d in base["daily"]]
+    v = base.get("visits") or {}
     since = {"first": v.get("since"), "ret": v.get("since")}
-    bar = {r["key"]: r["count"] for r in gc["instances"]}
+    bar = {r["key"]: r["count"] for r in base["instances"]}
     sel = {a["tag"]: a["count"]
-           for a in gc.get("event_by_app", {}).get("select", [])}
+           for a in base.get("event_by_app", {}).get("select", [])}
     listed = {k: {r["tag"]: r["count"] for r in v.get("by_app_" + k, [])}
               for k in ("first", "return")}
-    wins = [("full", gc)] + sorted(gc.get("windows", {}).items(),
-                                   key=lambda kv: int(kv[0]))
+    wins = ([("full", gc)] + sorted(gc.get("windows", {}).items(),
+                                    key=lambda kv: int(kv[0]))
+            + ([("all", gc["all"])] if gc.get("all") else []))
     out = {}
     for tag in fleet_tags():
         if tag not in bs:
@@ -1248,7 +1276,7 @@ def states_block(gc):
         # the page starts a state's charts there, because a day before it was
         # served is a day it had nothing to count. A state's first day with a
         # page view is not that day; a small app can go a day with none.
-        listed_on = FLEET_LISTED[tag]
+        listed_on = min(FLEET_LISTED[tag], COUNTED_FROM.get(tag, "9999"))
         live = next((i for i, d in enumerate(dates) if d >= listed_on), len(dates) - 1)
         entry = {"name": INSTANCE_NAMES[tag], "live": live,
                  "map": e["map"], "other": e["other"]}
@@ -1774,9 +1802,10 @@ def build():
      its map's pages and its other pages per day, then the counts that name
      the state's app, each null on a day before it began (points chosen,
      layers turned on, first and return visits, the installed app opened),
-     and its ten most-used layers for each window. Day for day with `daily`.
-     Empty for a data file fetched before 2026-11-09, and the page then
-     offers no filter. */
+     and its ten most-used layers for each window. Day for day with All
+     time's daily rows (with `daily` for a file that has no All time), and
+     the page cuts each window's last days out of them. Empty for a data
+     file fetched before 2026-11-09, and the page then offers no filter. */
   var STATES = %s;
 %s''' % (
         BEGIN, start, end, daily,
