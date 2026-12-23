@@ -1254,6 +1254,15 @@ main details.tableview:last-of-type { border-bottom: 0; }
   border-radius: 999px; padding: 7px 12px; min-height: 32px; cursor: pointer;
 }
 .state-pick select:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
+/* The log scale switch: the label is the target, so it is as tall as the menu. */
+.log-pick { display: inline-flex; align-items: center; gap: 2px; }
+.log-pick[hidden] { display: none; }
+.log-pick label {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 32px; cursor: pointer;
+  font: 600 13.5px/1 var(--font-body); color: var(--slate);
+}
+.log-pick input { width: 16px; height: 16px; margin: 0; accent-color: var(--accent-deep); }
+.log-pick input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 /* The "Choose your own dates" fold under the timeframe row. */
 .range-fold[hidden] { display: none; }
 .range-pick { display: flex; flex-wrap: wrap; gap: 12px 24px; margin: 6px 0 10px; }
@@ -1416,6 +1425,7 @@ code {
         <label for="stateSelect">State</label>
         <select id="stateSelect"><option value="">All states</option></select>
       </div>
+      <span class="log-pick" id="logPick" hidden><label><input type="checkbox" id="logScale"> Log scale</label><sup class="ref"><a href="#note-12" aria-label="Note 12">12</a></sup></span>
     </div>
     <!-- ANY DATES (Adam, 2026-12-23: "Add a custom range/all time filter").
          Adds up what is counted day by day for two dates the reader picks,
@@ -1873,6 +1883,7 @@ code {
       <li id="note-9"><strong>Return visits.</strong> Each state&rsquo;s map has counted a visit once per browser window since <span data-stat="returnSince">October 22</span>, and the front page since <span data-stat="frontSince">October 29</span>, as a first visit or a return. A visit is counted once, on the page it starts on, so a visit that starts on the front page and goes on to a map counts under the front page. A browser that has opened the front page or any of the maps before is a return; the mark that says so stays in the browser and is never sent. A cleared browser, a private window or another device counts as a first visit, and every visit before the count began was unmarked, so for its first weeks the share understates how many people come back and will rise as the count ages. The other pages are not counted here.</li>
       <li id="note-10"><strong>What counts as use.</strong> Besides pages viewed, the apps send the counter events, and an event is one of four things: a reader doing something, such as choosing a point, turning on a layer or searching; the result of something a reader did, counted a second time, such as a location found or a hand-off to another state&rsquo;s map; a count an app sends by itself with nobody doing anything, such as the visit counter every map has sent on opening since October 22 and the front page since October 29, or an install invitation shown; or, since October 28, a press on the short tip each map shows on a first visit or on its tour. Only the first kind is a reader action on this page. The tip&rsquo;s presses are counted apart because they are what a reader did with the help rather than with the map, and each now names the state&rsquo;s map it was on, while the presses counted before that are listed as &ldquo;Map not recorded&rdquo;. A press made inside the Google Play app is marked as well, from the same day, and the table counts those again in a row of their own. The tip being shown is not counted. The How to use page is an ordinary page and is in the pages viewed. Each is counted once a visit for each thing, so choosing five points counts one and turning on three different layers counts three. A shared link that opens on a point with layers on counts as choosing that point and turning on those layers. Until October 26 this page drew all three kinds together as &ldquo;features used&rdquo;, so after October 22 that chart rose while reader actions did not.</li>
       <li id="note-11"><strong>The Google Play app.</strong> The Android app on Google Play opens the site with a tag of its own, so its visits are counted apart: <span data-stat="androidVisits">406</span> in <span data-stat="periodThese">these two months</span>. <span data-stat="playNote">The installed app was opened 420 times in these two months, 345 of them outside the United States.</span></li>
+      <li id="note-12"><strong>Log scale.</strong> The switch beside the timeframe buttons draws the day-by-day column charts (pages viewed, reader actions, and first and return visits) on a log scale, where each line up the side is ten times the one below it. Quiet days and busy days then fit on one chart, so growth since July can be seen, but two columns of equal height no longer mean equal counts. While it is on, each column is the day&rsquo;s total in one colour, because the coloured parts of a column cannot be measured on that scale; the box shown on a column still gives each part.</li>
     </ol>
     </details>
   </section>
@@ -2454,6 +2465,9 @@ code {
   var rangeDays = null;
   /* The current render's redraw of the dates, for the file when it arrives. */
   var rangeRedraw = null;
+  /* Whether the day-by-day column charts are drawn on a log scale (note 12),
+     kept across renders. Off until the reader turns it on. */
+  var logScale = false;
 
   /* ---- tabs ----
      Which tab shows is kept apart from render(), which rebuilds the page from
@@ -3663,12 +3677,27 @@ code {
     var peakTop = Math.max(1, dayTotal(days[peak])) * 1.12;
     var yStep = peakTop <= 300 ? 50 : peakTop <= 700 ? 100 : peakTop <= 1400 ? 200 : 500;
     var yMax = Math.max(yStep, Math.ceil(peakTop / yStep) * yStep);
+    /* Log scale: lines at 1, 10, 100 and so on, and a tenth of the height
+       above the peak for its label, so never below 10. */
+    if (logScale) yMax = Math.max(10, Math.pow(Math.max(2, dayTotal(days[peak])), 1.1));
     var n = days.length;
     var band = plotW / n;
     var colW = Math.min(20, band - 4);
     var GAP = 2;      /* surface gap between stacked segments */
     var R = 3;        /* rounded data-end */
-    function y(v) { return padT + plotH * (1 - v / yMax); }
+    function y(v) {
+      return padT + plotH * (1 - (!logScale ? v / yMax : v > 1 ? Math.log(v) / Math.log(yMax) : 0));
+    }
+    /* The colours' key does not apply to one-colour totals, so it is hidden
+       while the log scale is on; render() rebuilds it from PRISTINE. */
+    if (logScale) {
+      for (var sib = box.parentNode.previousElementSibling; sib; sib = sib.previousElementSibling) {
+        if (!sib.classList.contains("sec-head")) continue;
+        var leg = sib.querySelector(".legend");
+        if (leg) leg.style.visibility = "hidden";
+        break;
+      }
+    }
 
     var svg = el("svg", { viewBox: "0 0 " + W + " " + H });
     /* A GROUP, not an img: role="img" tells assistive technology to ignore the
@@ -3677,13 +3706,14 @@ code {
        useful half. */
     svg.setAttribute("role", "group");
     svg.setAttribute("aria-label", unit.charAt(0).toUpperCase() + unit.slice(1) +
-                     " each day, " + (rows ? days[0][0] + " to " + days[days.length - 1][0] : STATS.range));
+                     " each day, " + (rows ? days[0][0] + " to " + days[days.length - 1][0] : STATS.range) +
+                     (logScale ? ", log scale" : ""));
 
-    for (var tv = 0; tv <= yMax; tv += yStep) {
+    for (var tv = logScale ? 1 : 0; tv <= yMax; tv = logScale ? tv * 10 : tv + yStep) {
       var yy = y(tv);
       svg.appendChild(el("line", {
         x1: padL, x2: W - padR, y1: yy, y2: yy,
-        stroke: tv === 0 ? "var(--line-strong)" : "var(--line)", "stroke-width": 1
+        stroke: tv === (logScale ? 1 : 0) ? "var(--line-strong)" : "var(--line)", "stroke-width": 1
       }));
       var lab = el("text", {
         x: padL - 7, y: yy + 4, "text-anchor": "end",
@@ -3766,7 +3796,13 @@ code {
       var topSer = -1;
       SER.forEach(function (sr, j) { if (d[sr[0]] > 0) topSer = j; });
       var cum = 0, drawn = 0;
-      SER.forEach(function (sr, j) {
+      /* On the log scale one column of the day's total, at least 2px tall so
+         a day of 1 is not drawn as a day of none. */
+      if (logScale && tot > 0) {
+        var lh = Math.max(2, y(0) - y(tot));
+        svg.appendChild(el("path", { d: roundedTop(x, y(0) - lh, colW, lh, R), fill: "var(--s1)" }));
+      }
+      if (!logScale) SER.forEach(function (sr, j) {
         var v = d[sr[0]];
         if (!(v > 0)) return;
         var segTop = y(cum + v), segBottom = y(cum) - (drawn ? GAP : 0);
@@ -4310,6 +4346,16 @@ code {
         var again = document.querySelector('#timeframe button[data-days="' + k + '"]');
         if (again) again.focus();
       });
+    });
+  }
+  var logBox = document.getElementById("logScale");
+  if (logBox) {
+    document.getElementById("logPick").hidden = false;
+    logBox.checked = logScale;
+    logBox.addEventListener("change", function () {
+      logScale = logBox.checked;
+      redraw();
+      document.getElementById("logScale").focus();
     });
   }
   currentKey = key;
