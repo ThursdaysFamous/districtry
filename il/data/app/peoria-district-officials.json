@@ -108,7 +108,7 @@
         }
       ],
       "comptrollerCode": "072/115/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "fire",
       "office": {
         "address": "217 W Chestnut St.",
@@ -290,7 +290,7 @@
         }
       ],
       "comptrollerCode": "072/025/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "library",
       "office": {
         "address": "207 N Walnut St/PO Box 349",
@@ -311,7 +311,7 @@
         }
       ],
       "comptrollerCode": "072/050/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "fire",
       "office": {
         "address": "7800 W Plank Rd",
@@ -373,17 +373,13 @@
           "role": "President"
         },
         {
-          "email": "g.w.williams@glastel.net",
-          "name": "Gary Williams",
+          "email": "swbgtc@glastel.net",
+          "name": "Stanley Brown",
           "role": "Treasurer"
-        },
-        {
-          "name": "Shelly Bergland",
-          "role": "V-President"
         }
       ],
       "comptrollerCode": "072/090/06",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "kind": "fire",
       "office": {
         "address": "P.O. Box 143",
@@ -407,7 +403,7 @@
       }
     }
   },
-  "generated": "2026-12-14T09:18:48Z",
+  "generated": "2026-12-21T00:04:37Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
