@@ -1268,6 +1268,9 @@ main details.tableview:last-of-type { border-bottom: 0; }
 }
 .range-pick input:focus-visible { outline: var(--focus-ring); outline-offset: 2px; }
 .range-note { font-size: 13.5px; color: var(--slate); margin: 6px 0 0; }
+.range-note:empty { display: none; }
+.range-lists { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 4px 32px; }
+.range-lists .subhead { margin-top: 14px; }
 .state-view .take { margin-top: 4px; }
 .tablecard {
   background: var(--panel); border: 1px solid var(--line); border-radius: 10px;
@@ -1415,9 +1418,11 @@ code {
       </div>
     </div>
     <!-- ANY DATES (Adam, 2026-12-23: "Add a custom range/all time filter").
-         Adds up what is counted day by day for two dates the reader picks;
-         the rest of the page follows the buttons above. Filled by the script
-         from All time's daily rows, and hidden when the data has none. -->
+         Adds up what is counted day by day for two dates the reader picks,
+         and each day's own lists, kept on the files host since the same day
+         ("Save each day's full traffic lists on Cloudflare": "Yes, next").
+         Filled by the script from All time's daily rows, and hidden when the
+         data has none. -->
     <details class="range-fold" id="rangeFold" hidden>
       <summary>Choose your own dates</summary>
       <div class="range-pick">
@@ -1425,7 +1430,9 @@ code {
         <label for="rangeTo">To <input type="date" id="rangeTo"></label>
       </div>
       <p class="take" id="rangeOut" aria-live="polite"></p>
-      <p class="range-note">Only what is counted day by day can be added up for any dates, and a sum of days can differ by a few from the counter&rsquo;s own total for the same dates (note 1). Where visits came from, the search figures, countries, screens and which layers were used are totals kept for a whole period, so they follow the buttons above.</p>
+      <div class="range-lists" id="rangeLists"></div>
+      <p class="range-note" id="rangeListNote"></p>
+      <p class="range-note">These figures add up the counter&rsquo;s days, and a sum of days can differ by a few from the counter&rsquo;s own total for the same dates (note 1). The lists add up each day&rsquo;s own list and cover every state. The search figures follow the buttons above.</p>
     </details>
   </section>
 
@@ -2441,6 +2448,12 @@ code {
   var currentState = "";
   /* The dates chosen under "Choose your own dates", kept across renders. */
   var rangePick = { from: "", to: "", open: false };
+  /* Each day's lists, read once from the files host when the dates are first
+     drawn and kept across renders: null until asked, then the request's
+     promise, then the file, or false when it could not be read. */
+  var rangeDays = null;
+  /* The current render's redraw of the dates, for the file when it arrives. */
+  var rangeRedraw = null;
 
   /* ---- tabs ----
      Which tab shows is kept apart from render(), which rebuilds the page from
@@ -4108,14 +4121,17 @@ code {
      time's daily rows and, with a state chosen, that state's series (both
      run over All time, see the data block). A count that began partway
      through is summed from its first day and says so, as the state view
-     does. The lists are totals for a period with no day in them, so they
-     follow the buttons only, and the fold says so. */
+     does. The lists under it add up each day's own list, read from the files
+     host (goatcounter_fetch.py --days). */
   var ALL = WINDOWS.all;
   var rangeFold = document.getElementById("rangeFold");
   if (ALL && ALL.from && rangeFold) {
     rangeFold.hidden = false;
     rangeFold.open = rangePick.open;
-    rangeFold.addEventListener("toggle", function () { rangePick.open = rangeFold.open; });
+    rangeFold.addEventListener("toggle", function () {
+      rangePick.open = rangeFold.open;
+      if (rangeFold.open) drawRange();
+    });
     var t0 = Date.parse(ALL.from + "T00:00:00Z"), dayMs = 864e5;
     var isoAt = function (i) { return new Date(t0 + i * dayMs).toISOString().slice(0, 10); };
     var indexOf = function (iso) { return Math.round((Date.parse(iso + "T00:00:00Z") - t0) / dayMs); };
@@ -4177,7 +4193,97 @@ code {
           " the counter recorded only the Illinois map.";
       }
       out.textContent = text;
+      drawLists(a, b);
     };
+    /* Each day's lists, read from the files host only once the fold is open,
+       added up for the dates and named as the bars above are, by the names the
+       file carries. A day the file does not hold yet is left out and counted
+       in the note. */
+    var listBox = document.getElementById("rangeLists");
+    var listNote = document.getElementById("rangeListNote");
+    var DAYS_URL = (location.hostname === "districtry.com"
+      ? "https://files.districtry.com/" : "") + "traffic/days.json";
+    var drawLists = function (a, b) {
+      listBox.textContent = "";
+      listNote.textContent = "";
+      if (!rangeFold.open) return;
+      if (rangeDays === false) {
+        listNote.textContent = "The lists for these dates could not be loaded.";
+        return;
+      }
+      if (!rangeDays || typeof rangeDays.then === "function") {
+        listNote.textContent = "Loading the lists for these dates\u2026";
+        if (!rangeDays) {
+          rangeDays = fetch(DAYS_URL).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          }).then(function (f) {
+            if (!f || !f.days) throw new Error("no days");
+            rangeDays = f;
+          }).catch(function () {
+            rangeDays = false;
+          }).then(function () {
+            if (rangeRedraw) rangeRedraw();
+          });
+        }
+        return;
+      }
+      var names = rangeDays.names || { refs: {}, layers: {} };
+      var sums = { refs: {}, layers: {}, countries: {}, sizes: {}, systems: {}, browsers: {} };
+      var add = function (k, key, n) { sums[k][key] = (sums[k][key] || 0) + n; };
+      var missing = 0, cut = 0;
+      for (var i = a; i <= b; i++) {
+        var d = rangeDays.days[isoAt(i)];
+        if (!d) { missing++; continue; }
+        if (d.cut) cut++;
+        (d.refs || []).forEach(function (r) { add("refs", names.refs[r[0]] || r[0], r[1]); });
+        (d.layers || []).forEach(function (r) {
+          /* layer/<id> before September 29, layer/<app>/<id> after; both
+             count for the id, as the bars above do. */
+          var p = r[0].split("/");
+          if (p[0] !== "layer" || (p.length !== 2 && p.length !== 3)) return;
+          add("layers", names.layers[p[p.length - 1]] || p[p.length - 1], r[1]);
+        });
+        ["countries", "sizes", "systems", "browsers"].forEach(function (k) {
+          (d[k] || []).forEach(function (r) { add(k, r[0], r[1]); });
+        });
+      }
+      var ranked = function (o, n) {
+        return Object.keys(o).map(function (k) { return [k, o[k]]; })
+          .filter(function (r) { return r[1] > 0; })
+          .sort(function (x, y) { return y[1] - x[1] || (x[0] < y[0] ? -1 : 1); })
+          .slice(0, n);
+      };
+      var sz = sums.sizes;
+      [["How people find the site", ranked(sums.refs, 8)],
+       ["Most-used map layers", ranked(sums.layers, 10)],
+       ["Countries", ranked(sums.countries, 8)],
+       ["Screens", [["Phones", sz.phone || 0], ["Tablets", sz.tablet || 0],
+                    ["Computers", (sz.desktop || 0) + (sz.desktophd || 0)]]
+         .filter(function (r) { return r[1] > 0; })],
+       ["Operating systems", ranked(sums.systems, 8)],
+       ["Browsers", ranked(sums.browsers, 8)]].forEach(function (g) {
+        if (!g[1].length) return;
+        var box = document.createElement("div");
+        var head = document.createElement("h3");
+        head.className = "kicker subhead";
+        head.textContent = g[0];
+        var bars = document.createElement("div");
+        bars.className = "bars";
+        box.appendChild(head);
+        box.appendChild(bars);
+        listBox.appendChild(box);
+        drawBars(bars, g[1]);
+      });
+      var n = b - a + 1, notes = [];
+      if (missing === n) notes.push("The lists do not reach these dates yet.");
+      else if (missing) notes.push("The lists leave out " + fmt(missing) + " of these " +
+        fmt(n) + " days, which are not kept yet.");
+      if (cut) notes.push("On " + fmt(cut) + (cut === 1 ? " day" : " days") +
+        " a list was longer than the counter would show, so its smallest entries are missing.");
+      listNote.textContent = notes.join(" ");
+    };
+    rangeRedraw = drawRange;
     var picked = function () {
       rangePick.from = fromIn.value; rangePick.to = toIn.value;
       drawRange();
