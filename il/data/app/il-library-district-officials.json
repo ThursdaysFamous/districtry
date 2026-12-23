@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-29T20:29:21Z",
+  "generated": "2026-12-20T17:19:22Z",
   "libraries": {
     "Alpha Park Public Library District": {
       "comptrollerCode": "072/010/10",
@@ -57,11 +57,12 @@
         }
       ],
       "comptrollerCode": "021/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Douglas",
       "office": {
         "address": "407 E Main Street",
         "city": "Arcola IL 61910",
+        "email": "tvandeveer@arcolalibrary.com",
         "phone": "(217) 268-4477"
       }
     },
@@ -93,17 +94,19 @@
           "name": "Cathy Allen",
           "phone": "(217) 317-1096",
           "role": "President"
-        },
+        }
+      ],
+      "comptrollerCode": "070/005/10",
+      "filedFor": "2026",
+      "filesIn": "Moultrie",
+      "heads": [
         {
           "email": "adam@woodloft.com",
           "name": "Adam Fritz",
           "phone": "(217) 543-2766",
-          "role": "Treasurer"
+          "role": "Treas./Admin."
         }
       ],
-      "comptrollerCode": "070/005/10",
-      "filedFor": "2025",
-      "filesIn": "Moultrie",
       "office": {}
     },
     "Ashley Public Library District": {
@@ -264,7 +267,7 @@
         }
       ],
       "comptrollerCode": "090/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Tazewell",
       "office": {
         "address": "208 Locust St.",
@@ -470,7 +473,7 @@
         }
       ],
       "comptrollerCode": "071/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Ogle",
       "heads": [
         {
@@ -480,7 +483,7 @@
         }
       ],
       "office": {
-        "address": "100 S Washington St.",
+        "address": "100 S. Washington St.",
         "city": "Byron IL 61010",
         "email": "jillg@byronlibrary.org",
         "phone": "(815) 234-5107"
@@ -920,20 +923,19 @@
     "Cordova District Library": {
       "board": [
         {
+          "email": "ddeines@cordovalibrary.com",
+          "name": "Deb Deines",
+          "role": "President"
+        },
+        {
           "email": "mpeterson@cordovalibrary.com",
           "name": "Merredith Peterson",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "081/002/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Rock Island",
-      "heads": [
-        {
-          "name": "Karen Lonergan",
-          "role": "Director"
-        }
-      ],
       "office": {
         "address": "402 Main Ave",
         "city": "Cordova IL 61242",
@@ -1101,7 +1103,7 @@
         }
       ],
       "comptrollerCode": "091/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Union",
       "office": {
         "address": "P.O. Box 113",
@@ -1209,25 +1211,23 @@
       }
     },
     "Eldorado Memorial Public Library District": {
-      "board": [
-        {
-          "email": "jr918252@gmail.com",
-          "name": "Jeff Campbell",
-          "role": "President"
-        }
-      ],
       "comptrollerCode": "082/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Saline",
       "heads": [
         {
-          "name": "Keith Robinson",
+          "name": "Tabitha Nolen",
           "role": "Director"
+        },
+        {
+          "email": "asstdirector@eldoradomemoriallibrary.com",
+          "name": "Corina Gilley",
+          "role": "Asst. Supervisor"
         }
       ],
       "office": {
-        "address": "1001 Grant St",
-        "city": "Eldorado IL 62930",
+        "address": "1001 GRANT ST",
+        "city": "ELDORADO IL 62930",
         "email": "director@eldoradomemoriallibrary.com",
         "phone": "(618) 273-7922"
       }
@@ -1248,12 +1248,12 @@
         }
       ],
       "comptrollerCode": "054/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Logan",
       "office": {
         "address": "121 Bohan St., PO Box 170",
         "city": "Elkhart IL 62634",
-        "email": "elkhartlibrary@mchsi.com"
+        "email": "elkhartlibrary217@gmail.com"
       }
     },
     "Elwood Library District": {
@@ -1408,7 +1408,7 @@
         }
       ],
       "comptrollerCode": "053/075/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Livingston",
       "office": {
         "address": "PO Box 494",
@@ -1467,7 +1467,7 @@
     },
     "Four Star Public Library District": {
       "comptrollerCode": "001/030/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Adams",
       "heads": [
         {
@@ -1475,7 +1475,9 @@
           "role": "Director"
         }
       ],
-      "office": {}
+      "office": {
+        "email": "director@fourstarlibrary.org"
+      }
     },
     "Freeburg Area Library District": {
       "board": [
@@ -1493,7 +1495,7 @@
         }
       ],
       "comptrollerCode": "088/020/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "St. Clair",
       "office": {}
     },
@@ -1531,7 +1533,7 @@
         }
       ],
       "comptrollerCode": "043/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Jo Daviess",
       "office": {
         "address": "601 S Bench St",
@@ -1726,7 +1728,7 @@
     },
     "Harrisburg Public Library District": {
       "comptrollerCode": "082/015/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Saline",
       "heads": [
         {
@@ -1740,7 +1742,7 @@
         }
       ],
       "office": {
-        "address": "2 W. Walnut St.",
+        "address": "2 West Walnut St",
         "city": "Harrisburg IL 62946",
         "email": "ebergman@harrisburglibrary.org",
         "phone": "(618) 253-7455"
@@ -2102,16 +2104,18 @@
           "email": "foleyfrm@gmail.com",
           "name": "Charlene Foley",
           "role": "President"
-        },
-        {
-          "email": "kathybenters@yahoo.com",
-          "name": "Kathleen Benters",
-          "role": "Treasurer"
         }
       ],
       "comptrollerCode": "089/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Stephenson",
+      "heads": [
+        {
+          "email": "kathybenters@yahoo.com",
+          "name": "Kathleen Benters",
+          "role": "Treas./Admin."
+        }
+      ],
       "office": {
         "address": "300 W Mason St",
         "city": "Lena IL 61048",
@@ -2171,7 +2175,7 @@
         }
       ],
       "comptrollerCode": "072/025/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Peoria",
       "office": {
         "address": "207 N Walnut St/PO Box 349",
@@ -2258,7 +2262,7 @@
         }
       ],
       "comptrollerCode": "070/040/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Moultrie",
       "office": {
         "address": "110 W State PO Box 199",
@@ -2568,7 +2572,7 @@
         }
       ],
       "comptrollerCode": "057/004/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Madison",
       "heads": [
         {
@@ -2578,7 +2582,7 @@
         }
       ],
       "office": {
-        "address": "408 West Main St",
+        "address": "408 West Main st",
         "city": "Collinsville IL 62234",
         "phone": "(618) 344-1112"
       }
@@ -2635,12 +2639,12 @@
         },
         {
           "email": "accounting@mortonlibrary.org",
-          "name": "Kim Gryl",
+          "name": "Scott Mousty",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "090/035/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Tazewell",
       "office": {
         "address": "315 W Pershing",
@@ -2822,19 +2826,20 @@
         }
       ],
       "comptrollerCode": "097/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "White",
       "heads": [
         {
           "email": "libraryncil@yahoo.com",
-          "name": "Nicole Inboden",
+          "name": "Maleah Duvall",
           "phone": "(618) 373-3713",
           "role": "Director"
         }
       ],
       "office": {
         "address": "603 S Division St",
-        "city": "Norris City IL 62869"
+        "city": "Norris City IL 62869",
+        "phone": "(618) 378-3713"
       }
     },
     "North Pike Library District": {
@@ -2861,7 +2866,7 @@
     },
     "North Suburban Public Library District": {
       "comptrollerCode": "101/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Winnebago",
       "heads": [
         {
@@ -2871,7 +2876,7 @@
         },
         {
           "email": "brianm@northsld.org",
-          "name": "Brian McMahon",
+          "name": "Brain McMahon",
           "role": "Manager"
         }
       ],
@@ -3581,7 +3586,7 @@
     "Sheldon Public Library District": {
       "board": [
         {
-          "name": "Scott Zumwalt",
+          "name": "Kevin Hamrick",
           "role": "President"
         },
         {
@@ -3591,7 +3596,7 @@
         }
       ],
       "comptrollerCode": "038/020/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Iroquois",
       "office": {
         "address": "125 N FIFTH STREET",
@@ -3676,7 +3681,7 @@
         }
       ],
       "comptrollerCode": "088/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "St. Clair",
       "heads": [
         {
@@ -3818,7 +3823,7 @@
         }
       ],
       "comptrollerCode": "101/030/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Winnebago",
       "office": {
         "address": "101 E. Main Street",
@@ -3882,7 +3887,7 @@
         }
       ],
       "comptrollerCode": "064/020/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Mclean",
       "office": {
         "address": "301 S Taylor Street",
@@ -3943,7 +3948,7 @@
         }
       ],
       "comptrollerCode": "057/020/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Madison",
       "heads": [
         {
@@ -4144,24 +4149,25 @@
     "Weldon Public Library District": {
       "board": [
         {
-          "email": "JEREDSHOFNER@GMAIL.COM",
           "name": "Jered Shofner",
           "role": "President"
         }
       ],
       "comptrollerCode": "020/030/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Dewitt",
       "heads": [
         {
           "email": "XRISTI57@OUTLOOK.COM",
           "name": "Christi Baker",
+          "phone": "(217) 791-7994",
           "role": "Fin. Officer"
         }
       ],
       "office": {
         "address": "PO BOX 248",
         "city": "WELDON IL 61882",
+        "email": "president@weldonlibrary.onmicrosoft.com",
         "phone": "(217) 736-2215"
       }
     },
@@ -4262,13 +4268,13 @@
     "Windsor Storm Memorial Public Library District": {
       "board": [
         {
-          "email": "wsmlgail32@gmail.com",
-          "name": "Glenda Miller",
-          "role": "President"
+          "email": "marcicsml@gmail.com",
+          "name": "Marci Croy",
+          "role": "Treasurer"
         }
       ],
       "comptrollerCode": "086/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Shelby",
       "heads": [
         {
@@ -4278,8 +4284,8 @@
         }
       ],
       "office": {
-        "address": "102 S Maple",
-        "city": "WINDSOR IL 61957",
+        "address": "102 S Maple St",
+        "city": "WINDSOR IL 61957-1443",
         "phone": "(217) 459-2498"
       }
     },
