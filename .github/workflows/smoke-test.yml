@@ -2639,6 +2639,20 @@ jobs:
             exit 1
           fi
 
+      # Leaflet and MapLibre, downloaded ONCE for this job, so the gates serve
+      # them to every page instead of each fresh browser context fetching them
+      # from cdnjs. Thousands of those fetches a run meant one now and then
+      # failed, and a page whose Leaflet never arrives never boots: main went
+      # red on 17 and 22 Dec 2026 on commits that changed only traffic data
+      # (`page.goto: Timeout` for a stalled fetch, `page.waitForFunction:
+      # Timeout` for a reset one). The browser still checks each page's
+      # integrity hash against the copy it is served. If this download fails,
+      # the gates fall back to the CDN as before. scripts/vendor_leaflet.sh
+      # has the rest.
+      - name: Vendor Leaflet and MapLibre once for the browser gates
+        if: ${{ !cancelled() }}
+        run: bash scripts/vendor_leaflet.sh
+
       # ONE server, EVERY instance. Until R3 this ran il alone, which is what
       # the repo had — ca and ny were separate repos with their own CI. They
       # are folders here now, and an ungated folder is worse than an ungated
