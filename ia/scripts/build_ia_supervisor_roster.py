@@ -604,7 +604,10 @@ NUMBERING_CHECKED = {
                     "between them every one of the county's 5 districts was on a "
                     "ballot, and each of this instance's 19 Webster precincts lies "
                     "wholly inside the district of this layer that pairing names (the "
-                    "same number throughout)"),
+                    "same number throughout); second witness: the county Auditor "
+                    "(Krystal Lloyd, by e-mail, 2026-12-23) listed the precincts in "
+                    "each district, and all 23 townships and 12 Fort Dodge precincts "
+                    "she names fall in the same-numbered district of this pairing"),
     },
     "Winneshiek": {
         "map": {"1": "1", "2": "2", "3": "3", "4": "4", "5": "5"},
