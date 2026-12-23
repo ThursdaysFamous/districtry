@@ -7704,7 +7704,8 @@
     },
     "name": "Village of Downers Grove",
     "office": {
-      "address": "850 Curtiss Street, Downers Grove IL 60515"
+      "address": "850 Curtiss Street, Downers Grove IL 60515",
+      "phone": "630-434-5500"
     },
     "sourceUrl": "https://dmmc-cog.org/wp-content/uploads/2026/05/Membership-Directory-25-26-5.12.2026.pdf",
     "url": "https://www.downers.us"
@@ -9756,12 +9757,6 @@
     },
     "name": "Village of Forest City",
     "officers": [
-      {
-        "name": "Kati Wooding",
-        "phone": "309-620-3605",
-        "role": "Clerk",
-        "termExpires": "2029"
-      },
       {
         "appointed": true,
         "name": "Kelli Saunders",
