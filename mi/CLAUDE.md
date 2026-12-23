@@ -147,8 +147,8 @@ python3 scripts/compose_app.py --check    # the CI drift gate
 **Sandboxed environments (Claude Code web):** the headless browser cannot reach the Leaflet
 CDN. The repo root's `.claude/settings.json` SessionStart hook runs `scripts/vendor_leaflet.sh`,
 which vendors Leaflet into `mi/scripts/vendor/leaflet/` (gitignored);
-`mi/scripts/smoke_test.mjs` serves it same-origin. Production and GitHub Actions CI reach the
-CDN directly.
+`mi/scripts/smoke_test.mjs` serves it same-origin. Production reaches the CDN directly; CI runs the
+same script.
 
 ## Architecture: stable core + pluggable layer modules
 

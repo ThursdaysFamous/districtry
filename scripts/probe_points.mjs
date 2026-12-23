@@ -69,7 +69,7 @@ export function instances() {
 
 export function vendorDir(tag) {
   // The SessionStart hook vendors Leaflet per instance for sandboxes whose
-  // Chromium cannot reach cdnjs; absent (production, GitHub Actions) the
+  // Chromium cannot reach cdnjs, and CI runs the same script; absent, the
   // browser loads it from the CDN exactly as a reader's would.
   return tag === "il"
     ? join(ROOT, "scripts", "vendor", "leaflet")

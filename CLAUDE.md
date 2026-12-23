@@ -41,7 +41,7 @@ python3 scripts/build_officeholder_search.py --tree .   # the name search's list
 
 - `smoke_test.mjs` is one end-to-end script, not a framework; there are no individual tests to select.
 - After a failure, re-run only what failed while you fix it.
-- **In this sandbox Chromium cannot reach cdnjs** (it does not use the agent proxy), so Leaflet and MapLibre fail to load and the app never boots. A `SessionStart` hook runs `scripts/vendor_leaflet.sh`, which vendors them into each instance's gitignored vendor dir; the smoke tests serve them from there. This is environmental, not a code regression.
+- **In this sandbox Chromium cannot reach cdnjs** (it does not use the agent proxy), so Leaflet and MapLibre fail to load and the app never boots. A `SessionStart` hook runs `scripts/vendor_leaflet.sh`, which vendors them into each instance's gitignored vendor dir; the smoke tests serve them from there. This is environmental, not a code regression. CI's browser jobs run the same script, so no gate fetches them from cdnjs page by page (those fetches failed at random); keep that step.
 - Some smoke checks need `PW_EXPERIMENTAL_SERVICE_WORKER_NETWORK_EVENTS=1` to see a service worker's requests.
 - Monthly, not in CI: `scripts/validate_sources.py` (upstream datasets superseded or gone) and `scripts/validate_card_links.py` (every URL a card renders).
 - Reading CI on a pull request: use `pull_request_read`'s `get_check_runs`, never `get_status` (this repo's gates are check runs, which `get_status` cannot see). A zero read minutes after a push can be a race; page `actions_list` by `head_sha` before concluding no run exists. A pull request that conflicts with main gets no run at all; merge main in, never push an empty commit or close and reopen.

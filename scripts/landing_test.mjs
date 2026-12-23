@@ -49,8 +49,8 @@ function check(name, ok, detail) {
 // environment cannot reach (see CLAUDE.md — Chromium does not use the agent
 // proxy). scripts/vendor_leaflet.sh mirrors it via curl, which can; serve that
 // copy same-origin when it is present, exactly as each instance's own
-// smoke_test.mjs does. In CI the dir is absent and the real CDN answers, so
-// this route never installs and nothing about the test changes.
+// smoke_test.mjs does. CI runs that script too; where the dir is absent the
+// real CDN answers, this route never installs and nothing about the test changes.
 const LEAFLET_VENDOR = join(HERE, "vendor", "leaflet");
 async function serveVendoredLeaflet(page) {
   if (!existsSync(LEAFLET_VENDOR)) return false;
