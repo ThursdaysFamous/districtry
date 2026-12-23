@@ -31052,7 +31052,7 @@
     }
    ],
    "phone": "(502) 396-3968",
-   "population": "1,365",
+   "population": "351",
    "searchCounty": "Jefferson",
    "sourceUrl": "https://kydlgweb.ky.gov/Cities/16_CityView.cfm?City_ID=405",
    "zip": "40255-0459"
@@ -41983,7 +41983,7 @@
  "source": {
   "counties": 120,
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-16",
+  "read": "2026-12-23",
   "url": "https://kydlgweb.ky.gov/Cities/16_CityHome.cfm"
  }
 }
