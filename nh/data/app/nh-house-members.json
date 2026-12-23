@@ -48,25 +48,24 @@
     "seats": 4,
     "members": [
       {
-        "name": "Steve Bogert",
-        "party": "Republican",
-        "email": "steven.bogert@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=10573"
-      },
-      {
         "name": "Mike Bordes",
         "party": "Republican",
         "email": "mike.bordes@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=9861"
       },
       {
-        "name": "Sheri Minor",
-        "party": "Republican",
-        "email": "sheri.minor@gc.nh.gov",
-        "url": "https://gc.nh.gov/house/members/member.aspx?pid=11310"
+        "name": "Marcia Hayward",
+        "party": "Democratic"
+      },
+      {
+        "name": "Eric Hoffman",
+        "party": "Democratic"
+      },
+      {
+        "name": "Denise Riley",
+        "party": "Democratic"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Belknap 6": {
     "seats": 4,
@@ -537,8 +536,12 @@
   },
   "Coos 6": {
     "seats": 1,
-    "members": [],
-    "asOf": "2026-11-11"
+    "members": [
+      {
+        "name": "Richard Umiker",
+        "party": "Democratic"
+      }
+    ]
   },
   "Coos 7": {
     "seats": 1,
@@ -1603,13 +1606,16 @@
         "url": "https://gc.nh.gov/house/members/member.aspx?member=408516"
       },
       {
+        "name": "Robert Richard-Snipes",
+        "party": "Democratic"
+      },
+      {
         "name": "Trinidad Tellez",
         "party": "Democratic",
         "email": "trinidad.tellez@gc.nh.gov",
         "url": "https://gc.nh.gov/house/members/member.aspx?pid=10820"
       }
-    ],
-    "asOf": "2026-11-11"
+    ]
   },
   "Hillsborough 41": {
     "seats": 3,
