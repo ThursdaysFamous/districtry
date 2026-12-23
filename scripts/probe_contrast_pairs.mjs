@@ -61,7 +61,7 @@ const BASE = (process.env.BASE_URL || "http://localhost:8000").replace(/\/$/, ""
 
 // Every instance's app pulls Leaflet and MapLibre from cdnjs, which the
 // sandbox cannot reach; the smoke tests solve this the same way, from the same
-// gitignored vendor dir. Absent (CI, production), the CDN is reached directly.
+// gitignored vendor dir, which CI fills too. Absent, the CDN is reached directly.
 const VENDOR = join(REPO, "scripts", "vendor", "leaflet");
 const VENDORED = ["leaflet.js", "leaflet.css", "maplibre-gl.min.js", "maplibre-gl.css"]
   .filter((f) => existsSync(join(VENDOR, f)))
@@ -276,7 +276,7 @@ for (const scheme of ["light", "dark"]) {
   // would silently abort the two libraries the app needs to boot.
   await ctx.route("**/*", (route, request) => {
     const origin = new URL(request.url()).origin;
-    // cdnjs stays allowed: where the vendor dir is absent (CI, production) the
+    // cdnjs stays allowed: where the vendor dir is absent the
     // fulfil handlers below do not exist and the app boots from the CDN, the
     // same way every instance's smoke test boots there.
     const ok = origin === new URL(BASE).origin || origin === "https://cdnjs.cloudflare.com";

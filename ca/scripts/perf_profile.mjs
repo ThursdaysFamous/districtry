@@ -58,7 +58,7 @@ const VDIR = join(REPO, "scripts", "vendor", "leaflet");
 const LEAFLET = existsSync(join(VDIR, "leaflet.js")) && existsSync(join(VDIR, "leaflet.css"))
   ? { js: readFileSync(join(VDIR, "leaflet.js")), css: readFileSync(join(VDIR, "leaflet.css")) }
   : null;
-if (LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet — CDN unreachable in this env)");
+if (LEAFLET) console.log("  (serving Leaflet from scripts/vendor/leaflet, not the CDN)");
 // 1x1 gray PNG for tiles (real CDN blocked in sandbox); keeps the map clean.
 const TILE_PNG = Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+M8AAAMBAQDJ/pLvAAAAAElFTkSuQmCC", "base64");
 

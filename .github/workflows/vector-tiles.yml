@@ -143,6 +143,11 @@ jobs:
             exit 1
           fi
 
+      # Leaflet and MapLibre downloaded once, so the probe's pages do not each
+      # fetch them from cdnjs; smoke-test.yml says why (pages that never booted).
+      - name: Vendor Leaflet and MapLibre once for the probe
+        run: bash scripts/vendor_leaflet.sh
+
       # The sets the mirrored layers were built from, kept between runs
       # (scripts/probe_tile_cards.mjs says how each is filed): fetching them
       # all again was 1,067 s of the probe's 1,392 s on 2026-10-20, about a
