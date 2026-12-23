@@ -610,8 +610,15 @@ def state_pages(page_rows, dates, tags):
            for t in tags}
     for r in page_rows:
         path = r["path"]
+        if path in ("/", "/index.html"):
+            # Illinois's map until ROOT_MOVED, as in split_by_instance().
+            if "il" in out:
+                for i, d in enumerate(dates):
+                    if d < ROOT_MOVED:
+                        out["il"]["map"][i] += r["daily"].get(d, 0)
+            continue
         tag = path.lstrip("/").split("/", 1)[0]
-        if tag not in out or path in ("/", "/index.html"):
+        if tag not in out:
             continue
         kind = ("map" if path in ("/" + tag, "/" + tag + "/",
                                   "/" + tag + "/index.html") else "other")
