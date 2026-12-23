@@ -87,3 +87,16 @@ jobs:
           done
           echo "push still rejected after three rebases"
           exit 1
+
+      # EACH DAY'S LISTS ON CLOUDFLARE (Adam, 2026-12-23). After the commit,
+      # so a failure here cannot hold back the report's data file; it fails
+      # the run, which is how it is seen. It writes only traffic/days.json in
+      # the files bucket, a key the deploy's copy leaves alone. See save_days()
+      # in the script.
+      - name: Save each day's lists on Cloudflare
+        env:
+          GOAT_COUNTER: ${{ secrets.GOAT_COUNTER }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+        run: python3 scripts/goatcounter_fetch.py --days
