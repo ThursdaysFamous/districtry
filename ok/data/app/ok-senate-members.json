@@ -96,16 +96,16 @@
     "url": "https://oksenate.gov/contact-senator?sid=1841"
   },
   "17": {
-    "name": "Shane Jett",
+    "name": "Justin Wood",
     "party": "Republican",
-    "email": "shane.jett@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1521375"
+    "email": "justin.wood@oksenate.gov",
+    "url": "https://oksenate.gov/senators/justin-wood"
   },
   "18": {
-    "name": "Jack Stewart",
+    "name": "Tyler Herring",
     "party": "Republican",
-    "email": "jack.stewart@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1523284"
+    "email": "tyler.herring@oksenate.gov",
+    "url": "https://oksenate.gov/senators/tyler-herring"
   },
   "19": {
     "name": "Roland Pederson",
@@ -137,7 +137,12 @@
     "email": "paxton@oksenate.gov",
     "url": "https://oksenate.gov/contact-senator?sid=1893"
   },
-  "24": {},
+  "24": {
+    "name": "Jon Painter",
+    "party": "Republican",
+    "email": "jon.painter@oksenate.gov",
+    "url": "https://oksenate.gov/senators/jon-painter"
+  },
   "25": {
     "name": "Brian Guthrie",
     "party": "Republican",
@@ -145,10 +150,10 @@
     "url": "https://oksenate.gov/senators/brian-guthrie"
   },
   "26": {
-    "name": "Darcy Jech",
+    "name": "Jessica Winegeart",
     "party": "Republican",
-    "email": "darcy.jech@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1855"
+    "email": "jessica.winegeart@oksenate.gov",
+    "url": "https://oksenate.gov/senators/jessica-winegeart"
   },
   "27": {
     "name": "Casey Murdock",
@@ -181,10 +186,10 @@
     "url": "https://oksenate.gov/senators/spencer-kern"
   },
   "32": {
-    "name": "Dusty Deevers",
+    "name": "Curtis Erwin",
     "party": "Republican",
-    "email": "dusty.deevers@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1861"
+    "email": "curtis.erwin@oksenate.gov",
+    "url": "https://oksenate.gov/senators/curtis-erwin"
   },
   "33": {
     "name": "Christi Gillespie",
@@ -193,10 +198,10 @@
     "url": "https://oksenate.gov/senators/christi-gillespie"
   },
   "34": {
-    "name": "Dana Prieto",
+    "name": "Aaron Forst",
     "party": "Republican",
-    "email": "dana.prieto@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1523287"
+    "email": "aaron.forst@oksenate.gov",
+    "url": "https://oksenate.gov/senators/aaron-forst"
   },
   "35": {
     "name": "Jo Anna Dossett",
@@ -217,10 +222,10 @@
     "url": "https://oksenate.gov/senators/aaron-reinhardt"
   },
   "38": {
-    "name": "Brent Howard",
+    "name": "Rick Vernon",
     "party": "Republican",
-    "email": "brent.howard@oksenate.gov",
-    "url": "https://oksenate.gov/contact-senator?sid=1853"
+    "email": "rick.vernon@oksenate.gov",
+    "url": "https://oksenate.gov/senators/rick-vernon"
   },
   "39": {
     "name": "Dave Rader",
