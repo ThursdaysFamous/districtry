@@ -124,7 +124,10 @@ def page_phones(page, name):
     who, rest = said[0]
     if not same_person(txt(who), name):
         return Withheld("the contact sentence names someone other than the page's member")
-    rest = re.sub(r"^(?:\s|&nbsp;)*at\b", "", rest)
+    rest = re.sub(r"^\s*at\b", "", txt(rest))
+    # Since December 2026 the sentence ends "<number> or <e-mail>"; only the
+    # number is read here, so the e-mail is cut off before the phone check.
+    rest = re.sub(r"\s+or\s+[^\s@]+@[^\s@]+\s*$", "", rest)
     return page_field(re.sub(r"\.\s*$", "", rest.strip()))
 
 

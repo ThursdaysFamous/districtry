@@ -78,6 +78,24 @@ def office_line(row, n):
     return ("%s, %s" % (head, tail)) if tail else head
 
 
+# THE COLUMNS MOVED IN DECEMBER 2026. Measured 2026-12-24 on all seventeen rows:
+# addressStreet_1 is now the bare "118 N. Clark St.", addressStreet_2 holds the
+# member's County Building room ("Room 567", "10th Floor"), and the district
+# office's street moved to addressSuite_1 while its suite and city stayed in
+# addressSuite_2 and city2. Read the old way, that printed "Room 567, Lyons IL".
+COUNTY_BUILDING_ROOM = re.compile(r"^(?:Room\s+\S+|\d+(?:st|nd|rd|th)\s+Floor)$", re.I)
+
+
+def district_office(row):
+    """The member's own district office, in either column layout."""
+    if not COUNTY_BUILDING_ROOM.match(clean(row.get("addressStreet_2")) or ""):
+        return office_line(row, 2)
+    street = clean(row.get("addressSuite_1"))
+    if not street:
+        return None
+    return office_line(dict(row, addressStreet_2=street), 2)
+
+
 def phone(value):
     """(312) 603-6391 from 3126036391, and anything else exactly as published."""
     digits = re.sub(r"\D", "", clean(value) or "")
@@ -127,7 +145,7 @@ def member(row, role=None):
     # them. addressStreet_2 is the district office and is genuinely per-member —
     # thirteen distinct values, twelve of them populated — so that is what a
     # member's record carries, and the shared one rides the board extra below.
-    office = office_line(row, 2)
+    office = district_office(row)
     if office:
         rec["office"] = office
     if role:
@@ -189,7 +207,7 @@ def main():
         counts[field] = sum(1 for k in out if k != "chair"
                             and out[k]["members"][0].get(field))
     counts["office"] = sum(1 for key in sorted(districts, key=int)
-                           if office_line(districts[key], 2))
+                           if district_office(districts[key]))
     for field, floor in (("email", MIN_EMAILS), ("phone", MIN_PHONES),
                          ("office", MIN_OFFICES)):
         if counts[field] < floor:
