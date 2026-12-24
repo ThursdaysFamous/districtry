@@ -3,6 +3,8 @@
     "members": [
       {
         "name": "Tara Stamps",
+        "office": "6614 W. North Ave., Chicago IL",
+        "email": "tara.stamps@cookcountyil.gov",
         "phone": "(312) 603-4566",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
@@ -13,8 +15,9 @@
       {
         "name": "Michael Scott Jr.",
         "office": "3600 W. Ogden Ave., Chicago IL",
-        "email": "Michael.ScottJr@cookcountyil.gov",
+        "email": "michael.scottjr@cookcountyil.gov",
         "phone": "(312) 603-3019",
+        "url": "https://commissionerscott.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -26,6 +29,7 @@
         "office": "3619 S. State St., 3rd Floor, Chicago IL",
         "email": "bill.lowry@cookcountyil.gov",
         "phone": "(312) 603-6391",
+        "url": "https://billlowrycommissioner.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -44,7 +48,10 @@
   "5": {
     "members": [
       {
-        "name": "Kisha McCaskill",
+        "name": "Dr. Kisha E. McCaskill",
+        "office": "3039B W. 159th St., Markham IL",
+        "email": "kisha.mccaskill@cookcountyil.gov",
+        "phone": "(312) 603-6381",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -52,9 +59,8 @@
   "6": {
     "members": [
       {
-        "name": "Donna Miller",
+        "name": "Patricia Joan Trish Murphy",
         "office": "15440 S. Central Ave., Oak Forest IL",
-        "email": "donna.miller@cookcountyil.gov",
         "phone": "(312) 603-4216",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
@@ -67,6 +73,7 @@
         "office": "4374 S. Archer Ave., Chicago IL",
         "email": "alma.anaya@cookcountyil.gov",
         "phone": "(312) 603-5443",
+        "url": "https://commissioneranaya.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -74,9 +81,11 @@
   "8": {
     "members": [
       {
-        "name": "Jessica Vásquez",
-        "email": "district8@cookcountyil.gov",
+        "name": "Jessica Vasquez",
+        "office": "2934 N. Milwaukee Ave., Unit C, Chicago IL",
+        "email": "jessica.vasquez@cookcountyil.gov",
         "phone": "(312) 603-6386",
+        "url": "https://commissionervasquez.org",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -85,8 +94,8 @@
     "members": [
       {
         "name": "Maggie Trevor",
-        "office": "220 W Campbell, Suite A, Arlington Heights IL 32767",
-        "email": "district9@cookcountyil.gov",
+        "office": "220A W. Campbell St., Arlington Heights IL",
+        "email": "maggie.trevor@cookcountyil.gov",
         "phone": "(312) 603-4393",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
@@ -95,11 +104,10 @@
   "10": {
     "members": [
       {
-        "name": "Bridget Gainer",
-        "office": "5533 N. Broadway St., Chicago IL",
+        "name": "Drake Warren",
+        "office": "3223 N. Sheffield Ave., Suite A, Chicago IL",
         "email": "district10@cookcountyil.gov",
         "phone": "(312) 603-4210",
-        "url": "https://bridgetgainer.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -117,9 +125,9 @@
   "12": {
     "members": [
       {
-        "name": "Bridget Degnen",
-        "office": "4253 N. Milwaukee Ave., Chicago IL",
-        "email": "bridget.degnen@cookcountyil.gov",
+        "name": "Elizabeth Granato",
+        "office": "4347 N. Milwaukee Ave., Chicago IL",
+        "email": "elizabeth.granato@cookcountyil.gov",
         "phone": "(312) 603-6380",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
@@ -129,6 +137,10 @@
     "members": [
       {
         "name": "Josina Morita",
+        "office": "908 Sherman Ave., Evanston IL",
+        "email": "josina.morita@cookcountyil.gov",
+        "phone": "(312) 603-6383",
+        "url": "https://josinamorita.org",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -140,6 +152,7 @@
         "office": "1812 Waukegan Rd., Suite C, Glenview IL",
         "email": "scott.britton@cookcountyil.gov",
         "phone": "(312) 603-4932",
+        "url": "https://commissionerbritton.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -147,11 +160,10 @@
   "15": {
     "members": [
       {
-        "name": "Kevin B. Morrison",
+        "name": "Ted Mason",
         "office": "1325 Wiley Rd., Suite 141, Schaumburg IL",
-        "email": "kevin.morrison@cookcountyil.gov",
+        "email": "theodore.mason@cookcountyil.gov",
         "phone": "(312) 603-6388",
-        "url": "https://commissionerkevinbmorrison.org",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -159,9 +171,9 @@
   "16": {
     "members": [
       {
-        "name": "Frank J. Aguilar",
+        "name": "Miranda E. Hernandez",
         "office": "7833 Ogden Ave., Lyons IL",
-        "email": "commissionerfrankjaguilar@gmail.com",
+        "email": "miranda.hernandez@cookcountyil.gov",
         "phone": "(312) 603-4735",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
@@ -170,11 +182,10 @@
   "17": {
     "members": [
       {
-        "name": "Sean M. Morrison",
+        "name": "Elyse Hoffenberg",
         "office": "15040 Ravinia Ave., Suite 44, Orland Park IL",
-        "email": "sean.morrison@cookcountyil.gov",
+        "email": "elyse.hoffenberg@cookcountyil.gov",
         "phone": "(312) 603-4215",
-        "url": "https://seanmorrison.com",
         "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
       }
     ]
@@ -182,7 +193,7 @@
   "chair": {
     "name": "Toni H. Preckwinkle",
     "role": "Board President",
-    "email": "tonipreckwinkle@cookcountyil.gov",
+    "email": "toni.preckwinkle@cookcountyil.gov",
     "phone": "(312) 603-6400",
     "sourceUrl": "https://gis.cookcountyil.gov/traditional/rest/services/politicalBoundary/MapServer/26"
   },
