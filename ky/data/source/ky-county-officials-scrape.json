@@ -458,6 +458,13 @@
      "title": "County Magistrate"
     },
     {
+     "email": "abow@glasgow-ky.com",
+     "first": "Adam",
+     "last": "Bow",
+     "phone": "(270) 651-2771",
+     "title": "County Sheriff"
+    },
+    {
      "email": "finance@barrencountyky.gov",
      "first": "Tammi",
      "last": "Branstetter",
@@ -498,13 +505,6 @@
      "last": "Groce",
      "phone": "(270) 590-0268",
      "title": "County Magistrate"
-    },
-    {
-     "email": "sheriffkeen@glasgow-ky.com",
-     "first": "Kent",
-     "last": "Keen",
-     "phone": "(270) 651-2771",
-     "title": "County Sheriff"
     },
     {
      "email": "pmklak@scrtc.com",
@@ -7518,13 +7518,6 @@
      "title": "County Magistrate"
     },
     {
-     "email": "jimmy.clements@marioncountyky.gov",
-     "first": "Jimmy",
-     "last": "Clements",
-     "phone": "(270) 692-3051",
-     "title": "County Sheriff"
-    },
-    {
      "email": "kevincochran@windstream.net",
      "first": "Kevin",
      "last": "Cochran",
@@ -7544,6 +7537,13 @@
      "last": "Fogle",
      "phone": "(270) 402-3147",
      "title": "County Magistrate"
+    },
+    {
+     "email": "mcso223@marioncountyky.gov",
+     "first": "James",
+     "last": "Gardner",
+     "phone": "(270) 692-3051",
+     "title": "County Sheriff"
     },
     {
      "email": "melissagibson@windstream.net",
@@ -9904,7 +9904,7 @@
      "title": "County Coroner"
     },
     {
-     "email": "pikecosheriffky@gmail.com",
+     "email": "rscott@pikesheriff.us",
      "first": "Rodney",
      "last": "Scott",
      "phone": "(606) 432-6260",
@@ -10341,7 +10341,7 @@
     },
     {
      "email": "rockcastletreasurer@rockcastlecountyky.com",
-     "first": "Philip",
+     "first": "Phillip",
      "last": "Stratton",
      "phone": "(606) 256-1293",
      "title": "County Treasurer"
@@ -11762,7 +11762,7 @@
      "title": "County Jailer"
     },
     {
-     "email": "washcosheriff124@gmail.com",
+     "email": "JPinkston@washingtoncountyky.gov",
      "first": "Jerry",
      "last": "Pinkston",
      "phone": "(859) 336-5400",
@@ -12304,7 +12304,7 @@
  },
  "source": {
   "publisher": "Kentucky Department for Local Government",
-  "read": "2026-12-17",
+  "read": "2026-12-24",
   "url": "https://kydlgweb.ky.gov/Counties/16_CountyHome.cfm"
  }
 }
