@@ -6745,16 +6745,6 @@ FIELDED_PINS = {
         # misspelling: the day Sauk fixes its own record, this FAILS and the
         # entry is deleted rather than quietly correcting a name forever.
         "name_fixes": {4: ("Palmer Schroder", "Palmer Schroeder")},
-        # A PHONE PUBLISHED FOR TWO PEOPLE IS NOT A PER-PERSON PHONE. Districts
-        # 28 (Tatone) and 29 (Evert) both carry 608-963-4067; the Clerk's
-        # filing list gives that number as Evert's and Tatone's as another, so
-        # the directory has copied one supervisor's number onto a second seat.
-        # Evert keeps it on two documents' agreement and Tatone's is WITHHELD —
-        # the number this project holds for her is demonstrably his, and a
-        # candidate's own January phone is not the county's answer to "how do
-        # I reach my supervisor". Any duplicate NOT pinned here loses the
-        # number on every seat that shares it, which is the safe direction.
-        "phone_owner": {"6089634067": 29},
     },
 }
 
