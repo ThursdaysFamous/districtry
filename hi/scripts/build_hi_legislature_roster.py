@@ -99,7 +99,9 @@ import io  # noqa: E402
 OPENSTATES = "https://data.openstates.org/people/current/%s.csv"
 PARTIES = {"Democratic": "Democratic", "Democrat": "Democratic",
            "Republican": "Republican", "Independent": "Independent",
-           "Nonpartisan": "Nonpartisan", "Libertarian": "Libertarian"}
+           "Nonpartisan": "Nonpartisan", "Libertarian": "Libertarian",
+           # Pāʻele Kiakona, House 14, elected November 2026 (Open States, 2026-12-25).
+           "Green": "Green"}
 OS_CHAMBERS = {"upper": "S", "lower": "H"}
 
 
