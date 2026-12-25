@@ -9,7 +9,6 @@
     "phonesExtra": [
      "work 309-674-9715"
     ],
-    "role": "Vice-Chairperson",
     "url": "https://www.peoriacounty.gov/565/Sharon-K-Williams"
    }
   ],
@@ -197,10 +196,9 @@
  "7": {
   "members": [
    {
-    "email": "psalzer@peoriacounty.org",
+    "email": "thiggins@peoriacounty.gov",
     "name": "Phillip Salzer",
     "party": "Democratic",
-    "phone": "309-251-4868",
     "url": "https://www.peoriacounty.gov/612/Phillip-Salzer"
    }
   ],
@@ -224,6 +222,7 @@
     "name": "Danny Phelan",
     "party": "Democratic",
     "phone": "309-657-0307",
+    "role": "Vice-Chairperson",
     "url": "https://www.peoriacounty.gov/634/Danny-Phelan"
    }
   ],
