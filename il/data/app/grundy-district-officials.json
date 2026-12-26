@@ -140,17 +140,19 @@
           "name": "Brian Perschnick",
           "phone": "(815) 848-5061",
           "role": "President"
-        },
+        }
+      ],
+      "comptrollerCode": "053/030/06",
+      "filedFor": "2026",
+      "filesIn": "Livingston",
+      "heads": [
         {
           "email": "estewart@pnb-kewanee.com",
           "name": "Eric Stewart",
           "phone": "(815) 584-1212",
-          "role": "Treasurer"
+          "role": "Treas./Admin."
         }
       ],
-      "comptrollerCode": "053/030/06",
-      "filedFor": "2025",
-      "filesIn": "Livingston",
       "kind": "fire",
       "office": {}
     },
@@ -446,7 +448,7 @@
       }
     }
   },
-  "generated": "2026-12-19T01:09:05Z",
+  "generated": "2026-12-26T02:10:48Z",
   "officialsPage": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/searchform/?SearchType=AFRSearch",
   "source": "Illinois Comptroller, Annual Financial Report — Contact Information",
   "sourceUrl": "https://illinoiscomptroller.gov/constituent-services/local-government/local-government-warehouse/"
