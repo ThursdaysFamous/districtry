@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-20T17:19:22Z",
+  "generated": "2026-12-27T18:09:18Z",
   "libraries": {
     "Alpha Park Public Library District": {
       "comptrollerCode": "072/010/10",
@@ -144,7 +144,7 @@
         }
       ],
       "comptrollerCode": "011/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Christian",
       "office": {
         "address": "205 N. Oak St.",
@@ -323,7 +323,7 @@
     },
     "Bertolet Memorial Library District": {
       "comptrollerCode": "071/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Ogle",
       "heads": [
         {
@@ -377,18 +377,16 @@
         {
           "name": "Carolyn Kelly",
           "role": "President"
-        }
-      ],
-      "comptrollerCode": "056/020/10",
-      "filedFor": "2025",
-      "filesIn": "Macoupin",
-      "heads": [
+        },
         {
           "email": "books@brightonpubliclibrary.org",
           "name": "Sheila Wilkie",
-          "role": "Treas./Admin."
+          "role": "Sec./Treas."
         }
       ],
+      "comptrollerCode": "056/020/10",
+      "filedFor": "2026",
+      "filesIn": "Macoupin",
       "office": {
         "address": "110 N. Main St.",
         "city": "Brighton IL 62012",
@@ -404,12 +402,13 @@
           "role": "President"
         },
         {
+          "email": "lindathelibrarian@gmail.com",
           "name": "Linda Wade",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "005/005/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Brown",
       "office": {
         "address": "106 SW Cross St",
@@ -515,16 +514,16 @@
           "role": "President"
         },
         {
-          "email": "slandeck@illinois.edu",
           "name": "Sandra Landeck",
-          "phone": "(217) 832-8146",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "021/020/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Douglas",
       "office": {
+        "address": "14 N Main St",
+        "city": "Villa Grove IL 61956",
         "email": "camargotownshipdistlib@yahoo.com",
         "phone": "(217) 832-5211"
       }
@@ -714,7 +713,7 @@
         }
       ],
       "comptrollerCode": "083/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Sangamon",
       "heads": [
         {
@@ -723,7 +722,7 @@
         }
       ],
       "office": {
-        "address": "600 E. Spruce Street",
+        "address": "600 East Spruce Street",
         "city": "Chatham IL 62629",
         "email": "director@chathamlib.org",
         "phone": "(217) 483-2713"
@@ -1283,16 +1282,18 @@
         {
           "name": "Curtis Huizenga",
           "role": "President"
-        },
-        {
-          "email": "schulzedh77@gmail.com",
-          "name": "Helene Schulze",
-          "role": "Treasurer"
         }
       ],
       "comptrollerCode": "098/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Whiteside",
+      "heads": [
+        {
+          "email": "schulzedh77@gmail.com",
+          "name": "Helene Schulze",
+          "role": "Treas./Admin."
+        }
+      ],
       "office": {
         "address": "PO Box 436",
         "city": "Erie IL 61250",
@@ -1449,7 +1450,7 @@
         }
       ],
       "comptrollerCode": "053/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Livingston",
       "heads": [
         {
@@ -1459,8 +1460,8 @@
         }
       ],
       "office": {
-        "address": "301 W JAMES",
-        "city": "FORREST IL 61741",
+        "address": "301 W James",
+        "city": "Forrest IL 61741",
         "email": "laura@forrestlibrary.com",
         "phone": "(815) 657-8805"
       }
@@ -2327,11 +2328,11 @@
         }
       ],
       "comptrollerCode": "062/040/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Mcdonough",
       "office": {
-        "address": "235 S LAFAYETTE",
-        "city": "MACOMB IL 61455",
+        "address": "235 S Lafayette St",
+        "city": "Macomb IL 61455",
         "phone": "(309) 833-2714"
       }
     },
@@ -2677,24 +2678,24 @@
     "Mount Pulaski Public Library District": {
       "board": [
         {
-          "email": "trustee1.mpl@gmail.com",
-          "name": "Michelle Fuller",
+          "email": "trustee4.mpl@gmail.com",
+          "name": "Michelle Hagenbuch",
           "phone": "(217) 792-5919",
           "role": "President"
         },
         {
-          "email": "Moochelle3@gmail.com",
-          "name": "Michelle Hagenbuch",
+          "email": "trustee7.mpl@gmail.com",
+          "name": "Charlene Butler",
           "role": "Treasurer"
         }
       ],
       "comptrollerCode": "054/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Logan",
       "office": {
         "address": "320 N Washington St",
         "city": "Mt. Pulaski IL 62548",
-        "email": "mtpulaskipubliclibrary@gmai.com",
+        "email": "mtpulaskipubliclibrary@gmail.com",
         "phone": "(217) 792-5119"
       }
     },
@@ -2929,7 +2930,7 @@
     "Oglesby Public Library District": {
       "board": [
         {
-          "name": "Joshua Engel",
+          "name": "Bonnie Claudnic",
           "role": "President"
         },
         {
@@ -2939,7 +2940,7 @@
         }
       ],
       "comptrollerCode": "050/015/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Lasalle",
       "office": {
         "address": "111 S Woodland Ave",
@@ -3758,7 +3759,7 @@
         }
       ],
       "comptrollerCode": "029/010/10",
-      "filedFor": "2025",
+      "filedFor": "2026",
       "filesIn": "Fulton",
       "office": {
         "email": "spoonriverlibrary@gmail.com",
