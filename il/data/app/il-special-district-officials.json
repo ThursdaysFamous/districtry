@@ -138,7 +138,7 @@
             }
           ],
           "comptrollerCode": "001/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Liberty Fire": {
@@ -179,7 +179,7 @@
             }
           ],
           "comptrollerCode": "001/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "email": "limatiogafpd@gmail.com"
           }
@@ -227,17 +227,18 @@
         "Tri-Township Fire": {
           "board": [
             {
+              "email": "rmarks@tritownshipfire.org",
               "name": "Ronald Marks",
               "role": "President"
             },
             {
-              "email": "rstewart@tritownshipfire.org",
-              "name": "Richard Stewart",
+              "email": "gshierling@tritownshipfire.org",
+              "name": "Greg Shierling",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "001/100/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "227 South 54th St",
             "city": "Quincy IL 62305",
@@ -329,7 +330,7 @@
             }
           ],
           "comptrollerCode": "004/030/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "305 W. Grove St.",
             "city": "Poplar Grove IL 61065",
@@ -357,8 +358,10 @@
             }
           ],
           "comptrollerCode": "004/040/06",
-          "filedFor": "2025",
-          "office": {}
+          "filedFor": "2026",
+          "office": {
+            "email": "boonecountyfd4@gmail.com"
+          }
         },
         "5": {
           "board": [
@@ -930,20 +933,20 @@
         "OLYMPIA GARDENS FIRE PROTECTION DISTRICT": {
           "board": [
             {
+              "email": "LEALMARTINEZ03@GMAIL.COM",
+              "name": "Elena Leal",
+              "phone": "(708) 408-0237",
+              "role": "Sec./Treas."
+            },
+            {
               "email": "BTUCKER19@COMCAST.NET",
               "name": "William Tucker",
               "phone": "(312) 969-6804",
               "role": "President"
-            },
-            {
-              "email": "lealmartinez03@gmail.com",
-              "name": "Elena Leal",
-              "phone": "(708) 408-0237",
-              "role": "Sec./Treas."
             }
           ],
           "comptrollerCode": "016/210/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "ORLAND FIRE PROTECTION DISTRICT": {
@@ -1311,7 +1314,7 @@
         },
         "BENSENVILLE PARK DISTRICT": {
           "comptrollerCode": "022/020/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "DuPage",
           "heads": [
             {
@@ -1507,7 +1510,7 @@
         },
         "CENTRAL STICKNEY PARK DISTRICT": {
           "comptrollerCode": "016/130/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Patrick Hansen",
@@ -1612,7 +1615,7 @@
             }
           ],
           "comptrollerCode": "016/170/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "jcannaday@communityparkdistrict.org",
@@ -1966,7 +1969,7 @@
         },
         "HICKORY HILLS PARK DISTRICT": {
           "comptrollerCode": "016/330/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "rchavez@hhparkdistrict.org",
@@ -2439,7 +2442,7 @@
             }
           ],
           "comptrollerCode": "016/510/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "bbyron@nfparks.org",
@@ -2797,19 +2800,19 @@
         },
         "ROLLING MEADOWS PARK DISTRICT": {
           "comptrollerCode": "016/680/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "billing@rmparks.org",
               "name": "Nick Troy",
               "phone": "(847) 818-3200",
-              "role": "C.E.O."
+              "role": "Director"
             },
             {
-              "email": "dhaywood@rmparks.org",
+              "email": "DHaywood@rmparks.org",
               "name": "Doug Haywood",
-              "phone": "(847) 818-3223",
-              "role": "C.F.O."
+              "phone": "(847) 970-1554",
+              "role": "Superintendent"
             }
           ],
           "office": {
@@ -2819,9 +2822,10 @@
         },
         "ROSEMONT PARK DISTRICT": {
           "comptrollerCode": "016/690/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
+              "email": "camarilloo@villageofrosemont.org",
               "name": "Omar Camarillo",
               "role": "Director"
             },
@@ -2881,24 +2885,23 @@
         },
         "SKOKIE PARK DISTRICT": {
           "comptrollerCode": "016/720/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
-              "email": "MTUFT@SKOKIEPARKS.ORG",
+              "email": "mtuft@skokieparks.org",
               "name": "Michelle Tuft",
-              "phone": "(773) 859-3003",
               "role": "Director"
             },
             {
-              "name": "William Schmidt",
-              "phone": "(847) 933-4356",
-              "role": "Fin. Officer/Treas."
+              "name": "Bill Schmidt",
+              "role": "Superintendent"
             }
           ],
           "office": {
-            "address": "9300 WEBER PARK PLACE",
-            "city": "SKOKIE IL 60077",
-            "email": "wgschmidt@skokieparks.org"
+            "address": "9300 Weber Park Place",
+            "city": "Skokie IL 60077",
+            "email": "wgschmidt@skokieparks.org",
+            "phone": "(847) 674-1500"
           }
         },
         "SOUTH BARRINGTON PARK DISTRICT": {
@@ -2925,7 +2928,7 @@
         },
         "STREAMWOOD PARK DISTRICT": {
           "comptrollerCode": "016/740/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "JJANDA@SPDCARES.COM",
@@ -2935,7 +2938,7 @@
             {
               "email": "SHARRY@SPDCARES.COM",
               "name": "Sherri Harry",
-              "role": "Accountant"
+              "role": "Fin. Officer"
             }
           ],
           "office": {
@@ -3008,7 +3011,7 @@
             }
           ],
           "comptrollerCode": "016/780/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "lrobinette@wpdparks.org",
@@ -3167,12 +3170,12 @@
             {
               "email": "yaegersinc@gmail.com",
               "name": "Mark Yaeger",
-              "phone": "(815) 748-3167",
+              "phone": "(815) 739-8870",
               "role": "President"
             }
           ],
           "comptrollerCode": "019/010/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "tkeith0302@gmail.com",
@@ -3266,7 +3269,7 @@
         },
         "Hinckley Fire": {
           "comptrollerCode": "019/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "gpoz8@msn.com",
@@ -3279,8 +3282,8 @@
             }
           ],
           "office": {
-            "address": "PO Box 1225",
-            "city": "Hinckley IL 60520",
+            "address": "PO BOX 1225",
+            "city": "HINCKLEY IL 60520",
             "email": "s.gorsky@hinckleyfd.org",
             "phone": "(815) 286-7711"
           }
@@ -3310,18 +3313,18 @@
         "Lee Fire": {
           "board": [
             {
-              "email": "OLSONFARMS@YMAIL.COM",
+              "email": "olsonfarms@ymail.com",
               "name": "Jerry Olson",
               "phone": "(815) 901-6632",
               "role": "President"
             }
           ],
           "comptrollerCode": "052/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Lee",
           "heads": [
             {
-              "email": "PRESTCC@AOL.COM",
+              "email": "prestcc@gmail.com",
               "name": "Dan Prestegaard",
               "phone": "(815) 739-0966",
               "role": "Treas./Admin."
@@ -3332,40 +3335,42 @@
         "Leland Fire": {
           "board": [
             {
-              "email": "GWESSON70@GMAIL.COM",
+              "email": "gwesson70@gmail.com",
               "name": "Jacques Wesson",
               "phone": "(815) 685-4242",
               "role": "President"
             },
             {
-              "email": "IMADEERE@AOL.COM",
+              "email": "imadeere@aol.com",
               "name": "Brian Bywater",
               "phone": "(630) 742-2801",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "050/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "LaSalle",
           "office": {}
         },
         "Malta Fire": {
           "board": [
             {
-              "email": "TPLOTE55@GMAIL.COM",
+              "email": "tplote55@gmail.com",
               "name": "Tom Plote",
               "phone": "(815) 901-3478",
               "role": "President"
-            },
-            {
-              "email": "MOHNSSTEPHANIE7@GMAIL.COM",
-              "name": "Stephanie Mohns",
-              "phone": "(815) 751-1735",
-              "role": "Treasurer"
             }
           ],
           "comptrollerCode": "019/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
+          "heads": [
+            {
+              "email": "mohnsstephanie7@gmail.com",
+              "name": "Stephanie Mohns",
+              "phone": "(815) 751-1735",
+              "role": "Treas./Admin."
+            }
+          ],
           "office": {
             "address": "PO BOX 230",
             "city": "MALTA IL 60150"
@@ -3374,52 +3379,48 @@
         "Maple Park / Countryside Fire": {
           "board": [
             {
-              "email": "rkubis@mapleparkfpd.org",
               "name": "Russel Kubis",
               "role": "President"
             },
             {
-              "email": "rustykubis@gmail.com",
-              "name": "Russell Kubis",
-              "role": "Treasurer"
+              "email": "dpitstick@mapleparkfpd.org",
+              "name": "David Pitstick",
+              "role": "Trustee"
             }
           ],
           "comptrollerCode": "045/090/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Kane",
-          "heads": [
-            {
-              "name": "Jara Ausbury",
-              "role": "Accountant"
-            }
-          ],
           "office": {
             "address": "305 S County Line Road",
             "city": "Maple Park IL 60151",
-            "email": "jara.ausbury@mapleparkfpd.org",
+            "email": "rkubis@mapleparkfpd.org",
             "phone": "(815) 827-3500"
           }
         },
         "Paw Paw Fire": {
           "board": [
             {
-              "email": "jp@ppil.us",
-              "name": "Jeff Politsch",
+              "email": "nealrogers@frontier.com",
+              "name": "Neal Rogers",
               "phone": "(815) 627-3511",
-              "phonesExtra": [
-                "(815) 793-3588"
-              ],
               "role": "Treasurer"
+            },
+            {
+              "email": "joshua.ickes@icloud.com",
+              "name": "Joshua Ickes",
+              "phone": "(630) 816-7445",
+              "role": "Trustee"
             }
           ],
           "comptrollerCode": "052/070/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Lee",
           "heads": [
             {
-              "email": "nealrogers@frontier.com",
-              "name": "Neal Rogers",
-              "phone": "(815) 751-6809",
+              "email": "renee.mjg@gmail.com",
+              "name": "Renee Katschke",
+              "phone": "(815) 343-2891",
               "role": "C.E.O."
             }
           ],
@@ -3438,7 +3439,7 @@
             }
           ],
           "comptrollerCode": "019/070/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "310 E RAILROAD ST",
             "city": "SANDWICH IL 60548",
@@ -3457,15 +3458,14 @@
             {
               "email": "scfpd2500@gmail.com",
               "name": "Stephen Probst",
-              "phone": "(815) 824-2115",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "019/080/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
-            "address": "PO Box 294",
-            "city": "Shabbona IL 60550"
+            "address": "PO BOX 294",
+            "city": "SHABBONA IL 60550"
           }
         },
         "Somonauk Fire": {
@@ -3481,7 +3481,7 @@
             }
           ],
           "comptrollerCode": "019/090/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "PO Box 92",
             "city": "Somonauk IL 60552",
@@ -3576,12 +3576,12 @@
           "board": [
             {
               "email": "info@genoaparkdistrict.com",
-              "name": "Judy Thompson",
+              "name": "Judi Thompson",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "019/030/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Paul Bafia",
@@ -3729,10 +3729,10 @@
             }
           ],
           "comptrollerCode": "022/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
-              "email": "nytemoves@att.net",
+              "email": "nytemoves2428@gmail.com",
               "name": "Jeff Agonath",
               "phone": "(630) 745-1029",
               "role": "Treas./Admin."
@@ -3740,7 +3740,7 @@
           ],
           "office": {
             "address": "PO Box 225",
-            "city": "Bensenville IL 60106"
+            "city": "Bensenvill IL 60106"
           }
         },
         "Bensenville 2": {
@@ -3801,7 +3801,7 @@
         },
         "Darien-Woodridge": {
           "comptrollerCode": "022/105/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "jlahanis@dwfd.org",
@@ -3912,7 +3912,7 @@
             }
           ],
           "comptrollerCode": "022/150/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Jack Schneidwind",
@@ -3986,7 +3986,7 @@
             }
           ],
           "comptrollerCode": "045/100/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Kane",
           "office": {
             "address": "1805 Church Rd",
@@ -4102,6 +4102,12 @@
         "South Westmont": {
           "board": [
             {
+              "email": "rich.gardner@outlook.com",
+              "name": "Richard Gardner",
+              "phone": "(630) 661-9111",
+              "role": "President"
+            },
+            {
               "email": "reyervet@yahoo.com",
               "name": "Charles Reyer",
               "phone": "(630) 808-3235",
@@ -4115,15 +4121,7 @@
             }
           ],
           "comptrollerCode": "022/190/06",
-          "filedFor": "2025",
-          "heads": [
-            {
-              "email": "rich.gardner@outlook.com",
-              "name": "Richard Gardner",
-              "phone": "(630) 661-9111",
-              "role": "C.E.O."
-            }
-          ],
+          "filedFor": "2026",
           "office": {}
         },
         "Tri-State": {
@@ -4164,15 +4162,15 @@
         },
         "West Chicago": {
           "comptrollerCode": "022/220/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
-              "email": "JEFFK@wegofpd.org",
+              "email": "jeffk@wegofpd.com",
               "name": "Jeff Keefe",
               "role": "Fire Chief"
             },
             {
-              "name": "Lee Howard",
+              "name": "James Howard",
               "role": "Accountant"
             }
           ],
@@ -4317,7 +4315,7 @@
         },
         "Bensenville": {
           "comptrollerCode": "022/020/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Joe Vallez",
@@ -5072,10 +5070,10 @@
         "Altamont": {
           "board": [
             {
-              "email": "CWW@ALTAMONT.NET",
-              "name": "Dan Roedl",
-              "phone": "(618) 483-5071",
-              "role": "President"
+              "email": "kww021874@gmail.com",
+              "name": "Kyle Willenburg",
+              "phone": "(618) 367-5569",
+              "role": "Secretary"
             },
             {
               "email": "LUSTIG_BRIAN@YAHOO.COM",
@@ -5085,7 +5083,7 @@
             }
           ],
           "comptrollerCode": "025/010/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Dieterich": {
@@ -5218,17 +5216,19 @@
               "name": "Robert Hoene",
               "phone": "(217) 844-2059",
               "role": "President"
-            },
+            }
+          ],
+          "comptrollerCode": "086/030/06",
+          "filedFor": "2026",
+          "filesIn": "Shelby",
+          "heads": [
             {
               "email": "rflach@consolidated.net",
               "name": "Robert Flach",
               "phone": "(217) 663-4037",
-              "role": "Treasurer"
+              "role": "Treas./Admin."
             }
           ],
-          "comptrollerCode": "086/030/06",
-          "filedFor": "2025",
-          "filesIn": "Shelby",
           "office": {}
         },
         "St Elmo": {
@@ -5286,7 +5286,7 @@
             }
           ],
           "comptrollerCode": "086/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Shelby",
           "office": {
             "address": "P.O. Box 95",
@@ -5329,7 +5329,7 @@
             }
           ],
           "comptrollerCode": "025/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Watson": {
@@ -5356,24 +5356,22 @@
         "Dieterich": {
           "board": [
             {
-              "email": "vsanguinetti@jccu1.org",
               "name": "Valerie Sanguinetti",
               "phone": "(217) 259-4406",
               "role": "President"
             },
             {
-              "email": "nick.gipson@yahoo.com",
-              "name": "Nick Gipson",
-              "phone": "(217) 855-4645",
-              "phonesExtra": [
-                "(217) 925-5722"
-              ],
+              "name": "Nicholas Gipson",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "025/030/12",
-          "filedFor": "2025",
-          "office": {}
+          "filedFor": "2026",
+          "office": {
+            "address": "103 W. Section St. PO BOX 17",
+            "city": "Dieterich IL 62424",
+            "email": "dieterichpark@gmail.com"
+          }
         },
         "Effingham": {
           "board": [
@@ -5473,39 +5471,38 @@
             {
               "email": "jandsfinegan@yahoo.com",
               "name": "Jerome Finegan",
-              "phone": "(815) 383-9737",
               "role": "President"
             },
             {
               "email": "tmeier@ameritech.net",
               "name": "Troy Meier",
-              "phone": "(815) 383-0607",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "038/010/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "PO Box 63",
-            "city": "Ashkum IL 60911"
+            "city": "Ashkum IL 60911",
+            "phone": "(815) 698-2536"
           }
         },
         "Beaver": {
-          "board": [
+          "comptrollerCode": "038/020/06",
+          "filedFor": "2026",
+          "heads": [
+            {
+              "name": "Craig Anderson",
+              "phone": "(815) 383-7343",
+              "role": "C.E.O."
+            },
             {
               "email": "fryetom@gmail.com",
               "name": "Tom Frye",
               "phone": "(815) 674-7242",
-              "role": "President"
-            },
-            {
-              "name": "Craig Anderson",
-              "phone": "(815) 383-7343",
-              "role": "Trustee"
+              "role": "C.F.O."
             }
           ],
-          "comptrollerCode": "038/020/06",
-          "filedFor": "2025",
           "office": {}
         },
         "Buckley": {
@@ -5588,7 +5585,7 @@
             }
           ],
           "comptrollerCode": "038/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "206 N 2nd St; PO Box 273",
             "city": "Cissna Park IL 60924",
@@ -6083,7 +6080,7 @@
             }
           ],
           "comptrollerCode": "047/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "101 E Main St",
             "city": "Newark IL 60541",
@@ -6145,7 +6142,7 @@
             }
           ],
           "comptrollerCode": "019/070/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "DeKalb",
           "office": {
             "address": "310 E RAILROAD ST",
@@ -6300,19 +6297,19 @@
           "board": [
             {
               "email": "wmnordeen@hotmail.com",
-              "name": "Bill Nordeen",
+              "name": "William Nordeen",
               "phone": "(847) 295-7599",
               "role": "President"
             },
             {
               "email": "mmarek56@outlook.com",
-              "name": "Margaret Marek",
-              "phone": "(630) 569-0763",
+              "name": "Marge Marek",
+              "phone": "(847) 295-3712",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "049/015/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Arden Shore South Fire Protection District": {
@@ -6509,7 +6506,7 @@
             }
           ],
           "comptrollerCode": "063/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "McHenry",
           "office": {
             "address": "411 Algonquin Road",
@@ -6623,12 +6620,12 @@
             }
           ],
           "comptrollerCode": "049/080/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Lincolnshire-Riverwoods Fire Protection District": {
           "comptrollerCode": "049/130/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "tkrueger@lrfpd.org",
@@ -6722,7 +6719,7 @@
             }
           ],
           "comptrollerCode": "049/140/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "4580 Old Grand Ave",
             "city": "Gurnee IL 60031",
@@ -6914,7 +6911,7 @@
             }
           ],
           "comptrollerCode": "049/040/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Michelle Rieber",
@@ -6930,7 +6927,7 @@
         },
         "Grayslake Community Park District": {
           "comptrollerCode": "049/050/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "ksplitt@glpd.com",
@@ -7047,17 +7044,13 @@
               "name": "Angie Underwood",
               "phone": "(847) 387-9369",
               "role": "Treasurer"
-            },
-            {
-              "email": "jhealy@lgparks.org",
-              "name": "Janet Healy",
-              "phone": "(847) 641-5590",
-              "role": "V-President"
             }
           ],
           "comptrollerCode": "049/087/12",
-          "filedFor": "2025",
-          "office": {}
+          "filedFor": "2026",
+          "office": {
+            "phone": "(847) 438-4743"
+          }
         },
         "Mundelein Parks and Recreation District": {
           "comptrollerCode": "049/090/12",
@@ -7128,7 +7121,7 @@
         },
         "Round Lake Area Park District": {
           "comptrollerCode": "049/095/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "katie_gamroth@rlapd.org",
@@ -7337,7 +7330,7 @@
             }
           ],
           "comptrollerCode": "006/110/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Bureau",
           "office": {
             "address": "PO Box 385",
@@ -7437,33 +7430,44 @@
             {
               "email": "fgfd800@essex1.com",
               "name": "Randy Gittleson",
-              "phone": "(815) 456-2404",
+              "phone": "(815) 751-8401",
               "role": "President"
             }
           ],
           "comptrollerCode": "052/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
+          "heads": [
+            {
+              "email": "jsmurphy6733@gmail.com",
+              "name": "Scott Murphy",
+              "phone": "(815) 973-3764",
+              "role": "Accountant"
+            }
+          ],
           "office": {}
         },
         "PAW PAW FIRE": {
           "board": [
             {
-              "email": "jp@ppil.us",
-              "name": "Jeff Politsch",
+              "email": "nealrogers@frontier.com",
+              "name": "Neal Rogers",
               "phone": "(815) 627-3511",
-              "phonesExtra": [
-                "(815) 793-3588"
-              ],
               "role": "Treasurer"
+            },
+            {
+              "email": "joshua.ickes@icloud.com",
+              "name": "Joshua Ickes",
+              "phone": "(630) 816-7445",
+              "role": "Trustee"
             }
           ],
           "comptrollerCode": "052/070/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
-              "email": "nealrogers@frontier.com",
-              "name": "Neal Rogers",
-              "phone": "(815) 751-6809",
+              "email": "renee.mjg@gmail.com",
+              "name": "Renee Katschke",
+              "phone": "(815) 343-2891",
               "role": "C.E.O."
             }
           ],
@@ -7742,10 +7746,10 @@
             }
           ],
           "comptrollerCode": "020/015/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Dewitt",
           "office": {
-            "address": "PO Box 196",
+            "address": "110 Sheldon Street",
             "city": "Kenney IL 61749",
             "email": "kfpd@kenneyfire.org"
           }
@@ -7759,37 +7763,37 @@
             }
           ],
           "comptrollerCode": "054/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Logan",
           "heads": [
             {
-              "email": "dcwickli24@Yahoo.com",
+              "email": "dcwickli24@yahoo.com",
               "name": "Dan Wickline",
               "phone": "(217) 412-3689",
               "role": "Treas./Admin."
             }
           ],
           "office": {
-            "email": "Latham.Fire.dist@Gmail.com"
+            "email": "Latham.Fire.dist@gmail.com"
           }
         },
         "Maroa": {
           "board": [
             {
-              "email": "jbrels4@gmail.com",
-              "name": "Jason Brelsfoard",
-              "phone": "(217) 972-5243",
-              "role": "Treasurer"
-            },
-            {
               "email": "jbwade@yahoo.com",
               "name": "James Wade",
               "phone": "(217) 413-9124",
               "role": "President"
+            },
+            {
+              "email": "figapple14@gmail.com",
+              "name": "Audra Newton",
+              "phone": "(217) 855-3379",
+              "role": "Treasurer"
             }
           ],
           "comptrollerCode": "055/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Mt. Pulaski": {
@@ -7962,23 +7966,29 @@
         "Niantic": {
           "board": [
             {
-              "name": "Alysia Matich",
-              "phone": "(217) 620-3166",
+              "email": "mimimcq527@gmail.com",
+              "name": "Lora McQuality",
               "role": "President"
+            },
+            {
+              "email": "jmmatich@gmail.com",
+              "name": "James Matich",
+              "phone": "(217) 855-4980",
+              "role": "Treasurer"
+            },
+            {
+              "name": "Karen Chew",
+              "phone": "(447) 251-7069",
+              "role": "Secretary"
             }
           ],
           "comptrollerCode": "055/030/12",
-          "filedFor": "2024",
-          "heads": [
-            {
-              "email": "awebb0615@gmail.com",
-              "name": "Amy Webb",
-              "phone": "(217) 454-3913",
-              "role": "Treas./Admin."
-            }
-          ],
+          "filedFor": "2025",
           "office": {
-            "email": "nianticparkdistrict@gmail.com"
+            "address": "130 W North St",
+            "city": "Niantic IL 62551-4000",
+            "email": "Nianticparkdistrict@gmail.com",
+            "phone": "(217) 329-8273"
           }
         },
         "Whitmore": {
@@ -8008,16 +8018,11 @@
       "park": {
         "Granite City Park District": {
           "comptrollerCode": "057/010/12",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "name": "Justin Brinkmeyer",
               "role": "Director"
-            },
-            {
-              "email": "dbailey@graniteparkdistrict.com",
-              "name": "Dawn Bailey",
-              "role": "Bookkeeper"
             }
           ],
           "office": {
@@ -8188,17 +8193,17 @@
         "CRYSTAL LAKE RURAL FIRE": {
           "board": [
             {
-              "email": "kevin.firedist@att.net",
+              "email": "Kevin.firedist@att.net",
               "name": "Kevin Sarnwick",
               "phone": "(815) 455-3811",
               "role": "President"
             }
           ],
           "comptrollerCode": "063/035/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
-              "email": "kelly@vitoaccounting.com",
+              "email": "Kelly@vitoaccounting.com",
               "name": "Kelly Vito",
               "phone": "(815) 236-1419",
               "role": "Accountant"
@@ -8206,7 +8211,7 @@
           ],
           "office": {
             "address": "PO Box 484",
-            "city": "Crystal Lake IL 60039"
+            "city": "Crystal Lake IL 60039-0484"
           }
         },
         "FOX LAKE FIRE DIST": {
@@ -8250,7 +8255,7 @@
             }
           ],
           "comptrollerCode": "063/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "411 Algonquin Road",
             "city": "Fox River Grove IL 60021",
@@ -8457,7 +8462,7 @@
             }
           ],
           "comptrollerCode": "063/120/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "heads": [
             {
               "email": "dalec@ufpd.org",
@@ -8496,18 +8501,18 @@
         "WONDER LAKE FIRE": {
           "board": [
             {
-              "email": "trishling@wlfpd.org",
-              "name": "Todd Rishling",
+              "email": "dbruchsaler@wlfpd.org",
+              "name": "Dave Bruchsaler",
               "role": "President"
             },
             {
-              "email": "dbruchsaler@wlfpd.org",
-              "name": "Dave Bruchsaler",
+              "email": "rberndt@wlfpd.org",
+              "name": "Richard Berndt",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "063/130/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "P.O. Box 447",
             "city": "Wonder Lake IL 60097",
@@ -8732,25 +8737,25 @@
         "BOWLESBURG FPD": {
           "board": [
             {
-              "name": "Carol Near",
-              "phone": "(309) 912-0449",
-              "role": "Sec./Treas."
+              "email": "lstohl@crawford-company.com",
+              "name": "Laura Stohl",
+              "phone": "(309) 558-5391",
+              "role": "President"
             },
             {
-              "email": "QCHarts@sbcglobal.net",
+              "email": "qcharts@sbcglobal.net",
               "name": "Gregory Hart",
               "phone": "(309) 781-2470",
               "role": "Trustee"
             },
             {
-              "email": "lstohl@crawford-company.com",
-              "name": "Laura Stohl",
-              "phone": "(309) 558-5391",
-              "role": "President"
+              "name": "Carol Near",
+              "phone": "(309) 912-0449",
+              "role": "Sec./Treas."
             }
           ],
           "comptrollerCode": "081/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "BUFFALO PRAIRIE FPD": {
@@ -8829,7 +8834,7 @@
             }
           ],
           "comptrollerCode": "081/080/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "906 Main Ave, PO Box 331",
             "city": "Cordova IL 61242",
@@ -8914,7 +8919,7 @@
             }
           ],
           "comptrollerCode": "081/120/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "412 Main St PO Box 207",
             "city": "Hillsdale IL 61257"
@@ -9006,7 +9011,7 @@
         "SOUTH MOLINE FPD": {
           "board": [
             {
-              "email": "scottjorgensen@midwestbath.com",
+              "email": "ozarkraider1@aol.com",
               "name": "Gerald Scott Jorgensen",
               "phone": "(563) 650-7501",
               "role": "President"
@@ -9019,7 +9024,7 @@
             }
           ],
           "comptrollerCode": "081/150/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         }
       },
@@ -9082,7 +9087,7 @@
             }
           ],
           "comptrollerCode": "083/010/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "CHATHAM FPD": {
@@ -9122,7 +9127,7 @@
             }
           ],
           "comptrollerCode": "083/030/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "DAWSON FPD": {
@@ -9141,7 +9146,7 @@
             }
           ],
           "comptrollerCode": "083/245/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "P.O. Box 263",
             "city": "Dawson IL 62520"
@@ -9193,20 +9198,19 @@
             {
               "email": "rwbwolfcreekfarm@yahoo.com",
               "name": "Roger Bock",
+              "phone": "(217) 341-3867",
               "role": "President"
+            },
+            {
+              "email": "mooret82@yahoo.com",
+              "name": "Theresa Moore",
+              "phone": "(217) 737-1105",
+              "role": "Treasurer"
             }
           ],
           "comptrollerCode": "054/020/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Logan",
-          "heads": [
-            {
-              "email": "tmoore@logancountyil.gov",
-              "name": "Theresa Moore",
-              "phone": "(217) 732-4148",
-              "role": "C.F.O."
-            }
-          ],
           "office": {}
         },
         "ILLIOPOLIS FPD": {
@@ -9392,7 +9396,7 @@
           "board": [
             {
               "email": "arlin@comcast.net",
-              "name": "ARLIN Williams",
+              "name": "Arlin Williams",
               "role": "President"
             },
             {
@@ -9402,7 +9406,7 @@
             }
           ],
           "comptrollerCode": "083/155/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "710 RIVERTON ROAD",
             "city": "RIVERTON IL 62561",
@@ -9916,7 +9920,7 @@
             }
           ],
           "comptrollerCode": "088/160/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "New Athens Fire Dept.": {
@@ -10172,7 +10176,7 @@
             }
           ],
           "comptrollerCode": "087/010/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "239 W Main St",
             "city": "Bradford IL 61421",
@@ -10182,7 +10186,7 @@
         },
         "Kewanee Rural Fire Department": {
           "comptrollerCode": "037/070/06",
-          "filedFor": "2024",
+          "filedFor": "2025",
           "filesIn": "Henry",
           "heads": [
             {
@@ -10191,8 +10195,9 @@
               "role": "Fire Chief"
             },
             {
-              "name": "Karin Cook",
-              "role": "Bookkeeper"
+              "email": "jpjohnson2001@icloud.com",
+              "name": "Jonathan Johnson",
+              "role": "Chief"
             }
           ],
           "office": {
@@ -10362,9 +10367,9 @@
             }
           ],
           "comptrollerCode": "089/020/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
-            "email": "daveparish@dakotafire.org",
+            "email": "daveparrish@dakotafire.org",
             "phone": "(815) 821-5920"
           }
         },
@@ -10372,7 +10377,7 @@
           "board": [
             {
               "email": "halfnwrist@hotmail.com",
-              "name": "Doug Heilemeir",
+              "name": "Douglas Heilemeier",
               "phone": "(815) 865-5008",
               "role": "President"
             },
@@ -10384,7 +10389,7 @@
             }
           ],
           "comptrollerCode": "089/030/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {}
         },
         "Forreston Fire-Ambulance": {
@@ -10427,7 +10432,7 @@
             }
           ],
           "comptrollerCode": "089/040/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
             "address": "P.O. Box 57",
             "city": "Freeport IL 61032",
@@ -10517,6 +10522,7 @@
           "board": [
             {
               "name": "Mark Highland",
+              "phone": "(815) 239-5213",
               "role": "President"
             },
             {
@@ -10525,7 +10531,7 @@
             }
           ],
           "comptrollerCode": "101/080/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Winnebago",
           "office": {
             "address": "1221 Main St",
@@ -10538,19 +10544,19 @@
           "board": [
             {
               "email": "ToddWeber4020@gmail.com",
-              "name": "Todd Webber",
+              "name": "Todd Weber",
+              "phone": "(815) 238-5732",
               "role": "Chairperson"
             },
             {
               "name": "George Suess",
+              "phone": "(815) 821-5920",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "089/090/06",
-          "filedFor": "2025",
-          "office": {
-            "phone": "(815) 821-5920"
-          }
+          "filedFor": "2026",
+          "office": {}
         },
         "Shannon Fire-Ambulance": {
           "board": [
@@ -10562,17 +10568,18 @@
             {
               "email": "amfarms09@gmail.com",
               "name": "Adam Miller",
+              "phone": "(815) 821-2825",
               "role": "Treasurer"
             }
           ],
           "comptrollerCode": "008/050/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Carroll",
           "office": {
-            "address": "14 S. Hickory St",
+            "address": "14 S Hickory",
             "city": "Shannon IL 61078",
             "email": "jklinefelter@shannonfire.org",
-            "phone": "(815) 864-2142"
+            "phone": "(815) 761-6202"
           }
         },
         "Warren Fire-Ambulance": {
@@ -10601,7 +10608,7 @@
           "board": [
             {
               "email": "tonyriedel11@hotmail.com",
-              "name": "Tony Reidel",
+              "name": "Tony Riedel",
               "role": "President"
             },
             {
@@ -10610,8 +10617,10 @@
             }
           ],
           "comptrollerCode": "089/100/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "office": {
+            "address": "Warren RD",
+            "city": "Winslow IL 61089",
             "phone": "(815) 291-4246"
           }
         }
@@ -10717,7 +10726,7 @@
             }
           ],
           "comptrollerCode": "081/120/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Rock Island",
           "office": {
             "address": "412 Main St PO Box 207",
@@ -10855,7 +10864,7 @@
             }
           ],
           "comptrollerCode": "008/060/06",
-          "filedFor": "2025",
+          "filedFor": "2026",
           "filesIn": "Carroll",
           "office": {
             "email": "thomsonfiredept@gmail.com"
@@ -10987,7 +10996,7 @@
       }
     }
   },
-  "generated": "2026-11-24T00:06:43Z",
+  "generated": "2026-12-28T22:39:24Z",
   "mailGivenForTwo": {
     "3110ed715344f5e2": [
       "dfbad7a9dd8a215c"
