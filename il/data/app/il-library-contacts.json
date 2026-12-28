@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-15T08:35:59Z",
+  "generated": "2026-12-28T21:36:06Z",
   "libraries": {
     "A. Herr Smith & E.E. Smith Loda Township Library": {
       "address": "105 East Adams Street",
@@ -74,10 +74,6 @@
     },
     "Arthur Public Library District": {
       "address": "225 South Walnut Street",
-      "admin": {
-        "name": "Kelsey Pruitt",
-        "role": "Director"
-      },
       "city": "Arthur",
       "phone": "(217) 543-2037",
       "url": "http://www.arthurlibrary.org"
@@ -616,8 +612,8 @@
     "Christopher Public Library": {
       "address": "202 East Market Street",
       "admin": {
-        "name": "Judith Carter",
-        "role": "Director"
+        "name": "Dhana Wheeler",
+        "role": "Library Director"
       },
       "city": "Christopher",
       "phone": "(618) 724-7534"
@@ -678,6 +674,10 @@
     },
     "Cordova District Library": {
       "address": "402 Main Avenue",
+      "admin": {
+        "name": "Karen Lonergan",
+        "role": "Director"
+      },
       "city": "Cordova",
       "phone": "(309) 654-2330",
       "url": "http://www.cordovalibrary.com"
@@ -1594,10 +1594,6 @@
     },
     "Lena Community District Library": {
       "address": "300 West Mason Street Post Office Box 756",
-      "admin": {
-        "name": "Brittany Gaulrapp",
-        "role": "Library Director"
-      },
       "city": "Lena",
       "phone": "(815) 369-3180",
       "url": "https://www.lena-library.org"
@@ -1605,8 +1601,8 @@
     "Lewistown Carnegie Public Library District": {
       "address": "1126 North Main Street",
       "admin": {
-        "name": "Jaime Grove",
-        "role": "Library Director"
+        "name": "Kathy Hedrick",
+        "role": "Co-Director"
       },
       "city": "Lewistown",
       "phone": "(309) 547-2860",
