@@ -14,12 +14,11 @@ A weekly GitHub Action
 (.github/workflows/update-congress-roster.yml) reruns this and opens a PR when
 the roster changes, so officeholder data still gets a human look before it ships.
 
-Honesty: names are never guessed. A district with no current member keeps a
-record: `vacant` with the House Clerk's own footnote where the Clerk's member list
-says the seat is vacant, otherwise a nameless record the card reads as "No member
-listed". Until 2026-12-29 such a district was left out, so the card fell to its
-no-roster path and the state's page counted 51 seats (Jimmy Gomez, CA-34,
-resigned 3 Dec 2026).
+Honesty: names are never guessed. A district with no current member is written
+as a vacancy where the Clerk of the House lists it vacant, as Florida's and
+Texas's builders do; a district neither source explains stops the build. Until
+2026-12-29 such a district was left out, so the card fell to its no-roster path
+and the state's page counted 51 seats (Jimmy Gomez, CA-34, resigned 3 Dec 2026).
 
 Usage:
     python3 build_congress_roster.py [legislators-current.json] [output_dir]
@@ -29,10 +28,8 @@ Pass a local legislators-current.json to build offline; pass an output_dir to
 redirect the write (used by tests).
 """
 
-import datetime
 import json
 import os
-import re
 import sys
 import urllib.request
 
@@ -54,7 +51,6 @@ STATE = "CA"
 # member's seat legitimately has no current officeholder until a special election.
 EXPECTED_DISTRICTS = 50
 SEATS = 52
-CLERK_URL = "https://clerk.house.gov/xml/lists/MemberData.xml"
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "data", "app")
@@ -181,34 +177,65 @@ def ordered(roster):
     return {d: roster[d] for d in sorted(roster, key=int)}
 
 
-def clerk_vacancies(xml_text):
-    """{district: footnote} for each CA seat the House Clerk lists with no member."""
+# A SEAT NOBODY HOLDS IS A RECORD, AND THE HOUSE'S OWN CLERK IS WHAT SAYS IT
+# IS EMPTY. congress-legislators lists current members only, so a district it
+# does not list has no current member there, and the card used to fall back to
+# the district number alone. A district the dataset does not list is written
+# as a vacancy only where the Clerk of the House's vacancy page lists the same
+# state and district with no successor sworn in; anything else is a district
+# the two sources disagree about, and the build refuses. Ported from Florida's
+# builder on 2026-12-29: California's 34th District, whose member resigned on
+# December 3, 2026, is the one California district the dataset does not list,
+# and the Clerk lists it as vacant.
+CLERK_VACANCIES_URL = "https://clerk.house.gov/Members/ViewVacancies"
+STATE_NAMES = {"CA": "California"}
+
+
+def clerk_vacancies(state_name):
+    """{district: (reason, date)} for the seats the Clerk lists as vacant in
+    this state and not yet filled. Read with the stdlib client, after its
+    robots.txt."""
+    import html as _html
+    import re as _re
+    require_robots_once(CLERK_VACANCIES_URL, UA_STDLIB_DEFAULT, label="ca-build-congress-roster")
+    with urllib.request.urlopen(CLERK_VACANCIES_URL, timeout=60) as resp:
+        page = resp.read().decode("utf-8", "replace")
+    text = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", page)))
+    # Each vacancy opens "<State> – <N>th District"; a state's name can be two
+    # words, so the head is the dash and the ordinal, and the state is read as
+    # the words just before it.
+    head = _re.compile(r" [\u2013-] (\d+)(?:st|nd|rd|th) District\b")
+    marks = list(head.finditer(text))
     out = {}
-    for m in re.finditer(r"<statedistrict>%s(\d\d)</statedistrict>(.*?)</member-info>"
-                         % STATE, xml_text, re.S):
-        body = m.group(2)
-        foot = re.search(r"<footnote>(.*?)</footnote>", body, re.S)
-        if "<namelist/>" in body and foot and "Vacan" in foot.group(1):
-            out[str(int(m.group(1)))] = re.sub(r"\s+", " ", foot.group(1)).strip()
+    for i, m in enumerate(marks):
+        block = text[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(text)]
+        before = text[:m.start()]
+        if not (before.endswith(" " + state_name) or before == state_name) or "Succeeded" in block:
+            continue
+        m_district = m.group(1)
+        why = _re.search(r"\b(Resigned|Passed Away|Died|Expelled) ([A-Z][a-z]+ \d{1,2}, \d{4})", block)
+        if not why:
+            raise SystemExit("FAIL: the Clerk lists %s's %s District as vacant without a reason and "
+                             "date this builder can read" % (state_name, m_district))
+        out[str(int(m_district))] = (why.group(1), why.group(2))
     return out
 
 
-def fill_missing(roster, vacancies, today):
-    for d in (str(n) for n in range(1, SEATS + 1)):
-        if d in roster:
-            continue
-        if d in vacancies:
-            roster[d] = {"vacant": True, "asOf": today,
-                         "vacantWhy": "The House Clerk's member list says: %s" % vacancies[d]}
-        else:
-            roster[d] = {}
-    return roster
-
-
-def load_clerk():
-    require_robots_once(CLERK_URL, UA_STDLIB_DEFAULT, label="ca-build-congress-roster")
-    with urllib.request.urlopen(CLERK_URL, timeout=60) as resp:
-        return resp.read().decode("utf-8")
+def vacancy_record(reason, date, prev=None):
+    """The record for an empty seat. `asOf` is the first day this builder read
+    the vacancy and is kept from the shipped record while the seat stays
+    empty, so a weekly run that finds nothing new changes nothing."""
+    said = {"Resigned": "its member resigned", "Passed Away": "its member died",
+            "Died": "its member died", "Expelled": "its member was expelled"}[reason]
+    import datetime
+    why = "The Clerk of the House lists this seat as vacant: %s on %s." % (said, date)
+    kept = prev.get("asOf") if prev and prev.get("vacant") and prev.get("vacantWhy") == why else None
+    return {
+        "vacant": True,
+        "vacantWhy": why,
+        "sourceUrl": CLERK_VACANCIES_URL,
+        "asOf": kept or datetime.date.today().isoformat(),
+    }
 
 
 def write_json(path, roster):
@@ -237,6 +264,31 @@ def main():
     offices = load_district_offices(do_path)
     roster = resolve_roster(legislators, offices)
 
+    missing = sorted(set(str(d) for d in range(1, SEATS + 1)) - set(roster), key=int)
+    if missing and STATE in STATE_NAMES:
+        vacancies = clerk_vacancies(STATE_NAMES[STATE])
+        unexplained = [d for d in missing if d not in vacancies]
+        if unexplained:
+            print("FAIL: congress-legislators lists no member for %s district(s) %s and the Clerk "
+                  "of the House lists none of them as vacant — refusing to guess"
+                  % (STATE, ", ".join(unexplained)), file=sys.stderr)
+            sys.exit(1)
+        filled = [d for d in vacancies if d in roster]
+        if filled:
+            print("NOTE: the Clerk still lists %s district(s) %s as vacant, and congress-legislators "
+                  "names a member there; the member is shipped" % (STATE, ", ".join(filled)),
+                  file=sys.stderr)
+        shipped = {}
+        shipped_path = os.path.join(out_dir, "congress-roster.json")
+        if os.path.exists(shipped_path):
+            with open(shipped_path) as f:
+                shipped = json.load(f)
+        for d in missing:
+            roster[d] = vacancy_record(*vacancies[d], prev=shipped.get(d))
+            print("NOTE: %s-%s is vacant (%s %s), per the Clerk of the House"
+                  % (STATE, d, vacancies[d][0].lower(), vacancies[d][1]), file=sys.stderr)
+        roster = {k: roster[k] for k in sorted(roster, key=int)}
+
     if len(roster) < EXPECTED_DISTRICTS:
         print(
             f"WARNING: resolved {len(roster)} CA U.S. House districts "
@@ -245,10 +297,6 @@ def main():
             file=sys.stderr,
         )
         sys.exit(1)
-
-    if len(roster) < SEATS:
-        vacancies = {} if src_path else clerk_vacancies(load_clerk())
-        roster = fill_missing(roster, vacancies, datetime.date.today().isoformat())
 
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "congress-roster.json")
