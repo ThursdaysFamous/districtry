@@ -139,19 +139,8 @@
 ]
 },
 "12": {
-"name": "Michael Gianaris",
-"party": "Democratic/Working Families",
-"districtOffice": [
-"37-18 Northern Blvd. Suite 525, Long Island City, NY 11101",
-"Phone: 718-728-0960",
-"Fax: 718-440-8368"
-],
-"capitolOffice": [
-"Albany, NY 12247",
-"Phone: 518-455-3486",
-"Fax: 518-426-6929"
-],
-"preservedSince": "2026-10-12"
+"name": "Aber Kawas",
+"party": null
 },
 "13": {
 "name": "Jessica Ramos",
@@ -311,7 +300,7 @@
 "name": "Jabari Brisport",
 "party": "Democratic/Working Families",
 "districtOffice": [
-"906 Broadway 2nd Floor, Brooklyn, NY 11206",
+"365 Stockton Street 2nd Floor, Brooklyn, NY 11206",
 "Phone: 718-643-6140"
 ],
 "capitolOffice": [
@@ -440,7 +429,8 @@
 "capitolOffice": [
 "Room 330, 172 State Street, Albany, NY 12247",
 "Phone: 518-455-2715"
-]
+],
+"preservedSince": "2026-12-28"
 },
 "36": {
 "name": "Jamaal Bailey",
@@ -674,7 +664,8 @@
 "party": "Republican/Conservative",
 "districtOffice": [
 "25 North St., Canandaigua, NY 14424",
-"Phone: 315-568-9816"
+"Phone: 315-568-9816",
+"Fax: 585-393-0825"
 ],
 "capitolOffice": [
 "Room 711B, Legislative Office Building, Albany, NY 12247",
@@ -759,7 +750,7 @@
 ]
 },
 "61": {
-"name": "Jeremy Zellner",
+"name": "Sean Ryan",
 "party": "Democratic",
 "districtOffice": [
 "1485 Niagara St. Suite 350, Buffalo, NY 14213",
