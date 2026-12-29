@@ -14,9 +14,12 @@ A weekly GitHub Action
 (.github/workflows/update-congress-roster.yml) reruns this and opens a PR when
 the roster changes, so officeholder data still gets a human look before it ships.
 
-Honesty: names are never guessed. A district whose seat is vacant simply doesn't
-appear in the roster, and the card falls back to "district number + House member
-directory" — the factory's empty-member path.
+Honesty: names are never guessed. A district with no current member keeps a
+record: `vacant` with the House Clerk's own footnote where the Clerk's member list
+says the seat is vacant, otherwise a nameless record the card reads as "No member
+listed". Until 2026-12-29 such a district was left out, so the card fell to its
+no-roster path and the state's page counted 51 seats (Jimmy Gomez, CA-34,
+resigned 3 Dec 2026).
 
 Usage:
     python3 build_congress_roster.py [legislators-current.json] [output_dir]
@@ -26,8 +29,10 @@ Pass a local legislators-current.json to build offline; pass an output_dir to
 redirect the write (used by tests).
 """
 
+import datetime
 import json
 import os
+import re
 import sys
 import urllib.request
 
@@ -48,6 +53,8 @@ STATE = "CA"
 # should fail loudly), but allow for transient vacancies — a resigned/deceased
 # member's seat legitimately has no current officeholder until a special election.
 EXPECTED_DISTRICTS = 50
+SEATS = 52
+CLERK_URL = "https://clerk.house.gov/xml/lists/MemberData.xml"
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "data", "app")
@@ -174,6 +181,36 @@ def ordered(roster):
     return {d: roster[d] for d in sorted(roster, key=int)}
 
 
+def clerk_vacancies(xml_text):
+    """{district: footnote} for each CA seat the House Clerk lists with no member."""
+    out = {}
+    for m in re.finditer(r"<statedistrict>%s(\d\d)</statedistrict>(.*?)</member-info>"
+                         % STATE, xml_text, re.S):
+        body = m.group(2)
+        foot = re.search(r"<footnote>(.*?)</footnote>", body, re.S)
+        if "<namelist/>" in body and foot and "Vacan" in foot.group(1):
+            out[str(int(m.group(1)))] = re.sub(r"\s+", " ", foot.group(1)).strip()
+    return out
+
+
+def fill_missing(roster, vacancies, today):
+    for d in (str(n) for n in range(1, SEATS + 1)):
+        if d in roster:
+            continue
+        if d in vacancies:
+            roster[d] = {"vacant": True, "asOf": today,
+                         "vacantWhy": "The House Clerk's member list says: %s" % vacancies[d]}
+        else:
+            roster[d] = {}
+    return roster
+
+
+def load_clerk():
+    require_robots_once(CLERK_URL, UA_STDLIB_DEFAULT, label="ca-build-congress-roster")
+    with urllib.request.urlopen(CLERK_URL, timeout=60) as resp:
+        return resp.read().decode("utf-8")
+
+
 def write_json(path, roster):
     with open(path, "w") as f:
         json.dump(ordered(roster), f, ensure_ascii=False, indent=2)
@@ -208,6 +245,10 @@ def main():
             file=sys.stderr,
         )
         sys.exit(1)
+
+    if len(roster) < SEATS:
+        vacancies = {} if src_path else clerk_vacancies(load_clerk())
+        roster = fill_missing(roster, vacancies, datetime.date.today().isoformat())
 
     os.makedirs(out_dir, exist_ok=True)
     out_path = os.path.join(out_dir, "congress-roster.json")
