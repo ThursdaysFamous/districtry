@@ -24,7 +24,10 @@
     "url": "https://wapp.capitol.tn.gov/apps/legislatorinfo/member.aspx?district=S4"
   },
   "5": {
-    "name": "Jimmy Matlock"
+    "name": "Jimmy Matlock",
+    "party": "Republican",
+    "email": "sen.jimmy.matlock@capitol.tn.gov",
+    "url": "https://wapp.capitol.tn.gov/apps/LegislatorInfo/Member?district=S5"
   },
   "6": {
     "name": "Becky Duncan Massey",
