@@ -86,6 +86,67 @@ if os.path.exists(_STATE_CONFIG):
     EXPECTED_DISTRICTS = int(_state_cfg.get("house_districts", EXPECTED_DISTRICTS))
 
 
+# A SEAT NOBODY HOLDS IS A RECORD, AND THE HOUSE'S OWN CLERK IS WHAT SAYS IT
+# IS EMPTY. congress-legislators lists current members only, so a district it
+# does not list has no current member there, and the card used to fall back to
+# the district number alone. A district the dataset does not list is written
+# as a vacancy only where the Clerk of the House's vacancy page lists the same
+# state and district with no successor sworn in; anything else is a district
+# the two sources disagree about, and the build refuses. Ported from Florida's
+# builder on 2026-12-29: Colorado's 4th District, whose member resigned on
+# December 21, 2026, is the one Colorado district the dataset does not list,
+# and the Clerk lists it as vacant.
+CLERK_VACANCIES_URL = "https://clerk.house.gov/Members/ViewVacancies"
+STATE_NAMES = {"CO": "Colorado"}
+
+
+def clerk_vacancies(state_name):
+    """{district: (reason, date)} for the seats the Clerk lists as vacant in
+    this state and not yet filled. Read with the stdlib client, after its
+    robots.txt."""
+    import html as _html
+    import re as _re
+    require_robots_once(CLERK_VACANCIES_URL, UA_STDLIB_DEFAULT, label="co-build-congress-roster")
+    with urllib.request.urlopen(CLERK_VACANCIES_URL, timeout=60) as resp:
+        page = resp.read().decode("utf-8", "replace")
+    text = _html.unescape(_re.sub(r"\s+", " ", _re.sub(r"<[^>]+>", " ", page)))
+    # Each vacancy opens "<State> – <N>th District"; a state's name can be two
+    # words, so the head is the dash and the ordinal, and the state is read as
+    # the words just before it.
+    head = _re.compile(r" [\u2013-] (\d+)(?:st|nd|rd|th) District\b")
+    marks = list(head.finditer(text))
+    out = {}
+    for i, m in enumerate(marks):
+        block = text[m.end():marks[i + 1].start() if i + 1 < len(marks) else len(text)]
+        before = text[:m.start()]
+        if not (before.endswith(" " + state_name) or before == state_name) or "Succeeded" in block:
+            continue
+        m_district = m.group(1)
+        why = _re.search(r"\b(Resigned|Passed Away|Died|Expelled) ([A-Z][a-z]+ \d{1,2}, \d{4})", block)
+        if not why:
+            raise SystemExit("FAIL: the Clerk lists %s's %s District as vacant without a reason and "
+                             "date this builder can read" % (state_name, m_district))
+        out[str(int(m_district))] = (why.group(1), why.group(2))
+    return out
+
+
+def vacancy_record(reason, date, prev=None):
+    """The record for an empty seat. `asOf` is the first day this builder read
+    the vacancy and is kept from the shipped record while the seat stays
+    empty, so a weekly run that finds nothing new changes nothing."""
+    said = {"Resigned": "its member resigned", "Passed Away": "its member died",
+            "Died": "its member died", "Expelled": "its member was expelled"}[reason]
+    import datetime
+    why = "The Clerk of the House lists this seat as vacant: %s on %s." % (said, date)
+    kept = prev.get("asOf") if prev and prev.get("vacant") and prev.get("vacantWhy") == why else None
+    return {
+        "vacant": True,
+        "vacantWhy": why,
+        "sourceUrl": CLERK_VACANCIES_URL,
+        "asOf": kept or datetime.date.today().isoformat(),
+    }
+
+
 def fetch_json(url):
     # The policy is read with the client that crawls: this call sets no
     # User-Agent, so urllib's own string is what the host sees and is what
@@ -243,6 +304,31 @@ def main():
     legislators = load_source(src_path)
     offices_by_bioguide = load_district_offices(do_path)
     roster = resolve_roster(legislators, offices_by_bioguide)
+
+    missing = sorted(set(str(d) for d in range(1, EXPECTED_DISTRICTS + 1)) - set(roster), key=int)
+    if missing and STATE in STATE_NAMES:
+        vacancies = clerk_vacancies(STATE_NAMES[STATE])
+        unexplained = [d for d in missing if d not in vacancies]
+        if unexplained:
+            print("FAIL: congress-legislators lists no member for %s district(s) %s and the Clerk "
+                  "of the House lists none of them as vacant — refusing to guess"
+                  % (STATE, ", ".join(unexplained)), file=sys.stderr)
+            sys.exit(1)
+        filled = [d for d in vacancies if d in roster]
+        if filled:
+            print("NOTE: the Clerk still lists %s district(s) %s as vacant, and congress-legislators "
+                  "names a member there; the member is shipped" % (STATE, ", ".join(filled)),
+                  file=sys.stderr)
+        shipped = {}
+        shipped_path = os.path.join(out_dir, "congress-roster.json")
+        if os.path.exists(shipped_path):
+            with open(shipped_path) as f:
+                shipped = json.load(f)
+        for d in missing:
+            roster[d] = vacancy_record(*vacancies[d], prev=shipped.get(d))
+            print("NOTE: %s-%s is vacant (%s %s), per the Clerk of the House"
+                  % (STATE, d, vacancies[d][0].lower(), vacancies[d][1]), file=sys.stderr)
+        roster = {k: roster[k] for k in sorted(roster, key=int)}
 
     if len(roster) < EXPECTED_DISTRICTS:
         print(
