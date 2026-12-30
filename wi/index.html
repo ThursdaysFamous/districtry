@@ -17475,7 +17475,6 @@ function initWisconsinExplorer() {
         if (clerk.appointed) person.note = "Appointed";
         else if (clerk.party) person.note = String(clerk.party);
         if (clerk.phone) person.phone = String(clerk.phone);
-        if (clerk.fax) person.fax = String(clerk.fax);
         if (clerk.email) person.email = String(clerk.email);
         wrap.appendChild(renderPersonRows([person]));
         if (clerk.address && clerk.address.length) {
