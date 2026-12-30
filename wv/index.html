@@ -17233,6 +17233,7 @@ function initWestVirginiaExplorer() {
     if (p.vacant === true && !p.name) return { name: "Vacant", note: label ? String(label) : null };
     var row = { name: String(p.name), note: label ? String(label) : null };
     if (p.phone) row.phone = String(p.phone);
+    if (p.fax) row.fax = String(p.fax); // printed as text, never a call link
     if (p.email) row.email = String(p.email);
     return row;
   }
@@ -17240,14 +17241,15 @@ function initWestVirginiaExplorer() {
   // directory prints none the builder could keep. A shared e-mail address is
   // the office's too, and rides the block rather than any member's row.
   function wvBodyOffice(o) {
-    if (!o || !(o.boardAddress || o.boardPhone || o.boardEmail)) return null;
+    if (!o || !(o.boardAddress || o.boardPhone || o.boardFax || o.boardEmail)) return null;
     var group = renderOfficeGroup({
       label: "The commission's office",
       open: true,
       offices: [{
         label: String(o.body),
         lines: o.boardAddress ? [String(o.boardAddress)] : [],
-        phone: o.boardPhone ? String(o.boardPhone) : null
+        phone: o.boardPhone ? String(o.boardPhone) : null,
+        fax: o.boardFax ? String(o.boardFax) : null
       }]
     });
     if (o.boardEmail) {

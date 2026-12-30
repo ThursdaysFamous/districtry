@@ -77,7 +77,7 @@ which is NOT read: board members change on 1 July of even years, so the 2025 lis
 (gap `wv-school-board-members`). An official's telephone or e-mail ships where the directory
 prints it in that official's own entry, and one printed for two or more commissioners is the
 commission's; an address ships only as the commission's office, where two or more commissioners
-give it. Fax numbers never ship. The directory's `/search?` path is disallowed by sos.wv.gov's
+give it. A fax follows the telephone's rule (Adam, 2026-12-29), and the card prints it as text. The directory's `/search?` path is disallowed by sos.wv.gov's
 robots.txt and is never read.
 
 **THE MAGISTERIAL DISTRICTS ARE THE STATE'S OWN MAP**, the West Virginia GIS Technical Center's

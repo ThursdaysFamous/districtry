@@ -6251,6 +6251,11 @@ def member_html(m):
     for phone in member_phones(m):
         contact.append('<a href="tel:%s">%s</a>'
                        % (esc(dial_digits(phone)), esc(phone)))
+    # A fax the roster carries (Adam, 2026-12-29: fax numbers are published in
+    # every state), as text: a fax is never a tel: link.
+    fax = (m.get("fax") or "").strip() if isinstance(m.get("fax"), str) else ""
+    if fax and re.search(r"\d", fax):
+        contact.append("Fax %s" % esc(fax))
     for field, label in (("url", "Official profile"),
                          ("profileUrl", "Official profile"),
                          ("documentUrl", "County directory")):
