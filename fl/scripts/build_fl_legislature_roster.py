@@ -274,8 +274,13 @@ def office_lines(block):
 
 def capitol_office(lines, where, notes):
     """The Capitol address as printed: its address lines, which end at the line
-    carrying the Tallahassee ZIP code, then the office telephone. The Senate's
-    internal "Senate VOIP" extension and any fax line are never carried."""
+    carrying the Tallahassee ZIP code, then the office telephone, then the
+    office's fax as a "Fax: ..." line (Adam, 2026-12-29: fax numbers are
+    published in every state; a card prints it as text, never a telephone
+    link). The Senate's internal "Senate VOIP" extension is never carried."""
+    faxes = [re.sub(r"^\s*FAX\b[:\s]*", "", text, flags=re.I).strip()
+             for text in lines if "FAX" in text.upper()]
+    faxes = [f for f in faxes if PHONE_RE.match(f)]
     lines = [text for text in lines
              if "FAX" not in text.upper() and not text.upper().startswith("SENATE VOIP")]
     ends = [i for i, text in enumerate(lines) if CAPITOL_ZIP_RE.search(text)]
@@ -293,6 +298,8 @@ def capitol_office(lines, where, notes):
         notes.append("%s: a second Capitol telephone was not carried" % where)
     if phones:
         office.append(phones[0])
+    if faxes:
+        office.append("Fax: " + faxes[0])
     return office
 
 

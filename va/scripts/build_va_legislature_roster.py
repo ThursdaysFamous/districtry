@@ -302,16 +302,25 @@ def parse_senate_list(page):
 
 def senate_office(member_page, where, notes):
     """The session office as printed, less the chamber's own name, with its
-    telephone and no fax; and the e-mail address."""
+    telephone and then its fax as a "Fax: ..." line (Adam, 2026-12-29: fax
+    numbers are published in every state; a card prints it as text, never a
+    telephone link); and the e-mail address."""
     office = []
     m = SENATE_OFFICE_RE.search(member_page)
     if m:
         lines = block_lines(m.group(1))
-        phone = None
+        phone = fax = None
         for ln in lines:
             if ln.lower().startswith("phone:"):
                 phone = phone_line(ln.split(":", 1)[1], where, notes)
-            elif ln.lower().startswith("fax:") or ln.lower() == "senate of virginia":
+            elif ln.lower().startswith("fax:"):
+                raw = ln.split(":", 1)[1].strip()
+                if PHONE_RE.match(raw):
+                    fax = raw
+                elif raw:
+                    notes.append("%s: the session office's fax is not printed as one "
+                                 "number, so it was not carried" % where)
+            elif ln.lower() == "senate of virginia":
                 continue
             elif ln.lower().startswith("room no:"):
                 if office:
@@ -322,6 +331,8 @@ def senate_office(member_page, where, notes):
                 office.append(ln)
         if phone:
             office.append(phone)
+        if fax and office:
+            office.append("Fax: " + fax)
     else:
         notes.append("%s: the senator's page prints no session office" % where)
     em = SENATE_EMAIL_RE.search(member_page)

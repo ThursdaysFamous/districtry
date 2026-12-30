@@ -273,7 +273,13 @@ def capitol_office(lines, where, notes):
     names the senator ("The Honorable ..."), and that line is dropped;
     a "(TEL)" label is dropped from the telephone. Lines after the address
     that are not a telephone (office hours, "Meetings by Appointment Only")
-    are not carried, and a fax line is never read."""
+    are not carried. The office's fax ("(512) 463-0299 (FAX)") ships after the
+    telephone as a "Fax: ..." line (Adam, 2026-12-29: fax numbers are
+    published in every state; a card prints it as text, never a telephone
+    link)."""
+    faxes = [re.sub(r"\s*\(?\bFAX\b\)?\s*", " ", text, flags=re.I).strip()
+             for text in lines if "FAX" in text.upper()]
+    faxes = [f for f in faxes if PHONE_RE.match(f)]
     lines = [re.sub(r"\s*\(TEL\)$", "", text) for text in lines
              if "FAX" not in text.upper() and not text.startswith("The Honorable")]
     # Four senators print a "Physical Address" block (the Capitol room) above a
@@ -301,6 +307,8 @@ def capitol_office(lines, where, notes):
         notes.append("%s: a second Capitol telephone was not carried" % where)
     if phones:
         office.append(phones[0])
+    if faxes:
+        office.append("Fax: " + faxes[0])
     return office
 
 

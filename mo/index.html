@@ -17782,6 +17782,7 @@ function initMissouriExplorer() {
       note: bits.length ? bits.join(", ") : null
     };
     if (p.phone) row.phone = (p.phoneLabel ? String(p.phoneLabel) + " " : "") + String(p.phone);
+    if (p.fax) row.fax = String(p.fax); // printed as text, never a call link
     if (p.email) row.email = String(p.email);
     return row;
   }
@@ -17789,14 +17790,15 @@ function initMissouriExplorer() {
   // prints none the builder could keep. A shared e-mail address is the
   // office's too, and rides the block rather than any member's row.
   function moBodyOffice(o) {
-    if (!o || !(o.boardAddress || o.boardPhone || o.boardEmail)) return null;
+    if (!o || !(o.boardAddress || o.boardPhone || o.boardFax || o.boardEmail)) return null;
     var group = renderOfficeGroup({
       label: o.kind === "city" ? "The Board's office" : "The " + moBodyWord(o) + "'s office",
       open: true,
       offices: [{
         label: String(o.body),
         lines: o.boardAddress ? [String(o.boardAddress)] : [],
-        phone: o.boardPhone ? String(o.boardPhone) : null
+        phone: o.boardPhone ? String(o.boardPhone) : null,
+        fax: o.boardFax ? String(o.boardFax) : null
       }]
     });
     if (o.boardEmail) {
