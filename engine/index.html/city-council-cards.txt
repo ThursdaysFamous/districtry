@@ -93,6 +93,7 @@
           note: by,
           phone: seat.phone,
           phonesExtra: seat.phonesExtra,
+          fax: seat.fax,
           email: seat.email
         });
       });
