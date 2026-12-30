@@ -583,6 +583,19 @@ def _m(name, role, **extra):
     return out
 
 
+def _own_fax(faxes, printed, phones):
+    # One fax in the member's own block, printed once on the page (`printed`
+    # counts by digits) and not one of the member's telephones, is the
+    # member's; anything else is the office's or unclear, and ships nowhere.
+    digits = lambda n: re.sub(r"\D", "", n or "")
+    if len(faxes) != 1:
+        return None
+    d = digits(faxes[0])
+    if printed.get(d, 0) != 1 or d in {digits(p) for p in phones if p}:
+        return None
+    return faxes[0]
+
+
 def _email(line):
     m = re.search(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}", line or "")
     return m.group(0) if m else None
@@ -953,8 +966,15 @@ def p_prairie_band(pages):
     # the site hides behind Cloudflare's e-mail protection and lines_of
     # decodes; the "Assistant Email:" line beside it is the assistant's and
     # is not carried. The telephone is the "P)" line in the same block; the
-    # fax ("F)") is dropped.
+    # fax ("F)") ships as the member's `fax` (Adam, 2026-12-29) unless the
+    # page prints it for two or more members or it is the member's telephone,
+    # which makes it the office's.
     ls = _after(pages[0], "Meet Our Council Officers")
+    fax_count = {}
+    for l in ls:
+        if l.startswith("F)") and _phone(l):
+            d = re.sub(r"\D", "", _phone(l))
+            fax_count[d] = fax_count.get(d, 0) + 1
     out, seen = [], set()
     office = re.compile(r"(?:Tribal Council Chairperson|Vice Chair Person|Treasurer|"
                         r"Secretary|Council Member - \d)$")
@@ -979,6 +999,8 @@ def p_prairie_band(pages):
         end = re.search(r"(20\d\d)\s*$", term[0])
         phones = [_phone(l) for l in block if l.startswith("P)")]
         phone = phones[0] if phones else None
+        faxes = [_phone(l) for l in block if l.startswith("F)") and _phone(l)]
+        fax = _own_fax(faxes, fax_count, phones)
         emails = [_email(l) for l in block if l.startswith("Email:")]
         if len(emails) > 1:
             raise ValueError("%r has %d Email lines" % (ls[k], len(emails)))
@@ -993,7 +1015,7 @@ def p_prairie_band(pages):
         else:
             role = label
         out.append(_m(name, role, phone=phone, email=emails[0] if emails else None,
-                      note=seat, termEnds=end.group(1) if end else None))
+                      note=seat, termEnds=end.group(1) if end else None, fax=fax))
         seen.add(name)
     return out
 
@@ -1006,9 +1028,10 @@ def p_bois_forte(pages):
     # phone numbers, we publish those"): a "Cell:" line as "cell <number>",
     # and the one line the page labels with the member's own name instead (the
     # Vice-Chairperson's, read 2026-10-17) as the bare number, because the page
-    # gives no word for what kind of line it is and none is invented. A fax
-    # line is never read, and a number the page prints more than once (a
-    # government office's main line) is never carried as anyone's own.
+    # gives no word for what kind of line it is and none is invented. A
+    # "Fax:" line in the member's block ships as `fax` (Adam, 2026-12-29),
+    # and a number the page prints more than once (a government office's main
+    # line or fax) is never carried as anyone's own.
     ls = _after(pages[0], "Bois Forte Tribal Council")
     printed = {}
     for l in ls:
@@ -1042,6 +1065,9 @@ def p_bois_forte(pages):
             cm = re.match(r"(Cell|%s): (\(?\d{3}\)?[-. ]\d{3}-\d{4})$" % re.escape(line), l)
             if cm and printed.get(re.sub(r"\D", "", cm.group(2))) == 1:
                 own.append(("cell " if cm.group(1) == "Cell" else "") + cm.group(2))
+        faxes = [fm.group(1) for fm in (re.match(r"Fax: (\(?\d{3}\)?[-. ]\d{3}-\d{4})$", l)
+                                        for l in block) if fm]
+        fax = _own_fax(faxes, printed, [phone] + own)
         district = None
         dm = re.search(r"District (I+) Representative", label)
         if dm:
@@ -1053,7 +1079,7 @@ def p_bois_forte(pages):
         else:
             role = label
         out.append(_m(line, role, district=district, phone=phone, phonesExtra=own,
-                      email=_email(block[-1]) if block else None))
+                      email=_email(block[-1]) if block else None, fax=fax))
     return out
 
 
@@ -1711,8 +1737,15 @@ def p_gila_river(pages):
     # "District N" headings, each over its members: an optional "(Photo Coming
     # Soon)", the name, an e-mail line, a telephone line and an optional fax.
     # The council's main line, (520) 562-9720, is printed beside most members
-    # and is the office's; a different number is that member's own.
+    # and is the office's; a different number is that member's own. A "Fax"
+    # line ships as the member's `fax` (Adam, 2026-12-29) unless the page
+    # prints it for two or more members, which makes it the council's.
     ls = _after(pages[0], "Council Members", nth=1)
+    fax_count = {}
+    for l in ls:
+        if l.startswith("Fax") and _phone(l):
+            d = re.sub(r"\D", "", _phone(l))
+            fax_count[d] = fax_count.get(d, 0) + 1
     out, district, i = [], None, 0
     while len(out) < 17:
         line = ls[i]
@@ -1730,8 +1763,11 @@ def p_gila_river(pages):
                 digits = re.sub(r"\D", "", ls[i + 2])
                 if digits != "5205629720":
                     phone = ls[i + 2].split(":", 1)[1].strip()
+            fax = None
+            if i + 3 < len(ls) and ls[i + 3].startswith("Fax") and _phone(ls[i + 3]):
+                fax = _own_fax([_phone(ls[i + 3])], fax_count, [phone, "520-562-9720"])
             out.append(_m(_drop_stop(line), "Council Member", district=district,
-                          email=email, phone=phone))
+                          email=email, phone=phone, fax=fax))
         i += 1
     return out
 
@@ -3076,6 +3112,9 @@ def selftest():
                         "Office: 555-010-3000"]])
     assert bf[0]["phone"] == "555-010-1000 x 1" and bf[0]["phonesExtra"] == ["cell 555-010-2001"], bf
     assert bf[1]["phone"] == "555-010-3000" and bf[1]["phonesExtra"] == ["555-010-2002"], bf
+    assert bf[1]["fax"] == "555-010-4000" and "fax" not in bf[0], bf
+    assert _own_fax(["555-010-4000"], {"5550104000": 2}, []) is None
+    assert _own_fax(["555-010-4000"], {"5550104000": 1}, ["(555) 010-4000"]) is None
     assert _m("A B", "Chair", phonesExtra=[" cell 1 "])["phonesExtra"] == ["cell 1"]
     # Louisiana's three shapes (names invented): Chitimacha's comma form,
     # Jena's office-then-name cards, and Tunica-Biloxi's "Sr." in a biography

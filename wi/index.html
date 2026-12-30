@@ -20479,6 +20479,7 @@ function initWisconsinExplorer() {
         if (m.note) notes.push(String(m.note));
         if (notes.length) person.note = notes.join(" \u00b7 ");
         if (m.phone) person.phone = String(m.phone);
+        if (m.fax) person.fax = String(m.fax);
         if (m.email) person.email = String(m.email);
         return person;
       })));

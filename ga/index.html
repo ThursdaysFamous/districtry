@@ -18856,6 +18856,7 @@ function initGeorgiaExplorer() {
           if (m.phonesExtra && m.phonesExtra.length) {
             person.phonesExtra = m.phonesExtra.map(String);
           }
+          if (m.fax) person.fax = String(m.fax);
           if (m.email) person.email = String(m.email);
           return person;
         })));
