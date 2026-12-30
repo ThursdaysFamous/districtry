@@ -143,15 +143,10 @@
     "url": "https://senate.texas.gov/member.php?d=13"
   },
   "14": {
-    "name": "Sarah Eckhardt",
-    "party": "Democratic",
-    "capitolOffice": [
-      "1100 Congress Ave",
-      "E1.804",
-      "Austin, Texas 78701",
-      "(512) 463-0114"
-    ],
-    "url": "https://senate.texas.gov/member.php?d=14"
+    "vacant": true,
+    "vacantWhy": "The member list of the Texas Senate marks this seat as currently vacant.",
+    "sourceUrl": "https://senate.texas.gov/members.php",
+    "asOf": "2026-12-30"
   },
   "15": {
     "name": "Molly Cook",
@@ -168,9 +163,9 @@
     "name": "Nathan Johnson",
     "party": "Democratic",
     "capitolOffice": [
-      "1100 Congress Ave",
-      "Room 4E.2",
-      "Austin, Texas 78701",
+      "P.O. Box 12068",
+      "Capitol Station",
+      "Austin, TX 78711",
       "(512) 463-0116"
     ],
     "url": "https://senate.texas.gov/member.php?d=16"
@@ -231,10 +226,15 @@
     "url": "https://senate.texas.gov/member.php?d=21"
   },
   "22": {
-    "vacant": true,
-    "vacantWhy": "The member list of the Texas Senate marks this seat as currently vacant.",
-    "sourceUrl": "https://senate.texas.gov/members.php",
-    "asOf": "2026-11-11"
+    "name": "David Cook",
+    "party": "Republican",
+    "capitolOffice": [
+      "P.O. Box 12068",
+      "Capitol Station",
+      "Austin, TX 78711",
+      "(512) 463-0122"
+    ],
+    "url": "https://senate.texas.gov/member.php?d=22"
   },
   "23": {
     "name": "Royce West",
@@ -307,7 +307,7 @@
     "party": "Democratic",
     "capitolOffice": [
       "1100 Congress Ave",
-      "Room 3E.2",
+      "Room 3E.10",
       "Austin, Texas 78701",
       "(512) 463-0129"
     ],
@@ -329,7 +329,7 @@
     "party": "Republican",
     "capitolOffice": [
       "1100 Congress Ave",
-      "Room E1.708",
+      "Room E1.804",
       "Austin, Texas 78701",
       "(512) 463-0131"
     ],

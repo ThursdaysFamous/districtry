@@ -428,7 +428,7 @@
   "44": {
     "name": "Alan Schoolcraft",
     "capitolOffice": [
-      "Room E1.308",
+      "Room 1N.5",
       "P.O. Box 12910",
       "Austin, Texas 78711-2910",
       "(512) 463-0602"
@@ -498,7 +498,7 @@
   "51": {
     "name": "Lulu Flores",
     "capitolOffice": [
-      "Room E2.310",
+      "Room E2.408",
       "P.O. Box 12910",
       "Austin, Texas 78711-2910",
       "(512) 463-0674"
@@ -941,14 +941,10 @@
     "url": "https://house.texas.gov/members/2360"
   },
   "96": {
-    "name": "David Cook",
-    "capitolOffice": [
-      "Room E1.402",
-      "P.O. Box 12910",
-      "Austin, Texas 78711-2910",
-      "(512) 463-0374"
-    ],
-    "url": "https://house.texas.gov/members/3960"
+    "vacant": true,
+    "vacantWhy": "The member list of the Texas House of Representatives names no one for this district.",
+    "sourceUrl": "https://house.texas.gov/members",
+    "asOf": "2026-12-30"
   },
   "97": {
     "name": "John McQueeney",
@@ -961,14 +957,10 @@
     "url": "https://house.texas.gov/members/4665"
   },
   "98": {
-    "name": "Giovanni Capriglione",
-    "capitolOffice": [
-      "Room E1.506",
-      "P.O. Box 12910",
-      "Austin, Texas 78711-2910",
-      "(512) 463-0690"
-    ],
-    "url": "https://house.texas.gov/members/2345"
+    "vacant": true,
+    "vacantWhy": "The member list of the Texas House of Representatives names no one for this district.",
+    "sourceUrl": "https://house.texas.gov/members",
+    "asOf": "2026-12-30"
   },
   "99": {
     "name": "Charlie Geren",
