@@ -17052,6 +17052,7 @@ function initNycExplorer() {
         if (m.note) notes.push(String(m.note));
         if (notes.length) person.note = notes.join(" · ");
         if (m.phone) person.phone = String(m.phone);
+        if (m.fax) person.fax = String(m.fax);
         if (m.email) person.email = String(m.email);
         return person;
       })));
@@ -17614,6 +17615,7 @@ function initNycExplorer() {
             var row = { name: person.name, badge: person.role || "Supervisor" };
             if (person.party) row.note = person.party;
             if (person.phone) row.phone = person.phone;
+            if (person.fax) row.fax = person.fax;
             if (person.email) row.email = person.email;
             if (person.url) row.links = [{ label: "Supervisor's page", url: person.url }];
             if (person.address) {
