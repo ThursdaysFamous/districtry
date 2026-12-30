@@ -2022,12 +2022,18 @@ def p_las_vegas_paiute(pages):
 
 
 def p_goshute(pages):
-    # "Name – Office" lines under "Tribal Council Members"
+    # "Name – Office – e-mail" lines under "Tribal Council Members" (the
+    # e-mail part appeared 2026-12-29; before that "Name – Office")
     ls = _after(pages[0], "Tribal Council Members")
     out = []
     for line in ls[:5]:
-        name, role = line.split(" – ", 1)
-        out.append(_m(name, role))
+        parts = line.split(" – ")
+        if len(parts) == 3 and _email(parts[2]):
+            out.append(_m(parts[0], parts[1], email=_email(parts[2])))
+        elif len(parts) == 2:
+            out.append(_m(parts[0], parts[1]))
+        else:
+            raise ValueError("Goshute: unexpected council line %r" % line)
     return out
 
 
