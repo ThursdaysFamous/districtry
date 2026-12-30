@@ -2312,7 +2312,7 @@ def tn_commissioners(inst):
             continue
 
         def person(m):
-            p = {k: m[k].strip() for k in ("name", "email", "phone", "profileUrl")
+            p = {k: m[k].strip() for k in ("name", "email", "phone", "fax", "profileUrl")
                  if isinstance(m.get(k), str) and m[k].strip()}
             # The further numbers the county prints for the same member (a home
             # and a cell line), carried since Adam's ruling of 2026-10-17 that a

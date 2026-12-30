@@ -17991,6 +17991,7 @@ function initTennesseeExplorer() {
       // further numbers the county prints for the same member, each as
       // printed; the card shows every one beside the first
       if (m.phonesExtra && m.phonesExtra.length) person.phonesExtra = m.phonesExtra.map(String);
+      if (m.fax) person.fax = String(m.fax);
       if (m.email) person.email = String(m.email);
       people.push(person);
     });

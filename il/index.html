@@ -16959,6 +16959,7 @@ function initChiExplorer() {
           if (m.phonesExtra && m.phonesExtra.length) {
             person.phonesExtra = m.phonesExtra.map(String);
           }
+          if (m.fax) person.fax = String(m.fax);
           if (m.email) person.email = String(m.email);
           // "Term: 2017 to Present" is a START, not an expiry — the one term
           // fact these sources publish, worded as the source words it.
@@ -17340,6 +17341,7 @@ function initChiExplorer() {
     if (member.phonesExtra && member.phonesExtra.length) {
       person.phonesExtra = member.phonesExtra.map(String);
     }
+    if (member.fax) person.fax = String(member.fax);
     if (member.email) person.email = String(member.email);
     return person;
   }
@@ -21517,6 +21519,7 @@ function initChiExplorer() {
       if (m.phonesExtra && m.phonesExtra.length) {
         out.phonesExtra = m.phonesExtra.map(function (p) { return String(p); });
       }
+      if (m.fax) out.fax = String(m.fax);
       if (m.email) out.email = String(m.email);
       return out;
     }
@@ -30288,6 +30291,8 @@ function initChiExplorer() {
     if (m.phonesExtra && m.phonesExtra.length) {
       person.phonesExtra = m.phonesExtra.map(String);
     }
+    // A fax the county prints for the member, as text (Adam, 2026-12-29).
+    if (m.fax) person.fax = String(m.fax);
     if (m.email) person.email = String(m.email);
     var url = m.url ? safeHttpUrl(m.url) : null;
     if (url) person.links = [{ label: (opts && opts.linkLabel) || "Profile", url: url }];

@@ -37,7 +37,9 @@ phone numbers, we publish those") the Home, Work and Cell numbers ship too, in
 `phonesExtra` in the page's order, each led by the page's own label. Until that
 day only the first non-empty of Office, Cell and Home shipped. Measured
 2026-10-17: Office on 25 of 25 records, Cell on 4, Home on 1, Work on none.
-Fax never ships. A number printed for two or more members, or equal to a
+The Fax ships as the member's `fax` since Adam's ruling of 2026-12-29
+("publish fax numbers", every state), under the same office test. A number
+printed for two or more members, or equal to a
 member's Office line or to the county's main number (COUNTY_MAIN_LINE, printed
 in the footer of every county page), is an office line and is not shipped as
 anyone's own.
@@ -167,6 +169,10 @@ def to_record(item, shared=frozenset()):
     district = str(int(district)) if isinstance(district, (int, float)) else clean(district)
 
     phone, phones_extra = member_numbers(item, shared)
+    fax = clean(item.get("Fax"))
+    if fax and (digits(fax) in shared or
+                digits(fax) in {digits(n) for n in [phone] + phones_extra if n}):
+        fax = None  # an office's fax, or a number already shipped as a telephone
 
     email = clean(item.get("E_x002d_Mail"))
     if email and email.lower().startswith("mailto:"):
@@ -181,6 +187,7 @@ def to_record(item, shared=frozenset()):
         "party": clean(item.get("Party")),
         "phone": phone,
         "phonesExtra": phones_extra,
+        "fax": fax,
         "email": email,
         "url": PROFILE_URL % list_id if isinstance(list_id, int) else None,
         "source_url": PROFILE_URL % list_id if isinstance(list_id, int) else LISTING_PAGE,

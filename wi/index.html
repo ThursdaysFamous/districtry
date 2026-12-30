@@ -18320,6 +18320,8 @@ function initWisconsinExplorer() {
           if (clerk.phonesExtra && clerk.phonesExtra.length) {
             lead.phonesExtra = clerk.phonesExtra.map(String);
           }
+          // the directory's Fax, as text (Adam, 2026-12-29)
+          if (clerk.fax) lead.fax = String(clerk.fax);
           staff.push(lead);
         }
         if (clerk.deputyClerk) {
@@ -18656,6 +18658,8 @@ function initWisconsinExplorer() {
           if (clerk.phonesExtra && clerk.phonesExtra.length) {
             lead.phonesExtra = clerk.phonesExtra.map(String);
           }
+          // the directory's Fax, as text (Adam, 2026-12-29)
+          if (clerk.fax) lead.fax = String(clerk.fax);
           staff.push(lead);
         }
         if (clerk.deputyClerk) {

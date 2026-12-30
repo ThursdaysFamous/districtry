@@ -134,6 +134,10 @@ one telephone number by wi/scripts/wi_phone_shape.py, and a failure names the
 municipality, never the number. Phone 1 is read exactly as before: 49 records
 give a Phone 1 equal to their own Fax and those still ship as they did.
 
+THE FAX SHIPS SINCE 2026-12-30 (Adam, 2026-12-29, "publish fax numbers", every
+state), as the record's `fax`, which the cards print as text: see faxes() for
+what stays out.
+
 THE TOWN JOIN NEEDS THE COUNTY AND THE CITY JOIN DOES NOT, which is measured
 rather than a matter of taste: Wisconsin has a Town of Unity in Clark AND a
 Town of Unity in Trempealeau, and they are different towns with different
@@ -477,6 +481,43 @@ def second_phones(parsed):
     return out, skipped
 
 
+def faxes(parsed):
+    """{WEC code: Fax as printed} for every record whose Fax ships (Adam,
+    2026-12-29, "publish fax numbers", every state). Left out: a Fax that is
+    the record's Phone 1 or Phone 2, which already ships as a telephone and
+    cannot be both; one printed under another municipality for a different
+    clerk, which is an office's line; and one that is not one number."""
+    owners = collections.defaultdict(set)
+    rows = []
+    for code, _kind, _name, _county, cols in parsed:
+        lines = cols["cell"]
+        row = {"code": code, "who": _clerk_key(lines),
+               "phones": [field_of(lines, "Phone 1"), field_of(lines, "Phone 2")],
+               "fax": field_of(lines, "Fax")}
+        rows.append(row)
+        for v in row["phones"] + [row["fax"]]:
+            if v:
+                owners[_digits(v)].add((code, row["who"]))
+    out, skipped = {}, collections.Counter()
+    for row in rows:
+        fax = row["fax"]
+        if not fax:
+            continue
+        if wi_phone_shape.problem(fax):
+            skipped["not one number"] += 1
+            continue
+        key = _digits(fax)
+        if any(v and _digits(v) == key for v in row["phones"]):
+            skipped["the record's own telephone"] += 1
+            continue
+        if any(o[0] != row["code"] and (o[1] is None or row["who"] is None or o[1] != row["who"])
+               for o in owners[key]):
+            skipped["printed for another municipality's clerk"] += 1
+            continue
+        out[row["code"]] = fax
+    return out, skipped
+
+
 def put_second_phone(entry, p2):
     """Phone 2 rides after Phone 1, or is the first number where there is no
     Phone 1."""
@@ -622,7 +663,7 @@ def cousub_towns():
     return towns
 
 
-def build_towns(parsed, counties, phones2):
+def build_towns(parsed, counties, phones2, fax_of):
     """{county FIPS: {cousub GEOID: entry}} for the County Subdivision card.
 
     PER COUNTY because the whole set is ~582 KB and this is a network-first
@@ -660,6 +701,8 @@ def build_towns(parsed, counties, phones2):
             if value:
                 entry[field] = person_case(value) if field != "phone" else value
         put_second_phone(entry, phones2.get(code))
+        if fax_of.get(code):
+            entry["fax"] = fax_of[code]
         web = "".join(cols["web"]).strip() or None
         if web:
             entry["url"] = web            # published, not authored — see above
@@ -733,6 +776,8 @@ def build(pdf_path):
              % (multi, EXPECT_MULTI_COUNTY))
 
     phones2, phones2_skipped = second_phones(parsed)
+    fax_of, fax_skipped = faxes(parsed)
+    print("faxes: %d ship; left out: %s" % (len(fax_of), dict(fax_skipped)), file=sys.stderr)
     counties = county_fips_map()
     places = tiger_places()
     if len(places) != EXPECT_PLACES:
@@ -773,6 +818,8 @@ def build(pdf_path):
         if phone:
             entry["phone"] = phone
         put_second_phone(entry, phones2.get(code))
+        if fax_of.get(code):
+            entry["fax"] = fax_of[code]
         if web:
             # `url` and not `website`: validate_card_links.py's PUBLISHED_KEYS
             # is {"url", "profileUrl"}, and a municipality's own site is exactly
@@ -813,7 +860,7 @@ def build(pdf_path):
     if second < MIN_PHONES_2:
         fail("only %d of %d records carry a Phone 2 (floor %d)"
              % (second, len(roster), MIN_PHONES_2))
-    towns, town_stats = build_towns(parsed, counties, phones2)
+    towns, town_stats = build_towns(parsed, counties, phones2, fax_of)
     return roster, towns, {
         "records": len(records), "unmatched": unmatched,
         "phones": phones, "phones2": second, "phones2_skipped": phones2_skipped,

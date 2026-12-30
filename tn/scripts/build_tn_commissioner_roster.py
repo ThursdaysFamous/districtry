@@ -87,8 +87,8 @@ DISTRICTS = os.path.join(APP, "tn-commission-districts.json")
 OUT = os.path.join(APP, "tn-commissioners.json")
 
 PRESERVE_MAX_AGE_DAYS = 45
-FIELDS = ("name", "seat", "role", "email", "phone", "phonesExtra", "profileUrl", "vacant",
-          "unnamed")
+FIELDS = ("name", "seat", "role", "email", "phone", "phonesExtra", "fax", "profileUrl",
+          "vacant", "unnamed")
 # Members carrying at least one telephone number, across the whole file.
 # MEASURED 2026-10-17 on the first build under Adam's ruling of that day, from a
 # live read of all 57 counties: 780 of the 1,000 named members carry a number
@@ -202,6 +202,11 @@ def record_problems(rec, domains, where):
             out.append("%s %s is not one telephone number (a label word, one number "
                        "and an extension at most)"
                        % (where, "phone" if i == 0 else "further phone %d" % i))
+    fax = rec.get("fax")
+    if fax is not None and (not isinstance(fax, str) or not PHONE_VALUE.fullmatch(fax.strip())
+                            or ADDRESS.search(fax) or ZIP.search(fax) or "@" in fax
+                            or any(dialled(fax) == dialled(v) for v in phone_values(rec))):
+        out.append("%s fax is not one number of its own" % where)
     for key in ("name", "seat", "role"):
         val = rec.get(key) or ""
         if ADDRESS.search(val) or ZIP.search(val):
