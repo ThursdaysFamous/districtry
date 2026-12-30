@@ -17284,8 +17284,8 @@ function initMississippiExplorer() {
   }
   // A list of five seats, as person rows and the seats the directory prints
   // as vacant, each named in `label`'s word ("District 3", "Beat 3"). A
-  // person's own telephone is the one the directory prints beside that person
-  // and not the board's, which the board's office block shows instead.
+  // person's own telephone or fax is the one the directory prints beside that
+  // person and not the board's, which the board's office block shows instead.
   function msSeats(seats, label, badge) {
     var people = [];
     var vacant = [];
@@ -17297,7 +17297,8 @@ function initMississippiExplorer() {
       }
       if (!s.name) return;
       people.push({ name: String(s.name), badge: badge, note: msDistrictName(label, s.district),
-                    phone: s.phone ? String(s.phone) : null });
+                    phone: s.phone ? String(s.phone) : null,
+                    fax: s.fax ? String(s.fax) : null });
     });
     return { people: people, vacant: vacant };
   }
@@ -17322,14 +17323,15 @@ function initMississippiExplorer() {
   // The board's shared office as one office block, or null where the
   // directory prints none the builder could keep.
   function msBoardOffice(o) {
-    if (!o || !(o.boardAddress || o.boardPhone)) return null;
+    if (!o || !(o.boardAddress || o.boardPhone || o.boardFax)) return null;
     return renderOfficeGroup({
       label: "Board of supervisors' office",
       open: true,
       offices: [{
         label: "Board of supervisors",
         lines: o.boardAddress ? [String(o.boardAddress)] : [],
-        phone: o.boardPhone ? String(o.boardPhone) : null
+        phone: o.boardPhone ? String(o.boardPhone) : null,
+        fax: o.boardFax ? String(o.boardFax) : null
       }]
     });
   }
@@ -17575,7 +17577,8 @@ function initMississippiExplorer() {
         });
       } else if (seat && seat.name) {
         people.push({ name: String(seat.name), badge: "Supervisor",
-                      phone: seat.phone ? String(seat.phone) : null });
+                      phone: seat.phone ? String(seat.phone) : null,
+                      fax: seat.fax ? String(seat.fax) : null });
       } else {
         notes.push({
           label: "Supervisor",

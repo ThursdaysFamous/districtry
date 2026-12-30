@@ -16917,6 +16917,7 @@ function initChiExplorer() {
         // corrupt surnames like McHENRY / O'BRIEN, and guessing is worse.
         var person = { name: String(clerk.name), badge: "County Clerk" };
         if (clerk.phone) person.phone = String(clerk.phone);
+        if (clerk.fax) person.fax = String(clerk.fax);
         if (clerk.email) person.email = String(clerk.email);
         wrap.appendChild(renderPersonRows([person]));
         if (clerk.address) {

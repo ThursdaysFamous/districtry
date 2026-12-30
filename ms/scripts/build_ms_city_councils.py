@@ -87,7 +87,8 @@ printed ONCE on the city's pages that are read, inside one person's entry: a
 number printed for two people, or anywhere else on those pages (City Hall's
 line in a footer, or the mayor's office line Oxford prints on its mayor's page
 as well as beside the mayor), is the office's, and is not carried. A fax
-number is never carried.
+number printed in one person's entry is carried as that person's fax on the
+same terms (Adam, 2026-12-29, "publish fax numbers"); until then none was.
 
 E-MAIL ADDRESSES. Measured 2026-10-17, 61 people in nine cities carry one:
 Olive Branch's and Horn Lake's mayors and every one of their aldermen,
@@ -748,7 +749,9 @@ LOOSE_NUMBER = re.compile(r"\d{3}[\s.\-]\d{4}")
 PHONE_LABELS = {"phone": None, "telephone": None, "tel": None,
                 "home": "home", "work": "work", "cell": "cell", "mobile": "mobile",
                 "office": "office", "business": "business"}
-# A fax number is read past and never carried.
+# A fax number is carried as the person's "fax" on the telephone's terms
+# (Adam, 2026-12-29, "publish fax numbers", every state), written "fax <number>"
+# until read_city() takes it off the list of telephones.
 FAX_LABELS = {"fax"}
 # How a carried number is written: the label word, if any, and the number.
 OWN_PHONE = re.compile(r"^(?:(?:%s) )?%s$" % (
@@ -787,6 +790,7 @@ def entry_numbers(city, seat, block):
             continue
         key = label.strip().lower() if label else "phone"
         if key in FAX_LABELS:
+            out.append("fax " + re.sub(r"\s+", " ", number.strip()))
             continue
         if key not in PHONE_LABELS:
             raise SystemExit("%s %s: a number in this person's entry carries a label "
@@ -1035,6 +1039,12 @@ def read_city(c, council_html, mayor_html, read_date, say=None):
                 addresses = read_emails(c, marks, mmarks, windows, say)
         for s in named:
             own = numbers.get(name_key(s["name"]))
+            faxes = [n[4:] for n in own or [] if n.startswith("fax ")]
+            own = [n for n in own or [] if not n.startswith("fax ")]
+            if len(faxes) > 1:
+                raise SystemExit("%s %s: two fax numbers in one entry" % (c["name"], s["seat"]))
+            if faxes:
+                s["fax"] = faxes[0]
             if own:
                 s["phone"] = own[0]
                 if len(own) > 1:
@@ -1170,7 +1180,7 @@ def check(path=OUT):
                             % (c["name"], seats, ["Mayor"] + expected_seats(c)))
         keys, carried, with_numbers, with_addresses = [], [], 0, 0
         for s in rec.get("seats", []):
-            allowed = {"seat", "name", "phone", "phonesExtra", "email"} if s.get("name") \
+            allowed = {"seat", "name", "phone", "phonesExtra", "email", "fax"} if s.get("name") \
                 else {"seat", "vacant"}
             if set(s) - allowed:
                 problems.append("%s %s: carries %s" % (c["name"], s.get("seat"),
@@ -1197,6 +1207,13 @@ def check(path=OUT):
                 else:
                     addresses.append(s["email"].lower())
                 with_addresses += 1
+            if "fax" in s:
+                if "phones" not in c or not isinstance(s["fax"], str) \
+                        or not re.match("^%s$" % NUMBER, s["fax"]):
+                    problems.append("%s %s: a fax not written as a number, or on a page not "
+                                    "read for numbers (not printed)" % (c["name"], s.get("seat")))
+                else:
+                    carried.append(digits(s["fax"]))
             if "phonesExtra" in s and "phone" not in s:
                 problems.append("%s %s: a second number with no first" % (c["name"], s.get("seat")))
             if "phone" not in s:
@@ -1339,10 +1356,11 @@ def selftest():
                        "City Hall", "601-555-0104"])
     cp_mayor = dict(cp, mayor=("council", "before", r"^,?\s*Mayor$"))
     rec = read_city(cp_mayor, phone_page, "", "2026-10-17")
-    ok("numbers on each person", [(s["seat"], s.get("phone"), s.get("phonesExtra"))
+    ok("numbers on each person", [(s["seat"], s.get("phone"), s.get("phonesExtra"), s.get("fax"))
                                   for s in rec["seats"]],
-       [("Mayor", "601-555-0100", None), ("At Large", "home 601-555-0101", None),
-        ("Ward 1", "work (601) 555-0102", ["cell 601.555.0103"]), ("Ward 2", None, None)])
+       [("Mayor", "601-555-0100", None, None), ("At Large", "home 601-555-0101", None, None),
+        ("Ward 1", "work (601) 555-0102", ["cell 601.555.0103"], "601-555-0199"),
+        ("Ward 2", None, None, None)])
     # The mayor read from a separate page has no entry on the council page,
     # and a number printed there as well is not carried.
     rec = read_city(dict(cp, mayor=("mayor", "line", r"^Mayor (?P<name>.+)$"), phones=2),

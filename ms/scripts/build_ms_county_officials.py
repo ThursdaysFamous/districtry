@@ -79,6 +79,14 @@ addresses are still left out. On 2026-10-15 the board test gave a board
 address in 76 counties and a board telephone in 68, and on 2026-10-17 81
 named supervisors had a number of their own.
 
+THE FAX LINES. Each supervisor's "(f)" line is read as that supervisor's fax
+since Adam's ruling of 2026-12-29 ("publish fax numbers", every state, "Fax
+all"), under the telephone's test: a fax at least three of the five print is
+the board's (boardFax, left off where it equals the board's telephone), and
+one printed for a supervisor alone that is neither the board's fax nor its
+telephone rides that supervisor. On the 2026 edition, rebuilt 2026-12-30, 74
+counties have a board fax and 24 supervisors a fax of their own.
+
 For the election commissioners THE NAME AND THE COMMISSIONER'S OWN TELEPHONE
 ARE KEPT, AND NEVER THE ADDRESS. Each commissioner's line runs on from the
 name to the commissioner's own address, which may be a home, and on 45 lines
@@ -186,6 +194,10 @@ PHONE_ONLY_RE = re.compile(r"^(\d{3})[-. ](\d{3})-(\d{4})$")
 PHONE_SHAPE_RE = re.compile(r"^\d{3}-\d{3}-\d{4}$")
 # A supervisor's own number, which may carry the directory's "(c)" as "cell ".
 OWN_PHONE_SHAPE_RE = re.compile(r"^(?:cell )?\d{3}-\d{3}-\d{4}$")
+# A supervisor's fax line, "(f) 662-...", read as the fax of the entry above it.
+# Measured on the 2026 edition: 1,680 such lines, four of them spaced or
+# doubled oddly ("(f) 662- 563-..", "(f) 662--563-..").
+FAX_LINE_RE = re.compile(r"^\(f\)\s*(\d{3})\s*-*\s*(\d{3})[-. ]?\s*(\d{4})$", re.I)
 # A line inside a supervisors block that belongs to the entry above it: a fax
 # line, a stray period, or another number ("County Barn 662-...").
 CONT_RE = re.compile(r"^(?:\(f\)|\.$|.*\b\d{3}-\d{4}\b)")
@@ -301,6 +313,8 @@ def parse_entry(label, number, rest, where):
         "_phone": "%s-%s-%s" % phone_m.groups() if phone_m else None,
         # Kept with the directory's own word for it, as "cell 601-953-9901".
         "_cell": "cell %s-%s-%s" % cell_m.groups() if cell_m else None,
+        # The "(f)" line under the entry; supervisors_block() fills it in.
+        "_fax": None,
     }
 
 
@@ -318,13 +332,26 @@ def own_phone(entry, board_phone):
     return None
 
 
-def supervisor_record(entry, board_phone):
+def own_fax(entry, board_fax, board_phone):
+    """The fax the directory prints for this supervisor alone, or None: the
+    same test as the telephone (Adam, 2026-12-29, "publish fax numbers"), so a
+    fax that is the board's, or the board's telephone, rides nobody."""
+    fax = entry["_fax"]
+    if fax and fax != board_fax and fax != board_phone:
+        return fax
+    return None
+
+
+def supervisor_record(entry, board_phone, board_fax=None):
     if entry["vacant"]:
         return {"district": entry["district"], "vacant": True}
     record = {"district": entry["district"], "name": entry["name"]}
     phone = own_phone(entry, board_phone)
     if phone:
         record["phone"] = phone
+    fax = own_fax(entry, board_fax, board_phone)
+    if fax:
+        record["fax"] = fax
     return record
 
 
@@ -346,6 +373,9 @@ def supervisors_block(lines, where):
             entries.append(parse_entry(m.group(1), m.group(2), m.group(3), where))
             continue
         if entries and CONT_RE.match(s):
+            fax_m = FAX_LINE_RE.match(s)
+            if fax_m and entries[-1]["_fax"] is None:
+                entries[-1]["_fax"] = "%s-%s-%s" % fax_m.groups()
             continue
         break
     if len(labels) != 1:
@@ -449,7 +479,8 @@ def board_office(entries):
     key = shared(norm_address(e["_address"]) for e in entries)
     address = Counter(by_norm[key]).most_common(1)[0][0] if key else None
     phone = shared(e["_phone"] for e in entries)
-    return address, phone
+    fax = shared(e["_fax"] for e in entries)
+    return address, phone, fax
 
 
 def load_counties():
@@ -500,12 +531,12 @@ def parse(pdf_bytes, pdf_url, edition):
         if re.search(r"\b%s\b" % re.escape(base.lower()), named_for_text(first).lower()):
             named_hits.append(name)
         label, entries = supervisors_block(lines, where)
-        address, phone = board_office(entries)
+        address, phone, fax = board_office(entries)
         commissioner_label, commissioners = commissioners_block(lines, where)
         record = {
             "county": name,
             "label": label,
-            "supervisors": [supervisor_record(e, phone) for e in entries],
+            "supervisors": [supervisor_record(e, phone, fax) for e in entries],
             "commissionerLabel": commissioner_label,
             "electionCommissioners": commissioners,
         }
@@ -513,6 +544,8 @@ def parse(pdf_bytes, pdf_url, edition):
             record["boardAddress"] = address
         if phone:
             record["boardPhone"] = phone
+        if fax and fax != phone:
+            record["boardFax"] = fax
         record.update({
             "source": "the Mississippi Secretary of State's %s, %d edition"
                       % (SOURCE_TITLE, edition),
@@ -542,7 +575,7 @@ def check_shape(data):
     if set(data) != geoids:
         problems.append("county keys differ from state-counties.json: missing %s, extra %s"
                         % (sorted(geoids - set(data)), sorted(set(data) - geoids)))
-    allowed = {"county", "label", "supervisors", "boardAddress", "boardPhone",
+    allowed = {"county", "label", "supervisors", "boardAddress", "boardPhone", "boardFax",
                "commissionerLabel", "electionCommissioners",
                "source", "published", "sourceUrl", "sourcePage", "printedPage"}
     addresses = phones = vacant = commissioners = commissioners_vacant = 0
@@ -563,7 +596,7 @@ def check_shape(data):
             # Field NAMES only: a record carrying more than a name and a
             # telephone may be carrying an address, which does not belong in a
             # log either.
-            if set(s) - {"phone"} != {"district", "name"} or not s.get("name") \
+            if set(s) - {"phone", "fax"} != {"district", "name"} or not s.get("name") \
                     or VACANT_RE.match(str(s.get("name"))):
                 problems.append("%s supervisor district %s carries fields %s"
                                 % (geoid, s.get("district"), sorted(s)))
@@ -571,6 +604,12 @@ def check_shape(data):
                 problems.append("%s supervisor district %s: the telephone is not "
                                 "written NNN-NNN-NNNN or cell NNN-NNN-NNNN (not printed)"
                                 % (geoid, s.get("district")))
+            elif "fax" in s and not PHONE_SHAPE_RE.match(str(s["fax"])):
+                problems.append("%s supervisor district %s: the fax is not written "
+                                "NNN-NNN-NNNN (not printed)" % (geoid, s.get("district")))
+            elif "fax" in s and s["fax"] in (rec.get("boardFax"), rec.get("boardPhone")):
+                problems.append("%s supervisor district %s carries the board's own "
+                                "fax or telephone as a fax" % (geoid, s.get("district")))
             elif "phone" in s and re.sub(r"\D", "", str(s["phone"])) == \
                     re.sub(r"\D", "", str(rec.get("boardPhone") or "")):
                 problems.append("%s supervisor district %s carries the board's own "
@@ -621,6 +660,9 @@ def check_shape(data):
             commissioner_phones += "phone" in c
         if rec.get("boardPhone") and not re.fullmatch(r"\d{3}-\d{3}-\d{4}", rec["boardPhone"]):
             problems.append("%s: board telephone %r" % (geoid, rec["boardPhone"]))
+        if rec.get("boardFax") and (not PHONE_SHAPE_RE.match(rec["boardFax"])
+                                    or rec["boardFax"] == rec.get("boardPhone")):
+            problems.append("%s: board fax %r" % (geoid, rec["boardFax"]))
         if not str(rec.get("sourceUrl", "")).startswith("https://www.sos.ms.gov/"):
             problems.append("%s: sourceUrl %r" % (geoid, rec.get("sourceUrl")))
         addresses += bool(rec.get("boardAddress"))

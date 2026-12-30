@@ -1,6 +1,7 @@
 {
  "28001": {
   "boardAddress": "314 State St., Natchez 39120",
+  "boardFax": "601-304-8088",
   "boardPhone": "601-442-2431",
   "commissionerLabel": "District",
   "county": "Adams County",
@@ -57,6 +58,7 @@
  },
  "28003": {
   "boardAddress": "P.O. Box 69, Corinth 38835-0069",
+  "boardFax": "662-286-7065",
   "boardPhone": "662-286-7707",
   "commissionerLabel": "District",
   "county": "Alcorn County",
@@ -112,6 +114,7 @@
   ]
  },
  "28005": {
+  "boardFax": "601-657-8288",
   "commissionerLabel": "District",
   "county": "Amite County",
   "electionCommissioners": [
@@ -222,12 +225,14 @@
    },
    {
     "district": "5",
+    "fax": "662-289-7667",
     "name": "Brad Whittington"
    }
   ]
  },
  "28009": {
   "boardAddress": "P.O. Box 218, Ashland 38603",
+  "boardFax": "662-224-6303",
   "boardPhone": "662-224-6300",
   "commissionerLabel": "District",
   "county": "Benton County",
@@ -284,6 +289,7 @@
  },
  "28011": {
   "boardAddress": "P.O. Box 698, Cleveland 38732-0698",
+  "boardFax": "662-846-5880",
   "boardPhone": "662-846-5877",
   "commissionerLabel": "District",
   "county": "Bolivar County",
@@ -340,6 +346,7 @@
  },
  "28013": {
   "boardAddress": "P.O. Box 36, Pittsboro 38951",
+  "boardFax": "662-412-3128",
   "boardPhone": "662-412-3126",
   "commissionerLabel": "District",
   "county": "Calhoun County",
@@ -396,6 +403,7 @@
  },
  "28015": {
   "boardAddress": "P.O. Box 60, Carrollton 38917",
+  "boardFax": "662-237-9642",
   "commissionerLabel": "District",
   "county": "Carroll County",
   "electionCommissioners": [
@@ -461,6 +469,7 @@
  },
  "28017": {
   "boardAddress": "1 Pinson Sq., Houston 38851",
+  "boardFax": "662-456-5295",
   "boardPhone": "662-456-2513",
   "commissionerLabel": "District",
   "county": "Chickasaw County",
@@ -517,6 +526,7 @@
  },
  "28019": {
   "boardAddress": "P.O. Box 250, Ackerman 39735",
+  "boardFax": "662-285-3444",
   "boardPhone": "662-285-6329",
   "commissionerLabel": "District",
   "county": "Choctaw County",
@@ -574,6 +584,7 @@
  },
  "28021": {
   "boardAddress": "P.O. Box 689, Port Gibson 39150",
+  "boardFax": "601-437-4430",
   "boardPhone": "601-437-5216",
   "commissionerLabel": "District",
   "county": "Claiborne County",
@@ -630,6 +641,7 @@
  },
  "28023": {
   "boardAddress": "P.O. Box 616, Quitman 39355",
+  "boardFax": "601-776-1013",
   "boardPhone": "601-776-5873",
   "commissionerLabel": "District",
   "county": "Clarke County",
@@ -686,6 +698,7 @@
  },
  "28025": {
   "boardAddress": "P.O. Box 815, West Point 39773",
+  "boardFax": "662-492-4059",
   "boardPhone": "662-494-3313",
   "commissionerLabel": "District",
   "county": "Clay County",
@@ -741,6 +754,7 @@
   ]
  },
  "28027": {
+  "boardFax": "662-624-3029",
   "commissionerLabel": "District",
   "county": "Coahoma County",
   "electionCommissioners": [
@@ -801,6 +815,7 @@
  },
  "28029": {
   "boardAddress": "P.O. Box 551, Hazlehurst 39083",
+  "boardFax": "601-894-1908",
   "boardPhone": "601-894-1858",
   "commissionerLabel": "District",
   "county": "Copiah County",
@@ -862,6 +877,7 @@
  },
  "28031": {
   "boardAddress": "P.O. Box 1679, Collins 39428",
+  "boardFax": "601-765-5016",
   "boardPhone": "601-765-8605",
   "commissionerLabel": "District",
   "county": "Covington County",
@@ -918,6 +934,7 @@
  },
  "28033": {
   "boardAddress": "365 Losher St., Hernando 38632",
+  "boardFax": "662-469-8181",
   "boardPhone": "662-469-8002",
   "commissionerLabel": "District",
   "county": "DeSoto County",
@@ -979,6 +996,7 @@
  },
  "28035": {
   "boardAddress": "P.O. Box 1310, Hattiesburg 39403-1310",
+  "boardFax": "601-545-6095",
   "boardPhone": "601-545-6000",
   "commissionerLabel": "District",
   "county": "Forrest County",
@@ -1035,6 +1053,7 @@
  },
  "28037": {
   "boardAddress": "P.O. Box 297, Meadville 39653",
+  "boardFax": "601-384-5864",
   "boardPhone": "601-384-2330",
   "commissionerLabel": "District",
   "county": "Franklin County",
@@ -1141,12 +1160,14 @@
    },
    {
     "district": "5",
+    "fax": "601-947-6597",
     "name": "William Henry Cochran"
    }
   ]
  },
  "28041": {
   "boardAddress": "P.O. Box 460, Leakesville 39451",
+  "boardFax": "601-394-4650",
   "boardPhone": "601-394-2394",
   "commissionerLabel": "District",
   "county": "Greene County",
@@ -1203,6 +1224,7 @@
  },
  "28043": {
   "boardAddress": "P.O. Box 1208, Grenada 38902",
+  "boardFax": "662-227-2860",
   "boardPhone": "662-226-1821",
   "commissionerLabel": "District",
   "county": "Grenada County",
@@ -1249,6 +1271,7 @@
    },
    {
     "district": "4",
+    "fax": "662-226-2860",
     "name": "Darrell K. Robinson"
    },
    {
@@ -1259,6 +1282,7 @@
  },
  "28045": {
   "boardAddress": "854 Hwy. 90, Ste. A, Bay St. Louis 39520",
+  "boardFax": "228-466-5994",
   "boardPhone": "228-467-0172",
   "commissionerLabel": "District",
   "county": "Hancock County",
@@ -1348,26 +1372,31 @@
   "supervisors": [
    {
     "district": "1",
+    "fax": "228-435-8289",
     "name": "Dan Cuevas",
     "phone": "228-435-8272"
    },
    {
     "district": "2",
+    "fax": "228-865-4206",
     "name": "Rebecca Powers",
     "phone": "228-865-4122"
    },
    {
     "district": "3",
+    "fax": "228-865-4162",
     "name": "Marlin R. Ladner",
     "phone": "228-867-6528"
    },
    {
     "district": "4",
+    "fax": "228-867-6551",
     "name": "Kent Jones",
     "phone": "228-865-4204"
    },
    {
     "district": "5",
+    "fax": "228-435-8289",
     "name": "Nathan Barrett",
     "phone": "228-865-4123"
    }
@@ -1440,6 +1469,7 @@
  },
  "28051": {
   "boardAddress": "P.O. Box 239, Lexington 39095",
+  "boardFax": "662-834-3345",
   "boardPhone": "662-834-0911",
   "commissionerLabel": "District",
   "county": "Holmes County",
@@ -1529,6 +1559,7 @@
   "supervisors": [
    {
     "district": "1",
+    "fax": "662-247-3906",
     "name": "James Bankhead",
     "phone": "662-247-2296"
    },
@@ -1539,16 +1570,19 @@
    },
    {
     "district": "3",
+    "fax": "662-247-5664",
     "name": "Woodrow Johnson, Sr.",
     "phone": "662-836-6982"
    },
    {
     "district": "4",
+    "fax": "662-247-1853",
     "name": "Delrick Henderson",
     "phone": "662-247-2285"
    },
    {
     "district": "5",
+    "fax": "662-247-5657",
     "name": "Reggie Pinkston",
     "phone": "662-836-8567"
    }
@@ -1556,6 +1590,7 @@
  },
  "28055": {
   "boardAddress": "P.O. Box 27, Mayersville 39113",
+  "boardFax": "662-873-2061",
   "commissionerLabel": "District",
   "county": "Issaquena County",
   "electionCommissioners": [
@@ -1616,6 +1651,7 @@
  },
  "28057": {
   "boardAddress": "P.O. Box 776, Fulton 38843",
+  "boardFax": "662-862-3421",
   "boardPhone": "662-862-5600",
   "commissionerLabel": "District",
   "county": "Itawamba County",
@@ -1710,26 +1746,31 @@
   "supervisors": [
    {
     "district": "1",
+    "fax": "228-769-3475",
     "name": "Barry Cumbest",
     "phone": "228-769-3403"
    },
    {
     "district": "2",
+    "fax": "228-762-6578",
     "name": "Ennit Morris",
     "phone": "228-769-3170"
    },
    {
     "district": "3",
+    "fax": "228-769-3363",
     "name": "Kenneth Taylor",
     "phone": "228-762-7641"
    },
    {
     "district": "4",
+    "fax": "228-769-3482",
     "name": "Troy Ross",
     "phone": "228-769-3457"
    },
    {
     "district": "5",
+    "fax": "228-696-6500",
     "name": "Randy Bosarge",
     "phone": "228-769-3378"
    }
@@ -1737,6 +1778,7 @@
  },
  "28061": {
   "boardAddress": "P.O. Box 406, Bay Springs 39422",
+  "boardFax": "601-764-3468",
   "boardPhone": "601-764-3469",
   "commissionerLabel": "District",
   "county": "Jasper County",
@@ -1793,6 +1835,7 @@
  },
  "28063": {
   "boardAddress": "P.O. Box 145, Fayette 39069",
+  "boardFax": "601-786-6009",
   "boardPhone": "601-786-3021",
   "commissionerLabel": "District",
   "county": "Jefferson County",
@@ -1849,6 +1892,7 @@
  },
  "28065": {
   "boardAddress": "P.O. Box 1317, Prentiss 39474",
+  "boardFax": "601-792-4038",
   "boardPhone": "601-792-4336",
   "commissionerLabel": "District",
   "county": "Jefferson Davis County",
@@ -1905,6 +1949,7 @@
  },
  "28067": {
   "boardAddress": "P.O. Box 1468, Laurel 39441",
+  "boardFax": "601-428-3602",
   "boardPhone": "601-428-3139",
   "commissionerLabel": "District",
   "county": "Jones County",
@@ -1966,6 +2011,7 @@
  },
  "28069": {
   "boardAddress": "P.O. Box 188, DeKalb 39328",
+  "boardFax": "601-743-2789",
   "commissionerLabel": "District",
   "county": "Kemper County",
   "electionCommissioners": [
@@ -2026,6 +2072,7 @@
  },
  "28071": {
   "boardAddress": "P.O. Box 1240, Oxford 38655",
+  "boardFax": "662-234-5402",
   "boardPhone": "662-236-2717",
   "commissionerLabel": "District",
   "county": "Lafayette County",
@@ -2082,6 +2129,7 @@
  },
  "28073": {
   "boardAddress": "P.O. Box 1240, Purvis 39475",
+  "boardFax": "601-794-1049",
   "boardPhone": "601-794-8504",
   "commissionerLabel": "District",
   "county": "Lamar County",
@@ -2138,6 +2186,7 @@
  },
  "28075": {
   "boardAddress": "612 22nd Ave. S., Meridian 39301-6116",
+  "boardFax": "601-482-9744",
   "boardPhone": "601-482-9746",
   "commissionerLabel": "District",
   "county": "Lauderdale County",
@@ -2199,6 +2248,7 @@
  },
  "28077": {
   "boardAddress": "P.O. Box 1160, Monticello 39654",
+  "boardFax": "601-587-0750",
   "boardPhone": "601-587-7351",
   "commissionerLabel": "District",
   "county": "Lawrence County",
@@ -2255,6 +2305,7 @@
  },
  "28079": {
   "boardAddress": "P.O. Box 595, Carthage 39051",
+  "boardFax": "601-267-6132",
   "boardPhone": "601-267-8002",
   "commissionerLabel": "District",
   "county": "Leake County",
@@ -2311,6 +2362,7 @@
  },
  "28081": {
   "boardAddress": "P.O. Box 1785, Tupelo 38802",
+  "boardFax": "662-840-4275",
   "boardPhone": "662-432-2000",
   "commissionerLabel": "District",
   "county": "Lee County",
@@ -2372,6 +2424,7 @@
  },
  "28083": {
   "boardAddress": "P.O. Box 250, Greenwood 38935",
+  "boardFax": "662-455-7965",
   "boardPhone": "662-455-3904",
   "commissionerLabel": "District",
   "county": "Leflore County",
@@ -2427,6 +2480,7 @@
   ]
  },
  "28085": {
+  "boardFax": "601-835-3423",
   "commissionerLabel": "District",
   "county": "Lincoln County",
   "electionCommissioners": [
@@ -2487,6 +2541,7 @@
  },
  "28087": {
   "boardAddress": "P.O. Box 1364, Columbus 39703",
+  "boardFax": "662-329-5881",
   "boardPhone": "662-329-5844",
   "commissionerLabel": "District",
   "county": "Lowndes County",
@@ -2548,6 +2603,7 @@
  },
  "28089": {
   "boardAddress": "P.O. Box 608, Canton 39046",
+  "boardFax": "601-859-5875",
   "boardPhone": "601-855-5500",
   "commissionerLabel": "District",
   "county": "Madison County",
@@ -2609,6 +2665,7 @@
  },
  "28091": {
   "boardAddress": "215 Broad St., Columbia 39429",
+  "boardFax": "601-736-1232",
   "boardPhone": "601-736-7382",
   "commissionerLabel": "District",
   "county": "Marion County",
@@ -2665,6 +2722,7 @@
  },
  "28093": {
   "boardAddress": "P.O. Box 219, Holly Springs 38635",
+  "boardFax": "662-252-0004",
   "boardPhone": "662-252-7903",
   "commissionerLabel": "District",
   "county": "Marshall County",
@@ -2723,6 +2781,7 @@
  },
  "28095": {
   "boardAddress": "P.O. Box 578, Aberdeen 39730",
+  "boardFax": "662-369-7928",
   "boardPhone": "662-369-8143",
   "commissionerLabel": "District",
   "county": "Monroe County",
@@ -2779,6 +2838,7 @@
  },
  "28097": {
   "boardAddress": "P.O. Box 71, Winona 38967",
+  "boardFax": "662-283-2233",
   "boardPhone": "662-283-2333",
   "commissionerLabel": "District",
   "county": "Montgomery County",
@@ -2835,6 +2895,7 @@
  },
  "28099": {
   "boardAddress": "401 E. Beacon St., Ste. 201, Philadelphia 39350",
+  "boardFax": "601-650-3280",
   "boardPhone": "601-656-6281",
   "commissionerLabel": "District",
   "county": "Neshoba County",
@@ -2891,6 +2952,7 @@
  },
  "28101": {
   "boardAddress": "P.O. Box 68, Decatur 39327",
+  "boardFax": "601-635-4531",
   "boardPhone": "601-635-4150",
   "commissionerLabel": "District",
   "county": "Newton County",
@@ -2947,6 +3009,7 @@
  },
  "28103": {
   "boardAddress": "P.O. Box 147, Macon 39341",
+  "boardFax": "662-726-2272",
   "boardPhone": "662-726-5181",
   "commissionerLabel": "District",
   "county": "Noxubee County",
@@ -3003,6 +3066,7 @@
  },
  "28105": {
   "boardAddress": "P.O. Box 80285, Starkville 39760",
+  "boardFax": "662-338-1065",
   "boardPhone": "662-323-1520",
   "commissionerLabel": "District",
   "county": "Oktibbeha County",
@@ -3059,6 +3123,7 @@
  },
  "28107": {
   "boardAddress": "P.O. Box 807, Batesville 38606",
+  "boardFax": "662-563-6237",
   "boardPhone": "662-563-6200",
   "commissionerLabel": "District",
   "county": "Panola County",
@@ -3116,6 +3181,7 @@
  },
  "28109": {
   "boardAddress": "P.O. Box 569, Poplarville 39470",
+  "boardFax": "601-403-2309",
   "boardPhone": "601-403-2302",
   "commissionerLabel": "District",
   "county": "Pearl River County",
@@ -3172,6 +3238,7 @@
  },
  "28111": {
   "boardAddress": "P.O. Box 345, New Augusta 39462",
+  "boardFax": "601-964-8265",
   "boardPhone": "601-964-8370",
   "commissionerLabel": "District",
   "county": "Perry County",
@@ -3228,6 +3295,7 @@
  },
  "28113": {
   "boardAddress": "P.O. Box 431, Magnolia 39652",
+  "boardFax": "601-783-6540",
   "boardPhone": "601-783-6569",
   "commissionerLabel": "District",
   "county": "Pike County",
@@ -3284,6 +3352,7 @@
  },
  "28115": {
   "boardAddress": "P.O. Box 209, Pontotoc 38863",
+  "boardFax": "662-489-3940",
   "boardPhone": "662-489-3900",
   "commissionerLabel": "District",
   "county": "Pontotoc County",
@@ -3340,6 +3409,7 @@
  },
  "28117": {
   "boardAddress": "P.O. Box 477, Booneville 38829",
+  "boardFax": "662-728-2007",
   "boardPhone": "662-728-4610",
   "commissionerLabel": "District",
   "county": "Prentiss County",
@@ -3396,6 +3466,7 @@
  },
  "28119": {
   "boardAddress": "220 Chestnut St., Ste. 2, Marks 38646",
+  "boardFax": "662-326-8004",
   "boardPhone": "662-326-2661",
   "commissionerLabel": "District",
   "county": "Quitman County",
@@ -3452,6 +3523,7 @@
  },
  "28121": {
   "boardAddress": "211 E. Government St., Ste. A, Brandon 39042",
+  "boardFax": "601-825-9600",
   "boardPhone": "601-825-1475",
   "commissionerLabel": "District",
   "county": "Rankin County",
@@ -3508,6 +3580,7 @@
  },
  "28123": {
   "boardAddress": "P.O. Box 630, Forest 39074",
+  "boardFax": "601-469-5180",
   "boardPhone": "601-469-1926",
   "commissionerLabel": "District",
   "county": "Scott County",
@@ -3554,6 +3627,7 @@
    },
    {
     "district": "4",
+    "fax": "601-489-5180",
     "name": "Johnny P. Harrell"
    },
    {
@@ -3564,6 +3638,7 @@
  },
  "28125": {
   "boardAddress": "P.O. Box 218, Rolling Fork 39159",
+  "boardFax": "662-873-6045",
   "boardPhone": "662-873-2755",
   "commissionerLabel": "District",
   "county": "Sharkey County",
@@ -3620,6 +3695,7 @@
  },
  "28127": {
   "boardAddress": "P.O. Box 308, Mendenhall 39114",
+  "boardFax": "601-847-7004",
   "boardPhone": "601-847-1418",
   "commissionerLabel": "District",
   "county": "Simpson County",
@@ -3676,6 +3752,7 @@
  },
  "28129": {
   "boardAddress": "P.O. Box 160, Raleigh 39153",
+  "boardFax": "601-782-4002",
   "boardPhone": "601-782-4000",
   "commissionerLabel": "District",
   "county": "Smith County",
@@ -3732,6 +3809,7 @@
  },
  "28131": {
   "boardAddress": "P.O. Drawer 7, Wiggins 39577",
+  "boardFax": "601-928-6464",
   "boardPhone": "601-928-5266",
   "commissionerLabel": "District",
   "county": "Stone County",
@@ -3820,11 +3898,13 @@
   "supervisors": [
    {
     "district": "1",
+    "fax": "662-887-1755",
     "name": "Glenn Donald",
     "phone": "662-303-8877"
    },
    {
     "district": "2",
+    "fax": "662-887-8424",
     "name": "Riley Rice",
     "phone": "662-303-5324"
    },
@@ -3834,11 +3914,13 @@
    },
    {
     "district": "4",
+    "fax": "662-887-9312",
     "name": "Anthony Clark",
     "phone": "662-303-9108"
    },
    {
     "district": "5",
+    "fax": "662-345-8345",
     "name": "Gloria Dickerson",
     "phone": "662-303-9049"
    }
@@ -3846,6 +3928,7 @@
  },
  "28135": {
   "boardAddress": "P.O. Box 350, Charleston 38921",
+  "boardFax": "662-647-3702",
   "boardPhone": "662-647-5551",
   "commissionerLabel": "District",
   "county": "Tallahatchie County",
@@ -3902,6 +3985,7 @@
  },
  "28137": {
   "boardAddress": "201 Ward St., Senatobia 38668",
+  "boardFax": "662-560-6205",
   "boardPhone": "662-562-5661",
   "commissionerLabel": "District",
   "county": "Tate County",
@@ -3959,6 +4043,7 @@
  },
  "28139": {
   "boardAddress": "101 E. Spring St., Ripley 38663",
+  "boardFax": "662-837-1105",
   "boardPhone": "662-837-3655",
   "commissionerLabel": "District",
   "county": "Tippah County",
@@ -4015,6 +4100,7 @@
  },
  "28141": {
   "boardAddress": "1008 Battleground Dr., Iuka 38852",
+  "boardFax": "662-423-7005",
   "boardPhone": "662-423-7032",
   "commissionerLabel": "District",
   "county": "Tishomingo County",
@@ -4071,6 +4157,7 @@
  },
  "28143": {
   "boardAddress": "P.O. Box 217, Tunica 38676",
+  "boardFax": "662-357-5934",
   "boardPhone": "662-363-1465",
   "commissionerLabel": "District",
   "county": "Tunica County",
@@ -4128,6 +4215,7 @@
  },
  "28145": {
   "boardAddress": "P.O. Box 847, New Albany 38652",
+  "boardFax": "662-534-1907",
   "boardPhone": "662-534-1902",
   "commissionerLabel": "District",
   "county": "Union County",
@@ -4184,6 +4272,7 @@
  },
  "28147": {
   "boardAddress": "P.O. Box 351, Tylertown 39667",
+  "boardFax": "601-876-6026",
   "boardPhone": "601-876-4947",
   "commissionerLabel": "District",
   "county": "Walthall County",
@@ -4240,6 +4329,7 @@
  },
  "28149": {
   "boardAddress": "913 Jackson St., Vicksburg 39183",
+  "boardFax": "601-630-8020",
   "boardPhone": "601-634-8073",
   "commissionerLabel": "District",
   "county": "Warren County",
@@ -4296,6 +4386,7 @@
  },
  "28151": {
   "boardAddress": "P.O. Box 158, Greenville 38702",
+  "boardFax": "662-335-3739",
   "boardPhone": "662-378-8355",
   "commissionerLabel": "District",
   "county": "Washington County",
@@ -4352,6 +4443,7 @@
  },
  "28153": {
   "boardAddress": "609 Azalea Dr., Waynesboro 39367",
+  "boardFax": "601-735-6230",
   "boardPhone": "601-735-3414",
   "commissionerLabel": "District",
   "county": "Wayne County",
@@ -4451,6 +4543,7 @@
    },
    {
     "district": "3",
+    "fax": "662-258-9365",
     "name": "Randy Rico",
     "phone": "662-552-6134"
    },
@@ -4461,6 +4554,7 @@
    },
    {
     "district": "5",
+    "fax": "662-258-7686",
     "name": "Doug Burgess",
     "phone": "662-418-5742"
    }
@@ -4468,6 +4562,7 @@
  },
  "28157": {
   "boardAddress": "P.O. Box 1284, Woodville 39669",
+  "boardFax": "601-888-6205",
   "commissionerLabel": "District",
   "county": "Wilkinson County",
   "electionCommissioners": [
@@ -4528,6 +4623,7 @@
  },
  "28159": {
   "boardAddress": "P.O. Drawer 69, Louisville 39339",
+  "boardFax": "662-773-8824",
   "boardPhone": "662-773-7170",
   "commissionerLabel": "District",
   "county": "Winston County",
@@ -4583,6 +4679,7 @@
   ]
  },
  "28161": {
+  "boardFax": "662-473-3622",
   "commissionerLabel": "District",
   "county": "Yalobusha County",
   "electionCommissioners": [
@@ -4643,6 +4740,7 @@
  },
  "28163": {
   "boardAddress": "P.O. Box 1106, Yazoo City 39194",
+  "boardFax": "662-746-5116",
   "boardPhone": "662-746-8668",
   "commissionerLabel": "District",
   "county": "Yazoo County",

@@ -1015,8 +1015,9 @@ try {
       const vacancyRight = unsaid.length === 0 && !vacantAsName &&
         (empty.length > 0 || !/Vacant seat/.test(county.text));
       const office = /Board of supervisors' office/.test(county.text);
-      const officeRight = (o.boardAddress || o.boardPhone)
-        ? office && (!o.boardAddress || county.text.includes(o.boardAddress))
+      const officeRight = (o.boardAddress || o.boardPhone || o.boardFax)
+        ? office && (!o.boardAddress || county.text.includes(o.boardAddress)) &&
+          (!o.boardFax || county.text.replace(/\u2011/g, "-").includes("Fax " + o.boardFax))
         : !office;
       check(`county card at ${c.name} names every seated supervisor by ${word.toLowerCase()} and says which seats are vacant, with a board office only where the roster has one`,
         !county.error && county.text.includes(c.name) && missing.length === 0 && officeRight &&
@@ -1046,9 +1047,11 @@ try {
       // line; the board's shared number is in the board's office block. The
       // card writes a number with non-breaking hyphens, so they are put back.
       const shown = county.text.replace(/‑/g, "-");
-      const unshown = seated.concat(commissioners).filter((p) => p.phone &&
-        !shown.includes(p.phone)).map((p) => p.name);
-      check(`county card at ${c.name} shows the telephone the directory prints for each supervisor and election commissioner who has one of their own`,
+      // A fax follows the same rule (Adam, 2026-12-29) and prints as text.
+      const unshown = seated.concat(commissioners).filter((p) =>
+        (p.phone && !shown.includes(p.phone)) ||
+        (p.fax && !shown.includes("Fax " + p.fax))).map((p) => p.name);
+      check(`county card at ${c.name} shows the telephone and fax the directory prints for each supervisor and election commissioner who has one of their own`,
         !county.error && unshown.length === 0,
         unshown.length ? `unshown=${unshown.slice(0, 3)}` : "");
       await context.close();
