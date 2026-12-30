@@ -765,6 +765,11 @@ def office_block(records):
     phone = format_phone(rec.get("office_phone"))
     if phone:
         block["phone"] = phone
+    # The hall's fax where a source prints one (Adam, 2026-12-29), never the
+    # hall's telephone again; the card prints it as text.
+    fax = format_phone(rec.get("office_fax"))
+    if fax and re.sub(r"\D", "", fax) != re.sub(r"\D", "", phone or ""):
+        block["fax"] = fax
     if rec.get("office_email"):
         block["email"] = rec["office_email"]
     return block

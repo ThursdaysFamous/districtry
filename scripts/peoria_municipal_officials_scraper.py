@@ -264,6 +264,7 @@ def parse(pdf_bytes, source_url, warnings):
         street = re.sub(r"(?i)[\s,]*%s[\s,]*$" % re.escape(person["jurisdiction"]),
                         "", street.strip())
         phone = PHONE_RE.search(info.get("phone") or "")
+        fax = PHONE_RE.search(info.get("fax") or "")
         website = info.get("website") or None
         if website and not re.match(r"(?i)^https?://", website):
             website = "https://" + website
@@ -279,6 +280,7 @@ def parse(pdf_bytes, source_url, warnings):
             "office_state": "IL",
             "office_zip": zipcode.group(1) if zipcode else None,
             "office_phone": "%s-%s-%s" % phone.groups() if phone else None,
+            "office_fax": "%s-%s-%s" % fax.groups() if fax else None,
             "office_email": email.group(0) if email else None,
             "website": website,
             "source_url": source_url,

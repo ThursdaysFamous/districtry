@@ -17125,7 +17125,7 @@ function initChiExplorer() {
         wrap.appendChild(renderPersonRows(officers.map(municipalPerson)));
       }
       var office = gov.office || {};
-      if (office.address || office.phone || office.email) {
+      if (office.address || office.phone || office.fax || office.email) {
         wrap.appendChild(renderLinkRow({
           title: "Township Hall",
           note: office.address ? String(office.address) : null,
@@ -17428,7 +17428,7 @@ function initChiExplorer() {
         wrap.appendChild(renderPersonRows(officers.map(municipalPerson)));
       }
       var office = gov.office || {};
-      if (office.address || office.phone || office.email) {
+      if (office.address || office.phone || office.fax || office.email) {
         wrap.appendChild(renderLinkRow({
           title: municipalHallLabel(gov),
           note: office.address ? String(office.address) : null,
