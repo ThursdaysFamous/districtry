@@ -3,6 +3,7 @@
     "name": "Michelle Salzman",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5001"
@@ -12,12 +13,19 @@
   "2": {
     "name": "Jon Fay",
     "party": "Republican",
+    "capitolOffice": [
+      "1102 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5002"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5076&LegislativeTermId=92"
   },
   "3": {
     "name": "Nathan Boyles",
     "party": "Republican",
     "capitolOffice": [
+      "1302 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5003"
@@ -28,6 +36,7 @@
     "name": "Patt Maney",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5004"
@@ -38,6 +47,7 @@
     "name": "Shane G. Abbott",
     "party": "Republican",
     "capitolOffice": [
+      "412 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5005"
@@ -47,12 +57,19 @@
   "6": {
     "name": "Tricia E. Berry",
     "party": "Republican",
+    "capitolOffice": [
+      "1302 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5006"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5081&LegislativeTermId=92"
   },
   "7": {
     "name": "Jason Shoaf",
     "party": "Republican",
     "capitolOffice": [
+      "214 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5007"
@@ -63,6 +80,7 @@
     "name": "Gallop Franklin II",
     "party": "Democratic",
     "capitolOffice": [
+      "403 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5008"
@@ -73,6 +91,7 @@
     "name": "Allison Tant",
     "party": "Democratic",
     "capitolOffice": [
+      "329 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5009"
@@ -82,12 +101,19 @@
   "10": {
     "name": "Marshall Rawson",
     "party": "Republican",
+    "capitolOffice": [
+      "1003 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5010"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5089&LegislativeTermId=92"
   },
   "11": {
     "name": "Sam Garrison",
     "party": "Republican",
     "capitolOffice": [
+      "420 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5011"
@@ -97,17 +123,30 @@
   "12": {
     "name": "Terrance Freeman",
     "party": "Republican",
+    "capitolOffice": [
+      "1302 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5012"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5083&LegislativeTermId=92"
   },
   "13": {
     "name": "Audrey Gibson",
     "party": "Democratic",
+    "capitolOffice": [
+      "300 House Office Building",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5013"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4263&LegislativeTermId=92"
   },
   "14": {
     "name": "Kimberly Daniels",
     "party": "Democratic",
     "capitolOffice": [
+      "400 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5014"
@@ -118,6 +157,7 @@
     "name": "Dean Black",
     "party": "Republican",
     "capitolOffice": [
+      "303 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5015"
@@ -128,6 +168,7 @@
     "name": "Kiyan Michael",
     "party": "Republican",
     "capitolOffice": [
+      "402 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5016"
@@ -138,6 +179,7 @@
     "name": "Jessica Baker",
     "party": "Republican",
     "capitolOffice": [
+      "412 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5017"
@@ -148,6 +190,7 @@
     "name": "Kim Kendall",
     "party": "Republican",
     "capitolOffice": [
+      "212 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5018"
@@ -158,6 +201,7 @@
     "name": "Sam Greco",
     "party": "Republican",
     "capitolOffice": [
+      "214 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5019"
@@ -168,6 +212,7 @@
     "name": "Judson Sapp",
     "party": "Republican",
     "capitolOffice": [
+      "402 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5020"
@@ -177,17 +222,30 @@
   "21": {
     "name": "Jacquelyn Randall",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5021"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5088&LegislativeTermId=92"
   },
   "22": {
     "name": "Amy Trask",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5022"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5090&LegislativeTermId=92"
   },
   "23": {
     "name": "J.J. Grow",
     "party": "Republican",
     "capitolOffice": [
+      "200 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5023"
@@ -198,6 +256,7 @@
     "name": "Ryan Chamberlin",
     "party": "Republican",
     "capitolOffice": [
+      "334 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5024"
@@ -208,6 +267,7 @@
     "name": "Taylor Michael Yarkosky",
     "party": "Republican",
     "capitolOffice": [
+      "334 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5025"
@@ -218,6 +278,7 @@
     "name": "Nan Cobb",
     "party": "Republican",
     "capitolOffice": [
+      "334 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5026"
@@ -228,6 +289,7 @@
     "name": "Richard Gentry",
     "party": "Republican",
     "capitolOffice": [
+      "334 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5027"
@@ -238,6 +300,7 @@
     "name": "Bill Partington",
     "party": "Republican",
     "capitolOffice": [
+      "319 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5028"
@@ -248,6 +311,7 @@
     "name": "Webster Barnaby",
     "party": "Republican",
     "capitolOffice": [
+      "303 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5029"
@@ -258,6 +322,7 @@
     "name": "Chase Tramont",
     "party": "Republican",
     "capitolOffice": [
+      "209 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5030"
@@ -267,12 +332,19 @@
   "31": {
     "name": "Matt Woodside",
     "party": "Republican",
+    "capitolOffice": [
+      "1102 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5031"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5087&LegislativeTermId=92"
   },
   "32": {
     "name": "Brian Hodgers",
     "party": "Republican",
     "capitolOffice": [
+      "1003 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5032"
@@ -282,12 +354,19 @@
   "33": {
     "name": "Dan McDow",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5033"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5120&LegislativeTermId=92"
   },
   "34": {
     "name": "Robert A. \"Robbie\" Brackett",
     "party": "Republican",
     "capitolOffice": [
+      "319 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5034"
@@ -297,32 +376,63 @@
   "35": {
     "name": "Eric Gray",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5035"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5093&LegislativeTermId=92"
   },
   "36": {
     "name": "Darryl Block",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5036"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5095&LegislativeTermId=92"
   },
   "37": {
     "name": "Dr. Jane Aman",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5037"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5097&LegislativeTermId=92"
   },
   "38": {
     "name": "Nik Dean",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5038"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5104&LegislativeTermId=92"
   },
   "39": {
     "name": "Jarod Fox",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5039"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5106&LegislativeTermId=92"
   },
   "40": {
     "name": "RaShon Young",
     "party": "Democratic",
     "capitolOffice": [
+      "1301 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5040"
@@ -333,6 +443,7 @@
     "name": "Bruce Hadley Antone",
     "party": "Democratic",
     "capitolOffice": [
+      "315 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5041"
@@ -342,17 +453,30 @@
   "42": {
     "name": "Felipe Sousa Lazaballet",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5042"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5119&LegislativeTermId=92"
   },
   "43": {
     "name": "Samuel Vilchez Santiago",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5043"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5109&LegislativeTermId=92"
   },
   "44": {
     "name": "Jennifer \"Rita\" Harris",
     "party": "Democratic",
     "capitolOffice": [
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5044"
@@ -363,6 +487,7 @@
     "name": "Leonard Spencer",
     "party": "Democratic",
     "capitolOffice": [
+      "1101 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5045"
@@ -373,6 +498,7 @@
     "name": "Jose Alvarez",
     "party": "Democratic",
     "capitolOffice": [
+      "315 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5046"
@@ -382,12 +508,19 @@
   "47": {
     "name": "Anthony Nieves",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5047"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5085&LegislativeTermId=92"
   },
   "48": {
     "name": "Jon Albert",
     "party": "Republican",
     "capitolOffice": [
+      "402 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5048"
@@ -398,6 +531,7 @@
     "name": "Jennifer Kincart Jonsson",
     "party": "Republican",
     "capitolOffice": [
+      "313 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5049"
@@ -408,6 +542,7 @@
     "name": "Jennifer Canady",
     "party": "Republican",
     "capitolOffice": [
+      "418 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5050"
@@ -417,12 +552,19 @@
   "51": {
     "name": "Octavio Hernandez",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5051"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5110&LegislativeTermId=92"
   },
   "52": {
     "name": "Samantha Scott",
     "party": "Republican",
     "capitolOffice": [
+      "1102 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5052"
@@ -432,12 +574,19 @@
   "53": {
     "name": "Brian Hawkins",
     "party": "Republican",
+    "capitolOffice": [
+      "1003 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5053"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5108&LegislativeTermId=92"
   },
   "54": {
     "name": "Randall Scott \"Randy\" Maggard",
     "party": "Republican",
     "capitolOffice": [
+      "322 The Capitol",
       "402 South Monroe St",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5054"
@@ -447,12 +596,19 @@
   "55": {
     "name": "Walter Price",
     "party": "Republican",
+    "capitolOffice": [
+      "1003 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5055"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5075&LegislativeTermId=92"
   },
   "56": {
     "name": "Bradford Troy \"Brad\" Yeager",
     "party": "Republican",
     "capitolOffice": [
+      "209 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5056"
@@ -463,6 +619,7 @@
     "name": "Adam Anderson",
     "party": "Republican",
     "capitolOffice": [
+      "301 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5057"
@@ -473,6 +630,7 @@
     "name": "Kimberly Berfield",
     "party": "Republican",
     "capitolOffice": [
+      "209 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5058"
@@ -483,6 +641,7 @@
     "name": "Berny Jacques",
     "party": "Republican",
     "capitolOffice": [
+      "214 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5059"
@@ -492,12 +651,19 @@
   "60": {
     "name": "Lindsay Polega-Quigley",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5060"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5107&LegislativeTermId=92"
   },
   "61": {
     "name": "Linda Chaney",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5061"
@@ -507,22 +673,41 @@
   "62": {
     "name": "Kyandra Darling",
     "party": "Democratic",
+    "capitolOffice": [
+      "1101 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5062"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5084&LegislativeTermId=92"
   },
   "63": {
     "name": "Jacqueline Coffie-Leeks",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5063"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5082&LegislativeTermId=92"
   },
   "64": {
     "name": "Luis Salazar",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5064"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5073&LegislativeTermId=92"
   },
   "65": {
     "name": "Karen Gonzalez Pittman",
     "party": "Republican",
     "capitolOffice": [
+      "313 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5065"
@@ -533,6 +718,7 @@
     "name": "Traci Koster",
     "party": "Republican",
     "capitolOffice": [
+      "214 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5066"
@@ -542,22 +728,41 @@
   "67": {
     "name": "Luis Viera",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5067"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5074&LegislativeTermId=92"
   },
   "68": {
     "name": "Ryan Gill",
     "party": "Republican",
+    "capitolOffice": [
+      "1003 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5068"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5077&LegislativeTermId=92"
   },
   "69": {
     "name": "Ashley Elizabeth Herrmann",
     "party": "Democratic",
+    "capitolOffice": [
+      "1301 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5069"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5100&LegislativeTermId=92"
   },
   "70": {
     "name": "Michael Owen",
     "party": "Republican",
     "capitolOffice": [
+      "200 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5070"
@@ -567,12 +772,19 @@
   "71": {
     "name": "Jordan G. Varnadore",
     "party": "Republican",
+    "capitolOffice": [
+      "1302 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5071"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5078&LegislativeTermId=92"
   },
   "72": {
     "name": "William \"Bill\" Conerly",
     "party": "Republican",
     "capitolOffice": [
+      "200 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5072"
@@ -583,6 +795,7 @@
     "name": "Fiona McFarland",
     "party": "Republican",
     "capitolOffice": [
+      "313 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5073"
@@ -592,12 +805,19 @@
   "74": {
     "name": "Nick Pachota",
     "party": "Republican",
+    "capitolOffice": [
+      "1003 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5074"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5079&LegislativeTermId=92"
   },
   "75": {
     "name": "Danny Nix Jr.",
     "party": "Republican",
     "capitolOffice": [
+      "200 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5075"
@@ -608,6 +828,7 @@
     "name": "Vanessa Oliver",
     "party": "Republican",
     "capitolOffice": [
+      "303 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5076"
@@ -618,6 +839,7 @@
     "name": "Tiffany Esposito",
     "party": "Republican",
     "capitolOffice": [
+      "214 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5077"
@@ -627,12 +849,19 @@
   "78": {
     "name": "Susan Frantz",
     "party": "Republican",
+    "capitolOffice": [
+      "1102 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5078"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5080&LegislativeTermId=92"
   },
   "79": {
     "name": "Mike Giallombardo",
     "party": "Republican",
     "capitolOffice": [
+      "401 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5079"
@@ -643,6 +872,7 @@
     "name": "Adam Botana",
     "party": "Republican",
     "capitolOffice": [
+      "422 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5080"
@@ -653,6 +883,7 @@
     "name": "Yvette Benarroch",
     "party": "Republican",
     "capitolOffice": [
+      "212 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5081"
@@ -662,12 +893,19 @@
   "82": {
     "name": "Liesa Priddy",
     "party": "Republican",
+    "capitolOffice": [
+      "1102 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5082"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5091&LegislativeTermId=92"
   },
   "83": {
     "name": "Kaylee Tuck",
     "party": "Republican",
     "capitolOffice": [
+      "412 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5083"
@@ -678,6 +916,7 @@
     "name": "Dana Trabulsy",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5084"
@@ -687,12 +926,19 @@
   "85": {
     "name": "Anthony Bonna",
     "party": "Republican",
+    "capitolOffice": [
+      "1102 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5085"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5092&LegislativeTermId=92"
   },
   "86": {
     "name": "John Snyder",
     "party": "Republican",
     "capitolOffice": [
+      "303 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5086"
@@ -702,12 +948,19 @@
   "87": {
     "name": "Jon Maples",
     "party": "Republican",
+    "capitolOffice": [
+      "1302 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5087"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5094&LegislativeTermId=92"
   },
   "88": {
     "name": "Jervonte \"Tae\" Edmonds",
     "party": "Democratic",
     "capitolOffice": [
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5088"
@@ -718,6 +971,7 @@
     "name": "Debra Tendrich",
     "party": "Democratic",
     "capitolOffice": [
+      "1101 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5089"
@@ -727,12 +981,19 @@
   "90": {
     "name": "Rob Long",
     "party": "Democratic",
+    "capitolOffice": [
+      "1101 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5090"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5067&LegislativeTermId=92"
   },
   "91": {
     "name": "Peggy Gossett-Seidman",
     "party": "Republican",
     "capitolOffice": [
+      "212 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5091"
@@ -743,6 +1004,7 @@
     "name": "Kelly Skidmore",
     "party": "Democratic",
     "capitolOffice": [
+      "300 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5092"
@@ -752,17 +1014,30 @@
   "93": {
     "name": "August Mangeney",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5093"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5096&LegislativeTermId=92"
   },
   "94": {
     "name": "Elizabeth Holmes",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5094"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5101&LegislativeTermId=92"
   },
   "95": {
     "name": "Christine Hunschofsky",
     "party": "Democratic",
     "capitolOffice": [
+      "316 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5095"
@@ -773,7 +1048,7 @@
     "name": "Dan Daley",
     "party": "Democratic",
     "capitolOffice": [
-      "403 House Office Building",
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5096"
@@ -784,6 +1059,7 @@
     "name": "Lisa Dunkley",
     "party": "Democratic",
     "capitolOffice": [
+      "315 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5097"
@@ -794,6 +1070,7 @@
     "name": "Dr. Mitch Rosenwald",
     "party": "Democratic",
     "capitolOffice": [
+      "1101 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5098"
@@ -804,6 +1081,7 @@
     "name": "Daryl Campbell",
     "party": "Democratic",
     "capitolOffice": [
+      "1101 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5099"
@@ -813,22 +1091,41 @@
   "100": {
     "name": "Michael Terence Ferguson",
     "party": "Democratic",
+    "capitolOffice": [
+      "1402 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5100"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5103&LegislativeTermId=92"
   },
   "101": {
     "name": "Todd Delmay",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5101"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5102&LegislativeTermId=92"
   },
   "102": {
     "name": "Mike Friend",
     "party": "Democratic",
+    "capitolOffice": [
+      "1101 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5102"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5099&LegislativeTermId=92"
   },
   "103": {
     "name": "Robin Bartleman",
     "party": "Democratic",
     "capitolOffice": [
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5103"
@@ -839,6 +1136,7 @@
     "name": "Felicia Simone Robinson",
     "party": "Democratic",
     "capitolOffice": [
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5104"
@@ -849,6 +1147,7 @@
     "name": "Marie Paule Woodson",
     "party": "Democratic",
     "capitolOffice": [
+      "327 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5105"
@@ -858,12 +1157,19 @@
   "106": {
     "name": "Lucia Baez-Geller",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5106"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5098&LegislativeTermId=92"
   },
   "107": {
     "name": "Wallace Aristide",
     "party": "Democratic",
     "capitolOffice": [
+      "403 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5107"
@@ -873,17 +1179,30 @@
   "108": {
     "name": "Daphne D. Campbell",
     "party": "Democratic",
+    "capitolOffice": [
+      "1101 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5108"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4522&LegislativeTermId=92"
   },
   "109": {
     "name": "Dr. James Bush III",
     "party": "Democratic",
+    "capitolOffice": [
+      "1101 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5109"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=4011&LegislativeTermId=92"
   },
   "110": {
     "name": "Tom Fabricio",
     "party": "Republican",
     "capitolOffice": [
+      "301 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5110"
@@ -894,6 +1213,7 @@
     "name": "David Borrero",
     "party": "Republican",
     "capitolOffice": [
+      "214 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5111"
@@ -904,6 +1224,7 @@
     "name": "Alex Rizo",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5112"
@@ -913,12 +1234,19 @@
   "113": {
     "name": "Gloria Romero Roses",
     "party": "Democratic",
+    "capitolOffice": [
+      "1401 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5113"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5105&LegislativeTermId=92"
   },
   "114": {
     "name": "Demi Busatta",
     "party": "Republican",
     "capitolOffice": [
+      "422 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5114"
@@ -929,6 +1257,7 @@
     "name": "Omar Blanco",
     "party": "Republican",
     "capitolOffice": [
+      "200 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5115"
@@ -938,12 +1267,19 @@
   "116": {
     "name": "Ashley Perez-Biliskov",
     "party": "Republican",
+    "capitolOffice": [
+      "1302 The Capitol",
+      "402 South Monroe Street",
+      "Tallahassee, FL 32399-1300",
+      "(850) 717-5116"
+    ],
     "url": "https://www.flhouse.gov/Sections/Representatives/details.aspx?MemberId=5086&LegislativeTermId=92"
   },
   "117": {
     "name": "Kevin D. Chambliss",
     "party": "Democratic",
     "capitolOffice": [
+      "407 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5117"
@@ -954,6 +1290,7 @@
     "name": "Mike Redondo",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5118"
@@ -964,6 +1301,7 @@
     "name": "Juan Carlos Porras",
     "party": "Republican",
     "capitolOffice": [
+      "313 House Office Building",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5119"
@@ -974,6 +1312,7 @@
     "name": "James Vernon \"Jim\" Mooney Jr.",
     "party": "Republican",
     "capitolOffice": [
+      "222 The Capitol",
       "402 South Monroe Street",
       "Tallahassee, FL 32399-1300",
       "(850) 717-5120"
