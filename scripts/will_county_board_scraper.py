@@ -196,7 +196,8 @@ def parse_profile(html):
                 continue
             if re.match(r"(Home|Contact|District|©|Copyright|Board Members)", ln):
                 break
-            committees.append(ln.replace("​", "").strip())
+            # the page pads some names with runs of "&nbsp; " (Dec 2026)
+            committees.append(re.sub(r"\s+", " ", ln.replace("\u200b", "")).strip())
         result["committees"] = [c for c in committees if c][:12]
     return result
 

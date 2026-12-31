@@ -156,6 +156,7 @@ JEFFERSON_SITES = [
      "label": "jefferson-district-court-site", "floor": 13},
 ]
 PLAIN_JUDGE_RE = re.compile(r"^Judge\s+(\S.*)$")
+IMAGE_FILE_RE = re.compile(r"\.(?:jpe?g|png|gif|webp|svg)$", re.I)
 DIVISION_JUDGE_RE = re.compile(r"^Division\s+(\d+)\s*-\s*((?:Chief\s+)?Judge)\s+(\S.*)$", re.I)
 
 
@@ -184,6 +185,10 @@ def parse_jefferson_site(page, site):
                 continue
             name = m.group(1)
         name = name.strip()
+        if IMAGE_FILE_RE.search(name):
+            # a gallery image's file name printed as text ("Judge Faulkner.jpg",
+            # Dec 2026), not a judge; the judge's own line is read elsewhere
+            continue
         if name in seen:
             continue
         seen.add(name)
@@ -527,6 +532,10 @@ def selftest():
     # printed twice is one bench.
     assert [r["name"] for r in district] == ["Josephine L. Buckner", "Stephanie Pearce Burke"], district
     assert all(r["division"] is None and r["tier"] == "district" for r in district), district
+    # an image file name printed as a judge line is no judge (Dec 2026)
+    imaged = parse_jefferson_site("<p>Judge Faulkner.jpg</p><p>Judge Karen Faulkner</p>",
+                                  JEFFERSON_SITES[2])
+    assert [r["name"] for r in imaged] == ["Karen Faulkner"], imaged
 
     print("ky-judge-scraper: selftest OK — 4 judge rows, clerk skipped, "
           "Family Court filed under its circuit, the vacancy structural and "

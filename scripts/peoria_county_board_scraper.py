@@ -392,16 +392,21 @@ def fetch_index_roles(session):
 
 def fetch_member_contact(session, url):
     """-> ([e-mail addresses the page shows], conflict, [(label, number)],
-    tel_ok). conflict is shown_emails'. tel_ok is False when a tel: link on the
-    page dials a number the page does not show; then none of the page's
-    numbers ship."""
+    tel_ok, page_name). conflict is shown_emails'. tel_ok is False when a tel:
+    link on the page dials a number the page does not show; then none of the
+    page's numbers ship. page_name is the member the page's own <title> names
+    (None if it has none)."""
     try:
         require_robots_once(url, UA["User-Agent"], headers=UA,
                             label="il-peoria-county-board-scraper")
         r = session.get(url, headers=UA, timeout=60)
         r.raise_for_status()
     except requests.RequestException:
-        return [], False, [], True
+        return [], False, [], True, None
+    title = re.search(r"<title>\s*([^<|]+?)\s*\|", r.text)
+    # "James C. Dillon, Chairperson" / "Eden S. Blair, MBA, Ph.D.": the name is
+    # what comes before the first comma
+    page_name = clean(html_mod.unescape(title.group(1)).split(",")[0]) if title else None
     emails, conflict = shown_emails(r.text)
     text = strip_tags(r.text)
     numbers = labelled_numbers(text)
@@ -409,7 +414,7 @@ def fetch_member_contact(session, url):
              for n in re.findall(r"\(?\d{3}\)?[\s.-]?\d{3}[\s.-]?\d{4}", text)}
     dialled = {re.sub(r"\D", "", h)[-10:] for h in TEL_HREF_RE.findall(r.text)}
     tel_ok = not (dialled - shown)
-    return emails, conflict, numbers, tel_ok
+    return emails, conflict, numbers, tel_ok, page_name
 
 
 def main():
@@ -431,12 +436,12 @@ def main():
     contacts = {}
     for row in rows:
         contacts[row["district"]] = (fetch_member_contact(session, row["url"])
-                                     if row["url"] else ([], False, [], True))
+                                     if row["url"] else ([], False, [], True, None))
     # A number printed on two or more member pages, or one of COUNTY_LINES,
     # belongs to an office rather than to one member, so it ships on nobody;
     # so does an e-mail address shown on two or more member pages.
     pages_printing, pages_showing = {}, {}
-    for emails, _conflict, numbers, _ok in contacts.values():
+    for emails, _conflict, numbers, _ok, _page in contacts.values():
         for _label, number in numbers:
             pages_printing[number] = pages_printing.get(number, 0) + 1
         for address in emails:
@@ -446,7 +451,24 @@ def main():
     missing = []
     for row in rows:
         key = name_key(row["name"])
-        emails, conflict, numbers, tel_ok = contacts[row["district"]]
+        emails, conflict, numbers, tel_ok, page_name = contacts[row["district"]]
+        name, party = row["name"], row["party"]
+        # A member page names whom its contacts belong to. Where it names
+        # someone other than the GIS (District 7, Dec 2026: the layer still says
+        # Phillip Salzer, his page now redirects to Tom Higgins), the page's
+        # member ships only when the index lists them too, without the GIS's
+        # party; otherwise the page's contacts ship on nobody.
+        if page_name and not same_person(key, name_key(page_name)):
+            if index_read and any(same_person(name_key(page_name), k) for k in listed):
+                print("peoria-board-scraper: WARN — district %s: the GIS names %s, "
+                      "the member page and the index name %s; shipping %s"
+                      % (row["district"], name, page_name, page_name), file=sys.stderr)
+                name, party, key = page_name, None, name_key(page_name)
+            else:
+                print("peoria-board-scraper: WARN — district %s: the GIS names %s "
+                      "and the member page names %s; the page's contacts ship on "
+                      "nobody" % (row["district"], name, page_name), file=sys.stderr)
+                emails, numbers = [], []
         email = own_email(row["district"], emails, conflict, pages_showing)
         if not tel_ok:
             print("peoria-board-scraper: WARN — district %s's page has a tel: "
@@ -463,14 +485,14 @@ def main():
         phone = with_label(*own[0]) if own else None
         extras = [with_label(label, number) for label, number in own[1:]]
         if index_read and not any(same_person(key, k) for k in listed):
-            missing.append(row["name"])
+            missing.append(name)
             print("peoria-board-scraper: WARN — %s (district %s) is on the GIS "
                   "roster but not the County Board Members index"
-                  % (row["name"], row["district"]), file=sys.stderr)
+                  % (name, row["district"]), file=sys.stderr)
         records.append({
             "district": row["district"],
-            "name": row["name"],
-            "party": row["party"],
+            "name": name,
+            "party": party,
             "role": next((r for k, r in roles.items() if same_person(key, k)), None),
             "phone": phone,
             "phonesExtra": extras,
