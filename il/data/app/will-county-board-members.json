@@ -94,14 +94,7 @@
       },
       {
         "name": "Jim Richmond",
-        "city": "Mokena",
-        "phone": "708-308-3205",
-        "email": "jrichmond@willcounty.gov",
-        "committees": [
-          "Public Works & Transportation",
-          "Finance",
-          "Executive"
-        ]
+        "city": "Mokena"
       }
     ],
     "seats": 2,
@@ -111,13 +104,7 @@
     "members": [
       {
         "name": "David G. Oxley",
-        "city": "Lockport",
-        "email": "doxley@willcounty.gov",
-        "committees": [
-          "Vice Chair - Land Use & Development",
-          "Chair - Landfill",
-          "Executive"
-        ]
+        "city": "Lockport"
       },
       {
         "name": "Sherry Williams",
@@ -149,14 +136,7 @@
       },
       {
         "name": "Denise Winfrey",
-        "city": "Joliet",
-        "phone": "815-258-2403",
-        "email": "dwinfrey@willcounty.gov",
-        "committees": [
-          "Capital Improvements & IT",
-          "Chair - Legislative",
-          "Executive"
-        ]
+        "city": "Joliet"
       }
     ],
     "seats": 2,
@@ -192,13 +172,7 @@
     "members": [
       {
         "name": "Mica Freeman",
-        "city": "Plainfield",
-        "email": "mfreeman@willcounty.gov",
-        "committees": [
-          "Chair - Public Health & Safety",
-          "Landfill",
-          "Executive"
-        ]
+        "city": "Plainfield"
       },
       {
         "name": "Mark V. Revis",
@@ -226,13 +200,7 @@
       },
       {
         "name": "Alex Zapien",
-        "city": "Romeoville",
-        "phone": "815-838-0380",
-        "email": "azapien@willcounty.gov",
-        "committees": [
-          "Finance",
-          "Legislative"
-        ]
+        "city": "Romeoville"
       }
     ],
     "seats": 2,
@@ -253,11 +221,7 @@
       {
         "name": "Kelly Hickey",
         "role": "Democratic Leader",
-        "city": "Naperville",
-        "email": "khickey@willcounty.gov",
-        "committees": [
-          "Vice Chair - Executive"
-        ]
+        "city": "Naperville"
       }
     ],
     "seats": 2,
