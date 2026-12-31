@@ -67,7 +67,9 @@ PAGE_URL = "https://chicagoelections.gov/getting-ballot/candidates"
 BLOB_PREFIX = "https://cboeprod.blob.core.usgovcloudapi.net/"
 LIST_NAME_RE = re.compile(r"Candidate(?:%20| )List_\d{8}", re.I)
 
-TITLE_RE = re.compile(r"Candidate Filings in Ballot Order,\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})")
+# From the 2026-12-22 list the title reads "Candidate and Referendum Filings in
+# Ballot Order, ..."; unmatched, it was taken for a race heading.
+TITLE_RE = re.compile(r"Candidate (?:and Referendum )?Filings in Ballot Order,\s*([A-Z][a-z]+)\s+(\d{1,2}),\s*(\d{4})")
 # The 2026-12-10 list prints "Status as of 12/10/2026 10:41:36 A": the Board's
 # report cuts the M off, so it is optional; "A" and "P" can only mean a.m. and p.m.
 AS_OF_RE = re.compile(r"Status as of\s*(\d{1,2})/(\d{1,2})/(\d{4})\s+(\d{1,2}):(\d{2}):(\d{2})\s*([AP])M?\b")
