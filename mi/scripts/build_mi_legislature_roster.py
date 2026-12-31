@@ -187,6 +187,26 @@ def corrected_name(chamber, district, filed, warnings):
     return filed
 
 
+_SUFFIXES = {"jr", "sr", "ii", "iii", "iv"}
+
+
+def surname(name):
+    words = [w.strip(".,").lower() for w in (name or "").split()]
+    words = [w for w in words if w and w not in _SUFFIXES]
+    return words[-1] if words else ""
+
+
+def same_person(a, b):
+    """Same surname: the two lists name the same member. A directory entry
+    with no name is taken as the member's own (it cannot contradict)."""
+    return not b or surname(a) == surname(b)
+
+
+assert same_person("Erika Geiss", "Erika Geiss")
+assert same_person("Jeff Irwin", "Jeffrey Irwin, Jr.")
+assert not same_person("Erika Geiss", "Jacinta Onwenu")
+
+
 def build_roster(rows, chamber, directory, warnings=None):
     warnings = warnings if warnings is not None else []
     roster = {}
@@ -212,6 +232,14 @@ def build_roster(rows, chamber, directory, warnings=None):
         # Open States measures empty. Fields merge individually, so a scraper
         # outage degrades to the base rather than emptying the roster.
         enrich = directory.get(district) if directory else None
+        if enrich and not same_person(member["name"], enrich.get("name")):
+            # the directory names someone else here (e.g. a senator-elect
+            # listed before Open States moves): their contacts are not this
+            # member's, so the Open States base ships alone
+            warnings.append("upper/%s: Senate directory names %r, Open States %r; "
+                            "directory contacts not used"
+                            % (district, enrich.get("name"), member["name"]))
+            enrich = None
         if enrich:
             if enrich.get("email"):
                 member["email"] = enrich["email"]
@@ -256,9 +284,15 @@ def main():
         if chamber == "upper" and directory:
             with_office = sum(1 for m in roster.values() if m.get("capitolOffice"))
             if with_office < cfg["expected"]:
+                differ = [w for w in warnings if "directory contacts not used" in w]
                 print("FAIL: only %d of %d Senate seats carry a Capitol office block "
-                      "— the directory enrichment resolved but did not apply"
-                      % (with_office, len(roster)), file=sys.stderr)
+                      "— the directory enrichment resolved but did not apply%s"
+                      % (with_office, len(roster),
+                         "; the Senate's directory and Open States name different "
+                         "people in %d district(s), as when a new term's senators "
+                         "are listed by one before the other — the next run after "
+                         "both agree builds" % len(differ) if differ else ""),
+                      file=sys.stderr)
                 sys.exit(1)
 
         out_path = os.path.join(out_dir, cfg["out"])
