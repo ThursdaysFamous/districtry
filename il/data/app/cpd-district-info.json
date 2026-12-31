@@ -8,7 +8,8 @@
     "capsEmail": "CAPS.001District@chicagopolice.org",
     "stationAddress": "1718 South State Street, Chicago, IL 60616",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=001",
-    "sourceUrl": "https://www.chicagopolice.org/1st-district-central/"
+    "sourceUrl": "https://www.chicagopolice.org/1st-district-central/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "2": {
     "commanderName": "Herbert Williams III",
@@ -19,7 +20,8 @@
     "capsEmail": "CAPS.002District@chicagopolice.org",
     "stationAddress": "5101 South Wentworth Avenue, Chicago, IL 60609",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=002",
-    "sourceUrl": "https://www.chicagopolice.org/2nd-district-wentworth/"
+    "sourceUrl": "https://www.chicagopolice.org/2nd-district-wentworth/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "3": {
     "commanderName": "John Cleggett",
@@ -30,7 +32,8 @@
     "capsEmail": "CAPS.003District@chicagopolice.org",
     "stationAddress": "7040 South Cottage Grove Avenue, Chicago, IL 60637",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=003",
-    "sourceUrl": "https://www.chicagopolice.org/3rd-district-grand-crossing/"
+    "sourceUrl": "https://www.chicagopolice.org/3rd-district-grand-crossing/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "4": {
     "commanderName": "Keith Milmine",
@@ -41,7 +44,8 @@
     "capsEmail": "CAPS.004District@chicagopolice.org",
     "stationAddress": "2255 East 103rd St., Chicago, IL 60617",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=004",
-    "sourceUrl": "https://www.chicagopolice.org/4th-district-south-chicago/"
+    "sourceUrl": "https://www.chicagopolice.org/4th-district-south-chicago/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "5": {
     "commanderName": "Gregory Jackson",
@@ -52,7 +56,8 @@
     "capsEmail": "CAPS.005District@chicagopolice.org",
     "stationAddress": "727 East 111th St., Chicago, IL 60628",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=005",
-    "sourceUrl": "https://www.chicagopolice.org/5th-district-calumet/"
+    "sourceUrl": "https://www.chicagopolice.org/5th-district-calumet/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "6": {
     "commanderName": "Andre Poston",
@@ -63,7 +68,8 @@
     "capsEmail": "CAPS.006District@chicagopolice.org",
     "stationAddress": "7808 South Halsted St., Chicago, IL 60620",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=006",
-    "sourceUrl": "https://www.chicagopolice.org/6th-district-gresham/"
+    "sourceUrl": "https://www.chicagopolice.org/6th-district-gresham/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "7": {
     "commanderName": "Lewis Courts",
@@ -74,7 +80,8 @@
     "capsEmail": "CAPS.007District@chicagopolice.org",
     "stationAddress": "1438 W. 63rd St., Chicago, IL 60636",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=007",
-    "sourceUrl": "https://www.chicagopolice.org/7th-district-englewood/"
+    "sourceUrl": "https://www.chicagopolice.org/7th-district-englewood/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "8": {
     "commanderName": "Bryan Spreyne",
@@ -85,7 +92,8 @@
     "capsEmail": "CAPS.008District@chicagopolice.org",
     "stationAddress": "3420 West 63rd St., Chicago, IL 60629",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=008",
-    "sourceUrl": "https://www.chicagopolice.org/8th-district-chicago-lawn/"
+    "sourceUrl": "https://www.chicagopolice.org/8th-district-chicago-lawn/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "9": {
     "commanderName": "James Triantafillo",
@@ -96,7 +104,8 @@
     "capsEmail": "CAPS.009District@chicagopolice.org",
     "stationAddress": "3120 S. Halsted St., Chicago, IL 60608",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=009",
-    "sourceUrl": "https://www.chicagopolice.org/9th-district-deering/"
+    "sourceUrl": "https://www.chicagopolice.org/9th-district-deering/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "10": {
     "commanderName": "Michael Santos",
@@ -107,7 +116,8 @@
     "capsEmail": "CAPS.010District@chicagopolice.org",
     "stationAddress": "3315 West Ogden Avenue, Chicago, IL 60623",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=010",
-    "sourceUrl": "https://www.chicagopolice.org/10th-district-ogden/"
+    "sourceUrl": "https://www.chicagopolice.org/10th-district-ogden/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "11": {
     "commanderName": "Johnny Tate",
@@ -118,7 +128,8 @@
     "capsEmail": "CAPS.011District@chicagopolice.org",
     "stationAddress": "3151 West Harrison St, Chicago, IL 60612",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=011",
-    "sourceUrl": "https://www.chicagopolice.org/11th-district-harrison/"
+    "sourceUrl": "https://www.chicagopolice.org/11th-district-harrison/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "12": {
     "commanderName": "Terence Forbes Jr.",
@@ -129,7 +140,8 @@
     "capsEmail": "CAPS.012District@chicagopolice.org",
     "stationAddress": "1412 S. Blue Island, Chicago, IL 60608",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=012",
-    "sourceUrl": "https://www.chicagopolice.org/12th-district-near-west/"
+    "sourceUrl": "https://www.chicagopolice.org/12th-district-near-west/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "14": {
     "commanderName": "Albert Perez",
@@ -140,7 +152,8 @@
     "capsEmail": "CAPS.014District@chicagopolice.org",
     "stationAddress": "2150 North California Avenue, Chicago, IL 60647",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=014",
-    "sourceUrl": "https://www.chicagopolice.org/14th-district-shakespeare/"
+    "sourceUrl": "https://www.chicagopolice.org/14th-district-shakespeare/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "15": {
     "commanderName": "Nichelle Fraction",
@@ -151,7 +164,8 @@
     "capsEmail": "CAPS.015District@chicagopolice.org",
     "stationAddress": "5701 West Madison Avenue, Chicago, IL 60644",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=015",
-    "sourceUrl": "https://www.chicagopolice.org/15th-district-austin/"
+    "sourceUrl": "https://www.chicagopolice.org/15th-district-austin/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "16": {
     "commanderName": "Thomas Hanrahan",
@@ -162,7 +176,8 @@
     "capsEmail": "CAPS.016District@chicagopolice.org",
     "stationAddress": "5151 North Milwaukee Avenue, Chicago, IL 60630",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=016",
-    "sourceUrl": "https://www.chicagopolice.org/16th-district-jefferson-park/"
+    "sourceUrl": "https://www.chicagopolice.org/16th-district-jefferson-park/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "17": {
     "commanderName": "Jesse Alvarez",
@@ -173,7 +188,8 @@
     "capsEmail": "CAPS.017District@chicagopolice.org",
     "stationAddress": "4650 North Pulaski Road, Chicago, IL 60630",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=017",
-    "sourceUrl": "https://www.chicagopolice.org/17th-district-albany-park/"
+    "sourceUrl": "https://www.chicagopolice.org/17th-district-albany-park/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "18": {
     "commanderName": "Christopher Bielfeldt",
@@ -184,7 +200,8 @@
     "capsEmail": "CAPS.018District@chicagopolice.org",
     "stationAddress": "1160 North Larrabee Avenue, Chicago, IL 60610",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=018",
-    "sourceUrl": "https://www.chicagopolice.org/18th-district-near-north/"
+    "sourceUrl": "https://www.chicagopolice.org/18th-district-near-north/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "19": {
     "commanderName": "Amin Jessani",
@@ -195,7 +212,8 @@
     "capsEmail": null,
     "stationAddress": "850 West Addison St, Chicago, IL 60613",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=019",
-    "sourceUrl": "https://www.chicagopolice.org/19th-district-town-hall/"
+    "sourceUrl": "https://www.chicagopolice.org/19th-district-town-hall/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "20": {
     "commanderName": "Beth Giltmier",
@@ -206,7 +224,8 @@
     "capsEmail": "CAPS.020District@chicagopolice.org",
     "stationAddress": "5400 North Lincoln Avenue, Chicago, IL 60625",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=020",
-    "sourceUrl": "https://www.chicagopolice.org/20th-district-lincoln/"
+    "sourceUrl": "https://www.chicagopolice.org/20th-district-lincoln/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "22": {
     "commanderName": "Patrick Darling",
@@ -217,7 +236,8 @@
     "capsEmail": "CAPS.022District@chicagopolice.org",
     "stationAddress": "1900 West Monterey Avenue, Chicago, IL 60643",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=022",
-    "sourceUrl": "https://www.chicagopolice.org/22nd-district-morgan-park/"
+    "sourceUrl": "https://www.chicagopolice.org/22nd-district-morgan-park/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "24": {
     "commanderName": "Alison T. Christian",
@@ -228,7 +248,8 @@
     "capsEmail": "CAPS.024District@chicagopolice.org",
     "stationAddress": "6464 North Clark Street, Chicago, IL 60626",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=024",
-    "sourceUrl": "https://www.chicagopolice.org/24th-district-rogers-park/"
+    "sourceUrl": "https://www.chicagopolice.org/24th-district-rogers-park/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   },
   "25": {
     "commanderName": "Federico Andaverde III",
@@ -239,6 +260,7 @@
     "capsEmail": "CAPS.025District@chicagopolice.org",
     "stationAddress": "5555 West Grand Avenue, Chicago, IL 60639",
     "districtMapUrl": "https://chicagopd.maps.arcgis.com/apps/instant/nearby/index.html?appid=11a23d43d62b4f929dd0ec0f8c013506&sliderDistance=0.1&findSource=1&find=025",
-    "sourceUrl": "https://www.chicagopolice.org/25th-district-grand-central/"
+    "sourceUrl": "https://www.chicagopolice.org/25th-district-grand-central/",
+    "readNote": "Read from the district's page on 2026-11-25. The police department's site now puts a browser check in front of automated readers, so this is not re-read weekly."
   }
 }
