@@ -114,7 +114,7 @@ def build(path=None):
             if any(p["name"] == m["name"] for p in people):
                 fail("%s: %s is seated twice for %s" % (key, m["name"], unit))
             person = {"name": m["name"]}
-            for field in ("role", "party", "address", "phone", "email", "url"):
+            for field in ("role", "party", "address", "phone", "fax", "email", "url"):
                 if m.get(field):
                     person[field] = m[field]
             people.append(person)

@@ -35,6 +35,13 @@ WHAT IT CHECKS.
     build_county_pages.dial_digits, which that script's --check holds to each
     other) and print the rest as the source printed it.
 
+  * Every fax (a string under a key ending in "fax"; Adam ruled on
+    2026-12-29, "Fax all", that a fax a government source prints ships in
+    every state) carries a digit and holds at most one number, like a
+    telephone; and no telephone carries the word "fax", because a telephone
+    becomes a tel: link and a fax never may. A card prints a fax as text
+    (cardFaxText in engine/index.html/card-helpers.txt).
+
 WHAT IT DOES NOT CHECK. That a number is right, answered, or the person's: the
 builders decide whose a number is. A number a card fetches live never reaches
 this tree; the engine's dial rule is what covers those.
@@ -73,11 +80,16 @@ def link_problem(target):
     return "dials nothing" if not digits else "dials %d digits" % len(digits)
 
 
-def value_problem(value):
-    """None, or what is wrong with one telephone a data file carries."""
+FAX_WORD_RE = re.compile(r"\bfax\b", re.I)
+
+
+def value_problem(value, is_fax=False):
+    """None, or what is wrong with one telephone (or fax) a data file carries."""
     if not re.search(r"\d", value):
         return "carries no digit"
     found = NUMBER_RE.findall(value)
+    if not is_fax and FAX_WORD_RE.search(value):
+        return "carries the word fax; a fax goes under a fax key, never a telephone's"
     if len(found) > 1:
         return ("holds %d numbers in one string; split them into phone and "
                 "phonesExtra" % len(found))
@@ -92,7 +104,10 @@ VALUE_CASES = (("(217) 555-0100", False), ("cell 555-0106", False),
                ("1-800-555-0116", False), ("(312) 555-0111 / 0112/0113", False),
                ("217-555-0102 ext. 3203", False), ("Coming Soon", True),
                ("217/555-0109; 217/555-0110", True),
-               ("1-800-555-0116 or 1-800-555-0117", True))
+               ("1-800-555-0116 or 1-800-555-0117", True),
+               ("Fax: 217-555-0120", True))
+FAX_CASES = (("(217) 555-0121", False), ("Fax: 217-555-0122", False),
+             ("217-555-0123 / 217-555-0124", True), ("none", True))
 
 
 def selftest():
@@ -103,6 +118,9 @@ def selftest():
     for value, refused in VALUE_CASES:
         if bool(value_problem(value)) != refused:
             out.append("selftest: %r is %s" % (value, "passed" if refused else "refused"))
+    for value, refused in FAX_CASES:
+        if bool(value_problem(value, is_fax=True)) != refused:
+            out.append("selftest: fax %r is %s" % (value, "passed" if refused else "refused"))
     return out
 
 
@@ -111,7 +129,7 @@ def phone_values(node, path=""):
     if isinstance(node, dict):
         for key, value in node.items():
             here = "%s/%s" % (path, key)
-            if isinstance(value, str) and key.lower().endswith("phone"):
+            if isinstance(value, str) and key.lower().endswith(("phone", "fax")):
                 yield here, value
             elif key == "phonesExtra" and isinstance(value, list):
                 for i, extra in enumerate(value):
@@ -149,16 +167,18 @@ def main():
                 continue
             for path, value in phone_values(data):
                 values += 1
-                why = value_problem(value)
+                fax = path.lower().endswith("fax")
+                why = value_problem(value, is_fax=fax)
                 if why:
-                    problems.append("%s %s: the telephone %s" % (rel, path, why))
+                    problems.append("%s %s: the %s %s"
+                                    % (rel, path, "fax" if fax else "telephone", why))
     if problems:
         for p in problems:
             print("FAIL: %s" % p)
         print("validate-telephones: %d problem(s)" % len(problems))
         return 1
     print("validate-telephones: OK — %d telephone link(s) on %d page(s) each dial "
-          "one number; %d telephone(s) in the apps' data each hold at most one"
+          "one number; %d telephone(s) and fax(es) in the apps' data each hold at most one"
           % (links, len(surfaces()), values))
     return 0
 

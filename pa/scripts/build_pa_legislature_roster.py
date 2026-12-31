@@ -34,8 +34,9 @@ member's page, which links the form.
 
 WHAT IS READ, AND WHAT IS NEVER READ. From each member: the name, the
 district, the party, the Capitol office and its mailing address as printed,
-the office telephone, the senator's e-mail address and the member's own page.
-The fax number is never read. The cards also list the counties a district
+the office telephone, the office's fax (since Adam's ruling of 2026-12-29 that
+fax numbers are published in every state, as a "Fax: ..." line the card prints
+as text), the senator's e-mail address and the member's own page. The cards also list the counties a district
 covers, and the member pages print district offices, biographies and staff;
 none of those is read, and no district office ships, because the builder has
 no way to tell one apart from a member's home. Every Capitol office must name
@@ -292,13 +293,15 @@ def plain_email(raw, where, notes):
 
 def capitol_office(page, where, notes):
     """The Capitol office as printed on the member's page: the office, the
-    mailing address and the office telephone, in that order. The member's own
-    name heads the list and is dropped; the fax line is never read."""
+    mailing address and the office telephone, in that order, then the office's
+    fax as a "Fax: ..." line (Adam, 2026-12-29: fax numbers are published in
+    every state; a card prints it as text, never a telephone link). The
+    member's own name heads the list and is dropped."""
     m = OFFICE_RE.search(page)
     if not m:
         notes.append("%s: the member's page prints no Capitol address" % where)
         return []
-    office, phone = [], None
+    office, phone, fax = [], None, None
     for item in OFFICE_ITEM_RE.findall(m.group(1)):
         title = OFFICE_TITLE_RE.search(item)
         title = title.group(1) if title else None
@@ -306,6 +309,11 @@ def capitol_office(page, where, notes):
         if not text or "<strong>" in item:
             continue  # the member's own name
         if title == "Fax":
+            if PHONE_RE.match(text):
+                fax = text
+            else:
+                notes.append("%s: the Capitol fax is not printed as one number, so "
+                             "it was not carried" % where)
             continue
         if title == "Phone":
             if PHONE_RE.match(text):
@@ -324,6 +332,8 @@ def capitol_office(page, where, notes):
         return []
     if phone:
         office.append(phone)
+    if fax:
+        office.append("Fax: " + fax)
     return office
 
 

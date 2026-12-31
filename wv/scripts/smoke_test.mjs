@@ -1066,11 +1066,14 @@ try {
       const vacancies = people.filter((p) => p.vacant === true);
       const vacancyOk = !c.vacancy || (vacancies.length > 0 &&
         vacancies.every((p) => !p.name && !p.phone && !p.email) && text.includes("Vacant"));
-      const unphoned = people.filter((p) => p.phone && !shown.includes(p.phone)).map((p) => p.name);
+      // a fax shows as text after the telephone, never as a call link
+      const unphoned = people.filter((p) => (p.phone && !shown.includes(p.phone)) ||
+        (p.fax && !shown.includes("Fax " + p.fax))).map((p) => p.name);
       const unmailed = people.filter((p) => p.email && !got.mailto.includes(String(p.email).toLowerCase())).map((p) => p.name);
-      const officeOk = (o && (o.boardAddress || o.boardPhone || o.boardEmail))
+      const officeOk = (o && (o.boardAddress || o.boardPhone || o.boardFax || o.boardEmail))
         ? got.all.includes("The commission's office") && (!o.boardAddress || got.all.includes(o.boardAddress)) &&
             (!o.boardPhone || plain(got.all).includes(o.boardPhone)) &&
+            (!o.boardFax || plain(got.all).includes("Fax " + o.boardFax)) &&
             (!o.boardEmail || got.officeMail.includes(o.boardEmail.toLowerCase()))
         : !/The commission's office/.test(got.all);
       const wantSeats = c.geoid === "54003" || c.geoid === "54037" ? 5 : 3;

@@ -39,8 +39,10 @@ of one county belongs to an office, not a person (the fleet's rule since
 2026-10-17): printed for two or more commissioners, it ships as the
 commission's own; otherwise it ships nowhere. A mailing address ships only as
 the commission's office, where at least two commissioners print the same one,
-because a rural official's mailing address can be a home. Fax numbers never
-ship.
+because a rural official's mailing address can be a home. A fax follows the
+telephone's rule, as the official's `fax` or the commission's `boardFax`
+(Adam, 2026-12-29: fax numbers are published in every state; a card prints it
+as text, never a telephone link).
 
 A VACANCY IS NOT A NAME. Where the directory prints "Vacant" in the name
 column (measured 2026-10-29: the county surveyor in 28 counties, and nothing
@@ -65,8 +67,8 @@ Usage:
 
 --check reads the SHIPPED file and nothing else, offline: one record for each
 of the 55 GEOIDs in state-counties.json under its own name, every county's
-commission in the shape the build requires, no fax number and the same floors
-the build applies. It proves the file is what a build writes; it never proves
+commission in the shape the build requires and the same floors the build
+applies. It proves the file is what a build writes; it never proves
 the directory has not moved since.
 
 --save writes every page fetched into DIR, reading back any it already holds;
@@ -276,6 +278,7 @@ def build(pages):
                            "d": details(pages, href), "vacant": bool(VACANT_RE.match(name))})
         # who prints each telephone, e-mail address and mailing address
         phones = collections.defaultdict(list)
+        faxes = collections.defaultdict(list)
         emails = collections.defaultdict(list)
         addresses = collections.defaultdict(list)
         for i, p in enumerate(people):
@@ -284,6 +287,10 @@ def build(pages):
             if phone and PHONE_RE.match(phone):
                 phones[re.sub(r"\D", "", phone)].append(i)
                 p["phone"] = phone
+            fax = d.get("Fax", "")
+            if fax and PHONE_RE.match(fax) and re.sub(r"\D", "", fax) != re.sub(r"\D", "", phone):
+                faxes[re.sub(r"\D", "", fax)].append(i)
+                p["fax"] = fax
             email = d.get("Email", "")
             # an address on a domain that does not exist cannot receive
             # mail, so it is withheld rather than corrected (undeliverable.py)
@@ -299,7 +306,8 @@ def build(pages):
         seat_idx = {i for i, p in enumerate(people) if p["role"] == "seat" and not p["vacant"]}
         record = {"county": county_name, "body": county_name + " Commission",
                   "kind": "commission"}
-        for table, field, board in ((phones, "phone", "boardPhone"), (emails, "email", "boardEmail")):
+        for table, field, board in ((phones, "phone", "boardPhone"), (faxes, "fax", "boardFax"),
+                                    (emails, "email", "boardEmail")):
             for value, who in table.items():
                 if len(who) < 2:
                     continue
@@ -318,6 +326,8 @@ def build(pages):
             row = {"vacant": True} if p["vacant"] else {"name": p["name"]}
             if p.get("phone") and not p["vacant"]:
                 row["phone"] = p["phone"]
+            if p.get("fax") and not p["vacant"]:
+                row["fax"] = p["fax"]
             if p.get("email") and not p["vacant"]:
                 row["email"] = p["email"]
             if p["role"] == "seat":
@@ -363,10 +373,9 @@ def check():
                 problems.append("%s: a row names nobody and is not marked vacant" % rec.get("county"))
             if s.get("name") and VACANT_RE.match(s["name"]):
                 problems.append("%s: %r stands where a name goes" % (rec.get("county"), s["name"]))
-            if s.get("vacant") and (s.get("name") or s.get("phone") or s.get("email")):
+            if s.get("vacant") and (s.get("name") or s.get("phone") or s.get("fax")
+                                    or s.get("email")):
                 problems.append("%s: a vacancy carries a name or a contact" % rec.get("county"))
-            if "fax" in json.dumps(s).lower():
-                problems.append("%s: a row carries a fax number" % rec.get("county"))
         for o in rec.get("officers") or []:
             counts[o.get("office")] += 1
         for k in ("source", "sourceUrl", "read"):

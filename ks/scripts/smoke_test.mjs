@@ -1226,12 +1226,14 @@ try {
       const p = land[0] || {};
       const council = (councils[p.aiannh] || {}).roster || [];
       const c = await at(PRAIRIE_BAND);
-      check("the Prairie Band Potawatomi Nation Reservation names the nation, its seat and its whole council, and where the names come from",
+      check("the Prairie Band Potawatomi Nation Reservation names the nation, its seat and its whole council with any fax, and where the names come from",
         land.length === 1 && council.length > 0 && !c.error &&
           c.by("Tribal government") === p.nation && p.nation === "Prairie Band Potawatomi Nation" &&
           c.by("Seat of government") === "Mayetta, KS" &&
           c.by("Land") === "Prairie Band of Potawatomi Nation Reservation" &&
           council.every((m) => c.text.includes(m.name)) &&
+          // a member's own fax prints as text beside them (Adam, 2026-12-29)
+          council.every((m) => !m.fax || c.text.replace(/\u2011/g, "-").includes("Fax " + m.fax)) &&
           c.text.includes("Council") && c.text.includes("From the nation's own council page") &&
           c.text.includes("Where these names come from") && !c.by("Why no names") &&
           !!p.url && c.link.text === p.nation + " (official)",

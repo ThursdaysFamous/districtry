@@ -250,7 +250,7 @@ def parse_saratoga(lines, units):
 
 
 def parse_schoharie(lines, units):
-    """[{unit, name, party, role, address, phone}] from the members table.
+    """[{unit, name, party, role, address, phone, fax}] from the members table.
 
     The row's own order is name, address, (optional fax), town, phone, so the
     town is found by LOOKING FOR A TOWN rather than by counting cells — the
@@ -267,10 +267,15 @@ def parse_schoharie(lines, units):
         if not unit:
             continue                      # the Clerk and the two deputies
         address = window[0] if window else None
-        phone = None
+        phone = fax = None
         for w in window:
             digits = re.sub(r"\D", "", w)
-            if len(digits) == 10 and w != address:
+            # "Fax: 518-..." on three rows (2026-12-30), shipped as the
+            # member's fax since Adam's ruling of 2026-12-29, never a phone
+            fm = re.match(r"(?i)^fax\b\s*:?\s*(.+)$", w.strip())
+            if fm and len(digits) == 10:
+                fax = fm.group(1).strip()
+            elif len(digits) == 10 and w != address:
                 phone = w.strip()
         row = {"unit": unit, "unitType": "town", "name": name,
                "party": PARTY[party]}
@@ -280,6 +285,8 @@ def parse_schoharie(lines, units):
             row["address"] = address
         if phone:
             row["phone"] = phone
+        if fax:
+            row["fax"] = fax
         out.append(row)
     return out
 

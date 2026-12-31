@@ -114,6 +114,7 @@ sys.path.append(os.path.join(os.path.dirname(os.path.dirname(HERE)), "scripts"))
 from robots_policy import RobotsGate, HostPacer  # noqa: E402  (FLEET_SHARED)
 from scraper_common import UA_ROSTER_BOT, UA_HEADERS_ROSTER_BOT  # noqa: E402  (FLEET_SHARED)
 from tn_commission_parsers._common import (  # noqa: E402  (same tree)
+    fax_selftest,
     strip_comments, settle_phones, settle_emails, NUMBER)
 
 CACHE = os.path.join(HERE, ".cache", "tn_commissioner_roster.json")
@@ -283,6 +284,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[1])
     ap.add_argument("--county", help="scrape one county by name and merge it into the cache")
     args = ap.parse_args()
+    fax_selftest()
 
     wanted = [c for c in COUNTIES
               if not args.county or c["county"].lower() == args.county.lower()]

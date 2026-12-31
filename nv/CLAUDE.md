@@ -55,8 +55,8 @@ head gives the chamber's mailing address for the session, which every card carri
 e-mail address and a Carson City room, and the floors sit under that. The e-mail addresses are
 hidden with Cloudflare's e-mail protection, which the builder decodes exactly as a visitor's
 browser does. An address or work telephone printed for two or more members is an office's and
-ships on nobody. The Las Vegas room (no building named), the fax line, the term and the counties
-are never read. robots.txt read 2026-11-10: its `*` group disallows report, exhibit, fiscal-note,
+ships on nobody. A fax the list prints beside a member ships as the member's `fax` (Adam, 2026-12-29),
+under the same rule. The Las Vegas room (no building named), the term and the counties are never read. robots.txt read 2026-11-10: its `*` group disallows report, exhibit, fiscal-note,
 lobbyist and opinion paths and nothing under `/App/Legislator/`, and states no Crawl-delay; the
 host is paced at one request a second regardless.
 

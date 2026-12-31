@@ -36,8 +36,11 @@ page's title ("Senator Carrie Ann Buck"), because turning the list's
 surname-first form round would mean guessing where a suffix or a two-word
 surname goes; the page must also name the same district. From the list's head:
 the chamber's mailing address. The Las Vegas room is never read, because the
-page names no building for it; the fax number, the term and the counties a
-district covers are never read either.
+page names no building for it; the term and the counties a district covers
+are never read either. THE FAX the list prints beside a member ships as the
+member's `fax` since Adam's ruling of 2026-12-29 that fax numbers are
+published in every state, under the work telephone's rule below; a card
+prints it as text, never a telephone link.
 
 THE E-MAIL ADDRESS. The page hides each address from simple harvesters with
 Cloudflare's e-mail protection (data-cfemail): the hex string's first byte is
@@ -383,6 +386,11 @@ def build_chamber(chamber, pages, previous, today):
         work = phone_or_none(fields.get("Work Phone"), "work telephone", where, notes)
         if work and work != capitol_phone:
             member["phone"] = "work " + work
+        # The fax the list prints beside the member (Adam, 2026-12-29: fax
+        # numbers are published in every state), never a telephone.
+        fax = phone_or_none(fields.get("Fax"), "fax", where, notes)
+        if fax and fax not in (capitol_phone, work):
+            member["fax"] = fax
         office = []
         room = fields.get("Carson City Room")
         if room:
@@ -430,9 +438,9 @@ def build(pages, out_dir, today):
         seats, notes = build_chamber(chamber, pages, previous, today)
         built[chamber] = (check(chamber, seats), notes)
 
-    # An address or work number printed for two or more members, in either
+    # An address, work number or fax printed for two or more members, in either
     # chamber, is an office's and ships on no member's row.
-    for field in ("email", "phone"):
+    for field in ("email", "phone", "fax"):
         holders = {}
         for chamber, (roster, _) in built.items():
             for district, member in roster.items():

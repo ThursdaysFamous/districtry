@@ -57,7 +57,7 @@ DEFAULT_OUT_DIR = os.path.join(REPO_ROOT, "il", "data", "app")
 
 def member_obj(rec):
     member = {"name": rec["name"]}
-    for k in ("role", "party", "phone", "phonesExtra", "email", "url"):
+    for k in ("role", "party", "phone", "phonesExtra", "fax", "email", "url"):
         if rec.get(k):
             member[k] = rec[k]
     return member
