@@ -285,8 +285,9 @@ number the county prints beside a member is kept as printed, with the page's own
 "home"), the first in `phone` and any others in `phonesExtra`. Until that day only Davidson's
 numbers, the Council's own office lines, were kept, under a `PHONES` flag that is now retired
 and that the scraper refuses if a module still sets it. A number printed for two or more members,
-or equal to one of a module's `OFFICE_LINES`, stays the office's; a fax and a number whose tel:
-link dials something other than the number printed stay out; a number printed without an area
+or equal to one of a module's `OFFICE_LINES`, stays the office's; a fax ships as the member's `fax`
+on the same test (Adam, 2026-12-29), and a number whose tel: link dials something other than the
+number printed stays out; a number printed without an area
 code ships without one (Warren, gap `warren-commission-phone-area-code`); and the builder refuses
 anything in a phone field that is not one telephone number, with a floor on how many members
 carry one. Six counties print the numbers on each member's own page (Coffee, Lawrence, Maury,

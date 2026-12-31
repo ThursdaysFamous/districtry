@@ -72,7 +72,9 @@ more members of the governing body, it ships as the body's own; otherwise it
 ships nowhere. An address is printed as the body's office only when two or
 more members print it word for word; no official's own address ships, because
 for some offices (a coroner, a surveyor) the address printed is not a public
-building. Fax numbers never ship. Appointed staff (health directors, road
+building. A fax number follows the telephone's rule, as the official's `fax` or the
+body's `boardFax` (Adam, 2026-12-29: fax numbers are published in every state;
+a card prints it as text, never a telephone link). Appointed staff (health directors, road
 supervisors, emergency managers and the like) are not carried; the elected
 offices in OFFICER_TITLES are, along with anyone the roster marks appointed to
 one of them.
@@ -98,8 +100,8 @@ Usage:
 of the 115 GEOIDs in state-counties.json under its own name, every county's
 body in the shape the build requires (the charter counties, the city and the
 commission counties, seat counts included), the STALE office still not named,
-every seat and office either named or marked vacant, no fax number, and the
-same floors the build applies. It proves the file is what a build writes; it
+every seat and office either named or marked vacant, and the same floors the
+build applies. It proves the file is what a build writes; it
 never proves the roster has not moved since.
 
 --save writes the publications page, the roster PDF and the three county pages
@@ -626,20 +628,23 @@ def parse_entry(text, where):
 
 
 def contacts(contact):
-    """(address, [phone], [email]) from the text after the party.
+    """(address, [phone], [email], [fax]) from the text after the party.
 
     Segments are separated by semicolons. The address is every segment before
     the first telephone or e-mail address; telephones are taken only from
-    segments before the first fax number, and never from a fax segment.
+    segments before the first fax number, and never from a fax segment, whose
+    number is the fax.
     """
     segs = [s.strip() for s in contact.split(";") if s.strip()]
-    address, phones, emails = [], [], []
+    address, phones, emails, faxes = [], [], [], []
     fax = False
     for seg in segs:
         has_phone = bool(PHONE_RE.search(seg))
         found = EMAIL_RE.findall(seg)
         if seg.upper().startswith("FAX"):
             fax = True
+            if has_phone:
+                faxes.append(PHONE_RE.search(seg).group(0))
             emails.extend(found)
             continue
         if not phones and not emails and not has_phone and not found:
@@ -652,7 +657,7 @@ def contacts(contact):
                 label = lead
             phones.append((PHONE_RE.search(seg).group(0), label))
         emails.extend(found)
-    return ", ".join(address), phones, emails
+    return ", ".join(address), phones, emails, faxes
 
 
 def phone_text(raw):
@@ -676,10 +681,13 @@ def build_county(geoid, county, entries, edition, src, today, notes):
     # Who prints each telephone and address: distinct people, by name.
     phone_people = collections.defaultdict(set)
     email_people = collections.defaultdict(set)
+    fax_people = collections.defaultdict(set)
     for p in parsed:
         if p.get("vacant"):
             continue
-        _, phones, emails = contacts(p["contact"])
+        _, phones, emails, faxes = contacts(p["contact"])
+        for raw in faxes:
+            fax_people[phone_key(raw)].add(letters(p["name"]))
         for raw, _ in phones:
             phone_people[phone_key(raw)].add(letters(p["name"]))
         for e in emails:
@@ -698,12 +706,17 @@ def build_county(geoid, county, entries, edition, src, today, notes):
             row["party"] = PARTY_NAMES[p["party"]]
         if p["appointed"]:
             row["appointed"] = True
-        _, phones, emails = contacts(p["contact"])
+        _, phones, emails, faxes = contacts(p["contact"])
         for raw, label in phones:
             if len(phone_people[phone_key(raw)]) == 1:
                 row["phone"] = phone_text(raw)
                 if label:
                     row["phoneLabel"] = label
+                break
+        for raw in faxes:
+            # a fax printed as the same number as the telephone adds nothing
+            if len(fax_people[phone_key(raw)]) == 1 and phone_text(raw) != row.get("phone"):
+                row["fax"] = phone_text(raw)
                 break
         for e in emails:
             if len(email_people[e.lower()]) == 1:
@@ -793,21 +806,29 @@ def build_county(geoid, county, entries, edition, src, today, notes):
     addr = collections.Counter()
     phone = collections.Counter()
     mail = collections.Counter()
+    fax = collections.Counter()
     phone_raw = {}
     for p in body_people:
-        a, phones, emails = contacts(p["contact"])
+        a, phones, emails, faxes = contacts(p["contact"])
         if a:
             addr[a] += 1
         for raw, _ in phones[:1]:
             phone[phone_key(raw)] += 1
             phone_raw[phone_key(raw)] = raw
+        for raw in faxes[:1]:
+            fax[phone_key(raw)] += 1
+            phone_raw[phone_key(raw)] = raw
         for e in set(x.lower() for x in emails):
             mail[e] += 1
-    for counter, key in ((addr, "boardAddress"), (phone, "boardPhone"), (mail, "boardEmail")):
+    for counter, key in ((addr, "boardAddress"), (phone, "boardPhone"), (mail, "boardEmail"),
+                         (fax, "boardFax")):
         if counter:
             value, n = counter.most_common(1)[0]
             if n >= 2:
-                record[key] = phone_text(phone_raw[value]) if key == "boardPhone" else value
+                record[key] = (phone_text(phone_raw[value])
+                               if key in ("boardPhone", "boardFax") else value)
+    if record.get("boardFax") and record.get("boardFax") == record.get("boardPhone"):
+        del record["boardFax"]
     record["seats"] = [s for s, _ in seats]
     if executive:
         row = executive[0]
@@ -1027,8 +1048,6 @@ def check_shipped(path):
         elif rec.get("seatsSourceUrl") or rec.get("seatsSource"):
             problems.append("%s: names a page for its members that COUNTY_PAGES does not"
                             % where)
-        if re.search(r"\bfax\b", json.dumps(rec), re.I):
-            problems.append("%s: carries the word fax" % where)
     if problems:
         for line in problems:
             print("FAIL: " + line, file=sys.stderr)

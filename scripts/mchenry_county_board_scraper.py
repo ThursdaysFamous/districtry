@@ -32,7 +32,7 @@ reader. Since Adam's ruling that day ("if the official government source uses
 personal phone numbers, we publish those") the first number goes in `phone` and
 any others in `phonesExtra`, in the page's order, each led by the word in its
 annotation ("home 815-...", "cell 815-...", "work 815-...", "mobile 815-...").
-A plain "Phone:" adds no word, a number marked as a fax never ships, and a
+A plain "Phone:" adds no word, a number marked as a fax ships as `fax` (Adam, 2026-12-29), and a
 number printed on two or more member pages is an office line and is not added
 to anyone as their own. Measured 2026-10-17 on the 19 member pages: 18 print a
 number, 5 annotate theirs, and one prints two (a cell and a work line).
@@ -132,7 +132,7 @@ PHONE_RE = re.compile(r"\(?\d{3}\)?[.\-\s]?\d{3}[.\-\s]\d{4}")
 # The annotation the member pages write after a number, "(work)", and the word
 # it ships as. One-letter forms are the fleet's convention (scraper_common's
 # PERSON_PHONE_LABELS); an annotation outside this table ships no word, and a
-# fax never ships at all.
+# fax ships as the member's `fax`, never as a telephone.
 ANNOTATION_RE = re.compile(r"\s*\(\s*([A-Za-z]+)\s*\)")
 PHONE_LABELS = {"cell": "cell", "c": "cell", "home": "home", "h": "home",
                 "work": "work", "w": "work", "business": "business",
@@ -603,18 +603,20 @@ def parse_member_page(html):
 def member_phones(area):
     """Every number in a member's block as (label or None, number as printed),
     in the page's order: the label is the word in the annotation after it, a
-    number the block marks as a fax is left out, and a repeat is kept once."""
+    number the block marks as a fax is labelled "fax" (assign_phones() takes
+    it off the telephones), and a repeat is kept once."""
     text = re.sub(r"\s+", " ", area.get_text())
     out, seen = [], set()
     for m in PHONE_RE.finditer(text):
         digits = re.sub(r"\D", "", m.group(0))
         note = ANNOTATION_RE.match(text, m.end())
         word = note.group(1).lower() if note else None
-        if word == "fax" or FAX_RE.search(text[max(0, m.start() - 12):m.start()]):
-            continue
         if digits in seen:
             continue
         seen.add(digits)
+        if word == "fax" or FAX_RE.search(text[max(0, m.start() - 12):m.start()]):
+            out.append(("fax", clean(m.group(0))))
+            continue
         out.append((PHONE_LABELS.get(word), clean(m.group(0))))
     return out
 
@@ -637,13 +639,20 @@ def assign_phones(records, details):
         if not detail["tel_ok"]:
             print("%s: a tel: link dials a number the page does not show — no "
                   "number shipped" % rec["slug"], file=sys.stderr)
-        labelled = []
+        labelled, faxes = [], []
         for label, number in numbers:
+            if label == "fax":
+                # Adam, 2026-12-29 ("publish fax numbers"): a fax ships when
+                # this member's page alone prints it; on two pages it is an office's.
+                if pages.get(re.sub(r"\D", "", number), 0) == 1:
+                    faxes.append(number)
+                continue
             if labelled and pages.get(re.sub(r"\D", "", number), 0) > 1:
                 continue
             labelled.append("%s %s" % (label, number) if label else number)
         rec["phone"] = labelled[0] if labelled else None
         rec["phonesExtra"] = labelled[1:]
+        rec["fax"] = faxes[0] if len(faxes) == 1 else None
 
 
 def scrape_all(fetcher, delay=0.75, verbose=True, listing_html=None):

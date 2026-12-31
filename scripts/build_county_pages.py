@@ -2312,7 +2312,7 @@ def tn_commissioners(inst):
             continue
 
         def person(m):
-            p = {k: m[k].strip() for k in ("name", "email", "phone", "profileUrl")
+            p = {k: m[k].strip() for k in ("name", "email", "phone", "fax", "profileUrl")
                  if isinstance(m.get(k), str) and m[k].strip()}
             # The further numbers the county prints for the same member (a home
             # and a cell line), carried since Adam's ruling of 2026-10-17 that a
@@ -2964,6 +2964,8 @@ def ms_supervisors(inst):
                 # block), published since Adam's ruling of 2026-10-17.
                 if (s.get("phone") or "").strip():
                     member["phone"] = s["phone"].strip()
+                if (s.get("fax") or "").strip():
+                    member["fax"] = s["fax"].strip()
                 districts.append(district(label, [member]))
             else:
                 problems.append("ms %s County %s names nobody and is not marked "
@@ -6251,6 +6253,11 @@ def member_html(m):
     for phone in member_phones(m):
         contact.append('<a href="tel:%s">%s</a>'
                        % (esc(dial_digits(phone)), esc(phone)))
+    # A fax the roster carries (Adam, 2026-12-29: fax numbers are published in
+    # every state), as text: a fax is never a tel: link.
+    fax = (m.get("fax") or "").strip() if isinstance(m.get("fax"), str) else ""
+    if fax and re.search(r"\d", fax):
+        contact.append("Fax %s" % esc(fax))
     for field, label in (("url", "Official profile"),
                          ("profileUrl", "Official profile"),
                          ("documentUrl", "County directory")):
@@ -7414,12 +7421,12 @@ def _norm_county(name):
 
 
 def _contact(label, name=None, lines=(), phone=None, email=None, website=None,
-             note=None, seats=None):
+             note=None, seats=None, fax=None):
     lines = [l for l in lines if (l or "").strip()]
-    if not (name or lines or phone or email or note):
+    if not (name or lines or phone or email or note or fax):
         return None
     return dict(label=label, name=name, lines=lines, phone=phone, email=email,
-                website=website, note=note, seats=seats)
+                website=website, note=note, seats=seats, fax=fax)
 
 
 def il_clerk_contact(inst):
@@ -7538,7 +7545,8 @@ def ms_board_contact(inst):
         if not isinstance(rec, dict) or not (rec.get("county") or "").strip():
             continue
         c = _contact("Board of supervisors' office", None,
-                     [rec.get("boardAddress")], rec.get("boardPhone"))
+                     [rec.get("boardAddress")], rec.get("boardPhone"),
+                     fax=rec.get("boardFax"))
         if c:
             out[_norm_county(rec["county"])] = c
     return out, [path]
@@ -7558,7 +7566,8 @@ def mo_board_contact(inst):
             continue
         word = MO_KINDS[rec["kind"]][0]
         c = _contact("The %s's office" % word, None, [rec.get("boardAddress")],
-                     rec.get("boardPhone"), rec.get("boardEmail"))
+                     rec.get("boardPhone"), rec.get("boardEmail"),
+                     fax=rec.get("boardFax"))
         if c:
             name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
             out[_norm_county(name)] = c
@@ -7579,7 +7588,8 @@ def wv_commission_contact(inst):
         if not isinstance(rec, dict) or rec.get("kind") != "commission":
             continue
         c = _contact("The commission's office", None, [rec.get("boardAddress")],
-                     rec.get("boardPhone"), rec.get("boardEmail"))
+                     rec.get("boardPhone"), rec.get("boardEmail"),
+                     fax=rec.get("boardFax"))
         if c:
             name = re.sub(r"\s+County$", "", (rec.get("county") or "").strip())
             out[_norm_county(name)] = c
@@ -7627,6 +7637,9 @@ def contact_html(c):
     if c["phone"]:
         details.append('<a href="tel:%s">%s</a>'
                        % (esc(dial_digits(c["phone"])), esc(c["phone"])))
+    # A fax is text, never a tel: link (Adam, 2026-12-29).
+    if c.get("fax"):
+        details.append("Fax %s" % esc(c["fax"]))
     if c["email"]:
         details.append('<a href="mailto:%s">%s</a>'
                        % (esc(c["email"]), esc(c["email"])))

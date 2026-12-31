@@ -36,14 +36,15 @@ The House's member list, ohiohouse.gov/members (which redirects to
 in its title ("Representative <name> - District <n>"), the district and the
 party letter, and an office block (77 South High Street, the floor, and
 "Columbus, OH 43215"; 8 of the 99 stop at the floor) followed by "Phone:
-(614) ..." and a fax line, which is not carried. Two members' pages printed
+(614) ..." and a fax line, carried since 2026-12-29 as "Fax: ...". Two members' pages printed
 no office at all that day, and their cards carry none. No e-mail address is printed; the member's contact page is a
 form.
 
 WHAT IS READ, AND WHAT IS NEVER READ. From each member: the name, the
 district, the party letter, the Columbus office address and its telephone as
 printed, and the member's own page. Home towns, district offices,
-biographies, fax lines and staff are never read. Every office address must
+biographies and staff are never read; a House office's fax line is read
+(Adam, 2026-12-29). Every office address must
 end in a Columbus ZIP code (4321x) or carry the street line of the
 Statehouse ("1 Capitol Square") or the Riffe Center ("77 South High
 Street"), or it is not carried.
@@ -152,11 +153,13 @@ INFO_MODULE_RE = re.compile(
 
 HOUSE_TITLE_RE = re.compile(r"<title>\s*Representative (.*?) - District (\d+) \|", re.S)
 HOUSE_PARTY_RE = re.compile(r'<div class="member-info-box-party">\s*<span>([A-Z])</span>')
-# The unlabelled office module: its address value, then the telephone.
+# The unlabelled office module: its address value, then the telephone, then
+# the fax where the page prints one.
 HOUSE_OFFICE_RE = re.compile(
     r"<div class='member-info-bar-module'>\s*<div>\s*"
     r"<div class='member-info-bar-value'>(.*?)</div>\s*</div>\s*"
-    r"<div>\s*<div class='member-info-bar-value'>Phone:\s*([^<]*)</div>", re.S)
+    r"<div>\s*<div class='member-info-bar-value'>Phone:\s*([^<]*)</div>"
+    r"(?:\s*</div>\s*<div>\s*<div class='member-info-bar-value'>Fax:\s*([^<]*)</div>)?", re.S)
 
 _SESSION = None
 
@@ -271,10 +274,12 @@ def address_lines(block):
     return [clean(p) for p in parts if clean(p)]
 
 
-def columbus_office(lines, phone, where, notes):
+def columbus_office(lines, phone, where, notes, fax=None):
     """The office address as printed, which must end at the line carrying a
     Columbus ZIP code or, where no city line is printed, carry the street
-    line of the Statehouse or the Riffe Center; then its telephone."""
+    line of the Statehouse or the Riffe Center; then its telephone, then its
+    fax as a "Fax: ..." line (Adam, 2026-12-29: fax numbers are published in
+    every state; a card prints it as text, never a telephone link)."""
     ends = [i for i, text in enumerate(lines) if CAPITOL_ZIP_RE.search(text)]
     if not ends and any(street in lines for street in CAPITOL_STREETS):
         ends = [len(lines) - 1]
@@ -297,6 +302,11 @@ def columbus_office(lines, phone, where, notes):
         notes.append("%s: the office telephone reads %r, not carried" % (where, phone))
     else:
         notes.append("%s: no office telephone printed" % where)
+    fax = clean(fax or "")
+    if PHONE_RE.match(fax):
+        office.append("Fax: " + fax)
+    elif fax:
+        notes.append("%s: the office fax reads %r, not carried" % (where, fax))
     return office
 
 
@@ -403,7 +413,7 @@ def build_chamber(chamber, pages, previous, today):
             block = HOUSE_OFFICE_RE.search(page)
             if block:
                 office = columbus_office(address_lines(block.group(1)), block.group(2),
-                                         where, notes)
+                                         where, notes, fax=block.group(3))
                 if office:
                     member["capitolOffice"] = office
             else:

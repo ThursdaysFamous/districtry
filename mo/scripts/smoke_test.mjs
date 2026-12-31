@@ -1304,7 +1304,9 @@ try {
       const label = (p) => p.vacant ? "Vacant" : p.name;
       const unnamed = seats.filter((s) => !text.includes(label(s)) || !text.includes(s.seat)).map(label)
         .concat(officers.filter((p) => !text.includes(label(p)) || !text.includes(p.office)).map(label));
-      const unphoned = people.filter((p) => p.phone && !shown.includes(p.phone)).map(label);
+      // a fax shows as text after the telephone, never as a call link
+      const unphoned = people.filter((p) => (p.phone && !shown.includes(p.phone)) ||
+        (p.fax && !shown.includes("Fax " + p.fax))).map(label);
       const unmailed = people.filter((p) => p.email && !got.mailto.includes(String(p.email).toLowerCase())).map(label);
       // The title is a section label, which the card's stylesheet sets in
       // capitals, so it is read from the DOM's own text rather than innerText.
@@ -1312,9 +1314,10 @@ try {
         : exe.name ? text.includes(exe.name) && got.all.includes(exe.title)
         : !!exe.notNamed && text.includes(exe.notNamed);
       const officeLabel = `The ${BODY_WORDS[o.kind]}'s office`;
-      const officeOk = (o.boardAddress || o.boardPhone || o.boardEmail)
+      const officeOk = (o.boardAddress || o.boardPhone || o.boardFax || o.boardEmail)
         ? got.all.includes(officeLabel) && (!o.boardAddress || got.all.includes(o.boardAddress)) &&
             (!o.boardPhone || plain(got.all).includes(o.boardPhone)) &&
+            (!o.boardFax || plain(got.all).includes("Fax " + o.boardFax)) &&
             (!o.boardEmail || got.officeMail.includes(o.boardEmail.toLowerCase()))
         : !/'s office/.test(got.all);
       const district = seats.filter((s) => !s.countywide);

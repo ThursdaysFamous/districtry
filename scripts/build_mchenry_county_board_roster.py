@@ -79,7 +79,7 @@ def member_obj(rec):
     # page prints is carried (`phone`, then `phonesExtra`), per Adam's ruling
     # of 2026-10-17.
     member = {"name": rec["name"]}
-    for k in ("role", "phone", "phonesExtra", "email"):
+    for k in ("role", "phone", "phonesExtra", "fax", "email"):
         if rec.get(k):
             member[k] = rec[k]
     # `url` under either name. The hand-verified seed carried it as `url`; the
