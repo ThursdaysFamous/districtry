@@ -24164,7 +24164,8 @@ function initChiExplorer() {
           stationAddress: (info && info.stationAddress) || (station && station.address) || null,
           // CPD's own per-district page — the page the commander/CAPS data is
           // scraped from — rather than the ArcGIS instant-map app.
-          sourceUrl: info ? info.sourceUrl : null
+          sourceUrl: info ? info.sourceUrl : null,
+          readNote: info ? info.readNote : null
         };
       });
     },
@@ -24198,6 +24199,9 @@ function initChiExplorer() {
           email: result.capsEmail ? String(result.capsEmail) : null
         }));
       }
+      // when the department's site refuses automated readers, the roster says
+      // when its values were last read
+      if (result.readNote) wrap.appendChild(cardEl("p", "card-note", String(result.readNote)));
       return wrap;
     },
     cardIdentifier: function (result) {

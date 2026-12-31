@@ -86,6 +86,10 @@ CHALLENGE_MARKERS = (
 )
 
 
+class ChallengeRefused(RuntimeError):
+    """A host answered with a managed challenge: a refusal, never retried."""
+
+
 def _looks_like_challenge(html):
     low = (html or "").lower()
     return any(marker in low for marker in CHALLENGE_MARKERS)
@@ -133,31 +137,17 @@ class PlaywrightFetcher:
 
     engine = "playwright"
 
-    # 60s, not the original 20: the 2026-07-28 run failed every rung with
-    # "challenge did not clear within 20s" while the interstitial was a genuine
-    # managed challenge ("Just a moment…", challenge-platform, __cf_chl) rather
-    # than a block — i.e. something a browser CAN clear, given long enough.
-    # Cloudflare hands a datacenter IP a harder challenge than a residential
-    # one, and 20s no longer covers it. The cost is bounded: the context is
-    # reused across all 22 district pages, so only the first fetch (and any
-    # re-challenge) pays this wait, not every page.
-    # 2026-08-19: 60 is no longer enough either — every run since 2026-08-04 has
-    # failed with "challenge did not clear within 60s" from GitHub's runners.
-    # The wait is now an env knob (CPD_CHALLENGE_WAIT_S) rather than a literal,
-    # because the honest position is that nobody here can test which number
-    # works: Cloudflare hands a datacenter IP a harder challenge than a
-    # residential one, the previous raise bought about three weeks, and this
-    # environment cannot reach the site with a browser at all. Raising the
-    # default to 120 is a bounded guess whose only cost when wrong is a slower
-    # failure that now says plainly what it is. If the next runs still fail,
-    # the number is not the problem and the standing issue is the place to say
-    # so — do not keep doubling it.
-    def __init__(self, timeout=45000,
-                 challenge_wait_s=int(os.environ.get("CPD_CHALLENGE_WAIT_S", "120"))):
+    # Until 2026-12-31 this class WAITED for Cloudflare's managed challenge to
+    # clear (20s, then 60s, then 120s as the challenge hardened). That is
+    # working around an access control, which CLAUDE.md forbids, and the runs
+    # that got through shipped pages missing the CAPS e-mails and station
+    # phones Adam's one-off Chrome read of 2026-11-25 had filled. A challenge now
+    # stops the read (ChallengeRefused) and the card keeps the 25 Nov values
+    # with a dated note.
+    def __init__(self, timeout=45000):
         from playwright.sync_api import sync_playwright
 
         self.timeout = timeout
-        self.challenge_wait_s = challenge_wait_s
         self._pw = sync_playwright().start()
         self.browser = self._launch(self._pw)
         self.context = self.browser.new_context(
@@ -189,11 +179,13 @@ class PlaywrightFetcher:
                 require_robots_once(url, HEADERS["User-Agent"], headers=HEADERS,
                                     label="il-cpd-district-scraper")
                 page.goto(url, wait_until="domcontentloaded", timeout=self.timeout)
-                # The managed challenge runs its JS then redirects to the real
-                # page; give it a bounded window to clear before reading.
-                start = time.time()
-                while time.time() - start < self.challenge_wait_s and _looks_like_challenge(page.content()):
-                    page.wait_for_timeout(1000)
+                # A managed challenge is an access control (CLAUDE.md): it is
+                # never waited out or cleared. Seeing one stops the read here,
+                # with no retry, and the shipped file keeps its last-good values.
+                if _looks_like_challenge(page.content()):
+                    raise ChallengeRefused(
+                        "%s answered with a Cloudflare managed challenge, an access "
+                        "control; nothing is read through it" % url)
                 # Some pages (the district finder) inject their real content via
                 # JS after the challenge clears; wait_ready is a JS predicate that
                 # lets the caller block until that content is actually present.
@@ -207,9 +199,13 @@ class PlaywrightFetcher:
                 except Exception:
                     pass
                 html = page.content()
-                if not _looks_like_challenge(html):
-                    return html
-                last_err = "Cloudflare challenge did not clear within %ds" % self.challenge_wait_s
+                if _looks_like_challenge(html):
+                    raise ChallengeRefused(
+                        "%s answered with a Cloudflare managed challenge, an access "
+                        "control; nothing is read through it" % url)
+                return html
+            except ChallengeRefused:
+                raise
             except Exception as e:
                 last_err = str(e)
             finally:
