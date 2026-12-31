@@ -1,10 +1,10 @@
 {
   "electionDate": "2027-02-23",
-  "listAsOf": "2026-12-17T15:21:49",
-  "read": "2026-12-18",
+  "listAsOf": "2026-12-22T15:30:26",
+  "read": "2026-12-31",
   "source": "Chicago Board of Election Commissioners",
   "sourcePage": "https://chicagoelections.gov/getting-ballot/candidates",
-  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261217-1.pdf",
+  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
   "contests": [
     {
       "kind": "mayor",
@@ -38,7 +38,7 @@
         },
         {
           "name": "SUSANA A. MENDOZA",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "LISA NEE",
@@ -158,7 +158,7 @@
         },
         {
           "name": "QUSHONA HARRIS",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -230,7 +230,7 @@
         },
         {
           "name": "RADYN FRANC",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "SAMUEL C. SPARKS",
@@ -286,7 +286,7 @@
         },
         {
           "name": "CECELIA Z. HARRISON",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -390,7 +390,7 @@
       "candidates": [
         {
           "name": "SHENINA FLETCHER",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "STEPHANIE D. COLEMAN",
@@ -398,7 +398,7 @@
         },
         {
           "name": "CHERYL BLACKMOND",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "EDDIE JOHNSON III",
@@ -446,7 +446,7 @@
         },
         {
           "name": "JOSHUA BARKSDALE",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "M. ARTEMIZA \"TAMMY\" CHAVEZ",
@@ -562,11 +562,11 @@
       "candidates": [
         {
           "name": "MONIQUE L. SCOTT",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "JAMESENNA ANDERSON",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "KIISHA SMITH",
@@ -590,11 +590,11 @@
         },
         {
           "name": "IAN WATKINS",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "CHULA C. ORTIZ",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "MIGUEL CHACON",
@@ -622,7 +622,7 @@
         },
         {
           "name": "ANGEE GONZALEZ RODRIGUEZ",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -686,7 +686,7 @@
         },
         {
           "name": "YVETTE L. MCKINNIE",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -742,7 +742,7 @@
         },
         {
           "name": "JONATHAN STEVANOVICH",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "DON RILEY",
@@ -818,7 +818,7 @@
         },
         {
           "name": "LUIS M. GOMEZ JR",
-          "status": "Challenged"
+          "status": "Removed"
         }
       ]
     },
@@ -842,11 +842,11 @@
         },
         {
           "name": "KOBEY LOFTON",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "HOWARD RAY",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -1190,7 +1190,7 @@
         },
         {
           "name": "AISHA HUMPHRIES",
-          "status": "Challenged"
+          "status": "Withdrawn"
         },
         {
           "name": "ROBERT E. PINCHAM JR.",
