@@ -393,6 +393,15 @@ ACCEPTED_DROPS.update({
 })
 
 
+# Montgomery County IL, 2026-12-31: the board page (montgomerycountyil.gov/
+# county-board/), read that day through the scraper's own robots gate, prints
+# ONE number for each of its 14 members; on the base two members carried a
+# second. The county now prints a single number per member (two of them the
+# old second number); nothing failed to fetch.
+ACCEPTED_DROPS["il/data/app/montgomery-county-board-members.json:phonesExtra"] = (
+    "2026-12-31 -- the county's board page now prints one number per member "
+    "(14 of 14 read with one number)")
+
 def records_in(payload):
     """Every dict that looks like a person/place record — one with a name.
 
