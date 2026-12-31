@@ -157,6 +157,24 @@ def office(address, voice):
     return lines
 
 
+# Each house's Capitol mailbox and phone exchange. A member whose Capitol
+# office carries the OTHER house's (Open States kept Connolly's and Valencia's
+# Assembly rooms after both moved to the Senate in Dec 2026) is showing an
+# office they left; that office and the district office read with it are
+# dropped rather than shipped as theirs.
+CHAMBER_MARKS = {"upper": ("942848", "916-651-"), "lower": ("942849", "916-319-")}
+
+
+def other_house_office(chamber, address, voice):
+    box, exchange = CHAMBER_MARKS["lower" if chamber == "upper" else "upper"]
+    return box in str(address or "") or str(voice or "").strip().startswith(exchange)
+
+
+assert other_house_office("upper", "Room 5240, 1021 O St. P.O. Box 942849, Sacramento, CA 94249", "916-319-2012")
+assert not other_house_office("upper", "1021 O Street, Suite 7310", "916-651-4002")
+assert not other_house_office("lower", "P.O. Box 942849", "916-319-2012")
+
+
 def resolve(rows, chamber):
     roster = {}
     for r in rows:
@@ -167,6 +185,12 @@ def resolve(rows, chamber):
         if not district or not name:
             continue
         member = {"name": name, "party": (r.get("current_party") or "").strip() or None}
+        if other_house_office(chamber, r.get("capitol_address"), r.get("capitol_voice")):
+            print(f"WARNING: {chamber}/{district} {name}: Open States gives the other "
+                  "house's Capitol office; no office lines or site shipped for this "
+                  "member (both are the house they left)", file=sys.stderr)
+            roster[district] = member
+            continue
         url = first_url(r.get("links"))
         if url:
             member["url"] = url
@@ -223,7 +247,8 @@ def vacant_districts(authority):
 def with_seat_records(roster, seats, vacant, as_of, source_url):
     """One record per seat in the chamber, named or not.
 
-    A named member passes through untouched. A seat the authority calls vacant
+    A named member passes through untouched unless the authority calls the
+    seat vacant, which wins. A seat the authority calls vacant
     gets `vacant: true` with the day and the page that said it. Any other
     unnamed seat gets the date alone, which the card and the table read as "no
     member listed" -- a statement about our source, not about the seat.
@@ -231,9 +256,14 @@ def with_seat_records(roster, seats, vacant, as_of, source_url):
     out = dict(roster)
     for d in range(1, seats + 1):
         key = str(d)
-        if out.get(key, {}).get("name"):
+        if out.get(key, {}).get("name") and key not in vacant:
             continue
         if key in vacant:
+            if out.get(key, {}).get("name"):
+                # the chamber's own page outranks Open States on who sits
+                print(f"WARNING: district {key}: the chamber's page calls the seat "
+                      f"vacant and Open States names {out[key]['name']}; shipped "
+                      "as vacant", file=sys.stderr)
             out[key] = {"vacant": True, "asOf": as_of, "sourceUrl": source_url}
         else:
             out[key] = {"asOf": as_of}
@@ -304,6 +334,7 @@ def main():
                                    cfg["authority"])
         out_path = os.path.join(out_dir, cfg["out"])
         write_json(out_path, roster)
+        named = sum(1 for r in roster.values() if r.get("name"))
         unlisted = cfg["seats"] - named - len(vacant)
         print(f"Wrote {out_path} ({cfg['seats']} seats — {named} named, "
               f"{len(vacant)} vacant, {unlisted} with no member listed)",
