@@ -228,7 +228,10 @@ CITIES = [
      "council": "https://biloxi.ms.us/departments/city-council/",
      "mayor_page": "https://biloxi.ms.us/departments/mayor/",
      "members": "seat / name",
-     "mayor": ("mayor", "after", r"^Mayor$")},
+     # the page dropped its name heading under "Mayor" in Dec 2026; the media
+     # line still names the mayor
+     "mayor": ("mayor", "line",
+               r"^For media inquiries or interview requests with Mayor (?P<name>.+), please email$")},
     {"geoid": "2831020", "name": "Hattiesburg", "body": "City Council",
      "wards": 5, "at_large": 0,
      "council": "https://www.hattiesburgms.com/council/",

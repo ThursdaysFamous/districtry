@@ -122,7 +122,9 @@ ROW_RE = re.compile(r'<tr class="([^"]*)">(.*?)</tr>', re.S)
 CELL_RE = re.compile(r"<td>(.*?)</td>", re.S)
 MEMBER_LINK_RE = re.compile(
     r'<a href="(https://www\.azleg\.gov/(?:Senate/Senate|House/House)-member/\?[^"]*legislator=\d+)"')
-TOOLTIP_RE = re.compile(r"<span>.*?</span>", re.S)
+# the portrait tooltip, and (since late Dec 2026) a hidden sort key such as
+# <span style="display:none;">AlstonLela</span> before the name
+TOOLTIP_RE = re.compile(r'<span(?: style="display:\s*none;?")?>.*?</span>', re.S)
 PARTY_RE = re.compile(r'<span title="([A-Za-z ]+)">([A-Z])</span>')
 EMAIL_CELL_RE = re.compile(r">Email: ([^<]+)</a>")
 # The column heading that states the suffix every address shares.
