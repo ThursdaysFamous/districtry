@@ -1312,7 +1312,8 @@ try {
   //     expectation is read from the shipped maps and the shipped list of
   //     judges at the point, so a rebuild moves it with the files; what is
   //     asserted is that each card agrees with them.
-  //       - At the Capitol, in Hinds County: the Supreme Court card names its
+  //       - At the Capitol, in Hinds County, with the page's clock at 31
+  //         December 2026: the Supreme Court card names its
   //         district and that district's three justices and no others. The
   //         Court of Appeals divides Hinds by voting precinct, so its card
   //         names both districts, says which one takes the listed precincts,
@@ -1322,7 +1323,7 @@ try {
   //         counties its district takes in on 1 January 2027, worked out here
   //         from the two shipped circuit maps.
   //       - In Claiborne County, whose circuit district ends on 1 January
-  //         2027: the circuit card names today's district and its judge, says
+  //         2027, with the same clock: the circuit card names today's district and its judge, says
   //         which district the point is in from that day and that today's
   //         district will not exist; the chancery card says which chancery
   //         district the point moves to. The point is the shipped county's
@@ -1396,9 +1397,15 @@ try {
     const ch = propsAt(maps.chancery, POINT);
     const ci = propsAt(maps.circuit, POINT);
     const ci27 = propsAt(maps.circuit2027, POINT);
+    // The next two pages are the app as it was before the redraw, so their
+    // clock is the day before it. Until 2027-01-01 they ran on the real clock,
+    // and four of their checks failed on main the morning the maps switched.
+    // shortcut: the app still ships the before-the-redraw cards and maps for a
+    // reader whose clock is wrong; delete these checks with that code.
+    const beforeRedraw = (pg) => pg.clock.setFixedTime(new Date("2026-12-31T12:00:00Z"));
     {
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${POINT}&layers=${ALL}`);
+      const page = await booted(context, `${BASE}#point=${POINT}&layers=${ALL}`, beforeRedraw);
 
       const s = sc[0] || {};
       const sInfo = await cardText(page, "ms-supreme-court");
@@ -1478,7 +1485,7 @@ try {
       const c27 = propsAt(maps.chancery2027, CLAIBORNE)[0] || {};
       const ends = !maps.circuit2027.features.some((f) => String(f.properties.unit) === String(r.unit));
       const context = await browser.newContext({ serviceWorkers: "block" });
-      const page = await booted(context, `${BASE}#point=${CLAIBORNE}&layers=ms-chancery-court,ms-circuit-court`);
+      const page = await booted(context, `${BASE}#point=${CLAIBORNE}&layers=ms-chancery-court,ms-circuit-court`, beforeRedraw);
       const rInfo = await cardText(page, "ms-circuit-court");
       const rNames = namesOf("circuit", r.unit);
       const moves = `This point is in the ${ord(r27.unit)} Circuit District: ${countyPhrase(r27.counties || [])}.`;
