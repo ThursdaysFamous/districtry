@@ -491,6 +491,17 @@ NOTICE = {
     "only": "android",
     "remember": "android-app",
 }
+# A second card, for news every reader sees (Adam, 2026-12-31: "a banner link on
+# districtry" to the 2026 in review on overberg.co). It sits under NOTICE in the
+# same card style, has no close button and stores nothing, so it needs no
+# script and nothing on the privacy page. Set ANNOUNCE to None to retire it;
+# the plan is the end of January 2027.
+ANNOUNCE = {
+    "heading": "districtry's 2026 in review",
+    "body": ("From a Chicago map in July to all fifty states in November: what "
+             "the map does now and what comes next."),
+    "link": {"href": "https://overberg.co/2026-in-review/", "text": "Read the year in review"},
+}
 NOTICE_ONLY = ("android",)
 NOTICE_REMEMBER = ("android-app",)
 INSTALL_APP = os.path.join(REPO_ROOT, "engine", "index.html", "install-app.txt")
@@ -718,6 +729,23 @@ def render_notice():
         '      <button type="button" id="notice-dismiss" aria-label="Dismiss this notice">&#x2715;</button>\n'
         '    </aside>\n'
         % (attrs, html.escape(NOTICE["heading"]), html.escape(NOTICE["body"]), cta)
+    )
+
+
+def render_announce():
+    """ANNOUNCE's markup, or nothing when ANNOUNCE is None: shown to every
+    reader, with no close button, so it ships visible and needs no script."""
+    if not ANNOUNCE:
+        return ""
+    link = ANNOUNCE["link"]
+    return (
+        '    <aside class="notice" aria-labelledby="announce-h">\n'
+        '      <p id="announce-h" class="notice-h">%s</p>\n'
+        '      <p class="notice-b">%s</p>\n'
+        '      <p class="notice-cta"><a href="%s">%s</a></p>\n'
+        '    </aside>\n'
+        % (html.escape(ANNOUNCE["heading"]), html.escape(ANNOUNCE["body"]),
+           html.escape(link["href"], quote=True), html.escape(link["text"]))
     )
 
 
@@ -2990,7 +3018,7 @@ footer .support b { color: var(--ink); }
   <a href="#page-main" class="skip-link">Skip to content</a>
   <div class="shell">
     <div class="wrap">
-%(notice)s    <header class="mast">
+%(notice)s%(announce)s    <header class="mast">
       <div class="mast-brand">
         %(mark)s
         <span class="wordmark">districtry</span>
@@ -3818,6 +3846,7 @@ footer .support b { color: var(--ink); }
                                        'document.querySelector(".asks")'),
         "mark": load_mark(),
         "notice": render_notice(),
+        "announce": render_announce(),
         # The footer's link to the Android app (Adam, 2026-11-08: on this page,
         # and not in the footer every other page shares). Hidden inside that
         # app (.dst-play-hide), where it would point at itself.
