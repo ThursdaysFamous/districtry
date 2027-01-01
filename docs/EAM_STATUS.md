@@ -52,7 +52,7 @@ different thing from one it failed.
 | ct | **--M·** | — | — | 0 | 0 | — | 14 | all | 8 of 14 levels |
 | de | **EAM·** | 3 | 3/3 § | 0 | 0 | by record | 13 | all | 9 of 14 levels |
 | fl | **EAM·** | 67 | 67/67 § | 335 | 338 | all | 22 | all | 10 of 14 levels |
-| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 20 | all | 10 of 14 levels |
+| ga | **EAM·** | 159 | 159/159 § | 755 | 436 | all | 21 | all | 10 of 14 levels |
 | hi | **EAM·** | 5 | 5/5 § | 0 | 0 | by record | 13 | all | 11 of 14 levels |
 | ia | **EAM·** | 99 | 99/99 | 160 | 160 | all | 57 | all | 13 of 14 levels |
 | id | **EAM·** | 44 | 44/44 | 132 | 132 | all | 20 | all | 12 of 14 levels |
@@ -91,7 +91,7 @@ different thing from one it failed.
 | vt | **EAM·** | 14 | 14/14 § | 0 | 0 | by record | 17 | all | 10 of 14 levels |
 | wa | **EAM·** | 39 | 39/39 § | 0 | 0 | by record | 19 | all | 10 of 14 levels |
 | wi | **EAM·** | 72 | 72/72 | 1590 | 1,573 | all | 270 | all | 13 of 14 levels |
-| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 18 | all | 11 of 14 levels |
+| wv | **EAM·** | 55 | 55/55 | 0 | 0 | all | 19 | all | 11 of 14 levels |
 | wy | **EAM·** | 23 | 23/23 | 27 | 93 | all | 20 | all | 11 of 14 levels |
 
 § Examined in part by a record covering the whole state rather
