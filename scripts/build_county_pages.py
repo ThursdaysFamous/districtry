@@ -123,20 +123,20 @@ from build_results_pages import (  # noqa: E402
 # other names are shared between the two states — a bare county name would let
 # an entry written about one state silence a real regression in another.
 NAMES_NOBODY = {
-    # Six Virginia cities whose councils are elected at large and whose
+    # Virginia cities whose councils are elected at large and whose
     # results do not settle who sits on them (va/scripts/
     # build_va_local_officials.py records each reason, and the County or City
     # card prints it). Recorded 2026-10-31, when Virginia went live; each
     # city's own website names its council, and reading those pages is the
     # remedy (gap va-county-board-members).
+    "va/Danville City": {
+        "date": "2027-01-01",
+        "reason": "1 council seat was on the ballot in 2026 and 4 a term "
+                  "before, so the number of seats seems to have changed"},
     "va/Falls Church City": {
         "date": "2026-10-31",
         "reason": "1 council seat was on the ballot in 2023 and 3 a term "
                   "before, so the number of seats seems to have changed"},
-    "va/Hampton City": {
-        "date": "2026-10-31",
-        "reason": "a special election filled one council seat and the results "
-                  "do not say whose term it finished"},
     "va/Lexington City": {
         "date": "2026-10-31",
         "reason": "3 council seats were on the ballot in 2022 and 1 a term "
@@ -149,10 +149,6 @@ NAMES_NOBODY = {
         "date": "2026-10-31",
         "reason": "3 council seats were on the ballot in 2024 and 1 a term "
                   "before, so the number of seats seems to have changed"},
-    "va/Staunton City": {
-        "date": "2026-10-31",
-        "reason": "a special election filled one council seat and the results "
-                  "do not say whose term it finished"},
     # Seven Georgia counties whose commission the Secretary of State's results
     # site names no one for (ga/scripts/build_ga_county_officials.py), recorded
     # 2026-11-10, when Georgia went live. The site carries county races only
