@@ -1,10 +1,10 @@
 {
   "electionDate": "2027-02-23",
-  "listAsOf": "2026-12-22T15:30:26",
-  "read": "2026-12-31",
+  "listAsOf": "2026-12-31T13:30:42",
+  "read": "2027-01-01",
   "source": "Chicago Board of Election Commissioners",
   "sourcePage": "https://chicagoelections.gov/getting-ballot/candidates",
-  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261222-1.pdf",
+  "sourceUrl": "https://cboeprod.blob.core.usgovcloudapi.net/prod/2026-12/Candidate%20List_20261231-1.pdf",
   "contests": [
     {
       "kind": "mayor",
@@ -14,7 +14,7 @@
       "candidates": [
         {
           "name": "JOHN KELLY",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "ALEXI GIANNOULIAS",
@@ -66,7 +66,7 @@
         },
         {
           "name": "DANIELLE CARTER-WALTERS",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "GEORGE A. CARDENAS",
@@ -134,11 +134,11 @@
       "candidates": [
         {
           "name": "BRIAN HOPKINS",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "RICHARD OMONIYI-SHOYOOLA",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -206,7 +206,7 @@
         },
         {
           "name": "WILLIAM E. HALL",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -222,7 +222,7 @@
         },
         {
           "name": "NATHANIEL A. PENDLETON",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "SHEILA GUNN-WARD",
@@ -238,7 +238,7 @@
         },
         {
           "name": "CHER PHILLIPS",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -430,7 +430,7 @@
         },
         {
           "name": "JAMES 'BALDIE' STEWARD",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
@@ -450,7 +450,7 @@
         },
         {
           "name": "M. ARTEMIZA \"TAMMY\" CHAVEZ",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "GLENFORD FLOWERS JR.",
@@ -478,7 +478,7 @@
         },
         {
           "name": "JILLIAN ROBINSON",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "BOB MURPHY",
@@ -502,7 +502,7 @@
         },
         {
           "name": "ANDRE SMITH",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "JENNIFER O. MADDOX",
@@ -638,7 +638,7 @@
         },
         {
           "name": "MARY EASON",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "NATE CORNELL",
@@ -718,7 +718,7 @@
         },
         {
           "name": "ALONSO ZARAGOZA",
-          "status": "Challenged"
+          "status": "Removed"
         },
         {
           "name": "RAMONA T. BONILLA-ANAIEL",
@@ -782,7 +782,7 @@
         },
         {
           "name": "NATHAN BEAN",
-          "status": "Challenged"
+          "status": "Withdrawn"
         }
       ]
     },
@@ -834,7 +834,7 @@
         },
         {
           "name": "CARMELITA P. EARLS",
-          "status": "Challenged"
+          "status": "Candidate"
         },
         {
           "name": "MICHAEL PATRICK MURPHY",
@@ -914,7 +914,7 @@
         },
         {
           "name": "DEBORAH LANE",
-          "status": "Challenged"
+          "status": "Candidate"
         }
       ]
     },
