@@ -64,6 +64,8 @@ jobs:
           python3 la/scripts/validate_index.py la/index.html
           python3 mo/scripts/validate_index.py mo/index.html
           python3 va/scripts/validate_index.py va/index.html
+          python3 ga/scripts/validate_index.py ga/index.html
+          python3 wv/scripts/validate_index.py wv/index.html
 
       - name: Check for changes
         id: diff

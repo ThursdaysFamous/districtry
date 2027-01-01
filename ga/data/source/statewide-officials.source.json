@@ -1,0 +1,74 @@
+{
+ "state": "Georgia",
+ "usps": "GA",
+ "officersNote": "Georgia's voters also elect the justices of the Supreme Court and the judges of the Court of Appeals statewide. They are not listed here yet.",
+ "officers": [
+  {
+   "office": "Governor",
+   "name": "Brian P. Kemp",
+   "url": "https://gov.georgia.gov/"
+  },
+  {
+   "office": "Lieutenant Governor",
+   "name": "Burt Jones",
+   "url": "https://ltgov.georgia.gov/"
+  },
+  {
+   "office": "Attorney General",
+   "name": "Chris Carr",
+   "url": "https://law.georgia.gov/"
+  },
+  {
+   "office": "Secretary of State",
+   "name": "Brad Raffensperger",
+   "url": "https://sos.ga.gov/",
+   "source": "https://georgia.gov/elected-officials",
+   "note": "sos.ga.gov answers every request, robots.txt included, with a Cloudflare challenge (HTTP 403, cf-mitigated: challenge), measured 2027-01-01 with our token (ga/scripts/build_ga_county_officials.py records the same); a challenge is never answered or worked around. So the name is checked on the state's own list of elected officials, georgia.gov/elected-officials, which named Brad Raffensperger as Secretary of State on 2027-01-01."
+  },
+  {
+   "office": "State School Superintendent",
+   "name": "Richard Woods",
+   "url": "https://gadoe.org/superintendent/"
+  },
+  {
+   "office": "Commissioner of Agriculture",
+   "name": "Tyler Harper",
+   "url": "https://agr.georgia.gov/"
+  },
+  {
+   "office": "Commissioner of Insurance and Safety Fire",
+   "name": "John F. King",
+   "url": "https://oci.georgia.gov/"
+  },
+  {
+   "office": "Commissioner of Labor",
+   "name": "Bárbara Rivera Holmes",
+   "url": "https://dol.georgia.gov/"
+  },
+  {
+   "office": "Public Service Commissioner, District 1",
+   "name": "Jason Shaw",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/"
+  },
+  {
+   "office": "Public Service Commissioner, District 2",
+   "name": "Dr. Alicia M. Johnson",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/"
+  },
+  {
+   "office": "Public Service Commissioner, District 3",
+   "name": "Peter Hubbard",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/"
+  },
+  {
+   "office": "Public Service Commissioner, District 4",
+   "name": "Lauren \"Bubba\" McDonald",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/"
+  },
+  {
+   "office": "Public Service Commissioner, District 5",
+   "name": "Stan Wise",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/"
+  }
+ ]
+}

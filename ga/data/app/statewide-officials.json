@@ -1,0 +1,103 @@
+{
+ "_comment": "Built by scripts/build_statewide_officials.py from ga/data/source/statewide-officials.source.json and the Senate's list of senators. Do not edit by hand.",
+ "state": "Georgia",
+ "usSenate": [
+  {
+   "name": "Jon Ossoff",
+   "party": "Democratic",
+   "url": "https://www.ossoff.senate.gov",
+   "office": "317 Hart Senate Office Building Washington DC 20510",
+   "phone": "(202) 224-3521"
+  },
+  {
+   "name": "Raphael G. Warnock",
+   "party": "Democratic",
+   "url": "https://www.warnock.senate.gov",
+   "office": "717 Hart Senate Office Building Washington DC 20510",
+   "phone": "(202) 224-3643"
+  }
+ ],
+ "usSenateSource": "https://www.senate.gov/senators/",
+ "usSenateRead": "2027-01-01",
+ "officers": [
+  {
+   "office": "Governor",
+   "name": "Brian P. Kemp",
+   "url": "https://gov.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Lieutenant Governor",
+   "name": "Burt Jones",
+   "url": "https://ltgov.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Attorney General",
+   "name": "Chris Carr",
+   "url": "https://law.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Secretary of State",
+   "name": "Brad Raffensperger",
+   "url": "https://sos.ga.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "State School Superintendent",
+   "name": "Richard Woods",
+   "url": "https://gadoe.org/superintendent/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Commissioner of Agriculture",
+   "name": "Tyler Harper",
+   "url": "https://agr.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Commissioner of Insurance and Safety Fire",
+   "name": "John F. King",
+   "url": "https://oci.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Commissioner of Labor",
+   "name": "Bárbara Rivera Holmes",
+   "url": "https://dol.georgia.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Public Service Commissioner, District 1",
+   "name": "Jason Shaw",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Public Service Commissioner, District 2",
+   "name": "Dr. Alicia M. Johnson",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Public Service Commissioner, District 3",
+   "name": "Peter Hubbard",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Public Service Commissioner, District 4",
+   "name": "Lauren \"Bubba\" McDonald",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Public Service Commissioner, District 5",
+   "name": "Stan Wise",
+   "url": "https://psc.ga.gov/about-the-psc/commissioners/",
+   "verified": "2027-01-01"
+  }
+ ],
+ "officersNote": "Georgia's voters also elect the justices of the Supreme Court and the judges of the Court of Appeals statewide. They are not listed here yet."
+}
