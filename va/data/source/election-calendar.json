@@ -1,0 +1,76 @@
+{
+  "note": "The elections districtry tells readers about before they happen; scripts/build_election_notices.py reads this file (its docstring and il/data/source/election-calendar.json's note say what each key means). Dates are worked out from Code of Virginia 24.2-515 (primaries on the third Tuesday in June) and 24.2-544 (presidential primary on the first Tuesday in March) (checked 2027-01-02). The Department of Elections' own calendar refuses this project's client, so it was not read.",
+  "timeZone": "America/New_York",
+  "elections": [
+    {
+      "id": "virginia-2027-06-15",
+      "date": "2027-06-15",
+      "place": "Virginia",
+      "election": "primary election",
+      "ballot": "party nominations for the state Senate, the House of Delegates and local offices, where a party holds a primary",
+      "area": "virginia",
+      "office": "Virginia Department of Elections",
+      "officialResults": "https://enr.elections.virginia.gov/results/public/virginia/elections/",
+      "kind": "official",
+      "why": "districtry's results for Virginia have been read from general elections only so far, and this primary's files have not been tried.",
+      "dateSource": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-515/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "virginia-2027-11-02",
+      "date": "2027-11-02",
+      "place": "Virginia",
+      "election": "general election",
+      "ballot": "all 40 state Senate seats, all 100 House of Delegates seats, and local offices",
+      "area": "virginia",
+      "office": "Virginia Department of Elections",
+      "officeShort": "the Department",
+      "officialResults": "https://enr.elections.virginia.gov/results/public/virginia/elections/",
+      "kind": "posted",
+      "dateSource": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-515/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "virginia-2028-03-07",
+      "date": "2028-03-07",
+      "place": "Virginia",
+      "election": "presidential primary",
+      "ballot": "each party's choice for president, where the party holds a primary",
+      "area": "virginia",
+      "office": "Virginia Department of Elections",
+      "officialResults": "https://enr.elections.virginia.gov/results/public/virginia/elections/",
+      "kind": "official",
+      "why": "districtry's results for Virginia have been read from general elections only so far, and this primary's files have not been tried.",
+      "dateSource": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-544/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "virginia-2028-06-20",
+      "date": "2028-06-20",
+      "place": "Virginia",
+      "election": "primary election",
+      "ballot": "party nominations for Congress and local offices, where a party holds a primary",
+      "area": "virginia",
+      "office": "Virginia Department of Elections",
+      "officialResults": "https://enr.elections.virginia.gov/results/public/virginia/elections/",
+      "kind": "official",
+      "why": "districtry's results for Virginia have been read from general elections only so far, and this primary's files have not been tried.",
+      "dateSource": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-515/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "virginia-2028-11-07",
+      "date": "2028-11-07",
+      "place": "Virginia",
+      "election": "general election",
+      "ballot": "president, all 11 U.S. House seats, and local offices",
+      "area": "virginia",
+      "office": "Virginia Department of Elections",
+      "officeShort": "the Department",
+      "officialResults": "https://enr.elections.virginia.gov/results/public/virginia/elections/",
+      "kind": "posted",
+      "dateSource": "https://law.lis.virginia.gov/vacode/title24.2/chapter5/section24.2-515/",
+      "checked": "2027-01-02"
+    }
+  ]
+}

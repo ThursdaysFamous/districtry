@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ca-california-2028-03-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20280308
+DTEND;VALUE=DATE:20280309
+SUMMARY:California election results
+DESCRIPTION:Official results for California's presidential primary election
+  of March 7\, 2028 are on the California Secretary of State's own page: ht
+ tps://electionresults.sos.ca.gov/\n\nhttps://districtry.com/ca/election-re
+ sults.html?ref=reminder
+URL:https://districtry.com/ca/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

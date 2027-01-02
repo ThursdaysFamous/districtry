@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mn-minnesota-2027-08-10@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270811
+DTEND;VALUE=DATE:20270812
+SUMMARY:Minnesota election results
+DESCRIPTION:Official results for Minnesota's primary election of August 10\
+ , 2027 are on the Minnesota Secretary of State's own page: https://www.sos
+ .mn.gov/elections-voting/election-results/\n\nhttps://districtry.com/mn/el
+ ection-results.html?ref=reminder
+URL:https://districtry.com/mn/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

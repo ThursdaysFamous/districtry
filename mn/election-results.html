@@ -719,6 +719,24 @@ table.results-table .lead {
 .results-counties li { margin: 0 0 6px; break-inside: avoid; line-height: 28px; }
 .results-counties span { color: var(--slate); font-size: 13.5px; margin-left: 4px; }
 .results-status { font-size: 15px; }
+/* The Next election box (scripts/build_election_notices.py). It ships hidden
+   and the script after it shows it while an election is ahead. */
+.next-election { margin: 0 0 22px; }
+.next-election-item + .next-election-item {
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.next-election-label {
+  margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--accent-deep);
+}
+.next-election-what { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.next-election p { margin: 0 0 8px; }
+/* a row of links, so each is a box at least 24px tall (WCAG 2.5.8). Only a
+   link still shown takes the box: a bare display rule here would outrank the
+   browser's own rule for the hidden attribute, and the candidates link is
+   hidden once election day has passed. */
+.next-election-links a:not([hidden]) { display: inline-block; padding: 4px 0; margin-right: 20px; font-weight: 600; }
+.next-election-small { font-size: 14px; color: var(--slate); }
+.next-election p:last-child { margin-bottom: 0; }
 </style>
 <script>
 /* ==== ENGINE:BEGIN theme-boot ==== */
@@ -902,6 +920,82 @@ table.results-table .lead {
 <main id="page-main" tabindex="-1">
 
   <section>
+    <aside class="answer-card next-election" id="next-election" aria-label="Next election" data-election-notice hidden>
+      <div class="next-election-item" data-date="2027-08-10" data-until="2027-08-17" data-tz="America/Chicago" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Minnesota primary election</strong>, Tuesday, August 10, 2027</p>
+        <p>On the ballot: party nominations for the special election for U.S. Senator, and in Duluth and White Bear Lake, nominations for city offices and the Duluth school board if enough candidates file.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Minnesota have been read from general elections only so far, and this election&#x27;s files have not been tried. Official results will be on <a href="https://www.sos.mn.gov/elections-voting/election-results/">the Minnesota Secretary of State&#x27;s own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/minnesota-2027-08-10.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for August 11, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2027-11-02" data-until="2027-11-09" data-tz="America/Chicago" hidden>
+        <p class="next-election-label" data-after="Results not posted yet">Next election</p>
+        <p class="next-election-what"><strong>Minnesota general election</strong>, Tuesday, November 2, 2027</p>
+        <p>On the ballot: a special election for U.S. Senator, and city offices and school board seats in the 15 cities and 21 school districts that vote in 2027.</p>
+        <p>After the polls close on Tuesday, November 2, 2027, precinct results for Minnesota&#x27;s general election will be posted on this page as the Minnesota Secretary of State publishes them. They stay marked unofficial until the Secretary of State certifies them.</p>
+        <p class="next-election-links"><a href="calendar/minnesota-2027-11-02.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 3, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-03-07" data-until="2028-03-14" data-tz="America/Chicago" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Minnesota presidential nomination primary</strong>, Tuesday, March 7, 2028</p>
+        <p>On the ballot: each major party&#x27;s choice for president.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Minnesota have been read from general elections only so far, and this election&#x27;s files have not been tried. Official results will be on <a href="https://www.sos.mn.gov/elections-voting/election-results/">the Minnesota Secretary of State&#x27;s own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/minnesota-2028-03-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for March 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-08-08" data-until="2028-08-15" data-tz="America/Chicago" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Minnesota state primary election</strong>, Tuesday, August 8, 2028</p>
+        <p>On the ballot: nominations for Congress, the state House and local offices.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Minnesota have been read from general elections only so far, and this election&#x27;s files have not been tried. Official results will be on <a href="https://www.sos.mn.gov/elections-voting/election-results/">the Minnesota Secretary of State&#x27;s own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/minnesota-2028-08-08.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for August 9, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-11-07" data-until="2028-11-14" data-tz="America/Chicago" hidden>
+        <p class="next-election-label" data-after="Results not posted yet">Next election</p>
+        <p class="next-election-what"><strong>Minnesota state general election</strong>, Tuesday, November 7, 2028</p>
+        <p>On the ballot: president, Congress, the state House, judges and local offices.</p>
+        <p>After the polls close on Tuesday, November 7, 2028, precinct results for Minnesota&#x27;s state general election will be posted on this page as the Minnesota Secretary of State publishes them. They stay marked unofficial until the Secretary of State certifies them.</p>
+        <p class="next-election-links"><a href="calendar/minnesota-2028-11-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+    </aside>
+    <script>
+    /* Shows an election notice while it applies, by the reader's own clock in the
+       election's time zone (scripts/build_election_notices.py). The page is the
+       same file every day, so nothing in it was written from today's date. */
+    (function (root) {
+      if (!root || !root.querySelectorAll) return;
+      var boxes = root.hasAttribute("data-election-notice") ? [root] :
+        root.querySelectorAll("[data-election-notice]");
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b], items = box.querySelectorAll("[data-date]"), shown = 0;
+        for (var i = 0; i < items.length; i++) {
+          if (shown && box.getAttribute("data-election-notice") === "first") break;
+          var it = items[i], now = new Date(), today = "";
+          try { today = now.toLocaleDateString("en-CA", { timeZone: it.getAttribute("data-tz") }); }
+          catch (e) { today = ""; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+            today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
+              ("0" + now.getDate()).slice(-2);
+          }
+          var from = it.getAttribute("data-from");
+          if ((from && today < from) || today > it.getAttribute("data-until")) continue;
+          if (today > it.getAttribute("data-date")) {
+            var late = it.querySelectorAll("[data-after]");
+            for (var j = 0; j < late.length; j++) late[j].textContent = late[j].getAttribute("data-after");
+            var gone = it.querySelectorAll("[data-before]");
+            for (var k = 0; k < gone.length; k++) gone[k].hidden = true;
+          }
+          it.hidden = false;
+          shown++;
+        }
+        if (shown) box.hidden = false;
+      }
+    })(document.currentScript.previousElementSibling);
+    </script>
     <p class="lede"><strong>Unofficial results of Minnesota's November 3, 2026 general election, as the Minnesota Secretary of State publishes them.</strong> Each race lists every choice's votes and share of the vote. The map colours each precinct by who got the most votes there.</p>
     <p class="results-status"><strong>Unofficial results.</strong> County canvassing boards check every precinct&#x27;s count, and the State Canvassing Board certifies the results on November 24. These numbers are not certified and will change. Read from the Minnesota Secretary of State on December 16, 2026.</p>
     <p class="results-status">Votes have been counted in 4,073 of Minnesota's 4,080 precincts. A race below with no votes yet has not been counted.</p>

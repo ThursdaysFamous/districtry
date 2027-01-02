@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ca-california-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:California election results
+DESCRIPTION:Official results for California's general election of November 
+ 7\, 2028 are on the California Secretary of State's own page: https://elec
+ tionresults.sos.ca.gov/\n\nhttps://districtry.com/ca/election-results.html
+ ?ref=reminder
+URL:https://districtry.com/ca/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -719,6 +719,24 @@ table.results-table .lead {
 .results-counties li { margin: 0 0 6px; break-inside: avoid; line-height: 28px; }
 .results-counties span { color: var(--slate); font-size: 13.5px; margin-left: 4px; }
 .results-status { font-size: 15px; }
+/* The Next election box (scripts/build_election_notices.py). It ships hidden
+   and the script after it shows it while an election is ahead. */
+.next-election { margin: 0 0 22px; }
+.next-election-item + .next-election-item {
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.next-election-label {
+  margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--accent-deep);
+}
+.next-election-what { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.next-election p { margin: 0 0 8px; }
+/* a row of links, so each is a box at least 24px tall (WCAG 2.5.8). Only a
+   link still shown takes the box: a bare display rule here would outrank the
+   browser's own rule for the hidden attribute, and the candidates link is
+   hidden once election day has passed. */
+.next-election-links a:not([hidden]) { display: inline-block; padding: 4px 0; margin-right: 20px; font-weight: 600; }
+.next-election-small { font-size: 14px; color: var(--slate); }
+.next-election p:last-child { margin-bottom: 0; }
 </style>
 <script>
 /* ==== ENGINE:BEGIN theme-boot ==== */
@@ -902,6 +920,82 @@ table.results-table .lead {
 <main id="page-main" tabindex="-1">
 
   <section>
+    <aside class="answer-card next-election" id="next-election" aria-label="Next election" data-election-notice hidden>
+      <div class="next-election-item" data-date="2027-06-15" data-until="2027-06-22" data-tz="America/New_York" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Virginia primary election</strong>, Tuesday, June 15, 2027</p>
+        <p>On the ballot: party nominations for the state Senate, the House of Delegates and local offices, where a party holds a primary.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Virginia have been read from general elections only so far, and this primary&#x27;s files have not been tried. Official results will be on <a href="https://enr.elections.virginia.gov/results/public/virginia/elections/">the Virginia Department of Elections&#x27; own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/virginia-2027-06-15.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for June 16, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2027-11-02" data-until="2027-11-09" data-tz="America/New_York" hidden>
+        <p class="next-election-label" data-after="Results not posted yet">Next election</p>
+        <p class="next-election-what"><strong>Virginia general election</strong>, Tuesday, November 2, 2027</p>
+        <p>On the ballot: all 40 state Senate seats, all 100 House of Delegates seats, and local offices.</p>
+        <p>After the polls close on Tuesday, November 2, 2027, precinct results for Virginia&#x27;s general election will be posted on this page as the Virginia Department of Elections publishes them. They stay marked unofficial until the Department certifies them.</p>
+        <p class="next-election-links"><a href="calendar/virginia-2027-11-02.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 3, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-03-07" data-until="2028-03-14" data-tz="America/New_York" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Virginia presidential primary</strong>, Tuesday, March 7, 2028</p>
+        <p>On the ballot: each party&#x27;s choice for president, where the party holds a primary.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Virginia have been read from general elections only so far, and this primary&#x27;s files have not been tried. Official results will be on <a href="https://enr.elections.virginia.gov/results/public/virginia/elections/">the Virginia Department of Elections&#x27; own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/virginia-2028-03-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for March 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-06-20" data-until="2028-06-27" data-tz="America/New_York" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>Virginia primary election</strong>, Tuesday, June 20, 2028</p>
+        <p>On the ballot: party nominations for Congress and local offices, where a party holds a primary.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for Virginia have been read from general elections only so far, and this primary&#x27;s files have not been tried. Official results will be on <a href="https://enr.elections.virginia.gov/results/public/virginia/elections/">the Virginia Department of Elections&#x27; own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/virginia-2028-06-20.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for June 21, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-11-07" data-until="2028-11-14" data-tz="America/New_York" hidden>
+        <p class="next-election-label" data-after="Results not posted yet">Next election</p>
+        <p class="next-election-what"><strong>Virginia general election</strong>, Tuesday, November 7, 2028</p>
+        <p>On the ballot: president, all 11 U.S. House seats, and local offices.</p>
+        <p>After the polls close on Tuesday, November 7, 2028, precinct results for Virginia&#x27;s general election will be posted on this page as the Virginia Department of Elections publishes them. They stay marked unofficial until the Department certifies them.</p>
+        <p class="next-election-links"><a href="calendar/virginia-2028-11-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+    </aside>
+    <script>
+    /* Shows an election notice while it applies, by the reader's own clock in the
+       election's time zone (scripts/build_election_notices.py). The page is the
+       same file every day, so nothing in it was written from today's date. */
+    (function (root) {
+      if (!root || !root.querySelectorAll) return;
+      var boxes = root.hasAttribute("data-election-notice") ? [root] :
+        root.querySelectorAll("[data-election-notice]");
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b], items = box.querySelectorAll("[data-date]"), shown = 0;
+        for (var i = 0; i < items.length; i++) {
+          if (shown && box.getAttribute("data-election-notice") === "first") break;
+          var it = items[i], now = new Date(), today = "";
+          try { today = now.toLocaleDateString("en-CA", { timeZone: it.getAttribute("data-tz") }); }
+          catch (e) { today = ""; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+            today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
+              ("0" + now.getDate()).slice(-2);
+          }
+          var from = it.getAttribute("data-from");
+          if ((from && today < from) || today > it.getAttribute("data-until")) continue;
+          if (today > it.getAttribute("data-date")) {
+            var late = it.querySelectorAll("[data-after]");
+            for (var j = 0; j < late.length; j++) late[j].textContent = late[j].getAttribute("data-after");
+            var gone = it.querySelectorAll("[data-before]");
+            for (var k = 0; k < gone.length; k++) gone[k].hidden = true;
+          }
+          it.hidden = false;
+          shown++;
+        }
+        if (shown) box.hidden = false;
+      }
+    })(document.currentScript.previousElementSibling);
+    </script>
     <p class="lede"><strong>Unofficial results of Virginia's November 3, 2026 general election, as the Virginia Department of Elections publishes them.</strong> Each race lists every choice's votes and share of the vote. The map colours each precinct by who got the most votes there.</p>
     <p class="results-status"><strong>Unofficial results.</strong> Each county&#x27;s and city&#x27;s electoral board ascertains its results within ten days of the election, and the State Board of Elections meets by December 7 to certify the November results. These numbers are not certified and will change. Read from the Virginia Department of Elections on November 25, 2026.</p>
     <p class="results-status">Votes have been counted in 2,529 of Virginia's 2,531 precincts. A race below with no votes yet has not been counted.</p>

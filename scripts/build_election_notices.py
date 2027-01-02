@@ -626,13 +626,15 @@ def landing_line():
 
 def landing_tile_note():
     """What the "How did my area vote?" tile adds while an election is ahead:
-    the soonest one a calendar names in an app with a results page. Shown by the script landing_tile_script
-    returns. "" when no calendar names one."""
+    the soonest one a calendar names in an app with a results page, of the
+    kinds whose results districtry says it will post. Shown by the script
+    landing_tile_script returns. "" when no calendar names one."""
     items = []
     for tag, e, tz, start in _front_entries():
         # the tile lists the places with a results page, so an election in a
-        # state with none would read as a promise of results there
-        if not has_results_page(tag):
+        # state with none, or one whose results only the office posts, would
+        # read as a promise of results there
+        if not has_results_page(tag) or e["kind"] == "official":
             continue
         items.append('<span %s hidden>Next: %s, %s</span>'
                      % (_item_attrs(e, tz, e["date"], start), esc(e["place"]), esc(short_when(e))))

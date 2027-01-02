@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nc-north-carolina-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:North Carolina election results on districtry
+DESCRIPTION:Precinct results for North Carolina's statewide general electio
+ n of November 7\, 2028 are posted on districtry as the North Carolina Stat
+ e Board of Elections publishes them. They stay marked unofficial until the
+  State Board certifies them.\n\nhttps://districtry.com/nc/election-results
+ .html?ref=reminder
+URL:https://districtry.com/nc/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

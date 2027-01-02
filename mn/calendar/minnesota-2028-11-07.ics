@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mn-minnesota-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:Minnesota election results on districtry
+DESCRIPTION:Precinct results for Minnesota's state general election of Nove
+ mber 7\, 2028 are posted on districtry as the Minnesota Secretary of State
+  publishes them. They stay marked unofficial until the Secretary of State 
+ certifies them.\n\nhttps://districtry.com/mn/election-results.html?ref=rem
+ inder
+URL:https://districtry.com/mn/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:va-virginia-2028-06-20@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20280621
+DTEND;VALUE=DATE:20280622
+SUMMARY:Virginia election results
+DESCRIPTION:Official results for Virginia's primary election of June 20\, 2
+ 028 are on the Virginia Department of Elections' own page: https://enr.ele
+ ctions.virginia.gov/results/public/virginia/elections/\n\nhttps://district
+ ry.com/va/election-results.html?ref=reminder
+URL:https://districtry.com/va/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

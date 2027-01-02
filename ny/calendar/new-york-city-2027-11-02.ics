@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ny-new-york-city-2027-11-02@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:New York City election results on districtry
+DESCRIPTION:Precinct results for New York City's general election of Novemb
+ er 2\, 2027 are posted on districtry as the Board of Elections in the City
+  of New York publishes them. They stay marked unofficial until the Board c
+ ertifies them.\n\nhttps://districtry.com/ny/election-results.html?ref=remi
+ nder
+URL:https://districtry.com/ny/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

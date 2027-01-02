@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:mn-minnesota-2027-11-02@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:Minnesota election results on districtry
+DESCRIPTION:Precinct results for Minnesota's general election of November 2
+ \, 2027 are posted on districtry as the Minnesota Secretary of State publi
+ shes them. They stay marked unofficial until the Secretary of State certif
+ ies them.\n\nhttps://districtry.com/mn/election-results.html?ref=reminder
+URL:https://districtry.com/mn/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

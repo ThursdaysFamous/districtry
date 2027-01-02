@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nc-north-carolina-2028-05-16@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20280517
+DTEND;VALUE=DATE:20280518
+SUMMARY:North Carolina election results
+DESCRIPTION:Official results for North Carolina's second primary election o
+ f May 16\, 2028 are on the North Carolina State Board of Elections' own pa
+ ge: https://er.ncsbe.gov/\n\nhttps://districtry.com/nc/election-results.ht
+ ml?ref=reminder
+URL:https://districtry.com/nc/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
