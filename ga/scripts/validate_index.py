@@ -118,6 +118,7 @@ GEOMETRY_FILES = {
 
 # file -> minimum key count (officeholder rosters).
 ROSTER_FILES = {
+    "statewide-officials.json": 5,  # The officers Georgia elects statewide and its two U.S. senators: state, officers (office, name, the office's own website, the day the name was last checked there) and usSenate. Built weekly by scripts/build_statewide_officials.py from ga/data/source/statewide-officials.source.json, which lists each office, the name and the page that must print it; the build reads robots.txt before every page, refuses to write when a page it read no longer prints the name, keeps the last checked record when a page cannot be read, and takes the senators from senate.gov's own list. Network-first: a name can change.
     "congress-roster.json": 14,  # U.S. House (GA) roster, refreshed weekly by update-ga-congress-roster.yml.
     "ga-senate-members.json": 56,  # Georgia Senate roster from the General Assembly's own member data, one record per seat, refreshed weekly. A vacant seat carries a record saying so, so the floor is the chamber's size.
     "ga-house-members.json": 180,  # Georgia House roster from the same member data, on the same terms.

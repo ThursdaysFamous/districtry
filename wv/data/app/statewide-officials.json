@@ -1,0 +1,61 @@
+{
+ "_comment": "Built by scripts/build_statewide_officials.py from wv/data/source/statewide-officials.source.json and the Senate's list of senators. Do not edit by hand.",
+ "state": "West Virginia",
+ "usSenate": [
+  {
+   "name": "Shelley Moore Capito",
+   "party": "Republican",
+   "url": "https://www.capito.senate.gov",
+   "office": "170 Russell Senate Office Building Washington DC 20510",
+   "phone": "(202) 224-6472"
+  },
+  {
+   "name": "James C. Justice",
+   "party": "Republican",
+   "url": "https://www.justice.senate.gov/",
+   "office": "509 Hart Senate Office Building Washington DC 20510",
+   "phone": "(202) 224-3954"
+  }
+ ],
+ "usSenateSource": "https://www.senate.gov/senators/",
+ "usSenateRead": "2027-01-01",
+ "officers": [
+  {
+   "office": "Governor",
+   "name": "Patrick Morrisey",
+   "url": "https://governor.wv.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Attorney General",
+   "name": "John B. McCuskey",
+   "url": "https://ago.wv.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Secretary of State",
+   "name": "Kris Warner",
+   "url": "https://sos.wv.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "State Auditor",
+   "name": "Mark A. Hunt",
+   "url": "https://www.wvsao.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "State Treasurer",
+   "name": "Larry Pack",
+   "url": "https://wvtreasury.gov/",
+   "verified": "2027-01-01"
+  },
+  {
+   "office": "Commissioner of Agriculture",
+   "name": "Kent Leonhardt",
+   "url": "https://agriculture.wv.gov/",
+   "verified": "2027-01-01"
+  }
+ ],
+ "officersNote": "West Virginia does not elect a lieutenant governor; the president of the Senate holds that title. Its voters also elect the justices of the Supreme Court of Appeals statewide. They are not listed here yet."
+}

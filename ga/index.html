@@ -17091,6 +17091,10 @@ function initGeorgiaExplorer() {
     tryNext();
   }
   /* ==== ENGINE:END next-election ==== */
+  // Statewide officials: the line at the top of the results naming the
+  // officers this state elects statewide and its two U.S. senators,
+  // anywhere inside the app's widest outline.
+  registerStatewideOfficials({ outline: "data/app/metro-outline.json" });
 
   /* =========================================================================
    * STARTER MODULES — Georgia's day-one layer set: the national tier every

@@ -1,0 +1,42 @@
+{
+ "state": "West Virginia",
+ "usps": "WV",
+ "officersNote": "West Virginia does not elect a lieutenant governor; the president of the Senate holds that title. Its voters also elect the justices of the Supreme Court of Appeals statewide. They are not listed here yet.",
+ "officers": [
+  {
+   "office": "Governor",
+   "name": "Patrick Morrisey",
+   "url": "https://governor.wv.gov/"
+  },
+  {
+   "office": "Attorney General",
+   "name": "John B. McCuskey",
+   "url": "https://ago.wv.gov/",
+   "match": [
+    "JB McCuskey"
+   ]
+  },
+  {
+   "office": "Secretary of State",
+   "name": "Kris Warner",
+   "url": "https://sos.wv.gov/"
+  },
+  {
+   "office": "State Auditor",
+   "name": "Mark A. Hunt",
+   "url": "https://www.wvsao.gov/",
+   "source": "https://www.wv.gov/government",
+   "note": "www.wvsao.gov reset the connection before answering, robots.txt included, on 2027-01-01 from this project's network, to our token and to curl's own; an unreachable robots.txt disallows all. So the name is checked on the state portal's list of elected officials, www.wv.gov/government, which named Mark Hunt as Auditor on 2027-01-01."
+  },
+  {
+   "office": "State Treasurer",
+   "name": "Larry Pack",
+   "url": "https://wvtreasury.gov/"
+  },
+  {
+   "office": "Commissioner of Agriculture",
+   "name": "Kent Leonhardt",
+   "url": "https://agriculture.wv.gov/"
+  }
+ ]
+}
