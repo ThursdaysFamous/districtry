@@ -1861,7 +1861,10 @@ def build():
         # LONG month names, matching the page's own longMonth(): a literal in a
         # different format from what the script writes makes the text visibly
         # change on load, which is its own small lie about the measurement.
-        "range": "%s – %s, %d" % (long_label(start), long_label(end), int(end[:4])),
+        # A window that crosses New Year names both years, as the page does.
+        "range": "%s%s – %s, %s" % (long_label(start),
+                                    "" if start[:4] == end[:4] else ", " + start[:4],
+                                    long_label(end), end[:4]),
         "days": str(n),
         "total": fmt(gc["total"]),
         "pageviews": fmt(gc["pageviews"]),
