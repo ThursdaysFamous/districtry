@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ca-san-francisco-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:San Francisco election results on districtry
+DESCRIPTION:Precinct results for San Francisco's general election of Novemb
+ er 7\, 2028 are posted on districtry as the San Francisco Department of El
+ ections publishes them. They stay marked unofficial until the Department c
+ ertifies them.\n\nhttps://districtry.com/ca/election-results.html?ref=remi
+ nder
+URL:https://districtry.com/ca/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

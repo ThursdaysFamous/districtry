@@ -1,0 +1,49 @@
+{
+  "note": "The elections districtry tells readers about before they happen; scripts/build_election_notices.py reads this file (its docstring and il/data/source/election-calendar.json's note say what each key means). 2028 dates are worked out from G.S. 163-1, 163-213.2 and 163-111 (checked 2027-01-02). The 2027 city and town elections are left out: the State Board lists them by date, but which places vote in 2027 is not in one list (2026 session laws moved at least 26 towns to even years), so the app could not tell a reader whether they vote.",
+  "timeZone": "America/New_York",
+  "elections": [
+    {
+      "id": "north-carolina-2028-03-07",
+      "date": "2028-03-07",
+      "place": "North Carolina",
+      "election": "statewide primary election",
+      "ballot": "party nominations for president, Congress, governor, the General Assembly and county offices",
+      "area": "north-carolina",
+      "office": "North Carolina State Board of Elections",
+      "officialResults": "https://er.ncsbe.gov/",
+      "kind": "official",
+      "why": "districtry's results for North Carolina have been read from general elections only so far, and this primary's files have not been tried.",
+      "dateSource": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-1.html",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "north-carolina-2028-05-16",
+      "date": "2028-05-16",
+      "place": "North Carolina",
+      "election": "second primary election",
+      "ballot": "any March nomination that needs a second vote",
+      "area": "north-carolina",
+      "office": "North Carolina State Board of Elections",
+      "officialResults": "https://er.ncsbe.gov/",
+      "kind": "official",
+      "why": "districtry's results for North Carolina have been read from general elections only so far, and this primary's files have not been tried.",
+      "after": "north-carolina-2028-03-07",
+      "dateSource": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-111.html",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "north-carolina-2028-11-07",
+      "date": "2028-11-07",
+      "place": "North Carolina",
+      "election": "statewide general election",
+      "ballot": "president, Congress, governor, the General Assembly and county offices",
+      "area": "north-carolina",
+      "office": "North Carolina State Board of Elections",
+      "officeShort": "the State Board",
+      "officialResults": "https://er.ncsbe.gov/",
+      "kind": "posted",
+      "dateSource": "https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_163/GS_163-1.html",
+      "checked": "2027-01-02"
+    }
+  ]
+}

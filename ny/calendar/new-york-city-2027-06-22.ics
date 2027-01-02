@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ny-new-york-city-2027-06-22@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270623
+DTEND;VALUE=DATE:20270624
+SUMMARY:New York City election results
+DESCRIPTION:Official results for New York City's primary election of June 2
+ 2\, 2027 are on the Board of Elections in the City of New York's own page:
+  https://enr.boenyc.gov/\n\nhttps://districtry.com/ny/election-results.htm
+ l?ref=reminder
+URL:https://districtry.com/ny/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,62 @@
+{
+  "note": "The elections districtry tells readers about before they happen; scripts/build_election_notices.py reads this file (its docstring and il/data/source/election-calendar.json's note say what each key means). Dates are from the San Francisco Department of Elections' list of future elections; the statewide primary and general elections are the same days everywhere in California (checked 2027-01-02). There is no regularly scheduled statewide election in 2027, and San Francisco holds no public election in 2027. County-run local elections elsewhere are left out because no statewide list says who votes in them.",
+  "timeZone": "America/Los_Angeles",
+  "elections": [
+    {
+      "id": "san-francisco-2028-03-07",
+      "date": "2028-03-07",
+      "place": "San Francisco",
+      "election": "presidential primary election",
+      "ballot": "president, U.S. Senate, U.S. House, the State Legislature, party county committees and ballot measures",
+      "area": "san-francisco",
+      "office": "San Francisco Department of Elections",
+      "officialResults": "https://www.sfelections.org/results/",
+      "kind": "official",
+      "why": "districtry's results for San Francisco have been read from general elections only so far, and this primary's files have not been tried.",
+      "dateSource": "https://www.sf.gov/future",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "california-2028-03-07",
+      "date": "2028-03-07",
+      "place": "California",
+      "election": "presidential primary election",
+      "ballot": "president, U.S. Senate, U.S. House, the State Legislature and local offices",
+      "area": "outside-san-francisco",
+      "office": "California Secretary of State",
+      "officialResults": "https://electionresults.sos.ca.gov/",
+      "kind": "official",
+      "why": "districtry's California results are read only from San Francisco's Department of Elections so far.",
+      "dateSource": "https://www.sf.gov/future",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "san-francisco-2028-11-07",
+      "date": "2028-11-07",
+      "place": "San Francisco",
+      "election": "general election",
+      "ballot": "president, U.S. Senate, U.S. House, the State Legislature, the BART board, mayor and other citywide offices, six supervisors, the school and college boards, and ballot measures",
+      "area": "san-francisco",
+      "office": "San Francisco Department of Elections",
+      "officeShort": "the Department",
+      "officialResults": "https://www.sfelections.org/results/",
+      "kind": "posted",
+      "dateSource": "https://www.sf.gov/future",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "california-2028-11-07",
+      "date": "2028-11-07",
+      "place": "California",
+      "election": "general election",
+      "ballot": "president, U.S. Senate, U.S. House, the State Legislature and local offices",
+      "area": "outside-san-francisco",
+      "office": "California Secretary of State",
+      "officialResults": "https://electionresults.sos.ca.gov/",
+      "kind": "official",
+      "why": "districtry's California results are read only from San Francisco's Department of Elections so far.",
+      "dateSource": "https://www.sf.gov/future",
+      "checked": "2027-01-02"
+    }
+  ]
+}

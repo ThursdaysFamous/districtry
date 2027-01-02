@@ -1,0 +1,76 @@
+{
+  "note": "The elections districtry tells readers about before they happen; scripts/build_election_notices.py reads this file (its docstring and il/data/source/election-calendar.json's note say what each key means). Dates are from the Secretary of State's list of regularly scheduled 2027 elections and its elections calendar (checked 2027-01-02). The two 2027 entries are held only in the cities and school districts that list names, and the app tests a point against those places by their Census codes. The March 7, 2028 presidential primary date could have moved if the party chairs had jointly named another date by March 1, 2027 (section 207A.11). The special election for U.S. Senator on November 2, 2027 is left out, because this file takes only regularly scheduled elections.",
+  "timeZone": "America/Chicago",
+  "elections": [
+    {
+      "id": "minnesota-2027-08-10",
+      "date": "2027-08-10",
+      "place": "Minnesota",
+      "election": "city and school primary election",
+      "ballot": "nominations for city offices in Duluth and White Bear Lake and for the Duluth school board, if enough candidates file",
+      "area": "mn-2027-primary",
+      "office": "Minnesota Secretary of State",
+      "officialResults": "https://www.sos.mn.gov/elections-voting/election-results/",
+      "kind": "official",
+      "why": "districtry's results for Minnesota have been read from statewide general elections only so far, and the city and school files for this election have not been tried.",
+      "dateSource": "https://sos.mn.gov/media/a4titzyt/regularly-scheduled-2027-elections.pdf",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "minnesota-2027-11-02",
+      "date": "2027-11-02",
+      "place": "Minnesota",
+      "election": "city and school general election",
+      "ballot": "city offices in the 15 cities and school board seats in the 21 school districts that hold a regular election in 2027",
+      "area": "mn-2027-cities-and-schools",
+      "office": "Minnesota Secretary of State",
+      "officialResults": "https://www.sos.mn.gov/elections-voting/election-results/",
+      "kind": "official",
+      "why": "districtry's results for Minnesota have been read from statewide general elections only so far, and the city and school files for this election have not been tried.",
+      "dateSource": "https://sos.mn.gov/media/a4titzyt/regularly-scheduled-2027-elections.pdf",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "minnesota-2028-03-07",
+      "date": "2028-03-07",
+      "place": "Minnesota",
+      "election": "presidential nomination primary",
+      "ballot": "each major party's choice for president",
+      "area": "minnesota",
+      "office": "Minnesota Secretary of State",
+      "officialResults": "https://www.sos.mn.gov/elections-voting/election-results/",
+      "kind": "official",
+      "why": "districtry's results for Minnesota have been read from general elections only so far, and this election's files have not been tried.",
+      "dateSource": "https://sos.mn.gov/election-administration-campaigns/elections-calendar/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "minnesota-2028-08-08",
+      "date": "2028-08-08",
+      "place": "Minnesota",
+      "election": "state primary election",
+      "ballot": "nominations for Congress, the state House and local offices",
+      "area": "minnesota",
+      "office": "Minnesota Secretary of State",
+      "officialResults": "https://www.sos.mn.gov/elections-voting/election-results/",
+      "kind": "official",
+      "why": "districtry's results for Minnesota have been read from general elections only so far, and this election's files have not been tried.",
+      "dateSource": "https://sos.mn.gov/election-administration-campaigns/elections-calendar/",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "minnesota-2028-11-07",
+      "date": "2028-11-07",
+      "place": "Minnesota",
+      "election": "state general election",
+      "ballot": "president, Congress, the state House, judges and local offices",
+      "area": "minnesota",
+      "office": "Minnesota Secretary of State",
+      "officeShort": "the Secretary of State",
+      "officialResults": "https://www.sos.mn.gov/elections-voting/election-results/",
+      "kind": "posted",
+      "dateSource": "https://sos.mn.gov/election-administration-campaigns/elections-calendar/",
+      "checked": "2027-01-02"
+    }
+  ]
+}

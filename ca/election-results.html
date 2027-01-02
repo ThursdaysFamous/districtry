@@ -719,6 +719,24 @@ table.results-table .lead {
 .results-counties li { margin: 0 0 6px; break-inside: avoid; line-height: 28px; }
 .results-counties span { color: var(--slate); font-size: 13.5px; margin-left: 4px; }
 .results-status { font-size: 15px; }
+/* The Next election box (scripts/build_election_notices.py). It ships hidden
+   and the script after it shows it while an election is ahead. */
+.next-election { margin: 0 0 22px; }
+.next-election-item + .next-election-item {
+  margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line);
+}
+.next-election-label {
+  margin: 0 0 4px; font-size: 13.5px; font-weight: 600; color: var(--accent-deep);
+}
+.next-election-what { margin: 0 0 8px; font-size: 18px; line-height: 1.3; }
+.next-election p { margin: 0 0 8px; }
+/* a row of links, so each is a box at least 24px tall (WCAG 2.5.8). Only a
+   link still shown takes the box: a bare display rule here would outrank the
+   browser's own rule for the hidden attribute, and the candidates link is
+   hidden once election day has passed. */
+.next-election-links a:not([hidden]) { display: inline-block; padding: 4px 0; margin-right: 20px; font-weight: 600; }
+.next-election-small { font-size: 14px; color: var(--slate); }
+.next-election p:last-child { margin-bottom: 0; }
 </style>
 <script>
 /* ==== ENGINE:BEGIN theme-boot ==== */
@@ -902,6 +920,74 @@ table.results-table .lead {
 <main id="page-main" tabindex="-1">
 
   <section>
+    <aside class="answer-card next-election" id="next-election" aria-label="Next election" data-election-notice hidden>
+      <div class="next-election-item" data-date="2028-03-07" data-until="2028-03-14" data-tz="America/Los_Angeles" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>California presidential primary election</strong>, Tuesday, March 7, 2028</p>
+        <p>On the ballot: president, U.S. Senate, U.S. House, the State Legislature and local offices.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s California results are read only from San Francisco&#x27;s Department of Elections so far. Official results will be on <a href="https://electionresults.sos.ca.gov/">the California Secretary of State&#x27;s own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/california-2028-03-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for March 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-03-07" data-until="2028-03-14" data-tz="America/Los_Angeles" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>San Francisco presidential primary election</strong>, Tuesday, March 7, 2028</p>
+        <p>On the ballot: president, U.S. Senate, U.S. House, the State Legislature, party county committees and ballot measures.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s results for San Francisco have been read from general elections only so far, and this primary&#x27;s files have not been tried. Official results will be on <a href="https://www.sfelections.org/results/">the San Francisco Department of Elections&#x27; own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/san-francisco-2028-03-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for March 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-11-07" data-until="2028-11-14" data-tz="America/Los_Angeles" hidden>
+        <p class="next-election-label" data-after="Official results">Next election</p>
+        <p class="next-election-what"><strong>California general election</strong>, Tuesday, November 7, 2028</p>
+        <p>On the ballot: president, U.S. Senate, U.S. House, the State Legislature and local offices.</p>
+        <p>districtry cannot post results for this election. districtry&#x27;s California results are read only from San Francisco&#x27;s Department of Elections so far. Official results will be on <a href="https://electionresults.sos.ca.gov/">the California Secretary of State&#x27;s own page</a>.</p>
+        <p class="next-election-links"><a href="calendar/california-2028-11-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+      <div class="next-election-item" data-date="2028-11-07" data-until="2028-11-14" data-tz="America/Los_Angeles" hidden>
+        <p class="next-election-label" data-after="Results not posted yet">Next election</p>
+        <p class="next-election-what"><strong>San Francisco general election</strong>, Tuesday, November 7, 2028</p>
+        <p>On the ballot: president, U.S. Senate, U.S. House, the State Legislature, the BART board, mayor and other citywide offices, six supervisors, the school and college boards, and ballot measures.</p>
+        <p>After the polls close on Tuesday, November 7, 2028, precinct results for San Francisco&#x27;s general election will be posted on this page as the San Francisco Department of Elections publishes them. They stay marked unofficial until the Department certifies them.</p>
+        <p class="next-election-links"><a href="calendar/san-francisco-2028-11-07.ics">Add a reminder to my calendar</a></p>
+        <p class="next-election-small">The reminder is a calendar entry for November 8, the day after the election, that links back to this page. Saving it sends nothing to districtry.</p>
+      </div>
+    </aside>
+    <script>
+    /* Shows an election notice while it applies, by the reader's own clock in the
+       election's time zone (scripts/build_election_notices.py). The page is the
+       same file every day, so nothing in it was written from today's date. */
+    (function (root) {
+      if (!root || !root.querySelectorAll) return;
+      var boxes = root.hasAttribute("data-election-notice") ? [root] :
+        root.querySelectorAll("[data-election-notice]");
+      for (var b = 0; b < boxes.length; b++) {
+        var box = boxes[b], items = box.querySelectorAll("[data-date]"), shown = 0;
+        for (var i = 0; i < items.length; i++) {
+          if (shown && box.getAttribute("data-election-notice") === "first") break;
+          var it = items[i], now = new Date(), today = "";
+          try { today = now.toLocaleDateString("en-CA", { timeZone: it.getAttribute("data-tz") }); }
+          catch (e) { today = ""; }
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+            today = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" +
+              ("0" + now.getDate()).slice(-2);
+          }
+          var from = it.getAttribute("data-from");
+          if ((from && today < from) || today > it.getAttribute("data-until")) continue;
+          if (today > it.getAttribute("data-date")) {
+            var late = it.querySelectorAll("[data-after]");
+            for (var j = 0; j < late.length; j++) late[j].textContent = late[j].getAttribute("data-after");
+            var gone = it.querySelectorAll("[data-before]");
+            for (var k = 0; k < gone.length; k++) gone[k].hidden = true;
+          }
+          it.hidden = false;
+          shown++;
+        }
+        if (shown) box.hidden = false;
+      }
+    })(document.currentScript.previousElementSibling);
+    </script>
     <p class="lede"><strong>Unofficial results of San Francisco's November 3, 2026 consolidated general election, as the San Francisco Department of Elections publishes them.</strong> Each race lists every choice's votes and share of the vote. The map colours each precinct by who got the most votes there.</p>
     <p class="results-status"><strong>Unofficial results.</strong> The Department adds the ballots it counts each day after the election and certifies its results within 30 days. In a ranked-choice contest these are first choices; the winner comes from the Department&#x27;s ranked-choice count. These numbers are not certified and will change. Read from the San Francisco Department of Elections on December 15, 2026.</p>
 <!-- ==== GENERATED:BEGIN question-lookup ==== -->

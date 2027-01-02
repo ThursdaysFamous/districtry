@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ny-new-york-state-2028-06-27@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20280628
+DTEND;VALUE=DATE:20280629
+SUMMARY:New York election results
+DESCRIPTION:Official results for New York's state and congressional primary
+  election of June 27\, 2028 are on the New York State Board of Elections' 
+ own page: https://elections.ny.gov/election-results\n\nhttps://districtry.
+ com/ny/election-results.html?ref=reminder
+URL:https://districtry.com/ny/election-results.html?ref=reminder
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
