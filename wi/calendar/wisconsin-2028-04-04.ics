@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wi-wisconsin-2028-04-04@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20280405
+DTEND;VALUE=DATE:20280406
+SUMMARY:Wisconsin election results
+DESCRIPTION:Official results for Wisconsin's spring election and presidenti
+ al preference vote of April 4\, 2028 are on the Wisconsin Elections Commis
+ sion's own page: https://elections.wi.gov/elections/election-results\n\nht
+ tps://elections.wi.gov/elections/election-results
+URL:https://elections.wi.gov/elections/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wi-wisconsin-2027-04-06@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270407
+DTEND;VALUE=DATE:20270408
+SUMMARY:Wisconsin election results
+DESCRIPTION:Official results for Wisconsin's spring election of April 6\, 2
+ 027 are on the Wisconsin Elections Commission's own page: https://election
+ s.wi.gov/elections/election-results\n\nhttps://elections.wi.gov/elections/
+ election-results
+URL:https://elections.wi.gov/elections/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
