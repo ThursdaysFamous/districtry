@@ -1088,8 +1088,8 @@ try {
     }
 
     for (const bc of [
-      { ward: "3", point: "42.33185,-85.15855", name: "Patrick O'Donnell", other: "Jenasia Morris" },
-      { ward: "2", point: "42.32441,-85.20775", name: "Jenasia Morris", other: "Patrick O'Donnell" }
+      { ward: "3", point: "42.33185,-85.15855", name: "Patrick O'Donnell", other: "Rochelle Hatcher" },
+      { ward: "2", point: "42.32441,-85.20775", name: "Rochelle Hatcher", other: "Patrick O'Donnell" }
     ]) {
       const page = await booted(context, `${BASE}#point=${bc.point}&layers=city-ward`);
       const card = await cardText(page, "city-ward");
@@ -1109,7 +1109,7 @@ try {
       // a card naming one of nine would understate it.
       check(`Battle Creek ward ${bc.ward} carries the four citywide seats`,
         /ELECTED BY THE WHOLE CITY/i.test(text) &&
-        ["Mark Behnke", "Sherry Sofia", "Carla Reynolds", "Paige Katsarsky-Smith"]
+        ["Mark Behnke", "Sherry Sofia", "Carole Davenport", "Joe Harris"]
           .every((n) => text.includes(n)), text.slice(0, 220));
       // No per-member e-mail exists; the card must SAY that rather than leave
       // a reader to notice the row is missing.
