@@ -1,0 +1,62 @@
+{
+  "note": "The elections districtry tells readers about before they happen; scripts/build_election_notices.py reads this file (its docstring and il/data/source/election-calendar.json's note say what each key means). The April 6, 2027 date and its judicial offices are from Clark and Green counties' notices of the spring election (read 2027-01-02). The 2028 dates follow s. 5.02 of the Wisconsin Statutes (spring election on the first Tuesday in April, partisan primary on the second Tuesday in August) and s. 8.12 (presidential preference vote at the spring election); the Legislature's statute site and the Elections Commission's site did not answer this project's client, so neither was read. Both spring primaries (February 16, 2027 and February 15, 2028) are left out because they are held only where needed, and special elections are left out. Wisconsin has no regular November election in 2027.",
+  "timeZone": "America/Chicago",
+  "elections": [
+    {
+      "id": "wisconsin-2027-04-06",
+      "date": "2027-04-06",
+      "place": "Wisconsin",
+      "election": "spring election",
+      "ballot": "one state Supreme Court seat, Court of Appeals and circuit court judges in some districts, and city, village, town and school board offices",
+      "area": "wisconsin",
+      "office": "Wisconsin Elections Commission",
+      "officialResults": "https://elections.wi.gov/elections/election-results",
+      "kind": "official",
+      "why": "districtry does not have a results page for Wisconsin yet.",
+      "dateSource": "https://www.clarkcountywi.gov/post/notice-of-election-state-of-wisconsin-spring-election-april-6-2027",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "wisconsin-2028-04-04",
+      "date": "2028-04-04",
+      "place": "Wisconsin",
+      "election": "spring election and presidential preference vote",
+      "ballot": "the presidential preference vote, one state Supreme Court seat, other judges, county supervisors, and city, village, town and school board offices",
+      "area": "wisconsin",
+      "office": "Wisconsin Elections Commission",
+      "officialResults": "https://elections.wi.gov/elections/election-results",
+      "kind": "official",
+      "why": "districtry does not have a results page for Wisconsin yet.",
+      "dateSource": "https://docs.legis.wisconsin.gov/statutes/statutes/5/i/02",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "wisconsin-2028-08-08",
+      "date": "2028-08-08",
+      "place": "Wisconsin",
+      "election": "partisan primary",
+      "ballot": "party nominations for U.S. Senate, U.S. House, the Legislature and county offices elected in November 2028",
+      "area": "wisconsin",
+      "office": "Wisconsin Elections Commission",
+      "officialResults": "https://elections.wi.gov/elections/election-results",
+      "kind": "official",
+      "why": "districtry does not have a results page for Wisconsin yet.",
+      "dateSource": "https://docs.legis.wisconsin.gov/statutes/statutes/5/i/02",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "wisconsin-2028-11-07",
+      "date": "2028-11-07",
+      "place": "Wisconsin",
+      "election": "general election",
+      "ballot": "president, U.S. Senate, U.S. House, half of the state Senate, the whole Assembly, district attorneys and some other county offices",
+      "area": "wisconsin",
+      "office": "Wisconsin Elections Commission",
+      "officialResults": "https://elections.wi.gov/elections/election-results",
+      "kind": "official",
+      "why": "districtry does not have a results page for Wisconsin yet.",
+      "dateSource": "https://docs.legis.wisconsin.gov/statutes/statutes/5/i/02",
+      "checked": "2027-01-02"
+    }
+  ]
+}

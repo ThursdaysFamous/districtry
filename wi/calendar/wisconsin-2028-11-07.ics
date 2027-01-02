@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:wi-wisconsin-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:Wisconsin election results
+DESCRIPTION:Official results for Wisconsin's general election of November 7
+ \, 2028 are on the Wisconsin Elections Commission's own page: https://elec
+ tions.wi.gov/elections/election-results\n\nhttps://elections.wi.gov/electi
+ ons/election-results
+URL:https://elections.wi.gov/elections/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

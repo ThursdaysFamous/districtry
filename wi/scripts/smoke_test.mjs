@@ -1136,11 +1136,12 @@ try {
   // ---- 1y. THE NEXT-ELECTION BLOCK IN AN APP WITH NO ELECTIONS SECTION ----
   // (engine next-election, scripts/build_election_notices.py). The block names
   // the next election at the selected point under the Elections heading.
-  // Wisconsin registers no election calendar and has no layer in that group,
-  // so its list has no such section: with nothing registered the block must
-  // draw nothing, and once an app names an election the block has to make the
-  // section itself, at the head of the list, and take it away again when no
-  // election is ahead. Illinois's check 1x3 holds the block's words, links and
+  // Wisconsin has no layer in that group, so its list has no such section of
+  // its own: with no election ahead the block must draw nothing, and once the
+  // calendar names one the block has to make the section itself, at the head
+  // of the list, and take it away again when no election is ahead. Wisconsin
+  // registers its own calendar (since 2027-01-02), so the check swaps in a
+  // fixture calendar holding only a past election first. Illinois's check 1x3 holds the block's words, links and
   // counts; this holds the one branch Illinois cannot reach, which every app
   // with no election layer takes the day it gets a calendar. The fixture is
   // dated in 2999 and 2001 so the check does not expire with a real election.
@@ -1173,9 +1174,15 @@ try {
       window[ns].nextElection({ calendar, areas: { here: () => true } });
     }, { ns: EXPORTS_NAME, calendar });
 
+    check("the app registers its own election calendar", (await read()).registered);
+    await register([election("past", "2001-01-01")]);
+    await page.waitForFunction(() => {
+      const s = document.querySelector(".group-elections");
+      return !s || s.hidden;
+    }, null, { timeout: QUERY_TIMEOUT }).catch(() => {});
     const bare = await read();
-    check("an app with no election calendar draws no next-election block and no Elections section",
-          !bare.registered && !bare.section && bare.blocks === 0, JSON.stringify(bare));
+    check("with no election ahead, an app with no Elections layer draws no next-election block and no Elections section",
+          !bare.blockShown && !bare.sectionShown, JSON.stringify(bare));
 
     await register([election("ahead", "2999-01-01"), election("past", "2001-01-01")]);
     await page.waitForFunction(() => {
