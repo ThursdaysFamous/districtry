@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:la-louisiana-2027-11-20@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271121
+DTEND;VALUE=DATE:20271122
+SUMMARY:Louisiana election results
+DESCRIPTION:Official results for Louisiana's fall general election of Novem
+ ber 20\, 2027 are on the Louisiana Secretary of State's own page: https://
+ voterportal.sos.la.gov/Graphical\n\nhttps://voterportal.sos.la.gov/Graphic
+ al
+URL:https://voterportal.sos.la.gov/Graphical
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

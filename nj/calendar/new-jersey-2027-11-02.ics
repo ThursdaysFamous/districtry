@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:nj-new-jersey-2027-11-02@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20271103
+DTEND;VALUE=DATE:20271104
+SUMMARY:New Jersey election results
+DESCRIPTION:Official results for New Jersey's general election of November 
+ 2\, 2027 are on the New Jersey Division of Elections' own page: https://ww
+ w.nj.gov/state/elections/election-information-results.shtml\n\nhttps://www
+ .nj.gov/state/elections/election-information-results.shtml
+URL:https://www.nj.gov/state/elections/election-information-results.shtml
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

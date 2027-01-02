@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ms-mississippi-2028-11-07@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281108
+DTEND;VALUE=DATE:20281109
+SUMMARY:Mississippi election results
+DESCRIPTION:Official results for Mississippi's general election of November
+  7\, 2028 are on the Mississippi Secretary of State's own page: https://ww
+ w.sos.ms.gov/elections-voting/election-results\n\nhttps://www.sos.ms.gov/e
+ lections-voting/election-results
+URL:https://www.sos.ms.gov/elections-voting/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

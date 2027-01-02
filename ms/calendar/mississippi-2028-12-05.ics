@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ms-mississippi-2028-12-05@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20281206
+DTEND;VALUE=DATE:20281207
+SUMMARY:Mississippi election results
+DESCRIPTION:Official results for Mississippi's general runoff election of D
+ ecember 5\, 2028 are on the Mississippi Secretary of State's own page: htt
+ ps://www.sos.ms.gov/elections-voting/election-results\n\nhttps://www.sos.m
+ s.gov/elections-voting/election-results
+URL:https://www.sos.ms.gov/elections-voting/election-results
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

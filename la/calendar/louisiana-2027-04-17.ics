@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:la-louisiana-2027-04-17@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270418
+DTEND;VALUE=DATE:20270419
+SUMMARY:Louisiana election results
+DESCRIPTION:Official results for Louisiana's spring primary election of Apr
+ il 17\, 2027 are on the Louisiana Secretary of State's own page: https://v
+ oterportal.sos.la.gov/Graphical\n\nhttps://voterportal.sos.la.gov/Graphica
+ l
+URL:https://voterportal.sos.la.gov/Graphical
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

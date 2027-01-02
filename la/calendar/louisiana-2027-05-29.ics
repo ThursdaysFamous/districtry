@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//districtry//election reminder//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:la-louisiana-2027-05-29@districtry.com
+DTSTAMP:20270102T000000Z
+DTSTART;VALUE=DATE:20270530
+DTEND;VALUE=DATE:20270531
+SUMMARY:Louisiana election results
+DESCRIPTION:Official results for Louisiana's spring general election of May
+  29\, 2027 are on the Louisiana Secretary of State's own page: https://vot
+ erportal.sos.la.gov/Graphical\n\nhttps://voterportal.sos.la.gov/Graphical
+URL:https://voterportal.sos.la.gov/Graphical
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,62 @@
+{
+  "note": "The elections districtry New Jersey tells readers about before they happen. scripts/build_election_notices.py reads this file and writes the line in the map's Elections section and the calendar reminders under calendar/; its docstring and il/data/source/election-calendar.json's note say what each key means. Every entry is kind \"official\" because this app has no election results page yet. Dates for 2027 are from the Division of Elections' 2027 timelines; 2028 dates are worked out from R.S. 19:2-1 and 19:23-40 and the rule the 2027 general election timeline states (checked 2027-01-02). Senate Bill 4445 and Assembly Bill 5655 would move the primary to the Tuesday after the second Monday in June (June 13 in 2028); change the 2028 entry if either is enacted. Fire district, school board and May town elections are left out because they are held only in some places.",
+  "timeZone": "America/New_York",
+  "elections": [
+    {
+      "id": "new-jersey-2027-06-08",
+      "date": "2027-06-08",
+      "place": "New Jersey",
+      "election": "primary election",
+      "ballot": "party nominations for state Senate, General Assembly, and county and local offices",
+      "area": "new-jersey",
+      "office": "New Jersey Division of Elections",
+      "officialResults": "https://www.nj.gov/state/elections/election-information-results.shtml",
+      "kind": "official",
+      "why": "districtry does not have a results page for New Jersey yet.",
+      "dateSource": "https://www.nj.gov/state/elections/election-chronological-timelines.shtml",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "new-jersey-2027-11-02",
+      "date": "2027-11-02",
+      "place": "New Jersey",
+      "election": "general election",
+      "ballot": "state Senate, General Assembly, and county and local offices",
+      "area": "new-jersey",
+      "office": "New Jersey Division of Elections",
+      "officialResults": "https://www.nj.gov/state/elections/election-information-results.shtml",
+      "kind": "official",
+      "why": "districtry does not have a results page for New Jersey yet.",
+      "dateSource": "https://www.nj.gov/state/elections/election-chronological-timelines.shtml",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "new-jersey-2028-06-06",
+      "date": "2028-06-06",
+      "place": "New Jersey",
+      "election": "primary election",
+      "ballot": "party choices for president, and nominations for U.S. House and for county and local offices",
+      "area": "new-jersey",
+      "office": "New Jersey Division of Elections",
+      "officialResults": "https://www.nj.gov/state/elections/election-information-results.shtml",
+      "kind": "official",
+      "why": "districtry does not have a results page for New Jersey yet.",
+      "dateSource": "https://pub.njleg.state.nj.us/Bills/2026/S4500/4445_I1.HTM",
+      "checked": "2027-01-02"
+    },
+    {
+      "id": "new-jersey-2028-11-07",
+      "date": "2028-11-07",
+      "place": "New Jersey",
+      "election": "general election",
+      "ballot": "president, U.S. House, and county and local offices",
+      "area": "new-jersey",
+      "office": "New Jersey Division of Elections",
+      "officialResults": "https://www.nj.gov/state/elections/election-information-results.shtml",
+      "kind": "official",
+      "why": "districtry does not have a results page for New Jersey yet.",
+      "dateSource": "https://www.nj.gov/state/elections/assets/pdf/chrons/2027-chron-general-election-1230.pdf",
+      "checked": "2027-01-02"
+    }
+  ]
+}
