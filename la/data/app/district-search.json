@@ -46,12 +46,12 @@
   }
  },
  "features": [
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.4868,29.7139]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-90.92143,28.85513,-88.75839,30.71244]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.03163,30.02731]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-91.70134,29.62681,-89.88028,30.49775]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.51889,29.99905]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-93.92921,28.98591,-90.37657,30.49813]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.07433,30.89227]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-94.04335,30.05165,-91.9354,33.01962]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.55184,32.40922]},"properties":{"layer":"us-house","id":"5","name":"Congressional District 5","bbox":[-92.41553,30.27056,-89.72692,33.00799]}},
-{"type":"Feature","geometry":{"type":"Point","coordinates":[-91.90072,30.72832]},"properties":{"layer":"us-house","id":"6","name":"Congressional District 6","bbox":[-93.95082,30.20815,-90.98921,32.60229]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-89.50139,29.68898]},"properties":{"layer":"us-house","id":"1","name":"Congressional District 1","bbox":[-91.02324,28.85513,-88.75839,30.71244]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-90.28578,29.83094]},"properties":{"layer":"us-house","id":"2","name":"Congressional District 2","bbox":[-91.32631,29.69203,-89.7687,30.5849]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.25667,30.02939]},"properties":{"layer":"us-house","id":"3","name":"Congressional District 3","bbox":[-93.92921,29.11982,-90.72257,30.69449]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-93.4603,32.40834]},"properties":{"layer":"us-house","id":"4","name":"Congressional District 4","bbox":[-94.04335,30.05175,-92.05208,33.01962]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-92.1451,31.90503]},"properties":{"layer":"us-house","id":"5","name":"Congressional District 5","bbox":[-92.98146,30.45239,-89.72692,33.00799]}},
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-90.78641,30.385]},"properties":{"layer":"us-house","id":"6","name":"Congressional District 6","bbox":[-91.82307,29.55343,-90.15403,31.02001]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-89.20459,29.91073]},"properties":{"layer":"la-senate","id":"1","name":"State Senate District 1","bbox":[-89.94785,29.61755,-88.75839,30.57176]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-90.94709,29.99268]},"properties":{"layer":"la-senate","id":"2","name":"State Senate District 2","bbox":[-91.28482,29.75471,-90.44163,30.52299]}},
 {"type":"Feature","geometry":{"type":"Point","coordinates":[-89.98398,29.97514]},"properties":{"layer":"la-senate","id":"3","name":"State Senate District 3","bbox":[-90.0853,29.89085,-89.83454,30.08118]}},
